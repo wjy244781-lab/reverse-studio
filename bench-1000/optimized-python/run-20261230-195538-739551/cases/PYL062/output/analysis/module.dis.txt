@@ -1,0 +1,1561 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Shared support for scanning document type declarations in HTML and XHTML.\n\nThis module is used as a foundation for the html.parser module.  It has no\ndocumented public API and should not be used directly.\n\n')
+              STORE_NAME               0 (__doc__)
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (re)
+              STORE_NAME               1 (re)
+
+ 10           LOAD_NAME                1 (re)
+              LOAD_ATTR                4 (compile)
+              PUSH_NULL
+              LOAD_CONST               3 ('[a-zA-Z][-_.a-zA-Z0-9]*\\s*')
+              CALL                     1
+              LOAD_ATTR                6 (match)
+              STORE_NAME               4 (_declname_match)
+
+ 11           LOAD_NAME                1 (re)
+              LOAD_ATTR                4 (compile)
+              PUSH_NULL
+              LOAD_CONST               4 ('(\\\'[^\\\']*\\\'|"[^"]*")\\s*')
+              CALL                     1
+              LOAD_ATTR                6 (match)
+              STORE_NAME               5 (_declstringlit_match)
+
+ 12           LOAD_NAME                1 (re)
+              LOAD_ATTR                4 (compile)
+              PUSH_NULL
+              LOAD_CONST               5 ('--\\s*>')
+              CALL                     1
+              STORE_NAME               6 (_commentclose)
+
+ 13           LOAD_NAME                1 (re)
+              LOAD_ATTR                4 (compile)
+              PUSH_NULL
+              LOAD_CONST               6 (']\\s*]\\s*>')
+              CALL                     1
+              STORE_NAME               7 (_markedsectionclose)
+
+ 18           LOAD_NAME                1 (re)
+              LOAD_ATTR                4 (compile)
+              PUSH_NULL
+              LOAD_CONST               7 (']\\s*>')
+              CALL                     1
+              STORE_NAME               8 (_msmarkedsectionclose)
+
+ 20           DELETE_NAME              1 (re)
+
+ 23           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object ParserBase at 0x00000247A61139B0, file "_markupbase.py", line 23>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('ParserBase')
+              CALL                     2
+              STORE_NAME               9 (ParserBase)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object ParserBase at 0x00000247A61139B0, file "_markupbase.py", line 23>:
+ 23           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ParserBase')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (23)
+              STORE_NAME               3 (__firstlineno__)
+
+ 24           LOAD_CONST               2 ('Parser base class which provides some common support methods used\nby the SGML/HTML and XHTML parsers.')
+              STORE_NAME               4 (__doc__)
+
+ 27           LOAD_CONST               3 (<code object __init__ at 0x00000247A6140E00, file "_markupbase.py", line 27>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+
+ 32           LOAD_CONST               4 (<code object reset at 0x00000247A61385D0, file "_markupbase.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (reset)
+
+ 36           LOAD_CONST               5 (<code object getpos at 0x00000247A61AA830, file "_markupbase.py", line 36>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (getpos)
+
+ 44           LOAD_CONST               6 (<code object updatepos at 0x00000247A6124FF0, file "_markupbase.py", line 44>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (updatepos)
+
+ 57           LOAD_CONST               7 ('')
+              STORE_NAME               9 (_decl_otherchars)
+
+ 60           LOAD_CONST               8 (<code object parse_declaration at 0x00000247A5D656F0, file "_markupbase.py", line 60>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (parse_declaration)
+
+141           LOAD_CONST              20 ((1,))
+              LOAD_CONST               9 (<code object parse_marked_section at 0x00000247A5F0E760, file "_markupbase.py", line 141>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              11 (parse_marked_section)
+
+165           LOAD_CONST              20 ((1,))
+              LOAD_CONST              10 (<code object parse_comment at 0x00000247A612CEB0, file "_markupbase.py", line 165>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              12 (parse_comment)
+
+179           LOAD_CONST              11 (<code object _parse_doctype_subset at 0x00000247A57A5DA0, file "_markupbase.py", line 179>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_parse_doctype_subset)
+
+249           LOAD_CONST              12 (<code object _parse_doctype_element at 0x00000247A619CB30, file "_markupbase.py", line 249>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_parse_doctype_element)
+
+260           LOAD_CONST              13 (<code object _parse_doctype_attlist at 0x00000247A5F94240, file "_markupbase.py", line 260>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (_parse_doctype_attlist)
+
+317           LOAD_CONST              14 (<code object _parse_doctype_notation at 0x00000247A60F9E30, file "_markupbase.py", line 317>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (_parse_doctype_notation)
+
+340           LOAD_CONST              15 (<code object _parse_doctype_entity at 0x00000247A5F0E4E0, file "_markupbase.py", line 340>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_parse_doctype_entity)
+
+376           LOAD_CONST              16 (<code object _scan_name at 0x00000247A5F98060, file "_markupbase.py", line 376>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (_scan_name)
+
+395           LOAD_CONST              17 (<code object unknown_decl at 0x00000247A61F9B00, file "_markupbase.py", line 395>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (unknown_decl)
+              LOAD_CONST              18 (('_decl_otherchars', 'lineno', 'offset'))
+              STORE_NAME              20 (__static_attributes__)
+              RETURN_CONST            19 (None)
+
+Disassembly of <code object __init__ at 0x00000247A6140E00, file "_markupbase.py", line 27>:
+ 27           RESUME                   0
+
+ 28           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_GLOBAL              2 (ParserBase)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+ 29           LOAD_GLOBAL              5 (RuntimeError + NULL)
+
+ 30           LOAD_CONST               1 ('_markupbase.ParserBase must be subclassed')
+
+ 29           CALL                     1
+              RAISE_VARARGS            1
+
+ 28   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object reset at 0x00000247A61385D0, file "_markupbase.py", line 32>:
+ 32           RESUME                   0
+
+ 33           LOAD_CONST               1 (1)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (lineno)
+
+ 34           LOAD_CONST               2 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (offset)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object getpos at 0x00000247A61AA830, file "_markupbase.py", line 36>:
+ 36           RESUME                   0
+
+ 38           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (lineno)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (offset)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object updatepos at 0x00000247A6124FF0, file "_markupbase.py", line 44>:
+ 44           RESUME                   0
+
+ 45           LOAD_FAST_LOAD_FAST     18 (i, j)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+ 46           LOAD_FAST                2 (j)
+              RETURN_VALUE
+
+ 47   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              STORE_FAST               3 (rawdata)
+
+ 48           LOAD_FAST                3 (rawdata)
+              LOAD_ATTR                3 (count + NULL|self)
+              LOAD_CONST               1 ('\n')
+              LOAD_FAST_LOAD_FAST     18 (i, j)
+              CALL                     3
+              STORE_FAST               4 (nlines)
+
+ 49           LOAD_FAST                4 (nlines)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       52 (to L2)
+
+ 50           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (lineno)
+              LOAD_FAST                4 (nlines)
+              BINARY_OP                0 (+)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (lineno)
+
+ 51           LOAD_FAST                3 (rawdata)
+              LOAD_ATTR                7 (rindex + NULL|self)
+              LOAD_CONST               1 ('\n')
+              LOAD_FAST_LOAD_FAST     18 (i, j)
+              CALL                     3
+              STORE_FAST               5 (pos)
+
+ 52           LOAD_FAST_LOAD_FAST     37 (j, pos)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (offset)
+
+ 55           LOAD_FAST                2 (j)
+              RETURN_VALUE
+
+ 54   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (offset)
+              LOAD_FAST                2 (j)
+              BINARY_OP                0 (+)
+              LOAD_FAST                1 (i)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (offset)
+
+ 55           LOAD_FAST                2 (j)
+              RETURN_VALUE
+
+Disassembly of <code object parse_declaration at 0x00000247A5D656F0, file "_markupbase.py", line 60>:
+ 60            RESUME                   0
+
+ 71            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (rawdata)
+               STORE_FAST               2 (rawdata)
+
+ 72            LOAD_FAST                1 (i)
+               LOAD_CONST               1 (2)
+               BINARY_OP                0 (+)
+               STORE_FAST               3 (j)
+
+ 73            LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+               LOAD_FAST                3 (j)
+               BINARY_SLICE
+               LOAD_CONST               2 ('<!')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         7 (to L1)
+               LOAD_ASSERTION_ERROR
+               LOAD_CONST               3 ('unexpected call to parse_declaration')
+               CALL                     0
+               RAISE_VARARGS            1
+
+ 74    L1:     LOAD_FAST_LOAD_FAST     35 (rawdata, j)
+               LOAD_FAST                3 (j)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LOAD_CONST               5 ('>')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        5 (to L2)
+
+ 76            LOAD_FAST                3 (j)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+ 77    L2:     LOAD_FAST_LOAD_FAST     35 (rawdata, j)
+               LOAD_FAST                3 (j)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LOAD_CONST               6 (('-', ''))
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        1 (to L3)
+
+ 80            RETURN_CONST             7 (-1)
+
+ 82    L3:     LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                2 (rawdata)
+               CALL                     1
+               STORE_FAST               4 (n)
+
+ 83            LOAD_FAST_LOAD_FAST     35 (rawdata, j)
+               LOAD_FAST                3 (j)
+               LOAD_CONST               1 (2)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LOAD_CONST               8 ('--')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L4)
+
+ 85            LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (parse_comment + NULL|self)
+               LOAD_FAST                1 (i)
+               CALL                     1
+               RETURN_VALUE
+
+ 86    L4:     LOAD_FAST_LOAD_FAST     35 (rawdata, j)
+               BINARY_SUBSCR
+               LOAD_CONST               9 ('[')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L5)
+
+ 91            LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (parse_marked_section + NULL|self)
+               LOAD_FAST                1 (i)
+               CALL                     1
+               RETURN_VALUE
+
+ 93    L5:     LOAD_FAST                0 (self)
+               LOAD_ATTR                9 (_scan_name + NULL|self)
+               LOAD_FAST_LOAD_FAST     49 (j, i)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   83 (decltype, j)
+
+ 94            LOAD_FAST                3 (j)
+               LOAD_CONST              10 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L6)
+
+ 95            LOAD_FAST                3 (j)
+               RETURN_VALUE
+
+ 96    L6:     LOAD_FAST                5 (decltype)
+               LOAD_CONST              11 ('doctype')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        7 (to L7)
+
+ 97            LOAD_CONST              12 ('')
+               LOAD_FAST                0 (self)
+               STORE_ATTR               5 (_decl_otherchars)
+
+ 98    L7:     LOAD_FAST_LOAD_FAST     52 (j, n)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE      252 (to L20)
+
+ 99    L8:     LOAD_FAST_LOAD_FAST     35 (rawdata, j)
+               BINARY_SUBSCR
+               STORE_FAST               6 (c)
+
+100            LOAD_FAST                6 (c)
+               LOAD_CONST               5 ('>')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       57 (to L10)
+
+102            LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+               LOAD_CONST               1 (2)
+               BINARY_OP                0 (+)
+               LOAD_FAST                3 (j)
+               BINARY_SLICE
+               STORE_FAST               7 (data)
+
+103            LOAD_FAST                5 (decltype)
+               LOAD_CONST              11 ('doctype')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       22 (to L9)
+
+104            LOAD_FAST                0 (self)
+               LOAD_ATTR               13 (handle_decl + NULL|self)
+               LOAD_FAST                7 (data)
+               CALL                     1
+               POP_TOP
+
+111            LOAD_FAST                3 (j)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+110    L9:     LOAD_FAST                0 (self)
+               LOAD_ATTR               15 (unknown_decl + NULL|self)
+               LOAD_FAST                7 (data)
+               CALL                     1
+               POP_TOP
+
+111            LOAD_FAST                3 (j)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+112   L10:     LOAD_FAST                6 (c)
+               LOAD_CONST              13 ('"\'')
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       36 (to L12)
+
+113            LOAD_GLOBAL             17 (_declstringlit_match + NULL)
+               LOAD_FAST_LOAD_FAST     35 (rawdata, j)
+               CALL                     2
+               STORE_FAST               8 (m)
+
+114            LOAD_FAST                8 (m)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L11)
+
+115            RETURN_CONST             7 (-1)
+
+116   L11:     LOAD_FAST                8 (m)
+               LOAD_ATTR               19 (end + NULL|self)
+               CALL                     0
+               STORE_FAST               3 (j)
+               JUMP_FORWARD           128 (to L18)
+
+117   L12:     LOAD_FAST                6 (c)
+               LOAD_CONST              14 ('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ')
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       20 (to L13)
+
+118            LOAD_FAST                0 (self)
+               LOAD_ATTR                9 (_scan_name + NULL|self)
+               LOAD_FAST_LOAD_FAST     49 (j, i)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  147 (name, j)
+               JUMP_FORWARD           102 (to L18)
+
+119   L13:     LOAD_FAST_LOAD_FAST     96 (c, self)
+               LOAD_ATTR               10 (_decl_otherchars)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        6 (to L14)
+
+120            LOAD_FAST                3 (j)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               3 (j)
+               JUMP_FORWARD            81 (to L18)
+
+121   L14:     LOAD_FAST                6 (c)
+               LOAD_CONST               9 ('[')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       59 (to L17)
+
+123            LOAD_FAST                5 (decltype)
+               LOAD_CONST              11 ('doctype')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       22 (to L15)
+
+124            LOAD_FAST                0 (self)
+               LOAD_ATTR               21 (_parse_doctype_subset + NULL|self)
+               LOAD_FAST                3 (j)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                1 (i)
+               CALL                     2
+               STORE_FAST               3 (j)
+               JUMP_FORWARD            47 (to L18)
+
+125   L15:     LOAD_FAST                5 (decltype)
+               LOAD_CONST              15 (frozenset({'linktype', 'element', 'attlist', 'link'}))
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       14 (to L16)
+
+130            LOAD_GLOBAL             23 (AssertionError + NULL)
+               LOAD_CONST              16 ("unsupported '[' char in %s declaration")
+               LOAD_FAST                5 (decltype)
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+132   L16:     LOAD_GLOBAL             23 (AssertionError + NULL)
+               LOAD_CONST              17 ("unexpected '[' char in declaration")
+               CALL                     1
+               RAISE_VARARGS            1
+
+134   L17:     LOAD_GLOBAL             23 (AssertionError + NULL)
+               LOAD_CONST              18 ('unexpected %r char in declaration')
+               LOAD_FAST_LOAD_FAST     35 (rawdata, j)
+               BINARY_SUBSCR
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+135   L18:     LOAD_FAST                3 (j)
+               LOAD_CONST              10 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L19)
+
+136            LOAD_FAST                3 (j)
+               RETURN_VALUE
+
+ 98   L19:     LOAD_FAST_LOAD_FAST     52 (j, n)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L20)
+               JUMP_BACKWARD          252 (to L8)
+
+137   L20:     RETURN_CONST             7 (-1)
+
+Disassembly of <code object parse_marked_section at 0x00000247A5F0E760, file "_markupbase.py", line 141>:
+141           RESUME                   0
+
+142           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              STORE_FAST               3 (rawdata)
+
+143           LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               1 (3)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_CONST               2 ('<![')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         7 (to L1)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST               3 ('unexpected call to parse_marked_section()')
+              CALL                     0
+              RAISE_VARARGS            1
+
+144   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_scan_name + NULL|self)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               1 (3)
+              BINARY_OP                0 (+)
+              LOAD_FAST                1 (i)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (sectName, j)
+
+145           LOAD_FAST                5 (j)
+              LOAD_CONST               4 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L2)
+
+146           LOAD_FAST                5 (j)
+              RETURN_VALUE
+
+147   L2:     LOAD_FAST                4 (sectName)
+              LOAD_CONST               5 (frozenset({'rcdata', 'ignore', 'cdata', 'temp', 'include'}))
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       25 (to L3)
+
+149           LOAD_GLOBAL              4 (_markedsectionclose)
+              LOAD_ATTR                7 (search + NULL|self)
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_CONST               1 (3)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               6 (match)
+              JUMP_FORWARD            50 (to L5)
+
+150   L3:     LOAD_FAST                4 (sectName)
+              LOAD_CONST               6 (frozenset({'else', 'if', 'endif'}))
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       25 (to L4)
+
+152           LOAD_GLOBAL              8 (_msmarkedsectionclose)
+              LOAD_ATTR                7 (search + NULL|self)
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_CONST               1 (3)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               6 (match)
+              JUMP_FORWARD            19 (to L5)
+
+154   L4:     LOAD_GLOBAL             11 (AssertionError + NULL)
+
+155           LOAD_CONST               7 ('unknown status keyword %r in marked section')
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_CONST               1 (3)
+              BINARY_OP                0 (+)
+              LOAD_FAST                5 (j)
+              BINARY_SLICE
+              BINARY_OP                6 (%)
+
+154           CALL                     1
+              RAISE_VARARGS            1
+
+157   L5:     LOAD_FAST                6 (match)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L6)
+
+158           RETURN_CONST             8 (-1)
+
+159   L6:     LOAD_FAST                2 (report)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       39 (to L7)
+
+160           LOAD_FAST                6 (match)
+              LOAD_ATTR               13 (start + NULL|self)
+              LOAD_CONST               4 (0)
+              CALL                     1
+              STORE_FAST               5 (j)
+
+161           LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (unknown_decl + NULL|self)
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_CONST               1 (3)
+              BINARY_OP                0 (+)
+              LOAD_FAST                5 (j)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+
+162   L7:     LOAD_FAST                6 (match)
+              LOAD_ATTR               17 (end + NULL|self)
+              LOAD_CONST               4 (0)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object parse_comment at 0x00000247A612CEB0, file "_markupbase.py", line 165>:
+165           RESUME                   0
+
+166           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              STORE_FAST               3 (rawdata)
+
+167           LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               1 (4)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_CONST               2 ('<!--')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+168           LOAD_GLOBAL              3 (AssertionError + NULL)
+              LOAD_CONST               3 ('unexpected call to parse_comment()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+169   L1:     LOAD_GLOBAL              4 (_commentclose)
+              LOAD_ATTR                7 (search + NULL|self)
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_CONST               1 (4)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               4 (match)
+
+170           LOAD_FAST                4 (match)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L2)
+
+171           RETURN_CONST             4 (-1)
+
+172   L2:     LOAD_FAST                2 (report)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       39 (to L3)
+
+173           LOAD_FAST                4 (match)
+              LOAD_ATTR                9 (start + NULL|self)
+              LOAD_CONST               5 (0)
+              CALL                     1
+              STORE_FAST               5 (j)
+
+174           LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (handle_comment + NULL|self)
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_CONST               1 (4)
+              BINARY_OP                0 (+)
+              LOAD_FAST                5 (j)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+
+175   L3:     LOAD_FAST                4 (match)
+              LOAD_ATTR               13 (end + NULL|self)
+              LOAD_CONST               5 (0)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _parse_doctype_subset at 0x00000247A57A5DA0, file "_markupbase.py", line 179>:
+ 179            RESUME                   0
+
+ 180            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (rawdata)
+                STORE_FAST               3 (rawdata)
+
+ 181            LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST                3 (rawdata)
+                CALL                     1
+                STORE_FAST               4 (n)
+
+ 182            LOAD_FAST                1 (i)
+                STORE_FAST               5 (j)
+
+ 183    L1:     LOAD_FAST_LOAD_FAST     84 (j, n)
+                COMPARE_OP              18 (bool(<))
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      468 (to L24)
+
+ 184    L2:     LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+                BINARY_SUBSCR
+                STORE_FAST               6 (c)
+
+ 185            LOAD_FAST                6 (c)
+                LOAD_CONST               1 ('<')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      213 (to L12)
+
+ 186            LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+                LOAD_FAST                5 (j)
+                LOAD_CONST               2 (2)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                STORE_FAST               7 (s)
+
+ 187            LOAD_FAST                7 (s)
+                LOAD_CONST               1 ('<')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        1 (to L3)
+
+ 189            RETURN_CONST             3 (-1)
+
+ 190    L3:     LOAD_FAST                7 (s)
+                LOAD_CONST               4 ('<!')
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       34 (to L4)
+
+ 191            LOAD_FAST                0 (self)
+                LOAD_ATTR                5 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     37 (declstartpos, j)
+                LOAD_CONST               5 (1)
+                BINARY_OP                0 (+)
+                CALL                     2
+                POP_TOP
+
+ 192            LOAD_GLOBAL              7 (AssertionError + NULL)
+
+ 193            LOAD_CONST               6 ('unexpected char in internal subset (in %r)')
+                LOAD_FAST                7 (s)
+                BINARY_OP                6 (%)
+
+ 192            CALL                     1
+                RAISE_VARARGS            1
+
+ 195    L4:     LOAD_FAST                5 (j)
+                LOAD_CONST               2 (2)
+                BINARY_OP                0 (+)
+                LOAD_FAST                4 (n)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        1 (to L5)
+
+ 197            RETURN_CONST             3 (-1)
+
+ 198    L5:     LOAD_FAST                5 (j)
+                LOAD_CONST               7 (4)
+                BINARY_OP                0 (+)
+                LOAD_FAST                4 (n)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE        1 (to L6)
+
+ 200            RETURN_CONST             3 (-1)
+
+ 201    L6:     LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+                LOAD_FAST                5 (j)
+                LOAD_CONST               7 (4)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LOAD_CONST               8 ('<!--')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L8)
+
+ 202            LOAD_FAST                0 (self)
+                LOAD_ATTR                9 (parse_comment + NULL|self)
+                LOAD_FAST                5 (j)
+                LOAD_CONST               9 (0)
+                LOAD_CONST              10 (('report',))
+                CALL_KW                  2
+                STORE_FAST               5 (j)
+
+ 203            LOAD_FAST                5 (j)
+                LOAD_CONST               9 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        2 (to L7)
+
+ 204            LOAD_FAST                5 (j)
+                RETURN_VALUE
+
+ 205    L7:     JUMP_BACKWARD          127 (to L1)
+
+ 206    L8:     LOAD_FAST                0 (self)
+                LOAD_ATTR               11 (_scan_name + NULL|self)
+                LOAD_FAST                5 (j)
+                LOAD_CONST               2 (2)
+                BINARY_OP                0 (+)
+                LOAD_FAST                2 (declstartpos)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  133 (name, j)
+
+ 207            LOAD_FAST                5 (j)
+                LOAD_CONST               3 (-1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        1 (to L9)
+
+ 208            RETURN_CONST             3 (-1)
+
+ 209    L9:     LOAD_FAST                8 (name)
+                LOAD_CONST              11 (frozenset({'element', 'entity', 'attlist', 'notation'}))
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE       34 (to L10)
+
+ 210            LOAD_FAST                0 (self)
+                LOAD_ATTR                5 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     37 (declstartpos, j)
+                LOAD_CONST               2 (2)
+                BINARY_OP                0 (+)
+                CALL                     2
+                POP_TOP
+
+ 211            LOAD_GLOBAL              7 (AssertionError + NULL)
+
+ 212            LOAD_CONST              12 ('unknown declaration %r in internal subset')
+                LOAD_FAST                8 (name)
+                BINARY_OP                6 (%)
+
+ 211            CALL                     1
+                RAISE_VARARGS            1
+
+ 215   L10:     LOAD_GLOBAL             13 (getattr + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_CONST              13 ('_parse_doctype_')
+                LOAD_FAST                8 (name)
+                BINARY_OP                0 (+)
+                CALL                     2
+                STORE_FAST               9 (meth)
+
+ 216            LOAD_FAST                9 (meth)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     82 (j, declstartpos)
+                CALL                     2
+                STORE_FAST               5 (j)
+
+ 217            LOAD_FAST                5 (j)
+                LOAD_CONST               9 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        2 (to L11)
+
+ 218            LOAD_FAST                5 (j)
+                RETURN_VALUE
+
+ 217   L11:     JUMP_FORWARD           237 (to L23)
+
+ 219   L12:     LOAD_FAST                6 (c)
+                LOAD_CONST              14 ('%')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       55 (to L16)
+
+ 221            LOAD_FAST                5 (j)
+                LOAD_CONST               5 (1)
+                BINARY_OP                0 (+)
+                LOAD_FAST                4 (n)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        1 (to L13)
+
+ 223            RETURN_CONST             3 (-1)
+
+ 224   L13:     LOAD_FAST                0 (self)
+                LOAD_ATTR               11 (_scan_name + NULL|self)
+                LOAD_FAST                5 (j)
+                LOAD_CONST               5 (1)
+                BINARY_OP                0 (+)
+                LOAD_FAST                2 (declstartpos)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  117 (s, j)
+
+ 225            LOAD_FAST                5 (j)
+                LOAD_CONST               9 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        2 (to L14)
+
+ 226            LOAD_FAST                5 (j)
+                RETURN_VALUE
+
+ 227   L14:     LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+                BINARY_SUBSCR
+                LOAD_CONST              15 (';')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L15)
+
+ 228            LOAD_FAST                5 (j)
+                LOAD_CONST               5 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (j)
+
+  --   L15:     JUMP_FORWARD           176 (to L23)
+
+ 229   L16:     LOAD_FAST                6 (c)
+                LOAD_CONST              16 (']')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      112 (to L21)
+
+ 230            LOAD_FAST                5 (j)
+                LOAD_CONST               5 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (j)
+
+ 231            LOAD_FAST_LOAD_FAST     84 (j, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       58 (to L18)
+                LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+                BINARY_SUBSCR
+                LOAD_ATTR               15 (isspace + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       35 (to L18)
+
+ 232   L17:     LOAD_FAST                5 (j)
+                LOAD_CONST               5 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (j)
+
+ 231            LOAD_FAST_LOAD_FAST     84 (j, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       25 (to L18)
+                LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+                BINARY_SUBSCR
+                LOAD_ATTR               15 (isspace + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L18)
+                JUMP_BACKWARD           35 (to L17)
+
+ 233   L18:     LOAD_FAST_LOAD_FAST     84 (j, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       38 (to L20)
+
+ 234            LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+                BINARY_SUBSCR
+                LOAD_CONST              17 ('>')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L19)
+
+ 235            LOAD_FAST                5 (j)
+                RETURN_VALUE
+
+ 236   L19:     LOAD_FAST                0 (self)
+                LOAD_ATTR                5 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     37 (declstartpos, j)
+                CALL                     2
+                POP_TOP
+
+ 237            LOAD_GLOBAL              7 (AssertionError + NULL)
+                LOAD_CONST              18 ('unexpected char after internal subset')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 239   L20:     RETURN_CONST             3 (-1)
+
+ 240   L21:     LOAD_FAST                6 (c)
+                LOAD_ATTR               15 (isspace + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE        6 (to L22)
+
+ 241            LOAD_FAST                5 (j)
+                LOAD_CONST               5 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (j)
+                JUMP_FORWARD            31 (to L23)
+
+ 243   L22:     LOAD_FAST                0 (self)
+                LOAD_ATTR                5 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     37 (declstartpos, j)
+                CALL                     2
+                POP_TOP
+
+ 244            LOAD_GLOBAL              7 (AssertionError + NULL)
+                LOAD_CONST              19 ('unexpected char %r in internal subset')
+                LOAD_FAST                6 (c)
+                BINARY_OP                6 (%)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 183   L23:     LOAD_FAST_LOAD_FAST     84 (j, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        3 (to L24)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          468 (to L2)
+
+ 246   L24:     RETURN_CONST             3 (-1)
+
+Disassembly of <code object _parse_doctype_element at 0x00000247A619CB30, file "_markupbase.py", line 249>:
+249           RESUME                   0
+
+250           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_scan_name + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (i, declstartpos)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (name, j)
+
+251           LOAD_FAST                4 (j)
+              LOAD_CONST               1 (-1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+252           RETURN_CONST             1 (-1)
+
+254   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (rawdata)
+              STORE_FAST               5 (rawdata)
+
+255           LOAD_CONST               2 ('>')
+              LOAD_FAST_LOAD_FAST     84 (rawdata, j)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       21 (to L2)
+
+256           LOAD_FAST                5 (rawdata)
+              LOAD_ATTR                5 (find + NULL|self)
+              LOAD_CONST               2 ('>')
+              LOAD_FAST                4 (j)
+              CALL                     2
+              LOAD_CONST               3 (1)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+257   L2:     RETURN_CONST             1 (-1)
+
+Disassembly of <code object _parse_doctype_attlist at 0x00000247A5F94240, file "_markupbase.py", line 260>:
+260            RESUME                   0
+
+261            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (rawdata)
+               STORE_FAST               3 (rawdata)
+
+262            LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (_scan_name + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (i, declstartpos)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   69 (name, j)
+
+263            LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST               6 (c)
+
+264            LOAD_FAST                6 (c)
+               LOAD_CONST               2 ('')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L1)
+
+265            RETURN_CONST             3 (-1)
+
+266    L1:     LOAD_FAST                6 (c)
+               LOAD_CONST               4 ('>')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        5 (to L2)
+
+267            LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+268    L2:     NOP
+
+271    L3:     LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (_scan_name + NULL|self)
+               LOAD_FAST_LOAD_FAST     82 (j, declstartpos)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   69 (name, j)
+
+272            LOAD_FAST                5 (j)
+               LOAD_CONST               5 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L4)
+
+273            LOAD_FAST                5 (j)
+               RETURN_VALUE
+
+274    L4:     LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST               6 (c)
+
+275            LOAD_FAST                6 (c)
+               LOAD_CONST               2 ('')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L5)
+
+276            RETURN_CONST             3 (-1)
+
+277    L5:     LOAD_FAST                6 (c)
+               LOAD_CONST               6 ('(')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      101 (to L11)
+
+279            LOAD_CONST               7 (')')
+               LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       22 (to L6)
+
+280            LOAD_FAST                3 (rawdata)
+               LOAD_ATTR                5 (find + NULL|self)
+               LOAD_CONST               7 (')')
+               LOAD_FAST                5 (j)
+               CALL                     2
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               5 (j)
+               JUMP_FORWARD             1 (to L7)
+
+282    L6:     RETURN_CONST             3 (-1)
+
+283    L7:     LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LOAD_ATTR                7 (isspace + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE       33 (to L9)
+
+284    L8:     LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               5 (j)
+
+283            LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LOAD_ATTR                7 (isspace + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L9)
+               JUMP_BACKWARD           33 (to L8)
+
+285    L9:     LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L10)
+
+287            RETURN_CONST             3 (-1)
+
+285   L10:     JUMP_FORWARD            19 (to L12)
+
+289   L11:     LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (_scan_name + NULL|self)
+               LOAD_FAST_LOAD_FAST     82 (j, declstartpos)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   69 (name, j)
+
+290   L12:     LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST               6 (c)
+
+291            LOAD_FAST                6 (c)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L13)
+
+292            RETURN_CONST             3 (-1)
+
+293   L13:     LOAD_FAST                6 (c)
+               LOAD_CONST               8 ('\'"')
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       51 (to L16)
+
+294            LOAD_GLOBAL              9 (_declstringlit_match + NULL)
+               LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               CALL                     2
+               STORE_FAST               7 (m)
+
+295            LOAD_FAST                7 (m)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L14)
+
+296            LOAD_FAST                7 (m)
+               LOAD_ATTR               11 (end + NULL|self)
+               CALL                     0
+               STORE_FAST               5 (j)
+               JUMP_FORWARD             1 (to L15)
+
+298   L14:     RETURN_CONST             3 (-1)
+
+299   L15:     LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST               6 (c)
+
+300            LOAD_FAST                6 (c)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L16)
+
+301            RETURN_CONST             3 (-1)
+
+302   L16:     LOAD_FAST                6 (c)
+               LOAD_CONST               9 ('#')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       55 (to L19)
+
+303            LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               LOAD_CONST               9 ('#')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L17)
+
+305            RETURN_CONST             3 (-1)
+
+306   L17:     LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (_scan_name + NULL|self)
+               LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                2 (declstartpos)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   69 (name, j)
+
+307            LOAD_FAST                5 (j)
+               LOAD_CONST               5 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L18)
+
+308            LOAD_FAST                5 (j)
+               RETURN_VALUE
+
+309   L18:     LOAD_FAST_LOAD_FAST     53 (rawdata, j)
+               LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST               6 (c)
+
+310            LOAD_FAST                6 (c)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L19)
+
+311            RETURN_CONST             3 (-1)
+
+312   L19:     LOAD_FAST                6 (c)
+               LOAD_CONST               4 ('>')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        5 (to L20)
+
+314            LOAD_FAST                5 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+268   L20:     EXTENDED_ARG             1
+               JUMP_BACKWARD          314 (to L3)
+
+Disassembly of <code object _parse_doctype_notation at 0x00000247A60F9E30, file "_markupbase.py", line 317>:
+317           RESUME                   0
+
+318           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_scan_name + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (i, declstartpos)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (name, j)
+
+319           LOAD_FAST                4 (j)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+320           LOAD_FAST                4 (j)
+              RETURN_VALUE
+
+321   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (rawdata)
+              STORE_FAST               5 (rawdata)
+
+322           NOP
+
+323   L2:     LOAD_FAST_LOAD_FAST     84 (rawdata, j)
+              LOAD_FAST                4 (j)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              STORE_FAST               6 (c)
+
+324           LOAD_FAST                6 (c)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L3)
+
+326           RETURN_CONST             3 (-1)
+
+327   L3:     LOAD_FAST                6 (c)
+              LOAD_CONST               4 ('>')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L4)
+
+328           LOAD_FAST                4 (j)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+329   L4:     LOAD_FAST                6 (c)
+              LOAD_CONST               5 ('\'"')
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       36 (to L6)
+
+330           LOAD_GLOBAL              5 (_declstringlit_match + NULL)
+              LOAD_FAST_LOAD_FAST     84 (rawdata, j)
+              CALL                     2
+              STORE_FAST               7 (m)
+
+331           LOAD_FAST                7 (m)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L5)
+
+332           RETURN_CONST             3 (-1)
+
+333   L5:     LOAD_FAST                7 (m)
+              LOAD_ATTR                7 (end + NULL|self)
+              CALL                     0
+              STORE_FAST               4 (j)
+              JUMP_FORWARD            27 (to L7)
+
+335   L6:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_scan_name + NULL|self)
+              LOAD_FAST_LOAD_FAST     66 (j, declstartpos)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (name, j)
+
+336           LOAD_FAST                4 (j)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L7)
+
+337           LOAD_FAST                4 (j)
+              RETURN_VALUE
+
+322   L7:     JUMP_BACKWARD           97 (to L2)
+
+Disassembly of <code object _parse_doctype_entity at 0x00000247A5F0E4E0, file "_markupbase.py", line 340>:
+340            RESUME                   0
+
+341            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (rawdata)
+               STORE_FAST               3 (rawdata)
+
+342            LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+               LOAD_FAST                1 (i)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LOAD_CONST               2 ('%')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       51 (to L5)
+
+343            LOAD_FAST                1 (i)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               4 (j)
+
+344            NOP
+
+345    L1:     LOAD_FAST_LOAD_FAST     52 (rawdata, j)
+               LOAD_FAST                4 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST               5 (c)
+
+346            LOAD_FAST                5 (c)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L2)
+
+347            RETURN_CONST             3 (-1)
+
+348    L2:     LOAD_FAST                5 (c)
+               LOAD_ATTR                3 (isspace + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L3)
+
+349            LOAD_FAST                4 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               4 (j)
+               JUMP_FORWARD             1 (to L4)
+
+351    L3:     JUMP_FORWARD             4 (to L6)
+
+344    L4:     JUMP_BACKWARD           45 (to L1)
+
+353    L5:     LOAD_FAST                1 (i)
+               STORE_FAST               4 (j)
+
+354    L6:     LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (_scan_name + NULL|self)
+               LOAD_FAST_LOAD_FAST     66 (j, declstartpos)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  100 (name, j)
+
+355            LOAD_FAST                4 (j)
+               LOAD_CONST               4 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L7)
+
+356            LOAD_FAST                4 (j)
+               RETURN_VALUE
+
+357    L7:     NOP
+
+358    L8:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (rawdata)
+               LOAD_FAST_LOAD_FAST     68 (j, j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST               5 (c)
+
+359            LOAD_FAST                5 (c)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L9)
+
+360            RETURN_CONST             3 (-1)
+
+361    L9:     LOAD_FAST                5 (c)
+               LOAD_CONST               5 ('\'"')
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       36 (to L11)
+
+362            LOAD_GLOBAL              7 (_declstringlit_match + NULL)
+               LOAD_FAST_LOAD_FAST     52 (rawdata, j)
+               CALL                     2
+               STORE_FAST               7 (m)
+
+363            LOAD_FAST                7 (m)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L10)
+
+364            LOAD_FAST                7 (m)
+               LOAD_ATTR                9 (end + NULL|self)
+               CALL                     0
+               STORE_FAST               4 (j)
+               JUMP_FORWARD            39 (to L13)
+
+366   L10:     RETURN_CONST             3 (-1)
+
+367   L11:     LOAD_FAST                5 (c)
+               LOAD_CONST               6 ('>')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        5 (to L12)
+
+368            LOAD_FAST                4 (j)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+370   L12:     LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (_scan_name + NULL|self)
+               LOAD_FAST_LOAD_FAST     66 (j, declstartpos)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  100 (name, j)
+
+371            LOAD_FAST                4 (j)
+               LOAD_CONST               4 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L13)
+
+372            LOAD_FAST                4 (j)
+               RETURN_VALUE
+
+357   L13:     JUMP_BACKWARD          107 (to L8)
+
+Disassembly of <code object _scan_name at 0x00000247A5F98060, file "_markupbase.py", line 376>:
+376           RESUME                   0
+
+377           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              STORE_FAST               3 (rawdata)
+
+378           LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                3 (rawdata)
+              CALL                     1
+              STORE_FAST               4 (n)
+
+379           LOAD_FAST_LOAD_FAST     20 (i, n)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+380           RETURN_CONST             1 ((None, -1))
+
+381   L1:     LOAD_GLOBAL              5 (_declname_match + NULL)
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              CALL                     2
+              STORE_FAST               5 (m)
+
+382           LOAD_FAST                5 (m)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       83 (to L3)
+
+383           LOAD_FAST                5 (m)
+              LOAD_ATTR                7 (group + NULL|self)
+              CALL                     0
+              STORE_FAST               6 (s)
+
+384           LOAD_FAST                6 (s)
+              LOAD_ATTR                9 (strip + NULL|self)
+              CALL                     0
+              STORE_FAST               7 (name)
+
+385           LOAD_FAST                1 (i)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                6 (s)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_FAST                4 (n)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+386           RETURN_CONST             1 ((None, -1))
+
+387   L2:     LOAD_FAST                7 (name)
+              LOAD_ATTR               11 (lower + NULL|self)
+              CALL                     0
+              LOAD_FAST                5 (m)
+              LOAD_ATTR               13 (end + NULL|self)
+              CALL                     0
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+389   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (updatepos + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (declstartpos, i)
+              CALL                     2
+              POP_TOP
+
+390           LOAD_GLOBAL             17 (AssertionError + NULL)
+
+391           LOAD_CONST               2 ('expected name token at %r')
+              LOAD_FAST_LOAD_FAST     50 (rawdata, declstartpos)
+              LOAD_FAST                2 (declstartpos)
+              LOAD_CONST               3 (20)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              BINARY_OP                6 (%)
+
+390           CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object unknown_decl at 0x00000247A61F9B00, file "_markupbase.py", line 395>:
+395           RESUME                   0
+
+396           RETURN_CONST             0 (None)

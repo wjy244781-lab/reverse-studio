@@ -1,0 +1,20 @@
+/* Inferred Windows x64 C ABI. Check types against a known caller. */
+#ifndef RECOVERED_LIBRARY_H
+#define RECOVERED_LIBRARY_H
+#include <stdint.h>
+#include <stddef.h>
+#ifdef __cplusplus
+extern "C" {
+#define RECOVERED_ASSERT static_assert
+#else
+#define RECOVERED_ASSERT _Static_assert
+#endif
+
+
+int peak(int *a0, int a1, int *a2, int *a3);
+
+#undef RECOVERED_ASSERT
+#ifdef __cplusplus
+}
+#endif
+#endif

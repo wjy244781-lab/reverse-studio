@@ -1,0 +1,55 @@
+{
+  "engine": "clr",
+  "entry": "modules/001-App/src/App.cs",
+  "requires": "Python 3.10+ 和 Windows Visual Studio Build Tools（Roslyn）或 .NET SDK，另需相应的 .NET 运行时",
+  "assemblies": [
+    {
+      "name": "Data",
+      "project": "modules/003-Data/src/Data.csproj",
+      "sources": [
+        "modules/003-Data/src/Order.cs",
+        "modules/003-Data/src/Properties/AssemblyInfo.cs",
+        "modules/003-Data/src/Store.cs"
+      ],
+      "refs": [],
+      "framework": "net40",
+      "resources": {},
+      "type": "library",
+      "desktop": false
+    },
+    {
+      "name": "Domain",
+      "project": "modules/002-Domain/src/Domain.csproj",
+      "sources": [
+        "modules/002-Domain/src/Properties/AssemblyInfo.cs",
+        "modules/002-Domain/src/Work.cs"
+      ],
+      "refs": [
+        "Data"
+      ],
+      "framework": "net40",
+      "resources": {},
+      "type": "library",
+      "desktop": false
+    },
+    {
+      "name": "App",
+      "project": "modules/001-App/src/App.csproj",
+      "sources": [
+        "modules/001-App/src/App.cs",
+        "modules/001-App/src/Properties/AssemblyInfo.cs"
+      ],
+      "refs": [
+        "Domain"
+      ],
+      "framework": "net40",
+      "resources": {},
+      "type": "exe",
+      "desktop": false
+    }
+  ],
+  "available": true,
+  "resources": [],
+  "version": 2,
+  "notes": []
+}

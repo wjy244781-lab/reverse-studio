@@ -1,0 +1,195 @@
+import contextlib
+import os
+import pathlib
+import shutil
+import stat
+import sys
+import zipfile
+__all__ = [
+    'ZipAppError',
+    'create_archive',
+    'get_interpreter']
+MAIN_TEMPLATE = '# -*- coding: utf-8 -*-\nimport {module}\n{module}.{fn}()\n'
+if sys.platform.startswith('win'):
+    shebang_encoding = 'utf-8'
+else:
+    shebang_encoding = sys.getfilesystemencoding()
+
+class ZipAppError(ValueError):
+    pass
+
+_maybe_open = contextlib.contextmanager()
+
+def _write_file_prefix(f, interpreter):
+    '''Write a shebang line.'''
+    if interpreter:
+        shebang = b'#!' + interpreter.encode(shebang_encoding) + b'\n'
+        f.write(shebang)
+
+
+def _copy_archive(archive, new_archive, interpreter = None):
+    '''Copy an application archive, modifying the shebang line.'''
+    src = _maybe_open(archive, 'rb')
+    first_2 = src.read(2)
+    if first_2 == b'#!':
+        first_2 = b''
+    src.readline()
+    dst = _maybe_open(new_archive, 'wb')
+    _write_file_prefix(dst, interpreter)
+    dst.write(first_2)
+    shutil.copyfileobj(src, dst)
+    None(None, None)
+    None(None, None)
+    if interpreter:
+        if isinstance(new_archive, str):
+            os.chmod(new_archive, os.stat(new_archive).st_mode | stat.S_IEXEC)
+        return None
+    return None
+    with None:
+        if not None:
+            pass
+    continue
+    with None:
+        if not None:
+            pass
+    continue
+
+
+def create_archive(source, target = None, interpreter = None, main = None, filter = None, compressed = False):
+    '''Create an application archive from SOURCE.
+
+The SOURCE can be the name of a directory, or a filename or a file-like
+object referring to an existing archive.
+
+The content of SOURCE is packed into an application archive in TARGET,
+which can be a filename or a file-like object.  If SOURCE is a directory,
+TARGET can be omitted and will default to the name of SOURCE with .pyz
+appended.
+
+The created application archive will have a shebang line specifying
+that it should run with INTERPRETER (there will be no shebang line if
+INTERPRETER is None), and a __main__.py which runs MAIN (if MAIN is
+not specified, an existing __main__.py will be used).  It is an error
+to specify MAIN for anything other than a directory source with no
+__main__.py, and it is an error to omit MAIN if the directory has no
+__main__.py.
+'''
+    source_is_file = False
+    if hasattr(source, 'read') and hasattr(source, 'readline'):
+        source_is_file = True
+    else:
+        source = pathlib.Path(source)
+        if source.is_file():
+            pass
+        source_is_file = True
+    if source_is_file:
+        _copy_archive(source, target, interpreter)
+    return None
+    if not source.exists():
+        pass
+    raise ZipAppError('Source does not exist')
+    has_main = (source / '__main__.py').is_file()
+    if main and has_main:
+        pass
+    raise ZipAppError('Cannot specify entry point if the source has __main__.py')
+    if not main and has_main:
+        pass
+    raise ZipAppError('Archive has no entry point')
+    main_py = None
+    if main:
+        (mod, sep, fn) = main.partition(':')
+        mod_ok = all(            (part.isidentifier() for part in .0)
+)
+        fn_ok = all(            (part.isidentifier() for part in .0)
+)
+        if not sep == ':' and mod_ok or fn_ok:
+            pass
+        raise ZipAppError('Invalid entry point: ' + main)
+    main_py = None(module = mod, fn = fn)
+    if target is None:
+        target = source.with_suffix('.pyz')
+    elif not hasattr(target, 'write'):
+        pass
+    target = pathlib.Path(target)
+    files_to_add = sorted(source.rglob('*'))
+    if target in files_to_add:
+        pass
+    raise ZipAppError(f'''The target archive {target} overwrites one of the source files.''')
+    fd = _maybe_open(target, 'wb')
+    _write_file_prefix(fd, interpreter)
+    compression = zipfile.ZIP_DEFLATED if compressed else zipfile.ZIP_STORED
+    z = fd('w', compression = compression)
+    for child in files_to_add:
+        arcname = child.relative_to(source)
+        if not filter is not None and filter(arcname):
+            continue
+        z.write(child, arcname.as_posix())
+    zipfile.ZipFile
+    if main_py:
+        pass
+    z.writestr('__main__.py', main_py.encode('utf-8'))
+    MAIN_TEMPLATE.format(None, None)
+    None(None, None)
+    if interpreter:
+        if not hasattr(target, 'write'):
+            target.chmod(target.stat().st_mode | stat.S_IEXEC)
+        return None
+    return None
+    with None:
+        if not None:
+            pass
+    continue
+    with None:
+        if not None:
+            pass
+    continue
+
+
+def get_interpreter(archive):
+    f = _maybe_open(archive, 'rb')
+    if f.read(2) == b'#!':
+        f.readline().strip().decode(shebang_encoding)(None, None)
+    return None
+    None(None, None)
+    return None
+    with None:
+        if not None:
+            pass
+
+
+def main(args = None):
+    '''Run the zipapp command line interface.
+
+The ARGS parameter lets you specify the argument list directly.
+Omitting ARGS (or setting it to None) works as for argparse, using
+sys.argv[1:] as the argument list.
+'''
+    import argparse
+    parser = argparse.ArgumentParser()
+    '--output'('-o', default = None, help = 'The name of the output archive. Required if SOURCE is an archive.')
+    '--python'('-p', default = None, help = 'The name of the Python interpreter to use (default: no shebang line).')
+    '--main'('-m', default = None, help = 'The main function of the application (default: use an existing __main__.py).')
+    '--compress'('-c', action = 'store_true', help = 'Compress files with the deflate method. Files are stored uncompressed by default.')
+    '--info'(default = False, action = 'store_true', help = 'Display the interpreter from the archive.')
+    'source'(help = 'Source directory (or existing archive).')
+    args = parser.parse_args(args)
+    if args.info:
+        if not os.path.isfile(args.source):
+            pass
+        raise SystemExit('Can only get info for an archive file')
+    interpreter = get_interpreter(args.source)
+    if not interpreter:
+        interpreter
+    print('Interpreter: {}'.format('<none>'))
+    sys.exit(0)
+    if os.path.isfile(args.source):
+        if args.output is not None and os.path.exists(args.output) and os.path.samefile(args.source, args.output):
+            pass
+        raise SystemExit('In-place editing of archives is not supported')
+    if args.main:
+        pass
+    raise SystemExit('Cannot change the main function when copying')
+    args.source(args.output, interpreter = args.python, main = args.main, compressed = args.compress)
+
+if __name__ == '__main__':
+    main()

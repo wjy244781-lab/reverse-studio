@@ -1,0 +1,2374 @@
+   0            RESUME                   0
+
+  20            SETUP_ANNOTATIONS
+                LOAD_CONST               0 (0)
+                LOAD_CONST               1 (('annotations',))
+                IMPORT_NAME              0 (__future__)
+                IMPORT_FROM              1 (annotations)
+                STORE_NAME               1 (annotations)
+                POP_TOP
+
+  22            LOAD_CONST               0 (0)
+                LOAD_CONST               2 (('contextmanager',))
+                IMPORT_NAME              2 (contextlib)
+                IMPORT_FROM              3 (contextmanager)
+                STORE_NAME               3 (contextmanager)
+                POP_TOP
+
+  23            LOAD_CONST               0 (0)
+                LOAD_CONST               3 (('dataclass', 'field'))
+                IMPORT_NAME              4 (dataclasses)
+                IMPORT_FROM              5 (dataclass)
+                STORE_NAME               5 (dataclass)
+                IMPORT_FROM              6 (field)
+                STORE_NAME               6 (field)
+                POP_TOP
+
+  25            LOAD_CONST               4 (1)
+                LOAD_CONST               5 (('commands', 'input'))
+                IMPORT_NAME              7
+                IMPORT_FROM              8 (commands)
+                STORE_NAME               8 (commands)
+                IMPORT_FROM              9 (input)
+                STORE_NAME               9 (input)
+                POP_TOP
+
+  26            LOAD_CONST               4 (1)
+                LOAD_CONST               6 (('Reader',))
+                IMPORT_NAME             10 (reader)
+                IMPORT_FROM             11 (Reader)
+                STORE_NAME              11 (Reader)
+                POP_TOP
+
+  29            NOP
+
+  33            LOAD_NAME               16 (tuple)
+                PUSH_NULL
+
+  34            LOAD_NAME               17 (range)
+                PUSH_NULL
+                LOAD_CONST               7 (256)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      0 (c)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                24 (to L5)
+                STORE_FAST               0 (c)
+                LOAD_NAME               18 (chr)
+                PUSH_NULL
+                LOAD_FAST                0 (c)
+                CALL                     1
+                LOAD_CONST               8 ('\\')
+                COMPARE_OP             119 (bool(!=))
+        L3:     POP_JUMP_IF_TRUE         2 (to L4)
+                JUMP_BACKWARD           17 (to L2)
+        L4:     LOAD_CONST               9 ('\\%03o')
+                LOAD_FAST                0 (c)
+                BINARY_OP                6 (%)
+                LOAD_CONST              10 ('isearch-end')
+                BUILD_TUPLE              2
+                LIST_APPEND              2
+                JUMP_BACKWARD           26 (to L2)
+        L5:     END_FOR
+                POP_TOP
+        L6:     SWAP                     2
+                STORE_FAST               0 (c)
+
+  35            LOAD_NAME               19 (map)
+                PUSH_NULL
+                LOAD_NAME               18 (chr)
+                LOAD_NAME               17 (range)
+                PUSH_NULL
+                LOAD_CONST              11 (32)
+                LOAD_CONST              12 (127)
+                CALL                     2
+                CALL                     2
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      0 (c)
+                SWAP                     2
+        L7:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L8:     FOR_ITER                14 (to L11)
+                STORE_FAST_LOAD_FAST     0 (c, c)
+                LOAD_CONST               8 ('\\')
+                COMPARE_OP             119 (bool(!=))
+        L9:     POP_JUMP_IF_TRUE         2 (to L10)
+                JUMP_BACKWARD           10 (to L8)
+       L10:     LOAD_FAST                0 (c)
+                LOAD_CONST              13 ('isearch-add-character')
+                BUILD_TUPLE              2
+                LIST_APPEND              2
+                JUMP_BACKWARD           16 (to L8)
+       L11:     END_FOR
+                POP_TOP
+       L12:     SWAP                     2
+                STORE_FAST               0 (c)
+
+  34            BINARY_OP                0 (+)
+
+  38            LOAD_NAME               17 (range)
+                PUSH_NULL
+                LOAD_CONST               7 (256)
+                CALL                     1
+                GET_ITER
+
+  36            LOAD_FAST_AND_CLEAR      0 (c)
+                SWAP                     2
+       L13:     BUILD_LIST               0
+                SWAP                     2
+
+  38            GET_ITER
+       L14:     FOR_ITER                53 (to L19)
+                STORE_FAST               0 (c)
+
+  39            LOAD_NAME               18 (chr)
+                PUSH_NULL
+                LOAD_FAST                0 (c)
+                CALL                     1
+                LOAD_ATTR               41 (isalpha + NULL|self)
+                CALL                     0
+                TO_BOOL
+
+  37   L15:     POP_JUMP_IF_TRUE         2 (to L16)
+                JUMP_BACKWARD           32 (to L14)
+
+  39   L16:     LOAD_NAME               18 (chr)
+                PUSH_NULL
+                LOAD_FAST                0 (c)
+                CALL                     1
+                LOAD_CONST               8 ('\\')
+                COMPARE_OP             119 (bool(!=))
+
+  37   L17:     POP_JUMP_IF_TRUE         2 (to L18)
+                JUMP_BACKWARD           46 (to L14)
+       L18:     LOAD_CONST               9 ('\\%03o')
+                LOAD_FAST                0 (c)
+                BINARY_OP                6 (%)
+                LOAD_CONST              13 ('isearch-add-character')
+                BUILD_TUPLE              2
+                LIST_APPEND              2
+                JUMP_BACKWARD           55 (to L14)
+
+  38   L19:     END_FOR
+                POP_TOP
+
+  36   L20:     SWAP                     2
+                STORE_FAST               0 (c)
+
+  34            BINARY_OP                0 (+)
+
+  41            BUILD_LIST               0
+                LOAD_CONST              14 ((('\\\\', 'self-insert'), ('\\C-r', 'isearch-backwards'), ('\\C-s', 'isearch-forwards'), ('\\C-c', 'isearch-cancel'), ('\\C-g', 'isearch-cancel'), ('\\<backspace>', 'isearch-backspace')))
+                LIST_EXTEND              1
+
+  34            BINARY_OP                0 (+)
+
+  33            CALL                     1
+                STORE_NAME              21 (isearch_keymap)
+                LOAD_CONST              15 ('tuple[tuple[KeySpec, CommandName], ...]')
+                LOAD_NAME               22 (__annotations__)
+                LOAD_CONST              16 ('isearch_keymap')
+                STORE_SUBSCR
+
+  51            LOAD_CONST              17 ('')
+                STORE_NAME              23 (ISEARCH_DIRECTION_NONE)
+
+  52            LOAD_CONST              18 ('r')
+                STORE_NAME              24 (ISEARCH_DIRECTION_BACKWARDS)
+
+  53            LOAD_CONST              19 ('f')
+                STORE_NAME              25 (ISEARCH_DIRECTION_FORWARDS)
+
+  56            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              20 (<code object next_history at 0x000001E6431A9200, file "_pyrepl/historical_reader.py", line 56>)
+                MAKE_FUNCTION
+                LOAD_CONST              21 ('next_history')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              27 (next_history)
+
+  65            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              22 (<code object previous_history at 0x000001E6432648A0, file "_pyrepl/historical_reader.py", line 65>)
+                MAKE_FUNCTION
+                LOAD_CONST              23 ('previous_history')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              28 (previous_history)
+
+  74            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              24 (<code object history_search_backward at 0x000001E643264990, file "_pyrepl/historical_reader.py", line 74>)
+                MAKE_FUNCTION
+                LOAD_CONST              25 ('history_search_backward')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              29 (history_search_backward)
+
+  80            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              26 (<code object history_search_forward at 0x000001E643264C60, file "_pyrepl/historical_reader.py", line 80>)
+                MAKE_FUNCTION
+                LOAD_CONST              27 ('history_search_forward')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              30 (history_search_forward)
+
+  86            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              28 (<code object restore_history at 0x000001E643264D50, file "_pyrepl/historical_reader.py", line 86>)
+                MAKE_FUNCTION
+                LOAD_CONST              29 ('restore_history')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              31 (restore_history)
+
+  96            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              30 (<code object first_history at 0x000001E643264E40, file "_pyrepl/historical_reader.py", line 96>)
+                MAKE_FUNCTION
+                LOAD_CONST              31 ('first_history')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              32 (first_history)
+
+ 101            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              32 (<code object last_history at 0x000001E643264F30, file "_pyrepl/historical_reader.py", line 101>)
+                MAKE_FUNCTION
+                LOAD_CONST              33 ('last_history')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              33 (last_history)
+
+ 106            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              34 (<code object operate_and_get_next at 0x000001E643265020, file "_pyrepl/historical_reader.py", line 106>)
+                MAKE_FUNCTION
+                LOAD_CONST              35 ('operate_and_get_next')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               68 (FinishCommand)
+                CALL                     3
+                STORE_NAME              35 (operate_and_get_next)
+
+ 111            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              36 (<code object yank_arg at 0x000001E643265110, file "_pyrepl/historical_reader.py", line 111>)
+                MAKE_FUNCTION
+                LOAD_CONST              37 ('yank_arg')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              36 (yank_arg)
+
+ 139            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              38 (<code object forward_history_isearch at 0x000001E643265200, file "_pyrepl/historical_reader.py", line 139>)
+                MAKE_FUNCTION
+                LOAD_CONST              39 ('forward_history_isearch')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              37 (forward_history_isearch)
+
+ 149            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              40 (<code object reverse_history_isearch at 0x000001E6432652F0, file "_pyrepl/historical_reader.py", line 149>)
+                MAKE_FUNCTION
+                LOAD_CONST              41 ('reverse_history_isearch')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              38 (reverse_history_isearch)
+
+ 159            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              42 (<code object isearch_cancel at 0x000001E6432654D0, file "_pyrepl/historical_reader.py", line 159>)
+                MAKE_FUNCTION
+                LOAD_CONST              43 ('isearch_cancel')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              39 (isearch_cancel)
+
+ 169            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              44 (<code object isearch_add_character at 0x000001E6432655C0, file "_pyrepl/historical_reader.py", line 169>)
+                MAKE_FUNCTION
+                LOAD_CONST              45 ('isearch_add_character')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              40 (isearch_add_character)
+
+ 180            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              46 (<code object isearch_backspace at 0x000001E6432656B0, file "_pyrepl/historical_reader.py", line 180>)
+                MAKE_FUNCTION
+                LOAD_CONST              47 ('isearch_backspace')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              41 (isearch_backspace)
+
+ 190            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              48 (<code object isearch_forwards at 0x000001E6432657A0, file "_pyrepl/historical_reader.py", line 190>)
+                MAKE_FUNCTION
+                LOAD_CONST              49 ('isearch_forwards')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              42 (isearch_forwards)
+
+ 197            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              50 (<code object isearch_backwards at 0x000001E643265890, file "_pyrepl/historical_reader.py", line 197>)
+                MAKE_FUNCTION
+                LOAD_CONST              51 ('isearch_backwards')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              43 (isearch_backwards)
+
+ 204            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              52 (<code object isearch_end at 0x000001E643265980, file "_pyrepl/historical_reader.py", line 204>)
+                MAKE_FUNCTION
+                LOAD_CONST              53 ('isearch_end')
+                LOAD_NAME                8 (commands)
+                LOAD_ATTR               52 (Command)
+                CALL                     3
+                STORE_NAME              44 (isearch_end)
+
+ 213            LOAD_NAME                5 (dataclass)
+
+ 214            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              54 (<code object HistoricalReader at 0x000001E642F15B00, file "_pyrepl/historical_reader.py", line 213>)
+                MAKE_FUNCTION
+                LOAD_CONST              55 ('HistoricalReader')
+                LOAD_NAME               11 (Reader)
+                CALL                     3
+
+ 213            CALL                     0
+
+ 214            STORE_NAME              45 (HistoricalReader)
+
+ 419            LOAD_CONST              56 (True)
+                STORE_NAME              46 (should_auto_add_history)
+                RETURN_CONST            57 (None)
+
+  --   L21:     SWAP                     2
+                POP_TOP
+
+  34            SWAP                     2
+                STORE_FAST               0 (c)
+                RERAISE                  0
+
+  --   L22:     SWAP                     2
+                POP_TOP
+
+  35            SWAP                     2
+                STORE_FAST               0 (c)
+                RERAISE                  0
+
+  --   L23:     SWAP                     2
+                POP_TOP
+
+  36            SWAP                     2
+                STORE_FAST               0 (c)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L21 [4]
+  L4 to L6 -> L21 [4]
+  L7 to L9 -> L22 [5]
+  L10 to L12 -> L22 [5]
+  L13 to L15 -> L23 [5]
+  L16 to L17 -> L23 [5]
+  L18 to L20 -> L23 [5]
+
+Disassembly of <code object next_history at 0x000001E6431A9200, file "_pyrepl/historical_reader.py", line 56>:
+ 56           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('next_history')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (56)
+              STORE_NAME               3 (__firstlineno__)
+
+ 57           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E64310ED80, file "_pyrepl/historical_reader.py", line 57>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E64310ED80, file "_pyrepl/historical_reader.py", line 57>:
+ 57           RESUME                   0
+
+ 58           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+ 59           LOAD_FAST                1 (r)
+              LOAD_ATTR                2 (historyi)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                6 (history)
+              CALL                     1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+ 60           LOAD_FAST                1 (r)
+              LOAD_ATTR                9 (error + NULL|self)
+              LOAD_CONST               1 ('end of history list')
+              CALL                     1
+              POP_TOP
+
+ 61           RETURN_CONST             0 (None)
+
+ 62   L1:     LOAD_FAST                1 (r)
+              LOAD_ATTR               11 (select_item + NULL|self)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                2 (historyi)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object previous_history at 0x000001E6432648A0, file "_pyrepl/historical_reader.py", line 65>:
+ 65           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('previous_history')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (65)
+              STORE_NAME               3 (__firstlineno__)
+
+ 66           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E64324C8D0, file "_pyrepl/historical_reader.py", line 66>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E64324C8D0, file "_pyrepl/historical_reader.py", line 66>:
+ 66           RESUME                   0
+
+ 67           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+ 68           LOAD_FAST                1 (r)
+              LOAD_ATTR                2 (historyi)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+ 69           LOAD_FAST                1 (r)
+              LOAD_ATTR                5 (error + NULL|self)
+              LOAD_CONST               2 ('start of history list')
+              CALL                     1
+              POP_TOP
+
+ 70           RETURN_CONST             0 (None)
+
+ 71   L1:     LOAD_FAST                1 (r)
+              LOAD_ATTR                7 (select_item + NULL|self)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                2 (historyi)
+              LOAD_CONST               3 (1)
+              BINARY_OP               10 (-)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object history_search_backward at 0x000001E643264990, file "_pyrepl/historical_reader.py", line 74>:
+ 74           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('history_search_backward')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (74)
+              STORE_NAME               3 (__firstlineno__)
+
+ 75           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E6431B0E00, file "_pyrepl/historical_reader.py", line 75>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E6431B0E00, file "_pyrepl/historical_reader.py", line 75>:
+ 75           RESUME                   0
+
+ 76           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+ 77           LOAD_FAST                1 (r)
+              LOAD_ATTR                3 (search_next + NULL|self)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               2 (('forwards',))
+              CALL_KW                  1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object history_search_forward at 0x000001E643264C60, file "_pyrepl/historical_reader.py", line 80>:
+ 80           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('history_search_forward')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (80)
+              STORE_NAME               3 (__firstlineno__)
+
+ 81           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E6431B2230, file "_pyrepl/historical_reader.py", line 81>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E6431B2230, file "_pyrepl/historical_reader.py", line 81>:
+ 81           RESUME                   0
+
+ 82           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+ 83           LOAD_FAST                1 (r)
+              LOAD_ATTR                3 (search_next + NULL|self)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('forwards',))
+              CALL_KW                  1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object restore_history at 0x000001E643264D50, file "_pyrepl/historical_reader.py", line 86>:
+ 86           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('restore_history')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (86)
+              STORE_NAME               3 (__firstlineno__)
+
+ 87           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E642FFA3D0, file "_pyrepl/historical_reader.py", line 87>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E642FFA3D0, file "_pyrepl/historical_reader.py", line 87>:
+ 87           RESUME                   0
+
+ 88           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+ 89           LOAD_FAST                1 (r)
+              LOAD_ATTR                2 (historyi)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                6 (history)
+              CALL                     1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE      117 (to L2)
+
+ 90           LOAD_FAST                1 (r)
+              LOAD_ATTR                9 (get_unicode + NULL|self)
+              CALL                     0
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                6 (history)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                2 (historyi)
+              BINARY_SUBSCR
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       73 (to L1)
+
+ 91           LOAD_GLOBAL             11 (list + NULL)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                6 (history)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                2 (historyi)
+              BINARY_SUBSCR
+              CALL                     1
+              LOAD_FAST                1 (r)
+              STORE_ATTR               6 (buffer)
+
+ 92           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR               12 (buffer)
+              CALL                     1
+              LOAD_FAST                1 (r)
+              STORE_ATTR               7 (pos)
+
+ 93           LOAD_CONST               1 (True)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               8 (dirty)
+              RETURN_CONST             0 (None)
+
+ 90   L1:     RETURN_CONST             0 (None)
+
+ 89   L2:     RETURN_CONST             0 (None)
+
+Disassembly of <code object first_history at 0x000001E643264E40, file "_pyrepl/historical_reader.py", line 96>:
+ 96           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('first_history')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (96)
+              STORE_NAME               3 (__firstlineno__)
+
+ 97           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E6431B2450, file "_pyrepl/historical_reader.py", line 97>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E6431B2450, file "_pyrepl/historical_reader.py", line 97>:
+ 97           RESUME                   0
+
+ 98           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (select_item + NULL|self)
+              LOAD_CONST               1 (0)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object last_history at 0x000001E643264F30, file "_pyrepl/historical_reader.py", line 101>:
+101           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('last_history')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (101)
+              STORE_NAME               3 (__firstlineno__)
+
+102           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E6431835F0, file "_pyrepl/historical_reader.py", line 102>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E6431835F0, file "_pyrepl/historical_reader.py", line 102>:
+102           RESUME                   0
+
+103           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (select_item + NULL|self)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                6 (history)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object operate_and_get_next at 0x000001E643265020, file "_pyrepl/historical_reader.py", line 106>:
+106           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('operate_and_get_next')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (106)
+              STORE_NAME               3 (__firstlineno__)
+
+107           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E643276550, file "_pyrepl/historical_reader.py", line 107>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E643276550, file "_pyrepl/historical_reader.py", line 107>:
+107           RESUME                   0
+
+108           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                2 (historyi)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_ATTR               2 (next_history)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object yank_arg at 0x000001E643265110, file "_pyrepl/historical_reader.py", line 111>:
+111           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('yank_arg')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (111)
+              STORE_NAME               3 (__firstlineno__)
+
+112           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E6430546F0, file "_pyrepl/historical_reader.py", line 112>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E6430546F0, file "_pyrepl/historical_reader.py", line 112>:
+112           RESUME                   0
+
+113           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+114           LOAD_FAST                1 (r)
+              LOAD_ATTR                2 (last_command)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (__class__)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE       22 (to L1)
+
+115           LOAD_FAST                1 (r)
+              COPY                     1
+              LOAD_ATTR                6 (yank_arg_i)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               3 (yank_arg_i)
+              JUMP_FORWARD             7 (to L2)
+
+117   L1:     LOAD_CONST               2 (0)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               3 (yank_arg_i)
+
+118   L2:     LOAD_FAST                1 (r)
+              LOAD_ATTR                8 (historyi)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                6 (yank_arg_i)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       18 (to L3)
+
+119           LOAD_FAST                1 (r)
+              LOAD_ATTR               11 (error + NULL|self)
+              LOAD_CONST               3 ('beginning of history list')
+              CALL                     1
+              POP_TOP
+
+120           RETURN_CONST             0 (None)
+
+121   L3:     LOAD_FAST                1 (r)
+              LOAD_ATTR               13 (get_arg + NULL|self)
+              LOAD_CONST               4 (-1)
+              CALL                     1
+              STORE_FAST               2 (a)
+
+123           LOAD_FAST                1 (r)
+              LOAD_ATTR               15 (get_item + NULL|self)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                8 (historyi)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                6 (yank_arg_i)
+              BINARY_OP               10 (-)
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_ATTR               17 (split + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (words)
+
+124           LOAD_FAST                2 (a)
+              LOAD_GLOBAL             19 (len + NULL)
+              LOAD_FAST                3 (words)
+              CALL                     1
+              UNARY_NEGATIVE
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE        15 (to L4)
+              LOAD_FAST                2 (a)
+              LOAD_GLOBAL             19 (len + NULL)
+              LOAD_FAST                3 (words)
+              CALL                     1
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       18 (to L5)
+
+125   L4:     LOAD_FAST                1 (r)
+              LOAD_ATTR               11 (error + NULL|self)
+              LOAD_CONST               5 ('no such arg')
+              CALL                     1
+              POP_TOP
+
+126           RETURN_CONST             0 (None)
+
+127   L5:     LOAD_FAST_LOAD_FAST     50 (words, a)
+              BINARY_SUBSCR
+              STORE_FAST               4 (w)
+
+128           LOAD_FAST                1 (r)
+              LOAD_ATTR               20 (buffer)
+              STORE_FAST               5 (b)
+
+129           LOAD_FAST                1 (r)
+              LOAD_ATTR                6 (yank_arg_i)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       22 (to L6)
+
+130           LOAD_GLOBAL             19 (len + NULL)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR               22 (yank_arg_yanked)
+              CALL                     1
+              STORE_FAST               6 (o)
+              JUMP_FORWARD             2 (to L7)
+
+132   L6:     LOAD_CONST               2 (0)
+              STORE_FAST               6 (o)
+
+133   L7:     LOAD_GLOBAL             25 (list + NULL)
+              LOAD_FAST                4 (w)
+              CALL                     1
+              LOAD_FAST_LOAD_FAST     81 (b, r)
+              LOAD_ATTR               26 (pos)
+              LOAD_FAST                6 (o)
+              BINARY_OP               10 (-)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR               26 (pos)
+              STORE_SLICE
+
+134           LOAD_FAST_LOAD_FAST     65 (w, r)
+              STORE_ATTR              11 (yank_arg_yanked)
+
+135           LOAD_FAST                1 (r)
+              COPY                     1
+              LOAD_ATTR               26 (pos)
+              LOAD_GLOBAL             19 (len + NULL)
+              LOAD_FAST                4 (w)
+              CALL                     1
+              LOAD_FAST                6 (o)
+              BINARY_OP               10 (-)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR              13 (pos)
+
+136           LOAD_CONST               6 (True)
+              LOAD_FAST                1 (r)
+              STORE_ATTR              14 (dirty)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object forward_history_isearch at 0x000001E643265200, file "_pyrepl/historical_reader.py", line 139>:
+139           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('forward_history_isearch')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (139)
+              STORE_NAME               3 (__firstlineno__)
+
+140           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E643171AC0, file "_pyrepl/historical_reader.py", line 140>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E643171AC0, file "_pyrepl/historical_reader.py", line 140>:
+140           RESUME                   0
+
+141           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+142           LOAD_GLOBAL              2 (ISEARCH_DIRECTION_FORWARDS)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               2 (isearch_direction)
+
+143           LOAD_FAST                1 (r)
+              LOAD_ATTR                6 (historyi)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                8 (pos)
+              BUILD_TUPLE              2
+              LOAD_FAST                1 (r)
+              STORE_ATTR               5 (isearch_start)
+
+144           LOAD_CONST               1 ('')
+              LOAD_FAST                1 (r)
+              STORE_ATTR               6 (isearch_term)
+
+145           LOAD_CONST               2 (True)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               7 (dirty)
+
+146           LOAD_FAST                1 (r)
+              LOAD_ATTR               17 (push_input_trans + NULL|self)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR               18 (isearch_trans)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object reverse_history_isearch at 0x000001E6432652F0, file "_pyrepl/historical_reader.py", line 149>:
+149           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('reverse_history_isearch')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (149)
+              STORE_NAME               3 (__firstlineno__)
+
+150           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E643171DE0, file "_pyrepl/historical_reader.py", line 150>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E643171DE0, file "_pyrepl/historical_reader.py", line 150>:
+150           RESUME                   0
+
+151           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+152           LOAD_GLOBAL              2 (ISEARCH_DIRECTION_BACKWARDS)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               2 (isearch_direction)
+
+153           LOAD_CONST               1 (True)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               3 (dirty)
+
+154           LOAD_CONST               2 ('')
+              LOAD_FAST                1 (r)
+              STORE_ATTR               4 (isearch_term)
+
+155           LOAD_FAST                1 (r)
+              LOAD_ATTR               11 (push_input_trans + NULL|self)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR               12 (isearch_trans)
+              CALL                     1
+              POP_TOP
+
+156           LOAD_FAST                1 (r)
+              LOAD_ATTR               14 (historyi)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR               16 (pos)
+              BUILD_TUPLE              2
+              LOAD_FAST                1 (r)
+              STORE_ATTR               9 (isearch_start)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object isearch_cancel at 0x000001E6432654D0, file "_pyrepl/historical_reader.py", line 159>:
+159           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('isearch_cancel')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (159)
+              STORE_NAME               3 (__firstlineno__)
+
+160           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E64323D610, file "_pyrepl/historical_reader.py", line 160>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E64323D610, file "_pyrepl/historical_reader.py", line 160>:
+160           RESUME                   0
+
+161           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+162           LOAD_GLOBAL              2 (ISEARCH_DIRECTION_NONE)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               2 (isearch_direction)
+
+163           LOAD_FAST                1 (r)
+              LOAD_ATTR                7 (pop_input_trans + NULL|self)
+              CALL                     0
+              POP_TOP
+
+164           LOAD_FAST                1 (r)
+              LOAD_ATTR                9 (select_item + NULL|self)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR               10 (isearch_start)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              CALL                     1
+              POP_TOP
+
+165           LOAD_FAST                1 (r)
+              LOAD_ATTR               10 (isearch_start)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              LOAD_FAST                1 (r)
+              STORE_ATTR               6 (pos)
+
+166           LOAD_CONST               3 (True)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               7 (dirty)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object isearch_add_character at 0x000001E6432655C0, file "_pyrepl/historical_reader.py", line 169>:
+169           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('isearch_add_character')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (169)
+              STORE_NAME               3 (__firstlineno__)
+
+170           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E6431891A0, file "_pyrepl/historical_reader.py", line 170>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E6431891A0, file "_pyrepl/historical_reader.py", line 170>:
+170           RESUME                   0
+
+171           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+172           LOAD_FAST                1 (r)
+              LOAD_ATTR                2 (buffer)
+              STORE_FAST               2 (b)
+
+173           LOAD_FAST                1 (r)
+              COPY                     1
+              LOAD_ATTR                4 (isearch_term)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (event)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               2 (isearch_term)
+
+174           LOAD_CONST               2 (True)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               4 (dirty)
+
+175           LOAD_FAST                1 (r)
+              LOAD_ATTR               10 (pos)
+              LOAD_GLOBAL             13 (len + NULL)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                4 (isearch_term)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_CONST               3 (1)
+              BINARY_OP               10 (-)
+              STORE_FAST               3 (p)
+
+176           LOAD_FAST_LOAD_FAST     35 (b, p)
+              LOAD_FAST                3 (p)
+              LOAD_CONST               3 (1)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                4 (isearch_term)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              BUILD_LIST               1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+177           LOAD_FAST                1 (r)
+              LOAD_ATTR               15 (isearch_next + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+176   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object isearch_backspace at 0x000001E6432656B0, file "_pyrepl/historical_reader.py", line 180>:
+180           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('isearch_backspace')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (180)
+              STORE_NAME               3 (__firstlineno__)
+
+181           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E64324CBB0, file "_pyrepl/historical_reader.py", line 181>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E64324CBB0, file "_pyrepl/historical_reader.py", line 181>:
+181           RESUME                   0
+
+182           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+183           LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (r)
+              LOAD_ATTR                4 (isearch_term)
+              CALL                     1
+              LOAD_CONST               1 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       28 (to L1)
+
+184           LOAD_FAST                1 (r)
+              LOAD_ATTR                4 (isearch_term)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               2 (-1)
+              BINARY_SLICE
+              LOAD_FAST                1 (r)
+              STORE_ATTR               2 (isearch_term)
+
+185           LOAD_CONST               3 (True)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               3 (dirty)
+              RETURN_CONST             0 (None)
+
+187   L1:     LOAD_FAST                1 (r)
+              LOAD_ATTR                9 (error + NULL|self)
+              LOAD_CONST               4 ('nothing to rubout')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object isearch_forwards at 0x000001E6432657A0, file "_pyrepl/historical_reader.py", line 190>:
+190           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('isearch_forwards')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (190)
+              STORE_NAME               3 (__firstlineno__)
+
+191           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E643276670, file "_pyrepl/historical_reader.py", line 191>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E643276670, file "_pyrepl/historical_reader.py", line 191>:
+191           RESUME                   0
+
+192           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+193           LOAD_GLOBAL              2 (ISEARCH_DIRECTION_FORWARDS)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               2 (isearch_direction)
+
+194           LOAD_FAST                1 (r)
+              LOAD_ATTR                7 (isearch_next + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object isearch_backwards at 0x000001E643265890, file "_pyrepl/historical_reader.py", line 197>:
+197           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('isearch_backwards')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (197)
+              STORE_NAME               3 (__firstlineno__)
+
+198           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E643276790, file "_pyrepl/historical_reader.py", line 198>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E643276790, file "_pyrepl/historical_reader.py", line 198>:
+198           RESUME                   0
+
+199           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+200           LOAD_GLOBAL              2 (ISEARCH_DIRECTION_BACKWARDS)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               2 (isearch_direction)
+
+201           LOAD_FAST                1 (r)
+              LOAD_ATTR                7 (isearch_next + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object isearch_end at 0x000001E643265980, file "_pyrepl/historical_reader.py", line 204>:
+204           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('isearch_end')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (204)
+              STORE_NAME               3 (__firstlineno__)
+
+205           LOAD_CONST               5 (('return', 'None'))
+              LOAD_CONST               2 (<code object do at 0x000001E64320CB30, file "_pyrepl/historical_reader.py", line 205>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (do)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object do at 0x000001E64320CB30, file "_pyrepl/historical_reader.py", line 205>:
+205           RESUME                   0
+
+206           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              STORE_FAST               1 (r)
+
+207           LOAD_GLOBAL              2 (ISEARCH_DIRECTION_NONE)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               2 (isearch_direction)
+
+208           LOAD_FAST                1 (r)
+              LOAD_ATTR                6 (console)
+              LOAD_ATTR                9 (forgetinput + NULL|self)
+              CALL                     0
+              POP_TOP
+
+209           LOAD_FAST                1 (r)
+              LOAD_ATTR               11 (pop_input_trans + NULL|self)
+              CALL                     0
+              POP_TOP
+
+210           LOAD_CONST               1 (True)
+              LOAD_FAST                1 (r)
+              STORE_ATTR               6 (dirty)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object HistoricalReader at 0x000001E642F15B00, file "_pyrepl/historical_reader.py", line 213>:
+  --           MAKE_CELL                0 (__class__)
+
+ 213           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('HistoricalReader')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (213)
+               STORE_NAME               3 (__firstlineno__)
+               SETUP_ANNOTATIONS
+
+ 215           LOAD_CONST               2 ('Adds history support (with incremental history searching) to the\nReader class.\n')
+               STORE_NAME               4 (__doc__)
+
+ 219           LOAD_NAME                5 (field)
+               PUSH_NULL
+               LOAD_NAME                6 (list)
+               LOAD_CONST               3 (('default_factory',))
+               CALL_KW                  1
+               STORE_NAME               7 (history)
+               LOAD_CONST               4 ('list[str]')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST               5 ('history')
+               STORE_SUBSCR
+
+ 220           LOAD_CONST               6 (0)
+               STORE_NAME               9 (historyi)
+               LOAD_CONST               7 ('int')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST               8 ('historyi')
+               STORE_SUBSCR
+
+ 221           LOAD_CONST               9 (None)
+               STORE_NAME              10 (next_history)
+               LOAD_CONST              10 ('int | None')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST              11 ('next_history')
+               STORE_SUBSCR
+
+ 222           LOAD_NAME                5 (field)
+               PUSH_NULL
+               LOAD_NAME               11 (dict)
+               LOAD_CONST               3 (('default_factory',))
+               CALL_KW                  1
+               STORE_NAME              12 (transient_history)
+               LOAD_CONST              12 ('dict[int, str]')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST              13 ('transient_history')
+               STORE_SUBSCR
+
+ 223           LOAD_CONST              14 ('')
+               STORE_NAME              13 (isearch_term)
+               LOAD_CONST              15 ('str')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST              16 ('isearch_term')
+               STORE_SUBSCR
+
+ 224           LOAD_NAME               14 (ISEARCH_DIRECTION_NONE)
+               STORE_NAME              15 (isearch_direction)
+               LOAD_CONST              15 ('str')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST              17 ('isearch_direction')
+               STORE_SUBSCR
+
+ 225           LOAD_NAME                5 (field)
+               PUSH_NULL
+               LOAD_CONST              18 (False)
+               LOAD_CONST              19 (('init',))
+               CALL_KW                  1
+               STORE_NAME              16 (isearch_start)
+               LOAD_CONST              20 ('tuple[int, int]')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST              21 ('isearch_start')
+               STORE_SUBSCR
+
+ 226           LOAD_NAME                5 (field)
+               PUSH_NULL
+               LOAD_CONST              18 (False)
+               LOAD_CONST              19 (('init',))
+               CALL_KW                  1
+               STORE_NAME              17 (isearch_trans)
+               LOAD_CONST              22 ('input.KeymapTranslator')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST              23 ('isearch_trans')
+               STORE_SUBSCR
+
+ 227           LOAD_CONST               6 (0)
+               STORE_NAME              18 (yank_arg_i)
+               LOAD_CONST               7 ('int')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST              24 ('yank_arg_i')
+               STORE_SUBSCR
+
+ 228           LOAD_CONST              14 ('')
+               STORE_NAME              19 (yank_arg_yanked)
+               LOAD_CONST              15 ('str')
+               LOAD_NAME                8 (__annotations__)
+               LOAD_CONST              25 ('yank_arg_yanked')
+               STORE_SUBSCR
+
+ 230           LOAD_CONST              38 (('return', 'None'))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST              26 (<code object __post_init__ at 0x000001E64307DF50, file "_pyrepl/historical_reader.py", line 230>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              20 (__post_init__)
+
+ 259           LOAD_CONST              39 (('return', 'tuple[tuple[KeySpec, CommandName], ...]'))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST              27 (<code object collect_keymap at 0x000001E643265A70, file "_pyrepl/historical_reader.py", line 259>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              21 (collect_keymap)
+
+ 274           LOAD_CONST              40 (('i', 'int', 'return', 'None'))
+               LOAD_CONST              28 (<code object select_item at 0x000001E643314FC0, file "_pyrepl/historical_reader.py", line 274>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              22 (select_item)
+
+ 285           LOAD_CONST              41 (('i', 'int', 'return', 'str'))
+               LOAD_CONST              29 (<code object get_item at 0x000001E6431235D0, file "_pyrepl/historical_reader.py", line 285>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              23 (get_item)
+
+ 291           LOAD_NAME               24 (contextmanager)
+
+ 292           LOAD_CONST              42 (('return', 'SimpleContextManager'))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST              30 (<code object suspend at 0x000001E64323F0A0, file "_pyrepl/historical_reader.py", line 291>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+
+ 291           CALL                     0
+
+ 292           STORE_NAME              25 (suspend)
+
+ 296           LOAD_NAME               24 (contextmanager)
+
+ 297           LOAD_CONST              42 (('return', 'SimpleContextManager'))
+               LOAD_CONST              31 (<code object suspend_history at 0x000001E64320D8F0, file "_pyrepl/historical_reader.py", line 296>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+
+ 296           CALL                     0
+
+ 297           STORE_NAME              26 (suspend_history)
+
+ 305           LOAD_CONST              38 (('return', 'None'))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST              32 (<code object prepare at 0x000001E6432B5820, file "_pyrepl/historical_reader.py", line 305>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              27 (prepare)
+
+ 321           LOAD_CONST              43 (('lineno', 'int', 'cursor_on_line', 'bool', 'return', 'str'))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST              33 (<code object get_prompt at 0x000001E643210930, file "_pyrepl/historical_reader.py", line 321>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              28 (get_prompt)
+
+ 328           LOAD_CONST              44 (('forwards', 'bool', 'return', 'None'))
+               LOAD_CONST              34 (<code object search_next at 0x000001E6432CE5E0, file "_pyrepl/historical_reader.py", line 328>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              29 (search_next)
+
+ 381           LOAD_CONST              38 (('return', 'None'))
+               LOAD_CONST              35 (<code object isearch_next at 0x000001E6432CEA10, file "_pyrepl/historical_reader.py", line 381>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              30 (isearch_next)
+
+ 409           LOAD_CONST              38 (('return', 'None'))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST              36 (<code object finish at 0x000001E6432B5140, file "_pyrepl/historical_reader.py", line 409>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              31 (finish)
+               LOAD_CONST              37 (('buffer', 'dirty', 'historyi', 'isearch_start', 'isearch_trans', 'next_history', 'pos', 'transient_history'))
+               STORE_NAME              32 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              33 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __post_init__ at 0x000001E64307DF50, file "_pyrepl/historical_reader.py", line 230>:
+  --           COPY_FREE_VARS           1
+
+ 230           RESUME                   0
+
+ 231           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               2 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          5 (__post_init__ + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 233           LOAD_GLOBAL              4 (next_history)
+
+ 234           LOAD_GLOBAL              6 (previous_history)
+
+ 235           LOAD_GLOBAL              8 (restore_history)
+
+ 236           LOAD_GLOBAL             10 (first_history)
+
+ 237           LOAD_GLOBAL             12 (last_history)
+
+ 238           LOAD_GLOBAL             14 (yank_arg)
+
+ 239           LOAD_GLOBAL             16 (forward_history_isearch)
+
+ 240           LOAD_GLOBAL             18 (reverse_history_isearch)
+
+ 241           LOAD_GLOBAL             20 (isearch_end)
+
+ 242           LOAD_GLOBAL             22 (isearch_add_character)
+
+ 243           LOAD_GLOBAL             24 (isearch_cancel)
+
+ 244           LOAD_GLOBAL             22 (isearch_add_character)
+
+ 245           LOAD_GLOBAL             26 (isearch_backspace)
+
+ 246           LOAD_GLOBAL             28 (isearch_forwards)
+
+ 247           LOAD_GLOBAL             30 (isearch_backwards)
+
+ 248           LOAD_GLOBAL             32 (operate_and_get_next)
+
+ 249           LOAD_GLOBAL             34 (history_search_backward)
+
+ 250           LOAD_GLOBAL             36 (history_search_forward)
+
+ 232           BUILD_TUPLE             18
+               GET_ITER
+       L1:     FOR_ITER                67 (to L2)
+               STORE_FAST               1 (c)
+
+ 252           LOAD_FAST_LOAD_FAST     16 (c, self)
+               LOAD_ATTR               38 (commands)
+               LOAD_FAST                1 (c)
+               LOAD_ATTR               40 (__name__)
+               STORE_SUBSCR
+
+ 253           LOAD_FAST_LOAD_FAST     16 (c, self)
+               LOAD_ATTR               38 (commands)
+               LOAD_FAST                1 (c)
+               LOAD_ATTR               40 (__name__)
+               LOAD_ATTR               43 (replace + NULL|self)
+               LOAD_CONST               1 ('_')
+               LOAD_CONST               2 ('-')
+               CALL                     2
+               STORE_SUBSCR
+               JUMP_BACKWARD           69 (to L1)
+
+ 232   L2:     END_FOR
+               POP_TOP
+
+ 254           LOAD_FAST                0 (self)
+               LOAD_ATTR               44 (historyi)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               46 (pos)
+               BUILD_TUPLE              2
+               LOAD_FAST                0 (self)
+               STORE_ATTR              24 (isearch_start)
+
+ 255           LOAD_GLOBAL             50 (input)
+               LOAD_ATTR               52 (KeymapTranslator)
+               PUSH_NULL
+
+ 256           LOAD_GLOBAL             54 (isearch_keymap)
+               LOAD_GLOBAL             20 (isearch_end)
+               LOAD_GLOBAL             22 (isearch_add_character)
+
+ 255           LOAD_CONST               3 (('invalid_cls', 'character_cls'))
+               CALL_KW                  3
+               LOAD_FAST                0 (self)
+               STORE_ATTR              28 (isearch_trans)
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object collect_keymap at 0x000001E643265A70, file "_pyrepl/historical_reader.py", line 259>:
+  --           COPY_FREE_VARS           1
+
+ 259           RESUME                   0
+
+ 260           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               1 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          5 (collect_keymap + NULL|self)
+               CALL                     0
+               LOAD_CONST               1 ((('\\C-n', 'next-history'), ('\\C-p', 'previous-history'), ('\\C-o', 'operate-and-get-next'), ('\\C-r', 'reverse-history-isearch'), ('\\C-s', 'forward-history-isearch'), ('\\M-r', 'restore-history'), ('\\M-.', 'yank-arg'), ('\\<page down>', 'history-search-forward'), ('\\x1b[6~', 'history-search-forward'), ('\\<page up>', 'history-search-backward'), ('\\x1b[5~', 'history-search-backward')))
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+Disassembly of <code object select_item at 0x000001E643314FC0, file "_pyrepl/historical_reader.py", line 274>:
+274           RESUME                   0
+
+275           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_unicode + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (transient_history)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (historyi)
+              STORE_SUBSCR
+
+276           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (transient_history)
+              LOAD_ATTR                7 (get + NULL|self)
+              LOAD_FAST                1 (i)
+              CALL                     1
+              STORE_FAST               2 (buf)
+
+277           LOAD_FAST                2 (buf)
+              POP_JUMP_IF_NOT_NONE    29 (to L1)
+
+278           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (history)
+              LOAD_FAST                1 (i)
+              BINARY_SUBSCR
+              LOAD_ATTR               11 (rstrip + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (buf)
+
+279   L1:     LOAD_GLOBAL             13 (list + NULL)
+              LOAD_FAST                2 (buf)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (buffer)
+
+280           LOAD_FAST_LOAD_FAST     16 (i, self)
+              STORE_ATTR               2 (historyi)
+
+281           LOAD_GLOBAL             17 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (buffer)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               9 (pos)
+
+282           LOAD_CONST               1 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              10 (dirty)
+
+283           LOAD_CONST               1 (True)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (last_refresh_cache)
+              STORE_ATTR              12 (invalidated)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object get_item at 0x000001E6431235D0, file "_pyrepl/historical_reader.py", line 285>:
+285           RESUME                   0
+
+286           LOAD_FAST                1 (i)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (history)
+              CALL                     1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       40 (to L1)
+
+287           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (transient_history)
+              LOAD_ATTR                7 (get + NULL|self)
+              LOAD_FAST_LOAD_FAST     16 (i, self)
+              LOAD_ATTR                2 (history)
+              LOAD_FAST                1 (i)
+              BINARY_SUBSCR
+              CALL                     2
+              RETURN_VALUE
+
+289   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (transient_history)
+              LOAD_ATTR                7 (get + NULL|self)
+              LOAD_FAST_LOAD_FAST     16 (i, self)
+              LOAD_ATTR                9 (get_unicode + NULL|self)
+              CALL                     0
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object suspend at 0x000001E64323F0A0, file "_pyrepl/historical_reader.py", line 291>:
+  --            COPY_FREE_VARS           1
+
+ 291            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 293            LOAD_GLOBAL              0 (super)
+                LOAD_DEREF               1 (__class__)
+                LOAD_FAST                0 (self)
+                LOAD_SUPER_ATTR          5 (suspend + NULL|self)
+                CALL                     0
+                BEFORE_WITH
+        L2:     POP_TOP
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                5 (suspend_history + NULL|self)
+                CALL                     0
+                BEFORE_WITH
+        L3:     POP_TOP
+
+ 294            LOAD_CONST               0 (None)
+                YIELD_VALUE              0
+                RESUME                   1
+                POP_TOP
+
+ 293    L4:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+        L5:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             0 (None)
+        L6:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L7)
+                RERAISE                  2
+        L7:     POP_TOP
+        L8:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 23 (to L5)
+
+  --    L9:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 293   L10:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L11)
+                RERAISE                  2
+       L11:     POP_TOP
+       L12:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L14:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L14 [0] lasti
+  L2 to L3 -> L10 [1] lasti
+  L3 to L4 -> L6 [2] lasti
+  L4 to L5 -> L10 [1] lasti
+  L5 to L6 -> L14 [0] lasti
+  L6 to L8 -> L9 [4] lasti
+  L8 to L10 -> L10 [1] lasti
+  L10 to L12 -> L13 [3] lasti
+  L12 to L14 -> L14 [0] lasti
+
+Disassembly of <code object suspend_history at 0x000001E64320D8F0, file "_pyrepl/historical_reader.py", line 296>:
+ 296           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 298   L2:     NOP
+
+ 299   L3:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (history)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               STORE_FAST               1 (old_history)
+
+ 300           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (history)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               BUILD_SLICE              2
+               DELETE_SUBSCR
+
+ 301           LOAD_CONST               0 (None)
+               YIELD_VALUE              0
+               RESUME                   1
+               POP_TOP
+
+ 303   L4:     LOAD_FAST_LOAD_FAST     16 (old_history, self)
+               LOAD_ATTR                0 (history)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               STORE_SLICE
+               RETURN_CONST             0 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+ 303           LOAD_FAST_CHECK          1 (old_history)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (history)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               STORE_SLICE
+               RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+       L7:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0] lasti
+  L3 to L4 -> L5 [0]
+  L4 to L5 -> L7 [0] lasti
+  L5 to L6 -> L6 [1] lasti
+  L6 to L7 -> L7 [0] lasti
+
+Disassembly of <code object prepare at 0x000001E6432B5820, file "_pyrepl/historical_reader.py", line 305>:
+  --           COPY_FREE_VARS           1
+
+ 305           RESUME                   0
+
+ 306           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               1 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          5 (prepare + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 307           NOP
+
+ 308   L1:     BUILD_MAP                0
+               LOAD_FAST                0 (self)
+               STORE_ATTR               2 (transient_history)
+
+ 309           LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (next_history)
+               POP_JUMP_IF_NONE       160 (to L2)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (next_history)
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (history)
+               CALL                     1
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE      125 (to L2)
+
+ 310           LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (next_history)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               6 (historyi)
+
+ 311           LOAD_GLOBAL             15 (list + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (history)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (next_history)
+               BINARY_SUBSCR
+               CALL                     1
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               16 (buffer)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               STORE_SLICE
+
+ 312           LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               16 (buffer)
+               CALL                     1
+               LOAD_FAST                0 (self)
+               STORE_ATTR               9 (pos)
+
+ 313           LOAD_CONST               1 ('')
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (transient_history)
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (history)
+               CALL                     1
+               STORE_SUBSCR
+               JUMP_FORWARD            26 (to L3)
+
+ 315   L2:     LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (history)
+               CALL                     1
+               LOAD_FAST                0 (self)
+               STORE_ATTR               6 (historyi)
+
+ 316   L3:     LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               3 (next_history)
+       L4:     RETURN_CONST             0 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+ 317           POP_TOP
+
+ 318           LOAD_FAST                0 (self)
+               LOAD_ATTR               21 (restore + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 319           RAISE_VARARGS            0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L5 [0]
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object get_prompt at 0x000001E643210930, file "_pyrepl/historical_reader.py", line 321>:
+  --           COPY_FREE_VARS           1
+
+ 321           RESUME                   0
+
+ 322           LOAD_FAST                2 (cursor_on_line)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       63 (to L1)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (isearch_direction)
+               LOAD_GLOBAL              2 (ISEARCH_DIRECTION_NONE)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       43 (to L1)
+
+ 323           LOAD_CONST               1 ('rf')
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (isearch_direction)
+               LOAD_GLOBAL              4 (ISEARCH_DIRECTION_FORWARDS)
+               COMPARE_OP              72 (==)
+               BINARY_SUBSCR
+               STORE_FAST               3 (d)
+               LOAD_CONST               2 ('(')
+
+ 324           LOAD_FAST                3 (d)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('-search `')
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (isearch_term)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 ("') ")
+               BUILD_STRING             5
+               RETURN_VALUE
+
+ 326   L1:     LOAD_GLOBAL              8 (super)
+               LOAD_DEREF               4 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         21 (get_prompt + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (lineno, cursor_on_line)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object search_next at 0x000001E6432CE5E0, file "_pyrepl/historical_reader.py", line 328>:
+328            RESUME                   0
+
+334            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (pos)
+               STORE_FAST               2 (pos)
+
+335            LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (get_unicode + NULL|self)
+               CALL                     0
+               STORE_FAST               3 (s)
+
+336            LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (historyi)
+               STORE_FAST               4 (history_index)
+
+339            LOAD_FAST                3 (s)
+               LOAD_ATTR                7 (rfind + NULL|self)
+               LOAD_CONST               1 ('\n')
+               LOAD_CONST               2 (0)
+               LOAD_FAST                2 (pos)
+               CALL                     3
+               STORE_FAST               5 (nl_index)
+
+340            LOAD_FAST_LOAD_FAST     53 (s, nl_index)
+               LOAD_CONST               3 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                2 (pos)
+               BINARY_SLICE
+               STORE_FAST               6 (prefix)
+
+341            LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST                6 (prefix)
+               CALL                     1
+               STORE_FAST               2 (pos)
+
+343            LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST                6 (prefix)
+               CALL                     1
+               STORE_FAST               7 (match_prefix)
+
+344            LOAD_CONST               2 (0)
+               STORE_FAST               8 (len_item)
+
+345            LOAD_FAST                4 (history_index)
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (history)
+               CALL                     1
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       26 (to L1)
+
+346            LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               13 (get_item + NULL|self)
+               LOAD_FAST                4 (history_index)
+               CALL                     1
+               CALL                     1
+               STORE_FAST               8 (len_item)
+
+347    L1:     LOAD_FAST                8 (len_item)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        8 (to L2)
+               LOAD_FAST_LOAD_FAST     40 (pos, len_item)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L2)
+
+348            LOAD_CONST               4 (False)
+               STORE_FAST               7 (match_prefix)
+               JUMP_FORWARD             9 (to L3)
+
+349    L2:     LOAD_FAST                2 (pos)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L3)
+
+350            LOAD_CONST               4 (False)
+               STORE_FAST               7 (match_prefix)
+
+352    L3:     NOP
+
+353    L4:     LOAD_FAST                1 (forwards)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       28 (to L5)
+
+354            LOAD_FAST                4 (history_index)
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (history)
+               CALL                     1
+               LOAD_CONST               3 (1)
+               BINARY_OP               10 (-)
+               COMPARE_OP             172 (>=)
+               STORE_FAST               9 (out_of_bounds)
+               JUMP_FORWARD             5 (to L6)
+
+356    L5:     LOAD_FAST                4 (history_index)
+               LOAD_CONST               2 (0)
+               COMPARE_OP              72 (==)
+               STORE_FAST               9 (out_of_bounds)
+
+357    L6:     LOAD_FAST                9 (out_of_bounds)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       54 (to L8)
+
+358            LOAD_FAST                1 (forwards)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       29 (to L7)
+               LOAD_FAST                7 (match_prefix)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        22 (to L7)
+
+359            LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (pos)
+
+360            BUILD_LIST               0
+               LOAD_FAST                0 (self)
+               STORE_ATTR               7 (buffer)
+
+361            LOAD_CONST               5 (True)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               8 (dirty)
+
+364            RETURN_CONST             7 (None)
+
+363    L7:     LOAD_FAST                0 (self)
+               LOAD_ATTR               19 (error + NULL|self)
+               LOAD_CONST               6 ('not found')
+               CALL                     1
+               POP_TOP
+
+364            RETURN_CONST             7 (None)
+
+366    L8:     LOAD_FAST_LOAD_FAST     65 (history_index, forwards)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L9)
+               LOAD_CONST               3 (1)
+               JUMP_FORWARD             1 (to L10)
+       L9:     LOAD_CONST               8 (-1)
+      L10:     BINARY_OP               13 (+=)
+               STORE_FAST               4 (history_index)
+
+367            LOAD_FAST                0 (self)
+               LOAD_ATTR               13 (get_item + NULL|self)
+               LOAD_FAST                4 (history_index)
+               CALL                     1
+               STORE_FAST               3 (s)
+
+369            LOAD_FAST                7 (match_prefix)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        18 (to L11)
+
+370            LOAD_FAST                0 (self)
+               LOAD_ATTR               21 (select_item + NULL|self)
+               LOAD_FAST                4 (history_index)
+               CALL                     1
+               POP_TOP
+
+371            RETURN_CONST             7 (None)
+
+373   L11:     LOAD_CONST               2 (0)
+               STORE_FAST              10 (len_acc)
+
+374            LOAD_GLOBAL             23 (enumerate + NULL)
+               LOAD_FAST                3 (s)
+               LOAD_ATTR               25 (splitlines + NULL|self)
+               LOAD_CONST               5 (True)
+               LOAD_CONST               9 (('keepends',))
+               CALL_KW                  1
+               CALL                     1
+               GET_ITER
+      L12:     FOR_ITER                69 (to L14)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  188 (i, line)
+
+375            LOAD_FAST               12 (line)
+               LOAD_ATTR               27 (startswith + NULL|self)
+               LOAD_FAST                6 (prefix)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       28 (to L13)
+
+376            LOAD_FAST                0 (self)
+               LOAD_ATTR               21 (select_item + NULL|self)
+               LOAD_FAST                4 (history_index)
+               CALL                     1
+               POP_TOP
+
+377            LOAD_FAST_LOAD_FAST     42 (pos, len_acc)
+               BINARY_OP                0 (+)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (pos)
+
+378            POP_TOP
+               RETURN_CONST             7 (None)
+
+379   L13:     LOAD_FAST               10 (len_acc)
+               LOAD_GLOBAL              9 (len + NULL)
+               LOAD_FAST               12 (line)
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST              10 (len_acc)
+               JUMP_BACKWARD           71 (to L12)
+
+374   L14:     END_FOR
+               POP_TOP
+
+352            EXTENDED_ARG             1
+               JUMP_BACKWARD          258 (to L4)
+
+Disassembly of <code object isearch_next at 0x000001E6432CEA10, file "_pyrepl/historical_reader.py", line 381>:
+381           RESUME                   0
+
+382           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (isearch_term)
+              STORE_FAST               1 (st)
+
+383           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (pos)
+              STORE_FAST               2 (p)
+
+384           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (historyi)
+              STORE_FAST               3 (i)
+
+385           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (get_unicode + NULL|self)
+              CALL                     0
+              STORE_FAST               4 (s)
+
+386           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (isearch_direction)
+              LOAD_GLOBAL             10 (ISEARCH_DIRECTION_FORWARDS)
+              COMPARE_OP              72 (==)
+              STORE_FAST               5 (forwards)
+
+387           NOP
+
+388   L1:     LOAD_FAST                5 (forwards)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       21 (to L2)
+
+389           LOAD_FAST                4 (s)
+              LOAD_ATTR               13 (find + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (st, p)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               2 (p)
+              JUMP_FORWARD            34 (to L3)
+
+391   L2:     LOAD_FAST                4 (s)
+              LOAD_ATTR               15 (rfind + NULL|self)
+              LOAD_FAST                1 (st)
+              LOAD_CONST               2 (0)
+              LOAD_FAST                2 (p)
+              LOAD_GLOBAL             17 (len + NULL)
+              LOAD_FAST                1 (st)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              CALL                     3
+              STORE_FAST               2 (p)
+
+392   L3:     LOAD_FAST                2 (p)
+              LOAD_CONST               3 (-1)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       24 (to L4)
+
+393           LOAD_FAST                0 (self)
+              LOAD_ATTR               19 (select_item + NULL|self)
+              LOAD_FAST                3 (i)
+              CALL                     1
+              POP_TOP
+
+394           LOAD_FAST_LOAD_FAST     32 (p, self)
+              STORE_ATTR               1 (pos)
+
+395           RETURN_CONST             0 (None)
+
+396   L4:     LOAD_FAST                5 (forwards)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       28 (to L5)
+              LOAD_FAST                3 (i)
+              LOAD_GLOBAL             17 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (history)
+              CALL                     1
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE        13 (to L6)
+      L5:     LOAD_FAST                5 (forwards)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        24 (to L7)
+              LOAD_FAST                3 (i)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L7)
+
+397   L6:     LOAD_FAST                0 (self)
+              LOAD_ATTR               23 (error + NULL|self)
+              LOAD_CONST               4 ('not found')
+              CALL                     1
+              POP_TOP
+
+398           RETURN_CONST             0 (None)
+
+400   L7:     LOAD_FAST                5 (forwards)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L8)
+
+401           LOAD_FAST                3 (i)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               3 (i)
+
+402           LOAD_FAST                0 (self)
+              LOAD_ATTR               25 (get_item + NULL|self)
+              LOAD_FAST                3 (i)
+              CALL                     1
+              STORE_FAST               4 (s)
+
+403           LOAD_CONST               3 (-1)
+              STORE_FAST               2 (p)
+              JUMP_FORWARD            33 (to L9)
+
+405   L8:     LOAD_FAST                3 (i)
+              LOAD_CONST               1 (1)
+              BINARY_OP               23 (-=)
+              STORE_FAST               3 (i)
+
+406           LOAD_FAST                0 (self)
+              LOAD_ATTR               25 (get_item + NULL|self)
+              LOAD_FAST                3 (i)
+              CALL                     1
+              STORE_FAST               4 (s)
+
+407           LOAD_GLOBAL             17 (len + NULL)
+              LOAD_FAST                4 (s)
+              CALL                     1
+              STORE_FAST               2 (p)
+
+387   L9:     JUMP_BACKWARD          225 (to L1)
+
+Disassembly of <code object finish at 0x000001E6432B5140, file "_pyrepl/historical_reader.py", line 409>:
+  --           COPY_FREE_VARS           1
+
+ 409           RESUME                   0
+
+ 410           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               4 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          5 (finish + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 411           LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (get_unicode + NULL|self)
+               CALL                     0
+               STORE_FAST               1 (ret)
+
+ 412           LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (transient_history)
+               LOAD_ATTR                9 (items + NULL|self)
+               CALL                     0
+               GET_ITER
+       L1:     FOR_ITER                63 (to L4)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (i, t)
+
+ 413           LOAD_FAST                2 (i)
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (history)
+               CALL                     1
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE         2 (to L2)
+               JUMP_BACKWARD           32 (to L1)
+       L2:     LOAD_FAST_LOAD_FAST     32 (i, self)
+               LOAD_ATTR               14 (historyi)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_TRUE         2 (to L3)
+               JUMP_BACKWARD           49 (to L1)
+
+ 414   L3:     LOAD_FAST_LOAD_FAST     48 (t, self)
+               LOAD_ATTR               12 (history)
+               LOAD_FAST                2 (i)
+               STORE_SUBSCR
+               JUMP_BACKWARD           65 (to L1)
+
+ 412   L4:     END_FOR
+               POP_TOP
+
+ 415           LOAD_FAST                1 (ret)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       40 (to L6)
+               LOAD_GLOBAL             16 (should_auto_add_history)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       28 (to L5)
+
+ 416           LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (history)
+               LOAD_ATTR               19 (append + NULL|self)
+               LOAD_FAST                1 (ret)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+ 415   L5:     RETURN_CONST             0 (None)
+       L6:     RETURN_CONST             0 (None)

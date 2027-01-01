@@ -1,0 +1,1434 @@
+  0           RESUME                   0
+
+  3           LOAD_CONST               0 ('The Tab Nanny despises ambiguous indentation.  She knows no mercy.\n\ntabnanny -- Detection of ambiguous indentation\n\nFor the time being this module is intended to be called as a script.\nHowever it is possible to import it into an IDE and use the function\ncheck() described below.\n\nWarning: The API provided by this module is likely to change in future\nreleases; such changes may not be backward compatible.\n')
+              STORE_NAME               0 (__doc__)
+
+ 21           LOAD_CONST               1 ('6')
+              STORE_NAME               1 (__version__)
+
+ 23           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              2 (os)
+              STORE_NAME               2 (os)
+
+ 24           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (sys)
+              STORE_NAME               3 (sys)
+
+ 25           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              4 (tokenize)
+              STORE_NAME               4 (tokenize)
+
+ 27           BUILD_LIST               0
+              LOAD_CONST               4 (('check', 'NannyNag', 'process_tokens'))
+              LIST_EXTEND              1
+              STORE_NAME               5 (__all__)
+
+ 29           LOAD_CONST               2 (0)
+              STORE_GLOBAL             6 (verbose)
+
+ 30           LOAD_CONST               2 (0)
+              STORE_GLOBAL             7 (filename_only)
+
+ 32           LOAD_CONST               5 (<code object errprint at 0x000001A39D2B8DB0, file "tabnanny.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (errprint)
+
+ 40           LOAD_CONST               6 (<code object main at 0x000001A39D07A700, file "tabnanny.py", line 40>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (main)
+
+ 58           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object NannyNag at 0x000001A39D332730, file "tabnanny.py", line 58>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 ('NannyNag')
+              LOAD_NAME               10 (Exception)
+              CALL                     3
+              STORE_NAME              11 (NannyNag)
+
+ 72           LOAD_CONST               9 (<code object check at 0x000001A39D12C9E0, file "tabnanny.py", line 72>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (check)
+
+137           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object Whitespace at 0x000001A39D2F07A0, file "tabnanny.py", line 137>)
+              MAKE_FUNCTION
+              LOAD_CONST              11 ('Whitespace')
+              CALL                     2
+              STORE_NAME              13 (Whitespace)
+
+271           LOAD_CONST              12 (<code object format_witnesses at 0x000001A39D2BF370, file "tabnanny.py", line 271>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (format_witnesses)
+
+278           LOAD_CONST              13 (<code object process_tokens at 0x000001A39D341A50, file "tabnanny.py", line 278>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (process_tokens)
+
+284           LOAD_CONST              14 (<code object _process_tokens at 0x000001A39D0A6F90, file "tabnanny.py", line 284>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (_process_tokens)
+
+339           LOAD_NAME               17 (__name__)
+              LOAD_CONST              15 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+340           LOAD_NAME                9 (main)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             3 (None)
+
+339   L1:     RETURN_CONST             3 (None)
+
+Disassembly of <code object errprint at 0x000001A39D2B8DB0, file "tabnanny.py", line 32>:
+ 32           RESUME                   0
+
+ 33           LOAD_CONST               1 ('')
+              STORE_FAST               1 (sep)
+
+ 34           LOAD_FAST                0 (args)
+              GET_ITER
+      L1:     FOR_ITER                48 (to L2)
+              STORE_FAST               2 (arg)
+
+ 35           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stderr)
+              LOAD_ATTR                5 (write + NULL|self)
+              LOAD_FAST                1 (sep)
+              LOAD_GLOBAL              7 (str + NULL)
+              LOAD_FAST                2 (arg)
+              CALL                     1
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+
+ 36           LOAD_CONST               2 (' ')
+              STORE_FAST               1 (sep)
+              JUMP_BACKWARD           50 (to L1)
+
+ 34   L2:     END_FOR
+              POP_TOP
+
+ 37           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stderr)
+              LOAD_ATTR                5 (write + NULL|self)
+              LOAD_CONST               3 ('\n')
+              CALL                     1
+              POP_TOP
+
+ 38           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                8 (exit)
+              PUSH_NULL
+              LOAD_CONST               4 (1)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object main at 0x000001A39D07A700, file "tabnanny.py", line 40>:
+  40            RESUME                   0
+
+  41            LOAD_CONST               1 (0)
+                LOAD_CONST               0 (None)
+                IMPORT_NAME              0 (getopt)
+                STORE_FAST               0 (getopt)
+
+  44            NOP
+
+  45    L1:     LOAD_FAST                0 (getopt)
+                LOAD_ATTR                1 (getopt + NULL|self)
+                LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR                4 (argv)
+                LOAD_CONST               2 (1)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                LOAD_CONST               3 ('qv')
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (opts, args)
+
+  48    L2:     LOAD_FAST_CHECK          1 (opts)
+                GET_ITER
+        L3:     FOR_ITER                37 (to L6)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   69 (o, a)
+
+  49            LOAD_FAST                4 (o)
+                LOAD_CONST               4 ('-q')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        9 (to L4)
+
+  50            LOAD_GLOBAL             10 (filename_only)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                STORE_GLOBAL             5 (filename_only)
+
+  51    L4:     LOAD_FAST                4 (o)
+                LOAD_CONST               5 ('-v')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         2 (to L5)
+                JUMP_BACKWARD           28 (to L3)
+
+  52    L5:     LOAD_GLOBAL             12 (verbose)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                STORE_GLOBAL             6 (verbose)
+                JUMP_BACKWARD           39 (to L3)
+
+  48    L6:     END_FOR
+                POP_TOP
+
+  53            LOAD_FAST_CHECK          2 (args)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        30 (to L7)
+
+  54            LOAD_GLOBAL              9 (errprint + NULL)
+                LOAD_CONST               6 ('Usage:')
+                LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR                4 (argv)
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               7 ('[-v] file_or_directory ...')
+                CALL                     3
+                POP_TOP
+
+  55    L7:     LOAD_FAST                2 (args)
+                GET_ITER
+        L8:     FOR_ITER                14 (to L9)
+                STORE_FAST               6 (arg)
+
+  56            LOAD_GLOBAL             15 (check + NULL)
+                LOAD_FAST                6 (arg)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           16 (to L8)
+
+  55    L9:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L10:     PUSH_EXC_INFO
+
+  46            LOAD_FAST                0 (getopt)
+                LOAD_ATTR                6 (error)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       21 (to L14)
+                STORE_FAST               3 (msg)
+
+  47   L11:     LOAD_GLOBAL              9 (errprint + NULL)
+                LOAD_FAST                3 (msg)
+                CALL                     1
+                POP_TOP
+       L12:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               3 (msg)
+                DELETE_FAST              3 (msg)
+                JUMP_BACKWARD_NO_INTERRUPT 133 (to L2)
+
+  --   L13:     LOAD_CONST               0 (None)
+                STORE_FAST               3 (msg)
+                DELETE_FAST              3 (msg)
+                RERAISE                  1
+
+  46   L14:     RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L10 [0]
+  L10 to L11 -> L15 [1] lasti
+  L11 to L12 -> L13 [1] lasti
+  L13 to L15 -> L15 [1] lasti
+
+Disassembly of <code object NannyNag at 0x000001A39D332730, file "tabnanny.py", line 58>:
+ 58           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('NannyNag')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (58)
+              STORE_NAME               3 (__firstlineno__)
+
+ 59           LOAD_CONST               2 ('\nRaised by process_tokens() if detecting an ambiguous indent.\nCaptured and handled in check().\n')
+              STORE_NAME               4 (__doc__)
+
+ 63           LOAD_CONST               3 (<code object __init__ at 0x000001A39D332630, file "tabnanny.py", line 63>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+
+ 65           LOAD_CONST               4 (<code object get_lineno at 0x000001A39D2EC120, file "tabnanny.py", line 65>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (get_lineno)
+
+ 67           LOAD_CONST               5 (<code object get_msg at 0x000001A39D2ECE40, file "tabnanny.py", line 67>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (get_msg)
+
+ 69           LOAD_CONST               6 (<code object get_line at 0x000001A39D3A04E0, file "tabnanny.py", line 69>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (get_line)
+              LOAD_CONST               7 (('line', 'lineno', 'msg'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             8 (None)
+
+Disassembly of <code object __init__ at 0x000001A39D332630, file "tabnanny.py", line 63>:
+ 63           RESUME                   0
+
+ 64           LOAD_FAST_LOAD_FAST     18 (lineno, msg)
+              LOAD_FAST                3 (line)
+              SWAP                     3
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (lineno)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (msg)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (line)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object get_lineno at 0x000001A39D2EC120, file "tabnanny.py", line 65>:
+ 65           RESUME                   0
+
+ 66           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (lineno)
+              RETURN_VALUE
+
+Disassembly of <code object get_msg at 0x000001A39D2ECE40, file "tabnanny.py", line 67>:
+ 67           RESUME                   0
+
+ 68           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (msg)
+              RETURN_VALUE
+
+Disassembly of <code object get_line at 0x000001A39D3A04E0, file "tabnanny.py", line 69>:
+ 69           RESUME                   0
+
+ 70           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (line)
+              RETURN_VALUE
+
+Disassembly of <code object check at 0x000001A39D12C9E0, file "tabnanny.py", line 72>:
+  72            RESUME                   0
+
+  82            LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR                5 (isdir + NULL|self)
+                LOAD_FAST                0 (file)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE      248 (to L6)
+                LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR                7 (islink + NULL|self)
+                LOAD_FAST                0 (file)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE       212 (to L6)
+
+  83            LOAD_GLOBAL              8 (verbose)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       15 (to L1)
+
+  84            LOAD_GLOBAL             11 (print + NULL)
+                LOAD_FAST                0 (file)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               1 (': listing directory')
+                BUILD_STRING             2
+                CALL                     1
+                POP_TOP
+
+  85    L1:     LOAD_GLOBAL              0 (os)
+                LOAD_ATTR               12 (listdir)
+                PUSH_NULL
+                LOAD_FAST                0 (file)
+                CALL                     1
+                STORE_FAST               1 (names)
+
+  86            LOAD_FAST                1 (names)
+                GET_ITER
+        L2:     FOR_ITER               157 (to L5)
+                STORE_FAST               2 (name)
+
+  87            LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR               15 (join + NULL|self)
+                LOAD_FAST_LOAD_FAST      2 (file, name)
+                CALL                     2
+                STORE_FAST               3 (fullname)
+
+  88            LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR                5 (isdir + NULL|self)
+                LOAD_FAST                3 (fullname)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       36 (to L3)
+
+  89            LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR                7 (islink + NULL|self)
+                LOAD_FAST                3 (fullname)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       40 (to L4)
+
+  90    L3:     LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR               17 (normcase + NULL|self)
+                LOAD_FAST                2 (name)
+                LOAD_CONST               2 (-3)
+                LOAD_CONST               3 (None)
+                BINARY_SLICE
+                CALL                     1
+                LOAD_CONST               4 ('.py')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         2 (to L4)
+                JUMP_BACKWARD          146 (to L2)
+
+  91    L4:     LOAD_GLOBAL             19 (check + NULL)
+                LOAD_FAST                3 (fullname)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          159 (to L2)
+
+  86    L5:     END_FOR
+                POP_TOP
+
+  92            RETURN_CONST             3 (None)
+
+  94    L6:     NOP
+
+  95    L7:     LOAD_GLOBAL             20 (tokenize)
+                LOAD_ATTR               22 (open)
+                PUSH_NULL
+                LOAD_FAST                0 (file)
+                CALL                     1
+                STORE_FAST               4 (f)
+
+ 100    L8:     LOAD_GLOBAL              8 (verbose)
+                LOAD_CONST               6 (1)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       14 (to L9)
+
+ 101            LOAD_GLOBAL             11 (print + NULL)
+                LOAD_CONST               7 ('checking %r ...')
+                LOAD_FAST                0 (file)
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 103    L9:     NOP
+
+ 104   L10:     LOAD_GLOBAL             29 (process_tokens + NULL)
+                LOAD_GLOBAL             20 (tokenize)
+                LOAD_ATTR               30 (generate_tokens)
+                PUSH_NULL
+                LOAD_FAST                4 (f)
+                LOAD_ATTR               32 (readline)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+       L11:     NOP
+
+ 132            LOAD_FAST                4 (f)
+                LOAD_ATTR               37 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 134            LOAD_GLOBAL              8 (verbose)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       16 (to L12)
+
+ 135            LOAD_GLOBAL             11 (print + NULL)
+                LOAD_FAST                0 (file)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST              15 (': Clean bill of health.')
+                BUILD_STRING             2
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             3 (None)
+
+ 134   L12:     RETURN_CONST             3 (None)
+
+  --   L13:     PUSH_EXC_INFO
+
+  96            LOAD_GLOBAL             24 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       28 (to L17)
+                STORE_FAST               5 (msg)
+
+  97   L14:     LOAD_GLOBAL             27 (errprint + NULL)
+                LOAD_FAST                0 (file)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               5 (': I/O Error: ')
+                LOAD_FAST                5 (msg)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+  98   L15:     POP_EXCEPT
+                LOAD_CONST               3 (None)
+                STORE_FAST               5 (msg)
+                DELETE_FAST              5 (msg)
+                RETURN_CONST             3 (None)
+
+  --   L16:     LOAD_CONST               3 (None)
+                STORE_FAST               5 (msg)
+                DELETE_FAST              5 (msg)
+                RERAISE                  1
+
+  96   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L19:     PUSH_EXC_INFO
+
+ 106            LOAD_GLOBAL             20 (tokenize)
+                LOAD_ATTR               34 (TokenError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       44 (to L24)
+                STORE_FAST               5 (msg)
+
+ 107   L20:     LOAD_GLOBAL             27 (errprint + NULL)
+                LOAD_FAST                0 (file)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               8 (': Token Error: ')
+                LOAD_FAST                5 (msg)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+ 108   L21:     POP_EXCEPT
+                LOAD_CONST               3 (None)
+                STORE_FAST               5 (msg)
+                DELETE_FAST              5 (msg)
+
+ 132   L22:     LOAD_FAST                4 (f)
+                LOAD_ATTR               37 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+                RETURN_CONST             3 (None)
+
+  --   L23:     LOAD_CONST               3 (None)
+                STORE_FAST               5 (msg)
+                DELETE_FAST              5 (msg)
+                RERAISE                  1
+
+ 110   L24:     LOAD_GLOBAL             38 (IndentationError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       44 (to L29)
+                STORE_FAST               5 (msg)
+
+ 111   L25:     LOAD_GLOBAL             27 (errprint + NULL)
+                LOAD_FAST                0 (file)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST               9 (': Indentation Error: ')
+                LOAD_FAST                5 (msg)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+ 112   L26:     POP_EXCEPT
+                LOAD_CONST               3 (None)
+                STORE_FAST               5 (msg)
+                DELETE_FAST              5 (msg)
+
+ 132   L27:     LOAD_FAST                4 (f)
+                LOAD_ATTR               37 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+                RETURN_CONST             3 (None)
+
+  --   L28:     LOAD_CONST               3 (None)
+                STORE_FAST               5 (msg)
+                DELETE_FAST              5 (msg)
+                RERAISE                  1
+
+ 114   L29:     LOAD_GLOBAL             40 (SyntaxError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       44 (to L34)
+                STORE_FAST               5 (msg)
+
+ 115   L30:     LOAD_GLOBAL             27 (errprint + NULL)
+                LOAD_FAST                0 (file)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (': Syntax Error: ')
+                LOAD_FAST                5 (msg)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+
+ 116   L31:     POP_EXCEPT
+                LOAD_CONST               3 (None)
+                STORE_FAST               5 (msg)
+                DELETE_FAST              5 (msg)
+
+ 132   L32:     LOAD_FAST                4 (f)
+                LOAD_ATTR               37 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+                RETURN_CONST             3 (None)
+
+  --   L33:     LOAD_CONST               3 (None)
+                STORE_FAST               5 (msg)
+                DELETE_FAST              5 (msg)
+                RERAISE                  1
+
+ 118   L34:     LOAD_GLOBAL             42 (NannyNag)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      183 (to L42)
+                STORE_FAST               6 (nag)
+
+ 119   L35:     LOAD_FAST                6 (nag)
+                LOAD_ATTR               45 (get_lineno + NULL|self)
+                CALL                     0
+                STORE_FAST               7 (badline)
+
+ 120            LOAD_FAST                6 (nag)
+                LOAD_ATTR               47 (get_line + NULL|self)
+                CALL                     0
+                STORE_FAST               8 (line)
+
+ 121            LOAD_GLOBAL              8 (verbose)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       56 (to L36)
+
+ 122            LOAD_GLOBAL             11 (print + NULL)
+                LOAD_CONST              11 ('%r: *** Line %d: trouble in tab city! ***')
+                LOAD_FAST_LOAD_FAST      7 (file, badline)
+                BUILD_TUPLE              2
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 123            LOAD_GLOBAL             11 (print + NULL)
+                LOAD_CONST              12 ('offending line: ')
+                LOAD_FAST                8 (line)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                POP_TOP
+
+ 124            LOAD_GLOBAL             11 (print + NULL)
+                LOAD_FAST                6 (nag)
+                LOAD_ATTR               49 (get_msg + NULL|self)
+                CALL                     0
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            58 (to L39)
+
+ 126   L36:     LOAD_CONST              13 (' ')
+                LOAD_FAST                0 (file)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        8 (to L37)
+                LOAD_CONST              14 ('"')
+                LOAD_FAST                0 (file)
+                BINARY_OP                0 (+)
+                LOAD_CONST              14 ('"')
+                BINARY_OP                0 (+)
+                STORE_FAST               0 (file)
+
+ 127   L37:     LOAD_GLOBAL             50 (filename_only)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L38)
+                LOAD_GLOBAL             11 (print + NULL)
+                LOAD_FAST                0 (file)
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            21 (to L39)
+
+ 128   L38:     LOAD_GLOBAL             11 (print + NULL)
+                LOAD_FAST_LOAD_FAST      7 (file, badline)
+                LOAD_GLOBAL             53 (repr + NULL)
+                LOAD_FAST                8 (line)
+                CALL                     1
+                CALL                     3
+                POP_TOP
+
+ 129   L39:     POP_EXCEPT
+                LOAD_CONST               3 (None)
+                STORE_FAST               6 (nag)
+                DELETE_FAST              6 (nag)
+
+ 132   L40:     LOAD_FAST                4 (f)
+                LOAD_ATTR               37 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+                RETURN_CONST             3 (None)
+
+  --   L41:     LOAD_CONST               3 (None)
+                STORE_FAST               6 (nag)
+                DELETE_FAST              6 (nag)
+                RERAISE                  1
+
+ 118   L42:     RERAISE                  0
+
+  --   L43:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L44:     PUSH_EXC_INFO
+
+ 132            LOAD_FAST                4 (f)
+                LOAD_ATTR               37 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+                RERAISE                  0
+
+  --   L45:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L7 to L8 -> L13 [0]
+  L10 to L11 -> L19 [0]
+  L13 to L14 -> L18 [1] lasti
+  L14 to L15 -> L16 [1] lasti
+  L16 to L18 -> L18 [1] lasti
+  L19 to L20 -> L43 [1] lasti
+  L20 to L21 -> L23 [1] lasti
+  L21 to L22 -> L44 [0]
+  L23 to L25 -> L43 [1] lasti
+  L25 to L26 -> L28 [1] lasti
+  L26 to L27 -> L44 [0]
+  L28 to L30 -> L43 [1] lasti
+  L30 to L31 -> L33 [1] lasti
+  L31 to L32 -> L44 [0]
+  L33 to L35 -> L43 [1] lasti
+  L35 to L39 -> L41 [1] lasti
+  L39 to L40 -> L44 [0]
+  L41 to L43 -> L43 [1] lasti
+  L43 to L44 -> L44 [0]
+  L44 to L45 -> L45 [1] lasti
+
+Disassembly of <code object Whitespace at 0x000001A39D2F07A0, file "tabnanny.py", line 137>:
+137           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Whitespace')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (137)
+              STORE_NAME               3 (__firstlineno__)
+
+139           LOAD_CONST               2 (' \t')
+              UNPACK_SEQUENCE          2
+              STORE_NAME               4 (S)
+              STORE_NAME               5 (T)
+
+160           LOAD_CONST               3 (<code object __init__ at 0x000001A39D12EFE0, file "tabnanny.py", line 160>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__init__)
+
+185           LOAD_CONST               4 (<code object longest_run_of_spaces at 0x000001A39D3A61F0, file "tabnanny.py", line 185>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (longest_run_of_spaces)
+
+189           LOAD_CONST               5 (<code object indent_level at 0x000001A39D3409D0, file "tabnanny.py", line 189>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (indent_level)
+
+212           LOAD_CONST               6 (<code object equal at 0x000001A39D332C30, file "tabnanny.py", line 212>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (equal)
+
+219           LOAD_CONST               7 (<code object not_equal_witness at 0x000001A39D01A9E0, file "tabnanny.py", line 219>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (not_equal_witness)
+
+243           LOAD_CONST               8 (<code object less at 0x000001A39D01BC40, file "tabnanny.py", line 243>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (less)
+
+260           LOAD_CONST               9 (<code object not_less_witness at 0x000001A39D019F90, file "tabnanny.py", line 260>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (not_less_witness)
+              LOAD_CONST              10 (('is_simple', 'n', 'norm', 'nt', 'raw'))
+              STORE_NAME              13 (__static_attributes__)
+              RETURN_CONST            11 (None)
+
+Disassembly of <code object __init__ at 0x000001A39D12EFE0, file "tabnanny.py", line 160>:
+160           RESUME                   0
+
+161           LOAD_FAST_LOAD_FAST     16 (ws, self)
+              STORE_ATTR               0 (raw)
+
+162           LOAD_GLOBAL              2 (Whitespace)
+              LOAD_ATTR                4 (S)
+              LOAD_GLOBAL              2 (Whitespace)
+              LOAD_ATTR                6 (T)
+              STORE_FAST_STORE_FAST   50 (T, S)
+
+163           BUILD_LIST               0
+              STORE_FAST               4 (count)
+
+164           LOAD_CONST               1 (0)
+              COPY                     1
+              STORE_FAST               5 (b)
+              COPY                     1
+              STORE_FAST_STORE_FAST  103 (n, nt)
+
+165           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (raw)
+              GET_ITER
+      L1:     FOR_ITER                87 (to L5)
+              STORE_FAST               8 (ch)
+
+166           LOAD_FAST_LOAD_FAST    130 (ch, S)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       12 (to L2)
+
+167           LOAD_FAST                6 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               6 (n)
+
+168           LOAD_FAST                5 (b)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (b)
+              JUMP_BACKWARD           20 (to L1)
+
+169   L2:     LOAD_FAST_LOAD_FAST    131 (ch, T)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       62 (to L4)
+
+170           LOAD_FAST                6 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               6 (n)
+
+171           LOAD_FAST                7 (nt)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               7 (nt)
+
+172           LOAD_FAST                5 (b)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST                4 (count)
+              CALL                     1
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       24 (to L3)
+
+173           LOAD_FAST                4 (count)
+              LOAD_CONST               1 (0)
+              BUILD_LIST               1
+              LOAD_FAST                5 (b)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST                4 (count)
+              CALL                     1
+              BINARY_OP               10 (-)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (count)
+
+174   L3:     LOAD_FAST_LOAD_FAST     69 (count, b)
+              BINARY_SUBSCR
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              LOAD_FAST_LOAD_FAST     69 (count, b)
+              STORE_SUBSCR
+
+175           LOAD_CONST               1 (0)
+              STORE_FAST               5 (b)
+              JUMP_BACKWARD           87 (to L1)
+
+177   L4:     POP_TOP
+              JUMP_FORWARD             2 (to L6)
+
+165   L5:     END_FOR
+              POP_TOP
+
+178   L6:     LOAD_FAST_LOAD_FAST     96 (n, self)
+              STORE_ATTR               5 (n)
+
+179           LOAD_FAST_LOAD_FAST    112 (nt, self)
+              STORE_ATTR               6 (nt)
+
+180           LOAD_GLOBAL             15 (tuple + NULL)
+              LOAD_FAST                4 (count)
+              CALL                     1
+              LOAD_FAST                5 (b)
+              BUILD_TUPLE              2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (norm)
+
+181           LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST                4 (count)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              COMPARE_OP              42 (<=)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               9 (is_simple)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object longest_run_of_spaces at 0x000001A39D3A61F0, file "tabnanny.py", line 185>:
+185           RESUME                   0
+
+186           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (norm)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (count, trailing)
+
+187           LOAD_GLOBAL              3 (max + NULL)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                1 (count)
+              CALL                     1
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              LOAD_FAST                2 (trailing)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object indent_level at 0x000001A39D3409D0, file "tabnanny.py", line 189>:
+189           RESUME                   0
+
+204           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (norm)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (count, trailing)
+
+205           LOAD_CONST               1 (0)
+              STORE_FAST               4 (il)
+
+206           LOAD_GLOBAL              3 (range + NULL)
+              LOAD_FAST                1 (tabsize)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                2 (count)
+              CALL                     1
+              CALL                     2
+              GET_ITER
+      L1:     FOR_ITER                15 (to L2)
+              STORE_FAST               5 (i)
+
+207           LOAD_FAST_LOAD_FAST     69 (il, i)
+              LOAD_FAST                1 (tabsize)
+              BINARY_OP                2 (//)
+              LOAD_FAST_LOAD_FAST     37 (count, i)
+              BINARY_SUBSCR
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (il)
+              JUMP_BACKWARD           17 (to L1)
+
+206   L2:     END_FOR
+              POP_TOP
+
+208           LOAD_FAST_LOAD_FAST     49 (trailing, tabsize)
+              LOAD_FAST_LOAD_FAST     64 (il, self)
+              LOAD_ATTR                6 (nt)
+              BINARY_OP                0 (+)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object equal at 0x000001A39D332C30, file "tabnanny.py", line 212>:
+212           RESUME                   0
+
+213           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (norm)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                0 (norm)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object not_equal_witness at 0x000001A39D01A9E0, file "tabnanny.py", line 219>:
+219           RESUME                   0
+
+220           LOAD_GLOBAL              1 (max + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (longest_run_of_spaces + NULL|self)
+              CALL                     0
+
+221           LOAD_FAST                1 (other)
+              LOAD_ATTR                3 (longest_run_of_spaces + NULL|self)
+              CALL                     0
+
+220           CALL                     2
+
+221           LOAD_CONST               1 (1)
+
+220           BINARY_OP                0 (+)
+              STORE_FAST               2 (n)
+
+222           BUILD_LIST               0
+              STORE_FAST               3 (a)
+
+223           LOAD_GLOBAL              5 (range + NULL)
+              LOAD_CONST               1 (1)
+              LOAD_FAST                2 (n)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L1:     FOR_ITER                91 (to L3)
+              STORE_FAST               4 (ts)
+
+224           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (indent_level + NULL|self)
+              LOAD_FAST                4 (ts)
+              CALL                     1
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                7 (indent_level + NULL|self)
+              LOAD_FAST                4 (ts)
+              CALL                     1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           41 (to L1)
+
+225   L2:     LOAD_FAST                3 (a)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                4 (ts)
+
+226           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (indent_level + NULL|self)
+              LOAD_FAST                4 (ts)
+              CALL                     1
+
+227           LOAD_FAST                1 (other)
+              LOAD_ATTR                7 (indent_level + NULL|self)
+              LOAD_FAST                4 (ts)
+              CALL                     1
+
+225           BUILD_TUPLE              3
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           93 (to L1)
+
+223   L3:     END_FOR
+              POP_TOP
+
+228           LOAD_FAST                3 (a)
+              RETURN_VALUE
+
+Disassembly of <code object less at 0x000001A39D01BC40, file "tabnanny.py", line 243>:
+243           RESUME                   0
+
+244           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (n)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                0 (n)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+245           RETURN_CONST             1 (False)
+
+246   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (is_simple)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       42 (to L2)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                2 (is_simple)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L2)
+
+247           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (nt)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                4 (nt)
+              COMPARE_OP              42 (<=)
+              RETURN_VALUE
+
+248   L2:     LOAD_GLOBAL              7 (max + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (longest_run_of_spaces + NULL|self)
+              CALL                     0
+
+249           LOAD_FAST                1 (other)
+              LOAD_ATTR                9 (longest_run_of_spaces + NULL|self)
+              CALL                     0
+
+248           CALL                     2
+
+249           LOAD_CONST               2 (1)
+
+248           BINARY_OP                0 (+)
+              STORE_FAST               2 (n)
+
+251           LOAD_GLOBAL             11 (range + NULL)
+              LOAD_CONST               3 (2)
+              LOAD_FAST                2 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L3:     FOR_ITER                41 (to L5)
+              STORE_FAST               3 (ts)
+
+252           LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (indent_level + NULL|self)
+              LOAD_FAST                3 (ts)
+              CALL                     1
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               13 (indent_level + NULL|self)
+              LOAD_FAST                3 (ts)
+              CALL                     1
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE         2 (to L4)
+              JUMP_BACKWARD           41 (to L3)
+
+253   L4:     POP_TOP
+              RETURN_CONST             1 (False)
+
+251   L5:     END_FOR
+              POP_TOP
+
+254           RETURN_CONST             4 (True)
+
+Disassembly of <code object not_less_witness at 0x000001A39D019F90, file "tabnanny.py", line 260>:
+260           RESUME                   0
+
+261           LOAD_GLOBAL              1 (max + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (longest_run_of_spaces + NULL|self)
+              CALL                     0
+
+262           LOAD_FAST                1 (other)
+              LOAD_ATTR                3 (longest_run_of_spaces + NULL|self)
+              CALL                     0
+
+261           CALL                     2
+
+262           LOAD_CONST               1 (1)
+
+261           BINARY_OP                0 (+)
+              STORE_FAST               2 (n)
+
+263           BUILD_LIST               0
+              STORE_FAST               3 (a)
+
+264           LOAD_GLOBAL              5 (range + NULL)
+              LOAD_CONST               1 (1)
+              LOAD_FAST                2 (n)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L1:     FOR_ITER                91 (to L3)
+              STORE_FAST               4 (ts)
+
+265           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (indent_level + NULL|self)
+              LOAD_FAST                4 (ts)
+              CALL                     1
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                7 (indent_level + NULL|self)
+              LOAD_FAST                4 (ts)
+              CALL                     1
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           41 (to L1)
+
+266   L2:     LOAD_FAST                3 (a)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                4 (ts)
+
+267           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (indent_level + NULL|self)
+              LOAD_FAST                4 (ts)
+              CALL                     1
+
+268           LOAD_FAST                1 (other)
+              LOAD_ATTR                7 (indent_level + NULL|self)
+              LOAD_FAST                4 (ts)
+              CALL                     1
+
+266           BUILD_TUPLE              3
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           93 (to L1)
+
+264   L3:     END_FOR
+              POP_TOP
+
+269           LOAD_FAST                3 (a)
+              RETURN_VALUE
+
+Disassembly of <code object format_witnesses at 0x000001A39D2BF370, file "tabnanny.py", line 271>:
+271           RESUME                   0
+
+272           LOAD_CONST               1 (<code object <genexpr> at 0x000001A39D2F2010, file "tabnanny.py", line 272>)
+              MAKE_FUNCTION
+              LOAD_FAST                0 (w)
+              GET_ITER
+              CALL                     0
+              STORE_FAST               1 (firsts)
+
+273           LOAD_CONST               2 ('at tab size')
+              STORE_FAST               2 (prefix)
+
+274           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (w)
+              CALL                     1
+              LOAD_CONST               3 (1)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L1)
+
+275           LOAD_FAST                2 (prefix)
+              LOAD_CONST               4 ('s')
+              BINARY_OP                0 (+)
+              STORE_FAST               2 (prefix)
+
+276   L1:     LOAD_FAST                2 (prefix)
+              LOAD_CONST               5 (' ')
+              BINARY_OP                0 (+)
+              LOAD_CONST               6 (', ')
+              LOAD_ATTR                3 (join + NULL|self)
+              LOAD_FAST                1 (firsts)
+              CALL                     1
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001A39D2F2010, file "tabnanny.py", line 272>:
+ 272           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                19 (to L3)
+               STORE_FAST               1 (tup)
+               LOAD_GLOBAL              1 (str + NULL)
+               LOAD_FAST                1 (tup)
+               LOAD_CONST               0 (0)
+               BINARY_SUBSCR
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           21 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object process_tokens at 0x000001A39D341A50, file "tabnanny.py", line 278>:
+ 278           RESUME                   0
+
+ 279           NOP
+
+ 280   L1:     LOAD_GLOBAL              1 (_process_tokens + NULL)
+               LOAD_FAST                0 (tokens)
+               CALL                     1
+               POP_TOP
+       L2:     RETURN_CONST             0 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+ 281           LOAD_GLOBAL              2 (TabError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       48 (to L6)
+               STORE_FAST               1 (e)
+
+ 282   L4:     LOAD_GLOBAL              5 (NannyNag + NULL)
+               LOAD_FAST                1 (e)
+               LOAD_ATTR                6 (lineno)
+               LOAD_FAST                1 (e)
+               LOAD_ATTR                8 (msg)
+               LOAD_FAST                1 (e)
+               LOAD_ATTR               10 (text)
+               CALL                     3
+               RAISE_VARARGS            1
+
+  --   L5:     LOAD_CONST               0 (None)
+               STORE_FAST               1 (e)
+               DELETE_FAST              1 (e)
+               RERAISE                  1
+
+ 281   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti
+
+Disassembly of <code object _process_tokens at 0x000001A39D0A6F90, file "tabnanny.py", line 284>:
+284           RESUME                   0
+
+285           LOAD_GLOBAL              0 (tokenize)
+              LOAD_ATTR                2 (INDENT)
+              STORE_FAST               1 (INDENT)
+
+286           LOAD_GLOBAL              0 (tokenize)
+              LOAD_ATTR                4 (DEDENT)
+              STORE_FAST               2 (DEDENT)
+
+287           LOAD_GLOBAL              0 (tokenize)
+              LOAD_ATTR                6 (NEWLINE)
+              STORE_FAST               3 (NEWLINE)
+
+288           LOAD_GLOBAL              0 (tokenize)
+              LOAD_ATTR                8 (COMMENT)
+              LOAD_GLOBAL              0 (tokenize)
+              LOAD_ATTR               10 (NL)
+              BUILD_TUPLE              2
+              STORE_FAST               4 (JUNK)
+
+289           LOAD_GLOBAL             13 (Whitespace + NULL)
+              LOAD_CONST               1 ('')
+              CALL                     1
+              BUILD_LIST               1
+              STORE_FAST               5 (indents)
+
+290           LOAD_CONST               2 (0)
+              STORE_FAST               6 (check_equal)
+
+292           LOAD_FAST                0 (tokens)
+              GET_ITER
+      L1:     FOR_ITER               242 (to L9)
+              UNPACK_SEQUENCE          5
+              STORE_FAST_STORE_FAST  120 (type, token)
+              STORE_FAST_STORE_FAST  154 (start, end)
+              STORE_FAST              11 (line)
+
+293           LOAD_FAST_LOAD_FAST    115 (type, NEWLINE)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        4 (to L2)
+
+299           LOAD_CONST               3 (1)
+              STORE_FAST               6 (check_equal)
+              JUMP_BACKWARD           16 (to L1)
+
+301   L2:     LOAD_FAST_LOAD_FAST    113 (type, INDENT)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      106 (to L4)
+
+302           LOAD_CONST               2 (0)
+              STORE_FAST               6 (check_equal)
+
+303           LOAD_GLOBAL             13 (Whitespace + NULL)
+              LOAD_FAST                8 (token)
+              CALL                     1
+              STORE_FAST              12 (thisguy)
+
+304           LOAD_FAST                5 (indents)
+              LOAD_CONST               4 (-1)
+              BINARY_SUBSCR
+              LOAD_ATTR               15 (less + NULL|self)
+              LOAD_FAST               12 (thisguy)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        49 (to L3)
+
+305           LOAD_FAST                5 (indents)
+              LOAD_CONST               4 (-1)
+              BINARY_SUBSCR
+              LOAD_ATTR               17 (not_less_witness + NULL|self)
+              LOAD_FAST               12 (thisguy)
+              CALL                     1
+              STORE_FAST              13 (witness)
+
+306           LOAD_CONST               5 ('indent not greater e.g. ')
+              LOAD_GLOBAL             19 (format_witnesses + NULL)
+              LOAD_FAST               13 (witness)
+              CALL                     1
+              BINARY_OP                0 (+)
+              STORE_FAST              14 (msg)
+
+307           LOAD_GLOBAL             21 (NannyNag + NULL)
+              LOAD_FAST                9 (start)
+              LOAD_CONST               2 (0)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST    235 (msg, line)
+              CALL                     3
+              RAISE_VARARGS            1
+
+308   L3:     LOAD_FAST                5 (indents)
+              LOAD_ATTR               23 (append + NULL|self)
+              LOAD_FAST               12 (thisguy)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          127 (to L1)
+
+310   L4:     LOAD_FAST_LOAD_FAST    114 (type, DEDENT)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        7 (to L5)
+
+320           LOAD_CONST               3 (1)
+              STORE_FAST               6 (check_equal)
+
+322           LOAD_FAST                5 (indents)
+              LOAD_CONST               4 (-1)
+              DELETE_SUBSCR
+              JUMP_BACKWARD          139 (to L1)
+
+324   L5:     LOAD_FAST                6 (check_equal)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L6)
+              JUMP_BACKWARD          148 (to L1)
+      L6:     LOAD_FAST_LOAD_FAST    116 (type, JUNK)
+              CONTAINS_OP              1
+              POP_JUMP_IF_TRUE         2 (to L7)
+              JUMP_BACKWARD          155 (to L1)
+
+331   L7:     LOAD_CONST               2 (0)
+              STORE_FAST               6 (check_equal)
+
+332           LOAD_GLOBAL             13 (Whitespace + NULL)
+              LOAD_FAST               11 (line)
+              CALL                     1
+              STORE_FAST              12 (thisguy)
+
+333           LOAD_FAST                5 (indents)
+              LOAD_CONST               4 (-1)
+              BINARY_SUBSCR
+              LOAD_ATTR               25 (equal + NULL|self)
+              LOAD_FAST               12 (thisguy)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L8)
+              JUMP_BACKWARD          195 (to L1)
+
+334   L8:     LOAD_FAST                5 (indents)
+              LOAD_CONST               4 (-1)
+              BINARY_SUBSCR
+              LOAD_ATTR               27 (not_equal_witness + NULL|self)
+              LOAD_FAST               12 (thisguy)
+              CALL                     1
+              STORE_FAST              13 (witness)
+
+335           LOAD_CONST               6 ('indent not equal e.g. ')
+              LOAD_GLOBAL             19 (format_witnesses + NULL)
+              LOAD_FAST               13 (witness)
+              CALL                     1
+              BINARY_OP                0 (+)
+              STORE_FAST              14 (msg)
+
+336           LOAD_GLOBAL             21 (NannyNag + NULL)
+              LOAD_FAST                9 (start)
+              LOAD_CONST               2 (0)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST    235 (msg, line)
+              CALL                     3
+              RAISE_VARARGS            1
+
+292   L9:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)

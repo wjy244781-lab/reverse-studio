@@ -1,0 +1,249 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (inspect)
+              STORE_NAME               2 (inspect)
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (os)
+              STORE_NAME               3 (os)
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              4 (typing)
+              STORE_NAME               5 (t)
+
+  6           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              6 (warnings)
+              STORE_NAME               6 (warnings)
+
+  9           LOAD_CONST               2 (None)
+              LOAD_CONST               3 (('source',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST               7 (('msg', 'str', 'category', 't.Any', 'stacklevel', 'int', 'source', 't.Any', 'return', 'None'))
+              LOAD_CONST               4 (<code object warn at 0x000001C4420D9030, file "traitlets/utils/warnings.py", line 9>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME               7 (warn)
+
+ 17           LOAD_CONST               8 (('method', 't.Any', 'cls', 't.Any', 'method_name', 'str', 'msg', 'str', 'return', 'None'))
+              LOAD_CONST               5 (<code object deprecated_method at 0x000001C441BAB2A0, file "traitlets/utils/warnings.py", line 17>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               8 (deprecated_method)
+
+ 48           LOAD_NAME                9 (set)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              10 (_deprecations_shown)
+
+ 51           LOAD_CONST               9 (('key', 't.Any', 'return', 'bool'))
+              LOAD_CONST               6 (<code object should_warn at 0x000001C44210C8D0, file "traitlets/utils/warnings.py", line 51>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              11 (should_warn)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object warn at 0x000001C4420D9030, file "traitlets/utils/warnings.py", line 9>:
+  9           RESUME                   0
+
+ 14           LOAD_GLOBAL              0 (warnings)
+              LOAD_ATTR                2 (warn)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (msg, category)
+              LOAD_FAST_LOAD_FAST     35 (stacklevel, source)
+              LOAD_CONST               1 (('category', 'stacklevel', 'source'))
+              CALL_KW                  4
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object deprecated_method at 0x000001C441BAB2A0, file "traitlets/utils/warnings.py", line 17>:
+  17            RESUME                   0
+
+  23            LOAD_FAST                1 (cls)
+                LOAD_ATTR                0 (__name__)
+                FORMAT_SIMPLE
+                LOAD_CONST               1 ('.')
+                LOAD_FAST                2 (method_name)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 (' is deprecated in traitlets 4.1: ')
+                LOAD_FAST                3 (msg)
+                FORMAT_SIMPLE
+                BUILD_STRING             5
+                STORE_FAST               4 (warn_msg)
+
+  25            LOAD_GLOBAL              2 (inspect)
+                LOAD_ATTR                4 (getmro)
+                PUSH_NULL
+                LOAD_FAST                1 (cls)
+                CALL                     1
+                GET_ITER
+        L1:     FOR_ITER                22 (to L3)
+                STORE_FAST               5 (parent)
+
+  26            LOAD_FAST_LOAD_FAST     37 (method_name, parent)
+                LOAD_ATTR                6 (__dict__)
+                CONTAINS_OP              0
+                POP_JUMP_IF_TRUE         2 (to L2)
+                JUMP_BACKWARD           20 (to L1)
+
+  27    L2:     LOAD_FAST                5 (parent)
+                STORE_FAST               1 (cls)
+
+  28            POP_TOP
+                JUMP_FORWARD             2 (to L4)
+
+  25    L3:     END_FOR
+                POP_TOP
+
+  30    L4:     LOAD_FAST                1 (cls)
+                LOAD_ATTR                8 (__module__)
+                LOAD_ATTR               11 (split + NULL|self)
+                LOAD_CONST               1 ('.')
+                LOAD_CONST               3 (1)
+                CALL                     2
+                LOAD_CONST               4 (0)
+                BINARY_SUBSCR
+                STORE_FAST               6 (package_name)
+
+  31            LOAD_FAST_LOAD_FAST     99 (package_name, msg)
+                BUILD_TUPLE              2
+                STORE_FAST               7 (key)
+
+  32            LOAD_GLOBAL             13 (should_warn + NULL)
+                LOAD_FAST                7 (key)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L5)
+
+  33            RETURN_CONST             5 (None)
+
+  34    L5:     NOP
+
+  35    L6:     LOAD_GLOBAL              2 (inspect)
+                LOAD_ATTR               14 (getsourcefile)
+                PUSH_NULL
+                LOAD_FAST                0 (method)
+                CALL                     1
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L7)
+                POP_TOP
+                LOAD_CONST               6 ('<unknown>')
+        L7:     STORE_FAST               8 (fname)
+
+  36            LOAD_GLOBAL              2 (inspect)
+                LOAD_ATTR               16 (getsourcelines)
+                PUSH_NULL
+                LOAD_FAST                0 (method)
+                CALL                     1
+                LOAD_CONST               3 (1)
+                BINARY_SUBSCR
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L8)
+                POP_TOP
+                LOAD_CONST               4 (0)
+        L8:     STORE_FAST               9 (lineno)
+
+  45    L9:     LOAD_GLOBAL             18 (warnings)
+                LOAD_ATTR               20 (warn_explicit)
+                PUSH_NULL
+                LOAD_FAST                4 (warn_msg)
+                LOAD_GLOBAL             22 (DeprecationWarning)
+                LOAD_FAST_LOAD_FAST    137 (fname, lineno)
+                CALL                     4
+                POP_TOP
+                RETURN_CONST             5 (None)
+
+  --   L10:     PUSH_EXC_INFO
+
+  37            LOAD_GLOBAL             24 (OSError)
+                LOAD_GLOBAL             26 (TypeError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       31 (to L14)
+                STORE_FAST              10 (e)
+
+  39   L11:     LOAD_GLOBAL             29 (warn + NULL)
+
+  40            LOAD_FAST                4 (warn_msg)
+                LOAD_CONST               7 ('\n(inspection failed) %s')
+                LOAD_FAST               10 (e)
+                BINARY_OP                6 (%)
+                BINARY_OP                0 (+)
+
+  41            LOAD_GLOBAL             22 (DeprecationWarning)
+
+  42            LOAD_CONST               8 (2)
+
+  39            LOAD_CONST               9 (('stacklevel',))
+                CALL_KW                  3
+                POP_TOP
+       L12:     POP_EXCEPT
+                LOAD_CONST               5 (None)
+                STORE_FAST              10 (e)
+                DELETE_FAST             10 (e)
+                RETURN_CONST             5 (None)
+
+  --   L13:     LOAD_CONST               5 (None)
+                STORE_FAST              10 (e)
+                DELETE_FAST             10 (e)
+                RERAISE                  1
+
+  37   L14:     RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L6 to L9 -> L10 [0]
+  L10 to L11 -> L15 [1] lasti
+  L11 to L12 -> L13 [1] lasti
+  L13 to L15 -> L15 [1] lasti
+
+Disassembly of <code object should_warn at 0x000001C44210C8D0, file "traitlets/utils/warnings.py", line 51>:
+ 51           RESUME                   0
+
+ 56           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (environ)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_CONST               1 ('TRAITLETS_ALL_DEPRECATIONS')
+              CALL                     1
+              STORE_FAST               1 (env_flag)
+
+ 57           LOAD_FAST                1 (env_flag)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L1)
+              LOAD_FAST                1 (env_flag)
+              LOAD_CONST               2 ('0')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+ 58           RETURN_CONST             3 (True)
+
+ 60   L1:     LOAD_FAST                0 (key)
+              LOAD_GLOBAL              6 (_deprecations_shown)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       22 (to L2)
+
+ 61           LOAD_GLOBAL              6 (_deprecations_shown)
+              LOAD_ATTR                9 (add + NULL|self)
+              LOAD_FAST                0 (key)
+              CALL                     1
+              POP_TOP
+
+ 62           RETURN_CONST             3 (True)
+
+ 64   L2:     RETURN_CONST             4 (False)

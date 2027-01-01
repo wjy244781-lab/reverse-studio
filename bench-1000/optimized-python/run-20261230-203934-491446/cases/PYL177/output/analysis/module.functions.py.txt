@@ -1,0 +1,25 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 638 行
+def _recursion(object):
+    return f'<Recursion on {type(object).__name__!s} with id={id(object)!s}>'
+
+# 原文件第 643 行
+def _wrap_bytes_repr(object, width, allowance):
+    current = b''
+    last = len(object) // 4 * 4
+    for i in range(0, len(object), 4):
+        part = object[i:i + 4]
+        candidate = current + part
+        if i == last:
+            width -= allowance
+        if len(repr(candidate)) > width:
+            if current:
+                yield repr(current)
+            current = part
+        else:
+            current = candidate
+    if current:
+        yield repr(current)
+        return None
+    return None

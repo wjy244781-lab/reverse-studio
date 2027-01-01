@@ -1,0 +1,2742 @@
+  0           RESUME                   0
+
+  2           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (datetime)
+              STORE_NAME               0 (datetime)
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (calendar)
+              STORE_NAME               1 (calendar)
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (operator)
+              STORE_NAME               2 (operator)
+
+  6           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('copysign',))
+              IMPORT_NAME              3 (math)
+              IMPORT_FROM              4 (copysign)
+              STORE_NAME               4 (copysign)
+              POP_TOP
+
+  8           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('integer_types',))
+              IMPORT_NAME              5 (six)
+              IMPORT_FROM              6 (integer_types)
+              STORE_NAME               6 (integer_types)
+              POP_TOP
+
+  9           LOAD_CONST               0 (0)
+              LOAD_CONST               4 (('warn',))
+              IMPORT_NAME              7 (warnings)
+              IMPORT_FROM              8 (warn)
+              STORE_NAME               8 (warn)
+              POP_TOP
+
+ 11           LOAD_CONST               5 (1)
+              LOAD_CONST               6 (('weekday',))
+              IMPORT_NAME              9 (_common)
+              IMPORT_FROM             10 (weekday)
+              STORE_NAME              10 (weekday)
+              POP_TOP
+
+ 13           LOAD_NAME               11 (tuple)
+              PUSH_NULL
+              LOAD_CONST               7 (<code object <genexpr> at 0x00000134ABCB0130, file "dateutil/relativedelta.py", line 13>)
+              MAKE_FUNCTION
+              LOAD_NAME               12 (range)
+              PUSH_NULL
+              LOAD_CONST               8 (7)
+              CALL                     1
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              COPY                     1
+              UNPACK_SEQUENCE          7
+              STORE_NAME              13 (MO)
+              STORE_NAME              14 (TU)
+              STORE_NAME              15 (WE)
+              STORE_NAME              16 (TH)
+              STORE_NAME              17 (FR)
+              STORE_NAME              18 (SA)
+              STORE_NAME              19 (SU)
+              STORE_NAME              20 (weekdays)
+
+ 15           BUILD_LIST               0
+              LOAD_CONST               9 (('relativedelta', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'))
+              LIST_EXTEND              1
+              STORE_NAME              21 (__all__)
+
+ 18           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object relativedelta at 0x00000134ABCB93B0, file "dateutil/relativedelta.py", line 18>)
+              MAKE_FUNCTION
+              LOAD_CONST              11 ('relativedelta')
+              LOAD_NAME               22 (object)
+              CALL                     3
+              STORE_NAME              23 (relativedelta)
+
+596           LOAD_CONST              12 (<code object _sign at 0x00000134ABCB1D30, file "dateutil/relativedelta.py", line 596>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (_sign)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object <genexpr> at 0x00000134ABCB0130, file "dateutil/relativedelta.py", line 13>:
+  13           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (x)
+               LOAD_GLOBAL              1 (weekday + NULL)
+               LOAD_FAST                1 (x)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object relativedelta at 0x00000134ABCB93B0, file "dateutil/relativedelta.py", line 18>:
+ 18           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('relativedelta')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (18)
+              STORE_NAME               3 (__firstlineno__)
+
+ 19           LOAD_CONST               2 ("\nThe relativedelta type is designed to be applied to an existing datetime and\ncan replace specific components of that datetime, or represents an interval\nof time.\n\nIt is based on the specification of the excellent work done by M.-A. Lemburg\nin his\n`mx.DateTime <https://www.egenix.com/products/python/mxBase/mxDateTime/>`_ extension.\nHowever, notice that this type does *NOT* implement the same algorithm as\nhis work. Do *NOT* expect it to behave like mx.DateTime's counterpart.\n\nThere are two different ways to build a relativedelta instance. The\nfirst one is passing it two date/datetime classes::\n\n    relativedelta(datetime1, datetime2)\n\nThe second one is passing it any number of the following keyword arguments::\n\n    relativedelta(arg1=x,arg2=y,arg3=z...)\n\n    year, month, day, hour, minute, second, microsecond:\n        Absolute information (argument is singular); adding or subtracting a\n        relativedelta with absolute information does not perform an arithmetic\n        operation, but rather REPLACES the corresponding value in the\n        original datetime with the value(s) in relativedelta.\n\n    years, months, weeks, days, hours, minutes, seconds, microseconds:\n        Relative information, may be negative (argument is plural); adding\n        or subtracting a relativedelta with relative information performs\n        the corresponding arithmetic operation on the original datetime value\n        with the information in the relativedelta.\n\n    weekday:\n        One of the weekday instances (MO, TU, etc) available in the\n        relativedelta module. These instances may receive a parameter N,\n        specifying the Nth weekday, which could be positive or negative\n        (like MO(+1) or MO(-2)). Not specifying it is the same as specifying\n        +1. You can also use an integer, where 0=MO. This argument is always\n        relative e.g. if the calculated date is already Monday, using MO(1)\n        or MO(-1) won't change the day. To effectively make it absolute, use\n        it in combination with the day argument (e.g. day=1, MO(1) for first\n        Monday of the month).\n\n    leapdays:\n        Will add given days to the date found, if year is a leap\n        year, and the date found is post 28 of february.\n\n    yearday, nlyearday:\n        Set the yearday or the non-leap year day (jump leap days).\n        These are converted to day/month/leapdays information.\n\nThere are relative and absolute forms of the keyword\narguments. The plural is relative, and the singular is\nabsolute. For each argument in the order below, the absolute form\nis applied first (by setting each attribute to that value) and\nthen the relative form (by adding the value to the attribute).\n\nThe order of attributes considered when this relativedelta is\nadded to a datetime is:\n\n1. Year\n2. Month\n3. Day\n4. Hours\n5. Minutes\n6. Seconds\n7. Microseconds\n\nFinally, weekday is applied, using the rule described above.\n\nFor example\n\n>>> from datetime import datetime\n>>> from dateutil.relativedelta import relativedelta, MO\n>>> dt = datetime(2018, 4, 9, 13, 37, 0)\n>>> delta = relativedelta(hours=25, day=1, weekday=MO(1))\n>>> dt + delta\ndatetime.datetime(2018, 4, 2, 14, 37)\n\nFirst, the day is set to 1 (the first of the month), then 25 hours\nare added, to get to the 2nd day and 14th hour, finally the\nweekday is applied, but since the 2nd is already a Monday there is\nno effect.\n\n")
+              STORE_NAME               4 (__doc__)
+
+105           NOP
+
+106           NOP
+
+107           NOP
+
+108           NOP
+
+109           NOP
+
+110           NOP
+
+105           LOAD_CONST              24 ((None, None, 0, 0, 0, 0, 0, 0, 0, 0, 0, None, None, None, None, None, None, None, None, None, None))
+              LOAD_CONST               4 (<code object __init__ at 0x00000134AB61B030, file "dateutil/relativedelta.py", line 105>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+231           LOAD_CONST               5 (<code object _fix at 0x00000134AB5604F0, file "dateutil/relativedelta.py", line 231>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_fix)
+
+264           LOAD_NAME                7 (property)
+
+265           LOAD_CONST               6 (<code object weeks at 0x00000134ABCB1F30, file "dateutil/relativedelta.py", line 264>)
+              MAKE_FUNCTION
+
+264           CALL                     0
+
+265           STORE_NAME               8 (weeks)
+
+268           LOAD_NAME                8 (weeks)
+              LOAD_ATTR               18 (setter)
+
+269           LOAD_CONST               7 (<code object weeks at 0x00000134ABCF6670, file "dateutil/relativedelta.py", line 268>)
+              MAKE_FUNCTION
+
+268           CALL                     0
+
+269           STORE_NAME               8 (weeks)
+
+272           LOAD_CONST               8 (<code object _set_months at 0x00000134ABCB9070, file "dateutil/relativedelta.py", line 272>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (_set_months)
+
+282           LOAD_CONST               9 (<code object normalized at 0x00000134AB65F6F0, file "dateutil/relativedelta.py", line 282>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (normalized)
+
+317           LOAD_CONST              10 (<code object __add__ at 0x00000134AB8CAD70, file "dateutil/relativedelta.py", line 317>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (__add__)
+
+404           LOAD_CONST              11 (<code object __radd__ at 0x00000134AB86A6A0, file "dateutil/relativedelta.py", line 404>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (__radd__)
+
+407           LOAD_CONST              12 (<code object __rsub__ at 0x00000134AB79BEE0, file "dateutil/relativedelta.py", line 407>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (__rsub__)
+
+410           LOAD_CONST              13 (<code object __sub__ at 0x00000134AB8CBE80, file "dateutil/relativedelta.py", line 410>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (__sub__)
+
+439           LOAD_CONST              14 (<code object __abs__ at 0x00000134AB8BB950, file "dateutil/relativedelta.py", line 439>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (__abs__)
+
+457           LOAD_CONST              15 (<code object __neg__ at 0x00000134AB8C0BD0, file "dateutil/relativedelta.py", line 457>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (__neg__)
+
+475           LOAD_CONST              16 (<code object __bool__ at 0x00000134AB61B950, file "dateutil/relativedelta.py", line 475>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (__bool__)
+
+493           LOAD_NAME               18 (__bool__)
+              STORE_NAME              19 (__nonzero__)
+
+495           LOAD_CONST              17 (<code object __mul__ at 0x00000134AB670CA0, file "dateutil/relativedelta.py", line 495>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (__mul__)
+
+518           LOAD_NAME               20 (__mul__)
+              STORE_NAME              21 (__rmul__)
+
+520           LOAD_CONST              18 (<code object __eq__ at 0x00000134AB355B60, file "dateutil/relativedelta.py", line 520>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (__eq__)
+
+547           LOAD_CONST              19 (<code object __hash__ at 0x00000134AB8BE290, file "dateutil/relativedelta.py", line 547>)
+              MAKE_FUNCTION
+              STORE_NAME              23 (__hash__)
+
+567           LOAD_CONST              20 (<code object __ne__ at 0x00000134ABCB2130, file "dateutil/relativedelta.py", line 567>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (__ne__)
+
+570           LOAD_CONST              21 (<code object __div__ at 0x00000134ABCA9CF0, file "dateutil/relativedelta.py", line 570>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (__div__)
+
+578           LOAD_NAME               25 (__div__)
+              STORE_NAME              26 (__truediv__)
+
+580           LOAD_CONST              22 (<code object __repr__ at 0x00000134AB634970, file "dateutil/relativedelta.py", line 580>)
+              MAKE_FUNCTION
+              STORE_NAME              27 (__repr__)
+              LOAD_CONST              23 (('_has_time', 'day', 'days', 'hour', 'hours', 'leapdays', 'microsecond', 'microseconds', 'minute', 'minutes', 'month', 'months', 'second', 'seconds', 'weekday', 'year', 'years'))
+              STORE_NAME              28 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x00000134AB61B030, file "dateutil/relativedelta.py", line 105>:
+105            RESUME                   0
+
+112            LOAD_FAST                1 (dt1)
+               TO_BOOL
+               EXTENDED_ARG             2
+               POP_JUMP_IF_FALSE      663 (to L9)
+               LOAD_FAST                2 (dt2)
+               TO_BOOL
+               EXTENDED_ARG             2
+               POP_JUMP_IF_FALSE      655 (to L9)
+
+114            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (dt1)
+               LOAD_GLOBAL              2 (datetime)
+               LOAD_ATTR                4 (date)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       31 (to L1)
+
+115            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                2 (dt2)
+               LOAD_GLOBAL              2 (datetime)
+               LOAD_ATTR                4 (date)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        11 (to L2)
+
+116    L1:     LOAD_GLOBAL              7 (TypeError + NULL)
+               LOAD_CONST               1 ('relativedelta only diffs datetime/date')
+               CALL                     1
+               RAISE_VARARGS            1
+
+120    L2:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (dt1)
+               LOAD_GLOBAL              2 (datetime)
+               LOAD_ATTR                2 (datetime)
+               CALL                     2
+
+121            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                2 (dt2)
+               LOAD_GLOBAL              2 (datetime)
+               LOAD_ATTR                2 (datetime)
+               CALL                     2
+
+120            COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE      153 (to L4)
+
+122            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (dt1)
+               LOAD_GLOBAL              2 (datetime)
+               LOAD_ATTR                2 (datetime)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        46 (to L3)
+
+123            LOAD_GLOBAL              2 (datetime)
+               LOAD_ATTR                2 (datetime)
+               LOAD_ATTR                9 (fromordinal + NULL|self)
+               LOAD_FAST                1 (dt1)
+               LOAD_ATTR               11 (toordinal + NULL|self)
+               CALL                     0
+               CALL                     1
+               STORE_FAST               1 (dt1)
+               JUMP_FORWARD            76 (to L4)
+
+124    L3:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                2 (dt2)
+               LOAD_GLOBAL              2 (datetime)
+               LOAD_ATTR                2 (datetime)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        45 (to L4)
+
+125            LOAD_GLOBAL              2 (datetime)
+               LOAD_ATTR                2 (datetime)
+               LOAD_ATTR                9 (fromordinal + NULL|self)
+               LOAD_FAST                2 (dt2)
+               LOAD_ATTR               11 (toordinal + NULL|self)
+               CALL                     0
+               CALL                     1
+               STORE_FAST               2 (dt2)
+
+127    L4:     LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               6 (years)
+
+128            LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               7 (months)
+
+129            LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               8 (days)
+
+130            LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               9 (leapdays)
+
+131            LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              10 (hours)
+
+132            LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              11 (minutes)
+
+133            LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              12 (seconds)
+
+134            LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              13 (microseconds)
+
+135            LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              14 (year)
+
+136            LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              15 (month)
+
+137            LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              16 (day)
+
+138            LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              17 (weekday)
+
+139            LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              18 (hour)
+
+140            LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              19 (minute)
+
+141            LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              20 (second)
+
+142            LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              21 (microsecond)
+
+143            LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              22 (_has_time)
+
+146            LOAD_FAST                1 (dt1)
+               LOAD_ATTR               28 (year)
+               LOAD_FAST                2 (dt2)
+               LOAD_ATTR               28 (year)
+               BINARY_OP               10 (-)
+               LOAD_CONST               3 (12)
+               BINARY_OP                5 (*)
+               LOAD_FAST                1 (dt1)
+               LOAD_ATTR               30 (month)
+               LOAD_FAST                2 (dt2)
+               LOAD_ATTR               30 (month)
+               BINARY_OP               10 (-)
+               BINARY_OP                0 (+)
+               STORE_FAST               4 (months)
+
+147            LOAD_FAST                0 (self)
+               LOAD_ATTR               47 (_set_months + NULL|self)
+               LOAD_FAST                4 (months)
+               CALL                     1
+               POP_TOP
+
+151            LOAD_FAST                0 (self)
+               LOAD_ATTR               49 (__radd__ + NULL|self)
+               LOAD_FAST                2 (dt2)
+               CALL                     1
+               STORE_FAST              22 (dtm)
+
+154            LOAD_FAST_LOAD_FAST     18 (dt1, dt2)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       19 (to L5)
+
+155            LOAD_GLOBAL             50 (operator)
+               LOAD_ATTR               52 (gt)
+               STORE_FAST              23 (compare)
+
+156            LOAD_CONST               4 (1)
+               STORE_FAST              24 (increment)
+               JUMP_FORWARD            18 (to L6)
+
+158    L5:     LOAD_GLOBAL             50 (operator)
+               LOAD_ATTR               54 (lt)
+               STORE_FAST              23 (compare)
+
+159            LOAD_CONST               5 (-1)
+               STORE_FAST              24 (increment)
+
+161    L6:     LOAD_FAST               23 (compare)
+               PUSH_NULL
+               LOAD_FAST                1 (dt1)
+               LOAD_FAST               22 (dtm)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       55 (to L8)
+
+162    L7:     LOAD_FAST                4 (months)
+               LOAD_FAST               24 (increment)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (months)
+
+163            LOAD_FAST                0 (self)
+               LOAD_ATTR               47 (_set_months + NULL|self)
+               LOAD_FAST                4 (months)
+               CALL                     1
+               POP_TOP
+
+164            LOAD_FAST                0 (self)
+               LOAD_ATTR               49 (__radd__ + NULL|self)
+               LOAD_FAST                2 (dt2)
+               CALL                     1
+               STORE_FAST              22 (dtm)
+
+161            LOAD_FAST               23 (compare)
+               PUSH_NULL
+               LOAD_FAST                1 (dt1)
+               LOAD_FAST               22 (dtm)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L8)
+               JUMP_BACKWARD           55 (to L7)
+
+167    L8:     LOAD_FAST                1 (dt1)
+               LOAD_FAST               22 (dtm)
+               BINARY_OP               10 (-)
+               STORE_FAST              25 (delta)
+
+168            LOAD_FAST               25 (delta)
+               LOAD_ATTR               24 (seconds)
+               LOAD_FAST               25 (delta)
+               LOAD_ATTR               16 (days)
+               LOAD_CONST               6 (86400)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              12 (seconds)
+
+169            LOAD_FAST               25 (delta)
+               LOAD_ATTR               26 (microseconds)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              13 (microseconds)
+               EXTENDED_ARG             1
+               JUMP_FORWARD           370 (to L21)
+
+172    L9:     LOAD_GLOBAL             57 (any + NULL)
+               LOAD_CONST               7 (<code object <genexpr> at 0x00000134ABCF6310, file "dateutil/relativedelta.py", line 172>)
+               MAKE_FUNCTION
+               LOAD_FAST_LOAD_FAST     52 (years, months)
+               BUILD_TUPLE              2
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       11 (to L10)
+
+173            LOAD_GLOBAL             59 (ValueError + NULL)
+               LOAD_CONST               8 ('Non-integer years and months are ambiguous and not currently supported.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+177   L10:     LOAD_GLOBAL             61 (int + NULL)
+               LOAD_FAST                3 (years)
+               CALL                     1
+               LOAD_FAST                0 (self)
+               STORE_ATTR               6 (years)
+
+178            LOAD_GLOBAL             61 (int + NULL)
+               LOAD_FAST                4 (months)
+               CALL                     1
+               LOAD_FAST                0 (self)
+               STORE_ATTR               7 (months)
+
+179            LOAD_FAST_LOAD_FAST     87 (days, weeks)
+               LOAD_CONST               9 (7)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               8 (days)
+
+180            LOAD_FAST_LOAD_FAST     96 (leapdays, self)
+               STORE_ATTR               9 (leapdays)
+
+181            LOAD_FAST_LOAD_FAST    128 (hours, self)
+               STORE_ATTR              10 (hours)
+
+182            LOAD_FAST_LOAD_FAST    144 (minutes, self)
+               STORE_ATTR              11 (minutes)
+
+183            LOAD_FAST_LOAD_FAST    160 (seconds, self)
+               STORE_ATTR              12 (seconds)
+
+184            LOAD_FAST_LOAD_FAST    176 (microseconds, self)
+               STORE_ATTR              13 (microseconds)
+
+187            LOAD_FAST_LOAD_FAST    192 (year, self)
+               STORE_ATTR              14 (year)
+
+188            LOAD_FAST_LOAD_FAST    208 (month, self)
+               STORE_ATTR              15 (month)
+
+189            LOAD_FAST_LOAD_FAST    224 (day, self)
+               STORE_ATTR              16 (day)
+
+190            LOAD_FAST               18 (hour)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              18 (hour)
+
+191            LOAD_FAST               19 (minute)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              19 (minute)
+
+192            LOAD_FAST               20 (second)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              20 (second)
+
+193            LOAD_FAST               21 (microsecond)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              21 (microsecond)
+
+195            LOAD_GLOBAL             57 (any + NULL)
+               LOAD_CONST              10 (<code object <genexpr> at 0x00000134ABCF6430, file "dateutil/relativedelta.py", line 195>)
+               MAKE_FUNCTION
+
+196            LOAD_FAST_LOAD_FAST    205 (year, month)
+               LOAD_FAST               14 (day)
+               LOAD_FAST               18 (hour)
+
+197            LOAD_FAST               19 (minute)
+               LOAD_FAST               20 (second)
+               LOAD_FAST               21 (microsecond)
+
+196            BUILD_TUPLE              7
+               GET_ITER
+
+195            CALL                     0
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       16 (to L11)
+
+199            LOAD_GLOBAL             63 (warn + NULL)
+               LOAD_CONST              11 ('Non-integer value passed as absolute information. This is not a well-defined condition and will raise errors in future versions.')
+
+201            LOAD_GLOBAL             64 (DeprecationWarning)
+
+199            CALL                     2
+               POP_TOP
+
+203   L11:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST               15 (weekday)
+               LOAD_GLOBAL             66 (integer_types)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       15 (to L12)
+
+204            LOAD_GLOBAL             68 (weekdays)
+               LOAD_FAST               15 (weekday)
+               BINARY_SUBSCR
+               LOAD_FAST                0 (self)
+               STORE_ATTR              17 (weekday)
+               JUMP_FORWARD             6 (to L13)
+
+206   L12:     LOAD_FAST_LOAD_FAST    240 (weekday, self)
+               STORE_ATTR              17 (weekday)
+
+208   L13:     LOAD_CONST               2 (0)
+               STORE_FAST              26 (yday)
+
+209            LOAD_FAST               17 (nlyearday)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L14)
+
+210            LOAD_FAST               17 (nlyearday)
+               STORE_FAST              26 (yday)
+               JUMP_FORWARD            22 (to L15)
+
+211   L14:     LOAD_FAST               16 (yearday)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       15 (to L15)
+
+212            LOAD_FAST               16 (yearday)
+               STORE_FAST              26 (yday)
+
+213            LOAD_FAST               16 (yearday)
+               LOAD_CONST              12 (59)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE        7 (to L15)
+
+214            LOAD_CONST               5 (-1)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               9 (leapdays)
+
+215   L15:     LOAD_FAST               26 (yday)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       87 (to L21)
+
+216            BUILD_LIST               0
+               LOAD_CONST              13 ((31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 366))
+               LIST_EXTEND              1
+               STORE_FAST              27 (ydayidx)
+
+218            LOAD_GLOBAL             71 (enumerate + NULL)
+               LOAD_FAST               27 (ydayidx)
+               CALL                     1
+               GET_ITER
+      L16:     FOR_ITER                54 (to L20)
+               UNPACK_SEQUENCE          2
+               STORE_FAST              28 (idx)
+               STORE_FAST              29 (ydays)
+
+219            LOAD_FAST               26 (yday)
+               LOAD_FAST               29 (ydays)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_TRUE         2 (to L17)
+               JUMP_BACKWARD           14 (to L16)
+
+220   L17:     LOAD_FAST               28 (idx)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              15 (month)
+
+221            LOAD_FAST               28 (idx)
+               LOAD_CONST               2 (0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        8 (to L18)
+
+222            LOAD_FAST               26 (yday)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              16 (day)
+               JUMP_FORWARD            16 (to L19)
+
+224   L18:     LOAD_FAST               26 (yday)
+               LOAD_FAST               27 (ydayidx)
+               LOAD_FAST               28 (idx)
+               LOAD_CONST               4 (1)
+               BINARY_OP               10 (-)
+               BINARY_SUBSCR
+               BINARY_OP               10 (-)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              16 (day)
+
+225   L19:     POP_TOP
+               JUMP_FORWARD            16 (to L21)
+
+218   L20:     END_FOR
+               POP_TOP
+
+227            LOAD_GLOBAL             59 (ValueError + NULL)
+               LOAD_CONST              14 ('invalid year day (%d)')
+               LOAD_FAST               26 (yday)
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+229   L21:     LOAD_FAST                0 (self)
+               LOAD_ATTR               73 (_fix + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object <genexpr> at 0x00000134ABCF6310, file "dateutil/relativedelta.py", line 172>:
+ 172           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                29 (to L4)
+               STORE_FAST_LOAD_FAST    17 (x, x)
+               LOAD_CONST               0 (None)
+               IS_OP                    1
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       14 (to L3)
+               POP_TOP
+               LOAD_FAST                1 (x)
+               LOAD_GLOBAL              1 (int + NULL)
+               LOAD_FAST                1 (x)
+               CALL                     1
+               COMPARE_OP             103 (!=)
+       L3:     YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           31 (to L2)
+       L4:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L5:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L5 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x00000134ABCF6430, file "dateutil/relativedelta.py", line 195>:
+ 195           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 196           GET_ITER
+       L2:     FOR_ITER                30 (to L4)
+               STORE_FAST               1 (x)
+
+ 195           LOAD_FAST                1 (x)
+               LOAD_CONST               0 (None)
+               IS_OP                    1
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       14 (to L3)
+               POP_TOP
+               LOAD_GLOBAL              1 (int + NULL)
+               LOAD_FAST                1 (x)
+               CALL                     1
+               LOAD_FAST                1 (x)
+               COMPARE_OP             103 (!=)
+       L3:     YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           32 (to L2)
+
+ 196   L4:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L5:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L5 [0] lasti
+
+Disassembly of <code object _fix at 0x00000134AB5604F0, file "dateutil/relativedelta.py", line 231>:
+231           RESUME                   0
+
+232           LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (microseconds)
+              CALL                     1
+              LOAD_CONST               1 (999999)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       80 (to L1)
+
+233           LOAD_GLOBAL              5 (_sign + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (microseconds)
+              CALL                     1
+              STORE_FAST               1 (s)
+
+234           LOAD_GLOBAL              7 (divmod + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (microseconds)
+              LOAD_FAST                1 (s)
+              BINARY_OP                5 (*)
+              LOAD_CONST               2 (1000000)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (div, mod)
+
+235           LOAD_FAST_LOAD_FAST     49 (mod, s)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (microseconds)
+
+236           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                8 (seconds)
+              LOAD_FAST_LOAD_FAST     33 (div, s)
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               4 (seconds)
+
+237   L1:     LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (seconds)
+              CALL                     1
+              LOAD_CONST               3 (59)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       80 (to L2)
+
+238           LOAD_GLOBAL              5 (_sign + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (seconds)
+              CALL                     1
+              STORE_FAST               1 (s)
+
+239           LOAD_GLOBAL              7 (divmod + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (seconds)
+              LOAD_FAST                1 (s)
+              BINARY_OP                5 (*)
+              LOAD_CONST               4 (60)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (div, mod)
+
+240           LOAD_FAST_LOAD_FAST     49 (mod, s)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (seconds)
+
+241           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR               10 (minutes)
+              LOAD_FAST_LOAD_FAST     33 (div, s)
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               5 (minutes)
+
+242   L2:     LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (minutes)
+              CALL                     1
+              LOAD_CONST               3 (59)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       80 (to L3)
+
+243           LOAD_GLOBAL              5 (_sign + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (minutes)
+              CALL                     1
+              STORE_FAST               1 (s)
+
+244           LOAD_GLOBAL              7 (divmod + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (minutes)
+              LOAD_FAST                1 (s)
+              BINARY_OP                5 (*)
+              LOAD_CONST               4 (60)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (div, mod)
+
+245           LOAD_FAST_LOAD_FAST     49 (mod, s)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (minutes)
+
+246           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR               12 (hours)
+              LOAD_FAST_LOAD_FAST     33 (div, s)
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               6 (hours)
+
+247   L3:     LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (hours)
+              CALL                     1
+              LOAD_CONST               5 (23)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       80 (to L4)
+
+248           LOAD_GLOBAL              5 (_sign + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (hours)
+              CALL                     1
+              STORE_FAST               1 (s)
+
+249           LOAD_GLOBAL              7 (divmod + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (hours)
+              LOAD_FAST                1 (s)
+              BINARY_OP                5 (*)
+              LOAD_CONST               6 (24)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (div, mod)
+
+250           LOAD_FAST_LOAD_FAST     49 (mod, s)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (hours)
+
+251           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR               14 (days)
+              LOAD_FAST_LOAD_FAST     33 (div, s)
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               7 (days)
+
+252   L4:     LOAD_GLOBAL              1 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (months)
+              CALL                     1
+              LOAD_CONST               7 (11)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       80 (to L5)
+
+253           LOAD_GLOBAL              5 (_sign + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (months)
+              CALL                     1
+              STORE_FAST               1 (s)
+
+254           LOAD_GLOBAL              7 (divmod + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (months)
+              LOAD_FAST                1 (s)
+              BINARY_OP                5 (*)
+              LOAD_CONST               8 (12)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (div, mod)
+
+255           LOAD_FAST_LOAD_FAST     49 (mod, s)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (months)
+
+256           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR               18 (years)
+              LOAD_FAST_LOAD_FAST     33 (div, s)
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               9 (years)
+
+257   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (hours)
+              TO_BOOL
+              POP_JUMP_IF_TRUE       103 (to L6)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (minutes)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        86 (to L6)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (seconds)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        69 (to L6)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (microseconds)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        52 (to L6)
+
+258           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (hour)
+              POP_JUMP_IF_NOT_NONE    39 (to L6)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (minute)
+              POP_JUMP_IF_NOT_NONE    26 (to L6)
+
+259           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (second)
+              POP_JUMP_IF_NOT_NONE    13 (to L6)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (microsecond)
+              POP_JUMP_IF_NONE         8 (to L7)
+
+260   L6:     LOAD_CONST               9 (1)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              14 (_has_time)
+              RETURN_CONST             0 (None)
+
+262   L7:     LOAD_CONST              10 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              14 (_has_time)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object weeks at 0x00000134ABCB1F30, file "dateutil/relativedelta.py", line 264>:
+264           RESUME                   0
+
+266           LOAD_GLOBAL              1 (int + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (days)
+              LOAD_CONST               1 (7.0)
+              BINARY_OP               11 (/)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object weeks at 0x00000134ABCF6670, file "dateutil/relativedelta.py", line 268>:
+268           RESUME                   0
+
+270           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (days)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (weeks)
+              LOAD_CONST               1 (7)
+              BINARY_OP                5 (*)
+              BINARY_OP               10 (-)
+              LOAD_FAST                1 (value)
+              LOAD_CONST               1 (7)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (days)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _set_months at 0x00000134ABCB9070, file "dateutil/relativedelta.py", line 272>:
+272           RESUME                   0
+
+273           LOAD_FAST_LOAD_FAST     16 (months, self)
+              STORE_ATTR               0 (months)
+
+274           LOAD_GLOBAL              3 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (months)
+              CALL                     1
+              LOAD_CONST               1 (11)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       67 (to L1)
+
+275           LOAD_GLOBAL              5 (_sign + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (months)
+              CALL                     1
+              STORE_FAST               2 (s)
+
+276           LOAD_GLOBAL              7 (divmod + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (months)
+              LOAD_FAST                2 (s)
+              BINARY_OP                5 (*)
+              LOAD_CONST               2 (12)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (div, mod)
+
+277           LOAD_FAST_LOAD_FAST     66 (mod, s)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (months)
+
+278           LOAD_FAST_LOAD_FAST     50 (div, s)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (years)
+              RETURN_CONST             0 (None)
+
+280   L1:     LOAD_CONST               3 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (years)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object normalized at 0x00000134AB65F6F0, file "dateutil/relativedelta.py", line 282>:
+282           RESUME                   0
+
+294           LOAD_GLOBAL              1 (int + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (days)
+              CALL                     1
+              STORE_FAST               1 (days)
+
+296           LOAD_GLOBAL              5 (round + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (hours)
+              LOAD_CONST               1 (24)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (days)
+              LOAD_FAST                1 (days)
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 (11)
+              CALL                     2
+              STORE_FAST               2 (hours_f)
+
+297           LOAD_GLOBAL              1 (int + NULL)
+              LOAD_FAST                2 (hours_f)
+              CALL                     1
+              STORE_FAST               3 (hours)
+
+299           LOAD_GLOBAL              5 (round + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (minutes)
+              LOAD_CONST               3 (60)
+              LOAD_FAST_LOAD_FAST     35 (hours_f, hours)
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              LOAD_CONST               4 (10)
+              CALL                     2
+              STORE_FAST               4 (minutes_f)
+
+300           LOAD_GLOBAL              1 (int + NULL)
+              LOAD_FAST                4 (minutes_f)
+              CALL                     1
+              STORE_FAST               5 (minutes)
+
+302           LOAD_GLOBAL              5 (round + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (seconds)
+              LOAD_CONST               3 (60)
+              LOAD_FAST_LOAD_FAST     69 (minutes_f, minutes)
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              LOAD_CONST               5 (8)
+              CALL                     2
+              STORE_FAST               6 (seconds_f)
+
+303           LOAD_GLOBAL              1 (int + NULL)
+              LOAD_FAST                6 (seconds_f)
+              CALL                     1
+              STORE_FAST               7 (seconds)
+
+305           LOAD_GLOBAL              5 (round + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (microseconds)
+              LOAD_CONST               6 (1000000.0)
+              LOAD_FAST_LOAD_FAST    103 (seconds_f, seconds)
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              CALL                     1
+              STORE_FAST               8 (microseconds)
+
+308           LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (__class__ + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (years)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (months)
+
+309           LOAD_FAST_LOAD_FAST     19 (days, hours)
+              LOAD_FAST                5 (minutes)
+
+310           LOAD_FAST_LOAD_FAST    120 (seconds, microseconds)
+
+311           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (leapdays)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (year)
+
+312           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (month)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (day)
+
+313           LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (weekday)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               30 (hour)
+
+314           LOAD_FAST                0 (self)
+              LOAD_ATTR               32 (minute)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               34 (second)
+
+315           LOAD_FAST                0 (self)
+              LOAD_ATTR               36 (microsecond)
+
+308           LOAD_CONST               7 (('years', 'months', 'days', 'hours', 'minutes', 'seconds', 'microseconds', 'leapdays', 'year', 'month', 'day', 'weekday', 'hour', 'minute', 'second', 'microsecond'))
+              CALL_KW                 16
+              RETURN_VALUE
+
+Disassembly of <code object __add__ at 0x00000134AB8CAD70, file "dateutil/relativedelta.py", line 317>:
+317            RESUME                   0
+
+318            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (other)
+               LOAD_GLOBAL              2 (relativedelta)
+               CALL                     2
+               TO_BOOL
+               EXTENDED_ARG             1
+               POP_JUMP_IF_FALSE      503 (to L17)
+
+319            LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (__class__ + NULL|self)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR                6 (years)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (years)
+               BINARY_OP                0 (+)
+
+320            LOAD_FAST                1 (other)
+               LOAD_ATTR                8 (months)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (months)
+               BINARY_OP                0 (+)
+
+321            LOAD_FAST                1 (other)
+               LOAD_ATTR               10 (days)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (days)
+               BINARY_OP                0 (+)
+
+322            LOAD_FAST                1 (other)
+               LOAD_ATTR               12 (hours)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (hours)
+               BINARY_OP                0 (+)
+
+323            LOAD_FAST                1 (other)
+               LOAD_ATTR               14 (minutes)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               14 (minutes)
+               BINARY_OP                0 (+)
+
+324            LOAD_FAST                1 (other)
+               LOAD_ATTR               16 (seconds)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               16 (seconds)
+               BINARY_OP                0 (+)
+
+325            LOAD_FAST                1 (other)
+               LOAD_ATTR               18 (microseconds)
+
+326            LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (microseconds)
+
+325            BINARY_OP                0 (+)
+
+327            LOAD_FAST                1 (other)
+               LOAD_ATTR               20 (leapdays)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L1)
+               POP_TOP
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               20 (leapdays)
+
+328    L1:     LOAD_FAST                1 (other)
+               LOAD_ATTR               22 (year)
+               POP_JUMP_IF_NONE        12 (to L2)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               22 (year)
+               JUMP_FORWARD            11 (to L3)
+
+329    L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR               22 (year)
+
+330    L3:     LOAD_FAST                1 (other)
+               LOAD_ATTR               24 (month)
+               POP_JUMP_IF_NONE        12 (to L4)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               24 (month)
+               JUMP_FORWARD            11 (to L5)
+
+331    L4:     LOAD_FAST                0 (self)
+               LOAD_ATTR               24 (month)
+
+332    L5:     LOAD_FAST                1 (other)
+               LOAD_ATTR               26 (day)
+               POP_JUMP_IF_NONE        12 (to L6)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               26 (day)
+               JUMP_FORWARD            11 (to L7)
+
+333    L6:     LOAD_FAST                0 (self)
+               LOAD_ATTR               26 (day)
+
+334    L7:     LOAD_FAST                1 (other)
+               LOAD_ATTR               28 (weekday)
+               POP_JUMP_IF_NONE        12 (to L8)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               28 (weekday)
+               JUMP_FORWARD            11 (to L9)
+
+335    L8:     LOAD_FAST                0 (self)
+               LOAD_ATTR               28 (weekday)
+
+336    L9:     LOAD_FAST                1 (other)
+               LOAD_ATTR               30 (hour)
+               POP_JUMP_IF_NONE        12 (to L10)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               30 (hour)
+               JUMP_FORWARD            11 (to L11)
+
+337   L10:     LOAD_FAST                0 (self)
+               LOAD_ATTR               30 (hour)
+
+338   L11:     LOAD_FAST                1 (other)
+               LOAD_ATTR               32 (minute)
+               POP_JUMP_IF_NONE        12 (to L12)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               32 (minute)
+               JUMP_FORWARD            11 (to L13)
+
+339   L12:     LOAD_FAST                0 (self)
+               LOAD_ATTR               32 (minute)
+
+340   L13:     LOAD_FAST                1 (other)
+               LOAD_ATTR               34 (second)
+               POP_JUMP_IF_NONE        12 (to L14)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               34 (second)
+               JUMP_FORWARD            11 (to L15)
+
+341   L14:     LOAD_FAST                0 (self)
+               LOAD_ATTR               34 (second)
+
+342   L15:     LOAD_FAST                1 (other)
+               LOAD_ATTR               36 (microsecond)
+
+343            NOP
+
+342            POP_JUMP_IF_NONE        14 (to L16)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               36 (microsecond)
+
+319            LOAD_CONST               1 (('years', 'months', 'days', 'hours', 'minutes', 'seconds', 'microseconds', 'leapdays', 'year', 'month', 'day', 'weekday', 'hour', 'minute', 'second', 'microsecond'))
+               CALL_KW                 16
+               RETURN_VALUE
+
+344   L16:     LOAD_FAST                0 (self)
+               LOAD_ATTR               36 (microsecond)
+
+319            LOAD_CONST               1 (('years', 'months', 'days', 'hours', 'minutes', 'seconds', 'microseconds', 'leapdays', 'year', 'month', 'day', 'weekday', 'hour', 'minute', 'second', 'microsecond'))
+               CALL_KW                 16
+               RETURN_VALUE
+
+345   L17:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (other)
+               LOAD_GLOBAL             38 (datetime)
+               LOAD_ATTR               40 (timedelta)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE      229 (to L18)
+
+346            LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (__class__ + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (years)
+
+347            LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (months)
+
+348            LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (days)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               10 (days)
+               BINARY_OP                0 (+)
+
+349            LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (hours)
+
+350            LOAD_FAST                0 (self)
+               LOAD_ATTR               14 (minutes)
+
+351            LOAD_FAST                0 (self)
+               LOAD_ATTR               16 (seconds)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               16 (seconds)
+               BINARY_OP                0 (+)
+
+352            LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (microseconds)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               18 (microseconds)
+               BINARY_OP                0 (+)
+
+353            LOAD_FAST                0 (self)
+               LOAD_ATTR               20 (leapdays)
+
+354            LOAD_FAST                0 (self)
+               LOAD_ATTR               22 (year)
+
+355            LOAD_FAST                0 (self)
+               LOAD_ATTR               24 (month)
+
+356            LOAD_FAST                0 (self)
+               LOAD_ATTR               26 (day)
+
+357            LOAD_FAST                0 (self)
+               LOAD_ATTR               28 (weekday)
+
+358            LOAD_FAST                0 (self)
+               LOAD_ATTR               30 (hour)
+
+359            LOAD_FAST                0 (self)
+               LOAD_ATTR               32 (minute)
+
+360            LOAD_FAST                0 (self)
+               LOAD_ATTR               34 (second)
+
+361            LOAD_FAST                0 (self)
+               LOAD_ATTR               36 (microsecond)
+
+346            LOAD_CONST               1 (('years', 'months', 'days', 'hours', 'minutes', 'seconds', 'microseconds', 'leapdays', 'year', 'month', 'day', 'weekday', 'hour', 'minute', 'second', 'microsecond'))
+               CALL_KW                 16
+               RETURN_VALUE
+
+362   L18:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (other)
+               LOAD_GLOBAL             38 (datetime)
+               LOAD_ATTR               42 (date)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         6 (to L19)
+
+363            LOAD_GLOBAL             44 (NotImplemented)
+               RETURN_VALUE
+
+364   L19:     LOAD_FAST                0 (self)
+               LOAD_ATTR               46 (_has_time)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       76 (to L20)
+               LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (other)
+               LOAD_GLOBAL             38 (datetime)
+               LOAD_ATTR               38 (datetime)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        45 (to L20)
+
+365            LOAD_GLOBAL             38 (datetime)
+               LOAD_ATTR               38 (datetime)
+               LOAD_ATTR               49 (fromordinal + NULL|self)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               51 (toordinal + NULL|self)
+               CALL                     0
+               CALL                     1
+               STORE_FAST               1 (other)
+
+366   L20:     LOAD_FAST                0 (self)
+               LOAD_ATTR               22 (year)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L21)
+               POP_TOP
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               22 (year)
+      L21:     LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (years)
+               BINARY_OP                0 (+)
+               STORE_FAST               2 (year)
+
+367            LOAD_FAST                0 (self)
+               LOAD_ATTR               24 (month)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L22)
+               POP_TOP
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               24 (month)
+      L22:     STORE_FAST               3 (month)
+
+368            LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (months)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       84 (to L26)
+
+369            LOAD_CONST               2 (1)
+               LOAD_GLOBAL             53 (abs + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (months)
+               CALL                     1
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        7 (to L23)
+               LOAD_CONST               3 (12)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_TRUE         5 (to L24)
+               LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+      L23:     POP_TOP
+               LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+
+370   L24:     LOAD_FAST_LOAD_FAST     48 (month, self)
+               LOAD_ATTR                8 (months)
+               BINARY_OP               13 (+=)
+               STORE_FAST               3 (month)
+
+371            LOAD_FAST                3 (month)
+               LOAD_CONST               3 (12)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       11 (to L25)
+
+372            LOAD_FAST                2 (year)
+               LOAD_CONST               2 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               2 (year)
+
+373            LOAD_FAST                3 (month)
+               LOAD_CONST               3 (12)
+               BINARY_OP               23 (-=)
+               STORE_FAST               3 (month)
+               JUMP_FORWARD            16 (to L26)
+
+374   L25:     LOAD_FAST                3 (month)
+               LOAD_CONST               2 (1)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       10 (to L26)
+
+375            LOAD_FAST                2 (year)
+               LOAD_CONST               2 (1)
+               BINARY_OP               23 (-=)
+               STORE_FAST               2 (year)
+
+376            LOAD_FAST                3 (month)
+               LOAD_CONST               3 (12)
+               BINARY_OP               13 (+=)
+               STORE_FAST               3 (month)
+
+377   L26:     LOAD_GLOBAL             55 (min + NULL)
+               LOAD_GLOBAL             56 (calendar)
+               LOAD_ATTR               58 (monthrange)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     35 (year, month)
+               CALL                     2
+               LOAD_CONST               2 (1)
+               BINARY_SUBSCR
+
+378            LOAD_FAST                0 (self)
+               LOAD_ATTR               26 (day)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L27)
+               POP_TOP
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               26 (day)
+
+377   L27:     CALL                     2
+               STORE_FAST               4 (day)
+
+379            LOAD_FAST_LOAD_FAST     35 (year, month)
+               LOAD_FAST                4 (day)
+               LOAD_CONST               4 (('year', 'month', 'day'))
+               BUILD_CONST_KEY_MAP      3
+               STORE_FAST               5 (repl)
+
+380            LOAD_CONST               5 (('hour', 'minute', 'second', 'microsecond'))
+               GET_ITER
+      L28:     FOR_ITER                23 (to L30)
+               STORE_FAST               6 (attr)
+
+381            LOAD_GLOBAL             61 (getattr + NULL)
+               LOAD_FAST_LOAD_FAST      6 (self, attr)
+               CALL                     2
+               STORE_FAST               7 (value)
+
+382            LOAD_FAST                7 (value)
+               POP_JUMP_IF_NOT_NONE     2 (to L29)
+               JUMP_BACKWARD           19 (to L28)
+
+383   L29:     LOAD_FAST_LOAD_FAST    117 (value, repl)
+               LOAD_FAST                6 (attr)
+               STORE_SUBSCR
+               JUMP_BACKWARD           25 (to L28)
+
+380   L30:     END_FOR
+               POP_TOP
+
+384            LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (days)
+               STORE_FAST               8 (days)
+
+385            LOAD_FAST                0 (self)
+               LOAD_ATTR               20 (leapdays)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       47 (to L31)
+               LOAD_FAST                3 (month)
+               LOAD_CONST               6 (2)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       41 (to L31)
+               LOAD_GLOBAL             56 (calendar)
+               LOAD_ATTR               62 (isleap)
+               PUSH_NULL
+               LOAD_FAST                2 (year)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       14 (to L31)
+
+386            LOAD_FAST_LOAD_FAST    128 (days, self)
+               LOAD_ATTR               20 (leapdays)
+               BINARY_OP               13 (+=)
+               STORE_FAST               8 (days)
+
+387   L31:     LOAD_FAST                1 (other)
+               LOAD_ATTR               64 (replace)
+               PUSH_NULL
+               LOAD_CONST              12 (())
+               BUILD_MAP                0
+               LOAD_FAST                5 (repl)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+
+388            LOAD_GLOBAL             38 (datetime)
+               LOAD_ATTR               40 (timedelta)
+               PUSH_NULL
+               LOAD_FAST                8 (days)
+
+389            LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (hours)
+
+390            LOAD_FAST                0 (self)
+               LOAD_ATTR               14 (minutes)
+
+391            LOAD_FAST                0 (self)
+               LOAD_ATTR               16 (seconds)
+
+392            LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (microseconds)
+
+388            LOAD_CONST               7 (('days', 'hours', 'minutes', 'seconds', 'microseconds'))
+               CALL_KW                  5
+
+387            BINARY_OP                0 (+)
+               STORE_FAST               9 (ret)
+
+393            LOAD_FAST                0 (self)
+               LOAD_ATTR               28 (weekday)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      156 (to L35)
+
+394            LOAD_FAST                0 (self)
+               LOAD_ATTR               28 (weekday)
+               LOAD_ATTR               28 (weekday)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               28 (weekday)
+               LOAD_ATTR               66 (n)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L32)
+               POP_TOP
+               LOAD_CONST               2 (1)
+      L32:     STORE_FAST_STORE_FAST  186 (nth, weekday)
+
+395            LOAD_GLOBAL             53 (abs + NULL)
+               LOAD_FAST               11 (nth)
+               CALL                     1
+               LOAD_CONST               2 (1)
+               BINARY_OP               10 (-)
+               LOAD_CONST               8 (7)
+               BINARY_OP                5 (*)
+               STORE_FAST              12 (jumpdays)
+
+396            LOAD_FAST               11 (nth)
+               LOAD_CONST               9 (0)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       29 (to L33)
+
+397            LOAD_FAST               12 (jumpdays)
+               LOAD_CONST               8 (7)
+               LOAD_FAST                9 (ret)
+               LOAD_ATTR               29 (weekday + NULL|self)
+               CALL                     0
+               BINARY_OP               10 (-)
+               LOAD_FAST               10 (weekday)
+               BINARY_OP                0 (+)
+               LOAD_CONST               8 (7)
+               BINARY_OP                6 (%)
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (jumpdays)
+               JUMP_FORWARD            29 (to L34)
+
+399   L33:     LOAD_FAST_LOAD_FAST    201 (jumpdays, ret)
+               LOAD_ATTR               29 (weekday + NULL|self)
+               CALL                     0
+               LOAD_FAST               10 (weekday)
+               BINARY_OP               10 (-)
+               LOAD_CONST               8 (7)
+               BINARY_OP                6 (%)
+               BINARY_OP               13 (+=)
+               STORE_FAST              12 (jumpdays)
+
+400            LOAD_FAST               12 (jumpdays)
+               LOAD_CONST              10 (-1)
+               BINARY_OP               18 (*=)
+               STORE_FAST              12 (jumpdays)
+
+401   L34:     LOAD_FAST                9 (ret)
+               LOAD_GLOBAL             38 (datetime)
+               LOAD_ATTR               40 (timedelta)
+               PUSH_NULL
+               LOAD_FAST               12 (jumpdays)
+               LOAD_CONST              11 (('days',))
+               CALL_KW                  1
+               BINARY_OP               13 (+=)
+               STORE_FAST               9 (ret)
+
+402   L35:     LOAD_FAST                9 (ret)
+               RETURN_VALUE
+
+Disassembly of <code object __radd__ at 0x00000134AB86A6A0, file "dateutil/relativedelta.py", line 404>:
+404           RESUME                   0
+
+405           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (__add__ + NULL|self)
+              LOAD_FAST                1 (other)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __rsub__ at 0x00000134AB79BEE0, file "dateutil/relativedelta.py", line 407>:
+407           RESUME                   0
+
+408           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (__neg__ + NULL|self)
+              CALL                     0
+              LOAD_ATTR                3 (__radd__ + NULL|self)
+              LOAD_FAST                1 (other)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __sub__ at 0x00000134AB8CBE80, file "dateutil/relativedelta.py", line 410>:
+410            RESUME                   0
+
+411            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (other)
+               LOAD_GLOBAL              2 (relativedelta)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         6 (to L1)
+
+412            LOAD_GLOBAL              4 (NotImplemented)
+               RETURN_VALUE
+
+413    L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (__class__ + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (years)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR                8 (years)
+               BINARY_OP               10 (-)
+
+414            LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (months)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               10 (months)
+               BINARY_OP               10 (-)
+
+415            LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (days)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               12 (days)
+               BINARY_OP               10 (-)
+
+416            LOAD_FAST                0 (self)
+               LOAD_ATTR               14 (hours)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               14 (hours)
+               BINARY_OP               10 (-)
+
+417            LOAD_FAST                0 (self)
+               LOAD_ATTR               16 (minutes)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               16 (minutes)
+               BINARY_OP               10 (-)
+
+418            LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (seconds)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               18 (seconds)
+               BINARY_OP               10 (-)
+
+419            LOAD_FAST                0 (self)
+               LOAD_ATTR               20 (microseconds)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               20 (microseconds)
+               BINARY_OP               10 (-)
+
+420            LOAD_FAST                0 (self)
+               LOAD_ATTR               22 (leapdays)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L2)
+               POP_TOP
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               22 (leapdays)
+
+421    L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR               24 (year)
+               POP_JUMP_IF_NONE        12 (to L3)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               24 (year)
+               JUMP_FORWARD            11 (to L4)
+
+422    L3:     LOAD_FAST                1 (other)
+               LOAD_ATTR               24 (year)
+
+423    L4:     LOAD_FAST                0 (self)
+               LOAD_ATTR               26 (month)
+               POP_JUMP_IF_NONE        12 (to L5)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               26 (month)
+               JUMP_FORWARD            11 (to L6)
+
+424    L5:     LOAD_FAST                1 (other)
+               LOAD_ATTR               26 (month)
+
+425    L6:     LOAD_FAST                0 (self)
+               LOAD_ATTR               28 (day)
+               POP_JUMP_IF_NONE        12 (to L7)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               28 (day)
+               JUMP_FORWARD            11 (to L8)
+
+426    L7:     LOAD_FAST                1 (other)
+               LOAD_ATTR               28 (day)
+
+427    L8:     LOAD_FAST                0 (self)
+               LOAD_ATTR               30 (weekday)
+               POP_JUMP_IF_NONE        12 (to L9)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               30 (weekday)
+               JUMP_FORWARD            11 (to L10)
+
+428    L9:     LOAD_FAST                1 (other)
+               LOAD_ATTR               30 (weekday)
+
+429   L10:     LOAD_FAST                0 (self)
+               LOAD_ATTR               32 (hour)
+               POP_JUMP_IF_NONE        12 (to L11)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               32 (hour)
+               JUMP_FORWARD            11 (to L12)
+
+430   L11:     LOAD_FAST                1 (other)
+               LOAD_ATTR               32 (hour)
+
+431   L12:     LOAD_FAST                0 (self)
+               LOAD_ATTR               34 (minute)
+               POP_JUMP_IF_NONE        12 (to L13)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               34 (minute)
+               JUMP_FORWARD            11 (to L14)
+
+432   L13:     LOAD_FAST                1 (other)
+               LOAD_ATTR               34 (minute)
+
+433   L14:     LOAD_FAST                0 (self)
+               LOAD_ATTR               36 (second)
+               POP_JUMP_IF_NONE        12 (to L15)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               36 (second)
+               JUMP_FORWARD            11 (to L16)
+
+434   L15:     LOAD_FAST                1 (other)
+               LOAD_ATTR               36 (second)
+
+435   L16:     LOAD_FAST                0 (self)
+               LOAD_ATTR               38 (microsecond)
+
+436            NOP
+
+435            POP_JUMP_IF_NONE        14 (to L17)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               38 (microsecond)
+
+413            LOAD_CONST               1 (('years', 'months', 'days', 'hours', 'minutes', 'seconds', 'microseconds', 'leapdays', 'year', 'month', 'day', 'weekday', 'hour', 'minute', 'second', 'microsecond'))
+               CALL_KW                 16
+               RETURN_VALUE
+
+437   L17:     LOAD_FAST                1 (other)
+               LOAD_ATTR               38 (microsecond)
+
+413            LOAD_CONST               1 (('years', 'months', 'days', 'hours', 'minutes', 'seconds', 'microseconds', 'leapdays', 'year', 'month', 'day', 'weekday', 'hour', 'minute', 'second', 'microsecond'))
+               CALL_KW                 16
+               RETURN_VALUE
+
+Disassembly of <code object __abs__ at 0x00000134AB8BB950, file "dateutil/relativedelta.py", line 439>:
+439           RESUME                   0
+
+440           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (__class__ + NULL|self)
+              LOAD_GLOBAL              3 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (years)
+              CALL                     1
+
+441           LOAD_GLOBAL              3 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (months)
+              CALL                     1
+
+442           LOAD_GLOBAL              3 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (days)
+              CALL                     1
+
+443           LOAD_GLOBAL              3 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (hours)
+              CALL                     1
+
+444           LOAD_GLOBAL              3 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (minutes)
+              CALL                     1
+
+445           LOAD_GLOBAL              3 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (seconds)
+              CALL                     1
+
+446           LOAD_GLOBAL              3 (abs + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (microseconds)
+              CALL                     1
+
+447           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (leapdays)
+
+448           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (year)
+
+449           LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (month)
+
+450           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (day)
+
+451           LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (weekday)
+
+452           LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (hour)
+
+453           LOAD_FAST                0 (self)
+              LOAD_ATTR               30 (minute)
+
+454           LOAD_FAST                0 (self)
+              LOAD_ATTR               32 (second)
+
+455           LOAD_FAST                0 (self)
+              LOAD_ATTR               34 (microsecond)
+
+440           LOAD_CONST               1 (('years', 'months', 'days', 'hours', 'minutes', 'seconds', 'microseconds', 'leapdays', 'year', 'month', 'day', 'weekday', 'hour', 'minute', 'second', 'microsecond'))
+              CALL_KW                 16
+              RETURN_VALUE
+
+Disassembly of <code object __neg__ at 0x00000134AB8C0BD0, file "dateutil/relativedelta.py", line 457>:
+457           RESUME                   0
+
+458           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (__class__ + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (years)
+              UNARY_NEGATIVE
+
+459           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (months)
+              UNARY_NEGATIVE
+
+460           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (days)
+              UNARY_NEGATIVE
+
+461           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (hours)
+              UNARY_NEGATIVE
+
+462           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (minutes)
+              UNARY_NEGATIVE
+
+463           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (seconds)
+              UNARY_NEGATIVE
+
+464           LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (microseconds)
+              UNARY_NEGATIVE
+
+465           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (leapdays)
+
+466           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (year)
+
+467           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (month)
+
+468           LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (day)
+
+469           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (weekday)
+
+470           LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (hour)
+
+471           LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (minute)
+
+472           LOAD_FAST                0 (self)
+              LOAD_ATTR               30 (second)
+
+473           LOAD_FAST                0 (self)
+              LOAD_ATTR               32 (microsecond)
+
+458           LOAD_CONST               1 (('years', 'months', 'days', 'hours', 'minutes', 'seconds', 'microseconds', 'leapdays', 'year', 'month', 'day', 'weekday', 'hour', 'minute', 'second', 'microsecond'))
+              CALL_KW                 16
+              RETURN_VALUE
+
+Disassembly of <code object __bool__ at 0x00000134AB61B950, file "dateutil/relativedelta.py", line 475>:
+475           RESUME                   0
+
+476           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (years)
+              TO_BOOL
+              UNARY_NOT
+              COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      332 (to L1)
+              POP_TOP
+
+477           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (months)
+              TO_BOOL
+              UNARY_NOT
+
+476           COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      307 (to L1)
+              POP_TOP
+
+478           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (days)
+              TO_BOOL
+              UNARY_NOT
+
+476           COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      282 (to L1)
+              POP_TOP
+
+479           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (hours)
+              TO_BOOL
+              UNARY_NOT
+
+476           COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      257 (to L1)
+              POP_TOP
+
+480           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (minutes)
+              TO_BOOL
+              UNARY_NOT
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      233 (to L1)
+              POP_TOP
+
+481           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (seconds)
+              TO_BOOL
+              UNARY_NOT
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      209 (to L1)
+              POP_TOP
+
+482           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (microseconds)
+              TO_BOOL
+              UNARY_NOT
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      185 (to L1)
+              POP_TOP
+
+483           LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (leapdays)
+              TO_BOOL
+              UNARY_NOT
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      161 (to L1)
+              POP_TOP
+
+484           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (year)
+              LOAD_CONST               0 (None)
+              IS_OP                    0
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      140 (to L1)
+              POP_TOP
+
+485           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (month)
+              LOAD_CONST               0 (None)
+              IS_OP                    0
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      119 (to L1)
+              POP_TOP
+
+486           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (day)
+              LOAD_CONST               0 (None)
+              IS_OP                    0
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       98 (to L1)
+              POP_TOP
+
+487           LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (weekday)
+              LOAD_CONST               0 (None)
+              IS_OP                    0
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       77 (to L1)
+              POP_TOP
+
+488           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (hour)
+              LOAD_CONST               0 (None)
+              IS_OP                    0
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       56 (to L1)
+              POP_TOP
+
+489           LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (minute)
+              LOAD_CONST               0 (None)
+              IS_OP                    0
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       35 (to L1)
+              POP_TOP
+
+490           LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (second)
+              LOAD_CONST               0 (None)
+              IS_OP                    0
+
+476           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L1)
+              POP_TOP
+
+491           LOAD_FAST                0 (self)
+              LOAD_ATTR               30 (microsecond)
+              LOAD_CONST               0 (None)
+              IS_OP                    0
+
+476   L1:     TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+Disassembly of <code object __mul__ at 0x00000134AB670CA0, file "dateutil/relativedelta.py", line 495>:
+ 495           RESUME                   0
+
+ 496           NOP
+
+ 497   L1:     LOAD_GLOBAL              1 (float + NULL)
+               LOAD_FAST                1 (other)
+               CALL                     1
+               STORE_FAST               2 (f)
+
+ 501   L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (__class__ + NULL|self)
+               LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (years)
+               LOAD_FAST                2 (f)
+               BINARY_OP                5 (*)
+               CALL                     1
+
+ 502           LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (months)
+               LOAD_FAST                2 (f)
+               BINARY_OP                5 (*)
+               CALL                     1
+
+ 503           LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               14 (days)
+               LOAD_FAST                2 (f)
+               BINARY_OP                5 (*)
+               CALL                     1
+
+ 504           LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               16 (hours)
+               LOAD_FAST                2 (f)
+               BINARY_OP                5 (*)
+               CALL                     1
+
+ 505           LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (minutes)
+               LOAD_FAST                2 (f)
+               BINARY_OP                5 (*)
+               CALL                     1
+
+ 506           LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               20 (seconds)
+               LOAD_FAST                2 (f)
+               BINARY_OP                5 (*)
+               CALL                     1
+
+ 507           LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               22 (microseconds)
+               LOAD_FAST                2 (f)
+               BINARY_OP                5 (*)
+               CALL                     1
+
+ 508           LOAD_FAST                0 (self)
+               LOAD_ATTR               24 (leapdays)
+
+ 509           LOAD_FAST                0 (self)
+               LOAD_ATTR               26 (year)
+
+ 510           LOAD_FAST                0 (self)
+               LOAD_ATTR               28 (month)
+
+ 511           LOAD_FAST                0 (self)
+               LOAD_ATTR               30 (day)
+
+ 512           LOAD_FAST                0 (self)
+               LOAD_ATTR               32 (weekday)
+
+ 513           LOAD_FAST                0 (self)
+               LOAD_ATTR               34 (hour)
+
+ 514           LOAD_FAST                0 (self)
+               LOAD_ATTR               36 (minute)
+
+ 515           LOAD_FAST                0 (self)
+               LOAD_ATTR               38 (second)
+
+ 516           LOAD_FAST                0 (self)
+               LOAD_ATTR               40 (microsecond)
+
+ 501           LOAD_CONST               1 (('years', 'months', 'days', 'hours', 'minutes', 'seconds', 'microseconds', 'leapdays', 'year', 'month', 'day', 'weekday', 'hour', 'minute', 'second', 'microsecond'))
+               CALL_KW                 16
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 498           LOAD_GLOBAL              2 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        9 (to L5)
+               POP_TOP
+
+ 499           LOAD_GLOBAL              4 (NotImplemented)
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+ 498   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object __eq__ at 0x00000134AB355B60, file "dateutil/relativedelta.py", line 520>:
+520           RESUME                   0
+
+521           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (other)
+              LOAD_GLOBAL              2 (relativedelta)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+
+522           LOAD_GLOBAL              4 (NotImplemented)
+              RETURN_VALUE
+
+523   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (weekday)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        17 (to L2)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                6 (weekday)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      157 (to L8)
+
+524   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (weekday)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L3)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                6 (weekday)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L4)
+
+525   L3:     RETURN_CONST             1 (False)
+
+526   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (weekday)
+              LOAD_ATTR                6 (weekday)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                6 (weekday)
+              LOAD_ATTR                6 (weekday)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        1 (to L5)
+
+527           RETURN_CONST             1 (False)
+
+528   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (weekday)
+              LOAD_ATTR                8 (n)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                6 (weekday)
+              LOAD_ATTR                8 (n)
+              STORE_FAST_STORE_FAST   50 (n2, n1)
+
+529           LOAD_FAST_LOAD_FAST     35 (n1, n2)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       27 (to L8)
+              LOAD_FAST                2 (n1)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L6)
+              LOAD_FAST                2 (n1)
+              LOAD_CONST               2 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       13 (to L7)
+      L6:     LOAD_FAST                3 (n2)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L8)
+              LOAD_FAST                3 (n2)
+              LOAD_CONST               2 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         1 (to L8)
+
+530   L7:     RETURN_CONST             1 (False)
+
+531   L8:     LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (years)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               10 (years)
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      446 (to L9)
+              POP_TOP
+
+532           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (months)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               12 (months)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      413 (to L9)
+              POP_TOP
+
+533           LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (days)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               14 (days)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      380 (to L9)
+              POP_TOP
+
+534           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (hours)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               16 (hours)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      347 (to L9)
+              POP_TOP
+
+535           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (minutes)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               18 (minutes)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      314 (to L9)
+              POP_TOP
+
+536           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (seconds)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               20 (seconds)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      281 (to L9)
+              POP_TOP
+
+537           LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (microseconds)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               22 (microseconds)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      249 (to L9)
+              POP_TOP
+
+538           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (leapdays)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               24 (leapdays)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      217 (to L9)
+              POP_TOP
+
+539           LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (year)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               26 (year)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      185 (to L9)
+              POP_TOP
+
+540           LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (month)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               28 (month)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      153 (to L9)
+              POP_TOP
+
+541           LOAD_FAST                0 (self)
+              LOAD_ATTR               30 (day)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               30 (day)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      121 (to L9)
+              POP_TOP
+
+542           LOAD_FAST                0 (self)
+              LOAD_ATTR               32 (hour)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               32 (hour)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       89 (to L9)
+              POP_TOP
+
+543           LOAD_FAST                0 (self)
+              LOAD_ATTR               34 (minute)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               34 (minute)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       57 (to L9)
+              POP_TOP
+
+544           LOAD_FAST                0 (self)
+              LOAD_ATTR               36 (second)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               36 (second)
+              COMPARE_OP              72 (==)
+
+531           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L9)
+              POP_TOP
+
+545           LOAD_FAST                0 (self)
+              LOAD_ATTR               38 (microsecond)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               38 (microsecond)
+              COMPARE_OP              72 (==)
+
+531   L9:     RETURN_VALUE
+
+Disassembly of <code object __hash__ at 0x00000134AB8BE290, file "dateutil/relativedelta.py", line 547>:
+547           RESUME                   0
+
+548           LOAD_GLOBAL              1 (hash + NULL)
+
+549           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (weekday)
+
+550           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (years)
+
+551           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (months)
+
+552           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (days)
+
+553           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (hours)
+
+554           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (minutes)
+
+555           LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (seconds)
+
+556           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (microseconds)
+
+557           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (leapdays)
+
+558           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (year)
+
+559           LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (month)
+
+560           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (day)
+
+561           LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (hour)
+
+562           LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (minute)
+
+563           LOAD_FAST                0 (self)
+              LOAD_ATTR               30 (second)
+
+564           LOAD_FAST                0 (self)
+              LOAD_ATTR               32 (microsecond)
+
+548           BUILD_TUPLE             16
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __ne__ at 0x00000134ABCB2130, file "dateutil/relativedelta.py", line 567>:
+567           RESUME                   0
+
+568           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (__eq__ + NULL|self)
+              LOAD_FAST                1 (other)
+              CALL                     1
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+Disassembly of <code object __div__ at 0x00000134ABCA9CF0, file "dateutil/relativedelta.py", line 570>:
+ 570           RESUME                   0
+
+ 571           NOP
+
+ 572   L1:     LOAD_CONST               1 (1)
+               LOAD_GLOBAL              1 (float + NULL)
+               LOAD_FAST                1 (other)
+               CALL                     1
+               BINARY_OP               11 (/)
+               STORE_FAST               2 (reciprocal)
+
+ 576   L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (__mul__ + NULL|self)
+               LOAD_FAST                2 (reciprocal)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 573           LOAD_GLOBAL              2 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        9 (to L5)
+               POP_TOP
+
+ 574           LOAD_GLOBAL              4 (NotImplemented)
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+ 573   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object __repr__ at 0x00000134AB634970, file "dateutil/relativedelta.py", line 580>:
+580           RESUME                   0
+
+581           BUILD_LIST               0
+              STORE_FAST               1 (l)
+
+582           LOAD_CONST               1 (('years', 'months', 'days', 'leapdays', 'hours', 'minutes', 'seconds', 'microseconds'))
+              GET_ITER
+      L1:     FOR_ITER                53 (to L3)
+              STORE_FAST               2 (attr)
+
+584           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST_LOAD_FAST      2 (self, attr)
+              CALL                     2
+              STORE_FAST               3 (value)
+
+585           LOAD_FAST                3 (value)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           23 (to L1)
+
+586   L2:     LOAD_FAST                1 (l)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_CONST               2 ('{attr}={value:+g}')
+              LOAD_ATTR                5 (format + NULL|self)
+              LOAD_FAST_LOAD_FAST     35 (attr, value)
+              LOAD_CONST               3 (('attr', 'value'))
+              CALL_KW                  2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           55 (to L1)
+
+582   L3:     END_FOR
+              POP_TOP
+
+587           LOAD_CONST               4 (('year', 'month', 'day', 'weekday', 'hour', 'minute', 'second', 'microsecond'))
+              GET_ITER
+      L4:     FOR_ITER                59 (to L6)
+              STORE_FAST               2 (attr)
+
+589           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST_LOAD_FAST      2 (self, attr)
+              CALL                     2
+              STORE_FAST               3 (value)
+
+590           LOAD_FAST                3 (value)
+              POP_JUMP_IF_NOT_NONE     2 (to L5)
+              JUMP_BACKWARD           19 (to L4)
+
+591   L5:     LOAD_FAST                1 (l)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_CONST               5 ('{attr}={value}')
+              LOAD_ATTR                5 (format + NULL|self)
+              LOAD_FAST                2 (attr)
+              LOAD_GLOBAL              7 (repr + NULL)
+              LOAD_FAST                3 (value)
+              CALL                     1
+              LOAD_CONST               3 (('attr', 'value'))
+              CALL_KW                  2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           61 (to L4)
+
+587   L6:     END_FOR
+              POP_TOP
+
+592           LOAD_CONST               6 ('{classname}({attrs})')
+              LOAD_ATTR                5 (format + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (__class__)
+              LOAD_ATTR               10 (__name__)
+
+593           LOAD_CONST               7 (', ')
+              LOAD_ATTR               13 (join + NULL|self)
+              LOAD_FAST                1 (l)
+              CALL                     1
+
+592           LOAD_CONST               8 (('classname', 'attrs'))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object _sign at 0x00000134ABCB1D30, file "dateutil/relativedelta.py", line 596>:
+596           RESUME                   0
+
+597           LOAD_GLOBAL              1 (int + NULL)
+              LOAD_GLOBAL              3 (copysign + NULL)
+              LOAD_CONST               1 (1)
+              LOAD_FAST                0 (x)
+              CALL                     2
+              CALL                     1
+              RETURN_VALUE

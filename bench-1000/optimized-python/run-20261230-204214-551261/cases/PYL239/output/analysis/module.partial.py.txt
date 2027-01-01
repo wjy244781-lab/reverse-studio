@@ -1,0 +1,227 @@
+from numbers import Number
+import operator
+import os
+import threading
+import contextlib
+import numpy as np
+from scipy._lib._util import copy_if_needed
+from pypocketfft import good_size, prev_good_size
+__all__ = [
+    'good_size',
+    'prev_good_size',
+    'set_workers',
+    'get_workers']
+_config = threading.local()
+_cpu_count = os.cpu_count()
+
+def _iterable_of_int(x, name = None):
+    '''Convert ``x`` to an iterable sequence of int
+
+Parameters
+----------
+x : value, or sequence of values, convertible to int
+name : str, optional
+    Name of the argument being converted, only used in the error message
+
+Returns
+-------
+y : ``List[int]``
+'''
+    if isinstance(x, Number):
+        pass
+    x = (x,)
+    
+    
+    x = [ operator.index(a) for None in x ]
+    return x
+    
+    try:
+        pass
+    except TypeError as e:
+        if not name:
+            name
+        name = 'value'
+        raise ValueError(f'''{name} must be a scalar or iterable of integers''') from e
+        e = None
+
+
+
+
+
+def _init_nd_shape_and_axes(x, shape, axes):
+    '''
+Handle shape and axes arguments for N-D transforms.
+
+Returns the shape and axes in a standard form, taking into account negative
+values and checking for various potential errors.
+
+Parameters
+----------
+x : ndarray
+    The input array.
+shape : int or array_like of ints or None
+    The shape of the result. If both `shape` and `axes` (see below) are
+    None, `shape` is ``x.shape``; if `shape` is None but `axes` is
+    not None, then `shape` is ``numpy.take(x.shape, axes, axis=0)``.
+    If `shape` is -1, the size of the corresponding dimension of `x` is
+    used.
+axes : int or array_like of ints or None
+    Axes along which the calculation is computed.
+    The default is over all axes.
+    Negative indices are automatically converted to their positive
+    counterparts.
+
+Returns
+-------
+shape : tuple
+    The shape of the result as a tuple of integers.
+axes : list
+    Axes along which the calculation is computed, as a list of integers.
+'''
+    noshape = shape is None
+    noaxes = axes is None
+    if not noaxes:
+        axes = _iterable_of_int(axes, 'axes')
+        for a in axes:
+            pass
+        continue
+        a + x.ndim
+        axes = axes
+        if any(            (a < 0 for a in .0 if a >= x.ndim)
+):
+            pass
+        raise ValueError('axes exceeds dimensionality of input')
+        if len(set(axes)) != len(axes):
+            pass
+    raise ValueError('all axes must be unique')
+    if not noshape:
+        shape = _iterable_of_int(shape, 'shape')
+        if axes and len(axes) != len(shape):
+            pass
+        raise ValueError('when given, axes and shape arguments have to be of the same length')
+    if noaxes:
+        if len(shape) > x.ndim:
+            pass
+        raise ValueError('shape requires more axes than are present')
+    axes = range(x.ndim - len(shape), x.ndim)
+    for s, a in zip(shape, axes):
+        pass
+    continue
+    x.shape[a]
+    shape = zip(shape, axes)
+
+
+def _asfarray(x):
+    '''
+Convert to array with floating or complex dtype.
+
+float16 values are also promoted to float32.
+'''
+    if not hasattr(x, 'dtype'):
+        pass
+    x = np.asarray(x)
+    if x.dtype == np.float16:
+        pass
+    return np.asarray(x, np.float32)
+    if x.dtype.kind not in 'fc':
+        pass
+    return np.asarray(x, np.float64)
+    dtype = x.dtype.newbyteorder('=')
+    copy = True if not x.flags['ALIGNED'] else copy_if_needed
+    return x(dtype = dtype, copy = copy)
+
+
+def _datacopied(arr, original):
+    '''
+Strict check for `arr` not sharing any data with `original`,
+under the assumption that arr = asarray(original)
+'''
+    if arr is original:
+        pass
+    return False
+    if isinstance(original, np.ndarray) and hasattr(original, '__array__'):
+        pass
+    return False
+    return arr.base is None
+
+
+def _fix_shape(x, shape, axes):
+    '''Internal auxiliary function for _raw_fft, _raw_fftnd.'''
+    must_copy = False
+    index = [
+        slice(None)] * x.ndim
+    for n, ax in zip(shape, axes):
+        if x.shape[ax] >= n:
+            index[ax] = slice(0, n)
+            continue
+        index[ax] = slice(0, x.shape[ax])
+        must_copy = True
+    index = tuple(index)
+    if not must_copy:
+        pass
+    return (x[index], False)
+    s = list(x.shape)
+    for n, axis in zip(shape, axes):
+        s[axis] = n
+    z = np.zeros(s, x.dtype)
+    z[index] = x[index]
+    return (z, True)
+
+
+def _fix_shape_1d(x, n, axis):
+    if n < 1:
+        pass
+    raise ValueError(f'''invalid number of data points ({n}) specified''')
+    return _fix_shape(x, (n,), (axis,))
+
+_NORM_MAP = {
+    None: 0,
+    'backward': 0,
+    'ortho': 1,
+    'forward': 2 }
+
+def _normalization(norm, forward):
+    '''Returns the pypocketfft normalization mode from the norm argument'''
+    
+    inorm = _NORM_MAP[norm]
+    if forward:
+        pass
+    return inorm
+    
+    try:
+        return 2 - inorm
+    except KeyError:
+        raise ValueError(f'''Invalid norm value {norm!r}, should be "backward", "ortho" or "forward"''') from None
+
+
+
+
+def _workers(workers):
+    if workers is None:
+        pass
+    return getattr(_config, 'default_workers', 1)
+    if workers < 0:
+        if workers >= -_cpu_count:
+            workers += 1 + _cpu_count
+        return workers
+    raise ValueError(f'''workers value out of range; got {workers}, must not be less than {-_cpu_count}''')
+    if workers == 0:
+        pass
+    raise ValueError('workers must not be zero')
+    return workers
+
+set_workers = contextlib.contextmanager()
+
+def get_workers():
+    '''Returns the default number of workers within the current context
+
+Examples
+--------
+>>> from scipy import fft
+>>> fft.get_workers()
+1
+>>> with fft.set_workers(4):
+...     fft.get_workers()
+4
+'''
+    return getattr(_config, 'default_workers', 1)

@@ -1,0 +1,477 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Find files and directories which IPython uses.\n')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (os.path)
+              STORE_NAME               2 (os)
+
+  4           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (tempfile)
+              STORE_NAME               3 (tempfile)
+
+  5           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('warn',))
+              IMPORT_NAME              4 (warnings)
+              IMPORT_FROM              5 (warn)
+              STORE_NAME               5 (warn)
+              POP_TOP
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              6 (IPython)
+              STORE_NAME               6 (IPython)
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('import_item',))
+              IMPORT_NAME              7 (IPython.utils.importstring)
+              IMPORT_FROM              8 (import_item)
+              STORE_NAME               8 (import_item)
+              POP_TOP
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('get_home_dir', 'get_xdg_dir', 'get_xdg_cache_dir', 'compress_user', '_writable_dir', 'ensure_dir_exists'))
+              IMPORT_NAME              9 (IPython.utils.path)
+              IMPORT_FROM             10 (get_home_dir)
+              STORE_NAME              10 (get_home_dir)
+              IMPORT_FROM             11 (get_xdg_dir)
+              STORE_NAME              11 (get_xdg_dir)
+              IMPORT_FROM             12 (get_xdg_cache_dir)
+              STORE_NAME              12 (get_xdg_cache_dir)
+              IMPORT_FROM             13 (compress_user)
+              STORE_NAME              13 (compress_user)
+              IMPORT_FROM             14 (_writable_dir)
+              STORE_NAME              14 (_writable_dir)
+              IMPORT_FROM             15 (ensure_dir_exists)
+              STORE_NAME              15 (ensure_dir_exists)
+              POP_TOP
+
+ 19           LOAD_CONST               6 ('return')
+              LOAD_NAME               16 (str)
+              BUILD_TUPLE              2
+              LOAD_CONST               7 (<code object get_ipython_dir at 0x0000020F0762E040, file "IPython/paths.py", line 19>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              17 (get_ipython_dir)
+
+ 75           LOAD_CONST               6 ('return')
+              LOAD_NAME               16 (str)
+              BUILD_TUPLE              2
+              LOAD_CONST               8 (<code object get_ipython_cache_dir at 0x0000020F07525630, file "IPython/paths.py", line 75>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              18 (get_ipython_cache_dir)
+
+ 89           LOAD_CONST               6 ('return')
+              LOAD_NAME               16 (str)
+              BUILD_TUPLE              2
+              LOAD_CONST               9 (<code object get_ipython_package_dir at 0x0000020F074A71B0, file "IPython/paths.py", line 89>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              19 (get_ipython_package_dir)
+
+ 96           LOAD_CONST              10 (<code object get_ipython_module_path at 0x0000020F079881D0, file "IPython/paths.py", line 96>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (get_ipython_module_path)
+
+111           LOAD_CONST              12 (('default',))
+              LOAD_CONST              11 (<code object locate_profile at 0x0000020F074D5730, file "IPython/paths.py", line 111>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              21 (locate_profile)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object get_ipython_dir at 0x0000020F0762E040, file "IPython/paths.py", line 19>:
+ 19           RESUME                   0
+
+ 26           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (environ)
+              STORE_FAST               0 (env)
+
+ 27           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                4 (path)
+              LOAD_ATTR                6 (join)
+              STORE_FAST               1 (pjoin)
+
+ 30           LOAD_CONST               1 ('.ipython')
+              STORE_FAST               2 (ipdir_def)
+
+ 32           LOAD_GLOBAL              9 (get_home_dir + NULL)
+              CALL                     0
+              STORE_FAST               3 (home_dir)
+
+ 33           LOAD_GLOBAL             11 (get_xdg_dir + NULL)
+              CALL                     0
+              STORE_FAST               4 (xdg_dir)
+
+ 35           LOAD_FAST                0 (env)
+              LOAD_ATTR               13 (get + NULL|self)
+              LOAD_CONST               2 ('IPYTHONDIR')
+              LOAD_CONST               3 (None)
+              CALL                     2
+              STORE_FAST               5 (ipdir)
+
+ 36           LOAD_FAST                5 (ipdir)
+              POP_JUMP_IF_NOT_NONE   200 (to L3)
+
+ 38           LOAD_FAST                1 (pjoin)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     50 (home_dir, ipdir_def)
+              CALL                     2
+              STORE_FAST               5 (ipdir)
+
+ 39           LOAD_FAST                4 (xdg_dir)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      185 (to L3)
+
+ 42           LOAD_FAST                1 (pjoin)
+              PUSH_NULL
+              LOAD_FAST                4 (xdg_dir)
+              LOAD_CONST               4 ('ipython')
+              CALL                     2
+              STORE_FAST               6 (xdg_ipdir)
+
+ 44           LOAD_GLOBAL             15 (_writable_dir + NULL)
+              LOAD_FAST                6 (xdg_ipdir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      160 (to L3)
+
+ 45           LOAD_GLOBAL             16 (compress_user)
+              STORE_FAST               7 (cu)
+
+ 46           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                4 (path)
+              LOAD_ATTR               19 (exists + NULL|self)
+              LOAD_FAST                5 (ipdir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       40 (to L1)
+
+ 47           LOAD_GLOBAL             21 (warn + NULL)
+              LOAD_CONST               5 ('Ignoring {0} in favour of {1}. Remove {0} to get rid of this message')
+
+ 48           LOAD_ATTR               23 (format + NULL|self)
+              LOAD_FAST                7 (cu)
+              PUSH_NULL
+              LOAD_FAST                6 (xdg_ipdir)
+              CALL                     1
+              LOAD_FAST                7 (cu)
+              PUSH_NULL
+              LOAD_FAST                5 (ipdir)
+              CALL                     1
+              CALL                     2
+
+ 47           CALL                     1
+              POP_TOP
+              JUMP_FORWARD            78 (to L3)
+
+ 49   L1:     LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                4 (path)
+              LOAD_ATTR               25 (islink + NULL|self)
+              LOAD_FAST                6 (xdg_ipdir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       40 (to L2)
+
+ 50           LOAD_GLOBAL             21 (warn + NULL)
+              LOAD_CONST               6 ('{0} is deprecated. Move link to {1} to get rid of this message')
+
+ 51           LOAD_ATTR               23 (format + NULL|self)
+              LOAD_FAST                7 (cu)
+              PUSH_NULL
+              LOAD_FAST                6 (xdg_ipdir)
+              CALL                     1
+              LOAD_FAST                7 (cu)
+              PUSH_NULL
+              LOAD_FAST                5 (ipdir)
+              CALL                     1
+              CALL                     2
+
+ 50           CALL                     1
+              POP_TOP
+              JUMP_FORWARD             2 (to L3)
+
+ 53   L2:     LOAD_FAST                6 (xdg_ipdir)
+              STORE_FAST               5 (ipdir)
+
+ 55   L3:     LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                4 (path)
+              LOAD_ATTR               27 (normpath + NULL|self)
+              LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                4 (path)
+              LOAD_ATTR               29 (expanduser + NULL|self)
+              LOAD_FAST                5 (ipdir)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               5 (ipdir)
+
+ 57           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                4 (path)
+              LOAD_ATTR               19 (exists + NULL|self)
+              LOAD_FAST                5 (ipdir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       64 (to L4)
+              LOAD_GLOBAL             15 (_writable_dir + NULL)
+              LOAD_FAST                5 (ipdir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        48 (to L4)
+
+ 59           LOAD_GLOBAL             21 (warn + NULL)
+              LOAD_CONST               7 ("IPython dir '{0}' is not a writable location, using a temp directory.")
+
+ 60           LOAD_ATTR               23 (format + NULL|self)
+              LOAD_FAST                5 (ipdir)
+              CALL                     1
+
+ 59           CALL                     1
+              POP_TOP
+
+ 61           LOAD_GLOBAL             30 (tempfile)
+              LOAD_ATTR               32 (mkdtemp)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               5 (ipdir)
+              JUMP_FORWARD           152 (to L6)
+
+ 62   L4:     LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                4 (path)
+              LOAD_ATTR               19 (exists + NULL|self)
+              LOAD_FAST                5 (ipdir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE       116 (to L6)
+
+ 63           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                4 (path)
+              LOAD_ATTR               35 (dirname + NULL|self)
+              LOAD_FAST                5 (ipdir)
+              CALL                     1
+              STORE_FAST               8 (parent)
+
+ 64           LOAD_GLOBAL             15 (_writable_dir + NULL)
+              LOAD_FAST                8 (parent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        48 (to L5)
+
+ 66           LOAD_GLOBAL             21 (warn + NULL)
+              LOAD_CONST               8 ("IPython parent '{0}' is not a writable location, using a temp directory.")
+
+ 67           LOAD_ATTR               23 (format + NULL|self)
+              LOAD_FAST                8 (parent)
+              CALL                     1
+
+ 66           CALL                     1
+              POP_TOP
+
+ 68           LOAD_GLOBAL             30 (tempfile)
+              LOAD_ATTR               32 (mkdtemp)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               5 (ipdir)
+              JUMP_FORWARD            21 (to L6)
+
+ 70   L5:     LOAD_GLOBAL              0 (os)
+              LOAD_ATTR               36 (makedirs)
+              PUSH_NULL
+              LOAD_FAST                5 (ipdir)
+              LOAD_CONST               9 (True)
+              LOAD_CONST              10 (('exist_ok',))
+              CALL_KW                  2
+              POP_TOP
+
+ 71   L6:     LOAD_GLOBAL             39 (isinstance + NULL)
+              LOAD_FAST                5 (ipdir)
+              LOAD_GLOBAL             40 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         7 (to L7)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST              11 ('all path manipulation should be str(unicode), but are not.')
+              CALL                     0
+              RAISE_VARARGS            1
+
+ 72   L7:     LOAD_FAST                5 (ipdir)
+              RETURN_VALUE
+
+Disassembly of <code object get_ipython_cache_dir at 0x0000020F07525630, file "IPython/paths.py", line 75>:
+ 75           RESUME                   0
+
+ 77           LOAD_GLOBAL              1 (get_xdg_cache_dir + NULL)
+              CALL                     0
+              STORE_FAST               0 (xdgdir)
+
+ 78           LOAD_FAST                0 (xdgdir)
+              POP_JUMP_IF_NOT_NONE    10 (to L1)
+
+ 79           LOAD_GLOBAL              3 (get_ipython_dir + NULL)
+              CALL                     0
+              RETURN_VALUE
+
+ 80   L1:     LOAD_GLOBAL              4 (os)
+              LOAD_ATTR                6 (path)
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_FAST                0 (xdgdir)
+              LOAD_CONST               1 ('ipython')
+              CALL                     2
+              STORE_FAST               1 (ipdir)
+
+ 81           LOAD_GLOBAL              4 (os)
+              LOAD_ATTR                6 (path)
+              LOAD_ATTR               11 (exists + NULL|self)
+              LOAD_FAST                1 (ipdir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        29 (to L2)
+              LOAD_GLOBAL             13 (_writable_dir + NULL)
+              LOAD_FAST                0 (xdgdir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L2)
+
+ 82           LOAD_GLOBAL             15 (ensure_dir_exists + NULL)
+              LOAD_FAST                1 (ipdir)
+              CALL                     1
+              POP_TOP
+
+ 86           LOAD_FAST                1 (ipdir)
+              RETURN_VALUE
+
+ 83   L2:     LOAD_GLOBAL             13 (_writable_dir + NULL)
+              LOAD_FAST                0 (xdgdir)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L3)
+
+ 84           LOAD_GLOBAL              3 (get_ipython_dir + NULL)
+              CALL                     0
+              RETURN_VALUE
+
+ 86   L3:     LOAD_FAST                1 (ipdir)
+              RETURN_VALUE
+
+Disassembly of <code object get_ipython_package_dir at 0x0000020F074A71B0, file "IPython/paths.py", line 89>:
+ 89           RESUME                   0
+
+ 91           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (path)
+              LOAD_ATTR                5 (dirname + NULL|self)
+              LOAD_GLOBAL              6 (IPython)
+              LOAD_ATTR                8 (__file__)
+              CALL                     1
+              STORE_FAST               0 (ipdir)
+
+ 92           LOAD_GLOBAL             11 (isinstance + NULL)
+              LOAD_FAST                0 (ipdir)
+              LOAD_GLOBAL             12 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 93   L1:     LOAD_FAST                0 (ipdir)
+              RETURN_VALUE
+
+Disassembly of <code object get_ipython_module_path at 0x0000020F079881D0, file "IPython/paths.py", line 96>:
+ 96           RESUME                   0
+
+103           LOAD_FAST                0 (module_str)
+              LOAD_CONST               1 ('IPython')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       40 (to L1)
+
+104           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (path)
+              LOAD_ATTR                5 (join + NULL|self)
+              LOAD_GLOBAL              7 (get_ipython_package_dir + NULL)
+              CALL                     0
+              LOAD_CONST               2 ('__init__.py')
+              CALL                     2
+              RETURN_VALUE
+
+105   L1:     LOAD_GLOBAL              9 (import_item + NULL)
+              LOAD_FAST                0 (module_str)
+              CALL                     1
+              STORE_FAST               1 (mod)
+
+106           LOAD_FAST                1 (mod)
+              LOAD_ATTR               10 (__file__)
+              LOAD_ATTR               13 (replace + NULL|self)
+              LOAD_CONST               3 ('.pyc')
+              LOAD_CONST               4 ('.py')
+              CALL                     2
+              STORE_FAST               2 (the_path)
+
+107           LOAD_FAST                2 (the_path)
+              LOAD_ATTR               13 (replace + NULL|self)
+              LOAD_CONST               5 ('.pyo')
+              LOAD_CONST               4 ('.py')
+              CALL                     2
+              STORE_FAST               2 (the_path)
+
+108           LOAD_FAST                2 (the_path)
+              RETURN_VALUE
+
+Disassembly of <code object locate_profile at 0x0000020F074D5730, file "IPython/paths.py", line 111>:
+ 111           RESUME                   0
+
+ 116           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (('ProfileDir', 'ProfileDirError'))
+               IMPORT_NAME              0 (IPython.core.profiledir)
+               IMPORT_FROM              1 (ProfileDir)
+               STORE_FAST               1 (ProfileDir)
+               IMPORT_FROM              2 (ProfileDirError)
+               STORE_FAST               2 (ProfileDirError)
+               POP_TOP
+
+ 117           NOP
+
+ 118   L1:     LOAD_FAST                1 (ProfileDir)
+               LOAD_ATTR                7 (find_profile_dir_by_name + NULL|self)
+               LOAD_GLOBAL              9 (get_ipython_dir + NULL)
+               CALL                     0
+               LOAD_FAST                0 (profile)
+               CALL                     2
+               STORE_FAST               3 (pd)
+
+ 122   L2:     LOAD_FAST                3 (pd)
+               LOAD_ATTR               12 (location)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 119           LOAD_FAST                2 (ProfileDirError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       20 (to L6)
+               STORE_FAST               4 (e)
+
+ 121   L4:     LOAD_GLOBAL             11 (IOError + NULL)
+               LOAD_CONST               3 ("Couldn't find profile %r")
+               LOAD_FAST                0 (profile)
+               BINARY_OP                6 (%)
+               CALL                     1
+               LOAD_FAST                4 (e)
+               RAISE_VARARGS            2
+
+  --   L5:     LOAD_CONST               4 (None)
+               STORE_FAST               4 (e)
+               DELETE_FAST              4 (e)
+               RERAISE                  1
+
+ 119   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti

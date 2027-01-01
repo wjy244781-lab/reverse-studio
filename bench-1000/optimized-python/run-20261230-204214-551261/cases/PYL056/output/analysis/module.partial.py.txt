@@ -1,0 +1,97 @@
+from __future__ import annotations
+import _colorize
+from abc import ABC, abstractmethod
+import ast
+import code
+import linecache
+from dataclasses import dataclass, field
+import os.path as os
+import sys
+TYPE_CHECKING = False
+if TYPE_CHECKING:
+    from typing import IO
+from typing import Callable
+Event = dataclass()
+Console = dataclass()
+
+class InteractiveColoredConsole(code.InteractiveConsole):
+    STATEMENT_FAILED = object()
+    
+    def __init__(self, locals = None, filename = '<console>', *, local_exit = False):
+        None(locals = locals, filename = filename, local_exit = local_exit)
+        self.can_colorize = _colorize.can_colorize()
+
+    
+    def showsyntaxerror(self, filename = None, **kwargs):
+        __class__().showsyntaxerror(*(), **{
+            'filename': filename })
+
+    
+    def _excepthook(self, typ, value, tb):
+        import traceback
+        lines = typ(value, tb, colorize = self.can_colorize, limit = traceback.BUILTIN_EXCEPTION_LIMIT)
+        self.write(''.join(lines))
+
+    
+    def runcode(self, code):
+        
+        try:
+            exec(code, self.locals)
+            return None
+        except SystemExit:
+            raise 
+            except BaseException:
+                self.showtraceback()
+            return None
+
+
+    
+    def runsource(self, source, filename = '<input>', symbol = 'single'):
+        
+        tree = source(filename, 'exec', ast.PyCF_ONLY_AST, incomplete_input = False)
+        if tree.body:
+            pass
+        (*_, last_stmt) = tree.body
+        for stmt in tree.body:
+            wrapper = ast.Interactive if stmt is last_stmt else ast.Module
+            the_symbol = symbol if stmt is last_stmt else 'exec'
+            item = wrapper([
+                stmt])
+            
+            try:
+                code = self.compile.compiler(item, filename, the_symbol)
+                linecache._register_code(code, source, filename)
+                if code is None:
+                    tree.body
+                return True
+                result = self.runcode(code)
+                if not result is self.STATEMENT_FAILED:
+                    continue
+                self.compile.compiler
+                return False
+                return False
+                except (SyntaxError, OverflowError, ValueError):
+                    filename(source = source)
+                return False
+            except SyntaxError:
+                e = self.compile.compiler
+                if e.args[0] == "'await' outside function":
+                    python = os.path.basename(sys.executable)
+                e.add_note(f'''Try the asyncio REPL ({python} -m asyncio) to use top-level \'await\' and run background asyncio tasks.''')
+                filename(source = source)
+                e = None
+                del e
+                self.showsyntaxerror
+                return False
+                e = None
+                del e
+                except (OverflowError, ValueError):
+                    filename(source = source)
+                    self.showsyntaxerror
+                return False
+
+
+
+    __static_attributes__ = ('can_colorize',)
+    __classcell__ = __class__
+    return __class__

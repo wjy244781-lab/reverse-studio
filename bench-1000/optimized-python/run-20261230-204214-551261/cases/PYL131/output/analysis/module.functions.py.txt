@@ -1,0 +1,32 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 22 行
+def constructor(object):
+    if not callable(object):
+        raise TypeError('constructors must be callable')
+    return None
+
+# 原文件第 28 行
+def pickle_complex(c):
+    return (complex, (c.real, c.imag))
+
+# 原文件第 33 行
+def pickle_union(obj):
+    import functools
+    import operator
+    return (functools.reduce, (operator.or_, obj.__args__))
+
+# 原文件第 41 行
+def _reconstructor(cls, base, state):
+    if base is object:
+        obj = object.__new__(cls)
+        return obj
+    obj = base.__new__(cls, state)
+    if base.__init__ != object.__init__:
+        base.__init__(obj, state)
+    return obj
+
+# 原文件第 203 行
+def clear_extension_cache():
+    _extension_cache.clear()
+    return None

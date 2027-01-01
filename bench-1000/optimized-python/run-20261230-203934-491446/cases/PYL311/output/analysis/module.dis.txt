@@ -1,0 +1,519 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nReference tzinfo implementations from the Python docs.\nUsed for testing against as they are only correct for the years\n1987 to 2006. Do not use these for real code.\n')
+              STORE_NAME               0 (__doc__)
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('tzinfo', 'timedelta', 'datetime'))
+              IMPORT_NAME              1 (datetime)
+              IMPORT_FROM              2 (tzinfo)
+              STORE_NAME               2 (tzinfo)
+              IMPORT_FROM              3 (timedelta)
+              STORE_NAME               3 (timedelta)
+              IMPORT_FROM              1 (datetime)
+              STORE_NAME               1 (datetime)
+              POP_TOP
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('HOUR', 'ZERO', 'UTC'))
+              IMPORT_NAME              4 (pytz)
+              IMPORT_FROM              5 (HOUR)
+              STORE_NAME               5 (HOUR)
+              IMPORT_FROM              6 (ZERO)
+              STORE_NAME               6 (ZERO)
+              IMPORT_FROM              7 (UTC)
+              STORE_NAME               7 (UTC)
+              POP_TOP
+
+ 10           BUILD_LIST               0
+              LOAD_CONST               4 (('FixedOffset', 'LocalTimezone', 'USTimeZone', 'Eastern', 'Central', 'Mountain', 'Pacific', 'UTC'))
+              LIST_EXTEND              1
+              STORE_NAME               8 (__all__)
+
+ 25           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object FixedOffset at 0x0000029E3CBF0130, file "pytz/reference.py", line 25>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('FixedOffset')
+              LOAD_NAME                2 (tzinfo)
+              CALL                     3
+              STORE_NAME               9 (FixedOffset)
+
+ 42           LOAD_CONST               1 (0)
+              LOAD_CONST               7 (None)
+              IMPORT_NAME             10 (time)
+              STORE_NAME              11 (_time)
+
+ 44           LOAD_NAME                3 (timedelta)
+              PUSH_NULL
+              LOAD_NAME               11 (_time)
+              LOAD_ATTR               24 (timezone)
+              UNARY_NEGATIVE
+              LOAD_CONST               8 (('seconds',))
+              CALL_KW                  1
+              STORE_NAME              13 (STDOFFSET)
+
+ 45           LOAD_NAME               11 (_time)
+              LOAD_ATTR               28 (daylight)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+ 46           LOAD_NAME                3 (timedelta)
+              PUSH_NULL
+              LOAD_NAME               11 (_time)
+              LOAD_ATTR               30 (altzone)
+              UNARY_NEGATIVE
+              LOAD_CONST               8 (('seconds',))
+              CALL_KW                  1
+              STORE_NAME              16 (DSTOFFSET)
+              JUMP_FORWARD             2 (to L2)
+
+ 48   L1:     LOAD_NAME               13 (STDOFFSET)
+              STORE_NAME              16 (DSTOFFSET)
+
+ 50   L2:     LOAD_NAME               16 (DSTOFFSET)
+              LOAD_NAME               13 (STDOFFSET)
+              BINARY_OP               10 (-)
+              STORE_NAME              17 (DSTDIFF)
+
+ 54           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object LocalTimezone at 0x0000029E3CBF2030, file "pytz/reference.py", line 54>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 ('LocalTimezone')
+              LOAD_NAME                2 (tzinfo)
+              CALL                     3
+              STORE_NAME              18 (LocalTimezone)
+
+ 79           LOAD_NAME               18 (LocalTimezone)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              19 (Local)
+
+ 82           LOAD_CONST              11 (<code object first_sunday_on_or_after at 0x0000029E3CC361F0, file "pytz/reference.py", line 82>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (first_sunday_on_or_after)
+
+ 90           LOAD_NAME                1 (datetime)
+              PUSH_NULL
+              LOAD_CONST              12 (1)
+              LOAD_CONST              13 (4)
+              LOAD_CONST              12 (1)
+              LOAD_CONST              14 (2)
+              CALL                     4
+              STORE_NAME              21 (DSTSTART)
+
+ 93           LOAD_NAME                1 (datetime)
+              PUSH_NULL
+              LOAD_CONST              12 (1)
+              LOAD_CONST              15 (10)
+              LOAD_CONST              16 (25)
+              LOAD_CONST              12 (1)
+              CALL                     4
+              STORE_NAME              22 (DSTEND)
+
+ 97           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              17 (<code object USTimeZone at 0x0000029E3CBF2130, file "pytz/reference.py", line 97>)
+              MAKE_FUNCTION
+              LOAD_CONST              18 ('USTimeZone')
+              LOAD_NAME                2 (tzinfo)
+              CALL                     3
+              STORE_NAME              23 (USTimeZone)
+
+137           LOAD_NAME               23 (USTimeZone)
+              PUSH_NULL
+              LOAD_CONST              19 (-5)
+              LOAD_CONST              20 ('Eastern')
+              LOAD_CONST              21 ('EST')
+              LOAD_CONST              22 ('EDT')
+              CALL                     4
+              STORE_NAME              24 (Eastern)
+
+138           LOAD_NAME               23 (USTimeZone)
+              PUSH_NULL
+              LOAD_CONST              23 (-6)
+              LOAD_CONST              24 ('Central')
+              LOAD_CONST              25 ('CST')
+              LOAD_CONST              26 ('CDT')
+              CALL                     4
+              STORE_NAME              25 (Central)
+
+139           LOAD_NAME               23 (USTimeZone)
+              PUSH_NULL
+              LOAD_CONST              27 (-7)
+              LOAD_CONST              28 ('Mountain')
+              LOAD_CONST              29 ('MST')
+              LOAD_CONST              30 ('MDT')
+              CALL                     4
+              STORE_NAME              26 (Mountain)
+
+140           LOAD_NAME               23 (USTimeZone)
+              PUSH_NULL
+              LOAD_CONST              31 (-8)
+              LOAD_CONST              32 ('Pacific')
+              LOAD_CONST              33 ('PST')
+              LOAD_CONST              34 ('PDT')
+              CALL                     4
+              STORE_NAME              27 (Pacific)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object FixedOffset at 0x0000029E3CBF0130, file "pytz/reference.py", line 25>:
+ 25           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('FixedOffset')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (25)
+              STORE_NAME               3 (__firstlineno__)
+
+ 26           LOAD_CONST               2 ('Fixed offset in minutes east from UTC.')
+              STORE_NAME               4 (__doc__)
+
+ 28           LOAD_CONST               3 (<code object __init__ at 0x0000029E3CBF1F30, file "pytz/reference.py", line 28>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+
+ 32           LOAD_CONST               4 (<code object utcoffset at 0x0000029E3C6E4F30, file "pytz/reference.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (utcoffset)
+
+ 35           LOAD_CONST               5 (<code object tzname at 0x0000029E3C7A9020, file "pytz/reference.py", line 35>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (tzname)
+
+ 38           LOAD_CONST               6 (<code object dst at 0x0000029E3C7BC650, file "pytz/reference.py", line 38>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (dst)
+              LOAD_CONST               7 (('__name', '__offset'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             8 (None)
+
+Disassembly of <code object __init__ at 0x0000029E3CBF1F30, file "pytz/reference.py", line 28>:
+ 28           RESUME                   0
+
+ 29           LOAD_GLOBAL              1 (timedelta + NULL)
+              LOAD_FAST                1 (offset)
+              LOAD_CONST               1 (('minutes',))
+              CALL_KW                  1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (_FixedOffset__offset)
+
+ 30           LOAD_FAST_LOAD_FAST     32 (name, self)
+              STORE_ATTR               2 (_FixedOffset__name)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object utcoffset at 0x0000029E3C6E4F30, file "pytz/reference.py", line 32>:
+ 32           RESUME                   0
+
+ 33           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_FixedOffset__offset)
+              RETURN_VALUE
+
+Disassembly of <code object tzname at 0x0000029E3C7A9020, file "pytz/reference.py", line 35>:
+ 35           RESUME                   0
+
+ 36           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_FixedOffset__name)
+              RETURN_VALUE
+
+Disassembly of <code object dst at 0x0000029E3C7BC650, file "pytz/reference.py", line 38>:
+ 38           RESUME                   0
+
+ 39           LOAD_GLOBAL              0 (ZERO)
+              RETURN_VALUE
+
+Disassembly of <code object LocalTimezone at 0x0000029E3CBF2030, file "pytz/reference.py", line 54>:
+ 54           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('LocalTimezone')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (54)
+              STORE_NAME               3 (__firstlineno__)
+
+ 56           LOAD_CONST               2 (<code object utcoffset at 0x0000029E3C78C030, file "pytz/reference.py", line 56>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (utcoffset)
+
+ 62           LOAD_CONST               3 (<code object dst at 0x0000029E3C78D460, file "pytz/reference.py", line 62>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (dst)
+
+ 68           LOAD_CONST               4 (<code object tzname at 0x0000029E3C78D680, file "pytz/reference.py", line 68>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (tzname)
+
+ 71           LOAD_CONST               5 (<code object _isdst at 0x0000029E3C6C1D40, file "pytz/reference.py", line 71>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (_isdst)
+              LOAD_CONST               6 (())
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object utcoffset at 0x0000029E3C78C030, file "pytz/reference.py", line 56>:
+ 56           RESUME                   0
+
+ 57           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_isdst + NULL|self)
+              LOAD_FAST                1 (dt)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L1)
+
+ 58           LOAD_GLOBAL              2 (DSTOFFSET)
+              RETURN_VALUE
+
+ 60   L1:     LOAD_GLOBAL              4 (STDOFFSET)
+              RETURN_VALUE
+
+Disassembly of <code object dst at 0x0000029E3C78D460, file "pytz/reference.py", line 62>:
+ 62           RESUME                   0
+
+ 63           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_isdst + NULL|self)
+              LOAD_FAST                1 (dt)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L1)
+
+ 64           LOAD_GLOBAL              2 (DSTDIFF)
+              RETURN_VALUE
+
+ 66   L1:     LOAD_GLOBAL              4 (ZERO)
+              RETURN_VALUE
+
+Disassembly of <code object tzname at 0x0000029E3C78D680, file "pytz/reference.py", line 68>:
+ 68           RESUME                   0
+
+ 69           LOAD_GLOBAL              0 (_time)
+              LOAD_ATTR                2 (tzname)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (_isdst + NULL|self)
+              LOAD_FAST                1 (dt)
+              CALL                     1
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+Disassembly of <code object _isdst at 0x0000029E3C6C1D40, file "pytz/reference.py", line 71>:
+ 71           RESUME                   0
+
+ 72           LOAD_FAST                1 (dt)
+              LOAD_ATTR                0 (year)
+              LOAD_FAST                1 (dt)
+              LOAD_ATTR                2 (month)
+              LOAD_FAST                1 (dt)
+              LOAD_ATTR                4 (day)
+
+ 73           LOAD_FAST                1 (dt)
+              LOAD_ATTR                6 (hour)
+              LOAD_FAST                1 (dt)
+              LOAD_ATTR                8 (minute)
+              LOAD_FAST                1 (dt)
+              LOAD_ATTR               10 (second)
+
+ 74           LOAD_FAST                1 (dt)
+              LOAD_ATTR               13 (weekday + NULL|self)
+              CALL                     0
+              LOAD_CONST               1 (0)
+              LOAD_CONST               2 (-1)
+
+ 72           BUILD_TUPLE              9
+              STORE_FAST               2 (tt)
+
+ 75           LOAD_GLOBAL             14 (_time)
+              LOAD_ATTR               16 (mktime)
+              PUSH_NULL
+              LOAD_FAST                2 (tt)
+              CALL                     1
+              STORE_FAST               3 (stamp)
+
+ 76           LOAD_GLOBAL             14 (_time)
+              LOAD_ATTR               18 (localtime)
+              PUSH_NULL
+              LOAD_FAST                3 (stamp)
+              CALL                     1
+              STORE_FAST               2 (tt)
+
+ 77           LOAD_FAST                2 (tt)
+              LOAD_ATTR               20 (tm_isdst)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             132 (>)
+              RETURN_VALUE
+
+Disassembly of <code object first_sunday_on_or_after at 0x0000029E3CC361F0, file "pytz/reference.py", line 82>:
+ 82           RESUME                   0
+
+ 83           LOAD_CONST               1 (6)
+              LOAD_FAST                0 (dt)
+              LOAD_ATTR                1 (weekday + NULL|self)
+              CALL                     0
+              BINARY_OP               10 (-)
+              STORE_FAST               1 (days_to_go)
+
+ 84           LOAD_FAST                1 (days_to_go)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L1)
+
+ 85           LOAD_FAST                0 (dt)
+              LOAD_GLOBAL              3 (timedelta + NULL)
+              LOAD_FAST                1 (days_to_go)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              STORE_FAST               0 (dt)
+
+ 86   L1:     LOAD_FAST                0 (dt)
+              RETURN_VALUE
+
+Disassembly of <code object USTimeZone at 0x0000029E3CBF2130, file "pytz/reference.py", line 97>:
+ 97           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('USTimeZone')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (97)
+              STORE_NAME               3 (__firstlineno__)
+
+ 99           LOAD_CONST               2 (<code object __init__ at 0x0000029E3C78F880, file "pytz/reference.py", line 99>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+105           LOAD_CONST               3 (<code object __repr__ at 0x0000029E3C7AA6A0, file "pytz/reference.py", line 105>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__repr__)
+
+108           LOAD_CONST               4 (<code object tzname at 0x0000029E3CBE5920, file "pytz/reference.py", line 108>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (tzname)
+
+114           LOAD_CONST               5 (<code object utcoffset at 0x0000029E3C78F990, file "pytz/reference.py", line 114>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (utcoffset)
+
+117           LOAD_CONST               6 (<code object dst at 0x0000029E3C59EA40, file "pytz/reference.py", line 117>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (dst)
+              LOAD_CONST               7 (('dstname', 'reprname', 'stdname', 'stdoffset'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             8 (None)
+
+Disassembly of <code object __init__ at 0x0000029E3C78F880, file "pytz/reference.py", line 99>:
+ 99           RESUME                   0
+
+100           LOAD_GLOBAL              1 (timedelta + NULL)
+              LOAD_FAST                1 (hours)
+              LOAD_CONST               1 (('hours',))
+              CALL_KW                  1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (stdoffset)
+
+101           LOAD_FAST_LOAD_FAST     32 (reprname, self)
+              STORE_ATTR               2 (reprname)
+
+102           LOAD_FAST_LOAD_FAST     48 (stdname, self)
+              STORE_ATTR               3 (stdname)
+
+103           LOAD_FAST_LOAD_FAST     64 (dstname, self)
+              STORE_ATTR               4 (dstname)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __repr__ at 0x0000029E3C7AA6A0, file "pytz/reference.py", line 105>:
+105           RESUME                   0
+
+106           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reprname)
+              RETURN_VALUE
+
+Disassembly of <code object tzname at 0x0000029E3CBE5920, file "pytz/reference.py", line 108>:
+108           RESUME                   0
+
+109           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (dst + NULL|self)
+              LOAD_FAST                1 (dt)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+
+110           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (dstname)
+              RETURN_VALUE
+
+112   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stdname)
+              RETURN_VALUE
+
+Disassembly of <code object utcoffset at 0x0000029E3C78F990, file "pytz/reference.py", line 114>:
+114           RESUME                   0
+
+115           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stdoffset)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (dst + NULL|self)
+              LOAD_FAST                1 (dt)
+              CALL                     1
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object dst at 0x0000029E3C59EA40, file "pytz/reference.py", line 117>:
+117           RESUME                   0
+
+118           LOAD_FAST                1 (dt)
+              POP_JUMP_IF_NONE        13 (to L1)
+              LOAD_FAST                1 (dt)
+              LOAD_ATTR                0 (tzinfo)
+              POP_JUMP_IF_NOT_NONE     6 (to L2)
+
+123   L1:     LOAD_GLOBAL              2 (ZERO)
+              RETURN_VALUE
+
+124   L2:     LOAD_FAST                1 (dt)
+              LOAD_ATTR                0 (tzinfo)
+              LOAD_FAST                0 (self)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+127   L3:     LOAD_GLOBAL              5 (first_sunday_on_or_after + NULL)
+              LOAD_GLOBAL              6 (DSTSTART)
+              LOAD_ATTR                9 (replace + NULL|self)
+              LOAD_FAST                1 (dt)
+              LOAD_ATTR               10 (year)
+              LOAD_CONST               1 (('year',))
+              CALL_KW                  1
+              CALL                     1
+              STORE_FAST               2 (start)
+
+128           LOAD_GLOBAL              5 (first_sunday_on_or_after + NULL)
+              LOAD_GLOBAL             12 (DSTEND)
+              LOAD_ATTR                9 (replace + NULL|self)
+              LOAD_FAST                1 (dt)
+              LOAD_ATTR               10 (year)
+              LOAD_CONST               1 (('year',))
+              CALL_KW                  1
+              CALL                     1
+              STORE_FAST               3 (end)
+
+132           LOAD_FAST_LOAD_FAST     33 (start, dt)
+              LOAD_ATTR                9 (replace + NULL|self)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               2 (('tzinfo',))
+              CALL_KW                  1
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       12 (to L4)
+              LOAD_FAST                3 (end)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       14 (to L5)
+              NOP
+
+133           LOAD_GLOBAL             14 (HOUR)
+              RETURN_VALUE
+
+132   L4:     POP_TOP
+
+135           LOAD_GLOBAL              2 (ZERO)
+              RETURN_VALUE
+      L5:     LOAD_GLOBAL              2 (ZERO)
+              RETURN_VALUE

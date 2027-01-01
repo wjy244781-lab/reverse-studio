@@ -1,0 +1,289 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Convert a NT pathname to a file URL and vice versa.\n\nThis module only exists to provide OS-specific code\nfor urllib.requests, thus do not use directly.\n')
+              STORE_NAME               0 (__doc__)
+
+  8           LOAD_CONST               1 (<code object url2pathname at 0x000001D65502CBC0, file "nturl2path.py", line 8>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (url2pathname)
+
+ 42           LOAD_CONST               2 (<code object pathname2url at 0x000001D65580BD80, file "nturl2path.py", line 42>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (pathname2url)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object url2pathname at 0x000001D65502CBC0, file "nturl2path.py", line 8>:
+  8           RESUME                   0
+
+ 17           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (string)
+              STORE_FAST               1 (string)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (urllib.parse)
+              STORE_FAST               2 (urllib)
+
+ 18           LOAD_FAST                0 (url)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               3 (3)
+              BINARY_SLICE
+              LOAD_CONST               4 ('///')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        6 (to L1)
+
+ 21           LOAD_FAST                0 (url)
+              LOAD_CONST               5 (2)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              STORE_FAST               0 (url)
+              JUMP_FORWARD            14 (to L2)
+
+ 22   L1:     LOAD_FAST                0 (url)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               6 (12)
+              BINARY_SLICE
+              LOAD_CONST               7 ('//localhost/')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L2)
+
+ 24           LOAD_FAST                0 (url)
+              LOAD_CONST               8 (11)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              STORE_FAST               0 (url)
+
+ 25   L2:     LOAD_FAST                0 (url)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               3 (3)
+              BINARY_SLICE
+              LOAD_CONST               4 ('///')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L3)
+
+ 27           LOAD_FAST                0 (url)
+              LOAD_CONST               9 (1)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              STORE_FAST               0 (url)
+
+ 29   L3:     LOAD_FAST                0 (url)
+              LOAD_ATTR                5 (replace + NULL|self)
+              LOAD_CONST              10 (':')
+              LOAD_CONST              11 ('|')
+              CALL                     2
+              STORE_FAST               0 (url)
+
+ 30           LOAD_CONST              11 ('|')
+              LOAD_FAST                0 (url)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       43 (to L4)
+
+ 33           LOAD_FAST                2 (urllib)
+              LOAD_ATTR                6 (parse)
+              LOAD_ATTR                9 (unquote + NULL|self)
+              LOAD_FAST                0 (url)
+              LOAD_ATTR                5 (replace + NULL|self)
+              LOAD_CONST              12 ('/')
+              LOAD_CONST              13 ('\\')
+              CALL                     2
+              CALL                     1
+              RETURN_VALUE
+
+ 34   L4:     LOAD_FAST                0 (url)
+              LOAD_ATTR               11 (split + NULL|self)
+              LOAD_CONST              11 ('|')
+              CALL                     1
+              STORE_FAST               3 (comp)
+
+ 35           LOAD_GLOBAL             13 (len + NULL)
+              LOAD_FAST                3 (comp)
+              CALL                     1
+              LOAD_CONST               5 (2)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE        22 (to L5)
+              LOAD_FAST                3 (comp)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_CONST              14 (-1)
+              BINARY_SUBSCR
+              LOAD_FAST                1 (string)
+              LOAD_ATTR               14 (ascii_letters)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       16 (to L6)
+
+ 36   L5:     LOAD_CONST              15 ('Bad URL: ')
+              LOAD_FAST                0 (url)
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (error)
+
+ 37           LOAD_GLOBAL             17 (OSError + NULL)
+              LOAD_FAST                4 (error)
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 38   L6:     LOAD_FAST                3 (comp)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_CONST              14 (-1)
+              BINARY_SUBSCR
+              LOAD_ATTR               19 (upper + NULL|self)
+              CALL                     0
+              STORE_FAST               5 (drive)
+
+ 39           LOAD_FAST                2 (urllib)
+              LOAD_ATTR                6 (parse)
+              LOAD_ATTR                9 (unquote + NULL|self)
+              LOAD_FAST                3 (comp)
+              LOAD_CONST               9 (1)
+              BINARY_SUBSCR
+              LOAD_ATTR                5 (replace + NULL|self)
+              LOAD_CONST              12 ('/')
+              LOAD_CONST              13 ('\\')
+              CALL                     2
+              CALL                     1
+              STORE_FAST               6 (tail)
+
+ 40           LOAD_FAST                5 (drive)
+              LOAD_CONST              10 (':')
+              BINARY_OP                0 (+)
+              LOAD_FAST                6 (tail)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object pathname2url at 0x000001D65580BD80, file "nturl2path.py", line 42>:
+ 42           RESUME                   0
+
+ 49           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (urllib.parse)
+              STORE_FAST               1 (urllib)
+
+ 52           LOAD_FAST                0 (p)
+              LOAD_ATTR                3 (replace + NULL|self)
+              LOAD_CONST               3 ('\\')
+              LOAD_CONST               4 ('/')
+              CALL                     2
+              STORE_FAST               0 (p)
+
+ 53           LOAD_FAST                0 (p)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               5 (4)
+              BINARY_SLICE
+              LOAD_CONST               6 ('//?/')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       60 (to L2)
+
+ 54           LOAD_FAST                0 (p)
+              LOAD_CONST               5 (4)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              STORE_FAST               0 (p)
+
+ 55           LOAD_FAST                0 (p)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               5 (4)
+              BINARY_SLICE
+              LOAD_ATTR                5 (upper + NULL|self)
+              CALL                     0
+              LOAD_CONST               7 ('UNC/')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        9 (to L1)
+
+ 56           LOAD_CONST               8 ('//')
+              LOAD_FAST                0 (p)
+              LOAD_CONST               5 (4)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              BINARY_OP                0 (+)
+              STORE_FAST               0 (p)
+              JUMP_FORWARD            23 (to L2)
+
+ 57   L1:     LOAD_FAST                0 (p)
+              LOAD_CONST               9 (1)
+              LOAD_CONST              10 (2)
+              BINARY_SLICE
+              LOAD_CONST              11 (':')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       14 (to L2)
+
+ 58           LOAD_GLOBAL              7 (OSError + NULL)
+              LOAD_CONST              12 ('Bad path: ')
+              LOAD_FAST                0 (p)
+              BINARY_OP                0 (+)
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 59   L2:     LOAD_CONST              11 (':')
+              LOAD_FAST                0 (p)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       27 (to L3)
+
+ 61           LOAD_FAST                1 (urllib)
+              LOAD_ATTR                8 (parse)
+              LOAD_ATTR               11 (quote + NULL|self)
+              LOAD_FAST                0 (p)
+              CALL                     1
+              RETURN_VALUE
+
+ 62   L3:     LOAD_FAST                0 (p)
+              LOAD_ATTR               13 (split + NULL|self)
+              LOAD_CONST              11 (':')
+              LOAD_CONST              10 (2)
+              LOAD_CONST              13 (('maxsplit',))
+              CALL_KW                  2
+              STORE_FAST               2 (comp)
+
+ 63           LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST                2 (comp)
+              CALL                     1
+              LOAD_CONST              10 (2)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE        18 (to L4)
+              LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST                2 (comp)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              CALL                     1
+              LOAD_CONST               9 (1)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       16 (to L5)
+
+ 64   L4:     LOAD_CONST              12 ('Bad path: ')
+              LOAD_FAST                0 (p)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (error)
+
+ 65           LOAD_GLOBAL              7 (OSError + NULL)
+              LOAD_FAST                3 (error)
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 67   L5:     LOAD_FAST                1 (urllib)
+              LOAD_ATTR                8 (parse)
+              LOAD_ATTR               11 (quote + NULL|self)
+              LOAD_FAST                2 (comp)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_ATTR                5 (upper + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               4 (drive)
+
+ 68           LOAD_FAST                1 (urllib)
+              LOAD_ATTR                8 (parse)
+              LOAD_ATTR               11 (quote + NULL|self)
+              LOAD_FAST                2 (comp)
+              LOAD_CONST               9 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_FAST               5 (tail)
+
+ 69           LOAD_CONST              14 ('///')
+              LOAD_FAST                4 (drive)
+              BINARY_OP                0 (+)
+              LOAD_CONST              11 (':')
+              BINARY_OP                0 (+)
+              LOAD_FAST                5 (tail)
+              BINARY_OP                0 (+)
+              RETURN_VALUE

@@ -1,0 +1,169 @@
+from scipy._lib._array_api import array_namespace, is_numpy, xp_unsupported_param_msg, is_complex, xp_float_to_complex
+from  import _pocketfft
+import numpy as np
+
+def _validate_fft_args(workers, plan, norm):
+    if workers is not None:
+        pass
+    raise ValueError(xp_unsupported_param_msg('workers'))
+    if plan is not None:
+        pass
+    raise ValueError(xp_unsupported_param_msg('plan'))
+    if norm is None:
+        pass
+    norm = 'backward'
+    return norm
+
+complex_funcs = {
+    'fft',
+    'fftn',
+    'hfft',
+    'ifft',
+    'ifftn',
+    'irfft',
+    'irfftn'}
+
+def _execute_1D(func_str, pocketfft_func, x, n, axis, norm, overwrite_x, workers, plan):
+    xp = array_namespace(x)
+    if is_numpy(xp):
+        x = np.asarray(x)
+    return x(n = n, axis = axis, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+    norm = _validate_fft_args(workers, plan, norm)
+    if hasattr(xp, 'fft'):
+        xp_func = getattr(xp.fft, func_str)
+        if func_str in complex_funcs:
+            
+            try:
+                res = x(n = n, axis = axis, norm = norm)
+                return res
+                return x(n = n, axis = axis, norm = norm)
+                x = np.asarray(x)
+                y = x(n = n, axis = axis, norm = norm)
+                return xp.asarray(y)
+            except:
+                pocketfft_func
+                x = xp_float_to_complex(x, xp)
+                res = x(n = n, axis = axis, norm = norm)
+                return res
+
+
+
+def _execute_nD(func_str, pocketfft_func, x, s, axes, norm, overwrite_x, workers, plan):
+    xp = array_namespace(x)
+    if is_numpy(xp):
+        x = np.asarray(x)
+    return x(s = s, axes = axes, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+    norm = _validate_fft_args(workers, plan, norm)
+    if hasattr(xp, 'fft'):
+        xp_func = getattr(xp.fft, func_str)
+        if func_str in complex_funcs:
+            
+            try:
+                res = x(s = s, axes = axes, norm = norm)
+                return res
+                return x(s = s, axes = axes, norm = norm)
+                x = np.asarray(x)
+                y = x(s = s, axes = axes, norm = norm)
+                return xp.asarray(y)
+            except:
+                pocketfft_func
+                x = xp_float_to_complex(x, xp)
+                res = x(s = s, axes = axes, norm = norm)
+                return res
+
+
+
+def fft(x, n = None, axis = -1, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return 'fft'(_pocketfft.fft, x, n = n, axis = axis, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+
+
+def ifft(x, n = None, axis = -1, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return 'ifft'(_pocketfft.ifft, x, n = n, axis = axis, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+
+
+def rfft(x, n = None, axis = -1, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return 'rfft'(_pocketfft.rfft, x, n = n, axis = axis, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+
+
+def irfft(x, n = None, axis = -1, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return 'irfft'(_pocketfft.irfft, x, n = n, axis = axis, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+
+
+def hfft(x, n = None, axis = -1, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return 'hfft'(_pocketfft.hfft, x, n = n, axis = axis, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+
+
+def ihfft(x, n = None, axis = -1, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return 'ihfft'(_pocketfft.ihfft, x, n = n, axis = axis, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+
+
+def fftn(x, s = None, axes = None, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return 'fftn'(_pocketfft.fftn, x, s = s, axes = axes, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+
+
+def ifftn(x, s = None, axes = None, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return 'ifftn'(_pocketfft.ifftn, x, s = s, axes = axes, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+
+
+def fft2(x, s = None, axes = (-2, -1), norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return x(s, axes, norm, overwrite_x, workers, plan = plan)
+
+
+def ifft2(x, s = None, axes = (-2, -1), norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return x(s, axes, norm, overwrite_x, workers, plan = plan)
+
+
+def rfftn(x, s = None, axes = None, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return 'rfftn'(_pocketfft.rfftn, x, s = s, axes = axes, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+
+
+def rfft2(x, s = None, axes = (-2, -1), norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return x(s, axes, norm, overwrite_x, workers, plan = plan)
+
+
+def irfftn(x, s = None, axes = None, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return 'irfftn'(_pocketfft.irfftn, x, s = s, axes = axes, norm = norm, overwrite_x = overwrite_x, workers = workers, plan = plan)
+
+
+def irfft2(x, s = None, axes = (-2, -1), norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return x(s, axes, norm, overwrite_x, workers, plan = plan)
+
+
+def _swap_direction(norm):
+    if norm in (None, 'backward'):
+        norm = 'forward'
+    return norm
+    if norm == 'forward':
+        norm = 'backward'
+    return norm
+    if norm != 'ortho':
+        pass
+    raise ValueError(f'''Invalid norm value {norm}; should be "backward", "ortho", or "forward".''')
+    return norm
+
+
+def hfftn(x, s = None, axes = None, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    xp = array_namespace(x)
+    if is_numpy(xp):
+        x = np.asarray(x)
+    return x(s, axes, norm, overwrite_x, workers, plan = plan)
+    if is_complex(x, xp):
+        pass
+    x = xp.conj(x)
+    return x(s, axes, _swap_direction(norm), overwrite_x, workers, plan = plan)
+
+
+def hfft2(x, s = None, axes = (-2, -1), norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return x(s, axes, norm, overwrite_x, workers, plan = plan)
+
+
+def ihfftn(x, s = None, axes = None, norm = None, overwrite_x = False, workers = None, *, plan = None):
+    xp = array_namespace(x)
+    if is_numpy(xp):
+        x = np.asarray(x)
+    return x(s, axes, norm, overwrite_x, workers, plan = plan)
+    return None(x(s, axes, _swap_direction(norm), overwrite_x, workers, plan = plan))
+
+
+def ihfft2(x, s = None, axes = (-2, -1), norm = None, overwrite_x = False, workers = None, *, plan = None):
+    return x(s, axes, norm, overwrite_x, workers, plan = plan)

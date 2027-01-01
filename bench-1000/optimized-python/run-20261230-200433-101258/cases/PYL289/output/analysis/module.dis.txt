@@ -1,0 +1,737 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nTools for triangular grids.\n')
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (numpy)
+              STORE_NAME               2 (np)
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('_api',))
+              IMPORT_NAME              3 (matplotlib)
+              IMPORT_FROM              4 (_api)
+              STORE_NAME               4 (_api)
+              POP_TOP
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('Triangulation',))
+              IMPORT_NAME              5 (matplotlib.tri)
+              IMPORT_FROM              6 (Triangulation)
+              STORE_NAME               6 (Triangulation)
+              POP_TOP
+
+ 11           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object TriAnalyzer at 0x0000024F1C8B0C90, file "matplotlib/tri/_tritools.py", line 11>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('TriAnalyzer')
+              CALL                     2
+              STORE_NAME               7 (TriAnalyzer)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object TriAnalyzer at 0x0000024F1C8B0C90, file "matplotlib/tri/_tritools.py", line 11>:
+ 11           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('TriAnalyzer')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (11)
+              STORE_NAME               3 (__firstlineno__)
+
+ 12           LOAD_CONST               2 ('\nDefine basic tools for triangular mesh analysis and improvement.\n\nA TriAnalyzer encapsulates a `.Triangulation` object and provides basic\ntools for mesh analysis and mesh improvement.\n\nAttributes\n----------\nscale_factors\n\nParameters\n----------\ntriangulation : `~matplotlib.tri.Triangulation`\n    The encapsulated triangulation to analyze.\n')
+              STORE_NAME               4 (__doc__)
+
+ 28           LOAD_CONST               3 (<code object __init__ at 0x0000024F1C36B330, file "matplotlib/tri/_tritools.py", line 28>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+
+ 32           LOAD_NAME                6 (property)
+
+ 33           LOAD_CONST               4 (<code object scale_factors at 0x0000024F1C21E200, file "matplotlib/tri/_tritools.py", line 32>)
+              MAKE_FUNCTION
+
+ 32           CALL                     0
+
+ 33           STORE_NAME               7 (scale_factors)
+
+ 50           LOAD_CONST              11 ((True,))
+              LOAD_CONST               5 (<code object circle_ratios at 0x0000024F1C24E4B0, file "matplotlib/tri/_tritools.py", line 50>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (circle_ratios)
+
+117           LOAD_CONST              12 ((0.01, True))
+              LOAD_CONST               6 (<code object get_flat_tri_mask at 0x0000024F1C18BC50, file "matplotlib/tri/_tritools.py", line 117>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (get_flat_tri_mask)
+
+192           LOAD_CONST               7 (<code object _get_compressed_triangulation at 0x0000024F1C24BD60, file "matplotlib/tri/_tritools.py", line 192>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (_get_compressed_triangulation)
+
+241           LOAD_NAME               11 (staticmethod)
+
+242           LOAD_CONST               8 (<code object _total_to_compress_renum at 0x0000024F1C356330, file "matplotlib/tri/_tritools.py", line 241>)
+              MAKE_FUNCTION
+
+241           CALL                     0
+
+242           STORE_NAME              12 (_total_to_compress_renum)
+              LOAD_CONST               9 (('_triangulation',))
+              STORE_NAME              13 (__static_attributes__)
+              RETURN_CONST            10 (None)
+
+Disassembly of <code object __init__ at 0x0000024F1C36B330, file "matplotlib/tri/_tritools.py", line 28>:
+ 28           RESUME                   0
+
+ 29           LOAD_GLOBAL              0 (_api)
+              LOAD_ATTR                2 (check_isinstance)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (Triangulation)
+              LOAD_FAST                1 (triangulation)
+              LOAD_CONST               1 (('triangulation',))
+              CALL_KW                  2
+              POP_TOP
+
+ 30           LOAD_FAST_LOAD_FAST     16 (triangulation, self)
+              STORE_ATTR               3 (_triangulation)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object scale_factors at 0x0000024F1C21E200, file "matplotlib/tri/_tritools.py", line 32>:
+ 32           RESUME                   0
+
+ 44           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR                3 (get_masked_triangles + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (compressed_triangles)
+
+ 45           LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (bincount)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                8 (ravel)
+              PUSH_NULL
+              LOAD_FAST                1 (compressed_triangles)
+              CALL                     1
+
+ 46           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR               10 (x)
+              LOAD_ATTR               12 (size)
+
+ 45           LOAD_CONST               1 (('minlength',))
+              CALL_KW                  2
+
+ 46           LOAD_CONST               2 (0)
+
+ 45           COMPARE_OP             103 (!=)
+              STORE_FAST               2 (node_used)
+
+ 47           LOAD_CONST               3 (1)
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR               14 (ptp)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR               10 (x)
+              LOAD_FAST                2 (node_used)
+              BINARY_SUBSCR
+              CALL                     1
+              BINARY_OP               11 (/)
+
+ 48           LOAD_CONST               3 (1)
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR               14 (ptp)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR               16 (y)
+              LOAD_FAST                2 (node_used)
+              BINARY_SUBSCR
+              CALL                     1
+              BINARY_OP               11 (/)
+
+ 47           BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object circle_ratios at 0x0000024F1C24E4B0, file "matplotlib/tri/_tritools.py", line 50>:
+ 50           RESUME                   0
+
+ 79           LOAD_FAST                1 (rescale)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L1)
+
+ 80           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (scale_factors)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (kx, ky)
+              JUMP_FORWARD             4 (to L2)
+
+ 82   L1:     LOAD_CONST               1 ((1.0, 1.0))
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (kx, ky)
+
+ 83   L2:     LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (vstack)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_triangulation)
+              LOAD_ATTR                8 (x)
+              LOAD_FAST                2 (kx)
+              BINARY_OP                5 (*)
+
+ 84           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_triangulation)
+              LOAD_ATTR               10 (y)
+              LOAD_FAST                3 (ky)
+              BINARY_OP                5 (*)
+
+ 83           BUILD_LIST               2
+              CALL                     1
+
+ 84           LOAD_ATTR               12 (T)
+
+ 83           STORE_FAST               4 (pts)
+
+ 85           LOAD_FAST_LOAD_FAST     64 (pts, self)
+              LOAD_ATTR                6 (_triangulation)
+              LOAD_ATTR               14 (triangles)
+              BINARY_SUBSCR
+              STORE_FAST               5 (tri_pts)
+
+ 87           LOAD_FAST                5 (tri_pts)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               3 (1)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              3
+              BINARY_SUBSCR
+              LOAD_FAST                5 (tri_pts)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               4 (0)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              3
+              BINARY_SUBSCR
+              BINARY_OP               10 (-)
+              STORE_FAST               6 (a)
+
+ 88           LOAD_FAST                5 (tri_pts)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               5 (2)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              3
+              BINARY_SUBSCR
+              LOAD_FAST                5 (tri_pts)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               3 (1)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              3
+              BINARY_SUBSCR
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (b)
+
+ 89           LOAD_FAST                5 (tri_pts)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               4 (0)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              3
+              BINARY_SUBSCR
+              LOAD_FAST                5 (tri_pts)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               5 (2)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              3
+              BINARY_SUBSCR
+              BINARY_OP               10 (-)
+              STORE_FAST               8 (c)
+
+ 90           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               16 (hypot)
+              PUSH_NULL
+              LOAD_FAST                6 (a)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               4 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST                6 (a)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               3 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              CALL                     2
+              STORE_FAST               6 (a)
+
+ 91           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               16 (hypot)
+              PUSH_NULL
+              LOAD_FAST                7 (b)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               4 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST                7 (b)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               3 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              CALL                     2
+              STORE_FAST               7 (b)
+
+ 92           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               16 (hypot)
+              PUSH_NULL
+              LOAD_FAST                8 (c)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               4 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST                8 (c)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               3 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              CALL                     2
+              STORE_FAST               8 (c)
+
+ 94           LOAD_FAST_LOAD_FAST    103 (a, b)
+              BINARY_OP                0 (+)
+              LOAD_FAST                8 (c)
+              BINARY_OP                0 (+)
+              LOAD_CONST               6 (0.5)
+              BINARY_OP                5 (*)
+              STORE_FAST               9 (s)
+
+ 95           LOAD_FAST_LOAD_FAST    150 (s, a)
+              LOAD_FAST                7 (b)
+              BINARY_OP                0 (+)
+              LOAD_FAST                9 (s)
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST    104 (a, c)
+              BINARY_OP                0 (+)
+              LOAD_FAST                9 (s)
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST    120 (b, c)
+              BINARY_OP                0 (+)
+              LOAD_FAST                9 (s)
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              STORE_FAST              10 (prod)
+
+ 97           LOAD_FAST               10 (prod)
+              LOAD_CONST               7 (0.0)
+              COMPARE_OP              72 (==)
+              STORE_FAST              11 (bool_flat)
+
+ 98           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               18 (any)
+              PUSH_NULL
+              LOAD_FAST               11 (bool_flat)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      113 (to L3)
+
+100           LOAD_FAST                5 (tri_pts)
+              LOAD_ATTR               20 (shape)
+              LOAD_CONST               4 (0)
+              BINARY_SUBSCR
+              STORE_FAST              12 (ntri)
+
+101           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               22 (empty)
+              PUSH_NULL
+              LOAD_FAST               12 (ntri)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               24 (float64)
+              LOAD_CONST               8 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST              13 (circum_radius)
+
+102           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               26 (inf)
+              LOAD_FAST_LOAD_FAST    219 (circum_radius, bool_flat)
+              STORE_SUBSCR
+
+103           LOAD_FAST_LOAD_FAST    103 (a, b)
+              BINARY_OP                5 (*)
+              LOAD_FAST                8 (c)
+              BINARY_OP                5 (*)
+              STORE_FAST              14 (abc)
+
+104           LOAD_FAST_LOAD_FAST    235 (abc, bool_flat)
+              UNARY_INVERT
+              BINARY_SUBSCR
+
+105           LOAD_CONST               9 (4.0)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               28 (sqrt)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST    171 (prod, bool_flat)
+              UNARY_INVERT
+              BINARY_SUBSCR
+              CALL                     1
+              BINARY_OP                5 (*)
+
+104           BINARY_OP               11 (/)
+              LOAD_FAST_LOAD_FAST    219 (circum_radius, bool_flat)
+              UNARY_INVERT
+              STORE_SUBSCR
+              JUMP_FORWARD            33 (to L4)
+
+108   L3:     LOAD_FAST_LOAD_FAST    103 (a, b)
+              BINARY_OP                5 (*)
+              LOAD_FAST                8 (c)
+              BINARY_OP                5 (*)
+              LOAD_CONST               9 (4.0)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               28 (sqrt)
+              PUSH_NULL
+              LOAD_FAST               10 (prod)
+              CALL                     1
+              BINARY_OP                5 (*)
+              BINARY_OP               11 (/)
+              STORE_FAST              13 (circum_radius)
+
+109   L4:     LOAD_FAST_LOAD_FAST    103 (a, b)
+              BINARY_OP                5 (*)
+              LOAD_FAST                8 (c)
+              BINARY_OP                5 (*)
+              LOAD_CONST               9 (4.0)
+              LOAD_FAST               13 (circum_radius)
+              BINARY_OP                5 (*)
+              LOAD_FAST                9 (s)
+              BINARY_OP                5 (*)
+              BINARY_OP               11 (/)
+              STORE_FAST              15 (in_radius)
+
+110           LOAD_FAST_LOAD_FAST    253 (in_radius, circum_radius)
+              BINARY_OP               11 (/)
+              STORE_FAST              16 (circle_ratio)
+
+111           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_triangulation)
+              LOAD_ATTR               30 (mask)
+              STORE_FAST              17 (mask)
+
+112           LOAD_FAST               17 (mask)
+              POP_JUMP_IF_NOT_NONE     2 (to L5)
+
+113           LOAD_FAST               16 (circle_ratio)
+              RETURN_VALUE
+
+115   L5:     LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               32 (ma)
+              LOAD_ATTR               35 (array + NULL|self)
+              LOAD_FAST               16 (circle_ratio)
+              LOAD_FAST               17 (mask)
+              LOAD_CONST              10 (('mask',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object get_flat_tri_mask at 0x0000024F1C18BC50, file "matplotlib/tri/_tritools.py", line 117>:
+117           RESUME                   0
+
+165           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR                2 (triangles)
+              LOAD_ATTR                4 (shape)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              STORE_FAST               3 (ntri)
+
+166           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (circle_ratios + NULL|self)
+              LOAD_FAST                2 (rescale)
+              CALL                     1
+              LOAD_FAST                1 (min_circle_ratio)
+              COMPARE_OP               2 (<)
+              STORE_FAST               4 (mask_bad_ratio)
+
+168           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR                8 (mask)
+              STORE_FAST               5 (current_mask)
+
+169           LOAD_FAST                5 (current_mask)
+              POP_JUMP_IF_NOT_NONE    25 (to L1)
+
+170           LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               12 (zeros)
+              PUSH_NULL
+              LOAD_FAST                3 (ntri)
+              LOAD_GLOBAL             14 (bool)
+              LOAD_CONST               3 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               5 (current_mask)
+
+171   L1:     LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               16 (copy)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR               18 (neighbors)
+              CALL                     1
+              STORE_FAST               6 (valid_neighbors)
+
+172           LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               20 (arange)
+              PUSH_NULL
+              LOAD_FAST                3 (ntri)
+              LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               22 (int32)
+              LOAD_CONST               3 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               7 (renum_neighbors)
+
+173           LOAD_CONST               4 (-1)
+              STORE_FAST               8 (nadd)
+
+174           LOAD_FAST                8 (nadd)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE      107 (to L3)
+
+177   L2:     LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               24 (min)
+              PUSH_NULL
+              LOAD_FAST                6 (valid_neighbors)
+              LOAD_CONST               5 (1)
+              LOAD_CONST               6 (('axis',))
+              CALL_KW                  2
+              LOAD_CONST               4 (-1)
+              COMPARE_OP              72 (==)
+              LOAD_FAST                5 (current_mask)
+              UNARY_INVERT
+              BINARY_OP                1 (&)
+              STORE_FAST               9 (wavefront)
+
+180           LOAD_FAST_LOAD_FAST    148 (wavefront, mask_bad_ratio)
+              BINARY_OP                1 (&)
+              STORE_FAST              10 (added_mask)
+
+181           LOAD_FAST_LOAD_FAST    165 (added_mask, current_mask)
+              BINARY_OP                7 (|)
+              STORE_FAST               5 (current_mask)
+
+182           LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               26 (sum)
+              PUSH_NULL
+              LOAD_FAST               10 (added_mask)
+              CALL                     1
+              STORE_FAST               8 (nadd)
+
+185           LOAD_CONST               4 (-1)
+              LOAD_FAST_LOAD_FAST    106 (valid_neighbors, added_mask)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              2
+              STORE_SUBSCR
+
+186           LOAD_CONST               4 (-1)
+              LOAD_FAST_LOAD_FAST    122 (renum_neighbors, added_mask)
+              STORE_SUBSCR
+
+187           LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               28 (where)
+              PUSH_NULL
+              LOAD_FAST                6 (valid_neighbors)
+              LOAD_CONST               4 (-1)
+              COMPARE_OP              72 (==)
+              LOAD_CONST               4 (-1)
+
+188           LOAD_FAST_LOAD_FAST    118 (renum_neighbors, valid_neighbors)
+              BINARY_SUBSCR
+
+187           CALL                     3
+              STORE_FAST               6 (valid_neighbors)
+
+174           LOAD_FAST                8 (nadd)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        2 (to L3)
+              JUMP_BACKWARD          107 (to L2)
+
+190   L3:     LOAD_GLOBAL             10 (np)
+              LOAD_ATTR               30 (ma)
+              LOAD_ATTR               33 (filled + NULL|self)
+              LOAD_FAST                5 (current_mask)
+              LOAD_CONST               7 (True)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _get_compressed_triangulation at 0x0000024F1C24BD60, file "matplotlib/tri/_tritools.py", line 192>:
+192           RESUME                   0
+
+220           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR                2 (mask)
+              STORE_FAST               1 (tri_mask)
+
+221           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR                5 (get_masked_triangles + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (compressed_triangles)
+
+222           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR                6 (triangles)
+              LOAD_ATTR                8 (shape)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              STORE_FAST               3 (ntri)
+
+223           LOAD_FAST                1 (tri_mask)
+              POP_JUMP_IF_NONE        19 (to L1)
+
+224           LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (_total_to_compress_renum + NULL|self)
+              LOAD_FAST                1 (tri_mask)
+              UNARY_INVERT
+              CALL                     1
+              STORE_FAST               4 (tri_renum)
+              JUMP_FORWARD            35 (to L2)
+
+226   L1:     LOAD_GLOBAL             12 (np)
+              LOAD_ATTR               14 (arange)
+              PUSH_NULL
+              LOAD_FAST                3 (ntri)
+              LOAD_GLOBAL             12 (np)
+              LOAD_ATTR               16 (int32)
+              LOAD_CONST               2 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               4 (tri_renum)
+
+229   L2:     LOAD_GLOBAL             12 (np)
+              LOAD_ATTR               18 (bincount)
+              PUSH_NULL
+              LOAD_GLOBAL             12 (np)
+              LOAD_ATTR               20 (ravel)
+              PUSH_NULL
+              LOAD_FAST                2 (compressed_triangles)
+              CALL                     1
+
+230           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR               22 (x)
+              LOAD_ATTR               24 (size)
+
+229           LOAD_CONST               3 (('minlength',))
+              CALL_KW                  2
+
+230           LOAD_CONST               1 (0)
+
+229           COMPARE_OP             103 (!=)
+              STORE_FAST               5 (valid_node)
+
+231           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR               22 (x)
+              LOAD_FAST                5 (valid_node)
+              BINARY_SUBSCR
+              STORE_FAST               6 (compressed_x)
+
+232           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR               26 (y)
+              LOAD_FAST                5 (valid_node)
+              BINARY_SUBSCR
+              STORE_FAST               7 (compressed_y)
+
+233           LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (_total_to_compress_renum + NULL|self)
+              LOAD_FAST                5 (valid_node)
+              CALL                     1
+              STORE_FAST               8 (node_renum)
+
+236           LOAD_FAST_LOAD_FAST    130 (node_renum, compressed_triangles)
+              BINARY_SUBSCR
+              STORE_FAST               2 (compressed_triangles)
+
+238           LOAD_FAST_LOAD_FAST     38 (compressed_triangles, compressed_x)
+              LOAD_FAST_LOAD_FAST    116 (compressed_y, tri_renum)
+
+239           LOAD_FAST                8 (node_renum)
+
+238           BUILD_TUPLE              5
+              RETURN_VALUE
+
+Disassembly of <code object _total_to_compress_renum at 0x0000024F1C356330, file "matplotlib/tri/_tritools.py", line 241>:
+241           RESUME                   0
+
+260           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (full)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                4 (size)
+              PUSH_NULL
+              LOAD_FAST                0 (valid)
+              CALL                     1
+              LOAD_CONST               1 (-1)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                6 (int32)
+              LOAD_CONST               2 (('dtype',))
+              CALL_KW                  3
+              STORE_FAST               1 (renum)
+
+261           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (sum)
+              PUSH_NULL
+              LOAD_FAST                0 (valid)
+              CALL                     1
+              STORE_FAST               2 (n_valid)
+
+262           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               10 (arange)
+              PUSH_NULL
+              LOAD_FAST                2 (n_valid)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                6 (int32)
+              LOAD_CONST               2 (('dtype',))
+              CALL_KW                  2
+              LOAD_FAST_LOAD_FAST     16 (renum, valid)
+              STORE_SUBSCR
+
+263           LOAD_FAST                1 (renum)
+              RETURN_VALUE

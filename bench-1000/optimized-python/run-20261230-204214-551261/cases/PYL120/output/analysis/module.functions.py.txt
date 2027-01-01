@@ -1,0 +1,67 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 99 行
+def _error(value):
+    if value:
+        return ValueError('unexpected token in plural form: %s' % value)
+    return ValueError('unexpected end of plural form')
+
+# 原文件第 231 行
+def _expand_lang(loc):
+    import locale
+    loc = locale.normalize(loc)
+    COMPONENT_CODESET = 1
+    COMPONENT_TERRITORY = 2
+    COMPONENT_MODIFIER = 4
+    mask = 0
+    pos = loc.find('@')
+    if pos >= 0:
+        modifier = loc[pos:None]
+        loc = loc[None:pos]
+        mask |= COMPONENT_MODIFIER
+    else:
+        modifier = ''
+    pos = loc.find('.')
+    if pos >= 0:
+        codeset = loc[pos:None]
+        loc = loc[None:pos]
+        mask |= COMPONENT_CODESET
+    else:
+        codeset = ''
+    pos = loc.find('_')
+    if pos >= 0:
+        territory = loc[pos:None]
+        loc = loc[None:pos]
+        mask |= COMPONENT_TERRITORY
+    else:
+        territory = ''
+    language = loc
+    ret = []
+    for i in range(mask + 1):
+        if not i & ~mask:
+            val = language
+            if i & COMPONENT_TERRITORY:
+                val += territory
+            if i & COMPONENT_CODESET:
+                val += codeset
+            if i & COMPONENT_MODIFIER:
+                val += modifier
+            ret.append(val)
+    ret.reverse()
+    return ret
+
+# 原文件第 627 行
+def gettext(message):
+    return dgettext(_current_domain, message)
+
+# 原文件第 631 行
+def ngettext(msgid1, msgid2, n):
+    return dngettext(_current_domain, msgid1, msgid2, n)
+
+# 原文件第 635 行
+def pgettext(context, message):
+    return dpgettext(_current_domain, context, message)
+
+# 原文件第 639 行
+def npgettext(context, msgid1, msgid2, n):
+    return dnpgettext(_current_domain, context, msgid1, msgid2, n)

@@ -1,0 +1,191 @@
+from __future__ import annotations
+import errno
+import platform
+import shutil
+import stat
+import typing
+from os import PathLike
+from pathlib import Path
+from _base import FS
+from _errors import CreateFailed, DirectoryExpected, DirectoryNotEmpty, FileExpected, IllegalDestination, ResourceError, ResourceNotFound
+from _info import Info
+from _path import isbase
+if typing.TYPE_CHECKING:
+    from collections.abc import Collection
+    from typing import IO, Any
+from _subfs import SubFS
+_WINDOWS_PLATFORM = platform.system() == 'Windows'
+
+class OSFS(FS):
+    '''Filesystem for a directory on the local disk.
+
+A thin layer on top of `pathlib.Path`.
+'''
+    
+    def __init__(self, root, create = False):
+        __class__().__init__()
+        self._root = Path(root).resolve()
+        if create:
+            None(parents = True, exist_ok = True)
+        return None
+        if not self._root.is_dir():
+            pass
+        raise CreateFailed(f'''unable to create OSFS: {root!r} does not exist or is not a directory''')
+
+    
+    def _abs(self, rel_path):
+        self.check()
+        return (self._root / rel_path.strip('/')).resolve()
+
+    
+    def open(self, path, mode = 'rb', **kwargs):
+        
+        try:
+            return self._abs(path).open(*(mode,), **{ })
+        except FileNotFoundError:
+            raise ResourceNotFound(f'''No such file or directory: {path!r}''')
+
+
+    
+    def exists(self, path):
+        return self._abs(path).exists()
+
+    
+    def isdir(self, path):
+        return self._abs(path).is_dir()
+
+    
+    def isfile(self, path):
+        return self._abs(path).is_file()
+
+    
+    def listdir(self, path):
+        return [ p.name for p in self._abs(path).iterdir() ]
+
+    
+    def _mkdir(self, path, parents = False, exist_ok = False):
+        None(parents = parents, exist_ok = exist_ok)
+        return self.opendir(path)
+
+    
+    def makedir(self, path, recreate = False):
+        return path(parents = False, exist_ok = recreate)
+
+    
+    def makedirs(self, path, recreate = False):
+        return path(parents = True, exist_ok = recreate)
+
+    
+    def getinfo(self, path, namespaces = None):
+        path = self._abs(path)
+        if not path.exists():
+            pass
+        raise ResourceNotFound(f'''No such file or directory: {str(path)!r}''')
+        info = {
+            'basic': {
+                'name': path.name,
+                'is_dir': path.is_dir() } }
+        if not namespaces:
+            namespaces
+        namespaces = ()
+        if 'details' in namespaces:
+            stat_result = path.stat()
+            details = {
+                'accessed': stat_result.st_atime,
+                'modified': stat_result.st_mtime,
+                'size': stat_result.st_size,
+                'type': stat.S_IFMT(stat_result.st_mode),
+                'created': getattr(stat_result, 'st_birthtime', None) }
+            info['details'] = {
+                'accessed': stat_result.st_atime,
+                'modified': stat_result.st_mtime,
+                'size': stat_result.st_size,
+                'type': stat.S_IFMT(stat_result.st_mode),
+                'created': getattr(stat_result, 'st_birthtime', None) }
+            ctime_key = 'created' if _WINDOWS_PLATFORM else 'metadata_changed'
+            details[ctime_key] = stat_result.st_ctime
+        return Info(info)
+
+    
+    def remove(self, path):
+        path = self._abs(path)
+        
+        try:
+            path.unlink()
+            return None
+        except FileNotFoundError:
+            raise ResourceNotFound(f'''No such file or directory: {str(path)!r}''')
+            except OSError as e:
+                if path.is_dir():
+                    pass
+                raise FileExpected(f'''path {str(path)!r} should be a file''')
+                raise ResourceError(f'''unable to remove {str(path)!r}: {e}''')
+                e = None
+
+
+    
+    def removedir(self, path):
+        
+        try:
+            self._abs(path).rmdir()
+            return None
+        except NotADirectoryError:
+            raise DirectoryExpected(f'''path {path!r} should be a directory''')
+            except OSError as e:
+                if e.errno == errno.ENOTEMPTY:
+                    pass
+                raise DirectoryNotEmpty(f'''Directory not empty: {path!r}''')
+                raise ResourceError(f'''unable to remove {path!r}: {e}''')
+                e = None
+
+
+    
+    def removetree(self, path):
+        shutil.rmtree(self._abs(path))
+
+    
+    def movedir(self, src_dir, dst_dir, create = False):
+        if isbase(src_dir, dst_dir):
+            pass
+        raise IllegalDestination(f'''cannot move {src_dir!r} to {dst_dir!r}''')
+        src_path = self._abs(src_dir)
+        if not src_path.exists():
+            pass
+        raise ResourceNotFound(f'''Source {src_dir!r} does not exist''')
+        if not src_path.is_dir():
+            pass
+        raise DirectoryExpected(f'''Source {src_dir!r} should be a directory''')
+        dst_path = self._abs(dst_dir)
+        if not create and dst_path.exists():
+            pass
+        raise ResourceNotFound(f'''Destination {dst_dir!r} does not exist''')
+        if dst_path.is_file():
+            pass
+        raise DirectoryExpected(f'''Destination {dst_dir!r} should be a directory''')
+        if create:
+            pass
+        None(parents = True, exist_ok = True)
+        if dst_path.exists():
+            if list(dst_path.iterdir()):
+                pass
+            raise DirectoryNotEmpty(f'''Destination {dst_dir!r} is not empty''')
+        if _WINDOWS_PLATFORM:
+            pass
+        dst_path.rmdir()
+        src_path.rename(dst_path)
+
+    
+    def getsyspath(self, path):
+        return str(self._abs(path))
+
+    
+    def __repr__(self):
+        return f'''{self.__class__.__name__}({str(self._root)!r})'''
+
+    
+    def __str__(self):
+        return f'''<{self.__class__.__name__.lower()} \'{self._root}\'>'''
+
+    __static_attributes__ = ('_root',)
+    __classcell__ = __class__
+    return __class__

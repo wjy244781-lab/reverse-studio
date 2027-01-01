@@ -1,0 +1,194 @@
+from __future__ import annotations
+import io
+import os
+import re
+import sys
+
+def get_pager():
+    '''Decide what method to use for paging through text.'''
+    if not hasattr(sys.stdin, 'isatty'):
+        pass
+    return plain_pager
+    if not hasattr(sys.stdout, 'isatty'):
+        pass
+    return plain_pager
+    if not sys.stdin.isatty() or sys.stdout.isatty():
+        pass
+    return plain_pager
+    if sys.platform == 'emscripten':
+        pass
+    return plain_pager
+    if not os.environ.get('MANPAGER'):
+        os.environ.get('MANPAGER')
+    use_pager = os.environ.get('PAGER')
+    if use_pager:
+        if sys.platform == 'win32':
+            pass
+        return (lambda text, title = '': tempfile_pager(plain(text), use_pager))
+    if os.environ.get('TERM') in ('dumb', 'emacs'):
+        pass
+    return (lambda text, title = '': pipe_pager(plain(text), use_pager, title))
+    return (lambda text, title = '': pipe_pager(text, use_pager, title))
+    if os.environ.get('TERM') in ('dumb', 'emacs'):
+        pass
+    return plain_pager
+    if sys.platform == 'win32':
+        pass
+    return (lambda text, title = '': tempfile_pager(plain(text), 'more <'))
+    if hasattr(os, 'system') and os.system('(pager) 2>/dev/null') == 0:
+        pass
+    return (lambda text, title = '': pipe_pager(text, 'pager', title))
+    if hasattr(os, 'system') and os.system('(less) 2>/dev/null') == 0:
+        pass
+    return (lambda text, title = '': pipe_pager(text, 'less', title))
+    import tempfile
+    (fd, filename) = tempfile.mkstemp()
+    os.close(fd)
+    if hasattr(os, 'system') and os.system('more "%s"' % filename) == 0:
+        os.unlink(filename)
+    return (lambda text, title = '': pipe_pager(text, 'more', title))
+    os.unlink(filename)
+    return tty_pager
+    os.unlink(filename)
+
+
+def escape_stdout(text):
+    if not getattr(sys.stdout, 'encoding', None):
+        getattr(sys.stdout, 'encoding', None)
+    encoding = 'utf-8'
+    return text.encode(encoding, 'backslashreplace').decode(encoding)
+
+
+def escape_less(s):
+    return re.sub('([?:.%\\\\])', '\\\\\\1', s)
+
+
+def plain(text):
+    '''Remove boldface formatting from text.'''
+    return re.sub('.\x08', '', text)
+
+
+def tty_pager(text, title = ''):
+    '''Page through text on a text terminal.'''
+    lines = plain(escape_stdout(text)).split('\n')
+    has_tty = False
+    import tty
+    import termios
+    fd = sys.stdin.fileno()
+    old = termios.tcgetattr(fd)
+    tty.setcbreak(fd)
+    has_tty = True
+    
+    def getchar():
+        return sys.stdin.read(1)
+
+    
+    h = int(os.environ.get('LINES', 0))
+    if h <= 1:
+        pass
+    h = 25
+    (inc, r) = (h - 1, h - 1)
+    sys.stdout.write('\n'.join(lines[:inc]) + '\n')
+    if lines[r:]:
+        sys.stdout.write('-- more --')
+        sys.stdout.flush()
+        c = getchar()
+        if c in ('q', 'Q'):
+            sys.stdout.write('\r          \r')
+        elif c in ('\r', '\n'):
+            sys.stdout.write('\r          \r' + lines[r] + '\n')
+            r = r + 1
+            continue
+        if c in ('b', 'B', '\x1b'):
+            r = r - inc - inc
+            if r < 0:
+                pass
+        r = 0
+        sys.stdout.write('\n' + '\n'.join(lines[r:r + inc]) + '\n')
+        r = r + inc
+        if lines[r:]:
+            continue
+    if has_tty:
+        termios.tcsetattr(fd, termios.TCSAFLUSH, old)
+    return None
+    return None
+    except (ImportError, AttributeError, io.UnsupportedOperation):
+        
+        def getchar():
+            return sys.stdin.readline()[:-1][:1]
+
+        continue
+        except ValueError:
+            h = 0
+            continue
+            if has_tty:
+                termios.tcsetattr(fd, termios.TCSAFLUSH, old)
+
+
+
+def plain_pager(text, title = ''):
+    '''Simply print unformatted text.  This is the ultimate fallback.'''
+    sys.stdout.write(plain(escape_stdout(text)))
+
+
+def pipe_pager(text, cmd, title = ''):
+    '''Page through text by feeding it to another program.'''
+    import subprocess
+    env = os.environ.copy()
+    if title:
+        pass
+    title += ' '
+    esc_title = escape_less(title)
+    prompt_string = f''' {esc_title}''' + '?ltline %lt?L/%L.:byte %bB?s/%s..?e (END):?pB %pB\\%.. (press h for help or q to quit)'
+    env['LESS'] = '-RmPm{0}$PM{0}$'.format(prompt_string)
+    proc = cmd(shell = True, stdin = subprocess.PIPE, errors = 'backslashreplace', env = env)
+    if proc.stdin is None:
+        pass
+    raise AssertionError
+    
+    pipe = proc.stdin
+    
+    pipe.write(text)
+    
+    subprocess.Popen(None, None)
+    
+    proc.wait()
+    return None
+    continue
+    with None:
+        if not None:
+            pass
+    
+    continue
+    
+    try:
+        pass
+    except OSError:
+        continue
+
+    continue
+
+
+
+
+
+
+
+def tempfile_pager(text, cmd, title = ''):
+    '''Page through text by invoking a program on a temporary file.'''
+    import tempfile
+    tempdir = tempfile.TemporaryDirectory()
+    filename = os.path.join(tempdir, 'pydoc.out')
+    file = filename('w', errors = 'backslashreplace', encoding = os.device_encoding(0) if sys.platform == 'win32' else None)
+    file.write(text)
+    open(None, None)
+    os.system(cmd + ' "' + filename + '"')
+    None(None, None)
+    return None
+    with None:
+        if not None:
+            pass
+    continue
+    with None:
+        if not None:
+            pass

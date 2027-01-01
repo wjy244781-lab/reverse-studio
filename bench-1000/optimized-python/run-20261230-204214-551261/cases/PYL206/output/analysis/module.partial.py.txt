@@ -1,0 +1,275 @@
+'''Migrating IPython < 4.0 to Jupyter
+
+This *copies* configuration and resources to their new locations in Jupyter
+
+Migrations:
+
+- .ipython/
+  - nbextensions -> JUPYTER_DATA_DIR/nbextensions
+  - kernels ->  JUPYTER_DATA_DIR/kernels
+
+- .ipython/profile_default/
+  - static/custom -> .jupyter/custom
+  - nbconfig -> .jupyter/nbconfig
+  - security/
+
+    - notebook_secret, notebook_cookie_secret, nbsignatures.db -> JUPYTER_DATA_DIR
+
+  - ipython_{notebook,nbconvert,qtconsole}_config.py -> .jupyter/jupyter_{name}_config.py
+
+
+'''
+from __future__ import annotations
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+from traitlets.config.loader import JSONFileConfigLoader, PyFileConfigLoader
+from traitlets.log import get_logger
+from application import JupyterApp
+from paths import jupyter_config_dir, jupyter_data_dir
+from utils import ensure_dir_exists
+migrations = {
+    str(Path('{profile}', 'nbconfig')): str(Path('{jupyter_config}', 'nbconfig')),
+    str(Path('{ipython_dir}', 'kernels')): str(Path('{jupyter_data}', 'kernels')),
+    str(Path('{ipython_dir}', 'nbextensions')): str(Path('{jupyter_data}', 'nbextensions')) }
+custom_src_t = str(Path('{profile}', 'static', 'custom'))
+custom_dst_t = str(Path('{jupyter_config}', 'custom'))
+for security_file in ('notebook_secret', 'notebook_cookie_secret', 'nbsignatures.db'):
+    src = str(Path('{profile}', 'security', security_file))
+    dst = str(Path('{jupyter_data}', security_file))
+    migrations[src] = dst
+config_migrations = [
+    'notebook',
+    'nbconvert',
+    'qtconsole']
+regex = re.compile
+config_substitutions = {
+    regex('\\bIPython\\.nbconvert\\b'): 'nbconvert',
+    regex('\\bIPython\\.html\\b'): 'notebook',
+    regex('\\bRichIPythonWidget\\b'): 'RichJupyterWidget',
+    regex('\\bIPythonWidget\\b'): 'JupyterWidget',
+    regex('\\bIPythonQtConsoleApp\\b'): 'JupyterQtConsoleApp' }
+
+def get_ipython_dir():
+    """Return the IPython directory location.
+
+Not imported from IPython because the IPython implementation
+ensures that a writable directory exists,
+creating a temporary directory if not.
+We don't want to trigger that when checking if migration should happen.
+
+We only need to support the IPython < 4 behavior for migration,
+so importing for forward-compatibility and edge cases is not important.
+"""
+    return os.environ.get('IPYTHONDIR', str(Path('~/.ipython').expanduser()))
+
+
+def migrate_dir(src, dst):
+    '''Migrate a directory from src to dst'''
+    log = get_logger()
+    src_path = Path(src)
+    dst_path = Path(dst)
+    if not any(src_path.iterdir()):
+        log.debug('No files in %s', src)
+    return False
+    if dst_path.exists():
+        if any(dst_path.iterdir()):
+            log.debug('%s already exists', dst)
+        return False
+    None.rmdir()
+    log.info('Copying %s -> %s', src, dst)
+    ensure_dir_exists(dst_path.parent)
+    src(dst, symlinks = True)
+    return True
+
+
+def migrate_file(src, dst, substitutions = None):
+    '''Migrate a single file from src to dst
+
+substitutions is an optional dict of {regex: replacement} for performing replacements on the file.
+'''
+    log = get_logger()
+    dst_path = Path(dst)
+    if dst_path.exists():
+        log.debug('%s already exists', dst)
+    return False
+    log.info('Copying %s -> %s', src, dst)
+    ensure_dir_exists(dst_path.parent)
+    shutil.copy(src, dst)
+    if substitutions:
+        f = dst_path.open()
+        text = f.read()
+        None(None, None)
+        for pat, replacement in substitutions.items():
+            text = pat.sub(replacement, text)
+        f = dst_path.open('w')
+        f.write(text)
+        None(None, None)
+    return True
+    return True
+    with None:
+        if not None:
+            pass
+    continue
+    with None:
+        if not None:
+            pass
+    return True
+
+
+def migrate_one(src, dst):
+    '''Migrate one item
+
+dispatches to migrate_dir/_file
+'''
+    log = get_logger()
+    if Path(src).is_file():
+        pass
+    return migrate_file(src, dst)
+    if Path(src).is_dir():
+        pass
+    return migrate_dir(src, dst)
+    log.debug('Nothing to migrate for %s', src)
+    return False
+
+
+def migrate_static_custom(src, dst):
+    """Migrate non-empty custom.js,css from src to dst
+
+src, dst are 'custom' directories containing custom.{js,css}
+"""
+    log = get_logger()
+    migrated = False
+    custom_js = Path(src, 'custom.js')
+    custom_css = Path(src, 'custom.css')
+    custom_js_empty = True
+    if Path(custom_js).is_file():
+        f = custom_js(encoding = 'utf-8')
+        js = f.read().strip()
+        for line in js.splitlines():
+            if line.isspace():
+                continue
+            if line.strip().startswith(('/*', '*', '//')):
+                continue
+            custom_js_empty = False
+            js.splitlines()
+    None(None, None)
+    custom_css_empty = True
+    if Path(custom_css).is_file():
+        f = custom_css(encoding = 'utf-8')
+        css = f.read().strip()
+        if css.startswith('/*'):
+            css.startswith('/*')
+        custom_css_empty = css.endswith('*/')
+    Path.open(None, None)
+    if custom_js_empty:
+        pass
+    log.debug('Ignoring empty %s', custom_js)
+    if custom_css_empty:
+        pass
+    log.debug('Ignoring empty %s', custom_css)
+    if custom_js_empty and custom_css_empty:
+        pass
+    return False
+    ensure_dir_exists(dst)
+    if not custom_js_empty or custom_css_empty:
+        pass
+    ensure_dir_exists(dst)
+    if custom_js_empty and migrate_file(custom_js, Path(dst, 'custom.js')):
+        pass
+    migrated = True
+    if custom_css_empty and migrate_file(custom_css, Path(dst, 'custom.css')):
+        pass
+    migrated = True
+    return migrated
+    with None:
+        if not None:
+            pass
+    continue
+    with None:
+        if not None:
+            pass
+    continue
+
+
+def migrate_config(name, env):
+    '''Migrate a config file.
+
+Includes substitutions for updated configurable names.
+'''
+    log = get_logger()
+    src_base = str(Path(f'''{env['profile']}''', f'''ipython_{name}_config'''))
+    dst_base = str(Path(f'''{env['jupyter_config']}''', f'''jupyter_{name}_config'''))
+    loaders = {
+        '.py': PyFileConfigLoader,
+        '.json': JSONFileConfigLoader }
+    migrated = []
+    for ext in ('.py', '.json'):
+        src = src_base + ext
+        dst = dst_base + ext
+        if not Path(src).exists():
+            continue
+        cfg = loaders[ext](src).load_config()
+        if cfg:
+            if src(dst, substitutions = config_substitutions):
+                migrated.append(src)
+                continue
+            continue
+        log.debug('Not migrating empty config file: %s', src)
+    ('.py', '.json')
+    return migrated
+
+
+def migrate():
+    '''Migrate IPython configuration to Jupyter'''
+    env = {
+        'jupyter_data': jupyter_data_dir(),
+        'jupyter_config': jupyter_config_dir(),
+        'ipython_dir': get_ipython_dir(),
+        'profile': str(Path(get_ipython_dir(), 'profile_default')) }
+    migrated = False
+    for src_t, dst_t in migrations.items():
+        src = src_t.format(*(), **{ })
+        dst = dst_t.format(*(), **{ })
+        if not Path(src).exists():
+            continue
+        if not migrate_one(src, dst):
+            continue
+        migrated = True
+    for name in config_migrations:
+        if not migrate_config(name, env):
+            continue
+        migrated = True
+    custom_src = custom_src_t.format(*(), **{ })
+    custom_dst = custom_dst_t.format(*(), **{ })
+    if Path(custom_src).exists() and migrate_static_custom(custom_src, custom_dst):
+        pass
+    migrated = True
+    ensure_dir_exists(env['jupyter_config'])
+    f = Path(env['jupyter_config'], 'migrated')('w', encoding = 'utf-8')
+    None(None(tz = timezone.utc).isoformat())
+    f.write(None, None)
+    return migrated
+    with None:
+        if not Path.open:
+            pass
+    return migrated
+
+
+class JupyterMigrate(JupyterApp):
+    '''A Jupyter Migration App.'''
+    name = 'jupyter-migrate'
+    description = '\n    Migrate configuration and data from .ipython prior to 4.0 to Jupyter locations.\n\n    This migrates:\n\n    - config files in the default profile\n    - kernels in ~/.ipython/kernels\n    - notebook javascript extensions in ~/.ipython/extensions\n    - custom.js/css to .jupyter/custom\n\n    to their new Jupyter locations.\n\n    All files are copied, not moved.\n    If the destinations already exist, nothing will be done.\n    '
+    
+    def start(self):
+        '''Start the application.'''
+        if not migrate():
+            self.log.info('Found nothing to migrate.')
+
+
+main = JupyterMigrate.launch_instance
+if __name__ == '__main__':
+    main()

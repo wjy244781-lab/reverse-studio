@@ -1,0 +1,2321 @@
+  0           RESUME                   0
+
+ 59           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (re)
+              STORE_NAME               0 (re)
+
+ 61           LOAD_NAME                0 (re)
+              LOAD_ATTR                2 (compile)
+              PUSH_NULL
+
+ 62           LOAD_CONST               2 ('(\'[^\']*\'|\\"[^\\"]*\\"|::|//?|\\.\\.|\\(\\)|!=|[/.*:\\[\\]\\(\\)@=])|((?:\\{[^}]+\\})?[^/\\[\\]\\(\\)@!=\\s]+)|\\s+')
+
+ 61           CALL                     1
+              STORE_NAME               2 (xpath_tokenizer_re)
+
+ 74           LOAD_CONST              20 ((None,))
+              LOAD_CONST               3 (<code object xpath_tokenizer at 0x0000028EF7F41210, file "xml/etree/ElementPath.py", line 74>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               3 (xpath_tokenizer)
+
+ 98           LOAD_CONST               4 (<code object get_parent_map at 0x0000028EF81D71B0, file "xml/etree/ElementPath.py", line 98>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (get_parent_map)
+
+108           LOAD_CONST               5 (<code object _is_wildcard_tag at 0x0000028EF81DBB30, file "xml/etree/ElementPath.py", line 108>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (_is_wildcard_tag)
+
+112           LOAD_CONST               6 (<code object _prepare_tag at 0x0000028EF8063CB0, file "xml/etree/ElementPath.py", line 112>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_prepare_tag)
+
+153           LOAD_CONST               7 (<code object prepare_child at 0x0000028EF86C8810, file "xml/etree/ElementPath.py", line 153>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (prepare_child)
+
+172           LOAD_CONST               8 (<code object prepare_star at 0x0000028EF8688B90, file "xml/etree/ElementPath.py", line 172>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (prepare_star)
+
+178           LOAD_CONST               9 (<code object prepare_self at 0x0000028EF8688AB0, file "xml/etree/ElementPath.py", line 178>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (prepare_self)
+
+183           LOAD_CONST              10 (<code object prepare_descendant at 0x0000028EF8176330, file "xml/etree/ElementPath.py", line 183>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (prepare_descendant)
+
+214           LOAD_CONST              11 (<code object prepare_parent at 0x0000028EF8688650, file "xml/etree/ElementPath.py", line 214>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (prepare_parent)
+
+227           LOAD_CONST              12 (<code object prepare_predicate at 0x0000028EF7D9DC20, file "xml/etree/ElementPath.py", line 227>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (prepare_predicate)
+
+340           LOAD_NAME                7 (prepare_child)
+
+341           LOAD_NAME                8 (prepare_star)
+
+342           LOAD_NAME                9 (prepare_self)
+
+343           LOAD_NAME               11 (prepare_parent)
+
+344           LOAD_NAME               10 (prepare_descendant)
+
+345           LOAD_NAME               12 (prepare_predicate)
+
+339           LOAD_CONST              13 (('', '*', '.', '..', '//', '['))
+              BUILD_CONST_KEY_MAP      6
+              STORE_NAME              13 (ops)
+
+348           BUILD_MAP                0
+              STORE_NAME              14 (_cache)
+
+350           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              14 (<code object _SelectorContext at 0x0000028EF8237690, file "xml/etree/ElementPath.py", line 350>)
+              MAKE_FUNCTION
+              LOAD_CONST              15 ('_SelectorContext')
+              CALL                     2
+              STORE_NAME              15 (_SelectorContext)
+
+360           LOAD_CONST              20 ((None,))
+              LOAD_CONST              16 (<code object iterfind at 0x0000028EF804F4E0, file "xml/etree/ElementPath.py", line 360>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (iterfind)
+
+404           LOAD_CONST              20 ((None,))
+              LOAD_CONST              17 (<code object find at 0x0000028EF8251730, file "xml/etree/ElementPath.py", line 404>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              17 (find)
+
+410           LOAD_CONST              20 ((None,))
+              LOAD_CONST              18 (<code object findall at 0x0000028EF8251830, file "xml/etree/ElementPath.py", line 410>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              18 (findall)
+
+416           LOAD_CONST              21 ((None, None))
+              LOAD_CONST              19 (<code object findtext at 0x0000028EF86C8960, file "xml/etree/ElementPath.py", line 416>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              19 (findtext)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object xpath_tokenizer at 0x0000028EF7F41210, file "xml/etree/ElementPath.py", line 74>:
+  74            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  75            LOAD_FAST                1 (namespaces)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L2)
+                LOAD_FAST                1 (namespaces)
+                LOAD_ATTR                1 (get + NULL|self)
+                LOAD_CONST               1 ('')
+                CALL                     1
+                JUMP_FORWARD             1 (to L3)
+        L2:     LOAD_CONST               0 (None)
+        L3:     STORE_FAST               2 (default_namespace)
+
+  76            LOAD_CONST               2 (False)
+                STORE_FAST               3 (parsing_attribute)
+
+  77            LOAD_GLOBAL              2 (xpath_tokenizer_re)
+                LOAD_ATTR                5 (findall + NULL|self)
+                LOAD_FAST                0 (pattern)
+                CALL                     1
+                GET_ITER
+        L4:     FOR_ITER               126 (to L13)
+                STORE_FAST               4 (token)
+
+  78            LOAD_FAST                4 (token)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (ttype, tag)
+
+  79            LOAD_FAST                6 (tag)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      103 (to L12)
+                LOAD_FAST                6 (tag)
+                LOAD_CONST               3 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               4 ('{')
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       94 (to L12)
+
+  80            LOAD_CONST               5 (':')
+                LOAD_FAST                6 (tag)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       51 (to L9)
+
+  81            LOAD_FAST                6 (tag)
+                LOAD_ATTR                7 (split + NULL|self)
+                LOAD_CONST               5 (':')
+                LOAD_CONST               6 (1)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (prefix, uri)
+
+  82    L5:     NOP
+
+  83    L6:     LOAD_FAST                1 (namespaces)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         6 (to L7)
+
+  84            LOAD_GLOBAL              8 (KeyError)
+                RAISE_VARARGS            1
+
+  85    L7:     LOAD_FAST                5 (ttype)
+                LOAD_CONST               4 ('{')
+                LOAD_FAST_LOAD_FAST     23 (namespaces, prefix)
+                BINARY_SUBSCR
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST               7 ('}')
+                LOAD_FAST                8 (uri)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                BUILD_STRING             4
+                BUILD_TUPLE              2
+                YIELD_VALUE              0
+                RESUME                   1
+                POP_TOP
+        L8:     JUMP_FORWARD            33 (to L11)
+
+  88    L9:     LOAD_FAST                2 (default_namespace)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       22 (to L10)
+                LOAD_FAST                3 (parsing_attribute)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        15 (to L10)
+
+  89            LOAD_FAST                5 (ttype)
+                LOAD_CONST               4 ('{')
+                LOAD_FAST                2 (default_namespace)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST               7 ('}')
+                LOAD_FAST                6 (tag)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                BUILD_STRING             4
+                BUILD_TUPLE              2
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_FORWARD             4 (to L11)
+
+  91   L10:     LOAD_FAST                4 (token)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+  92   L11:     LOAD_CONST               2 (False)
+                STORE_FAST               3 (parsing_attribute)
+                JUMP_BACKWARD          117 (to L4)
+
+  94   L12:     LOAD_FAST                4 (token)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+  95            LOAD_FAST                5 (ttype)
+                LOAD_CONST               9 ('@')
+                COMPARE_OP              72 (==)
+                STORE_FAST               3 (parsing_attribute)
+                JUMP_BACKWARD          128 (to L4)
+
+  77   L13:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L14:     PUSH_EXC_INFO
+
+  86            LOAD_GLOBAL              8 (KeyError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       16 (to L15)
+                POP_TOP
+
+  87            LOAD_GLOBAL             11 (SyntaxError + NULL)
+                LOAD_CONST               8 ('prefix %r not found in prefix map')
+                LOAD_FAST                7 (prefix)
+                BINARY_OP                6 (%)
+                CALL                     1
+                LOAD_CONST               0 (None)
+                RAISE_VARARGS            2
+
+  86   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L17:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L17 [0] lasti
+  L6 to L8 -> L14 [1]
+  L8 to L14 -> L17 [0] lasti
+  L14 to L16 -> L16 [2] lasti
+  L16 to L17 -> L17 [0] lasti
+
+Disassembly of <code object get_parent_map at 0x0000028EF81D71B0, file "xml/etree/ElementPath.py", line 98>:
+ 98           RESUME                   0
+
+ 99           LOAD_FAST                0 (context)
+              LOAD_ATTR                0 (parent_map)
+              STORE_FAST               1 (parent_map)
+
+100           LOAD_FAST                1 (parent_map)
+              POP_JUMP_IF_NOT_NONE    55 (to L5)
+
+101           BUILD_MAP                0
+              COPY                     1
+              LOAD_FAST                0 (context)
+              STORE_ATTR               0 (parent_map)
+              STORE_FAST               1 (parent_map)
+
+102           LOAD_FAST                0 (context)
+              LOAD_ATTR                2 (root)
+              LOAD_ATTR                5 (iter + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                16 (to L4)
+              STORE_FAST               2 (p)
+
+103           LOAD_FAST                2 (p)
+              GET_ITER
+      L2:     FOR_ITER                 7 (to L3)
+              STORE_FAST               3 (e)
+
+104           LOAD_FAST_LOAD_FAST     33 (p, parent_map)
+              LOAD_FAST                3 (e)
+              STORE_SUBSCR
+              JUMP_BACKWARD            9 (to L2)
+
+103   L3:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           18 (to L1)
+
+102   L4:     END_FOR
+              POP_TOP
+
+105   L5:     LOAD_FAST                1 (parent_map)
+              RETURN_VALUE
+
+Disassembly of <code object _is_wildcard_tag at 0x0000028EF81DBB30, file "xml/etree/ElementPath.py", line 108>:
+108           RESUME                   0
+
+109           LOAD_FAST                0 (tag)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               1 (3)
+              BINARY_SLICE
+              LOAD_CONST               2 ('{*}')
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         8 (to L1)
+              POP_TOP
+              LOAD_FAST                0 (tag)
+              LOAD_CONST               3 (-2)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              LOAD_CONST               4 ('}*')
+              COMPARE_OP              72 (==)
+      L1:     RETURN_VALUE
+
+Disassembly of <code object _prepare_tag at 0x0000028EF8063CB0, file "xml/etree/ElementPath.py", line 112>:
+  --           MAKE_CELL                0 (tag)
+               MAKE_CELL                2 (_isinstance)
+               MAKE_CELL                3 (_str)
+               MAKE_CELL                4 (no_ns)
+               MAKE_CELL                5 (ns)
+               MAKE_CELL                6 (ns_only)
+               MAKE_CELL                7 (suffix)
+
+ 112           RESUME                   0
+
+ 113           LOAD_GLOBAL              0 (isinstance)
+               LOAD_GLOBAL              2 (str)
+               SWAP                     2
+               STORE_DEREF              2 (_isinstance)
+               STORE_DEREF              3 (_str)
+
+ 114           LOAD_DEREF               0 (tag)
+               LOAD_CONST               1 ('{*}*')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        9 (to L1)
+
+ 118           LOAD_FAST                2 (_isinstance)
+               LOAD_FAST                3 (_str)
+               BUILD_TUPLE              2
+               LOAD_CONST               2 (<code object select at 0x0000028EF86ACC10, file "xml/etree/ElementPath.py", line 118>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (select)
+
+ 150           LOAD_FAST                1 (select)
+               RETURN_VALUE
+
+ 122   L1:     LOAD_DEREF               0 (tag)
+               LOAD_CONST               3 ('{}*')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        9 (to L2)
+
+ 124           LOAD_FAST                2 (_isinstance)
+               LOAD_FAST                3 (_str)
+               BUILD_TUPLE              2
+               LOAD_CONST               4 (<code object select at 0x0000028EF8238B70, file "xml/etree/ElementPath.py", line 124>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (select)
+
+ 150           LOAD_FAST                1 (select)
+               RETURN_VALUE
+
+ 129   L2:     LOAD_DEREF               0 (tag)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               5 (3)
+               BINARY_SLICE
+               LOAD_CONST               6 ('{*}')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       44 (to L3)
+
+ 131           LOAD_DEREF               0 (tag)
+               LOAD_CONST               7 (2)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               STORE_DEREF              7 (suffix)
+
+ 132           LOAD_GLOBAL              5 (slice + NULL)
+               LOAD_GLOBAL              7 (len + NULL)
+               LOAD_DEREF               7 (suffix)
+               CALL                     1
+               UNARY_NEGATIVE
+               LOAD_CONST               0 (None)
+               CALL                     2
+               STORE_DEREF              4 (no_ns)
+
+ 133           LOAD_DEREF               0 (tag)
+               LOAD_CONST               5 (3)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               STORE_DEREF              0 (tag)
+
+ 134           LOAD_FAST                2 (_isinstance)
+               LOAD_FAST                3 (_str)
+               LOAD_FAST                4 (no_ns)
+               LOAD_FAST                7 (suffix)
+               LOAD_FAST                0 (tag)
+               BUILD_TUPLE              5
+               LOAD_CONST               8 (<code object select at 0x0000028EF86C86C0, file "xml/etree/ElementPath.py", line 134>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (select)
+
+ 150           LOAD_FAST                1 (select)
+               RETURN_VALUE
+
+ 139   L3:     LOAD_DEREF               0 (tag)
+               LOAD_CONST               9 (-2)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               LOAD_CONST              10 ('}*')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       37 (to L4)
+
+ 141           LOAD_DEREF               0 (tag)
+               LOAD_CONST               0 (None)
+               LOAD_CONST              11 (-1)
+               BINARY_SLICE
+               STORE_DEREF              5 (ns)
+
+ 142           LOAD_GLOBAL              5 (slice + NULL)
+               LOAD_CONST               0 (None)
+               LOAD_GLOBAL              7 (len + NULL)
+               LOAD_DEREF               5 (ns)
+               CALL                     1
+               CALL                     2
+               STORE_DEREF              6 (ns_only)
+
+ 143           LOAD_FAST                2 (_isinstance)
+               LOAD_FAST                3 (_str)
+               LOAD_FAST                5 (ns)
+               LOAD_FAST                6 (ns_only)
+               BUILD_TUPLE              4
+               LOAD_CONST              12 (<code object select at 0x0000028EF8238F30, file "xml/etree/ElementPath.py", line 143>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (select)
+
+ 150           LOAD_FAST                1 (select)
+               RETURN_VALUE
+
+ 149   L4:     LOAD_GLOBAL              9 (RuntimeError + NULL)
+               LOAD_CONST              13 ('internal parser error, got ')
+               LOAD_DEREF               0 (tag)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               CALL                     1
+               RAISE_VARARGS            1
+
+Disassembly of <code object select at 0x0000028EF86ACC10, file "xml/etree/ElementPath.py", line 118>:
+  --           COPY_FREE_VARS           2
+
+ 118           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 119           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                33 (to L5)
+               STORE_FAST               2 (elem)
+
+ 120           LOAD_DEREF               3 (_isinstance)
+               PUSH_NULL
+               LOAD_FAST                2 (elem)
+               LOAD_ATTR                0 (tag)
+               LOAD_DEREF               4 (_str)
+               CALL                     2
+               TO_BOOL
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           29 (to L2)
+
+ 121   L4:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           35 (to L2)
+
+ 119   L5:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object select at 0x0000028EF8238B70, file "xml/etree/ElementPath.py", line 124>:
+  --           COPY_FREE_VARS           2
+
+ 124           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 125           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                46 (to L7)
+               STORE_FAST               2 (elem)
+
+ 126           LOAD_FAST                2 (elem)
+               LOAD_ATTR                0 (tag)
+               STORE_FAST               3 (el_tag)
+
+ 127           LOAD_DEREF               4 (_isinstance)
+               PUSH_NULL
+               LOAD_FAST                3 (el_tag)
+               LOAD_DEREF               5 (_str)
+               CALL                     2
+               TO_BOOL
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           31 (to L2)
+       L4:     LOAD_FAST                3 (el_tag)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               LOAD_CONST               2 ('{')
+               COMPARE_OP             119 (bool(!=))
+       L5:     POP_JUMP_IF_TRUE         2 (to L6)
+               JUMP_BACKWARD           42 (to L2)
+
+ 128   L6:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           48 (to L2)
+
+ 125   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L4 to L5 -> L8 [0] lasti
+  L6 to L8 -> L8 [0] lasti
+
+Disassembly of <code object select at 0x0000028EF86C86C0, file "xml/etree/ElementPath.py", line 134>:
+  --           COPY_FREE_VARS           5
+
+ 134           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 135           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                52 (to L7)
+               STORE_FAST               2 (elem)
+
+ 136           LOAD_FAST                2 (elem)
+               LOAD_ATTR                0 (tag)
+               STORE_FAST               3 (el_tag)
+
+ 137           LOAD_FAST                3 (el_tag)
+               LOAD_DEREF               8 (tag)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE        27 (to L6)
+               LOAD_DEREF               4 (_isinstance)
+               PUSH_NULL
+               LOAD_FAST                3 (el_tag)
+               LOAD_DEREF               5 (_str)
+               CALL                     2
+               TO_BOOL
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           37 (to L2)
+       L4:     LOAD_FAST                3 (el_tag)
+               LOAD_DEREF               6 (no_ns)
+               BINARY_SUBSCR
+               LOAD_DEREF               7 (suffix)
+               COMPARE_OP              88 (bool(==))
+       L5:     POP_JUMP_IF_TRUE         2 (to L6)
+               JUMP_BACKWARD           48 (to L2)
+
+ 138   L6:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           54 (to L2)
+
+ 135   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L4 to L5 -> L8 [0] lasti
+  L6 to L8 -> L8 [0] lasti
+
+Disassembly of <code object select at 0x0000028EF8238F30, file "xml/etree/ElementPath.py", line 143>:
+  --           COPY_FREE_VARS           4
+
+ 143           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 144           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                46 (to L7)
+               STORE_FAST               2 (elem)
+
+ 145           LOAD_FAST                2 (elem)
+               LOAD_ATTR                0 (tag)
+               STORE_FAST               3 (el_tag)
+
+ 146           LOAD_DEREF               4 (_isinstance)
+               PUSH_NULL
+               LOAD_FAST                3 (el_tag)
+               LOAD_DEREF               5 (_str)
+               CALL                     2
+               TO_BOOL
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           31 (to L2)
+       L4:     LOAD_FAST                3 (el_tag)
+               LOAD_DEREF               7 (ns_only)
+               BINARY_SUBSCR
+               LOAD_DEREF               6 (ns)
+               COMPARE_OP              88 (bool(==))
+       L5:     POP_JUMP_IF_TRUE         2 (to L6)
+               JUMP_BACKWARD           42 (to L2)
+
+ 147   L6:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           48 (to L2)
+
+ 144   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L4 to L5 -> L8 [0] lasti
+  L6 to L8 -> L8 [0] lasti
+
+Disassembly of <code object prepare_child at 0x0000028EF86C8810, file "xml/etree/ElementPath.py", line 153>:
+  --           MAKE_CELL                3 (select_tag)
+               MAKE_CELL                4 (tag)
+
+ 153           RESUME                   0
+
+ 154           LOAD_FAST                1 (token)
+               LOAD_CONST               1 (1)
+               BINARY_SUBSCR
+               STORE_DEREF              4 (tag)
+
+ 155           LOAD_GLOBAL              1 (_is_wildcard_tag + NULL)
+               LOAD_DEREF               4 (tag)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       19 (to L1)
+
+ 156           LOAD_GLOBAL              3 (_prepare_tag + NULL)
+               LOAD_DEREF               4 (tag)
+               CALL                     1
+               STORE_DEREF              3 (select_tag)
+
+ 157           LOAD_FAST                3 (select_tag)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object select at 0x0000028EF8234990, file "xml/etree/ElementPath.py", line 157>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (select)
+
+ 170           LOAD_FAST                2 (select)
+               RETURN_VALUE
+
+ 163   L1:     LOAD_DEREF               4 (tag)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               3 (2)
+               BINARY_SLICE
+               LOAD_CONST               4 ('{}')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        5 (to L2)
+
+ 164           LOAD_DEREF               4 (tag)
+               LOAD_CONST               3 (2)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               STORE_DEREF              4 (tag)
+
+ 165   L2:     LOAD_FAST                4 (tag)
+               BUILD_TUPLE              1
+               LOAD_CONST               5 (<code object select at 0x0000028EF86ACD40, file "xml/etree/ElementPath.py", line 165>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (select)
+
+ 170           LOAD_FAST                2 (select)
+               RETURN_VALUE
+
+Disassembly of <code object select at 0x0000028EF8234990, file "xml/etree/ElementPath.py", line 157>:
+  --           COPY_FREE_VARS           1
+
+ 157           RESUME                   0
+
+ 158           LOAD_CONST               1 (<code object select_child at 0x0000028EF8251530, file "xml/etree/ElementPath.py", line 158>)
+               MAKE_FUNCTION
+               STORE_FAST               2 (select_child)
+
+ 161           LOAD_DEREF               3 (select_tag)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      2 (context, select_child)
+               PUSH_NULL
+               LOAD_FAST                1 (result)
+               CALL                     1
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object select_child at 0x0000028EF8251530, file "xml/etree/ElementPath.py", line 158>:
+ 158            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 159            LOAD_FAST                0 (result)
+                GET_ITER
+        L2:     FOR_ITER                13 (to L7)
+                STORE_FAST               1 (elem)
+
+ 160            LOAD_FAST                1 (elem)
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               0 (None)
+        L3:     SEND                     3 (to L6)
+        L4:     YIELD_VALUE              1
+        L5:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L3)
+        L6:     END_SEND
+                POP_TOP
+                JUMP_BACKWARD           15 (to L2)
+
+ 159    L7:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 160    L8:     CLEANUP_THROW
+        L9:     JUMP_BACKWARD_NO_INTERRUPT 9 (to L6)
+
+  --   L10:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L10 [0] lasti
+  L4 to L5 -> L8 [3]
+  L5 to L9 -> L10 [0] lasti
+
+Disassembly of <code object select at 0x0000028EF86ACD40, file "xml/etree/ElementPath.py", line 165>:
+  --           COPY_FREE_VARS           1
+
+ 165           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 166           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                34 (to L7)
+               STORE_FAST               2 (elem)
+
+ 167           LOAD_FAST                2 (elem)
+               GET_ITER
+       L3:     FOR_ITER                25 (to L6)
+               STORE_FAST               3 (e)
+
+ 168           LOAD_FAST                3 (e)
+               LOAD_ATTR                0 (tag)
+               LOAD_DEREF               4 (tag)
+               COMPARE_OP              88 (bool(==))
+       L4:     POP_JUMP_IF_TRUE         2 (to L5)
+               JUMP_BACKWARD           21 (to L3)
+
+ 169   L5:     LOAD_FAST                3 (e)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           27 (to L3)
+
+ 167   L6:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           36 (to L2)
+
+ 166   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L8 [0] lasti
+  L5 to L8 -> L8 [0] lasti
+
+Disassembly of <code object prepare_star at 0x0000028EF8688B90, file "xml/etree/ElementPath.py", line 172>:
+172           RESUME                   0
+
+173           LOAD_CONST               1 (<code object select at 0x0000028EF8251130, file "xml/etree/ElementPath.py", line 173>)
+              MAKE_FUNCTION
+              STORE_FAST               2 (select)
+
+176           LOAD_FAST                2 (select)
+              RETURN_VALUE
+
+Disassembly of <code object select at 0x0000028EF8251130, file "xml/etree/ElementPath.py", line 173>:
+ 173            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 174            LOAD_FAST                1 (result)
+                GET_ITER
+        L2:     FOR_ITER                13 (to L7)
+                STORE_FAST               2 (elem)
+
+ 175            LOAD_FAST                2 (elem)
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               0 (None)
+        L3:     SEND                     3 (to L6)
+        L4:     YIELD_VALUE              1
+        L5:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L3)
+        L6:     END_SEND
+                POP_TOP
+                JUMP_BACKWARD           15 (to L2)
+
+ 174    L7:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 175    L8:     CLEANUP_THROW
+        L9:     JUMP_BACKWARD_NO_INTERRUPT 9 (to L6)
+
+  --   L10:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L10 [0] lasti
+  L4 to L5 -> L8 [3]
+  L5 to L9 -> L10 [0] lasti
+
+Disassembly of <code object prepare_self at 0x0000028EF8688AB0, file "xml/etree/ElementPath.py", line 178>:
+178           RESUME                   0
+
+179           LOAD_CONST               1 (<code object select at 0x0000028EF8236010, file "xml/etree/ElementPath.py", line 179>)
+              MAKE_FUNCTION
+              STORE_FAST               2 (select)
+
+181           LOAD_FAST                2 (select)
+              RETURN_VALUE
+
+Disassembly of <code object select at 0x0000028EF8236010, file "xml/etree/ElementPath.py", line 179>:
+ 179           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 180           LOAD_FAST                1 (result)
+               GET_YIELD_FROM_ITER
+               LOAD_CONST               0 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   2
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               POP_TOP
+               RETURN_CONST             0 (None)
+       L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 5 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti
+
+Disassembly of <code object prepare_descendant at 0x0000028EF8176330, file "xml/etree/ElementPath.py", line 183>:
+  --            MAKE_CELL                3 (select_tag)
+                MAKE_CELL                4 (tag)
+
+ 183            RESUME                   0
+
+ 184            NOP
+
+ 185    L1:     LOAD_FAST                0 (next)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               1 (token)
+
+ 188    L2:     LOAD_FAST                1 (token)
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               2 ('*')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L3)
+
+ 189            LOAD_CONST               2 ('*')
+                STORE_DEREF              4 (tag)
+                JUMP_FORWARD            27 (to L5)
+
+ 190    L3:     LOAD_FAST                1 (token)
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+                TO_BOOL
+                POP_JUMP_IF_TRUE         6 (to L4)
+
+ 191            LOAD_FAST                1 (token)
+                LOAD_CONST               3 (1)
+                BINARY_SUBSCR
+                STORE_DEREF              4 (tag)
+                JUMP_FORWARD            11 (to L5)
+
+ 193    L4:     LOAD_GLOBAL              3 (SyntaxError + NULL)
+                LOAD_CONST               4 ('invalid descendant')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 195    L5:     LOAD_GLOBAL              5 (_is_wildcard_tag + NULL)
+                LOAD_DEREF               4 (tag)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       19 (to L6)
+
+ 196            LOAD_GLOBAL              7 (_prepare_tag + NULL)
+                LOAD_DEREF               4 (tag)
+                CALL                     1
+                STORE_DEREF              3 (select_tag)
+
+ 197            LOAD_FAST                3 (select_tag)
+                BUILD_TUPLE              1
+                LOAD_CONST               5 (<code object select at 0x0000028EF82375A0, file "xml/etree/ElementPath.py", line 197>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               2 (select)
+
+ 212            LOAD_FAST                2 (select)
+                RETURN_VALUE
+
+ 205    L6:     LOAD_DEREF               4 (tag)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               6 (2)
+                BINARY_SLICE
+                LOAD_CONST               7 ('{}')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L7)
+
+ 206            LOAD_DEREF               4 (tag)
+                LOAD_CONST               6 (2)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                STORE_DEREF              4 (tag)
+
+ 207    L7:     LOAD_FAST                4 (tag)
+                BUILD_TUPLE              1
+                LOAD_CONST               8 (<code object select at 0x0000028EF86ACFA0, file "xml/etree/ElementPath.py", line 207>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               2 (select)
+
+ 212            LOAD_FAST                2 (select)
+                RETURN_VALUE
+
+  --    L8:     PUSH_EXC_INFO
+
+ 186            LOAD_GLOBAL              0 (StopIteration)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L10)
+                POP_TOP
+
+ 187    L9:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+
+ 186   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L8 [0]
+  L8 to L9 -> L11 [1] lasti
+  L10 to L11 -> L11 [1] lasti
+
+Disassembly of <code object select at 0x0000028EF82375A0, file "xml/etree/ElementPath.py", line 197>:
+  --           COPY_FREE_VARS           1
+
+ 197           RESUME                   0
+
+ 198           LOAD_CONST               1 (<code object select_child at 0x0000028EF86ACE70, file "xml/etree/ElementPath.py", line 198>)
+               MAKE_FUNCTION
+               STORE_FAST               2 (select_child)
+
+ 203           LOAD_DEREF               3 (select_tag)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      2 (context, select_child)
+               PUSH_NULL
+               LOAD_FAST                1 (result)
+               CALL                     1
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object select_child at 0x0000028EF86ACE70, file "xml/etree/ElementPath.py", line 198>:
+ 198           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 199           LOAD_FAST                0 (result)
+               GET_ITER
+       L2:     FOR_ITER                36 (to L7)
+               STORE_FAST               1 (elem)
+
+ 200           LOAD_FAST                1 (elem)
+               LOAD_ATTR                1 (iter + NULL|self)
+               CALL                     0
+               GET_ITER
+       L3:     FOR_ITER                13 (to L6)
+               STORE_FAST               2 (e)
+
+ 201           LOAD_FAST_LOAD_FAST     33 (e, elem)
+               IS_OP                    1
+       L4:     POP_JUMP_IF_TRUE         2 (to L5)
+               JUMP_BACKWARD            9 (to L3)
+
+ 202   L5:     LOAD_FAST                2 (e)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           15 (to L3)
+
+ 200   L6:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           38 (to L2)
+
+ 199   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L8 [0] lasti
+  L5 to L8 -> L8 [0] lasti
+
+Disassembly of <code object select at 0x0000028EF86ACFA0, file "xml/etree/ElementPath.py", line 207>:
+  --           COPY_FREE_VARS           1
+
+ 207           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 208           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                37 (to L7)
+               STORE_FAST               2 (elem)
+
+ 209           LOAD_FAST                2 (elem)
+               LOAD_ATTR                1 (iter + NULL|self)
+               LOAD_DEREF               4 (tag)
+               CALL                     1
+               GET_ITER
+       L3:     FOR_ITER                13 (to L6)
+               STORE_FAST               3 (e)
+
+ 210           LOAD_FAST_LOAD_FAST     50 (e, elem)
+               IS_OP                    1
+       L4:     POP_JUMP_IF_TRUE         2 (to L5)
+               JUMP_BACKWARD            9 (to L3)
+
+ 211   L5:     LOAD_FAST                3 (e)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           15 (to L3)
+
+ 209   L6:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           39 (to L2)
+
+ 208   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L8 [0] lasti
+  L5 to L8 -> L8 [0] lasti
+
+Disassembly of <code object prepare_parent at 0x0000028EF8688650, file "xml/etree/ElementPath.py", line 214>:
+214           RESUME                   0
+
+215           LOAD_CONST               1 (<code object select at 0x0000028EF82391B0, file "xml/etree/ElementPath.py", line 215>)
+              MAKE_FUNCTION
+              STORE_FAST               2 (select)
+
+225           LOAD_FAST                2 (select)
+              RETURN_VALUE
+
+Disassembly of <code object select at 0x0000028EF82391B0, file "xml/etree/ElementPath.py", line 215>:
+ 215           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 217           LOAD_GLOBAL              1 (get_parent_map + NULL)
+               LOAD_FAST                0 (context)
+               CALL                     1
+               STORE_FAST               2 (parent_map)
+
+ 218           BUILD_MAP                0
+               STORE_FAST               3 (result_map)
+
+ 219           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                29 (to L7)
+               STORE_FAST               4 (elem)
+
+ 220           LOAD_FAST_LOAD_FAST     66 (elem, parent_map)
+               CONTAINS_OP              0
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           10 (to L2)
+
+ 221   L4:     LOAD_FAST_LOAD_FAST     36 (parent_map, elem)
+               BINARY_SUBSCR
+               STORE_FAST               5 (parent)
+
+ 222           LOAD_FAST_LOAD_FAST     83 (parent, result_map)
+               CONTAINS_OP              1
+       L5:     POP_JUMP_IF_TRUE         2 (to L6)
+               JUMP_BACKWARD           21 (to L2)
+
+ 223   L6:     LOAD_CONST               0 (None)
+               LOAD_FAST_LOAD_FAST     53 (result_map, parent)
+               STORE_SUBSCR
+
+ 224           LOAD_FAST                5 (parent)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           31 (to L2)
+
+ 219   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L4 to L5 -> L8 [0] lasti
+  L6 to L8 -> L8 [0] lasti
+
+Disassembly of <code object prepare_predicate at 0x0000028EF7D9DC20, file "xml/etree/ElementPath.py", line 227>:
+  --            MAKE_CELL                6 (index)
+                MAKE_CELL                7 (key)
+                MAKE_CELL                8 (tag)
+                MAKE_CELL                9 (value)
+
+ 227            RESUME                   0
+
+ 230            BUILD_LIST               0
+                STORE_FAST               2 (signature)
+
+ 231            BUILD_LIST               0
+                STORE_FAST               3 (predicate)
+
+ 232    L1:     NOP
+
+ 233    L2:     NOP
+
+ 234    L3:     LOAD_FAST                0 (next)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               1 (token)
+
+ 237    L4:     LOAD_FAST                1 (token)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               3 (']')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        1 (to L5)
+
+ 238            JUMP_FORWARD            91 (to L9)
+
+ 239    L5:     LOAD_FAST                1 (token)
+                LOAD_CONST               4 (('', ''))
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L6)
+
+ 241            JUMP_BACKWARD           27 (to L1)
+
+ 242    L6:     LOAD_FAST                1 (token)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                TO_BOOL
+                POP_JUMP_IF_FALSE       22 (to L7)
+                LOAD_FAST                1 (token)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               0 (None)
+                LOAD_CONST               1 (1)
+                BINARY_SLICE
+                LOAD_CONST               5 ('\'"')
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       10 (to L7)
+
+ 243            LOAD_CONST               6 ("'")
+                LOAD_FAST                1 (token)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               1 (1)
+                LOAD_CONST               7 (-1)
+                BINARY_SLICE
+                BUILD_TUPLE              2
+                STORE_FAST               1 (token)
+
+ 244    L7:     LOAD_FAST                2 (signature)
+                LOAD_ATTR                3 (append + NULL|self)
+                LOAD_FAST                1 (token)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L8)
+                POP_TOP
+                LOAD_CONST               8 ('-')
+        L8:     CALL                     1
+                POP_TOP
+
+ 245            LOAD_FAST                3 (predicate)
+                LOAD_ATTR                3 (append + NULL|self)
+                LOAD_FAST                1 (token)
+                LOAD_CONST               1 (1)
+                BINARY_SUBSCR
+                CALL                     1
+                POP_TOP
+
+ 232            JUMP_BACKWARD          109 (to L2)
+
+ 246    L9:     LOAD_CONST               9 ('')
+                LOAD_ATTR                5 (join + NULL|self)
+                LOAD_FAST                2 (signature)
+                CALL                     1
+                STORE_FAST               2 (signature)
+
+ 248            LOAD_FAST                2 (signature)
+                LOAD_CONST              10 ('@-')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       13 (to L10)
+
+ 250            LOAD_FAST                3 (predicate)
+                LOAD_CONST               1 (1)
+                BINARY_SUBSCR
+                STORE_DEREF              7 (key)
+
+ 251            LOAD_FAST                7 (key)
+                BUILD_TUPLE              1
+                LOAD_CONST              11 (<code object select at 0x0000028EF86D0C90, file "xml/etree/ElementPath.py", line 251>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               4 (select)
+
+ 255            LOAD_FAST                4 (select)
+                RETURN_VALUE
+
+ 256   L10:     LOAD_FAST                2 (signature)
+                LOAD_CONST              12 ("@-='")
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         6 (to L11)
+                LOAD_FAST                2 (signature)
+                LOAD_CONST              13 ("@-!='")
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       34 (to L13)
+
+ 258   L11:     LOAD_FAST                3 (predicate)
+                LOAD_CONST               1 (1)
+                BINARY_SUBSCR
+                STORE_DEREF              7 (key)
+
+ 259            LOAD_FAST                3 (predicate)
+                LOAD_CONST               7 (-1)
+                BINARY_SUBSCR
+                STORE_DEREF              9 (value)
+
+ 260            LOAD_FAST                7 (key)
+                LOAD_FAST                9 (value)
+                BUILD_TUPLE              2
+                LOAD_CONST              14 (<code object select at 0x0000028EF86D0DB0, file "xml/etree/ElementPath.py", line 260>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               4 (select)
+
+ 264            LOAD_FAST                7 (key)
+                LOAD_FAST                9 (value)
+                BUILD_TUPLE              2
+                LOAD_CONST              15 (<code object select_negated at 0x0000028EF86AD0D0, file "xml/etree/ElementPath.py", line 264>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               5 (select_negated)
+
+ 268            LOAD_CONST              16 ('!=')
+                LOAD_FAST                2 (signature)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        2 (to L12)
+                LOAD_FAST                5 (select_negated)
+                RETURN_VALUE
+       L12:     LOAD_FAST                4 (select)
+                RETURN_VALUE
+
+ 269   L13:     LOAD_FAST                2 (signature)
+                LOAD_CONST               8 ('-')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       44 (to L14)
+                LOAD_GLOBAL              6 (re)
+                LOAD_ATTR                8 (match)
+                PUSH_NULL
+                LOAD_CONST              17 ('\\-?\\d+$')
+                LOAD_FAST                3 (predicate)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        13 (to L14)
+
+ 271            LOAD_FAST                3 (predicate)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                STORE_DEREF              8 (tag)
+
+ 272            LOAD_FAST                8 (tag)
+                BUILD_TUPLE              1
+                LOAD_CONST              18 (<code object select at 0x0000028EF86D0ED0, file "xml/etree/ElementPath.py", line 272>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               4 (select)
+
+ 276            LOAD_FAST                4 (select)
+                RETURN_VALUE
+
+ 277   L14:     LOAD_FAST                2 (signature)
+                LOAD_CONST              19 (".='")
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE        49 (to L16)
+                LOAD_FAST                2 (signature)
+                LOAD_CONST              20 (".!='")
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE        43 (to L16)
+
+ 278            LOAD_FAST                2 (signature)
+                LOAD_CONST              21 ("-='")
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         6 (to L15)
+                LOAD_FAST                2 (signature)
+                LOAD_CONST              22 ("-!='")
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       85 (to L20)
+
+ 279   L15:     LOAD_GLOBAL              6 (re)
+                LOAD_ATTR                8 (match)
+                PUSH_NULL
+                LOAD_CONST              17 ('\\-?\\d+$')
+                LOAD_FAST                3 (predicate)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        54 (to L20)
+
+ 281   L16:     LOAD_FAST                3 (predicate)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                STORE_DEREF              8 (tag)
+
+ 282            LOAD_FAST                3 (predicate)
+                LOAD_CONST               7 (-1)
+                BINARY_SUBSCR
+                STORE_DEREF              9 (value)
+
+ 283            LOAD_DEREF               8 (tag)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       15 (to L17)
+
+ 284            LOAD_FAST                8 (tag)
+                LOAD_FAST                9 (value)
+                BUILD_TUPLE              2
+                LOAD_CONST              23 (<code object select at 0x0000028EF8205E60, file "xml/etree/ElementPath.py", line 284>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               4 (select)
+
+ 290            LOAD_FAST                8 (tag)
+                LOAD_FAST                9 (value)
+                BUILD_TUPLE              2
+                LOAD_CONST              24 (<code object select_negated at 0x0000028EF8205FD0, file "xml/etree/ElementPath.py", line 290>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               5 (select_negated)
+                JUMP_FORWARD            12 (to L18)
+
+ 297   L17:     LOAD_FAST                9 (value)
+                BUILD_TUPLE              1
+                LOAD_CONST              25 (<code object select at 0x0000028EF82396B0, file "xml/etree/ElementPath.py", line 297>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               4 (select)
+
+ 301            LOAD_FAST                9 (value)
+                BUILD_TUPLE              1
+                LOAD_CONST              26 (<code object select_negated at 0x0000028EF82397F0, file "xml/etree/ElementPath.py", line 301>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               5 (select_negated)
+
+ 305   L18:     LOAD_CONST              16 ('!=')
+                LOAD_FAST                2 (signature)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        2 (to L19)
+                LOAD_FAST                5 (select_negated)
+                RETURN_VALUE
+       L19:     LOAD_FAST                4 (select)
+                RETURN_VALUE
+
+ 306   L20:     LOAD_FAST                2 (signature)
+                LOAD_CONST               8 ('-')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE        12 (to L21)
+                LOAD_FAST                2 (signature)
+                LOAD_CONST              27 ('-()')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         6 (to L21)
+                LOAD_FAST                2 (signature)
+                LOAD_CONST              28 ('-()-')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      113 (to L30)
+
+ 308   L21:     LOAD_FAST                2 (signature)
+                LOAD_CONST               8 ('-')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       35 (to L23)
+
+ 310            LOAD_GLOBAL             11 (int + NULL)
+                LOAD_FAST                3 (predicate)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                CALL                     1
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                STORE_DEREF              6 (index)
+
+ 311            LOAD_DEREF               6 (index)
+                LOAD_CONST               2 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       11 (to L22)
+
+ 312            LOAD_GLOBAL             13 (SyntaxError + NULL)
+                LOAD_CONST              29 ('XPath position >= 1 expected')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 311   L22:     JUMP_FORWARD            64 (to L29)
+
+ 314   L23:     LOAD_FAST                3 (predicate)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                LOAD_CONST              30 ('last')
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       11 (to L24)
+
+ 315            LOAD_GLOBAL             13 (SyntaxError + NULL)
+                LOAD_CONST              31 ('unsupported function')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 316   L24:     LOAD_FAST                2 (signature)
+                LOAD_CONST              28 ('-()-')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       36 (to L28)
+
+ 317            NOP
+
+ 318   L25:     LOAD_GLOBAL             11 (int + NULL)
+                LOAD_FAST                3 (predicate)
+                LOAD_CONST              32 (2)
+                BINARY_SUBSCR
+                CALL                     1
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                STORE_DEREF              6 (index)
+
+ 321   L26:     LOAD_DEREF               6 (index)
+                LOAD_CONST              34 (-2)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       11 (to L27)
+
+ 322            LOAD_GLOBAL             13 (SyntaxError + NULL)
+                LOAD_CONST              35 ('XPath offset from last() must be negative')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 321   L27:     JUMP_FORWARD             2 (to L29)
+
+ 324   L28:     LOAD_CONST               7 (-1)
+                STORE_DEREF              6 (index)
+
+ 325   L29:     LOAD_FAST                6 (index)
+                BUILD_TUPLE              1
+                LOAD_CONST              36 (<code object select at 0x0000028EF86B81D0, file "xml/etree/ElementPath.py", line 325>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               4 (select)
+
+ 336            LOAD_FAST                4 (select)
+                RETURN_VALUE
+
+ 337   L30:     LOAD_GLOBAL             13 (SyntaxError + NULL)
+                LOAD_CONST              37 ('invalid predicate')
+                CALL                     1
+                RAISE_VARARGS            1
+
+  --   L31:     PUSH_EXC_INFO
+
+ 235            LOAD_GLOBAL              0 (StopIteration)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L33)
+                POP_TOP
+
+ 236   L32:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+
+ 235   L33:     RERAISE                  0
+
+  --   L34:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L35:     PUSH_EXC_INFO
+
+ 319            LOAD_GLOBAL             14 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       12 (to L36)
+                POP_TOP
+
+ 320            LOAD_GLOBAL             13 (SyntaxError + NULL)
+                LOAD_CONST              33 ('unsupported expression')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 319   L36:     RERAISE                  0
+
+  --   L37:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L31 [0]
+  L25 to L26 -> L35 [0]
+  L31 to L32 -> L34 [1] lasti
+  L33 to L34 -> L34 [1] lasti
+  L35 to L37 -> L37 [1] lasti
+
+Disassembly of <code object select at 0x0000028EF86D0C90, file "xml/etree/ElementPath.py", line 251>:
+  --           COPY_FREE_VARS           1
+
+ 251           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 252           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                27 (to L5)
+               STORE_FAST               2 (elem)
+
+ 253           LOAD_FAST                2 (elem)
+               LOAD_ATTR                1 (get + NULL|self)
+               LOAD_DEREF               3 (key)
+               CALL                     1
+       L3:     POP_JUMP_IF_NOT_NONE     2 (to L4)
+               JUMP_BACKWARD           23 (to L2)
+
+ 254   L4:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           29 (to L2)
+
+ 252   L5:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object select at 0x0000028EF86D0DB0, file "xml/etree/ElementPath.py", line 260>:
+  --           COPY_FREE_VARS           2
+
+ 260           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 261           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                30 (to L5)
+               STORE_FAST               2 (elem)
+
+ 262           LOAD_FAST                2 (elem)
+               LOAD_ATTR                1 (get + NULL|self)
+               LOAD_DEREF               3 (key)
+               CALL                     1
+               LOAD_DEREF               4 (value)
+               COMPARE_OP              88 (bool(==))
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           26 (to L2)
+
+ 263   L4:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           32 (to L2)
+
+ 261   L5:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object select_negated at 0x0000028EF86AD0D0, file "xml/etree/ElementPath.py", line 264>:
+  --           COPY_FREE_VARS           2
+
+ 264           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 265           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                37 (to L7)
+               STORE_FAST               2 (elem)
+
+ 266           LOAD_FAST                2 (elem)
+               LOAD_ATTR                1 (get + NULL|self)
+               LOAD_DEREF               4 (key)
+               CALL                     1
+               COPY                     1
+               STORE_FAST               3 (attr_value)
+       L3:     POP_JUMP_IF_NOT_NONE     2 (to L4)
+               JUMP_BACKWARD           25 (to L2)
+       L4:     LOAD_FAST                3 (attr_value)
+               LOAD_DEREF               5 (value)
+               COMPARE_OP             119 (bool(!=))
+       L5:     POP_JUMP_IF_TRUE         2 (to L6)
+               JUMP_BACKWARD           33 (to L2)
+
+ 267   L6:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           39 (to L2)
+
+ 265   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L4 to L5 -> L8 [0] lasti
+  L6 to L8 -> L8 [0] lasti
+
+Disassembly of <code object select at 0x0000028EF86D0ED0, file "xml/etree/ElementPath.py", line 272>:
+  --           COPY_FREE_VARS           1
+
+ 272           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 273           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                27 (to L5)
+               STORE_FAST               2 (elem)
+
+ 274           LOAD_FAST                2 (elem)
+               LOAD_ATTR                1 (find + NULL|self)
+               LOAD_DEREF               3 (tag)
+               CALL                     1
+       L3:     POP_JUMP_IF_NOT_NONE     2 (to L4)
+               JUMP_BACKWARD           23 (to L2)
+
+ 275   L4:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           29 (to L2)
+
+ 273   L5:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object select at 0x0000028EF8205E60, file "xml/etree/ElementPath.py", line 284>:
+  --           COPY_FREE_VARS           2
+
+ 284           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 285           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                69 (to L7)
+               STORE_FAST               2 (elem)
+
+ 286           LOAD_FAST                2 (elem)
+               LOAD_ATTR                1 (findall + NULL|self)
+               LOAD_DEREF               4 (tag)
+               CALL                     1
+               GET_ITER
+       L3:     FOR_ITER                45 (to L6)
+               STORE_FAST               3 (e)
+
+ 287           LOAD_CONST               1 ('')
+               LOAD_ATTR                3 (join + NULL|self)
+               LOAD_FAST                3 (e)
+               LOAD_ATTR                5 (itertext + NULL|self)
+               CALL                     0
+               CALL                     1
+               LOAD_DEREF               5 (value)
+               COMPARE_OP              88 (bool(==))
+       L4:     POP_JUMP_IF_TRUE         2 (to L5)
+               JUMP_BACKWARD           40 (to L3)
+
+ 288   L5:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+ 289           POP_TOP
+               JUMP_BACKWARD           67 (to L2)
+
+ 286   L6:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           71 (to L2)
+
+ 285   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L8 [0] lasti
+  L5 to L8 -> L8 [0] lasti
+
+Disassembly of <code object select_negated at 0x0000028EF8205FD0, file "xml/etree/ElementPath.py", line 290>:
+  --           COPY_FREE_VARS           2
+
+ 290           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 291           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                69 (to L7)
+               STORE_FAST               2 (elem)
+
+ 292           LOAD_FAST                2 (elem)
+               LOAD_ATTR                1 (iterfind + NULL|self)
+               LOAD_DEREF               4 (tag)
+               CALL                     1
+               GET_ITER
+       L3:     FOR_ITER                45 (to L6)
+               STORE_FAST               3 (e)
+
+ 293           LOAD_CONST               1 ('')
+               LOAD_ATTR                3 (join + NULL|self)
+               LOAD_FAST                3 (e)
+               LOAD_ATTR                5 (itertext + NULL|self)
+               CALL                     0
+               CALL                     1
+               LOAD_DEREF               5 (value)
+               COMPARE_OP             119 (bool(!=))
+       L4:     POP_JUMP_IF_TRUE         2 (to L5)
+               JUMP_BACKWARD           40 (to L3)
+
+ 294   L5:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+ 295           POP_TOP
+               JUMP_BACKWARD           67 (to L2)
+
+ 292   L6:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           71 (to L2)
+
+ 291   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L8 [0] lasti
+  L5 to L8 -> L8 [0] lasti
+
+Disassembly of <code object select at 0x0000028EF82396B0, file "xml/etree/ElementPath.py", line 297>:
+  --           COPY_FREE_VARS           1
+
+ 297           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 298           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                44 (to L5)
+               STORE_FAST               2 (elem)
+
+ 299           LOAD_CONST               1 ('')
+               LOAD_ATTR                1 (join + NULL|self)
+               LOAD_FAST                2 (elem)
+               LOAD_ATTR                3 (itertext + NULL|self)
+               CALL                     0
+               CALL                     1
+               LOAD_DEREF               3 (value)
+               COMPARE_OP              88 (bool(==))
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           40 (to L2)
+
+ 300   L4:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           46 (to L2)
+
+ 298   L5:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object select_negated at 0x0000028EF82397F0, file "xml/etree/ElementPath.py", line 301>:
+  --           COPY_FREE_VARS           1
+
+ 301           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 302           LOAD_FAST                1 (result)
+               GET_ITER
+       L2:     FOR_ITER                44 (to L5)
+               STORE_FAST               2 (elem)
+
+ 303           LOAD_CONST               1 ('')
+               LOAD_ATTR                1 (join + NULL|self)
+               LOAD_FAST                2 (elem)
+               LOAD_ATTR                3 (itertext + NULL|self)
+               CALL                     0
+               CALL                     1
+               LOAD_DEREF               3 (value)
+               COMPARE_OP             119 (bool(!=))
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           40 (to L2)
+
+ 304   L4:     LOAD_FAST                2 (elem)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           46 (to L2)
+
+ 302   L5:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object select at 0x0000028EF86B81D0, file "xml/etree/ElementPath.py", line 325>:
+  --            COPY_FREE_VARS           1
+
+ 325            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 326            LOAD_GLOBAL              1 (get_parent_map + NULL)
+                LOAD_FAST                0 (context)
+                CALL                     1
+                STORE_FAST               2 (parent_map)
+
+ 327            LOAD_FAST                1 (result)
+                GET_ITER
+        L2:     FOR_ITER                58 (to L7)
+                STORE_FAST               3 (elem)
+
+ 328    L3:     NOP
+
+ 329    L4:     LOAD_FAST_LOAD_FAST     35 (parent_map, elem)
+                BINARY_SUBSCR
+                STORE_FAST               4 (parent)
+
+ 331            LOAD_GLOBAL              3 (list + NULL)
+                LOAD_FAST                4 (parent)
+                LOAD_ATTR                5 (findall + NULL|self)
+                LOAD_FAST                3 (elem)
+                LOAD_ATTR                6 (tag)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               5 (elems)
+
+ 332            LOAD_FAST                5 (elems)
+                LOAD_DEREF               6 (index)
+                BINARY_SUBSCR
+                LOAD_FAST                3 (elem)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        6 (to L6)
+
+ 333            LOAD_FAST                3 (elem)
+                YIELD_VALUE              0
+                RESUME                   1
+                POP_TOP
+        L5:     JUMP_BACKWARD           58 (to L2)
+
+ 332    L6:     JUMP_BACKWARD           60 (to L2)
+
+ 327    L7:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --    L8:     PUSH_EXC_INFO
+
+ 334            LOAD_GLOBAL              8 (IndexError)
+                LOAD_GLOBAL             10 (KeyError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L10)
+                POP_TOP
+
+ 335    L9:     POP_EXCEPT
+                JUMP_BACKWARD           82 (to L2)
+
+ 334   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L12:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L12 [0] lasti
+  L4 to L5 -> L8 [1]
+  L5 to L8 -> L12 [0] lasti
+  L8 to L9 -> L11 [2] lasti
+  L9 to L10 -> L12 [0] lasti
+  L10 to L11 -> L11 [2] lasti
+  L11 to L12 -> L12 [0] lasti
+
+Disassembly of <code object _SelectorContext at 0x0000028EF8237690, file "xml/etree/ElementPath.py", line 350>:
+350           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_SelectorContext')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (350)
+              STORE_NAME               3 (__firstlineno__)
+
+351           LOAD_CONST               2 (None)
+              STORE_NAME               4 (parent_map)
+
+352           LOAD_CONST               3 (<code object __init__ at 0x0000028EF86898B0, file "xml/etree/ElementPath.py", line 352>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+              LOAD_CONST               4 (('root',))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x0000028EF86898B0, file "xml/etree/ElementPath.py", line 352>:
+352           RESUME                   0
+
+353           LOAD_FAST_LOAD_FAST     16 (root, self)
+              STORE_ATTR               0 (root)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object iterfind at 0x0000028EF804F4E0, file "xml/etree/ElementPath.py", line 360>:
+ 360            RESUME                   0
+
+ 362            LOAD_FAST                1 (path)
+                LOAD_CONST               1 (-1)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                LOAD_CONST               2 ('/')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L1)
+
+ 363            LOAD_FAST                1 (path)
+                LOAD_CONST               3 ('*')
+                BINARY_OP                0 (+)
+                STORE_FAST               1 (path)
+
+ 365    L1:     LOAD_FAST                1 (path)
+                BUILD_TUPLE              1
+                STORE_FAST               3 (cache_key)
+
+ 366            LOAD_FAST                2 (namespaces)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       37 (to L2)
+
+ 367            LOAD_FAST                3 (cache_key)
+                LOAD_GLOBAL              1 (tuple + NULL)
+                LOAD_GLOBAL              3 (sorted + NULL)
+                LOAD_FAST                2 (namespaces)
+                LOAD_ATTR                5 (items + NULL|self)
+                CALL                     0
+                CALL                     1
+                CALL                     1
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (cache_key)
+
+ 369    L2:     NOP
+
+ 370    L3:     LOAD_GLOBAL              6 (_cache)
+                LOAD_FAST                3 (cache_key)
+                BINARY_SUBSCR
+                STORE_FAST               4 (selector)
+
+ 395    L4:     LOAD_FAST                0 (elem)
+                BUILD_LIST               1
+                STORE_FAST               7 (result)
+
+ 396            LOAD_GLOBAL             29 (_SelectorContext + NULL)
+                LOAD_FAST                0 (elem)
+                CALL                     1
+                STORE_FAST               8 (context)
+
+ 397            LOAD_FAST                4 (selector)
+                GET_ITER
+        L5:     FOR_ITER                11 (to L6)
+                STORE_FAST               9 (select)
+
+ 398            LOAD_FAST                9 (select)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    135 (context, result)
+                CALL                     2
+                STORE_FAST               7 (result)
+                JUMP_BACKWARD           13 (to L5)
+
+ 397    L6:     END_FOR
+                POP_TOP
+
+ 399            LOAD_FAST                7 (result)
+                RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+ 371            LOAD_GLOBAL              8 (KeyError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      235 (to L35)
+                POP_TOP
+
+ 372            LOAD_GLOBAL             11 (len + NULL)
+                LOAD_GLOBAL              6 (_cache)
+                CALL                     1
+                LOAD_CONST               4 (100)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       20 (to L8)
+
+ 373            LOAD_GLOBAL              6 (_cache)
+                LOAD_ATTR               13 (clear + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 374    L8:     LOAD_FAST                1 (path)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               5 (1)
+                BINARY_SLICE
+                LOAD_CONST               2 ('/')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       11 (to L9)
+
+ 375            LOAD_GLOBAL             15 (SyntaxError + NULL)
+                LOAD_CONST               6 ('cannot use absolute path on element')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 376    L9:     LOAD_GLOBAL             17 (iter + NULL)
+                LOAD_GLOBAL             19 (xpath_tokenizer + NULL)
+                LOAD_FAST_LOAD_FAST     18 (path, namespaces)
+                CALL                     2
+                CALL                     1
+                LOAD_ATTR               20 (__next__)
+                STORE_FAST               5 (next)
+
+ 377   L10:     NOP
+
+ 378   L11:     LOAD_FAST                5 (next)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               6 (token)
+       L12:     JUMP_FORWARD            17 (to L18)
+
+  --   L13:     PUSH_EXC_INFO
+
+ 379            LOAD_GLOBAL             22 (StopIteration)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L16)
+                POP_TOP
+
+ 380   L14:     POP_EXCEPT
+       L15:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+
+ 379   L16:     RERAISE                  0
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 381   L18:     BUILD_LIST               0
+                STORE_FAST               4 (selector)
+
+ 382            NOP
+
+ 383   L19:     NOP
+
+ 384   L20:     LOAD_FAST                4 (selector)
+                LOAD_ATTR               25 (append + NULL|self)
+                LOAD_GLOBAL             26 (ops)
+                LOAD_FAST                6 (token)
+                LOAD_CONST               7 (0)
+                BINARY_SUBSCR
+                BINARY_SUBSCR
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     86 (next, token)
+                CALL                     2
+                CALL                     1
+                POP_TOP
+       L21:     JUMP_FORWARD            26 (to L25)
+
+  --   L22:     PUSH_EXC_INFO
+
+ 385            LOAD_GLOBAL             22 (StopIteration)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       13 (to L23)
+                POP_TOP
+
+ 386            LOAD_GLOBAL             15 (SyntaxError + NULL)
+                LOAD_CONST               8 ('invalid path')
+                CALL                     1
+                LOAD_CONST               0 (None)
+                RAISE_VARARGS            2
+
+ 385   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 387   L25:     NOP
+
+ 388   L26:     LOAD_FAST                5 (next)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               6 (token)
+
+ 389            LOAD_FAST                6 (token)
+                LOAD_CONST               7 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               2 ('/')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        7 (to L27)
+
+ 390            LOAD_FAST                5 (next)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               6 (token)
+
+  --   L27:     JUMP_FORWARD            16 (to L32)
+       L28:     PUSH_EXC_INFO
+
+ 391            LOAD_GLOBAL             22 (StopIteration)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L30)
+                POP_TOP
+
+ 392   L29:     POP_EXCEPT
+                JUMP_FORWARD             6 (to L33)
+
+ 391   L30:     RERAISE                  0
+
+  --   L31:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 382   L32:     JUMP_BACKWARD          104 (to L19)
+
+ 393   L33:     LOAD_FAST                4 (selector)
+                LOAD_GLOBAL              6 (_cache)
+                LOAD_FAST                3 (cache_key)
+                STORE_SUBSCR
+       L34:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 277 (to L4)
+
+ 371   L35:     RERAISE                  0
+
+  --   L36:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L7 [0]
+  L7 to L10 -> L36 [1] lasti
+  L11 to L12 -> L13 [1]
+  L12 to L13 -> L36 [1] lasti
+  L13 to L14 -> L17 [2] lasti
+  L14 to L15 -> L36 [1] lasti
+  L16 to L17 -> L17 [2] lasti
+  L17 to L19 -> L36 [1] lasti
+  L20 to L21 -> L22 [1]
+  L21 to L22 -> L36 [1] lasti
+  L22 to L24 -> L24 [2] lasti
+  L24 to L25 -> L36 [1] lasti
+  L26 to L27 -> L28 [1]
+  L27 to L28 -> L36 [1] lasti
+  L28 to L29 -> L31 [2] lasti
+  L29 to L30 -> L36 [1] lasti
+  L30 to L31 -> L31 [2] lasti
+  L31 to L34 -> L36 [1] lasti
+  L35 to L36 -> L36 [1] lasti
+
+Disassembly of <code object find at 0x0000028EF8251730, file "xml/etree/ElementPath.py", line 404>:
+404           RESUME                   0
+
+405           LOAD_GLOBAL              1 (next + NULL)
+              LOAD_GLOBAL              3 (iterfind + NULL)
+              LOAD_FAST_LOAD_FAST      1 (elem, path)
+              LOAD_FAST                2 (namespaces)
+              CALL                     3
+              LOAD_CONST               0 (None)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object findall at 0x0000028EF8251830, file "xml/etree/ElementPath.py", line 410>:
+410           RESUME                   0
+
+411           LOAD_GLOBAL              1 (list + NULL)
+              LOAD_GLOBAL              3 (iterfind + NULL)
+              LOAD_FAST_LOAD_FAST      1 (elem, path)
+              LOAD_FAST                2 (namespaces)
+              CALL                     3
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object findtext at 0x0000028EF86C8960, file "xml/etree/ElementPath.py", line 416>:
+ 416           RESUME                   0
+
+ 417           NOP
+
+ 418   L1:     LOAD_GLOBAL              1 (next + NULL)
+               LOAD_GLOBAL              3 (iterfind + NULL)
+               LOAD_FAST_LOAD_FAST      1 (elem, path)
+               LOAD_FAST                3 (namespaces)
+               CALL                     3
+               CALL                     1
+               STORE_FAST               0 (elem)
+
+ 419           LOAD_FAST                0 (elem)
+               LOAD_ATTR                4 (text)
+               POP_JUMP_IF_NOT_NONE     1 (to L3)
+
+ 420   L2:     RETURN_CONST             1 ('')
+
+ 421   L3:     LOAD_FAST                0 (elem)
+               LOAD_ATTR                4 (text)
+       L4:     RETURN_VALUE
+
+  --   L5:     PUSH_EXC_INFO
+
+ 422           LOAD_GLOBAL              6 (StopIteration)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L7)
+               POP_TOP
+
+ 423           LOAD_FAST                2 (default)
+               SWAP                     2
+       L6:     POP_EXCEPT
+               RETURN_VALUE
+
+ 422   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L3 to L4 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti

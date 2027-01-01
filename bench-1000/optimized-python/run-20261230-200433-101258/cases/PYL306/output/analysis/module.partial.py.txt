@@ -1,0 +1,40 @@
+from __future__ import annotations as _annotations
+import warnings
+from typing import TYPE_CHECKING, Any, Literal
+from typing_extensions import deprecated
+from _internal import _config
+from warnings import PydanticDeprecatedSince20
+if not TYPE_CHECKING:
+    pass
+DeprecationWarning = PydanticDeprecatedSince20
+__all__ = ('BaseConfig', 'Extra')
+
+class _ConfigMetaclass(type):
+    
+    def __getattr__(self, item):
+        
+        try:
+            obj = _config.config_defaults[item]
+            warnings.warn(_config.DEPRECATION_MESSAGE, DeprecationWarning)
+            return obj
+        except KeyError as exc:
+            raise AttributeError(f'''type object \'{self.__name__}\' has no attribute {exc}''') from exc
+            exc = None
+
+
+
+BaseConfig = 'BaseConfig is deprecated. Use the `pydantic.ConfigDict` instead.'(category = PydanticDeprecatedSince20)()
+
+class _ExtraMeta(type):
+    
+    def __getattribute__(self, _ExtraMeta__name):
+        if _ExtraMeta__name in frozenset({'allow', 'forbid', 'ignore'}):
+            pass
+        "`pydantic.config.Extra` is deprecated, use literal values instead (e.g. `extra='allow'`)"(DeprecationWarning, stacklevel = 2)
+        return __class__().__getattribute__(_ExtraMeta__name)
+
+    __static_attributes__ = ()
+    __classcell__ = __class__
+    return __class__
+
+Extra = "Extra is deprecated. Use literal values instead (e.g. `extra='allow'`)"(category = PydanticDeprecatedSince20)()

@@ -1,0 +1,4240 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('plistlib.py -- a tool to generate and parse MacOSX .plist files.\n\nThe property list (.plist) file format is a simple XML pickle supporting\nbasic object types, like dictionaries, lists, numbers and strings.\nUsually the top level object is a dictionary.\n\nTo write out a plist file, use the dump(value, file)\nfunction. \'value\' is the top level object, \'file\' is\na (writable) file object.\n\nTo parse a plist from a file, use the load(file) function,\nwith a (readable) file object as the only argument. It\nreturns the top level object (again, usually a dictionary).\n\nTo work with plist data in bytes objects, you can use loads()\nand dumps().\n\nValues can be strings, integers, floats, booleans, tuples, lists,\ndictionaries (but only with string keys), Data, bytes, bytearray, or\ndatetime.datetime objects.\n\nGenerate Plist example:\n\n    import datetime\n    import plistlib\n\n    pl = dict(\n        aString = "Doodah",\n        aList = ["A", "B", 12, 32.1, [1, 2, 3]],\n        aFloat = 0.1,\n        anInt = 728,\n        aDict = dict(\n            anotherString = "<hello & hi there!>",\n            aThirdString = "M\\xe4ssig, Ma\\xdf",\n            aTrueValue = True,\n            aFalseValue = False,\n        ),\n        someData = b"<binary gunk>",\n        someMoreData = b"<lots of binary gunk>" * 10,\n        aDate = datetime.datetime.now()\n    )\n    print(plistlib.dumps(pl).decode())\n\nParse Plist example:\n\n    import plistlib\n\n    plist = b\'\'\'<plist version="1.0">\n    <dict>\n        <key>foo</key>\n        <string>bar</string>\n    </dict>\n    </plist>\'\'\'\n    pl = plistlib.loads(plist)\n    print(pl["foo"])\n')
+              STORE_NAME               0 (__doc__)
+
+ 57           BUILD_LIST               0
+              LOAD_CONST               1 (('InvalidFileException', 'FMT_XML', 'FMT_BINARY', 'load', 'dump', 'loads', 'dumps', 'UID'))
+              LIST_EXTEND              1
+              STORE_NAME               1 (__all__)
+
+ 61           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              2 (binascii)
+              STORE_NAME               2 (binascii)
+
+ 62           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (codecs)
+              STORE_NAME               3 (codecs)
+
+ 63           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              4 (datetime)
+              STORE_NAME               4 (datetime)
+
+ 64           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              5 (enum)
+              STORE_NAME               5 (enum)
+
+ 65           LOAD_CONST               2 (0)
+              LOAD_CONST               4 (('BytesIO',))
+              IMPORT_NAME              6 (io)
+              IMPORT_FROM              7 (BytesIO)
+              STORE_NAME               7 (BytesIO)
+              POP_TOP
+
+ 66           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              8 (itertools)
+              STORE_NAME               8 (itertools)
+
+ 67           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              9 (os)
+              STORE_NAME               9 (os)
+
+ 68           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             10 (re)
+              STORE_NAME              10 (re)
+
+ 69           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             11 (struct)
+              STORE_NAME              11 (struct)
+
+ 70           LOAD_CONST               2 (0)
+              LOAD_CONST               5 (('ParserCreate',))
+              IMPORT_NAME             12 (xml.parsers.expat)
+              IMPORT_FROM             13 (ParserCreate)
+              STORE_NAME              13 (ParserCreate)
+              POP_TOP
+
+ 73           LOAD_NAME                5 (enum)
+              LOAD_ATTR               28 (Enum)
+              PUSH_NULL
+              LOAD_CONST               6 ('PlistFormat')
+              LOAD_CONST               7 ('FMT_XML FMT_BINARY')
+              LOAD_NAME               15 (__name__)
+              LOAD_CONST               8 (('module',))
+              CALL_KW                  3
+              STORE_NAME              16 (PlistFormat)
+
+ 74           LOAD_NAME               17 (globals)
+              PUSH_NULL
+              CALL                     0
+              LOAD_ATTR               37 (update + NULL|self)
+              LOAD_NAME               16 (PlistFormat)
+              LOAD_ATTR               38 (__members__)
+              CALL                     1
+              POP_TOP
+
+ 77           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object UID at 0x00000280E0E0A830, file "plistlib.py", line 77>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 ('UID')
+              CALL                     2
+              STORE_NAME              20 (UID)
+
+110           LOAD_CONST              11 (b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n')
+              STORE_NAME              21 (PLISTHEADER)
+
+117           LOAD_NAME               10 (re)
+              LOAD_ATTR               44 (compile)
+              PUSH_NULL
+
+118           LOAD_CONST              12 ('[\\x00\\x01\\x02\\x03\\x04\\x05\\x06\\x07\\x08\\x0b\\x0c\\x0e\\x0f\\x10\\x11\\x12\\x13\\x14\\x15\\x16\\x17\\x18\\x19\\x1a\\x1b\\x1c\\x1d\\x1e\\x1f]')
+
+117           CALL                     1
+              STORE_NAME              23 (_controlCharPat)
+
+121           LOAD_CONST              49 ((76,))
+              LOAD_CONST              13 (<code object _encode_base64 at 0x00000280E0CFED80, file "plistlib.py", line 121>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              24 (_encode_base64)
+
+130           LOAD_CONST              14 (<code object _decode_base64 at 0x00000280E0E3C8D0, file "plistlib.py", line 130>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (_decode_base64)
+
+140           LOAD_NAME               10 (re)
+              LOAD_ATTR               44 (compile)
+              PUSH_NULL
+              LOAD_CONST              15 ('(?P<year>\\d\\d\\d\\d)(?:-(?P<month>\\d\\d)(?:-(?P<day>\\d\\d)(?:T(?P<hour>\\d\\d)(?::(?P<minute>\\d\\d)(?::(?P<second>\\d\\d))?)?)?)?)?Z')
+              LOAD_NAME               10 (re)
+              LOAD_ATTR               52 (ASCII)
+              CALL                     2
+              STORE_NAME              27 (_dateParser)
+
+143           LOAD_CONST              16 (<code object _date_from_string at 0x00000280E0D791A0, file "plistlib.py", line 143>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (_date_from_string)
+
+157           LOAD_CONST              17 (<code object _date_to_string at 0x00000280E0D6CDB0, file "plistlib.py", line 157>)
+              MAKE_FUNCTION
+              STORE_NAME              29 (_date_to_string)
+
+165           LOAD_CONST              18 (<code object _escape at 0x00000280E0D8CCE0, file "plistlib.py", line 165>)
+              MAKE_FUNCTION
+              STORE_NAME              30 (_escape)
+
+177           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              19 (<code object _PlistParser at 0x00000280E0DFD8F0, file "plistlib.py", line 177>)
+              MAKE_FUNCTION
+              LOAD_CONST              20 ('_PlistParser')
+              CALL                     2
+              STORE_NAME              31 (_PlistParser)
+
+289           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              21 (<code object _DumbXMLWriter at 0x00000280E0E5CF10, file "plistlib.py", line 289>)
+              MAKE_FUNCTION
+              LOAD_CONST              22 ('_DumbXMLWriter')
+              CALL                     2
+              STORE_NAME              32 (_DumbXMLWriter)
+
+327           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              23 (<code object _PlistWriter at 0x00000280E0E5D020, file "plistlib.py", line 327>)
+              MAKE_FUNCTION
+              LOAD_CONST              24 ('_PlistWriter')
+              LOAD_NAME               32 (_DumbXMLWriter)
+              CALL                     3
+              STORE_NAME              33 (_PlistWriter)
+
+423           LOAD_CONST              25 (<code object _is_fmt_xml at 0x00000280E0C05180, file "plistlib.py", line 423>)
+              MAKE_FUNCTION
+              STORE_NAME              34 (_is_fmt_xml)
+
+456           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              26 (<code object InvalidFileException at 0x00000280E0E54F30, file "plistlib.py", line 456>)
+              MAKE_FUNCTION
+              LOAD_CONST              27 ('InvalidFileException')
+              LOAD_NAME               35 (ValueError)
+              CALL                     3
+              STORE_NAME              36 (InvalidFileException)
+
+460           LOAD_CONST              28 ('B')
+              LOAD_CONST              29 ('H')
+              LOAD_CONST              30 ('L')
+              LOAD_CONST              31 ('Q')
+              LOAD_CONST              32 ((1, 2, 4, 8))
+              BUILD_CONST_KEY_MAP      4
+              STORE_NAME              37 (_BINARY_FORMAT)
+
+462           LOAD_NAME               38 (object)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              39 (_undefined)
+
+464           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              33 (<code object _BinaryPlistParser at 0x00000280E0E5D130, file "plistlib.py", line 464>)
+              MAKE_FUNCTION
+              LOAD_CONST              34 ('_BinaryPlistParser')
+              CALL                     2
+              STORE_NAME              40 (_BinaryPlistParser)
+
+629           LOAD_CONST              35 (<code object _count_to_size at 0x00000280E0E0B830, file "plistlib.py", line 629>)
+              MAKE_FUNCTION
+              STORE_NAME              41 (_count_to_size)
+
+642           LOAD_NAME               42 (str)
+              LOAD_NAME               43 (int)
+              LOAD_NAME               44 (float)
+              LOAD_NAME                4 (datetime)
+              LOAD_ATTR                8 (datetime)
+              LOAD_NAME               45 (bytes)
+              BUILD_TUPLE              5
+              STORE_NAME              46 (_scalars)
+
+644           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              36 (<code object _BinaryPlistWriter at 0x00000280E0E5D240, file "plistlib.py", line 644>)
+              MAKE_FUNCTION
+              LOAD_CONST              37 ('_BinaryPlistWriter')
+              LOAD_NAME               38 (object)
+              CALL                     3
+              STORE_NAME              47 (_BinaryPlistWriter)
+
+862           LOAD_CONST              38 (<code object _is_fmt_binary at 0x00000280E0E0FC90, file "plistlib.py", line 862>)
+              MAKE_FUNCTION
+              STORE_NAME              48 (_is_fmt_binary)
+
+871           LOAD_NAME               49 (FMT_XML)
+              LOAD_NAME               50 (dict)
+              PUSH_NULL
+
+872           LOAD_NAME               34 (_is_fmt_xml)
+
+873           LOAD_NAME               31 (_PlistParser)
+
+874           LOAD_NAME               33 (_PlistWriter)
+
+871           LOAD_CONST              39 (('detect', 'parser', 'writer'))
+              CALL_KW                  3
+
+876           LOAD_NAME               51 (FMT_BINARY)
+              LOAD_NAME               50 (dict)
+              PUSH_NULL
+
+877           LOAD_NAME               48 (_is_fmt_binary)
+
+878           LOAD_NAME               40 (_BinaryPlistParser)
+
+879           LOAD_NAME               47 (_BinaryPlistWriter)
+
+876           LOAD_CONST              39 (('detect', 'parser', 'writer'))
+              CALL_KW                  3
+
+870           BUILD_MAP                2
+              STORE_NAME              52 (_FORMATS)
+
+884           LOAD_CONST               3 (None)
+              LOAD_NAME               50 (dict)
+              LOAD_CONST              40 (False)
+              LOAD_CONST              41 (('fmt', 'dict_type', 'aware_datetime'))
+              BUILD_CONST_KEY_MAP      3
+              LOAD_CONST              42 (<code object load at 0x00000280E0D5A010, file "plistlib.py", line 884>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              53 (load)
+
+906           LOAD_CONST               3 (None)
+              LOAD_NAME               50 (dict)
+              LOAD_CONST              40 (False)
+              LOAD_CONST              41 (('fmt', 'dict_type', 'aware_datetime'))
+              BUILD_CONST_KEY_MAP      3
+              LOAD_CONST              43 (<code object loads at 0x00000280E0E3CD20, file "plistlib.py", line 906>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              54 (loads)
+
+919           LOAD_NAME               49 (FMT_XML)
+              LOAD_CONST              44 (True)
+              LOAD_CONST              40 (False)
+
+920           LOAD_CONST              40 (False)
+
+919           LOAD_CONST              45 (('fmt', 'sort_keys', 'skipkeys', 'aware_datetime'))
+              BUILD_CONST_KEY_MAP      4
+              LOAD_CONST              46 (<code object dump at 0x00000280E2A90030, file "plistlib.py", line 919>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              55 (dump)
+
+932           LOAD_NAME               49 (FMT_XML)
+              LOAD_CONST              40 (False)
+              LOAD_CONST              44 (True)
+
+933           LOAD_CONST              40 (False)
+
+932           LOAD_CONST              47 (('fmt', 'skipkeys', 'sort_keys', 'aware_datetime'))
+              BUILD_CONST_KEY_MAP      4
+              LOAD_CONST              48 (<code object dumps at 0x00000280E0E66AF0, file "plistlib.py", line 932>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              56 (dumps)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object UID at 0x00000280E0E0A830, file "plistlib.py", line 77>:
+ 77           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('UID')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (77)
+              STORE_NAME               3 (__firstlineno__)
+
+ 78           LOAD_CONST               2 (<code object __init__ at 0x00000280E0DFCB30, file "plistlib.py", line 78>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+ 87           LOAD_CONST               3 (<code object __index__ at 0x00000280E0D985D0, file "plistlib.py", line 87>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__index__)
+
+ 90           LOAD_CONST               4 (<code object __repr__ at 0x00000280E0DAB340, file "plistlib.py", line 90>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__repr__)
+
+ 93           LOAD_CONST               5 (<code object __reduce__ at 0x00000280E0E09030, file "plistlib.py", line 93>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__reduce__)
+
+ 96           LOAD_CONST               6 (<code object __eq__ at 0x00000280E0D735F0, file "plistlib.py", line 96>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__eq__)
+
+101           LOAD_CONST               7 (<code object __hash__ at 0x00000280E0E0A730, file "plistlib.py", line 101>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (__hash__)
+              LOAD_CONST               8 (('data',))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST             9 (None)
+
+Disassembly of <code object __init__ at 0x00000280E0DFCB30, file "plistlib.py", line 78>:
+ 78           RESUME                   0
+
+ 79           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (data)
+              LOAD_GLOBAL              2 (int)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+ 80           LOAD_GLOBAL              5 (TypeError + NULL)
+              LOAD_CONST               1 ('data must be an int')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 81   L1:     LOAD_FAST                1 (data)
+              LOAD_CONST               2 (18446744073709551616)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+ 82           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               3 ('UIDs cannot be >= 2**64')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 83   L2:     LOAD_FAST                1 (data)
+              LOAD_CONST               4 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L3)
+
+ 84           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               5 ('UIDs must be positive')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 85   L3:     LOAD_FAST_LOAD_FAST     16 (data, self)
+              STORE_ATTR               4 (data)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __index__ at 0x00000280E0D985D0, file "plistlib.py", line 87>:
+ 87           RESUME                   0
+
+ 88           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (data)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x00000280E0DAB340, file "plistlib.py", line 90>:
+ 90           RESUME                   0
+
+ 91           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('(')
+              LOAD_GLOBAL              5 (repr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (data)
+              CALL                     1
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (')')
+              BUILD_STRING             4
+              RETURN_VALUE
+
+Disassembly of <code object __reduce__ at 0x00000280E0E09030, file "plistlib.py", line 93>:
+ 93           RESUME                   0
+
+ 94           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (data)
+              BUILD_TUPLE              1
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object __eq__ at 0x00000280E0D735F0, file "plistlib.py", line 96>:
+ 96           RESUME                   0
+
+ 97           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (other)
+              LOAD_GLOBAL              2 (UID)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+
+ 98           LOAD_GLOBAL              4 (NotImplemented)
+              RETURN_VALUE
+
+ 99   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (data)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                6 (data)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object __hash__ at 0x00000280E0E0A730, file "plistlib.py", line 101>:
+101           RESUME                   0
+
+102           LOAD_GLOBAL              1 (hash + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (data)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _encode_base64 at 0x00000280E0CFED80, file "plistlib.py", line 121>:
+121           RESUME                   0
+
+123           LOAD_FAST                1 (maxlinelength)
+              LOAD_CONST               1 (4)
+              BINARY_OP                2 (//)
+              LOAD_CONST               2 (3)
+              BINARY_OP                5 (*)
+              STORE_FAST               2 (maxbinsize)
+
+124           BUILD_LIST               0
+              STORE_FAST               3 (pieces)
+
+125           LOAD_GLOBAL              1 (range + NULL)
+              LOAD_CONST               3 (0)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                0 (s)
+              CALL                     1
+              LOAD_FAST                2 (maxbinsize)
+              CALL                     3
+              GET_ITER
+      L1:     FOR_ITER                46 (to L2)
+              STORE_FAST               4 (i)
+
+126           LOAD_FAST_LOAD_FAST      4 (s, i)
+              LOAD_FAST_LOAD_FAST     66 (i, maxbinsize)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              STORE_FAST               5 (chunk)
+
+127           LOAD_FAST                3 (pieces)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_GLOBAL              6 (binascii)
+              LOAD_ATTR                8 (b2a_base64)
+              PUSH_NULL
+              LOAD_FAST                5 (chunk)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           48 (to L1)
+
+125   L2:     END_FOR
+              POP_TOP
+
+128           LOAD_CONST               4 (b'')
+              LOAD_ATTR               11 (join + NULL|self)
+              LOAD_FAST                3 (pieces)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _decode_base64 at 0x00000280E0E3C8D0, file "plistlib.py", line 130>:
+130           RESUME                   0
+
+131           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (s)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       37 (to L1)
+
+132           LOAD_GLOBAL              4 (binascii)
+              LOAD_ATTR                6 (a2b_base64)
+              PUSH_NULL
+              LOAD_FAST                0 (s)
+              LOAD_ATTR                9 (encode + NULL|self)
+              LOAD_CONST               1 ('utf-8')
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+135   L1:     LOAD_GLOBAL              4 (binascii)
+              LOAD_ATTR                6 (a2b_base64)
+              PUSH_NULL
+              LOAD_FAST                0 (s)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _date_from_string at 0x00000280E0D791A0, file "plistlib.py", line 143>:
+143           RESUME                   0
+
+144           LOAD_CONST               1 (('year', 'month', 'day', 'hour', 'minute', 'second'))
+              STORE_FAST               2 (order)
+
+145           LOAD_GLOBAL              0 (_dateParser)
+              LOAD_ATTR                3 (match + NULL|self)
+              LOAD_FAST                0 (s)
+              CALL                     1
+              LOAD_ATTR                5 (groupdict + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (gd)
+
+146           BUILD_LIST               0
+              STORE_FAST               4 (lst)
+
+147           LOAD_FAST                2 (order)
+              GET_ITER
+      L1:     FOR_ITER                38 (to L3)
+              STORE_FAST               5 (key)
+
+148           LOAD_FAST_LOAD_FAST     53 (gd, key)
+              BINARY_SUBSCR
+              STORE_FAST               6 (val)
+
+149           LOAD_FAST                6 (val)
+              POP_JUMP_IF_NOT_NONE     2 (to L2)
+
+150           POP_TOP
+              JUMP_FORWARD            30 (to L4)
+
+151   L2:     LOAD_FAST                4 (lst)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_GLOBAL              9 (int + NULL)
+              LOAD_FAST                6 (val)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           40 (to L1)
+
+147   L3:     END_FOR
+              POP_TOP
+
+152   L4:     LOAD_FAST                1 (aware_datetime)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       36 (to L5)
+
+153           LOAD_GLOBAL             10 (datetime)
+              LOAD_ATTR               10 (datetime)
+              PUSH_NULL
+              LOAD_FAST                4 (lst)
+              LOAD_CONST               2 ('tzinfo')
+              LOAD_GLOBAL             10 (datetime)
+              LOAD_ATTR               12 (UTC)
+              BUILD_MAP                1
+              CALL_FUNCTION_EX         1
+              RETURN_VALUE
+
+154   L5:     LOAD_GLOBAL             10 (datetime)
+              LOAD_ATTR               10 (datetime)
+              PUSH_NULL
+              LOAD_FAST                4 (lst)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object _date_to_string at 0x00000280E0D6CDB0, file "plistlib.py", line 157>:
+157           RESUME                   0
+
+158           LOAD_FAST                1 (aware_datetime)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L1)
+
+159           LOAD_FAST                0 (d)
+              LOAD_ATTR                1 (astimezone + NULL|self)
+              LOAD_GLOBAL              2 (datetime)
+              LOAD_ATTR                4 (UTC)
+              CALL                     1
+              STORE_FAST               0 (d)
+
+160   L1:     LOAD_CONST               1 ('%04d-%02d-%02dT%02d:%02d:%02dZ')
+
+161           LOAD_FAST                0 (d)
+              LOAD_ATTR                6 (year)
+              LOAD_FAST                0 (d)
+              LOAD_ATTR                8 (month)
+              LOAD_FAST                0 (d)
+              LOAD_ATTR               10 (day)
+
+162           LOAD_FAST                0 (d)
+              LOAD_ATTR               12 (hour)
+              LOAD_FAST                0 (d)
+              LOAD_ATTR               14 (minute)
+              LOAD_FAST                0 (d)
+              LOAD_ATTR               16 (second)
+
+160           BUILD_TUPLE              6
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object _escape at 0x00000280E0D8CCE0, file "plistlib.py", line 165>:
+165           RESUME                   0
+
+166           LOAD_GLOBAL              0 (_controlCharPat)
+              LOAD_ATTR                3 (search + NULL|self)
+              LOAD_FAST                0 (text)
+              CALL                     1
+              STORE_FAST               1 (m)
+
+167           LOAD_FAST                1 (m)
+              POP_JUMP_IF_NONE        11 (to L1)
+
+168           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               1 ("strings can't contain control characters; use bytes instead")
+              CALL                     1
+              RAISE_VARARGS            1
+
+170   L1:     LOAD_FAST                0 (text)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               2 ('\r\n')
+              LOAD_CONST               3 ('\n')
+              CALL                     2
+              STORE_FAST               0 (text)
+
+171           LOAD_FAST                0 (text)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               4 ('\r')
+              LOAD_CONST               3 ('\n')
+              CALL                     2
+              STORE_FAST               0 (text)
+
+172           LOAD_FAST                0 (text)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               5 ('&')
+              LOAD_CONST               6 ('&amp;')
+              CALL                     2
+              STORE_FAST               0 (text)
+
+173           LOAD_FAST                0 (text)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               7 ('<')
+              LOAD_CONST               8 ('&lt;')
+              CALL                     2
+              STORE_FAST               0 (text)
+
+174           LOAD_FAST                0 (text)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               9 ('>')
+              LOAD_CONST              10 ('&gt;')
+              CALL                     2
+              STORE_FAST               0 (text)
+
+175           LOAD_FAST                0 (text)
+              RETURN_VALUE
+
+Disassembly of <code object _PlistParser at 0x00000280E0DFD8F0, file "plistlib.py", line 177>:
+177           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_PlistParser')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (177)
+              STORE_NAME               3 (__firstlineno__)
+
+178           LOAD_CONST              24 ((False,))
+              LOAD_CONST               2 (<code object __init__ at 0x00000280E0DA0E00, file "plistlib.py", line 178>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+185           LOAD_CONST               3 (<code object parse at 0x00000280E0C0A340, file "plistlib.py", line 185>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (parse)
+
+194           LOAD_CONST               4 (<code object handle_entity_decl at 0x00000280E0D66090, file "plistlib.py", line 194>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (handle_entity_decl)
+
+200           LOAD_CONST               5 (<code object handle_begin_element at 0x00000280E0E66550, file "plistlib.py", line 200>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (handle_begin_element)
+
+206           LOAD_CONST               6 (<code object handle_end_element at 0x00000280E0DA2230, file "plistlib.py", line 206>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (handle_end_element)
+
+211           LOAD_CONST               7 (<code object handle_data at 0x00000280E0DA2450, file "plistlib.py", line 211>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (handle_data)
+
+214           LOAD_CONST               8 (<code object add_object at 0x00000280E0EAB880, file "plistlib.py", line 214>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (add_object)
+
+230           LOAD_CONST               9 (<code object get_data at 0x00000280E0E66670, file "plistlib.py", line 230>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (get_data)
+
+237           LOAD_CONST              10 (<code object begin_dict at 0x00000280E0DBB9F0, file "plistlib.py", line 237>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (begin_dict)
+
+242           LOAD_CONST              11 (<code object end_dict at 0x00000280E0C96D30, file "plistlib.py", line 242>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (end_dict)
+
+248           LOAD_CONST              12 (<code object end_key at 0x00000280E0D13430, file "plistlib.py", line 248>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (end_key)
+
+254           LOAD_CONST              13 (<code object begin_array at 0x00000280E0DAB5A0, file "plistlib.py", line 254>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (begin_array)
+
+259           LOAD_CONST              14 (<code object end_array at 0x00000280E0E0B230, file "plistlib.py", line 259>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (end_array)
+
+262           LOAD_CONST              15 (<code object end_true at 0x00000280E0E54C60, file "plistlib.py", line 262>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (end_true)
+
+265           LOAD_CONST              16 (<code object end_false at 0x00000280E0E54D50, file "plistlib.py", line 265>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (end_false)
+
+268           LOAD_CONST              17 (<code object end_integer at 0x00000280E0D6E1F0, file "plistlib.py", line 268>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (end_integer)
+
+275           LOAD_CONST              18 (<code object end_real at 0x00000280E0E66790, file "plistlib.py", line 275>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (end_real)
+
+278           LOAD_CONST              19 (<code object end_string at 0x00000280E0E5CE00, file "plistlib.py", line 278>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (end_string)
+
+281           LOAD_CONST              20 (<code object end_data at 0x00000280E0E668B0, file "plistlib.py", line 281>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (end_data)
+
+284           LOAD_CONST              21 (<code object end_date at 0x00000280E0DAB6D0, file "plistlib.py", line 284>)
+              MAKE_FUNCTION
+              STORE_NAME              23 (end_date)
+              LOAD_CONST              22 (('_aware_datetime', '_dict_type', 'current_key', 'data', 'parser', 'root', 'stack'))
+              STORE_NAME              24 (__static_attributes__)
+              RETURN_CONST            23 (None)
+
+Disassembly of <code object __init__ at 0x00000280E0DA0E00, file "plistlib.py", line 178>:
+178           RESUME                   0
+
+179           BUILD_LIST               0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (stack)
+
+180           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (current_key)
+
+181           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (root)
+
+182           LOAD_FAST_LOAD_FAST     16 (dict_type, self)
+              STORE_ATTR               3 (_dict_type)
+
+183           LOAD_FAST_LOAD_FAST     32 (aware_datetime, self)
+              STORE_ATTR               4 (_aware_datetime)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object parse at 0x00000280E0C0A340, file "plistlib.py", line 185>:
+185           RESUME                   0
+
+186           LOAD_GLOBAL              1 (ParserCreate + NULL)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (parser)
+
+187           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (handle_begin_element)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (parser)
+              STORE_ATTR               3 (StartElementHandler)
+
+188           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (handle_end_element)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (parser)
+              STORE_ATTR               5 (EndElementHandler)
+
+189           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (handle_data)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (parser)
+              STORE_ATTR               7 (CharacterDataHandler)
+
+190           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (handle_entity_decl)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (parser)
+              STORE_ATTR               9 (EntityDeclHandler)
+
+191           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (parser)
+              LOAD_ATTR               21 (ParseFile + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              CALL                     1
+              POP_TOP
+
+192           LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (root)
+              RETURN_VALUE
+
+Disassembly of <code object handle_entity_decl at 0x00000280E0D66090, file "plistlib.py", line 194>:
+194           RESUME                   0
+
+198           LOAD_GLOBAL              1 (InvalidFileException + NULL)
+              LOAD_CONST               1 ('XML entity declarations are not supported in plist files')
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object handle_begin_element at 0x00000280E0E66550, file "plistlib.py", line 200>:
+200           RESUME                   0
+
+201           BUILD_LIST               0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (data)
+
+202           LOAD_GLOBAL              3 (getattr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_CONST               1 ('begin_')
+              LOAD_FAST                1 (element)
+              BINARY_OP                0 (+)
+              LOAD_CONST               0 (None)
+              CALL                     3
+              STORE_FAST               3 (handler)
+
+203           LOAD_FAST                3 (handler)
+              POP_JUMP_IF_NONE         9 (to L1)
+
+204           LOAD_FAST                3 (handler)
+              PUSH_NULL
+              LOAD_FAST                2 (attrs)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+203   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object handle_end_element at 0x00000280E0DA2230, file "plistlib.py", line 206>:
+206           RESUME                   0
+
+207           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_CONST               1 ('end_')
+              LOAD_FAST                1 (element)
+              BINARY_OP                0 (+)
+              LOAD_CONST               0 (None)
+              CALL                     3
+              STORE_FAST               2 (handler)
+
+208           LOAD_FAST                2 (handler)
+              POP_JUMP_IF_NONE         8 (to L1)
+
+209           LOAD_FAST                2 (handler)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+208   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object handle_data at 0x00000280E0DA2450, file "plistlib.py", line 211>:
+211           RESUME                   0
+
+212           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (data)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                1 (data)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object add_object at 0x00000280E0EAB880, file "plistlib.py", line 214>:
+214           RESUME                   0
+
+215           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (current_key)
+              POP_JUMP_IF_NONE       103 (to L2)
+
+216           LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stack)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              LOAD_GLOBAL              6 (dict)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        34 (to L1)
+
+217           LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               2 ('unexpected element at line %d')
+
+218           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (parser)
+              LOAD_ATTR               12 (CurrentLineNumber)
+
+217           BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+219   L1:     LOAD_FAST_LOAD_FAST     16 (value, self)
+              LOAD_ATTR                4 (stack)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (current_key)
+              STORE_SUBSCR
+
+220           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (current_key)
+              RETURN_CONST             0 (None)
+
+221   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stack)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         7 (to L3)
+
+223           LOAD_FAST_LOAD_FAST     16 (value, self)
+              STORE_ATTR               7 (root)
+              RETURN_CONST             0 (None)
+
+225   L3:     LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stack)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              LOAD_GLOBAL             16 (list)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        34 (to L4)
+
+226           LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               2 ('unexpected element at line %d')
+
+227           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (parser)
+              LOAD_ATTR               12 (CurrentLineNumber)
+
+226           BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+228   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stack)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              LOAD_ATTR               19 (append + NULL|self)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object get_data at 0x00000280E0E66670, file "plistlib.py", line 230>:
+230           RESUME                   0
+
+231           LOAD_CONST               1 ('')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (data)
+              CALL                     1
+              STORE_FAST               1 (data)
+
+232           BUILD_LIST               0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (data)
+
+233           LOAD_FAST                1 (data)
+              RETURN_VALUE
+
+Disassembly of <code object begin_dict at 0x00000280E0DBB9F0, file "plistlib.py", line 237>:
+237           RESUME                   0
+
+238           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_dict_type + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (d)
+
+239           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (add_object + NULL|self)
+              LOAD_FAST                2 (d)
+              CALL                     1
+              POP_TOP
+
+240           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stack)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST                2 (d)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_dict at 0x00000280E0C96D30, file "plistlib.py", line 242>:
+242           RESUME                   0
+
+243           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (current_key)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       46 (to L1)
+
+244           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               1 ("missing value for key '%s' at line %d")
+
+245           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (current_key)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (parser)
+              LOAD_ATTR                6 (CurrentLineNumber)
+              BUILD_TUPLE              2
+
+244           BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+246   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (stack)
+              LOAD_ATTR               11 (pop + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_key at 0x00000280E0D13430, file "plistlib.py", line 248>:
+248           RESUME                   0
+
+249           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (current_key)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        34 (to L1)
+              LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stack)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              LOAD_GLOBAL              6 (dict)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        34 (to L2)
+
+250   L1:     LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               2 ('unexpected key at line %d')
+
+251           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (parser)
+              LOAD_ATTR               12 (CurrentLineNumber)
+
+250           BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+252   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (get_data + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (current_key)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object begin_array at 0x00000280E0DAB5A0, file "plistlib.py", line 254>:
+254           RESUME                   0
+
+255           BUILD_LIST               0
+              STORE_FAST               2 (a)
+
+256           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (add_object + NULL|self)
+              LOAD_FAST                2 (a)
+              CALL                     1
+              POP_TOP
+
+257           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (stack)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST                2 (a)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_array at 0x00000280E0E0B230, file "plistlib.py", line 259>:
+259           RESUME                   0
+
+260           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stack)
+              LOAD_ATTR                3 (pop + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_true at 0x00000280E0E54C60, file "plistlib.py", line 262>:
+262           RESUME                   0
+
+263           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (add_object + NULL|self)
+              LOAD_CONST               1 (True)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_false at 0x00000280E0E54D50, file "plistlib.py", line 265>:
+265           RESUME                   0
+
+266           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (add_object + NULL|self)
+              LOAD_CONST               1 (False)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_integer at 0x00000280E0D6E1F0, file "plistlib.py", line 268>:
+268           RESUME                   0
+
+269           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_data + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (raw)
+
+270           LOAD_FAST                1 (raw)
+              LOAD_ATTR                3 (startswith + NULL|self)
+              LOAD_CONST               1 ('0x')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        22 (to L1)
+              LOAD_FAST                1 (raw)
+              LOAD_ATTR                3 (startswith + NULL|self)
+              LOAD_CONST               2 ('0X')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       28 (to L2)
+
+271   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (add_object + NULL|self)
+              LOAD_GLOBAL              7 (int + NULL)
+              LOAD_FAST                1 (raw)
+              LOAD_CONST               3 (16)
+              CALL                     2
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+273   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (add_object + NULL|self)
+              LOAD_GLOBAL              7 (int + NULL)
+              LOAD_FAST                1 (raw)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_real at 0x00000280E0E66790, file "plistlib.py", line 275>:
+275           RESUME                   0
+
+276           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (add_object + NULL|self)
+              LOAD_GLOBAL              3 (float + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (get_data + NULL|self)
+              CALL                     0
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_string at 0x00000280E0E5CE00, file "plistlib.py", line 278>:
+278           RESUME                   0
+
+279           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (add_object + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (get_data + NULL|self)
+              CALL                     0
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_data at 0x00000280E0E668B0, file "plistlib.py", line 281>:
+281           RESUME                   0
+
+282           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (add_object + NULL|self)
+              LOAD_GLOBAL              3 (_decode_base64 + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (get_data + NULL|self)
+              CALL                     0
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_date at 0x00000280E0DAB6D0, file "plistlib.py", line 284>:
+284           RESUME                   0
+
+285           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (add_object + NULL|self)
+              LOAD_GLOBAL              3 (_date_from_string + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (get_data + NULL|self)
+              CALL                     0
+
+286           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_aware_datetime)
+
+285           LOAD_CONST               1 (('aware_datetime',))
+              CALL_KW                  2
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _DumbXMLWriter at 0x00000280E0E5CF10, file "plistlib.py", line 289>:
+289           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_DumbXMLWriter')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (289)
+              STORE_NAME               3 (__firstlineno__)
+
+290           LOAD_CONST               9 ((0, '\t'))
+              LOAD_CONST               2 (<code object __init__ at 0x00000280E0E0B330, file "plistlib.py", line 290>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+296           LOAD_CONST               3 (<code object begin_element at 0x00000280E0DFDA50, file "plistlib.py", line 296>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (begin_element)
+
+301           LOAD_CONST               4 (<code object end_element at 0x00000280E0D61AC0, file "plistlib.py", line 301>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (end_element)
+
+307           LOAD_CONST              10 ((None,))
+              LOAD_CONST               6 (<code object simple_element at 0x00000280E0DBBB40, file "plistlib.py", line 307>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (simple_element)
+
+315           LOAD_CONST               7 (<code object writeln at 0x00000280E0E50630, file "plistlib.py", line 315>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (writeln)
+              LOAD_CONST               8 (('_indent_level', 'file', 'indent', 'stack'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x00000280E0E0B330, file "plistlib.py", line 290>:
+290           RESUME                   0
+
+291           LOAD_FAST_LOAD_FAST     16 (file, self)
+              STORE_ATTR               0 (file)
+
+292           BUILD_LIST               0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (stack)
+
+293           LOAD_FAST_LOAD_FAST     32 (indent_level, self)
+              STORE_ATTR               2 (_indent_level)
+
+294           LOAD_FAST_LOAD_FAST     48 (indent, self)
+              STORE_ATTR               3 (indent)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object begin_element at 0x00000280E0DFDA50, file "plistlib.py", line 296>:
+296           RESUME                   0
+
+297           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stack)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                1 (element)
+              CALL                     1
+              POP_TOP
+
+298           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (writeln + NULL|self)
+              LOAD_CONST               1 ('<%s>')
+              LOAD_FAST                1 (element)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+299           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                6 (_indent_level)
+              LOAD_CONST               2 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               3 (_indent_level)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object end_element at 0x00000280E0D61AC0, file "plistlib.py", line 301>:
+301           RESUME                   0
+
+302           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_indent_level)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+303   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (stack)
+              LOAD_ATTR                5 (pop + NULL|self)
+              CALL                     0
+              LOAD_FAST                1 (element)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+304   L2:     LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (_indent_level)
+              LOAD_CONST               2 (1)
+              BINARY_OP               23 (-=)
+              SWAP                     2
+              STORE_ATTR               0 (_indent_level)
+
+305           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (writeln + NULL|self)
+              LOAD_CONST               3 ('</%s>')
+              LOAD_FAST                1 (element)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object simple_element at 0x00000280E0DBBB40, file "plistlib.py", line 307>:
+307           RESUME                   0
+
+308           LOAD_FAST                2 (value)
+              POP_JUMP_IF_NONE        42 (to L1)
+
+309           LOAD_GLOBAL              1 (_escape + NULL)
+              LOAD_FAST                2 (value)
+              CALL                     1
+              STORE_FAST               2 (value)
+
+310           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (writeln + NULL|self)
+              LOAD_CONST               1 ('<')
+              LOAD_FAST                1 (element)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('>')
+              LOAD_FAST                2 (value)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('</')
+              LOAD_FAST                1 (element)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('>')
+              BUILD_STRING             7
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+313   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (writeln + NULL|self)
+              LOAD_CONST               4 ('<%s/>')
+              LOAD_FAST                1 (element)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object writeln at 0x00000280E0E50630, file "plistlib.py", line 315>:
+315           RESUME                   0
+
+316           LOAD_FAST                1 (line)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      115 (to L2)
+
+320           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (line)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+321           LOAD_FAST                1 (line)
+              LOAD_ATTR                5 (encode + NULL|self)
+              LOAD_CONST               1 ('utf-8')
+              CALL                     1
+              STORE_FAST               1 (line)
+
+322   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (file)
+              LOAD_ATTR                9 (write + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (_indent_level)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (indent)
+              BINARY_OP                5 (*)
+              CALL                     1
+              POP_TOP
+
+323           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (file)
+              LOAD_ATTR                9 (write + NULL|self)
+              LOAD_FAST                1 (line)
+              CALL                     1
+              POP_TOP
+
+324   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (file)
+              LOAD_ATTR                9 (write + NULL|self)
+              LOAD_CONST               2 (b'\n')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _PlistWriter at 0x00000280E0E5D020, file "plistlib.py", line 327>:
+327           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_PlistWriter')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (327)
+              STORE_NAME               3 (__firstlineno__)
+
+329           NOP
+
+330           NOP
+
+328           LOAD_CONST              10 ((0, b'\t', 1, True, False, False))
+              LOAD_CONST               2 (<code object __init__ at 0x00000280E0DFDBB0, file "plistlib.py", line 328>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+339           LOAD_CONST               3 (<code object write at 0x00000280E0D739B0, file "plistlib.py", line 339>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (write)
+
+344           LOAD_CONST               4 (<code object write_value at 0x00000280E0C643E0, file "plistlib.py", line 344>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (write_value)
+
+379           LOAD_CONST               5 (<code object write_bytes at 0x00000280E0EADFB0, file "plistlib.py", line 379>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (write_bytes)
+
+392           LOAD_CONST               6 (<code object write_dict at 0x00000280E09C8520, file "plistlib.py", line 392>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (write_dict)
+
+412           LOAD_CONST               7 (<code object write_array at 0x00000280E0E00930, file "plistlib.py", line 412>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (write_array)
+              LOAD_CONST               8 (('_aware_datetime', '_skipkeys', '_sort_keys'))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST             9 (None)
+
+Disassembly of <code object __init__ at 0x00000280E0DFDBB0, file "plistlib.py", line 328>:
+328           RESUME                   0
+
+332           LOAD_FAST                4 (writeHeader)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       21 (to L1)
+
+333           LOAD_FAST                1 (file)
+              LOAD_ATTR                1 (write + NULL|self)
+              LOAD_GLOBAL              2 (PLISTHEADER)
+              CALL                     1
+              POP_TOP
+
+334   L1:     LOAD_GLOBAL              4 (_DumbXMLWriter)
+              LOAD_ATTR                7 (__init__ + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (self, file)
+              LOAD_FAST_LOAD_FAST     35 (indent_level, indent)
+              CALL                     4
+              POP_TOP
+
+335           LOAD_FAST_LOAD_FAST     80 (sort_keys, self)
+              STORE_ATTR               4 (_sort_keys)
+
+336           LOAD_FAST_LOAD_FAST     96 (skipkeys, self)
+              STORE_ATTR               5 (_skipkeys)
+
+337           LOAD_FAST_LOAD_FAST    112 (aware_datetime, self)
+              STORE_ATTR               6 (_aware_datetime)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object write at 0x00000280E0D739B0, file "plistlib.py", line 339>:
+339           RESUME                   0
+
+340           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (writeln + NULL|self)
+              LOAD_CONST               1 ('<plist version="1.0">')
+              CALL                     1
+              POP_TOP
+
+341           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (write_value + NULL|self)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              POP_TOP
+
+342           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (writeln + NULL|self)
+              LOAD_CONST               2 ('</plist>')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object write_value at 0x00000280E0C643E0, file "plistlib.py", line 344>:
+344            RESUME                   0
+
+345            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL              2 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       19 (to L1)
+
+346            LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (simple_element + NULL|self)
+               LOAD_CONST               1 ('string')
+               LOAD_FAST                1 (value)
+               CALL                     2
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+348    L1:     LOAD_FAST                1 (value)
+               LOAD_CONST               2 (True)
+               IS_OP                    0
+               POP_JUMP_IF_FALSE       18 (to L2)
+
+349            LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (simple_element + NULL|self)
+               LOAD_CONST               3 ('true')
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+351    L2:     LOAD_FAST                1 (value)
+               LOAD_CONST               4 (False)
+               IS_OP                    0
+               POP_JUMP_IF_FALSE       18 (to L3)
+
+352            LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (simple_element + NULL|self)
+               LOAD_CONST               5 ('false')
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+354    L3:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL              6 (int)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       49 (to L7)
+
+355            LOAD_CONST               6 (-9223372036854775808)
+               LOAD_FAST                1 (value)
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        6 (to L4)
+               LOAD_CONST               7 (18446744073709551616)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       25 (to L6)
+               JUMP_FORWARD             2 (to L5)
+       L4:     POP_TOP
+               JUMP_FORWARD            22 (to L6)
+
+356    L5:     LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (simple_element + NULL|self)
+               LOAD_CONST               8 ('integer')
+               LOAD_CONST               9 ('%d')
+               LOAD_FAST                1 (value)
+               BINARY_OP                6 (%)
+               CALL                     2
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+358    L6:     LOAD_GLOBAL              9 (OverflowError + NULL)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               RAISE_VARARGS            1
+
+360    L7:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL             10 (float)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       28 (to L8)
+
+361            LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (simple_element + NULL|self)
+               LOAD_CONST              10 ('real')
+               LOAD_GLOBAL             13 (repr + NULL)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               CALL                     2
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+363    L8:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL             14 (dict)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L9)
+
+364            LOAD_FAST                0 (self)
+               LOAD_ATTR               17 (write_dict + NULL|self)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+366    L9:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL             18 (bytes)
+               LOAD_GLOBAL             20 (bytearray)
+               BUILD_TUPLE              2
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L10)
+
+367            LOAD_FAST                0 (self)
+               LOAD_ATTR               23 (write_bytes + NULL|self)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+369   L10:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL             24 (datetime)
+               LOAD_ATTR               24 (datetime)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       38 (to L11)
+
+370            LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (simple_element + NULL|self)
+               LOAD_CONST              11 ('date')
+
+371            LOAD_GLOBAL             27 (_date_to_string + NULL)
+               LOAD_FAST_LOAD_FAST     16 (value, self)
+               LOAD_ATTR               28 (_aware_datetime)
+               CALL                     2
+
+370            CALL                     2
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+373   L11:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL             30 (tuple)
+               LOAD_GLOBAL             32 (list)
+               BUILD_TUPLE              2
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L12)
+
+374            LOAD_FAST                0 (self)
+               LOAD_ATTR               35 (write_array + NULL|self)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+377   L12:     LOAD_GLOBAL             37 (TypeError + NULL)
+               LOAD_CONST              12 ('unsupported type: %s')
+               LOAD_GLOBAL             39 (type + NULL)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+Disassembly of <code object write_bytes at 0x00000280E0EADFB0, file "plistlib.py", line 379>:
+379           RESUME                   0
+
+380           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (begin_element + NULL|self)
+              LOAD_CONST               1 ('data')
+              CALL                     1
+              POP_TOP
+
+381           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                2 (_indent_level)
+              LOAD_CONST               2 (1)
+              BINARY_OP               23 (-=)
+              SWAP                     2
+              STORE_ATTR               1 (_indent_level)
+
+382           LOAD_GLOBAL              5 (max + NULL)
+
+383           LOAD_CONST               3 (16)
+
+384           LOAD_CONST               4 (76)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (indent)
+              LOAD_ATTR               11 (replace + NULL|self)
+              LOAD_CONST               5 (b'\t')
+              LOAD_CONST               6 (b'        ')
+              CALL                     2
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_indent_level)
+              BINARY_OP                5 (*)
+              CALL                     1
+              BINARY_OP               10 (-)
+
+382           CALL                     2
+              STORE_FAST               2 (maxlinelength)
+
+386           LOAD_GLOBAL             13 (_encode_base64 + NULL)
+              LOAD_FAST_LOAD_FAST     18 (data, maxlinelength)
+              CALL                     2
+              LOAD_ATTR               15 (split + NULL|self)
+              LOAD_CONST               7 (b'\n')
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                29 (to L3)
+              STORE_FAST               3 (line)
+
+387           LOAD_FAST                3 (line)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           12 (to L1)
+
+388   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (writeln + NULL|self)
+              LOAD_FAST                3 (line)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           31 (to L1)
+
+386   L3:     END_FOR
+              POP_TOP
+
+389           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                2 (_indent_level)
+              LOAD_CONST               2 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               1 (_indent_level)
+
+390           LOAD_FAST                0 (self)
+              LOAD_ATTR               19 (end_element + NULL|self)
+              LOAD_CONST               1 ('data')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object write_dict at 0x00000280E09C8520, file "plistlib.py", line 392>:
+392           RESUME                   0
+
+393           LOAD_FAST                1 (d)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      191 (to L7)
+
+394           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (begin_element + NULL|self)
+              LOAD_CONST               1 ('dict')
+              CALL                     1
+              POP_TOP
+
+395           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_sort_keys)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       26 (to L1)
+
+396           LOAD_GLOBAL              5 (sorted + NULL)
+              LOAD_FAST                1 (d)
+              LOAD_ATTR                7 (items + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               2 (items)
+              JUMP_FORWARD            16 (to L2)
+
+398   L1:     LOAD_FAST                1 (d)
+              LOAD_ATTR                7 (items + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (items)
+
+400   L2:     LOAD_FAST                2 (items)
+              GET_ITER
+      L3:     FOR_ITER                91 (to L6)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (key, value)
+
+401           LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST                3 (key)
+              LOAD_GLOBAL             10 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        30 (to L5)
+
+402           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (_skipkeys)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L4)
+
+403           JUMP_BACKWARD           45 (to L3)
+
+404   L4:     LOAD_GLOBAL             15 (TypeError + NULL)
+              LOAD_CONST               2 ('keys must be strings')
+              CALL                     1
+              RAISE_VARARGS            1
+
+405   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (simple_element + NULL|self)
+              LOAD_CONST               3 ('key')
+              LOAD_FAST                3 (key)
+              CALL                     2
+              POP_TOP
+
+406           LOAD_FAST                0 (self)
+              LOAD_ATTR               19 (write_value + NULL|self)
+              LOAD_FAST                4 (value)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           93 (to L3)
+
+400   L6:     END_FOR
+              POP_TOP
+
+407           LOAD_FAST                0 (self)
+              LOAD_ATTR               21 (end_element + NULL|self)
+              LOAD_CONST               1 ('dict')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+410   L7:     LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (simple_element + NULL|self)
+              LOAD_CONST               1 ('dict')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object write_array at 0x00000280E0E00930, file "plistlib.py", line 412>:
+412           RESUME                   0
+
+413           LOAD_FAST                1 (array)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       61 (to L3)
+
+414           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (begin_element + NULL|self)
+              LOAD_CONST               1 ('array')
+              CALL                     1
+              POP_TOP
+
+415           LOAD_FAST                1 (array)
+              GET_ITER
+      L1:     FOR_ITER                20 (to L2)
+              STORE_FAST               2 (value)
+
+416           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (write_value + NULL|self)
+              LOAD_FAST                2 (value)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           22 (to L1)
+
+415   L2:     END_FOR
+              POP_TOP
+
+417           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (end_element + NULL|self)
+              LOAD_CONST               1 ('array')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+420   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (simple_element + NULL|self)
+              LOAD_CONST               1 ('array')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _is_fmt_xml at 0x00000280E0C05180, file "plistlib.py", line 423>:
+423           RESUME                   0
+
+424           LOAD_CONST               1 ((b'<?xml', b'<plist'))
+              STORE_FAST               1 (prefixes)
+
+426           LOAD_FAST                1 (prefixes)
+              GET_ITER
+      L1:     FOR_ITER                27 (to L3)
+              STORE_FAST               2 (pfx)
+
+427           LOAD_FAST                0 (header)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_FAST                2 (pfx)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           27 (to L1)
+
+428   L2:     POP_TOP
+              RETURN_CONST             2 (True)
+
+426   L3:     END_FOR
+              POP_TOP
+
+434           LOAD_GLOBAL              2 (codecs)
+              LOAD_ATTR                4 (BOM_UTF8)
+              LOAD_CONST               3 ('utf-8')
+              BUILD_TUPLE              2
+
+435           LOAD_GLOBAL              2 (codecs)
+              LOAD_ATTR                6 (BOM_UTF16_BE)
+              LOAD_CONST               4 ('utf-16-be')
+              BUILD_TUPLE              2
+
+436           LOAD_GLOBAL              2 (codecs)
+              LOAD_ATTR                8 (BOM_UTF16_LE)
+              LOAD_CONST               5 ('utf-16-le')
+              BUILD_TUPLE              2
+
+433           BUILD_TUPLE              3
+              GET_ITER
+      L4:     FOR_ITER                93 (to L9)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (bom, encoding)
+
+441           LOAD_FAST                0 (header)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_FAST                3 (bom)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L5)
+
+442           JUMP_BACKWARD           29 (to L4)
+
+444   L5:     LOAD_FAST                1 (prefixes)
+              GET_ITER
+      L6:     FOR_ITER                58 (to L8)
+              STORE_FAST               5 (start)
+
+445           LOAD_FAST_LOAD_FAST     53 (bom, start)
+              LOAD_ATTR               11 (decode + NULL|self)
+              LOAD_CONST               6 ('ascii')
+              CALL                     1
+              LOAD_ATTR               13 (encode + NULL|self)
+              LOAD_FAST                4 (encoding)
+              CALL                     1
+              BINARY_OP                0 (+)
+              STORE_FAST               6 (prefix)
+
+446           LOAD_FAST                0 (header)
+              LOAD_CONST               0 (None)
+              LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST                6 (prefix)
+              CALL                     1
+              BINARY_SLICE
+              LOAD_FAST                6 (prefix)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L7)
+              JUMP_BACKWARD           57 (to L6)
+
+447   L7:     POP_TOP
+              POP_TOP
+              RETURN_CONST             2 (True)
+
+444   L8:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           95 (to L4)
+
+433   L9:     END_FOR
+              POP_TOP
+
+449           RETURN_CONST             7 (False)
+
+Disassembly of <code object InvalidFileException at 0x00000280E0E54F30, file "plistlib.py", line 456>:
+456           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('InvalidFileException')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (456)
+              STORE_NAME               3 (__firstlineno__)
+
+457           LOAD_CONST               5 (('Invalid file',))
+              LOAD_CONST               2 (<code object __init__ at 0x00000280E0E0B430, file "plistlib.py", line 457>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x00000280E0E0B430, file "plistlib.py", line 457>:
+457           RESUME                   0
+
+458           LOAD_GLOBAL              0 (ValueError)
+              LOAD_ATTR                3 (__init__ + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (self, message)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _BinaryPlistParser at 0x00000280E0E5D130, file "plistlib.py", line 464>:
+464           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_BinaryPlistParser')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (464)
+              STORE_NAME               3 (__firstlineno__)
+
+465           LOAD_CONST               2 ('\nRead or write a binary plist file, following the description of the binary\nformat.  Raise InvalidFileException in case of error, otherwise return the\nroot object.\n\nsee also: http://opensource.apple.com/source/CF/CF-744.18/CFBinaryPList.c\n')
+              STORE_NAME               4 (__doc__)
+
+472           LOAD_CONST              11 ((False,))
+              LOAD_CONST               3 (<code object __init__ at 0x00000280E0E55020, file "plistlib.py", line 472>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+476           LOAD_CONST               4 (<code object parse at 0x00000280E042CEB0, file "plistlib.py", line 476>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (parse)
+
+501           LOAD_CONST               5 (<code object _get_size at 0x00000280E0D6E700, file "plistlib.py", line 501>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (_get_size)
+
+511           LOAD_CONST               6 (<code object _read_ints at 0x00000280E0E50230, file "plistlib.py", line 511>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_read_ints)
+
+521           LOAD_CONST               7 (<code object _read_refs at 0x00000280E0E0B730, file "plistlib.py", line 521>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (_read_refs)
+
+524           LOAD_CONST               8 (<code object _read_object at 0x00000280E0C25A20, file "plistlib.py", line 524>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (_read_object)
+              LOAD_CONST               9 (('_aware_datime', '_dict_type', '_fp', '_object_offsets', '_objects', '_ref_size'))
+              STORE_NAME              11 (__static_attributes__)
+              RETURN_CONST            10 (None)
+
+Disassembly of <code object __init__ at 0x00000280E0E55020, file "plistlib.py", line 472>:
+472           RESUME                   0
+
+473           LOAD_FAST_LOAD_FAST     16 (dict_type, self)
+              STORE_ATTR               0 (_dict_type)
+
+474           LOAD_FAST_LOAD_FAST     32 (aware_datetime, self)
+              STORE_ATTR               1 (_aware_datime)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object parse at 0x00000280E042CEB0, file "plistlib.py", line 476>:
+ 476           RESUME                   0
+
+ 477           NOP
+
+ 483   L1:     LOAD_FAST_LOAD_FAST     16 (fp, self)
+               STORE_ATTR               0 (_fp)
+
+ 484           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_fp)
+               LOAD_ATTR                3 (seek + NULL|self)
+               LOAD_CONST               1 (-32)
+               LOAD_GLOBAL              4 (os)
+               LOAD_ATTR                6 (SEEK_END)
+               CALL                     2
+               POP_TOP
+
+ 485           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_fp)
+               LOAD_ATTR                9 (read + NULL|self)
+               LOAD_CONST               2 (32)
+               CALL                     1
+               STORE_FAST               2 (trailer)
+
+ 486           LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                2 (trailer)
+               CALL                     1
+               LOAD_CONST               2 (32)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       10 (to L2)
+
+ 487           LOAD_GLOBAL             13 (InvalidFileException + NULL)
+               CALL                     0
+               RAISE_VARARGS            1
+
+ 491   L2:     LOAD_GLOBAL             14 (struct)
+               LOAD_ATTR               16 (unpack)
+               PUSH_NULL
+               LOAD_CONST               3 ('>6xBBQQQ')
+               LOAD_FAST                2 (trailer)
+               CALL                     2
+
+ 488           UNPACK_SEQUENCE          5
+
+ 489           STORE_FAST_LOAD_FAST    48 (offset_size, self)
+               STORE_ATTR               9 (_ref_size)
+               STORE_FAST_STORE_FAST   69 (num_objects, top_object)
+
+ 490           STORE_FAST               6 (offset_table_offset)
+
+ 492           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_fp)
+               LOAD_ATTR                3 (seek + NULL|self)
+               LOAD_FAST                6 (offset_table_offset)
+               CALL                     1
+               POP_TOP
+
+ 493           LOAD_FAST                0 (self)
+               LOAD_ATTR               21 (_read_ints + NULL|self)
+               LOAD_FAST_LOAD_FAST     67 (num_objects, offset_size)
+               CALL                     2
+               LOAD_FAST                0 (self)
+               STORE_ATTR              11 (_object_offsets)
+
+ 494           LOAD_GLOBAL             24 (_undefined)
+               BUILD_LIST               1
+               LOAD_FAST                4 (num_objects)
+               BINARY_OP                5 (*)
+               LOAD_FAST                0 (self)
+               STORE_ATTR              13 (_objects)
+
+ 495           LOAD_FAST                0 (self)
+               LOAD_ATTR               29 (_read_object + NULL|self)
+               LOAD_FAST                5 (top_object)
+               CALL                     1
+       L3:     RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 497           LOAD_GLOBAL             30 (OSError)
+               LOAD_GLOBAL             32 (IndexError)
+               LOAD_GLOBAL             14 (struct)
+               LOAD_ATTR               34 (error)
+               LOAD_GLOBAL             36 (OverflowError)
+
+ 498           LOAD_GLOBAL             38 (ValueError)
+
+ 497           BUILD_TUPLE              5
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       11 (to L5)
+               POP_TOP
+
+ 499           LOAD_GLOBAL             13 (InvalidFileException + NULL)
+               CALL                     0
+               RAISE_VARARGS            1
+
+ 497   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L4 [0]
+  L4 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _get_size at 0x00000280E0D6E700, file "plistlib.py", line 501>:
+501           RESUME                   0
+
+503           LOAD_FAST                1 (tokenL)
+              LOAD_CONST               1 (15)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      100 (to L1)
+
+504           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_fp)
+              LOAD_ATTR                3 (read + NULL|self)
+              LOAD_CONST               2 (1)
+              CALL                     1
+              LOAD_CONST               3 (0)
+              BINARY_SUBSCR
+              LOAD_CONST               4 (3)
+              BINARY_OP                1 (&)
+              STORE_FAST               2 (m)
+
+505           LOAD_CONST               2 (1)
+              LOAD_FAST                2 (m)
+              BINARY_OP                3 (<<)
+              STORE_FAST               3 (s)
+
+506           LOAD_CONST               5 ('>')
+              LOAD_GLOBAL              4 (_BINARY_FORMAT)
+              LOAD_FAST                3 (s)
+              BINARY_SUBSCR
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (f)
+
+507           LOAD_GLOBAL              6 (struct)
+              LOAD_ATTR                8 (unpack)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     64 (f, self)
+              LOAD_ATTR                0 (_fp)
+              LOAD_ATTR                3 (read + NULL|self)
+              LOAD_FAST                3 (s)
+              CALL                     1
+              CALL                     2
+              LOAD_CONST               3 (0)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+509   L1:     LOAD_FAST                1 (tokenL)
+              RETURN_VALUE
+
+Disassembly of <code object _read_ints at 0x00000280E0E50230, file "plistlib.py", line 511>:
+  --           MAKE_CELL                2 (size)
+               MAKE_CELL                3 (data)
+
+ 511           RESUME                   0
+
+ 512           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_fp)
+               LOAD_ATTR                3 (read + NULL|self)
+               LOAD_DEREF               2 (size)
+               LOAD_FAST                1 (n)
+               BINARY_OP                5 (*)
+               CALL                     1
+               STORE_DEREF              3 (data)
+
+ 513           LOAD_DEREF               2 (size)
+               LOAD_GLOBAL              4 (_BINARY_FORMAT)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       35 (to L1)
+
+ 514           LOAD_GLOBAL              6 (struct)
+               LOAD_ATTR                8 (unpack)
+               PUSH_NULL
+               LOAD_CONST               1 ('>')
+               LOAD_FAST                1 (n)
+               FORMAT_SIMPLE
+               LOAD_GLOBAL              4 (_BINARY_FORMAT)
+               LOAD_DEREF               2 (size)
+               BINARY_SUBSCR
+               FORMAT_SIMPLE
+               BUILD_STRING             3
+               LOAD_DEREF               3 (data)
+               CALL                     2
+               RETURN_VALUE
+
+ 516   L1:     LOAD_DEREF               2 (size)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L2)
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_DEREF               3 (data)
+               CALL                     1
+               LOAD_DEREF               2 (size)
+               LOAD_FAST                1 (n)
+               BINARY_OP                5 (*)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       10 (to L3)
+
+ 517   L2:     LOAD_GLOBAL             13 (InvalidFileException + NULL)
+               CALL                     0
+               RAISE_VARARGS            1
+
+ 518   L3:     LOAD_GLOBAL             15 (tuple + NULL)
+               LOAD_FAST                3 (data)
+               LOAD_FAST                2 (size)
+               BUILD_TUPLE              2
+               LOAD_CONST               2 (<code object <genexpr> at 0x00000280E0DAB800, file "plistlib.py", line 518>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 519           LOAD_GLOBAL             17 (range + NULL)
+               LOAD_CONST               3 (0)
+               LOAD_DEREF               2 (size)
+               LOAD_FAST                1 (n)
+               BINARY_OP                5 (*)
+               LOAD_DEREF               2 (size)
+               CALL                     3
+               GET_ITER
+
+ 518           CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000280E0DAB800, file "plistlib.py", line 518>:
+  --           COPY_FREE_VARS           2
+
+ 518           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 519           GET_ITER
+       L2:     FOR_ITER                32 (to L3)
+               STORE_FAST               1 (i)
+
+ 518           LOAD_GLOBAL              0 (int)
+               LOAD_ATTR                3 (from_bytes + NULL|self)
+               LOAD_DEREF               2 (data)
+               LOAD_FAST_LOAD_FAST     17 (i, i)
+               LOAD_DEREF               3 (size)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LOAD_CONST               0 ('big')
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           34 (to L2)
+
+ 519   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _read_refs at 0x00000280E0E0B730, file "plistlib.py", line 521>:
+521           RESUME                   0
+
+522           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_read_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST     16 (n, self)
+              LOAD_ATTR                2 (_ref_size)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _read_object at 0x00000280E0C25A20, file "plistlib.py", line 524>:
+ 524            RESUME                   0
+
+ 530            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_objects)
+                LOAD_FAST                1 (ref)
+                BINARY_SUBSCR
+                STORE_FAST               2 (result)
+
+ 531            LOAD_FAST                2 (result)
+                LOAD_GLOBAL              2 (_undefined)
+                IS_OP                    1
+                POP_JUMP_IF_FALSE        2 (to L1)
+
+ 532            LOAD_FAST                2 (result)
+                RETURN_VALUE
+
+ 534    L1:     LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_object_offsets)
+                LOAD_FAST                1 (ref)
+                BINARY_SUBSCR
+                STORE_FAST               3 (offset)
+
+ 535            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_fp)
+                LOAD_ATTR                9 (seek + NULL|self)
+                LOAD_FAST                3 (offset)
+                CALL                     1
+                POP_TOP
+
+ 536            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_fp)
+                LOAD_ATTR               11 (read + NULL|self)
+                LOAD_CONST               1 (1)
+                CALL                     1
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                STORE_FAST               4 (token)
+
+ 537            LOAD_FAST                4 (token)
+                LOAD_CONST               3 (240)
+                BINARY_OP                1 (&)
+                LOAD_FAST                4 (token)
+                LOAD_CONST               4 (15)
+                BINARY_OP                1 (&)
+                STORE_FAST_STORE_FAST  101 (tokenL, tokenH)
+
+ 539            LOAD_FAST                4 (token)
+                LOAD_CONST               2 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L2)
+
+ 540            LOAD_CONST               5 (None)
+                STORE_FAST               2 (result)
+                EXTENDED_ARG             3
+                JUMP_FORWARD           954 (to L27)
+
+ 542    L2:     LOAD_FAST                4 (token)
+                LOAD_CONST               6 (8)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L3)
+
+ 543            LOAD_CONST               7 (False)
+                STORE_FAST               2 (result)
+                EXTENDED_ARG             3
+                JUMP_FORWARD           944 (to L27)
+
+ 545    L3:     LOAD_FAST                4 (token)
+                LOAD_CONST               8 (9)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L4)
+
+ 546            LOAD_CONST               9 (True)
+                STORE_FAST               2 (result)
+                EXTENDED_ARG             3
+                JUMP_FORWARD           934 (to L27)
+
+ 551    L4:     LOAD_FAST                4 (token)
+                LOAD_CONST               4 (15)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        4 (to L5)
+
+ 552            LOAD_CONST              10 (b'')
+                STORE_FAST               2 (result)
+                EXTENDED_ARG             3
+                JUMP_FORWARD           924 (to L27)
+
+ 554    L5:     LOAD_FAST                5 (tokenH)
+                LOAD_CONST              11 (16)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       54 (to L6)
+
+ 555            LOAD_GLOBAL             12 (int)
+                LOAD_ATTR               15 (from_bytes + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_fp)
+                LOAD_ATTR               11 (read + NULL|self)
+                LOAD_CONST               1 (1)
+                LOAD_FAST                6 (tokenL)
+                BINARY_OP                3 (<<)
+                CALL                     1
+
+ 556            LOAD_CONST              12 ('big')
+                LOAD_FAST                6 (tokenL)
+                LOAD_CONST              13 (3)
+                COMPARE_OP             172 (>=)
+
+ 555            LOAD_CONST              14 (('signed',))
+                CALL_KW                  3
+                STORE_FAST               2 (result)
+                EXTENDED_ARG             3
+                JUMP_FORWARD           864 (to L27)
+
+ 558    L6:     LOAD_FAST                4 (token)
+                LOAD_CONST              15 (34)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       53 (to L7)
+
+ 559            LOAD_GLOBAL             16 (struct)
+                LOAD_ATTR               18 (unpack)
+                PUSH_NULL
+                LOAD_CONST              16 ('>f')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_fp)
+                LOAD_ATTR               11 (read + NULL|self)
+                LOAD_CONST              17 (4)
+                CALL                     1
+                CALL                     2
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                STORE_FAST               2 (result)
+                EXTENDED_ARG             3
+                JUMP_FORWARD           805 (to L27)
+
+ 561    L7:     LOAD_FAST                4 (token)
+                LOAD_CONST              18 (35)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       53 (to L8)
+
+ 562            LOAD_GLOBAL             16 (struct)
+                LOAD_ATTR               18 (unpack)
+                PUSH_NULL
+                LOAD_CONST              19 ('>d')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_fp)
+                LOAD_ATTR               11 (read + NULL|self)
+                LOAD_CONST               6 (8)
+                CALL                     1
+                CALL                     2
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                STORE_FAST               2 (result)
+                EXTENDED_ARG             2
+                JUMP_FORWARD           746 (to L27)
+
+ 564    L8:     LOAD_FAST                4 (token)
+                LOAD_CONST              20 (51)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      155 (to L11)
+
+ 565            LOAD_GLOBAL             16 (struct)
+                LOAD_ATTR               18 (unpack)
+                PUSH_NULL
+                LOAD_CONST              19 ('>d')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_fp)
+                LOAD_ATTR               11 (read + NULL|self)
+                LOAD_CONST               6 (8)
+                CALL                     1
+                CALL                     2
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                STORE_FAST               7 (f)
+
+ 568            LOAD_FAST                0 (self)
+                LOAD_ATTR               20 (_aware_datime)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       38 (to L9)
+
+ 569            LOAD_GLOBAL             22 (datetime)
+                LOAD_ATTR               22 (datetime)
+                PUSH_NULL
+                LOAD_CONST              21 (2001)
+                LOAD_CONST               1 (1)
+                LOAD_CONST               1 (1)
+                LOAD_GLOBAL             22 (datetime)
+                LOAD_ATTR               24 (UTC)
+                LOAD_CONST              22 (('tzinfo',))
+                CALL_KW                  4
+                STORE_FAST               8 (epoch)
+                JUMP_FORWARD            24 (to L10)
+
+ 571    L9:     LOAD_GLOBAL             22 (datetime)
+                LOAD_ATTR               22 (datetime)
+                PUSH_NULL
+                LOAD_CONST              21 (2001)
+                LOAD_CONST               1 (1)
+                LOAD_CONST               1 (1)
+                CALL                     3
+                STORE_FAST               8 (epoch)
+
+ 572   L10:     LOAD_FAST                8 (epoch)
+                LOAD_GLOBAL             22 (datetime)
+                LOAD_ATTR               26 (timedelta)
+                PUSH_NULL
+                LOAD_FAST                7 (f)
+                LOAD_CONST              23 (('seconds',))
+                CALL_KW                  1
+                BINARY_OP                0 (+)
+                STORE_FAST               2 (result)
+                EXTENDED_ARG             2
+                JUMP_FORWARD           585 (to L27)
+
+ 574   L11:     LOAD_FAST                5 (tokenH)
+                LOAD_CONST              24 (64)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       71 (to L13)
+
+ 575            LOAD_FAST                0 (self)
+                LOAD_ATTR               29 (_get_size + NULL|self)
+                LOAD_FAST                6 (tokenL)
+                CALL                     1
+                STORE_FAST               9 (s)
+
+ 576            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_fp)
+                LOAD_ATTR               11 (read + NULL|self)
+                LOAD_FAST                9 (s)
+                CALL                     1
+                STORE_FAST               2 (result)
+
+ 577            LOAD_GLOBAL             31 (len + NULL)
+                LOAD_FAST                2 (result)
+                CALL                     1
+                LOAD_FAST                9 (s)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       10 (to L12)
+
+ 578            LOAD_GLOBAL             33 (InvalidFileException + NULL)
+                CALL                     0
+                RAISE_VARARGS            1
+
+ 577   L12:     EXTENDED_ARG             1
+                JUMP_FORWARD           508 (to L27)
+
+ 580   L13:     LOAD_FAST                5 (tokenH)
+                LOAD_CONST              25 (80)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       88 (to L15)
+
+ 581            LOAD_FAST                0 (self)
+                LOAD_ATTR               29 (_get_size + NULL|self)
+                LOAD_FAST                6 (tokenL)
+                CALL                     1
+                STORE_FAST               9 (s)
+
+ 582            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_fp)
+                LOAD_ATTR               11 (read + NULL|self)
+                LOAD_FAST                9 (s)
+                CALL                     1
+                STORE_FAST              10 (data)
+
+ 583            LOAD_GLOBAL             31 (len + NULL)
+                LOAD_FAST               10 (data)
+                CALL                     1
+                LOAD_FAST                9 (s)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       10 (to L14)
+
+ 584            LOAD_GLOBAL             33 (InvalidFileException + NULL)
+                CALL                     0
+                RAISE_VARARGS            1
+
+ 585   L14:     LOAD_FAST               10 (data)
+                LOAD_ATTR               35 (decode + NULL|self)
+                LOAD_CONST              26 ('ascii')
+                CALL                     1
+                STORE_FAST               2 (result)
+                EXTENDED_ARG             1
+                JUMP_FORWARD           414 (to L27)
+
+ 587   L15:     LOAD_FAST                5 (tokenH)
+                LOAD_CONST              27 (96)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       91 (to L17)
+
+ 588            LOAD_FAST                0 (self)
+                LOAD_ATTR               29 (_get_size + NULL|self)
+                LOAD_FAST                6 (tokenL)
+                CALL                     1
+                LOAD_CONST              28 (2)
+                BINARY_OP                5 (*)
+                STORE_FAST               9 (s)
+
+ 589            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_fp)
+                LOAD_ATTR               11 (read + NULL|self)
+                LOAD_FAST                9 (s)
+                CALL                     1
+                STORE_FAST              10 (data)
+
+ 590            LOAD_GLOBAL             31 (len + NULL)
+                LOAD_FAST               10 (data)
+                CALL                     1
+                LOAD_FAST                9 (s)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       10 (to L16)
+
+ 591            LOAD_GLOBAL             33 (InvalidFileException + NULL)
+                CALL                     0
+                RAISE_VARARGS            1
+
+ 592   L16:     LOAD_FAST               10 (data)
+                LOAD_ATTR               35 (decode + NULL|self)
+                LOAD_CONST              29 ('utf-16be')
+                CALL                     1
+                STORE_FAST               2 (result)
+                EXTENDED_ARG             1
+                JUMP_FORWARD           317 (to L27)
+
+ 594   L17:     LOAD_FAST                5 (tokenH)
+                LOAD_CONST              30 (128)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       60 (to L18)
+
+ 596            LOAD_GLOBAL             37 (UID + NULL)
+                LOAD_GLOBAL             12 (int)
+                LOAD_ATTR               15 (from_bytes + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_fp)
+                LOAD_ATTR               11 (read + NULL|self)
+                LOAD_CONST               1 (1)
+                LOAD_FAST                6 (tokenL)
+                BINARY_OP                0 (+)
+                CALL                     1
+                LOAD_CONST              12 ('big')
+                CALL                     2
+                CALL                     1
+                STORE_FAST               2 (result)
+                JUMP_FORWARD           251 (to L27)
+
+ 598   L18:     LOAD_FAST                5 (tokenH)
+                LOAD_CONST              31 (160)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       92 (to L21)
+
+ 599            LOAD_FAST                0 (self)
+                LOAD_ATTR               29 (_get_size + NULL|self)
+                LOAD_FAST                6 (tokenL)
+                CALL                     1
+                STORE_FAST               9 (s)
+
+ 600            LOAD_FAST                0 (self)
+                LOAD_ATTR               39 (_read_refs + NULL|self)
+                LOAD_FAST                9 (s)
+                CALL                     1
+                STORE_FAST              11 (obj_refs)
+
+ 601            BUILD_LIST               0
+                STORE_FAST               2 (result)
+
+ 602            LOAD_FAST_LOAD_FAST     32 (result, self)
+                LOAD_ATTR                0 (_objects)
+                LOAD_FAST                1 (ref)
+                STORE_SUBSCR
+
+ 603            LOAD_FAST               11 (obj_refs)
+                GET_ITER
+       L19:     FOR_ITER                35 (to L20)
+                STORE_FAST              12 (x)
+
+ 604            LOAD_FAST                2 (result)
+                LOAD_ATTR               41 (append + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               43 (_read_object + NULL|self)
+                LOAD_FAST               12 (x)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           37 (to L19)
+
+ 603   L20:     END_FOR
+                POP_TOP
+                JUMP_FORWARD           153 (to L27)
+
+ 612   L21:     LOAD_FAST                5 (tokenH)
+                LOAD_CONST              32 (208)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      137 (to L26)
+
+ 613            LOAD_FAST                0 (self)
+                LOAD_ATTR               29 (_get_size + NULL|self)
+                LOAD_FAST                6 (tokenL)
+                CALL                     1
+                STORE_FAST               9 (s)
+
+ 614            LOAD_FAST                0 (self)
+                LOAD_ATTR               39 (_read_refs + NULL|self)
+                LOAD_FAST                9 (s)
+                CALL                     1
+                STORE_FAST              13 (key_refs)
+
+ 615            LOAD_FAST                0 (self)
+                LOAD_ATTR               39 (_read_refs + NULL|self)
+                LOAD_FAST                9 (s)
+                CALL                     1
+                STORE_FAST              11 (obj_refs)
+
+ 616            LOAD_FAST                0 (self)
+                LOAD_ATTR               45 (_dict_type + NULL|self)
+                CALL                     0
+                STORE_FAST               2 (result)
+
+ 617            LOAD_FAST_LOAD_FAST     32 (result, self)
+                LOAD_ATTR                0 (_objects)
+                LOAD_FAST                1 (ref)
+                STORE_SUBSCR
+
+ 618            NOP
+
+ 619   L22:     LOAD_GLOBAL             47 (zip + NULL)
+                LOAD_FAST_LOAD_FAST    219 (key_refs, obj_refs)
+                CALL                     2
+                GET_ITER
+       L23:     FOR_ITER                39 (to L24)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  239 (k, o)
+
+ 620            LOAD_FAST                0 (self)
+                LOAD_ATTR               43 (_read_object + NULL|self)
+                LOAD_FAST               15 (o)
+                CALL                     1
+                LOAD_FAST_LOAD_FAST     32 (result, self)
+                LOAD_ATTR               43 (_read_object + NULL|self)
+                LOAD_FAST               14 (k)
+                CALL                     1
+                STORE_SUBSCR
+                JUMP_BACKWARD           41 (to L23)
+
+ 619   L24:     END_FOR
+                POP_TOP
+       L25:     JUMP_FORWARD            10 (to L27)
+
+ 624   L26:     LOAD_GLOBAL             33 (InvalidFileException + NULL)
+                CALL                     0
+                RAISE_VARARGS            1
+
+ 626   L27:     LOAD_FAST_LOAD_FAST     32 (result, self)
+                LOAD_ATTR                0 (_objects)
+                LOAD_FAST                1 (ref)
+                STORE_SUBSCR
+
+ 627            LOAD_FAST                2 (result)
+                RETURN_VALUE
+
+  --   L28:     PUSH_EXC_INFO
+
+ 621            LOAD_GLOBAL             48 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       11 (to L29)
+                POP_TOP
+
+ 622            LOAD_GLOBAL             33 (InvalidFileException + NULL)
+                CALL                     0
+                RAISE_VARARGS            1
+
+ 621   L29:     RERAISE                  0
+
+  --   L30:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L22 to L25 -> L28 [0]
+  L28 to L30 -> L30 [1] lasti
+
+Disassembly of <code object _count_to_size at 0x00000280E0E0B830, file "plistlib.py", line 629>:
+629           RESUME                   0
+
+630           LOAD_FAST                0 (count)
+              LOAD_CONST               1 (256)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+631           RETURN_CONST             2 (1)
+
+633   L1:     LOAD_FAST                0 (count)
+              LOAD_CONST               3 (65536)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+634           RETURN_CONST             4 (2)
+
+636   L2:     LOAD_FAST                0 (count)
+              LOAD_CONST               5 (4294967296)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        1 (to L3)
+
+637           RETURN_CONST             6 (4)
+
+640   L3:     RETURN_CONST             7 (8)
+
+Disassembly of <code object _BinaryPlistWriter at 0x00000280E0E5D240, file "plistlib.py", line 644>:
+644           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_BinaryPlistWriter')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (644)
+              STORE_NAME               3 (__firstlineno__)
+
+645           LOAD_CONST              10 ((False,))
+              LOAD_CONST               2 (<code object __init__ at 0x00000280E0E0B930, file "plistlib.py", line 645>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+651           LOAD_CONST               3 (<code object write at 0x00000280E0BBEF80, file "plistlib.py", line 651>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (write)
+
+696           LOAD_CONST               4 (<code object _flatten at 0x00000280E0E9ACD0, file "plistlib.py", line 696>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_flatten)
+
+738           LOAD_CONST               5 (<code object _getrefnum at 0x00000280E0DFDE70, file "plistlib.py", line 738>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (_getrefnum)
+
+744           LOAD_CONST               6 (<code object _write_size at 0x00000280E0C0D430, file "plistlib.py", line 744>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_write_size)
+
+760           LOAD_CONST               7 (<code object _write_object at 0x00000280E0E9C640, file "plistlib.py", line 760>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (_write_object)
+              LOAD_CONST               8 (('_aware_datetime', '_fp', '_object_offsets', '_objidtable', '_objlist', '_objtable', '_ref_format', '_ref_size', '_skipkeys', '_sort_keys'))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST             9 (None)
+
+Disassembly of <code object __init__ at 0x00000280E0E0B930, file "plistlib.py", line 645>:
+645           RESUME                   0
+
+646           LOAD_FAST_LOAD_FAST     16 (fp, self)
+              STORE_ATTR               0 (_fp)
+
+647           LOAD_FAST_LOAD_FAST     32 (sort_keys, self)
+              STORE_ATTR               1 (_sort_keys)
+
+648           LOAD_FAST_LOAD_FAST     48 (skipkeys, self)
+              STORE_ATTR               2 (_skipkeys)
+
+649           LOAD_FAST_LOAD_FAST     64 (aware_datetime, self)
+              STORE_ATTR               3 (_aware_datetime)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object write at 0x00000280E0BBEF80, file "plistlib.py", line 651>:
+651           RESUME                   0
+
+654           BUILD_LIST               0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (_objlist)
+
+660           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (_objtable)
+
+661           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (_objidtable)
+
+664           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_flatten + NULL|self)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              POP_TOP
+
+668           LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_objlist)
+              CALL                     1
+              STORE_FAST               2 (num_objects)
+
+669           LOAD_CONST               1 (0)
+              BUILD_LIST               1
+              LOAD_FAST                2 (num_objects)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (_object_offsets)
+
+670           LOAD_GLOBAL             13 (_count_to_size + NULL)
+              LOAD_FAST                2 (num_objects)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (_ref_size)
+
+672           LOAD_GLOBAL             16 (_BINARY_FORMAT)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (_ref_size)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (self)
+              STORE_ATTR               9 (_ref_format)
+
+675           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (_fp)
+              LOAD_ATTR               23 (write + NULL|self)
+              LOAD_CONST               2 (b'bplist00')
+              CALL                     1
+              POP_TOP
+
+678           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_objlist)
+              GET_ITER
+      L1:     FOR_ITER                20 (to L2)
+              STORE_FAST               3 (obj)
+
+679           LOAD_FAST                0 (self)
+              LOAD_ATTR               25 (_write_object + NULL|self)
+              LOAD_FAST                3 (obj)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           22 (to L1)
+
+678   L2:     END_FOR
+              POP_TOP
+
+682           LOAD_FAST                0 (self)
+              LOAD_ATTR               27 (_getrefnum + NULL|self)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              STORE_FAST               4 (top_object)
+
+683           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (_fp)
+              LOAD_ATTR               29 (tell + NULL|self)
+              CALL                     0
+              STORE_FAST               5 (offset_table_offset)
+
+684           LOAD_GLOBAL             13 (_count_to_size + NULL)
+              LOAD_FAST                5 (offset_table_offset)
+              CALL                     1
+              STORE_FAST               6 (offset_size)
+
+685           LOAD_CONST               3 ('>')
+              LOAD_GLOBAL             16 (_BINARY_FORMAT)
+              LOAD_FAST                6 (offset_size)
+              BINARY_SUBSCR
+              LOAD_FAST                2 (num_objects)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               7 (offset_format)
+
+686           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (_fp)
+              LOAD_ATTR               23 (write + NULL|self)
+              LOAD_GLOBAL             30 (struct)
+              LOAD_ATTR               32 (pack)
+              PUSH_NULL
+              LOAD_FAST                7 (offset_format)
+              BUILD_LIST               1
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (_object_offsets)
+              LIST_EXTEND              1
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              CALL_FUNCTION_EX         0
+              CALL                     1
+              POP_TOP
+
+689           LOAD_CONST               1 (0)
+              STORE_FAST               8 (sort_version)
+
+691           LOAD_FAST_LOAD_FAST    134 (sort_version, offset_size)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (_ref_size)
+              LOAD_FAST                2 (num_objects)
+
+692           LOAD_FAST_LOAD_FAST     69 (top_object, offset_table_offset)
+
+690           BUILD_TUPLE              6
+              STORE_FAST               9 (trailer)
+
+694           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (_fp)
+              LOAD_ATTR               23 (write + NULL|self)
+              LOAD_GLOBAL             30 (struct)
+              LOAD_ATTR               32 (pack)
+              PUSH_NULL
+              LOAD_CONST               4 ('>5xBBBQQQ')
+              BUILD_LIST               1
+              LOAD_FAST                9 (trailer)
+              LIST_EXTEND              1
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              CALL_FUNCTION_EX         0
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _flatten at 0x00000280E0E9ACD0, file "plistlib.py", line 696>:
+696            RESUME                   0
+
+700            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL              2 (_scalars)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       29 (to L2)
+
+701            LOAD_GLOBAL              5 (type + NULL)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               LOAD_FAST                1 (value)
+               BUILD_TUPLE              2
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (_objtable)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        1 (to L1)
+
+702            RETURN_CONST             0 (None)
+
+701    L1:     JUMP_FORWARD            26 (to L3)
+
+704    L2:     LOAD_GLOBAL              9 (id + NULL)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (_objidtable)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        1 (to L3)
+
+705            RETURN_CONST             0 (None)
+
+708    L3:     LOAD_GLOBAL             13 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               14 (_objlist)
+               CALL                     1
+               STORE_FAST               2 (refnum)
+
+709            LOAD_FAST                0 (self)
+               LOAD_ATTR               14 (_objlist)
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               POP_TOP
+
+710            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL              2 (_scalars)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       26 (to L4)
+
+711            LOAD_FAST_LOAD_FAST     32 (refnum, self)
+               LOAD_ATTR                6 (_objtable)
+               LOAD_GLOBAL              5 (type + NULL)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               LOAD_FAST                1 (value)
+               BUILD_TUPLE              2
+               STORE_SUBSCR
+               JUMP_FORWARD            23 (to L5)
+
+713    L4:     LOAD_FAST_LOAD_FAST     32 (refnum, self)
+               LOAD_ATTR               10 (_objidtable)
+               LOAD_GLOBAL              9 (id + NULL)
+               LOAD_FAST                1 (value)
+               CALL                     1
+               STORE_SUBSCR
+
+716    L5:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL             18 (dict)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE      191 (to L13)
+
+717            BUILD_LIST               0
+               STORE_FAST               3 (keys)
+
+718            BUILD_LIST               0
+               STORE_FAST               4 (values)
+
+719            LOAD_FAST                1 (value)
+               LOAD_ATTR               21 (items + NULL|self)
+               CALL                     0
+               STORE_FAST               5 (items)
+
+720            LOAD_FAST                0 (self)
+               LOAD_ATTR               22 (_sort_keys)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       11 (to L6)
+
+721            LOAD_GLOBAL             25 (sorted + NULL)
+               LOAD_FAST                5 (items)
+               CALL                     1
+               STORE_FAST               5 (items)
+
+723    L6:     LOAD_FAST                5 (items)
+               GET_ITER
+       L7:     FOR_ITER                90 (to L10)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  103 (k, v)
+
+724            LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                6 (k)
+               LOAD_GLOBAL             26 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        30 (to L9)
+
+725            LOAD_FAST                0 (self)
+               LOAD_ATTR               28 (_skipkeys)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L8)
+
+726            JUMP_BACKWARD           45 (to L7)
+
+727    L8:     LOAD_GLOBAL             31 (TypeError + NULL)
+               LOAD_CONST               1 ('keys must be strings')
+               CALL                     1
+               RAISE_VARARGS            1
+
+728    L9:     LOAD_FAST                3 (keys)
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_FAST                6 (k)
+               CALL                     1
+               POP_TOP
+
+729            LOAD_FAST                4 (values)
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_FAST                7 (v)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           92 (to L7)
+
+723   L10:     END_FOR
+               POP_TOP
+
+731            LOAD_GLOBAL             32 (itertools)
+               LOAD_ATTR               34 (chain)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     52 (keys, values)
+               CALL                     2
+               GET_ITER
+      L11:     FOR_ITER                20 (to L12)
+               STORE_FAST               8 (o)
+
+732            LOAD_FAST                0 (self)
+               LOAD_ATTR               37 (_flatten + NULL|self)
+               LOAD_FAST                8 (o)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           22 (to L11)
+
+731   L12:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+734   L13:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (value)
+               LOAD_GLOBAL             38 (list)
+               LOAD_GLOBAL             40 (tuple)
+               BUILD_TUPLE              2
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       27 (to L16)
+
+735            LOAD_FAST                1 (value)
+               GET_ITER
+      L14:     FOR_ITER                20 (to L15)
+               STORE_FAST               8 (o)
+
+736            LOAD_FAST                0 (self)
+               LOAD_ATTR               37 (_flatten + NULL|self)
+               LOAD_FAST                8 (o)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           22 (to L14)
+
+735   L15:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+734   L16:     RETURN_CONST             0 (None)
+
+Disassembly of <code object _getrefnum at 0x00000280E0DFDE70, file "plistlib.py", line 738>:
+738           RESUME                   0
+
+739           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (value)
+              LOAD_GLOBAL              2 (_scalars)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       26 (to L1)
+
+740           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_objtable)
+              LOAD_GLOBAL              7 (type + NULL)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              LOAD_FAST                1 (value)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+742   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_objidtable)
+              LOAD_GLOBAL             11 (id + NULL)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+Disassembly of <code object _write_size at 0x00000280E0C0D430, file "plistlib.py", line 744>:
+744           RESUME                   0
+
+745           LOAD_FAST                2 (size)
+              LOAD_CONST               1 (15)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       51 (to L1)
+
+746           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_fp)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_GLOBAL              4 (struct)
+              LOAD_ATTR                6 (pack)
+              PUSH_NULL
+              LOAD_CONST               2 ('>B')
+              LOAD_FAST_LOAD_FAST     18 (token, size)
+              BINARY_OP                7 (|)
+              CALL                     2
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+748   L1:     LOAD_FAST                2 (size)
+              LOAD_CONST               3 (256)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       54 (to L2)
+
+749           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_fp)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_GLOBAL              4 (struct)
+              LOAD_ATTR                6 (pack)
+              PUSH_NULL
+              LOAD_CONST               4 ('>BBB')
+              LOAD_FAST                1 (token)
+              LOAD_CONST               1 (15)
+              BINARY_OP                7 (|)
+              LOAD_CONST               5 (16)
+              LOAD_FAST                2 (size)
+              CALL                     4
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+751   L2:     LOAD_FAST                2 (size)
+              LOAD_CONST               6 (65536)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       54 (to L3)
+
+752           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_fp)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_GLOBAL              4 (struct)
+              LOAD_ATTR                6 (pack)
+              PUSH_NULL
+              LOAD_CONST               7 ('>BBH')
+              LOAD_FAST                1 (token)
+              LOAD_CONST               1 (15)
+              BINARY_OP                7 (|)
+              LOAD_CONST               8 (17)
+              LOAD_FAST                2 (size)
+              CALL                     4
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+754   L3:     LOAD_FAST                2 (size)
+              LOAD_CONST               9 (4294967296)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       54 (to L4)
+
+755           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_fp)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_GLOBAL              4 (struct)
+              LOAD_ATTR                6 (pack)
+              PUSH_NULL
+              LOAD_CONST              10 ('>BBL')
+              LOAD_FAST                1 (token)
+              LOAD_CONST               1 (15)
+              BINARY_OP                7 (|)
+              LOAD_CONST              11 (18)
+              LOAD_FAST                2 (size)
+              CALL                     4
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+758   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_fp)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_GLOBAL              4 (struct)
+              LOAD_ATTR                6 (pack)
+              PUSH_NULL
+              LOAD_CONST              12 ('>BBQ')
+              LOAD_FAST                1 (token)
+              LOAD_CONST               1 (15)
+              BINARY_OP                7 (|)
+              LOAD_CONST              13 (19)
+              LOAD_FAST                2 (size)
+              CALL                     4
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _write_object at 0x00000280E0E9C640, file "plistlib.py", line 760>:
+ 760            RESUME                   0
+
+ 761            LOAD_FAST                0 (self)
+                LOAD_ATTR                1 (_getrefnum + NULL|self)
+                LOAD_FAST                1 (value)
+                CALL                     1
+                STORE_FAST               2 (ref)
+
+ 762            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                5 (tell + NULL|self)
+                CALL                     0
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_object_offsets)
+                LOAD_FAST                2 (ref)
+                STORE_SUBSCR
+
+ 763            LOAD_FAST                1 (value)
+                POP_JUMP_IF_NOT_NONE    28 (to L1)
+
+ 764            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_CONST               1 (b'\x00')
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 766    L1:     LOAD_FAST                1 (value)
+                LOAD_CONST               2 (False)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE       28 (to L2)
+
+ 767            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_CONST               3 (b'\x08')
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 769    L2:     LOAD_FAST                1 (value)
+                LOAD_CONST               4 (True)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE       28 (to L3)
+
+ 770            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_CONST               5 (b'\t')
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 772    L3:     LOAD_GLOBAL             11 (isinstance + NULL)
+                LOAD_FAST                1 (value)
+                LOAD_GLOBAL             12 (int)
+                CALL                     2
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      344 (to L12)
+
+ 773            LOAD_FAST                1 (value)
+                LOAD_CONST               6 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       51 (to L6)
+
+ 774            NOP
+
+ 775    L4:     LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST               7 ('>Bq')
+                LOAD_CONST               8 (19)
+                LOAD_FAST                1 (value)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+        L5:     RETURN_CONST             0 (None)
+
+ 778    L6:     LOAD_FAST                1 (value)
+                LOAD_CONST               9 (256)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       50 (to L7)
+
+ 779            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              10 ('>BB')
+                LOAD_CONST              11 (16)
+                LOAD_FAST                1 (value)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 780    L7:     LOAD_FAST                1 (value)
+                LOAD_CONST              12 (65536)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       50 (to L8)
+
+ 781            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              13 ('>BH')
+                LOAD_CONST              14 (17)
+                LOAD_FAST                1 (value)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 782    L8:     LOAD_FAST                1 (value)
+                LOAD_CONST              15 (4294967296)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       50 (to L9)
+
+ 783            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              16 ('>BL')
+                LOAD_CONST              17 (18)
+                LOAD_FAST                1 (value)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 784    L9:     LOAD_FAST                1 (value)
+                LOAD_CONST              18 (9223372036854775808)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       50 (to L10)
+
+ 785            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              19 ('>BQ')
+                LOAD_CONST               8 (19)
+                LOAD_FAST                1 (value)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 786   L10:     LOAD_FAST                1 (value)
+                LOAD_CONST              20 (18446744073709551616)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       46 (to L11)
+
+ 787            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_CONST              21 (b'\x14')
+                LOAD_FAST                1 (value)
+                LOAD_ATTR               23 (to_bytes + NULL|self)
+                LOAD_CONST              11 (16)
+                LOAD_CONST              22 ('big')
+                LOAD_CONST               4 (True)
+                LOAD_CONST              23 (('signed',))
+                CALL_KW                  3
+                BINARY_OP                0 (+)
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 789   L11:     LOAD_GLOBAL             21 (OverflowError + NULL)
+                LOAD_FAST                1 (value)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 791   L12:     LOAD_GLOBAL             11 (isinstance + NULL)
+                LOAD_FAST                1 (value)
+                LOAD_GLOBAL             24 (float)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       50 (to L13)
+
+ 792            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              24 ('>Bd')
+                LOAD_CONST              25 (35)
+                LOAD_FAST                1 (value)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 794   L13:     LOAD_GLOBAL             11 (isinstance + NULL)
+                LOAD_FAST                1 (value)
+                LOAD_GLOBAL             26 (datetime)
+                LOAD_ATTR               26 (datetime)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE      196 (to L16)
+
+ 795            LOAD_FAST                0 (self)
+                LOAD_ATTR               28 (_aware_datetime)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       88 (to L14)
+
+ 796            LOAD_FAST                1 (value)
+                LOAD_ATTR               31 (astimezone + NULL|self)
+                LOAD_GLOBAL             26 (datetime)
+                LOAD_ATTR               32 (UTC)
+                CALL                     1
+                STORE_FAST               3 (dt)
+
+ 797            LOAD_FAST                3 (dt)
+                LOAD_GLOBAL             26 (datetime)
+                LOAD_ATTR               26 (datetime)
+                PUSH_NULL
+                LOAD_CONST              26 (2001)
+                LOAD_CONST              27 (1)
+                LOAD_CONST              27 (1)
+                LOAD_GLOBAL             26 (datetime)
+                LOAD_ATTR               32 (UTC)
+                LOAD_CONST              28 (('tzinfo',))
+                CALL_KW                  4
+                BINARY_OP               10 (-)
+                STORE_FAST               4 (offset)
+
+ 798            LOAD_FAST                4 (offset)
+                LOAD_ATTR               35 (total_seconds + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (f)
+                JUMP_FORWARD            41 (to L15)
+
+ 800   L14:     LOAD_FAST                1 (value)
+                LOAD_GLOBAL             26 (datetime)
+                LOAD_ATTR               26 (datetime)
+                PUSH_NULL
+                LOAD_CONST              26 (2001)
+                LOAD_CONST              27 (1)
+                LOAD_CONST              27 (1)
+                CALL                     3
+                BINARY_OP               10 (-)
+                LOAD_ATTR               35 (total_seconds + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (f)
+
+ 801   L15:     LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              24 ('>Bd')
+                LOAD_CONST              29 (51)
+                LOAD_FAST                5 (f)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 803   L16:     LOAD_GLOBAL             11 (isinstance + NULL)
+                LOAD_FAST                1 (value)
+                LOAD_GLOBAL             36 (bytes)
+                LOAD_GLOBAL             38 (bytearray)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       55 (to L17)
+
+ 804            LOAD_FAST                0 (self)
+                LOAD_ATTR               41 (_write_size + NULL|self)
+                LOAD_CONST              30 (64)
+                LOAD_GLOBAL             43 (len + NULL)
+                LOAD_FAST                1 (value)
+                CALL                     1
+                CALL                     2
+                POP_TOP
+
+ 805            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_FAST                1 (value)
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 807   L17:     LOAD_GLOBAL             11 (isinstance + NULL)
+                LOAD_FAST                1 (value)
+                LOAD_GLOBAL             44 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       73 (to L20)
+
+ 808            NOP
+
+ 809   L18:     LOAD_FAST                1 (value)
+                LOAD_ATTR               47 (encode + NULL|self)
+                LOAD_CONST              31 ('ascii')
+                CALL                     1
+                STORE_FAST               6 (t)
+
+ 810            LOAD_FAST                0 (self)
+                LOAD_ATTR               41 (_write_size + NULL|self)
+                LOAD_CONST              32 (80)
+                LOAD_GLOBAL             43 (len + NULL)
+                LOAD_FAST                1 (value)
+                CALL                     1
+                CALL                     2
+                POP_TOP
+
+ 815   L19:     LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_FAST                6 (t)
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 817   L20:     LOAD_GLOBAL             11 (isinstance + NULL)
+                LOAD_FAST                1 (value)
+                LOAD_GLOBAL             50 (UID)
+                CALL                     2
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      302 (to L26)
+
+ 818            LOAD_FAST                1 (value)
+                LOAD_ATTR               52 (data)
+                LOAD_CONST               6 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       11 (to L21)
+
+ 819            LOAD_GLOBAL             55 (ValueError + NULL)
+                LOAD_CONST              36 ('UIDs must be positive')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 820   L21:     LOAD_FAST                1 (value)
+                LOAD_ATTR               52 (data)
+                LOAD_CONST               9 (256)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       50 (to L22)
+
+ 821            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              10 ('>BB')
+                LOAD_CONST              37 (128)
+                LOAD_FAST                1 (value)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 822   L22:     LOAD_FAST                1 (value)
+                LOAD_ATTR               52 (data)
+                LOAD_CONST              12 (65536)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       50 (to L23)
+
+ 823            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              13 ('>BH')
+                LOAD_CONST              38 (129)
+                LOAD_FAST                1 (value)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 824   L23:     LOAD_FAST                1 (value)
+                LOAD_ATTR               52 (data)
+                LOAD_CONST              15 (4294967296)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       50 (to L24)
+
+ 825            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              16 ('>BL')
+                LOAD_CONST              39 (131)
+                LOAD_FAST                1 (value)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 826   L24:     LOAD_FAST                1 (value)
+                LOAD_ATTR               52 (data)
+                LOAD_CONST              20 (18446744073709551616)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       50 (to L25)
+
+ 827            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              19 ('>BQ')
+                LOAD_CONST              40 (135)
+                LOAD_FAST                1 (value)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 829   L25:     LOAD_GLOBAL             21 (OverflowError + NULL)
+                LOAD_FAST                1 (value)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 831   L26:     LOAD_GLOBAL             11 (isinstance + NULL)
+                LOAD_FAST                1 (value)
+                LOAD_GLOBAL             56 (list)
+                LOAD_GLOBAL             58 (tuple)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE      126 (to L31)
+
+ 832            LOAD_FAST                1 (value)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      7 (o)
+                SWAP                     2
+       L27:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L28:     FOR_ITER                19 (to L29)
+                STORE_FAST_LOAD_FAST   112 (o, self)
+                LOAD_ATTR                1 (_getrefnum + NULL|self)
+                LOAD_FAST                7 (o)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           21 (to L28)
+       L29:     END_FOR
+                POP_TOP
+       L30:     STORE_FAST               8 (refs)
+                STORE_FAST               7 (o)
+
+ 833            LOAD_GLOBAL             43 (len + NULL)
+                LOAD_FAST                8 (refs)
+                CALL                     1
+                STORE_FAST               9 (s)
+
+ 834            LOAD_FAST                0 (self)
+                LOAD_ATTR               41 (_write_size + NULL|self)
+                LOAD_CONST              41 (160)
+                LOAD_FAST                9 (s)
+                CALL                     2
+                POP_TOP
+
+ 835            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              42 ('>')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               60 (_ref_format)
+                LOAD_FAST                9 (s)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                BUILD_LIST               1
+                LOAD_FAST                8 (refs)
+                LIST_EXTEND              1
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                CALL_FUNCTION_EX         0
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 837   L31:     LOAD_GLOBAL             11 (isinstance + NULL)
+                LOAD_FAST                1 (value)
+                LOAD_GLOBAL             62 (dict)
+                CALL                     2
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      346 (to L38)
+
+ 838            BUILD_LIST               0
+                BUILD_LIST               0
+                STORE_FAST_STORE_FAST  186 (valRefs, keyRefs)
+
+ 840            LOAD_FAST                0 (self)
+                LOAD_ATTR               64 (_sort_keys)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       26 (to L32)
+
+ 841            LOAD_GLOBAL             67 (sorted + NULL)
+                LOAD_FAST                1 (value)
+                LOAD_ATTR               69 (items + NULL|self)
+                CALL                     0
+                CALL                     1
+                STORE_FAST              12 (rootItems)
+                JUMP_FORWARD            16 (to L33)
+
+ 843   L32:     LOAD_FAST                1 (value)
+                LOAD_ATTR               69 (items + NULL|self)
+                CALL                     0
+                STORE_FAST              12 (rootItems)
+
+ 845   L33:     LOAD_FAST               12 (rootItems)
+                GET_ITER
+       L34:     FOR_ITER               120 (to L37)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  222 (k, v)
+
+ 846            LOAD_GLOBAL             11 (isinstance + NULL)
+                LOAD_FAST               13 (k)
+                LOAD_GLOBAL             44 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        30 (to L36)
+
+ 847            LOAD_FAST                0 (self)
+                LOAD_ATTR               70 (_skipkeys)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L35)
+
+ 848            JUMP_BACKWARD           45 (to L34)
+
+ 849   L35:     LOAD_GLOBAL             73 (TypeError + NULL)
+                LOAD_CONST              43 ('keys must be strings')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 850   L36:     LOAD_FAST               10 (keyRefs)
+                LOAD_ATTR               75 (append + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                1 (_getrefnum + NULL|self)
+                LOAD_FAST               13 (k)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 851            LOAD_FAST               11 (valRefs)
+                LOAD_ATTR               75 (append + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                1 (_getrefnum + NULL|self)
+                LOAD_FAST               14 (v)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          122 (to L34)
+
+ 845   L37:     END_FOR
+                POP_TOP
+
+ 853            LOAD_GLOBAL             43 (len + NULL)
+                LOAD_FAST               10 (keyRefs)
+                CALL                     1
+                STORE_FAST               9 (s)
+
+ 854            LOAD_FAST                0 (self)
+                LOAD_ATTR               41 (_write_size + NULL|self)
+                LOAD_CONST              44 (208)
+                LOAD_FAST                9 (s)
+                CALL                     2
+                POP_TOP
+
+ 855            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              42 ('>')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               60 (_ref_format)
+                LOAD_FAST                9 (s)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                BUILD_LIST               1
+                LOAD_FAST               10 (keyRefs)
+                LIST_EXTEND              1
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                CALL_FUNCTION_EX         0
+                CALL                     1
+                POP_TOP
+
+ 856            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_fp)
+                LOAD_ATTR                9 (write + NULL|self)
+                LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               16 (pack)
+                PUSH_NULL
+                LOAD_CONST              42 ('>')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               60 (_ref_format)
+                LOAD_FAST                9 (s)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                BUILD_LIST               1
+                LOAD_FAST               11 (valRefs)
+                LIST_EXTEND              1
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                CALL_FUNCTION_EX         0
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 859   L38:     LOAD_GLOBAL             73 (TypeError + NULL)
+                LOAD_FAST                1 (value)
+                CALL                     1
+                RAISE_VARARGS            1
+
+  --   L39:     PUSH_EXC_INFO
+
+ 776            LOAD_GLOBAL             14 (struct)
+                LOAD_ATTR               18 (error)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       13 (to L40)
+                POP_TOP
+
+ 777            LOAD_GLOBAL             21 (OverflowError + NULL)
+                LOAD_FAST                1 (value)
+                CALL                     1
+                LOAD_CONST               0 (None)
+                RAISE_VARARGS            2
+
+ 776   L40:     RERAISE                  0
+
+  --   L41:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L42:     PUSH_EXC_INFO
+
+ 811            LOAD_GLOBAL             48 (UnicodeEncodeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       51 (to L44)
+                POP_TOP
+
+ 812            LOAD_FAST                1 (value)
+                LOAD_ATTR               47 (encode + NULL|self)
+                LOAD_CONST              33 ('utf-16be')
+                CALL                     1
+                STORE_FAST               6 (t)
+
+ 813            LOAD_FAST                0 (self)
+                LOAD_ATTR               41 (_write_size + NULL|self)
+                LOAD_CONST              34 (96)
+                LOAD_GLOBAL             43 (len + NULL)
+                LOAD_FAST                6 (t)
+                CALL                     1
+                LOAD_CONST              35 (2)
+                BINARY_OP                2 (//)
+                CALL                     2
+                POP_TOP
+       L43:     POP_EXCEPT
+                EXTENDED_ARG             3
+                JUMP_BACKWARD_NO_INTERRUPT 980 (to L19)
+
+ 811   L44:     RERAISE                  0
+
+  --   L45:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L46:     SWAP                     2
+                POP_TOP
+
+ 832            SWAP                     2
+                STORE_FAST               7 (o)
+                RERAISE                  0
+ExceptionTable:
+  L4 to L5 -> L39 [0]
+  L18 to L19 -> L42 [0]
+  L27 to L30 -> L46 [2]
+  L39 to L41 -> L41 [1] lasti
+  L42 to L43 -> L45 [1] lasti
+  L44 to L45 -> L45 [1] lasti
+
+Disassembly of <code object _is_fmt_binary at 0x00000280E0E0FC90, file "plistlib.py", line 862>:
+862           RESUME                   0
+
+863           LOAD_FAST                0 (header)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               1 (8)
+              BINARY_SLICE
+              LOAD_CONST               2 (b'bplist00')
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object load at 0x00000280E0D5A010, file "plistlib.py", line 884>:
+884           RESUME                   0
+
+888           LOAD_FAST                1 (fmt)
+              POP_JUMP_IF_NOT_NONE    94 (to L4)
+
+889           LOAD_FAST                0 (fp)
+              LOAD_ATTR                1 (read + NULL|self)
+              LOAD_CONST               1 (32)
+              CALL                     1
+              STORE_FAST               4 (header)
+
+890           LOAD_FAST                0 (fp)
+              LOAD_ATTR                3 (seek + NULL|self)
+              LOAD_CONST               2 (0)
+              CALL                     1
+              POP_TOP
+
+891           LOAD_GLOBAL              4 (_FORMATS)
+              LOAD_ATTR                7 (values + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                26 (to L3)
+              STORE_FAST               5 (info)
+
+892           LOAD_FAST                5 (info)
+              LOAD_CONST               3 ('detect')
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_FAST                4 (header)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           21 (to L1)
+
+893   L2:     LOAD_FAST                5 (info)
+              LOAD_CONST               4 ('parser')
+              BINARY_SUBSCR
+              STORE_FAST               6 (P)
+
+894           POP_TOP
+              JUMP_FORWARD            24 (to L5)
+
+891   L3:     END_FOR
+              POP_TOP
+
+897           LOAD_GLOBAL              9 (InvalidFileException + NULL)
+              CALL                     0
+              RAISE_VARARGS            1
+
+900   L4:     LOAD_GLOBAL              4 (_FORMATS)
+              LOAD_FAST                1 (fmt)
+              BINARY_SUBSCR
+              LOAD_CONST               4 ('parser')
+              BINARY_SUBSCR
+              STORE_FAST               6 (P)
+
+902   L5:     LOAD_FAST                6 (P)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     35 (dict_type, aware_datetime)
+              LOAD_CONST               5 (('dict_type', 'aware_datetime'))
+              CALL_KW                  2
+              STORE_FAST               7 (p)
+
+903           LOAD_FAST                7 (p)
+              LOAD_ATTR               11 (parse + NULL|self)
+              LOAD_FAST                0 (fp)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object loads at 0x00000280E0E3CD20, file "plistlib.py", line 906>:
+906           RESUME                   0
+
+910           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (value)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       37 (to L2)
+
+911           LOAD_FAST                1 (fmt)
+              LOAD_GLOBAL              4 (FMT_BINARY)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+912           LOAD_GLOBAL              7 (TypeError + NULL)
+              LOAD_CONST               1 ('value must be bytes-like object when fmt is FMT_BINARY')
+              CALL                     1
+              RAISE_VARARGS            1
+
+914   L1:     LOAD_FAST                0 (value)
+              LOAD_ATTR                9 (encode + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (value)
+
+915   L2:     LOAD_GLOBAL             11 (BytesIO + NULL)
+              LOAD_FAST                0 (value)
+              CALL                     1
+              STORE_FAST               4 (fp)
+
+916           LOAD_GLOBAL             13 (load + NULL)
+              LOAD_FAST_LOAD_FAST     65 (fp, fmt)
+              LOAD_FAST_LOAD_FAST     35 (dict_type, aware_datetime)
+              LOAD_CONST               2 (('fmt', 'dict_type', 'aware_datetime'))
+              CALL_KW                  4
+              RETURN_VALUE
+
+Disassembly of <code object dump at 0x00000280E2A90030, file "plistlib.py", line 919>:
+919           RESUME                   0
+
+924           LOAD_FAST                2 (fmt)
+              LOAD_GLOBAL              0 (_FORMATS)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       15 (to L1)
+
+925           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               1 ('Unsupported format: ')
+              LOAD_FAST                2 (fmt)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              RAISE_VARARGS            1
+
+927   L1:     LOAD_GLOBAL              0 (_FORMATS)
+              LOAD_FAST                2 (fmt)
+              BINARY_SUBSCR
+              LOAD_CONST               2 ('writer')
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     19 (fp, sort_keys)
+              LOAD_FAST                4 (skipkeys)
+
+928           LOAD_FAST                5 (aware_datetime)
+
+927           LOAD_CONST               3 (('sort_keys', 'skipkeys', 'aware_datetime'))
+              CALL_KW                  4
+              STORE_FAST               6 (writer)
+
+929           LOAD_FAST                6 (writer)
+              LOAD_ATTR                5 (write + NULL|self)
+              LOAD_FAST                0 (value)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object dumps at 0x00000280E0E66AF0, file "plistlib.py", line 932>:
+932           RESUME                   0
+
+936           LOAD_GLOBAL              1 (BytesIO + NULL)
+              CALL                     0
+              STORE_FAST               5 (fp)
+
+937           LOAD_GLOBAL              3 (dump + NULL)
+              LOAD_FAST_LOAD_FAST      5 (value, fp)
+              LOAD_FAST_LOAD_FAST     18 (fmt, skipkeys)
+              LOAD_FAST                3 (sort_keys)
+
+938           LOAD_FAST                4 (aware_datetime)
+
+937           LOAD_CONST               1 (('fmt', 'skipkeys', 'sort_keys', 'aware_datetime'))
+              CALL_KW                  6
+              POP_TOP
+
+939           LOAD_FAST                5 (fp)
+              LOAD_ATTR                5 (getvalue + NULL|self)
+              CALL                     0
+              RETURN_VALUE

@@ -1,0 +1,595 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\npygments.lexers.diff\n~~~~~~~~~~~~~~~~~~~~\n\nLexers for diff/patch formats.\n\n:copyright: Copyright 2006-2025 by the Pygments team, see AUTHORS.\n:license: BSD, see LICENSE for details.\n')
+              STORE_NAME               0 (__doc__)
+
+ 11           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (re)
+              STORE_NAME               1 (re)
+
+ 13           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('RegexLexer', 'include', 'bygroups'))
+              IMPORT_NAME              2 (pygments.lexer)
+              IMPORT_FROM              3 (RegexLexer)
+              STORE_NAME               3 (RegexLexer)
+              IMPORT_FROM              4 (include)
+              STORE_NAME               4 (include)
+              IMPORT_FROM              5 (bygroups)
+              STORE_NAME               5 (bygroups)
+              POP_TOP
+
+ 14           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('Text', 'Comment', 'Operator', 'Keyword', 'Name', 'Generic', 'Literal', 'Whitespace'))
+              IMPORT_NAME              6 (pygments.token)
+              IMPORT_FROM              7 (Text)
+              STORE_NAME               7 (Text)
+              IMPORT_FROM              8 (Comment)
+              STORE_NAME               8 (Comment)
+              IMPORT_FROM              9 (Operator)
+              STORE_NAME               9 (Operator)
+              IMPORT_FROM             10 (Keyword)
+              STORE_NAME              10 (Keyword)
+              IMPORT_FROM             11 (Name)
+              STORE_NAME              11 (Name)
+              IMPORT_FROM             12 (Generic)
+              STORE_NAME              12 (Generic)
+              IMPORT_FROM             13 (Literal)
+              STORE_NAME              13 (Literal)
+              IMPORT_FROM             14 (Whitespace)
+              STORE_NAME              14 (Whitespace)
+              POP_TOP
+
+ 17           BUILD_LIST               0
+              LOAD_CONST               5 (('DiffLexer', 'DarcsPatchLexer', 'WDiffLexer'))
+              LIST_EXTEND              1
+              STORE_NAME              15 (__all__)
+
+ 20           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object DiffLexer at 0x000002E8E09EB4E0, file "pygments/lexers/diff.py", line 20>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 ('DiffLexer')
+              LOAD_NAME                3 (RegexLexer)
+              CALL                     3
+              STORE_NAME              16 (DiffLexer)
+
+ 57           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object DarcsPatchLexer at 0x000002E8E09F75A0, file "pygments/lexers/diff.py", line 57>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('DarcsPatchLexer')
+              LOAD_NAME                3 (RegexLexer)
+              CALL                     3
+              STORE_NAME              17 (DarcsPatchLexer)
+
+115           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object WDiffLexer at 0x000002E8E08B5290, file "pygments/lexers/diff.py", line 115>)
+              MAKE_FUNCTION
+              LOAD_CONST              11 ('WDiffLexer')
+              LOAD_NAME                3 (RegexLexer)
+              CALL                     3
+              STORE_NAME              18 (WDiffLexer)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object DiffLexer at 0x000002E8E09EB4E0, file "pygments/lexers/diff.py", line 20>:
+ 20           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('DiffLexer')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (20)
+              STORE_NAME               3 (__firstlineno__)
+
+ 21           LOAD_CONST               2 ('\nLexer for unified or context-style diffs or patches.\n')
+              STORE_NAME               4 (__doc__)
+
+ 25           LOAD_CONST               3 ('Diff')
+              STORE_NAME               5 (name)
+
+ 26           LOAD_CONST               4 ('diff')
+              LOAD_CONST               5 ('udiff')
+              BUILD_LIST               2
+              STORE_NAME               6 (aliases)
+
+ 27           LOAD_CONST               6 ('*.diff')
+              LOAD_CONST               7 ('*.patch')
+              BUILD_LIST               2
+              STORE_NAME               7 (filenames)
+
+ 28           LOAD_CONST               8 ('text/x-diff')
+              LOAD_CONST               9 ('text/x-patch')
+              BUILD_LIST               2
+              STORE_NAME               8 (mimetypes)
+
+ 29           LOAD_CONST              10 ('https://en.wikipedia.org/wiki/Diff')
+              STORE_NAME               9 (url)
+
+ 30           LOAD_CONST              11 ('')
+              STORE_NAME              10 (version_added)
+
+ 33           LOAD_CONST              12 ('root')
+
+ 34           LOAD_CONST              13 ('( )(.*)(\\n)')
+              LOAD_NAME               11 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               12 (Whitespace)
+              LOAD_NAME               13 (Text)
+              LOAD_NAME               12 (Whitespace)
+              CALL                     3
+              BUILD_TUPLE              2
+
+ 35           LOAD_CONST              14 ('(!.*|---)(\\n)')
+              LOAD_NAME               11 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               14 (Generic)
+              LOAD_ATTR               30 (Strong)
+              LOAD_NAME               12 (Whitespace)
+              CALL                     2
+              BUILD_TUPLE              2
+
+ 36           LOAD_CONST              15 ('((?:< |-).*)(\\n)')
+              LOAD_NAME               11 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               14 (Generic)
+              LOAD_ATTR               32 (Deleted)
+              LOAD_NAME               12 (Whitespace)
+              CALL                     2
+              BUILD_TUPLE              2
+
+ 37           LOAD_CONST              16 ('((?:> |\\+).*)(\\n)')
+              LOAD_NAME               11 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               14 (Generic)
+              LOAD_ATTR               34 (Inserted)
+              LOAD_NAME               12 (Whitespace)
+              CALL                     2
+              BUILD_TUPLE              2
+
+ 39           LOAD_CONST              17 ('(@.*|\\d(?:,\\d+)?(?:a|c|d)\\d+(?:,\\d+)?)(\\n)')
+
+ 40           LOAD_NAME               11 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               14 (Generic)
+              LOAD_ATTR               36 (Subheading)
+              LOAD_NAME               12 (Whitespace)
+              CALL                     2
+
+ 38           BUILD_TUPLE              2
+
+ 42           LOAD_CONST              18 ('((?:[Ii]ndex|diff).*)(\\n)')
+              LOAD_NAME               11 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               14 (Generic)
+              LOAD_ATTR               38 (Heading)
+              LOAD_NAME               12 (Whitespace)
+              CALL                     2
+              BUILD_TUPLE              2
+
+ 43           LOAD_CONST              19 ('(=.*)(\\n)')
+              LOAD_NAME               11 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               14 (Generic)
+              LOAD_ATTR               38 (Heading)
+              LOAD_NAME               12 (Whitespace)
+              CALL                     2
+              BUILD_TUPLE              2
+
+ 44           LOAD_CONST              20 ('(.*)(\\n)')
+              LOAD_NAME               11 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               13 (Text)
+              LOAD_NAME               12 (Whitespace)
+              CALL                     2
+              BUILD_TUPLE              2
+
+ 33           BUILD_LIST               8
+
+ 32           BUILD_MAP                1
+              STORE_NAME              20 (tokens)
+
+ 48           LOAD_CONST              21 (<code object analyse_text at 0x000002E8E0CD07A0, file "pygments/lexers/diff.py", line 48>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (analyse_text)
+              LOAD_CONST              22 (())
+              STORE_NAME              22 (__static_attributes__)
+              RETURN_CONST            23 (None)
+
+Disassembly of <code object analyse_text at 0x000002E8E0CD07A0, file "pygments/lexers/diff.py", line 48>:
+ 48           RESUME                   0
+
+ 49           LOAD_FAST                0 (text)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               1 (7)
+              BINARY_SLICE
+              LOAD_CONST               2 ('Index: ')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+ 50           RETURN_CONST             3 (True)
+
+ 51   L1:     LOAD_FAST                0 (text)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               4 (5)
+              BINARY_SLICE
+              LOAD_CONST               5 ('diff ')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+ 52           RETURN_CONST             3 (True)
+
+ 53   L2:     LOAD_FAST                0 (text)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               6 (4)
+              BINARY_SLICE
+              LOAD_CONST               7 ('--- ')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L3)
+
+ 54           RETURN_CONST             8 (0.9)
+
+ 53   L3:     RETURN_CONST             0 (None)
+
+Disassembly of <code object DarcsPatchLexer at 0x000002E8E09F75A0, file "pygments/lexers/diff.py", line 57>:
+ 57           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('DarcsPatchLexer')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (57)
+              STORE_NAME               3 (__firstlineno__)
+
+ 58           LOAD_CONST               2 ('\nDarcsPatchLexer is a lexer for the various versions of the darcs patch\nformat.  Examples of this format are derived by commands such as\n``darcs annotate --patch`` and ``darcs send``.\n')
+              STORE_NAME               4 (__doc__)
+
+ 64           LOAD_CONST               3 ('Darcs Patch')
+              STORE_NAME               5 (name)
+
+ 65           LOAD_CONST               4 ('dpatch')
+              BUILD_LIST               1
+              STORE_NAME               6 (aliases)
+
+ 66           LOAD_CONST               5 ('*.dpatch')
+              LOAD_CONST               6 ('*.darcspatch')
+              BUILD_LIST               2
+              STORE_NAME               7 (filenames)
+
+ 67           LOAD_CONST               7 ('https://darcs.net')
+              STORE_NAME               8 (url)
+
+ 68           LOAD_CONST               8 ('0.10')
+              STORE_NAME               9 (version_added)
+
+ 70           LOAD_CONST               9 (('hunk', 'addfile', 'adddir', 'rmfile', 'rmdir', 'move', 'replace'))
+              STORE_NAME              10 (DPATCH_KEYWORDS)
+
+ 75           LOAD_CONST              10 ('<')
+              LOAD_NAME               11 (Operator)
+              BUILD_TUPLE              2
+
+ 76           LOAD_CONST              11 ('>')
+              LOAD_NAME               11 (Operator)
+              BUILD_TUPLE              2
+
+ 77           LOAD_CONST              12 ('\\{')
+              LOAD_NAME               11 (Operator)
+              BUILD_TUPLE              2
+
+ 78           LOAD_CONST              13 ('\\}')
+              LOAD_NAME               11 (Operator)
+              BUILD_TUPLE              2
+
+ 79           LOAD_CONST              14 ('(\\[)((?:TAG )?)(.*)(\\n)(.*)(\\*\\*)(\\d+)(\\s?)(\\])')
+
+ 80           LOAD_NAME               12 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               11 (Operator)
+              LOAD_NAME               13 (Keyword)
+              LOAD_NAME               14 (Name)
+              LOAD_NAME               15 (Whitespace)
+              LOAD_NAME               14 (Name)
+              LOAD_NAME               11 (Operator)
+
+ 81           LOAD_NAME               16 (Literal)
+              LOAD_ATTR               34 (Date)
+              LOAD_NAME               15 (Whitespace)
+              LOAD_NAME               11 (Operator)
+
+ 80           CALL                     9
+
+ 79           BUILD_TUPLE              2
+
+ 82           LOAD_CONST              15 ('(\\[)((?:TAG )?)(.*)(\\n)(.*)(\\*\\*)(\\d+)(\\s?)')
+
+ 83           LOAD_NAME               12 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               11 (Operator)
+              LOAD_NAME               13 (Keyword)
+              LOAD_NAME               14 (Name)
+              LOAD_NAME               15 (Whitespace)
+              LOAD_NAME               14 (Name)
+              LOAD_NAME               11 (Operator)
+
+ 84           LOAD_NAME               16 (Literal)
+              LOAD_ATTR               34 (Date)
+              LOAD_NAME               15 (Whitespace)
+
+ 83           CALL                     8
+
+ 84           LOAD_CONST              16 ('comment')
+
+ 82           BUILD_TUPLE              3
+
+ 85           LOAD_CONST              17 ('New patches:')
+              LOAD_NAME               18 (Generic)
+              LOAD_ATTR               38 (Heading)
+              BUILD_TUPLE              2
+
+ 86           LOAD_CONST              18 ('Context:')
+              LOAD_NAME               18 (Generic)
+              LOAD_ATTR               38 (Heading)
+              BUILD_TUPLE              2
+
+ 87           LOAD_CONST              19 ('Patch bundle hash:')
+              LOAD_NAME               18 (Generic)
+              LOAD_ATTR               38 (Heading)
+              BUILD_TUPLE              2
+
+ 88           LOAD_CONST              20 ('(\\s*)({})(.*)(\\n)')
+              LOAD_ATTR               41 (format + NULL|self)
+              LOAD_CONST              21 ('|')
+              LOAD_ATTR               43 (join + NULL|self)
+              LOAD_NAME               10 (DPATCH_KEYWORDS)
+              CALL                     1
+              CALL                     1
+
+ 89           LOAD_NAME               12 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               15 (Whitespace)
+              LOAD_NAME               13 (Keyword)
+              LOAD_NAME               22 (Text)
+              LOAD_NAME               15 (Whitespace)
+              CALL                     4
+
+ 88           BUILD_TUPLE              2
+
+ 90           LOAD_CONST              22 ('\\+')
+              LOAD_NAME               18 (Generic)
+              LOAD_ATTR               46 (Inserted)
+              LOAD_CONST              23 ('insert')
+              BUILD_TUPLE              3
+
+ 91           LOAD_CONST              24 ('-')
+              LOAD_NAME               18 (Generic)
+              LOAD_ATTR               48 (Deleted)
+              LOAD_CONST              25 ('delete')
+              BUILD_TUPLE              3
+
+ 92           LOAD_CONST              26 ('(.*)(\\n)')
+              LOAD_NAME               12 (bygroups)
+              PUSH_NULL
+              LOAD_NAME               22 (Text)
+              LOAD_NAME               15 (Whitespace)
+              CALL                     2
+              BUILD_TUPLE              2
+
+ 74           BUILD_LIST              13
+
+ 95           LOAD_CONST              27 ('[^\\]].*\\n')
+              LOAD_NAME               25 (Comment)
+              BUILD_TUPLE              2
+
+ 96           LOAD_CONST              28 ('\\]')
+              LOAD_NAME               11 (Operator)
+              LOAD_CONST              29 ('#pop')
+              BUILD_TUPLE              3
+
+ 94           BUILD_LIST               2
+
+ 99           LOAD_CONST              30 ('\\n')
+              LOAD_NAME               15 (Whitespace)
+              LOAD_CONST              29 ('#pop')
+              BUILD_TUPLE              3
+
+100           LOAD_CONST              31 ('\\[_[^_]*_]')
+              LOAD_NAME               11 (Operator)
+              BUILD_TUPLE              2
+
+ 98           BUILD_LIST               2
+
+103           LOAD_NAME               26 (include)
+              PUSH_NULL
+              LOAD_CONST              32 ('specialText')
+              CALL                     1
+
+104           LOAD_CONST              33 ('\\[')
+              LOAD_NAME               18 (Generic)
+              LOAD_ATTR               46 (Inserted)
+              BUILD_TUPLE              2
+
+105           LOAD_CONST              34 ('[^\\n\\[]+')
+              LOAD_NAME               18 (Generic)
+              LOAD_ATTR               46 (Inserted)
+              BUILD_TUPLE              2
+
+102           BUILD_LIST               3
+
+108           LOAD_NAME               26 (include)
+              PUSH_NULL
+              LOAD_CONST              32 ('specialText')
+              CALL                     1
+
+109           LOAD_CONST              33 ('\\[')
+              LOAD_NAME               18 (Generic)
+              LOAD_ATTR               48 (Deleted)
+              BUILD_TUPLE              2
+
+110           LOAD_CONST              34 ('[^\\n\\[]+')
+              LOAD_NAME               18 (Generic)
+              LOAD_ATTR               48 (Deleted)
+              BUILD_TUPLE              2
+
+107           BUILD_LIST               3
+
+ 73           LOAD_CONST              35 (('root', 'comment', 'specialText', 'insert', 'delete'))
+              BUILD_CONST_KEY_MAP      5
+              STORE_NAME              27 (tokens)
+              LOAD_CONST              36 (())
+              STORE_NAME              28 (__static_attributes__)
+              RETURN_CONST            37 (None)
+
+Disassembly of <code object WDiffLexer at 0x000002E8E08B5290, file "pygments/lexers/diff.py", line 115>:
+115           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('WDiffLexer')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (115)
+              STORE_NAME               3 (__firstlineno__)
+
+116           LOAD_CONST               2 ('\nA wdiff lexer.\n\nNote that:\n\n* It only works with normal output (without options like ``-l``).\n* If the target files contain "[-", "-]", "{+", or "+}",\n  especially they are unbalanced, the lexer will get confused.\n')
+              STORE_NAME               4 (__doc__)
+
+126           LOAD_CONST               3 ('WDiff')
+              STORE_NAME               5 (name)
+
+127           LOAD_CONST               4 ('https://www.gnu.org/software/wdiff/')
+              STORE_NAME               6 (url)
+
+128           LOAD_CONST               5 ('wdiff')
+              BUILD_LIST               1
+              STORE_NAME               7 (aliases)
+
+129           LOAD_CONST               6 ('*.wdiff')
+              BUILD_LIST               1
+              STORE_NAME               8 (filenames)
+
+130           BUILD_LIST               0
+              STORE_NAME               9 (mimetypes)
+
+131           LOAD_CONST               7 ('2.2')
+              STORE_NAME              10 (version_added)
+
+133           LOAD_NAME               11 (re)
+              LOAD_ATTR               24 (MULTILINE)
+              LOAD_NAME               11 (re)
+              LOAD_ATTR               26 (DOTALL)
+              BINARY_OP                7 (|)
+              STORE_NAME              14 (flags)
+
+139           LOAD_CONST               8 ('\\{\\+')
+              STORE_NAME              15 (ins_op)
+
+140           LOAD_CONST               9 ('\\+\\}')
+              STORE_NAME              16 (ins_cl)
+
+141           LOAD_CONST              10 ('\\[\\-')
+              STORE_NAME              17 (del_op)
+
+142           LOAD_CONST              11 ('\\-\\]')
+              STORE_NAME              18 (del_cl)
+
+143           LOAD_CONST              12 ('[^{}[\\]+-]+')
+              STORE_NAME              19 (normal)
+
+146           LOAD_NAME               15 (ins_op)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               42 (Inserted)
+              LOAD_CONST              13 ('inserted')
+              BUILD_TUPLE              3
+
+147           LOAD_NAME               17 (del_op)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               44 (Deleted)
+              LOAD_CONST              14 ('deleted')
+              BUILD_TUPLE              3
+
+148           LOAD_NAME               19 (normal)
+              LOAD_NAME               23 (Text)
+              BUILD_TUPLE              2
+
+149           LOAD_CONST              15 ('.')
+              LOAD_NAME               23 (Text)
+              BUILD_TUPLE              2
+
+145           BUILD_LIST               4
+
+152           LOAD_NAME               15 (ins_op)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               42 (Inserted)
+              LOAD_CONST              16 ('#push')
+              BUILD_TUPLE              3
+
+153           LOAD_NAME               17 (del_op)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               42 (Inserted)
+              LOAD_CONST              16 ('#push')
+              BUILD_TUPLE              3
+
+154           LOAD_NAME               18 (del_cl)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               42 (Inserted)
+              LOAD_CONST              17 ('#pop')
+              BUILD_TUPLE              3
+
+156           LOAD_NAME               16 (ins_cl)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               42 (Inserted)
+              LOAD_CONST              17 ('#pop')
+              BUILD_TUPLE              3
+
+157           LOAD_NAME               19 (normal)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               42 (Inserted)
+              BUILD_TUPLE              2
+
+158           LOAD_CONST              15 ('.')
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               42 (Inserted)
+              BUILD_TUPLE              2
+
+151           BUILD_LIST               6
+
+161           LOAD_NAME               17 (del_op)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               44 (Deleted)
+              LOAD_CONST              16 ('#push')
+              BUILD_TUPLE              3
+
+162           LOAD_NAME               15 (ins_op)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               44 (Deleted)
+              LOAD_CONST              16 ('#push')
+              BUILD_TUPLE              3
+
+163           LOAD_NAME               16 (ins_cl)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               44 (Deleted)
+              LOAD_CONST              17 ('#pop')
+              BUILD_TUPLE              3
+
+165           LOAD_NAME               18 (del_cl)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               44 (Deleted)
+              LOAD_CONST              17 ('#pop')
+              BUILD_TUPLE              3
+
+166           LOAD_NAME               19 (normal)
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               44 (Deleted)
+              BUILD_TUPLE              2
+
+167           LOAD_CONST              15 ('.')
+              LOAD_NAME               20 (Generic)
+              LOAD_ATTR               44 (Deleted)
+              BUILD_TUPLE              2
+
+160           BUILD_LIST               6
+
+144           LOAD_CONST              18 (('root', 'inserted', 'deleted'))
+              BUILD_CONST_KEY_MAP      3
+              STORE_NAME              24 (tokens)
+              LOAD_CONST              19 (())
+              STORE_NAME              25 (__static_attributes__)
+              RETURN_CONST            20 (None)

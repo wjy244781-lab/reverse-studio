@@ -1,0 +1,268 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nInternal debugging utilities, that are not expected to be used in the rest of\nthe codebase.\n\nWARNING: Code in this module may change without prior notice!\n')
+              STORE_NAME               0 (__doc__)
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('StringIO',))
+              IMPORT_NAME              1 (io)
+              IMPORT_FROM              2 (StringIO)
+              STORE_NAME               2 (StringIO)
+              POP_TOP
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('Path',))
+              IMPORT_NAME              3 (pathlib)
+              IMPORT_FROM              4 (Path)
+              STORE_NAME               4 (Path)
+              POP_TOP
+
+ 10           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (None)
+              IMPORT_NAME              5 (subprocess)
+              STORE_NAME               5 (subprocess)
+
+ 12           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('TransformNode',))
+              IMPORT_NAME              6 (matplotlib.transforms)
+              IMPORT_FROM              7 (TransformNode)
+              STORE_NAME               7 (TransformNode)
+              POP_TOP
+
+ 15           LOAD_CONST               4 (None)
+              LOAD_CONST               6 (('highlight',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST               7 (<code object graphviz_dump_transform at 0x00000275606A92A0, file "matplotlib/_internal_utils.py", line 15>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME               8 (graphviz_dump_transform)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object graphviz_dump_transform at 0x00000275606A92A0, file "matplotlib/_internal_utils.py", line 15>:
+  --           MAKE_CELL                2 (highlight)
+               MAKE_CELL                4 (recurse)
+               MAKE_CELL                5 (seen)
+
+  15           RESUME                   0
+
+  34           LOAD_DEREF               2 (highlight)
+               POP_JUMP_IF_NOT_NONE     3 (to L1)
+
+  35           LOAD_FAST                0 (transform)
+               BUILD_LIST               1
+               STORE_DEREF              2 (highlight)
+
+  36   L1:     LOAD_GLOBAL              1 (set + NULL)
+               CALL                     0
+               STORE_DEREF              5 (seen)
+
+  38           LOAD_FAST                2 (highlight)
+               LOAD_FAST                4 (recurse)
+               LOAD_FAST                5 (seen)
+               BUILD_TUPLE              3
+               LOAD_CONST               2 (<code object recurse at 0x00000275606434B0, file "matplotlib/_internal_utils.py", line 38>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              4 (recurse)
+
+  58           LOAD_GLOBAL              3 (StringIO + NULL)
+               CALL                     0
+               STORE_FAST               3 (buf)
+
+  59           LOAD_FAST                3 (buf)
+               LOAD_ATTR                5 (write + NULL|self)
+               LOAD_CONST               3 ('digraph G {\n')
+               CALL                     1
+               POP_TOP
+
+  60           LOAD_DEREF               4 (recurse)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      3 (transform, buf)
+               CALL                     2
+               POP_TOP
+
+  61           LOAD_FAST                3 (buf)
+               LOAD_ATTR                5 (write + NULL|self)
+               LOAD_CONST               4 ('}\n')
+               CALL                     1
+               POP_TOP
+
+  62           LOAD_GLOBAL              6 (subprocess)
+               LOAD_ATTR                8 (run)
+               PUSH_NULL
+
+  63           LOAD_CONST               5 ('dot')
+               LOAD_CONST               6 ('-T')
+               LOAD_GLOBAL             11 (Path + NULL)
+               LOAD_FAST                1 (dest)
+               CALL                     1
+               LOAD_ATTR               12 (suffix)
+               LOAD_CONST               7 (1)
+               LOAD_CONST               1 (None)
+               BINARY_SLICE
+               LOAD_CONST               8 ('-o')
+               LOAD_FAST                1 (dest)
+               BUILD_LIST               5
+
+  64           LOAD_FAST                3 (buf)
+               LOAD_ATTR               15 (getvalue + NULL|self)
+               CALL                     0
+               LOAD_ATTR               17 (encode + NULL|self)
+               LOAD_CONST               9 ('utf-8')
+               CALL                     1
+               LOAD_CONST              10 (True)
+
+  62           LOAD_CONST              11 (('input', 'check'))
+               CALL_KW                  3
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+Disassembly of <code object recurse at 0x00000275606434B0, file "matplotlib/_internal_utils.py", line 38>:
+  --           COPY_FREE_VARS           3
+
+  38           RESUME                   0
+
+  39           LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST                0 (root)
+               CALL                     1
+               LOAD_DEREF               8 (seen)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        1 (to L1)
+
+  40           RETURN_CONST             0 (None)
+
+  41   L1:     LOAD_DEREF               8 (seen)
+               LOAD_ATTR                3 (add + NULL|self)
+               LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST                0 (root)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+
+  42           BUILD_MAP                0
+               STORE_FAST               2 (props)
+
+  43           LOAD_GLOBAL              5 (type + NULL)
+               LOAD_FAST                0 (root)
+               CALL                     1
+               LOAD_ATTR                6 (__name__)
+               STORE_FAST               3 (label)
+
+  44           LOAD_FAST                0 (root)
+               LOAD_ATTR                8 (_invalid)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L2)
+
+  45           LOAD_CONST               1 ('[')
+               LOAD_FAST                3 (label)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (']')
+               BUILD_STRING             3
+               STORE_FAST               3 (label)
+
+  46   L2:     LOAD_FAST                0 (root)
+               LOAD_DEREF               6 (highlight)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        5 (to L3)
+
+  47           LOAD_CONST               3 ('bold')
+               LOAD_FAST                2 (props)
+               LOAD_CONST               4 ('style')
+               STORE_SUBSCR
+
+  48   L3:     LOAD_CONST               5 ('box')
+               LOAD_FAST                2 (props)
+               LOAD_CONST               6 ('shape')
+               STORE_SUBSCR
+
+  49           LOAD_CONST               7 ('"%s"')
+               LOAD_FAST                3 (label)
+               BINARY_OP                6 (%)
+               LOAD_FAST                2 (props)
+               LOAD_CONST               8 ('label')
+               STORE_SUBSCR
+
+  50           LOAD_CONST               9 (' ')
+               LOAD_ATTR               11 (join + NULL|self)
+               LOAD_GLOBAL             13 (map + NULL)
+               LOAD_CONST              10 ('{0[0]}={0[1]}')
+               LOAD_ATTR               14 (format)
+               LOAD_FAST                2 (props)
+               LOAD_ATTR               17 (items + NULL|self)
+               CALL                     0
+               CALL                     2
+               CALL                     1
+               STORE_FAST               2 (props)
+
+  51           LOAD_FAST                1 (buf)
+               LOAD_ATTR               19 (write + NULL|self)
+               LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST                0 (root)
+               CALL                     1
+               FORMAT_SIMPLE
+               LOAD_CONST              11 (' [')
+               LOAD_FAST                2 (props)
+               FORMAT_SIMPLE
+               LOAD_CONST              12 ('];\n')
+               BUILD_STRING             4
+               CALL                     1
+               POP_TOP
+
+  52           LOAD_GLOBAL             21 (vars + NULL)
+               LOAD_FAST                0 (root)
+               CALL                     1
+               LOAD_ATTR               17 (items + NULL|self)
+               CALL                     0
+               GET_ITER
+       L4:     FOR_ITER               108 (to L7)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   69 (key, val)
+
+  53           LOAD_GLOBAL             23 (isinstance + NULL)
+               LOAD_FAST                5 (val)
+               LOAD_GLOBAL             24 (TransformNode)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L5)
+               JUMP_BACKWARD           28 (to L4)
+       L5:     LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST                0 (root)
+               CALL                     1
+               LOAD_FAST                5 (val)
+               LOAD_ATTR               26 (_parents)
+               CONTAINS_OP              0
+               POP_JUMP_IF_TRUE         2 (to L6)
+               JUMP_BACKWARD           55 (to L4)
+
+  54   L6:     LOAD_FAST                1 (buf)
+               LOAD_ATTR               19 (write + NULL|self)
+               LOAD_CONST              13 ('"')
+               LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST                0 (root)
+               CALL                     1
+               FORMAT_SIMPLE
+               LOAD_CONST              14 ('" -> "')
+               LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST                5 (val)
+               CALL                     1
+               FORMAT_SIMPLE
+               LOAD_CONST              15 ('" [label="')
+
+  55           LOAD_FAST                4 (key)
+               FORMAT_SIMPLE
+               LOAD_CONST              16 ('", fontsize=10];\n')
+
+  54           BUILD_STRING             7
+               CALL                     1
+               POP_TOP
+
+  56           LOAD_DEREF               7 (recurse)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     81 (val, buf)
+               CALL                     2
+               POP_TOP
+               JUMP_BACKWARD          110 (to L4)
+
+  52   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)

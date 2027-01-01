@@ -1,0 +1,30 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 126 行
+def assert_(cond, *args):
+    if not cond:
+        raise AssertionError(*args)
+    return None
+
+# 原文件第 130 行
+def check_string_type(value, title):
+    if type(value) is str:
+        return value
+    raise AssertionError('{0} must be of type str (got {1})'.format(title, repr(value)))
+
+# 原文件第 360 行
+def check_input(wsgi_input):
+    for attr in ('read', 'readline', 'readlines', '__iter__'):
+        assert_(hasattr(wsgi_input, attr), f"wsgi.input ({wsgi_input!r}) doesn't have the attribute {attr!s}")
+    return None
+
+# 原文件第 366 行
+def check_errors(wsgi_errors):
+    for attr in ('flush', 'write', 'writelines'):
+        assert_(hasattr(wsgi_errors, attr), f"wsgi.errors ({wsgi_errors!r}) doesn't have the attribute {attr!s}")
+    return None
+
+# 原文件第 432 行
+def check_iterator(iterator):
+    assert_(not isinstance(iterator, (str, bytes)), 'You should not return a string as your application iterator, instead return a single-item list containing a bytestring.')
+    return None

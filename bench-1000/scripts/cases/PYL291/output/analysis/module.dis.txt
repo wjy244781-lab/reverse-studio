@@ -1,0 +1,294 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nCommunicability.\n')
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (networkx)
+              STORE_NAME               2 (nx)
+
+  6           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('not_implemented_for',))
+              IMPORT_NAME              3 (networkx.utils)
+              IMPORT_FROM              4 (not_implemented_for)
+              STORE_NAME               4 (not_implemented_for)
+              POP_TOP
+
+  8           LOAD_CONST               4 ('communicability')
+              LOAD_CONST               5 ('communicability_exp')
+              BUILD_LIST               2
+              STORE_NAME               5 (__all__)
+
+ 11           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               6 ('directed')
+              CALL                     1
+
+ 12           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               7 ('multigraph')
+              CALL                     1
+
+ 13           LOAD_NAME                2 (nx)
+              LOAD_ATTR               12 (_dispatchable)
+
+ 14           LOAD_CONST               8 (<code object communicability at 0x0000015BD61BEA70, file "networkx/algorithms/communicability_alg.py", line 11>)
+              MAKE_FUNCTION
+
+ 13           CALL                     0
+
+ 12           CALL                     0
+
+ 11           CALL                     0
+
+ 14           STORE_NAME               7 (communicability)
+
+ 93           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               6 ('directed')
+              CALL                     1
+
+ 94           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               7 ('multigraph')
+              CALL                     1
+
+ 95           LOAD_NAME                2 (nx)
+              LOAD_ATTR               12 (_dispatchable)
+
+ 96           LOAD_CONST               9 (<code object communicability_exp at 0x0000015BD615A830, file "networkx/algorithms/communicability_alg.py", line 93>)
+              MAKE_FUNCTION
+
+ 95           CALL                     0
+
+ 94           CALL                     0
+
+ 93           CALL                     0
+
+ 96           STORE_NAME               8 (communicability_exp)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object communicability at 0x0000015BD61BEA70, file "networkx/algorithms/communicability_alg.py", line 11>:
+ 11           RESUME                   0
+
+ 70           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (numpy)
+              STORE_FAST               1 (np)
+
+ 72           LOAD_GLOBAL              3 (list + NULL)
+              LOAD_FAST                0 (G)
+              CALL                     1
+              STORE_FAST               2 (nodelist)
+
+ 73           LOAD_GLOBAL              4 (nx)
+              LOAD_ATTR                6 (to_numpy_array)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      2 (G, nodelist)
+              CALL                     2
+              STORE_FAST               3 (A)
+
+ 75           LOAD_CONST               3 (1)
+              LOAD_FAST_LOAD_FAST     51 (A, A)
+              LOAD_CONST               4 (0.0)
+              COMPARE_OP             103 (!=)
+              STORE_SUBSCR
+
+ 76           LOAD_FAST                1 (np)
+              LOAD_ATTR                8 (linalg)
+              LOAD_ATTR               11 (eigh + NULL|self)
+              LOAD_FAST                3 (A)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (w, vec)
+
+ 77           LOAD_FAST                1 (np)
+              LOAD_ATTR               13 (exp + NULL|self)
+              LOAD_FAST                4 (w)
+              CALL                     1
+              STORE_FAST               6 (expw)
+
+ 78           LOAD_GLOBAL             15 (dict + NULL)
+              LOAD_GLOBAL             17 (zip + NULL)
+              LOAD_FAST                2 (nodelist)
+              LOAD_GLOBAL             19 (range + NULL)
+              LOAD_GLOBAL             21 (len + NULL)
+              LOAD_FAST                2 (nodelist)
+              CALL                     1
+              CALL                     1
+              CALL                     2
+              CALL                     1
+              STORE_FAST               7 (mapping)
+
+ 79           BUILD_MAP                0
+              STORE_FAST               8 (c)
+
+ 81           LOAD_FAST                0 (G)
+              GET_ITER
+      L1:     FOR_ITER               101 (to L6)
+              STORE_FAST               9 (u)
+
+ 82           BUILD_MAP                0
+              LOAD_FAST_LOAD_FAST    137 (c, u)
+              STORE_SUBSCR
+
+ 83           LOAD_FAST                0 (G)
+              GET_ITER
+      L2:     FOR_ITER                88 (to L5)
+              STORE_FAST              10 (v)
+
+ 84           LOAD_CONST               1 (0)
+              STORE_FAST              11 (s)
+
+ 85           LOAD_FAST_LOAD_FAST    121 (mapping, u)
+              BINARY_SUBSCR
+              STORE_FAST              12 (p)
+
+ 86           LOAD_FAST_LOAD_FAST    122 (mapping, v)
+              BINARY_SUBSCR
+              STORE_FAST              13 (q)
+
+ 87           LOAD_GLOBAL             19 (range + NULL)
+              LOAD_GLOBAL             21 (len + NULL)
+              LOAD_FAST                2 (nodelist)
+              CALL                     1
+              CALL                     1
+              GET_ITER
+      L3:     FOR_ITER                35 (to L4)
+              STORE_FAST              14 (j)
+
+ 88           LOAD_FAST_LOAD_FAST    181 (s, vec)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_FAST               14 (j)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST               12 (p)
+              BINARY_SUBSCR
+              LOAD_FAST                5 (vec)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_FAST               14 (j)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST               13 (q)
+              BINARY_SUBSCR
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST    110 (expw, j)
+              BINARY_SUBSCR
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              STORE_FAST              11 (s)
+              JUMP_BACKWARD           37 (to L3)
+
+ 87   L4:     END_FOR
+              POP_TOP
+
+ 89           LOAD_GLOBAL             23 (float + NULL)
+              LOAD_FAST               11 (s)
+              CALL                     1
+              LOAD_FAST_LOAD_FAST    137 (c, u)
+              BINARY_SUBSCR
+              LOAD_FAST               10 (v)
+              STORE_SUBSCR
+              JUMP_BACKWARD           90 (to L2)
+
+ 83   L5:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD          103 (to L1)
+
+ 81   L6:     END_FOR
+              POP_TOP
+
+ 90           LOAD_FAST                8 (c)
+              RETURN_VALUE
+
+Disassembly of <code object communicability_exp at 0x0000015BD615A830, file "networkx/algorithms/communicability_alg.py", line 93>:
+ 93           RESUME                   0
+
+149           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (scipy)
+              STORE_FAST               1 (sp)
+
+151           LOAD_GLOBAL              3 (list + NULL)
+              LOAD_FAST                0 (G)
+              CALL                     1
+              STORE_FAST               2 (nodelist)
+
+152           LOAD_GLOBAL              4 (nx)
+              LOAD_ATTR                6 (to_numpy_array)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      2 (G, nodelist)
+              CALL                     2
+              STORE_FAST               3 (A)
+
+154           LOAD_CONST               3 (1)
+              LOAD_FAST_LOAD_FAST     51 (A, A)
+              LOAD_CONST               4 (0.0)
+              COMPARE_OP             103 (!=)
+              STORE_SUBSCR
+
+156           LOAD_FAST                1 (sp)
+              LOAD_ATTR                8 (linalg)
+              LOAD_ATTR               11 (expm + NULL|self)
+              LOAD_FAST                3 (A)
+              CALL                     1
+              STORE_FAST               4 (expA)
+
+157           LOAD_GLOBAL             13 (dict + NULL)
+              LOAD_GLOBAL             15 (zip + NULL)
+              LOAD_FAST                2 (nodelist)
+              LOAD_GLOBAL             17 (range + NULL)
+              LOAD_GLOBAL             19 (len + NULL)
+              LOAD_FAST                2 (nodelist)
+              CALL                     1
+              CALL                     1
+              CALL                     2
+              CALL                     1
+              STORE_FAST               5 (mapping)
+
+158           BUILD_MAP                0
+              STORE_FAST               6 (c)
+
+159           LOAD_FAST                0 (G)
+              GET_ITER
+      L1:     FOR_ITER                41 (to L4)
+              STORE_FAST               7 (u)
+
+160           BUILD_MAP                0
+              LOAD_FAST_LOAD_FAST    103 (c, u)
+              STORE_SUBSCR
+
+161           LOAD_FAST                0 (G)
+              GET_ITER
+      L2:     FOR_ITER                28 (to L3)
+              STORE_FAST               8 (v)
+
+162           LOAD_GLOBAL             21 (float + NULL)
+              LOAD_FAST_LOAD_FAST     69 (expA, mapping)
+              LOAD_FAST                7 (u)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     88 (mapping, v)
+              BINARY_SUBSCR
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              CALL                     1
+              LOAD_FAST_LOAD_FAST    103 (c, u)
+              BINARY_SUBSCR
+              LOAD_FAST                8 (v)
+              STORE_SUBSCR
+              JUMP_BACKWARD           30 (to L2)
+
+161   L3:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           43 (to L1)
+
+159   L4:     END_FOR
+              POP_TOP
+
+163           LOAD_FAST                6 (c)
+              RETURN_VALUE

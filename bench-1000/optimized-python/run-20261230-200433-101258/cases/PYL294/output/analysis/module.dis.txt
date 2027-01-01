@@ -1,0 +1,411 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ("\nConversion from ctypes to dtype.\n\nIn an ideal world, we could achieve this through the PEP3118 buffer protocol,\nsomething like::\n\n    def dtype_from_ctypes_type(t):\n        # needed to ensure that the shape of `t` is within memoryview.format\n        class DummyStruct(ctypes.Structure):\n            _fields_ = [('a', t)]\n\n        # empty to avoid memory allocation\n        ctype_0 = (DummyStruct * 0)()\n        mv = memoryview(ctype_0)\n\n        # convert the struct, and slice back out the field\n        return _dtype_from_pep3118(mv.format)['a']\n\nUnfortunately, this fails because:\n\n* ctypes cannot handle length-0 arrays with PEP3118 (bpo-32782)\n* PEP3118 cannot represent unions, but both numpy and ctypes can\n* ctypes cannot handle big-endian structs with PEP3118 (bpo-32780)\n")
+              STORE_NAME               0 (__doc__)
+
+ 29           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (numpy)
+              STORE_NAME               2 (np)
+
+ 32           LOAD_CONST               3 (<code object _from_ctypes_array at 0x000001EF5F378B70, file "numpy/_core/_dtype_ctypes.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME               3 (_from_ctypes_array)
+
+ 36           LOAD_CONST               4 (<code object _from_ctypes_structure at 0x000001EF5F13A680, file "numpy/_core/_dtype_ctypes.py", line 36>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (_from_ctypes_structure)
+
+ 74           LOAD_CONST               5 (<code object _from_ctypes_scalar at 0x000001EF5F28ED30, file "numpy/_core/_dtype_ctypes.py", line 74>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (_from_ctypes_scalar)
+
+ 86           LOAD_CONST               6 (<code object _from_ctypes_union at 0x000001EF5F28EF10, file "numpy/_core/_dtype_ctypes.py", line 86>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_from_ctypes_union)
+
+103           LOAD_CONST               7 (<code object dtype_from_ctypes_type at 0x000001EF5F07E450, file "numpy/_core/_dtype_ctypes.py", line 103>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (dtype_from_ctypes_type)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object _from_ctypes_array at 0x000001EF5F378B70, file "numpy/_core/_dtype_ctypes.py", line 32>:
+ 32           RESUME                   0
+
+ 33           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (dtype)
+              PUSH_NULL
+              LOAD_GLOBAL              5 (dtype_from_ctypes_type + NULL)
+              LOAD_FAST                0 (t)
+              LOAD_ATTR                6 (_type_)
+              CALL                     1
+              LOAD_FAST                0 (t)
+              LOAD_ATTR                8 (_length_)
+              BUILD_TUPLE              1
+              BUILD_TUPLE              2
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _from_ctypes_structure at 0x000001EF5F13A680, file "numpy/_core/_dtype_ctypes.py", line 36>:
+ 36           RESUME                   0
+
+ 37           LOAD_FAST                0 (t)
+              LOAD_ATTR                0 (_fields_)
+              GET_ITER
+      L1:     FOR_ITER                29 (to L3)
+              STORE_FAST               1 (item)
+
+ 38           LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (item)
+              CALL                     1
+              LOAD_CONST               1 (2)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           20 (to L1)
+
+ 39   L2:     LOAD_GLOBAL              5 (TypeError + NULL)
+
+ 40           LOAD_CONST               2 ('ctypes bitfields have no dtype equivalent')
+
+ 39           CALL                     1
+              RAISE_VARARGS            1
+
+ 37   L3:     END_FOR
+              POP_TOP
+
+ 42           LOAD_GLOBAL              7 (hasattr + NULL)
+              LOAD_FAST                0 (t)
+              LOAD_CONST               3 ('_pack_')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE      204 (to L6)
+
+ 43           LOAD_CONST               4 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              4 (ctypes)
+              STORE_FAST               2 (ctypes)
+
+ 44           BUILD_LIST               0
+              STORE_FAST               3 (formats)
+
+ 45           BUILD_LIST               0
+              STORE_FAST               4 (offsets)
+
+ 46           BUILD_LIST               0
+              STORE_FAST               5 (names)
+
+ 47           LOAD_CONST               4 (0)
+              STORE_FAST               6 (current_offset)
+
+ 48           LOAD_FAST                0 (t)
+              LOAD_ATTR                0 (_fields_)
+              GET_ITER
+      L4:     FOR_ITER               134 (to L5)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  120 (fname, ftyp)
+
+ 49           LOAD_FAST                5 (names)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                7 (fname)
+              CALL                     1
+              POP_TOP
+
+ 50           LOAD_FAST                3 (formats)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_GLOBAL             13 (dtype_from_ctypes_type + NULL)
+              LOAD_FAST                8 (ftyp)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+
+ 53           LOAD_GLOBAL             15 (min + NULL)
+              LOAD_FAST                0 (t)
+              LOAD_ATTR               16 (_pack_)
+              LOAD_FAST                2 (ctypes)
+              LOAD_ATTR               19 (alignment + NULL|self)
+              LOAD_FAST                8 (ftyp)
+              CALL                     1
+              CALL                     2
+              STORE_FAST               9 (effective_pack)
+
+ 55           LOAD_FAST_LOAD_FAST    105 (current_offset, effective_pack)
+              BINARY_OP                0 (+)
+              LOAD_CONST               5 (1)
+              BINARY_OP               10 (-)
+              LOAD_FAST                9 (effective_pack)
+              BINARY_OP                2 (//)
+
+ 56           LOAD_FAST                9 (effective_pack)
+
+ 54           BINARY_OP                5 (*)
+              STORE_FAST               6 (current_offset)
+
+ 57           LOAD_FAST                4 (offsets)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                6 (current_offset)
+              CALL                     1
+              POP_TOP
+
+ 58           LOAD_FAST_LOAD_FAST     98 (current_offset, ctypes)
+              LOAD_ATTR               21 (sizeof + NULL|self)
+              LOAD_FAST                8 (ftyp)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (current_offset)
+              JUMP_BACKWARD          136 (to L4)
+
+ 48   L5:     END_FOR
+              POP_TOP
+
+ 60           LOAD_GLOBAL             22 (np)
+              LOAD_ATTR               24 (dtype)
+              PUSH_NULL
+
+ 61           LOAD_FAST                3 (formats)
+
+ 62           LOAD_FAST                4 (offsets)
+
+ 63           LOAD_FAST                5 (names)
+
+ 64           LOAD_FAST                2 (ctypes)
+              LOAD_ATTR               21 (sizeof + NULL|self)
+              LOAD_FAST                0 (t)
+              CALL                     1
+
+ 60           LOAD_CONST               6 (('formats', 'offsets', 'names', 'itemsize'))
+              BUILD_CONST_KEY_MAP      4
+              CALL                     1
+              RETURN_VALUE
+
+ 66   L6:     BUILD_LIST               0
+              STORE_FAST              10 (fields)
+
+ 67           LOAD_FAST                0 (t)
+              LOAD_ATTR                0 (_fields_)
+              GET_ITER
+      L7:     FOR_ITER                33 (to L8)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  120 (fname, ftyp)
+
+ 68           LOAD_FAST               10 (fields)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                7 (fname)
+              LOAD_GLOBAL             13 (dtype_from_ctypes_type + NULL)
+              LOAD_FAST                8 (ftyp)
+              CALL                     1
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           35 (to L7)
+
+ 67   L8:     END_FOR
+              POP_TOP
+
+ 71           LOAD_GLOBAL             22 (np)
+              LOAD_ATTR               24 (dtype)
+              PUSH_NULL
+              LOAD_FAST               10 (fields)
+              LOAD_CONST               7 (True)
+              LOAD_CONST               8 (('align',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object _from_ctypes_scalar at 0x000001EF5F28ED30, file "numpy/_core/_dtype_ctypes.py", line 74>:
+ 74           RESUME                   0
+
+ 78           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                0 (t)
+              LOAD_CONST               1 ('__ctype_be__')
+              LOAD_CONST               2 (None)
+              CALL                     3
+              LOAD_FAST                0 (t)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE       35 (to L1)
+
+ 79           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (dtype)
+              PUSH_NULL
+              LOAD_CONST               3 ('>')
+              LOAD_FAST                0 (t)
+              LOAD_ATTR                6 (_type_)
+              BINARY_OP                0 (+)
+              CALL                     1
+              RETURN_VALUE
+
+ 80   L1:     LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                0 (t)
+              LOAD_CONST               4 ('__ctype_le__')
+              LOAD_CONST               2 (None)
+              CALL                     3
+              LOAD_FAST                0 (t)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE       35 (to L2)
+
+ 81           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (dtype)
+              PUSH_NULL
+              LOAD_CONST               5 ('<')
+              LOAD_FAST                0 (t)
+              LOAD_ATTR                6 (_type_)
+              BINARY_OP                0 (+)
+              CALL                     1
+              RETURN_VALUE
+
+ 83   L2:     LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (dtype)
+              PUSH_NULL
+              LOAD_FAST                0 (t)
+              LOAD_ATTR                6 (_type_)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _from_ctypes_union at 0x000001EF5F28EF10, file "numpy/_core/_dtype_ctypes.py", line 86>:
+ 86           RESUME                   0
+
+ 87           LOAD_CONST               1 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              0 (ctypes)
+              STORE_FAST               1 (ctypes)
+
+ 88           BUILD_LIST               0
+              STORE_FAST               2 (formats)
+
+ 89           BUILD_LIST               0
+              STORE_FAST               3 (offsets)
+
+ 90           BUILD_LIST               0
+              STORE_FAST               4 (names)
+
+ 91           LOAD_FAST                0 (t)
+              LOAD_ATTR                2 (_fields_)
+              GET_ITER
+      L1:     FOR_ITER                65 (to L2)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (fname, ftyp)
+
+ 92           LOAD_FAST                4 (names)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST                5 (fname)
+              CALL                     1
+              POP_TOP
+
+ 93           LOAD_FAST                2 (formats)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_GLOBAL              7 (dtype_from_ctypes_type + NULL)
+              LOAD_FAST                6 (ftyp)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+
+ 94           LOAD_FAST                3 (offsets)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_CONST               1 (0)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           67 (to L1)
+
+ 91   L2:     END_FOR
+              POP_TOP
+
+ 96           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (dtype)
+              PUSH_NULL
+
+ 97           LOAD_FAST                2 (formats)
+
+ 98           LOAD_FAST                3 (offsets)
+
+ 99           LOAD_FAST                4 (names)
+
+100           LOAD_FAST                1 (ctypes)
+              LOAD_ATTR               13 (sizeof + NULL|self)
+              LOAD_FAST                0 (t)
+              CALL                     1
+
+ 96           LOAD_CONST               2 (('formats', 'offsets', 'names', 'itemsize'))
+              BUILD_CONST_KEY_MAP      4
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object dtype_from_ctypes_type at 0x000001EF5F07E450, file "numpy/_core/_dtype_ctypes.py", line 103>:
+103           RESUME                   0
+
+107           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (_ctypes)
+              STORE_FAST               1 (_ctypes)
+
+108           LOAD_GLOBAL              3 (issubclass + NULL)
+              LOAD_FAST_LOAD_FAST      1 (t, _ctypes)
+              LOAD_ATTR                4 (Array)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+109           LOAD_GLOBAL              7 (_from_ctypes_array + NULL)
+              LOAD_FAST                0 (t)
+              CALL                     1
+              RETURN_VALUE
+
+110   L1:     LOAD_GLOBAL              3 (issubclass + NULL)
+              LOAD_FAST_LOAD_FAST      1 (t, _ctypes)
+              LOAD_ATTR                8 (_Pointer)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+111           LOAD_GLOBAL             11 (TypeError + NULL)
+              LOAD_CONST               3 ('ctypes pointers have no dtype equivalent')
+              CALL                     1
+              RAISE_VARARGS            1
+
+112   L2:     LOAD_GLOBAL              3 (issubclass + NULL)
+              LOAD_FAST_LOAD_FAST      1 (t, _ctypes)
+              LOAD_ATTR               12 (Structure)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L3)
+
+113           LOAD_GLOBAL             15 (_from_ctypes_structure + NULL)
+              LOAD_FAST                0 (t)
+              CALL                     1
+              RETURN_VALUE
+
+114   L3:     LOAD_GLOBAL              3 (issubclass + NULL)
+              LOAD_FAST_LOAD_FAST      1 (t, _ctypes)
+              LOAD_ATTR               16 (Union)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L4)
+
+115           LOAD_GLOBAL             19 (_from_ctypes_union + NULL)
+              LOAD_FAST                0 (t)
+              CALL                     1
+              RETURN_VALUE
+
+116   L4:     LOAD_GLOBAL             21 (isinstance + NULL)
+              LOAD_GLOBAL             23 (getattr + NULL)
+              LOAD_FAST                0 (t)
+              LOAD_CONST               4 ('_type_')
+              LOAD_CONST               2 (None)
+              CALL                     3
+              LOAD_GLOBAL             24 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L5)
+
+117           LOAD_GLOBAL             27 (_from_ctypes_scalar + NULL)
+              LOAD_FAST                0 (t)
+              CALL                     1
+              RETURN_VALUE
+
+119   L5:     LOAD_GLOBAL             29 (NotImplementedError + NULL)
+
+120           LOAD_CONST               5 ('Unknown ctypes type ')
+              LOAD_FAST                0 (t)
+              LOAD_ATTR               30 (__name__)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+
+119           CALL                     1
+              RAISE_VARARGS            1

@@ -1,0 +1,779 @@
+'''Internal support module for sre'''
+import _sre
+from  import _parser
+from _constants import *
+from _casefix import _EXTRA_CASES
+if not _sre.MAGIC == MAGIC:
+    pass
+raise AssertionError()
+_LITERAL_CODES = {
+    LITERAL,
+    NOT_LITERAL}
+_SUCCESS_CODES = {
+    SUCCESS,
+    FAILURE}
+_ASSERT_CODES = {
+    ASSERT,
+    ASSERT_NOT}
+_UNIT_CODES = _LITERAL_CODES | {
+    ANY,
+    IN}
+_REPEATING_CODES = {
+    POSSESSIVE_REPEAT: (POSSESSIVE_REPEAT, SUCCESS, POSSESSIVE_REPEAT_ONE),
+    MAX_REPEAT: (REPEAT, MAX_UNTIL, REPEAT_ONE),
+    MIN_REPEAT: (REPEAT, MIN_UNTIL, MIN_REPEAT_ONE) }
+
+def _combine_flags(flags, add_flags, del_flags, TYPE_FLAGS = _parser.TYPE_FLAGS):
+    if add_flags & TYPE_FLAGS:
+        pass
+    flags &= ~TYPE_FLAGS
+    return (flags | add_flags) & ~del_flags
+
+
+def _compile(code, pattern, flags):
+    emit = code.append
+    _len = len
+    LITERAL_CODES = _LITERAL_CODES
+    REPEATING_CODES = _REPEATING_CODES
+    SUCCESS_CODES = _SUCCESS_CODES
+    ASSERT_CODES = _ASSERT_CODES
+    iscased = None
+    tolower = None
+    fixes = None
+    if not flags & SRE_FLAG_IGNORECASE and flags & SRE_FLAG_LOCALE:
+        if flags & SRE_FLAG_UNICODE:
+            iscased = _sre.unicode_iscased
+            tolower = _sre.unicode_tolower
+            fixes = _EXTRA_CASES
+        else:
+            iscased = _sre.ascii_iscased
+            tolower = _sre.ascii_tolower
+    for op, av in pattern:
+        if op in LITERAL_CODES:
+            if not flags & SRE_FLAG_IGNORECASE:
+                emit(op)
+                emit(av)
+                continue
+            if flags & SRE_FLAG_LOCALE:
+                emit(OP_LOCALE_IGNORE[op])
+                emit(av)
+                continue
+            if not iscased(av):
+                emit(op)
+                emit(av)
+                continue
+            lo = tolower(av)
+            if not fixes:
+                emit(OP_IGNORE[op])
+                emit(lo)
+                continue
+            if lo not in fixes:
+                emit(OP_UNICODE_IGNORE[op])
+                emit(lo)
+                continue
+            emit(IN_UNI_IGNORE)
+            skip = _len(code)
+            emit(0)
+            if op is NOT_LITERAL:
+                pass
+            emit(NEGATE)
+            for k in (lo,) + fixes[lo]:
+                emit(LITERAL)
+                emit(k)
+            pattern
+            emit(FAILURE)
+            code[skip] = _len(code) - skip
+            continue
+        if op is IN:
+            (charset, hascased) = _optimize_charset(av, iscased, tolower, fixes)
+            if flags & SRE_FLAG_IGNORECASE and flags & SRE_FLAG_LOCALE:
+                emit(IN_LOC_IGNORE)
+            elif not hascased:
+                emit(IN)
+            elif not fixes:
+                emit(IN_IGNORE)
+            else:
+                emit(IN_UNI_IGNORE)
+            skip = _len(code)
+            emit(0)
+            _compile_charset(charset, flags, code)
+            code[skip] = _len(code) - skip
+            continue
+        if op is ANY:
+            if flags & SRE_FLAG_DOTALL:
+                emit(ANY_ALL)
+                continue
+            emit(ANY)
+            continue
+        if op in REPEATING_CODES:
+            if _simple(av[2]):
+                emit(REPEATING_CODES[op][2])
+                skip = _len(code)
+                emit(0)
+                emit(av[0])
+                emit(av[1])
+                _compile(code, av[2], flags)
+                emit(SUCCESS)
+                code[skip] = _len(code) - skip
+                continue
+            emit(REPEATING_CODES[op][0])
+            skip = _len(code)
+            emit(0)
+            emit(av[0])
+            emit(av[1])
+            _compile(code, av[2], flags)
+            code[skip] = _len(code) - skip
+            emit(REPEATING_CODES[op][1])
+            continue
+        if op is SUBPATTERN:
+            (group, add_flags, del_flags, p) = av
+            if group:
+                emit(MARK)
+            emit((group - 1) * 2)
+            _compile(code, p, _combine_flags(flags, add_flags, del_flags))
+            if group:
+                emit(MARK)
+                emit((group - 1) * 2 + 1)
+                continue
+            continue
+        if op is ATOMIC_GROUP:
+            emit(ATOMIC_GROUP)
+            skip = _len(code)
+            emit(0)
+            _compile(code, av, flags)
+            emit(SUCCESS)
+            code[skip] = _len(code) - skip
+            continue
+        if op in SUCCESS_CODES:
+            emit(op)
+            continue
+        if op in ASSERT_CODES:
+            emit(op)
+            skip = _len(code)
+            emit(0)
+            if av[0] >= 0:
+                emit(0)
+            else:
+                (lo, hi) = av[1].getwidth()
+                if lo > MAXCODE:
+                    pass
+                raise error('looks too much behind')
+            if lo != hi:
+                pass
+            raise PatternError('look-behind requires fixed-width pattern')
+            emit(lo)
+            _compile(code, av[1], flags)
+            emit(SUCCESS)
+            code[skip] = _len(code) - skip
+            continue
+        if op is AT:
+            emit(op)
+            if flags & SRE_FLAG_MULTILINE:
+                pass
+            av = AT_MULTILINE.get(av, av)
+            if flags & SRE_FLAG_LOCALE:
+                av = AT_LOCALE.get(av, av)
+            elif flags & SRE_FLAG_UNICODE:
+                pass
+            av = AT_UNICODE.get(av, av)
+            emit(av)
+            continue
+        if op is BRANCH:
+            emit(op)
+            tail = []
+            tailappend = tail.append
+            for av in av[1]:
+                skip = _len(code)
+                emit(0)
+                _compile(code, av, flags)
+                emit(JUMP)
+                tailappend(_len(code))
+                emit(0)
+                code[skip] = _len(code) - skip
+            emit(FAILURE)
+            for tail in tail:
+                code[tail] = _len(code) - tail
+            continue
+        if op is CATEGORY:
+            emit(op)
+            if flags & SRE_FLAG_LOCALE:
+                av = CH_LOCALE[av]
+            elif flags & SRE_FLAG_UNICODE:
+                pass
+            av = CH_UNICODE[av]
+            emit(av)
+            continue
+        if op is GROUPREF:
+            if not flags & SRE_FLAG_IGNORECASE:
+                emit(op)
+            elif flags & SRE_FLAG_LOCALE:
+                emit(GROUPREF_LOC_IGNORE)
+            elif not fixes:
+                emit(GROUPREF_IGNORE)
+            else:
+                emit(GROUPREF_UNI_IGNORE)
+            emit(av - 1)
+            continue
+        if op is GROUPREF_EXISTS:
+            emit(op)
+            emit(av[0] - 1)
+            skipyes = _len(code)
+            emit(0)
+            _compile(code, av[1], flags)
+            if av[2]:
+                emit(JUMP)
+                skipno = _len(code)
+                emit(0)
+                code[skipyes] = (_len(code) - skipyes) + 1
+                _compile(code, av[2], flags)
+                code[skipno] = _len(code) - skipno
+                continue
+            code[skipyes] = (_len(code) - skipyes) + 1
+            continue
+        raise PatternError(f'''internal: unsupported operand type {op!r}''')
+
+
+def _compile_charset(charset, flags, code):
+    emit = code.append
+    for op, av in charset:
+        emit(op)
+        if op is NEGATE:
+            continue
+        if op is LITERAL:
+            emit(av)
+            continue
+        if op is RANGE or op is RANGE_UNI_IGNORE:
+            emit(av[0])
+            emit(av[1])
+            continue
+        if op is CHARSET:
+            code.extend(av)
+            continue
+        if op is BIGCHARSET:
+            code.extend(av)
+            continue
+        if op is CATEGORY:
+            if flags & SRE_FLAG_LOCALE:
+                emit(CH_LOCALE[av])
+                continue
+            if flags & SRE_FLAG_UNICODE:
+                emit(CH_UNICODE[av])
+                continue
+            emit(av)
+            continue
+        raise PatternError(f'''internal: unsupported set operator {op!r}''')
+    emit(FAILURE)
+
+
+def _optimize_charset(charset, iscased = None, fixup = None, fixes = None):
+    out = []
+    tail = []
+    charmap = bytearray(256)
+    hascased = False
+    for op, av in charset:
+        
+        if op is LITERAL:
+            if fixup:
+                av = fixup(av)
+                charmap[av] = 1
+                if fixes and av in fixes:
+                    for k in fixes[av]:
+                        charmap[k] = 1
+                charset
+                if hascased and iscased(av):
+                    pass
+                hascased = True
+            else:
+                
+                charmap[av] = 1if op is RANGE:
+                    r = range(av[0], av[1] + 1)
+                    if fixup:
+                        if fixes:
+                            for i in map(fixup, r):
+                                charmap[i] = 1
+                                if not i in fixes:
+                                    continue
+                                
+                                for k in fixes[i]:
+                                    charmap[k] = 1
+                                map(fixup, r)
+                                continuefor i in map(fixup, r):
+                                    charmap[i] = 1if not hascased:
+                                    pass
+
+                        hascased = any(map(iscased, r))
+                    else:
+                        
+                        for i in r:
+                            charmap[i] = 1
+                        charsetif op is NEGATE:
+                            out.append((op, av))else:
+                            
+                            try:
+                                tail.append((op, av))
+                                continue
+                                runs = []
+                                q = 0
+                                p = charmap.find(1, q)
+                                if p < 0:
+                                    pass
+                                elif len(runs) >= 2:
+                                    runs = None
+                                else:
+                                    q = charmap.find(0, p)
+                                    if q < 0:
+                                        runs.append((p, len(charmap)))
+                                    else:
+                                        runs.append((p, q))
+                                if runs is not None:
+                                    for p, q in runs:
+                                        if q - p == 1:
+                                            out.append((LITERAL, p))
+                                            continue
+                                        out.append((RANGE, (p, q - 1)))
+                                    out += tail
+                                    if hascased or len(out) < len(charset):
+                                        pass
+                                    return (out, hascased)
+                                return (charset, hascased)
+                                if len(charmap) == 256:
+                                    data = _mk_bitmap(charmap)
+                                    out.append((CHARSET, data))
+                                    out += tail
+                                return (out, hascased)
+                                charmap = bytes(charmap)
+                                comps = { }
+                                mapping = bytearray(256)
+                                block = 0
+                                data = bytearray()
+                                for i in range(0, 65536, 256):
+                                    chunk = charmap[i:i + 256]
+                                    if chunk in comps:
+                                        mapping[i // 256] = comps[chunk]
+                                        continue
+                                    mapping[i // 256] = block
+                                    comps[chunk] = block
+                                    block += 1
+                                    data += chunk
+                                charset
+                                data = _mk_bitmap(data)
+                                data[0:0] = [
+                                    block] + _bytes_to_codes(mapping)
+                                out.append((BIGCHARSET, data))
+                                out += tail
+                                return (out, hascased)
+                            except IndexError:
+                                if len(charmap) == 256:
+                                    charmap += b'\x00' * 65280
+                                    continue
+                                if fixup:
+                                    if op is RANGE:
+                                        if fixes:
+                                            pass
+                                        op = RANGE_UNI_IGNORE
+                                        hascased = True
+                                    elif not op is LITERAL:
+                                        pass
+                                    raise AssertionError
+                                if hascased and iscased(av):
+                                    pass
+                                hascased = True
+                                tail.append((op, av))
+                                continue
+
+
+
+
+
+_CODEBITS = _sre.CODESIZE * 8
+MAXCODE = (1 << _CODEBITS) - 1
+_BITS_TRANS = b'0111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111'
+
+def _mk_bitmap(bits, _CODEBITS = _CODEBITS, _int = int):
+    s = bits.translate(_BITS_TRANS)[::-1]
+    return [ _int(s[i - _CODEBITS:i], 2) for None in range(len(s), 0, -_CODEBITS) ]
+
+
+def _bytes_to_codes(b):
+    a = memoryview(b).cast('I')
+    if not a.itemsize == _sre.CODESIZE:
+        pass
+    raise AssertionError
+    if not len(a) * a.itemsize == len(b):
+        pass
+    raise AssertionError
+    return a.tolist()
+
+
+def _simple(p):
+    if len(p) != 1:
+        pass
+    return False
+    (op, av) = p[0]
+    if op is SUBPATTERN:
+        if av[0] is None:
+            av[0] is None
+    return _simple(av[-1])
+    return op in _UNIT_CODES
+
+
+def _generate_overlap_table(prefix):
+    """
+Generate an overlap table for the following prefix.
+An overlap table is a table of the same size as the prefix which
+informs about the potential self-overlap for each index in the prefix:
+- if overlap[i] == 0, prefix[i:] can't overlap prefix[0:...]
+- if overlap[i] == k with 0 < k <= i, prefix[i-k+1:i+1] overlaps with
+  prefix[0:k]
+"""
+    table = [
+        0] * len(prefix)
+    for i in range(1, len(prefix)):
+        idx = table[i - 1]
+        if prefix[i] != prefix[idx]:
+            if idx == 0:
+                table[i] = 0
+                continue
+            idx = table[idx - 1]
+            if prefix[i] != prefix[idx]:
+                continue
+        table[i] = idx + 1
+    return table
+
+
+def _get_iscased(flags):
+    if not flags & SRE_FLAG_IGNORECASE:
+        pass
+    return None
+    if flags & SRE_FLAG_UNICODE:
+        pass
+    return _sre.unicode_iscased
+    return _sre.ascii_iscased
+
+
+def _get_literal_prefix(pattern, flags):
+    prefix = []
+    prefixappend = prefix.append
+    prefix_skip = None
+    iscased = _get_iscased(flags)
+    for op, av in pattern.data:
+        if op is LITERAL:
+            if iscased and iscased(av):
+                pattern.data
+            else:
+                prefixappend(av)
+        if op is SUBPATTERN:
+            (group, add_flags, del_flags, p) = av
+            flags1 = _combine_flags(flags, add_flags, del_flags)
+            if flags1 & SRE_FLAG_IGNORECASE and flags1 & SRE_FLAG_LOCALE:
+                pattern.data
+            else:
+                (prefix1, prefix_skip1, got_all) = _get_literal_prefix(p, flags1)
+                if prefix_skip is None:
+                    if group is not None:
+                        prefix_skip = len(prefix)
+                    elif prefix_skip1 is not None:
+                        pass
+                prefix_skip = len(prefix) + prefix_skip1
+                prefix.extend(prefix1)
+                if not got_all:
+                    pattern.data
+                
+                pattern.data
+        else:
+            return (prefix, prefix_skip, True)
+        return (prefix, prefix_skip, False)
+
+
+def _get_charset_prefix(pattern, flags):
+    if not pattern.data:
+        pass
+    return None
+    (op, av) = pattern.data[0]
+    if op is not SUBPATTERN:
+        pass
+    else:
+        (group, add_flags, del_flags, pattern) = av
+        flags = _combine_flags(flags, add_flags, del_flags)
+        if flags & SRE_FLAG_IGNORECASE and flags & SRE_FLAG_LOCALE:
+            pass
+        return None
+    iscased = _get_iscased(flags)
+    if op is LITERAL:
+        if iscased and iscased(av):
+            pass
+        return None
+    return [
+        (None, None)]
+    if op is BRANCH:
+        charset = []
+        charsetappend = charset.append
+        for p in av[1]:
+            if not p:
+                av[1]
+            return None
+            (op, av) = p[0]
+            if op is LITERAL:
+                if not iscased or iscased(av):
+                    charsetappend((op, av))
+                    continue
+            return None
+    return charset
+    if op is IN:
+        charset = av
+        if iscased:
+            for op, av in charset:
+                if op is LITERAL:
+                    if iscased(av):
+                        charset
+                    return None
+                if not op is RANGE:
+                    continue
+                if av[1] > 65535:
+                    pass
+                return None
+                if not any(map(iscased, range(av[0], av[1] + 1))):
+                    continue
+                return None
+    return charset
+
+
+def _compile_info(code, pattern, flags):
+    (lo, hi) = pattern.getwidth()
+    if hi > MAXCODE:
+        pass
+    hi = MAXCODE
+    if lo == 0:
+        code.extend([
+            INFO,
+            4,
+            0,
+            lo,
+            hi])
+    return None
+    prefix = []
+    prefix_skip = 0
+    charset = []
+    if not flags & SRE_FLAG_IGNORECASE or flags & SRE_FLAG_LOCALE:
+        (prefix, prefix_skip, got_all) = _get_literal_prefix(pattern, flags)
+        if not prefix:
+            pass
+    charset = _get_charset_prefix(pattern, flags)
+    emit = code.append
+    emit(INFO)
+    skip = len(code)
+    emit(0)
+    mask = 0
+    if prefix:
+        mask = SRE_INFO_PREFIX
+        if prefix_skip is None and got_all:
+            pass
+        mask = mask | SRE_INFO_LITERAL
+    elif charset:
+        pass
+    mask = mask | SRE_INFO_CHARSET
+    emit(mask)
+    if lo < MAXCODE:
+        emit(lo)
+    else:
+        emit(MAXCODE)
+        prefix = prefix[:MAXCODE]
+    emit(hi)
+    if prefix:
+        emit(len(prefix))
+        if prefix_skip is None:
+            pass
+        prefix_skip = len(prefix)
+        emit(prefix_skip)
+        code.extend(prefix)
+        code.extend(_generate_overlap_table(prefix))
+    elif charset:
+        (charset, hascased) = _optimize_charset(charset)
+        if hascased:
+            pass
+        raise AssertionError
+    _compile_charset(charset, flags, code)
+    code[skip] = len(code) - skip
+
+
+def isstring(obj):
+    return isinstance(obj, (str, bytes))
+
+
+def _code(p, flags):
+    flags = p.state.flags | flags
+    code = []
+    _compile_info(code, p, flags)
+    _compile(code, p.data, flags)
+    code.append(SUCCESS)
+    return code
+
+
+def _hex_code(code):
+    return '[%s]' % ', '.join(        ('%#0*x' % (_sre.CODESIZE * 2 + 2, x) for x in .0)
+)
+
+
+def dis(code):
+    import sys
+    labels = set()
+    level = 0
+    offset_width = len(str(len(code) - 1))
+    
+    def dis_(start, end):
+        
+        def print_(*args, to = None):
+            if to is not None:
+                labels.add(to)
+            args += ('(to %d)' % (to,),)
+            '%*d%s ' % (offset_width, start, ':' if start in labels else '.')(end = '  ' * (level - 1))
+            print(*args)
+
+        
+        def print_2(*args):
+            None(end = ' ' * (offset_width + 2 * level))
+            print(*args)
+
+        level += 1
+        i = start
+        if i < end:
+            start = i
+            op = code[i]
+            i += 1
+            op = OPCODES[op]
+            if op in (SUCCESS, FAILURE, ANY, ANY_ALL, MAX_UNTIL, MIN_UNTIL, NEGATE):
+                print_(op)
+            elif op in (LITERAL, NOT_LITERAL, LITERAL_IGNORE, NOT_LITERAL_IGNORE, LITERAL_UNI_IGNORE, NOT_LITERAL_UNI_IGNORE, LITERAL_LOC_IGNORE, NOT_LITERAL_LOC_IGNORE):
+                arg = code[i]
+                i += 1
+                print_(op, '%#02x (%r)' % (arg, chr(arg)))
+            elif op is AT:
+                arg = code[i]
+                i += 1
+                arg = str(ATCODES[arg])
+                if not arg[:3] == 'AT_':
+                    pass
+                raise AssertionError
+                print_(op, arg[3:])
+            elif op is CATEGORY:
+                arg = code[i]
+                i += 1
+                arg = str(CHCODES[arg])
+                if not arg[:9] == 'CATEGORY_':
+                    pass
+                raise AssertionError
+                print_(op, arg[9:])
+            elif op in (IN, IN_IGNORE, IN_UNI_IGNORE, IN_LOC_IGNORE):
+                skip = code[i]
+                op(skip, to = i + skip)
+                dis_(i + 1, i + skip)
+                i += skip
+            elif op in (RANGE, RANGE_UNI_IGNORE):
+                (lo, hi) = code[i:i + 2]
+                i += 2
+                print_(op, '%#02x %#02x (%r-%r)' % (lo, hi, chr(lo), chr(hi)))
+            elif op is CHARSET:
+                print_(op, _hex_code(code[i:i + 256 // _CODEBITS]))
+                i += 256 // _CODEBITS
+            elif op is BIGCHARSET:
+                arg = code[i]
+                i += 1
+                mapping = list(b''.join(                    (x.to_bytes(_sre.CODESIZE, sys.byteorder) for x in .0)
+))
+                print_(op, arg, mapping)
+                i += 256 // _sre.CODESIZE
+                level += 1
+                for j in range(arg):
+                    print_2(_hex_code(code[i:i + 256 // _CODEBITS]))
+                    i += 256 // _CODEBITS
+                print_
+                level -= 1
+            elif op in (MARK, GROUPREF, GROUPREF_IGNORE, GROUPREF_UNI_IGNORE, GROUPREF_LOC_IGNORE):
+                arg = code[i]
+                i += 1
+                print_(op, arg)
+            elif op is JUMP:
+                skip = code[i]
+                op(skip, to = i + skip)
+                i += 1
+            elif op is BRANCH:
+                skip = code[i]
+                op(skip, to = i + skip)
+                if skip:
+                    dis_(i + 1, i + skip)
+                    i += skip
+                    start = i
+                    skip = code[i]
+                    if skip:
+                        continue
+                i += 1
+            elif op in (REPEAT, REPEAT_ONE, MIN_REPEAT_ONE, POSSESSIVE_REPEAT, POSSESSIVE_REPEAT_ONE):
+                (skip, min, max) = code[i:i + 3]
+                if max == MAXREPEAT:
+                    pass
+                max = 'MAXREPEAT'
+                op(skip, min, max, to = i + skip)
+                dis_(i + 3, i + skip)
+                i += skip
+            elif op is GROUPREF_EXISTS:
+                (arg, skip) = code[i:i + 2]
+                op(arg, skip, to = i + skip)
+                i += 2
+            elif op in (ASSERT, ASSERT_NOT):
+                (skip, arg) = code[i:i + 2]
+                op(skip, arg, to = i + skip)
+                dis_(i + 2, i + skip)
+                i += skip
+            elif op is ATOMIC_GROUP:
+                skip = code[i]
+                op(skip, to = i + skip)
+                dis_(i + 1, i + skip)
+                i += skip
+            elif op is INFO:
+                (skip, flags, min, max) = code[i:i + 4]
+                if max == MAXREPEAT:
+                    pass
+                max = 'MAXREPEAT'
+                op(skip, bin(flags), min, max, to = i + skip)
+                start = i + 4
+                if flags & SRE_INFO_PREFIX:
+                    (prefix_len, prefix_skip) = code[i + 4:i + 6]
+                    print_2('  prefix_skip', prefix_skip)
+                    start = i + 6
+                    prefix = code[start:start + prefix_len]
+                    print_2('  prefix', '[%s]' % ', '.join(                        ('%#02x' % x for x in .0)
+), '(%r)' % ''.join(map(chr, prefix)))
+                    start += prefix_len
+                    print_2('  overlap', code[start:start + prefix_len])
+                start += prefix_len
+                if flags & SRE_INFO_CHARSET:
+                    level += 1
+                    print_2('in')
+                    dis_(start, i + skip)
+                level -= 1
+                i += skip
+            else:
+                raise ValueError(op)
+            if i < end:
+                continue
+        level -= 1
+
+    dis_(0, len(code))
+
+
+def compile(p, flags = 0):
+    if isstring(p):
+        pattern = p
+        p = _parser.parse(p, flags)
+    else:
+        pattern = None
+    code = _code(p, flags)
+    if flags & SRE_FLAG_DEBUG:
+        print()
+    dis(code)
+    groupindex = p.state.groupdict
+    indexgroup = [
+        None] * p.state.groups
+    for k, i in groupindex.items():
+        indexgroup[i] = k
+    return _sre.compile(pattern, flags | p.state.flags, code, p.state.groups - 1, groupindex, tuple(indexgroup))

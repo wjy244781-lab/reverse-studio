@@ -1,0 +1,643 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Common utilities for the various process_* implementations.\n\nThis file is only meant to be imported by the platform-specific implementations\nof subprocess utilities, and it contains tools that are common to all of them.\n')
+              STORE_NAME               0 (__doc__)
+
+ 17           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (os)
+              STORE_NAME               1 (os)
+
+ 18           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (shlex)
+              STORE_NAME               2 (shlex)
+
+ 19           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (subprocess)
+              STORE_NAME               3 (subprocess)
+
+ 20           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              4 (sys)
+              STORE_NAME               4 (sys)
+
+ 21           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('IO', 'Any', 'Callable', 'List', 'Union'))
+              IMPORT_NAME              5 (typing)
+              IMPORT_FROM              6 (IO)
+              STORE_NAME               6 (IO)
+              IMPORT_FROM              7 (Any)
+              STORE_NAME               7 (Any)
+              IMPORT_FROM              8 (Callable)
+              STORE_NAME               8 (Callable)
+              IMPORT_FROM              9 (List)
+              STORE_NAME               9 (List)
+              IMPORT_FROM             10 (Union)
+              STORE_NAME              10 (Union)
+              POP_TOP
+
+ 23           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('py3compat',))
+              IMPORT_NAME             11 (IPython.utils)
+              IMPORT_FROM             12 (py3compat)
+              STORE_NAME              12 (py3compat)
+              POP_TOP
+
+ 29           LOAD_CONST               5 ('stream')
+              LOAD_NAME                6 (IO)
+              LOAD_NAME                7 (Any)
+              BINARY_SUBSCR
+              LOAD_CONST               6 ('return')
+              LOAD_NAME               13 (bytes)
+              BUILD_TUPLE              4
+              LOAD_CONST               7 (<code object read_no_interrupt at 0x0000023679AC71B0, file "IPython/utils/_process_common.py", line 29>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              14 (read_no_interrupt)
+
+ 47           LOAD_NAME                3 (subprocess)
+              LOAD_ATTR               30 (PIPE)
+
+ 44           BUILD_TUPLE              1
+              LOAD_CONST               8 ('cmd')
+
+ 45           LOAD_NAME               10 (Union)
+              LOAD_NAME               16 (str)
+              LOAD_NAME                9 (List)
+              LOAD_NAME               16 (str)
+              BINARY_SUBSCR
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+ 44           LOAD_CONST               9 ('callback')
+
+ 46           LOAD_NAME                8 (Callable)
+              LOAD_NAME                3 (subprocess)
+              LOAD_ATTR               34 (Popen)
+              BUILD_LIST               1
+              LOAD_NAME               18 (int)
+              LOAD_NAME               16 (str)
+              BINARY_OP                7 (|)
+              LOAD_NAME               13 (bytes)
+              BINARY_OP                7 (|)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+ 44           LOAD_CONST               6 ('return')
+
+ 48           LOAD_NAME               18 (int)
+              LOAD_NAME               16 (str)
+              BINARY_OP                7 (|)
+              LOAD_NAME               13 (bytes)
+              BINARY_OP                7 (|)
+
+ 44           BUILD_TUPLE              6
+              LOAD_CONST              10 (<code object process_handler at 0x00000236798D5D40, file "IPython/utils/_process_common.py", line 44>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              19 (process_handler)
+
+120           LOAD_CONST              11 (<code object getoutput at 0x0000023679AF5730, file "IPython/utils/_process_common.py", line 120>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (getoutput)
+
+143           LOAD_CONST              12 (<code object getoutputerror at 0x0000023679B24990, file "IPython/utils/_process_common.py", line 143>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (getoutputerror)
+
+160           LOAD_CONST              13 (<code object get_output_error_code at 0x00000236799E6D80, file "IPython/utils/_process_common.py", line 160>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (get_output_error_code)
+
+184           LOAD_CONST              15 ((False, True))
+              LOAD_CONST              14 (<code object arg_split at 0x0000023679A71420, file "IPython/utils/_process_common.py", line 184>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              23 (arg_split)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object read_no_interrupt at 0x0000023679AC71B0, file "IPython/utils/_process_common.py", line 29>:
+  29           RESUME                   0
+
+  35           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              0 (errno)
+               STORE_FAST               1 (errno)
+
+  37           NOP
+
+  38   L1:     LOAD_FAST                0 (stream)
+               LOAD_ATTR                3 (read + NULL|self)
+               CALL                     0
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  39           LOAD_GLOBAL              4 (IOError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       37 (to L7)
+               STORE_FAST               2 (err)
+
+  40   L4:     LOAD_FAST                2 (err)
+               LOAD_ATTR                0 (errno)
+               LOAD_FAST                1 (errno)
+               LOAD_ATTR                6 (EINTR)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        1 (to L5)
+
+  41           RAISE_VARARGS            0
+
+  40   L5:     POP_EXCEPT
+               LOAD_CONST               2 (None)
+               STORE_FAST               2 (err)
+               DELETE_FAST              2 (err)
+               RETURN_CONST             2 (None)
+
+  --   L6:     LOAD_CONST               2 (None)
+               STORE_FAST               2 (err)
+               DELETE_FAST              2 (err)
+               RERAISE                  1
+
+  39   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L8 [1] lasti
+  L4 to L5 -> L6 [1] lasti
+  L6 to L8 -> L8 [1] lasti
+
+Disassembly of <code object process_handler at 0x00000236798D5D40, file "IPython/utils/_process_common.py", line 44>:
+  44            RESUME                   0
+
+  72            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR                2 (stdout)
+                LOAD_ATTR                5 (flush + NULL|self)
+                CALL                     0
+                POP_TOP
+
+  73            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR                6 (stderr)
+                LOAD_ATTR                5 (flush + NULL|self)
+                CALL                     0
+                POP_TOP
+
+  75            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR                8 (platform)
+                LOAD_CONST               1 ('win32')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       23 (to L1)
+                LOAD_FAST                2 (stderr)
+                LOAD_GLOBAL             10 (subprocess)
+                LOAD_ATTR               12 (PIPE)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE        3 (to L1)
+
+  76            LOAD_CONST               2 (False)
+                STORE_FAST               3 (close_fds)
+                JUMP_FORWARD             2 (to L2)
+
+  78    L1:     LOAD_CONST               3 (True)
+                STORE_FAST               3 (close_fds)
+
+  80    L2:     LOAD_GLOBAL             15 (isinstance + NULL)
+                LOAD_FAST                0 (cmd)
+                LOAD_GLOBAL             16 (str)
+                CALL                     2
+                STORE_FAST               4 (shell)
+
+  82            LOAD_CONST               4 (None)
+                STORE_FAST               5 (executable)
+
+  83            LOAD_FAST                4 (shell)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       59 (to L3)
+                LOAD_GLOBAL             18 (os)
+                LOAD_ATTR               20 (name)
+                LOAD_CONST               5 ('posix')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       39 (to L3)
+                LOAD_CONST               6 ('SHELL')
+                LOAD_GLOBAL             18 (os)
+                LOAD_ATTR               22 (environ)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       19 (to L3)
+
+  84            LOAD_GLOBAL             18 (os)
+                LOAD_ATTR               22 (environ)
+                LOAD_CONST               6 ('SHELL')
+                BINARY_SUBSCR
+                STORE_FAST               5 (executable)
+
+  85    L3:     LOAD_GLOBAL             10 (subprocess)
+                LOAD_ATTR               24 (Popen)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      4 (cmd, shell)
+
+  86            LOAD_FAST                5 (executable)
+
+  87            LOAD_GLOBAL             10 (subprocess)
+                LOAD_ATTR               12 (PIPE)
+
+  88            LOAD_GLOBAL             10 (subprocess)
+                LOAD_ATTR               12 (PIPE)
+
+  89            LOAD_FAST                2 (stderr)
+
+  90            LOAD_FAST                3 (close_fds)
+
+  85            LOAD_CONST               7 (('shell', 'executable', 'stdin', 'stdout', 'stderr', 'close_fds'))
+                CALL_KW                  7
+                STORE_FAST               6 (p)
+
+  92            NOP
+
+  93    L4:     LOAD_FAST                1 (callback)
+                PUSH_NULL
+                LOAD_FAST                6 (p)
+                CALL                     1
+                STORE_FAST               7 (out)
+
+ 104    L5:     LOAD_FAST                6 (p)
+                LOAD_ATTR               30 (returncode)
+                POP_JUMP_IF_NOT_NONE    33 (to L7)
+
+ 105            NOP
+
+ 106    L6:     LOAD_FAST                6 (p)
+                LOAD_ATTR               33 (terminate + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 107            LOAD_FAST                6 (p)
+                LOAD_ATTR               35 (poll + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 111    L7:     LOAD_FAST                6 (p)
+                LOAD_ATTR               30 (returncode)
+                POP_JUMP_IF_NOT_NONE    19 (to L10)
+
+ 112            NOP
+
+ 113    L8:     LOAD_FAST                6 (p)
+                LOAD_ATTR               39 (kill + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 117    L9:     LOAD_FAST                7 (out)
+                RETURN_VALUE
+
+ 111   L10:     NOP
+
+ 117            LOAD_FAST                7 (out)
+                RETURN_VALUE
+
+  --   L11:     PUSH_EXC_INFO
+
+  94            LOAD_GLOBAL             26 (KeyboardInterrupt)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       76 (to L13)
+                POP_TOP
+
+  95            LOAD_GLOBAL             29 (print + NULL)
+                LOAD_CONST               8 ('^C')
+                CALL                     1
+                POP_TOP
+
+  96            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR                2 (stdout)
+                LOAD_ATTR                5 (flush + NULL|self)
+                CALL                     0
+                POP_TOP
+
+  97            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR                6 (stderr)
+                LOAD_ATTR                5 (flush + NULL|self)
+                CALL                     0
+                POP_TOP
+
+  98            LOAD_CONST               4 (None)
+                STORE_FAST               7 (out)
+       L12:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 166 (to L5)
+
+  94   L13:     RERAISE                  0
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L15:     PUSH_EXC_INFO
+
+ 108            LOAD_GLOBAL             36 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L17)
+                POP_TOP
+
+ 109   L16:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 136 (to L7)
+
+ 108   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L19:     PUSH_EXC_INFO
+
+ 114            LOAD_GLOBAL             36 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L21)
+                POP_TOP
+
+ 115   L20:     POP_EXCEPT
+
+ 117            LOAD_FAST                7 (out)
+                RETURN_VALUE
+
+ 114   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L23:     PUSH_EXC_INFO
+
+ 104            LOAD_FAST                6 (p)
+                LOAD_ATTR               30 (returncode)
+                POP_JUMP_IF_NOT_NONE    50 (to L31)
+
+ 105   L24:     NOP
+
+ 106   L25:     LOAD_FAST                6 (p)
+                LOAD_ATTR               33 (terminate + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 107            LOAD_FAST                6 (p)
+                LOAD_ATTR               35 (poll + NULL|self)
+                CALL                     0
+                POP_TOP
+       L26:     JUMP_FORWARD            16 (to L31)
+
+  --   L27:     PUSH_EXC_INFO
+
+ 108            LOAD_GLOBAL             36 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L29)
+                POP_TOP
+
+ 109   L28:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L31)
+
+ 108   L29:     RERAISE                  0
+
+  --   L30:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 111   L31:     LOAD_FAST                6 (p)
+                LOAD_ATTR               30 (returncode)
+                POP_JUMP_IF_NOT_NONE    34 (to L39)
+
+ 112   L32:     NOP
+
+ 113   L33:     LOAD_FAST                6 (p)
+                LOAD_ATTR               39 (kill + NULL|self)
+                CALL                     0
+                POP_TOP
+       L34:     RERAISE                  0
+
+  --   L35:     PUSH_EXC_INFO
+
+ 114            LOAD_GLOBAL             36 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L37)
+                POP_TOP
+
+ 115   L36:     POP_EXCEPT
+                RERAISE                  0
+
+ 114   L37:     RERAISE                  0
+
+  --   L38:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 111   L39:     RERAISE                  0
+
+  --   L40:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L4 to L5 -> L11 [0]
+  L6 to L7 -> L15 [0]
+  L8 to L9 -> L19 [0]
+  L11 to L12 -> L14 [1] lasti
+  L12 to L13 -> L23 [0]
+  L13 to L14 -> L14 [1] lasti
+  L14 to L15 -> L23 [0]
+  L15 to L16 -> L18 [1] lasti
+  L17 to L18 -> L18 [1] lasti
+  L19 to L20 -> L22 [1] lasti
+  L21 to L22 -> L22 [1] lasti
+  L23 to L24 -> L40 [1] lasti
+  L25 to L26 -> L27 [2]
+  L26 to L27 -> L40 [1] lasti
+  L27 to L28 -> L30 [3] lasti
+  L28 to L29 -> L40 [1] lasti
+  L29 to L30 -> L30 [3] lasti
+  L30 to L32 -> L40 [1] lasti
+  L33 to L34 -> L35 [2]
+  L34 to L35 -> L40 [1] lasti
+  L35 to L36 -> L38 [3] lasti
+  L36 to L37 -> L40 [1] lasti
+  L37 to L38 -> L38 [3] lasti
+  L38 to L40 -> L40 [1] lasti
+
+Disassembly of <code object getoutput at 0x0000023679AF5730, file "IPython/utils/_process_common.py", line 120>:
+120           RESUME                   0
+
+136           LOAD_GLOBAL              1 (process_handler + NULL)
+              LOAD_FAST                0 (cmd)
+              LOAD_CONST               1 (<code object <lambda> at 0x0000023679A86100, file "IPython/utils/_process_common.py", line 136>)
+              MAKE_FUNCTION
+              LOAD_GLOBAL              2 (subprocess)
+              LOAD_ATTR                4 (STDOUT)
+              CALL                     3
+              STORE_FAST               1 (out)
+
+137           LOAD_FAST                1 (out)
+              POP_JUMP_IF_NOT_NONE     1 (to L1)
+
+138           RETURN_CONST             2 ('')
+
+139   L1:     LOAD_GLOBAL              7 (isinstance + NULL)
+              LOAD_FAST                1 (out)
+              LOAD_GLOBAL              8 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+140   L2:     LOAD_GLOBAL             10 (py3compat)
+              LOAD_ATTR               12 (decode)
+              PUSH_NULL
+              LOAD_FAST                1 (out)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x0000023679A86100, file "IPython/utils/_process_common.py", line 136>:
+136           RESUME                   0
+              LOAD_FAST                0 (p)
+              LOAD_ATTR                1 (communicate + NULL|self)
+              CALL                     0
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+Disassembly of <code object getoutputerror at 0x0000023679B24990, file "IPython/utils/_process_common.py", line 143>:
+143           RESUME                   0
+
+158           LOAD_GLOBAL              1 (get_output_error_code + NULL)
+              LOAD_FAST                0 (cmd)
+              CALL                     1
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (2)
+              BINARY_SLICE
+              RETURN_VALUE
+
+Disassembly of <code object get_output_error_code at 0x00000236799E6D80, file "IPython/utils/_process_common.py", line 160>:
+160           RESUME                   0
+
+178           LOAD_GLOBAL              1 (process_handler + NULL)
+              LOAD_FAST                0 (cmd)
+              LOAD_CONST               1 (<code object <lambda> at 0x0000023679B26010, file "IPython/utils/_process_common.py", line 178>)
+              MAKE_FUNCTION
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (out_err, p)
+
+179           LOAD_FAST                1 (out_err)
+              POP_JUMP_IF_NOT_NONE    15 (to L1)
+
+180           LOAD_CONST               2 ('')
+              LOAD_CONST               2 ('')
+              LOAD_FAST                2 (p)
+              LOAD_ATTR                2 (returncode)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+181   L1:     LOAD_FAST                1 (out_err)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (out, err)
+
+182           LOAD_GLOBAL              4 (py3compat)
+              LOAD_ATTR                6 (decode)
+              PUSH_NULL
+              LOAD_FAST                3 (out)
+              CALL                     1
+              LOAD_GLOBAL              4 (py3compat)
+              LOAD_ATTR                6 (decode)
+              PUSH_NULL
+              LOAD_FAST                4 (err)
+              CALL                     1
+              LOAD_FAST                2 (p)
+              LOAD_ATTR                2 (returncode)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x0000023679B26010, file "IPython/utils/_process_common.py", line 178>:
+178           RESUME                   0
+              LOAD_FAST                0 (p)
+              LOAD_ATTR                1 (communicate + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (p)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object arg_split at 0x0000023679A71420, file "IPython/utils/_process_common.py", line 184>:
+ 184            RESUME                   0
+
+ 197            LOAD_GLOBAL              0 (shlex)
+                LOAD_ATTR                0 (shlex)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (s, posix)
+                LOAD_CONST               1 (('posix',))
+                CALL_KW                  2
+                STORE_FAST               3 (lex)
+
+ 198            LOAD_CONST               2 (True)
+                LOAD_FAST                3 (lex)
+                STORE_ATTR               1 (whitespace_split)
+
+ 205            LOAD_CONST               3 ('')
+                LOAD_FAST                3 (lex)
+                STORE_ATTR               2 (commenters)
+
+ 206            BUILD_LIST               0
+                STORE_FAST               4 (tokens)
+
+ 207            NOP
+
+ 208    L1:     NOP
+
+ 209    L2:     LOAD_FAST                4 (tokens)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_GLOBAL              9 (next + NULL)
+                LOAD_FAST                3 (lex)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 207    L3:     JUMP_BACKWARD           29 (to L1)
+
+  --    L4:     PUSH_EXC_INFO
+
+ 210            LOAD_GLOBAL             10 (StopIteration)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L6)
+                POP_TOP
+
+ 211    L5:     POP_EXCEPT
+
+ 219            LOAD_FAST                4 (tokens)
+                RETURN_VALUE
+
+ 212    L6:     LOAD_GLOBAL             12 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       39 (to L9)
+                POP_TOP
+
+ 213            LOAD_FAST                2 (strict)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        1 (to L7)
+
+ 214            RAISE_VARARGS            0
+
+ 216    L7:     LOAD_FAST                4 (tokens)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_FAST                3 (lex)
+                LOAD_ATTR               14 (token)
+                CALL                     1
+                POP_TOP
+
+ 217    L8:     POP_EXCEPT
+
+ 219            LOAD_FAST                4 (tokens)
+                RETURN_VALUE
+
+ 212    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L10 [1] lasti
+  L6 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti

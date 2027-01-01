@@ -1,0 +1,384 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (re)
+              STORE_NAME               0 (re)
+
+  2           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (unicodedata)
+              STORE_NAME               1 (unicodedata)
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (functools)
+              STORE_NAME               2 (functools)
+
+  5           LOAD_CONST               2 (1)
+              LOAD_CONST               3 (('CharBuffer', 'CharWidths'))
+              IMPORT_NAME              3 (types)
+              IMPORT_FROM              4 (CharBuffer)
+              STORE_NAME               4 (CharBuffer)
+              IMPORT_FROM              5 (CharWidths)
+              STORE_NAME               5 (CharWidths)
+              POP_TOP
+
+  6           LOAD_CONST               2 (1)
+              LOAD_CONST               4 (('trace',))
+              IMPORT_NAME              6 (trace)
+              IMPORT_FROM              6 (trace)
+              STORE_NAME               6 (trace)
+              POP_TOP
+
+  8           LOAD_NAME                0 (re)
+              LOAD_ATTR               14 (compile)
+              PUSH_NULL
+              LOAD_CONST               5 ('\\x1b\\[[ -@]*[A-~]')
+              CALL                     1
+              STORE_NAME               8 (ANSI_ESCAPE_SEQUENCE)
+
+  9           LOAD_NAME                0 (re)
+              LOAD_ATTR               14 (compile)
+              PUSH_NULL
+              LOAD_CONST               6 ('\\x01.*?\\x02')
+              CALL                     1
+              STORE_NAME               9 (ZERO_WIDTH_BRACKET)
+
+ 10           LOAD_NAME               10 (str)
+              LOAD_ATTR               23 (maketrans + NULL|self)
+              LOAD_CONST               7 ('')
+              LOAD_CONST               7 ('')
+              LOAD_CONST               8 (('\x01', '\x02'))
+              BUILD_CONST_KEY_MAP      2
+              CALL                     1
+              STORE_NAME              12 (ZERO_WIDTH_TRANS)
+
+ 13           LOAD_NAME                2 (functools)
+              LOAD_ATTR               26 (cache)
+
+ 14           LOAD_CONST               9 ('c')
+              LOAD_NAME               10 (str)
+              LOAD_CONST              10 ('return')
+              LOAD_NAME               14 (int)
+              BUILD_TUPLE              4
+              LOAD_CONST              11 (<code object str_width at 0x0000015604295920, file "_pyrepl/utils.py", line 13>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+
+ 13           CALL                     0
+
+ 14           STORE_NAME              15 (str_width)
+
+ 23           LOAD_CONST              12 ('s')
+              LOAD_NAME               10 (str)
+              LOAD_CONST              10 ('return')
+              LOAD_NAME               14 (int)
+              BUILD_TUPLE              4
+              LOAD_CONST              13 (<code object wlen at 0x0000015603D61E90, file "_pyrepl/utils.py", line 23>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              16 (wlen)
+
+ 33           LOAD_CONST              18 ((False,))
+              LOAD_CONST              12 ('s')
+              LOAD_NAME               10 (str)
+              LOAD_CONST              14 ('including_content')
+              LOAD_NAME               17 (bool)
+              LOAD_CONST              10 ('return')
+              LOAD_NAME               10 (str)
+              BUILD_TUPLE              6
+              LOAD_CONST              15 (<code object unbracket at 0x0000015604295A50, file "_pyrepl/utils.py", line 33>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              18 (unbracket)
+
+ 44           LOAD_CONST              16 ('buffer')
+              LOAD_NAME               10 (str)
+              LOAD_CONST              10 ('return')
+              LOAD_NAME               19 (tuple)
+              LOAD_NAME                4 (CharBuffer)
+              LOAD_NAME                5 (CharWidths)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              BUILD_TUPLE              4
+              LOAD_CONST              17 (<code object disp_str at 0x0000015603F2C760, file "_pyrepl/utils.py", line 44>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              20 (disp_str)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object str_width at 0x0000015604295920, file "_pyrepl/utils.py", line 13>:
+ 13           RESUME                   0
+
+ 15           LOAD_GLOBAL              1 (ord + NULL)
+              LOAD_FAST                0 (c)
+              CALL                     1
+              LOAD_CONST               1 (128)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+ 16           RETURN_CONST             2 (1)
+
+ 17   L1:     LOAD_GLOBAL              2 (unicodedata)
+              LOAD_ATTR                4 (east_asian_width)
+              PUSH_NULL
+              LOAD_FAST                0 (c)
+              CALL                     1
+              STORE_FAST               1 (w)
+
+ 18           LOAD_FAST                1 (w)
+              LOAD_CONST               3 (('N', 'Na', 'H', 'A'))
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+ 19           RETURN_CONST             2 (1)
+
+ 20   L2:     RETURN_CONST             4 (2)
+
+Disassembly of <code object wlen at 0x0000015603D61E90, file "_pyrepl/utils.py", line 23>:
+ 23           RESUME                   0
+
+ 24           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (s)
+              CALL                     1
+              LOAD_CONST               1 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+              LOAD_FAST                0 (s)
+              LOAD_CONST               2 ('\x1a')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+ 25           LOAD_GLOBAL              3 (str_width + NULL)
+              LOAD_FAST                0 (s)
+              CALL                     1
+              RETURN_VALUE
+
+ 26   L1:     LOAD_GLOBAL              5 (sum + NULL)
+              LOAD_CONST               3 (<code object <genexpr> at 0x00000156042A0130, file "_pyrepl/utils.py", line 26>)
+              MAKE_FUNCTION
+              LOAD_FAST                0 (s)
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              STORE_FAST               1 (length)
+
+ 28           LOAD_GLOBAL              6 (ANSI_ESCAPE_SEQUENCE)
+              LOAD_ATTR                9 (findall + NULL|self)
+              LOAD_FAST                0 (s)
+              CALL                     1
+              STORE_FAST               2 (sequence)
+
+ 29           LOAD_FAST                0 (s)
+              LOAD_ATTR               11 (count + NULL|self)
+              LOAD_CONST               2 ('\x1a')
+              CALL                     1
+              STORE_FAST               3 (ctrl_z_cnt)
+
+ 30           LOAD_FAST                1 (length)
+              LOAD_GLOBAL              5 (sum + NULL)
+              LOAD_CONST               4 (<code object <genexpr> at 0x00000156042A1F30, file "_pyrepl/utils.py", line 30>)
+              MAKE_FUNCTION
+              LOAD_FAST                2 (sequence)
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              BINARY_OP               10 (-)
+              LOAD_FAST                3 (ctrl_z_cnt)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000156042A0130, file "_pyrepl/utils.py", line 26>:
+  26           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (i)
+               LOAD_GLOBAL              1 (str_width + NULL)
+               LOAD_FAST                1 (i)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x00000156042A1F30, file "_pyrepl/utils.py", line 30>:
+  30           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (i)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                1 (i)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object unbracket at 0x0000015604295A50, file "_pyrepl/utils.py", line 33>:
+ 33           RESUME                   0
+
+ 39           LOAD_FAST                1 (including_content)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       22 (to L1)
+
+ 40           LOAD_GLOBAL              0 (ZERO_WIDTH_BRACKET)
+              LOAD_ATTR                3 (sub + NULL|self)
+              LOAD_CONST               1 ('')
+              LOAD_FAST                0 (s)
+              CALL                     2
+              RETURN_VALUE
+
+ 41   L1:     LOAD_FAST                0 (s)
+              LOAD_ATTR                5 (translate + NULL|self)
+              LOAD_GLOBAL              6 (ZERO_WIDTH_TRANS)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object disp_str at 0x0000015603F2C760, file "_pyrepl/utils.py", line 44>:
+ 44           RESUME                   0
+
+ 56           BUILD_LIST               0
+              STORE_FAST               1 (chars)
+
+ 57           BUILD_LIST               0
+              STORE_FAST               2 (char_widths)
+
+ 59           LOAD_FAST                0 (buffer)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+
+ 60           LOAD_FAST_LOAD_FAST     18 (chars, char_widths)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+ 62   L1:     LOAD_FAST                0 (buffer)
+              GET_ITER
+      L2:     FOR_ITER               240 (to L6)
+              STORE_FAST               3 (c)
+
+ 63           LOAD_FAST                3 (c)
+              LOAD_CONST               1 ('\x1a')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       36 (to L3)
+
+ 64           LOAD_FAST                1 (chars)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST                3 (c)
+              CALL                     1
+              POP_TOP
+
+ 65           LOAD_FAST                2 (char_widths)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_CONST               2 (2)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           45 (to L2)
+
+ 66   L3:     LOAD_GLOBAL              3 (ord + NULL)
+              LOAD_FAST                3 (c)
+              CALL                     1
+              LOAD_CONST               3 (128)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       36 (to L4)
+
+ 67           LOAD_FAST                1 (chars)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST                3 (c)
+              CALL                     1
+              POP_TOP
+
+ 68           LOAD_FAST                2 (char_widths)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_CONST               4 (1)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           96 (to L2)
+
+ 69   L4:     LOAD_GLOBAL              4 (unicodedata)
+              LOAD_ATTR                6 (category)
+              PUSH_NULL
+              LOAD_FAST                3 (c)
+              CALL                     1
+              LOAD_ATTR                9 (startswith + NULL|self)
+              LOAD_CONST               5 ('C')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       59 (to L5)
+
+ 70           LOAD_CONST               6 ('\\u%04x')
+              LOAD_GLOBAL              3 (ord + NULL)
+              LOAD_FAST                3 (c)
+              CALL                     1
+              BINARY_OP                6 (%)
+              STORE_FAST               3 (c)
+
+ 71           LOAD_FAST                1 (chars)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST                3 (c)
+              CALL                     1
+              POP_TOP
+
+ 72           LOAD_FAST                2 (char_widths)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST                3 (c)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          197 (to L2)
+
+ 74   L5:     LOAD_FAST                1 (chars)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST                3 (c)
+              CALL                     1
+              POP_TOP
+
+ 75           LOAD_FAST                2 (char_widths)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_GLOBAL             13 (str_width + NULL)
+              LOAD_FAST                3 (c)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          242 (to L2)
+
+ 62   L6:     END_FOR
+              POP_TOP
+
+ 76           LOAD_GLOBAL             15 (trace + NULL)
+              LOAD_CONST               7 ('disp_str({buffer}) = {s}, {b}')
+              LOAD_GLOBAL             17 (repr + NULL)
+              LOAD_FAST                0 (buffer)
+              CALL                     1
+              LOAD_FAST_LOAD_FAST     18 (chars, char_widths)
+              LOAD_CONST               8 (('buffer', 's', 'b'))
+              CALL_KW                  4
+              POP_TOP
+
+ 77           LOAD_FAST_LOAD_FAST     18 (chars, char_widths)
+              BUILD_TUPLE              2
+              RETURN_VALUE

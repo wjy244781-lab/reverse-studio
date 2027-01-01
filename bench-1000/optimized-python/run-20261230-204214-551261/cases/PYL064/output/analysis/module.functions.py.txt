@@ -1,0 +1,13 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 134 行
+def demo_app(environ, start_response):
+    from io import StringIO
+    stdout = StringIO()
+    print('Hello world!', file=stdout)
+    print(file=stdout)
+    h = sorted(environ.items())
+    for k, v in h:
+        print(k, '=', repr(v), file=stdout)
+    start_response('200 OK', [('Content-Type', 'text/plain; charset=utf-8')])
+    return [stdout.getvalue().encode('utf-8')]

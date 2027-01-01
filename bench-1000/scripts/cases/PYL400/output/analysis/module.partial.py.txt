@@ -1,0 +1,443 @@
+'''
+General helpers required for `tqdm.std`.
+'''
+import os
+import re
+import sys
+from functools import partial, partialmethod, wraps
+from inspect import signature
+from unicodedata import east_asian_width
+from warnings import warn
+from weakref import proxy
+(_range, _unich, _unicode, _basestring) = (range, chr, str, str)
+CUR_OS = sys.platform
+IS_WIN = any(    (CUR_OS.startswith(i) for i in .0)
+)
+IS_NIX = any(    (CUR_OS.startswith(i) for i in .0)
+)
+RE_ANSI = re.compile('\\x1b\\[[;\\d]*[A-Za-z]')
+
+if IS_WIN:
+    import colorama
+else:
+    raise ImportError
+
+try:
+    None(strip = False)
+    
+    def envwrap(prefix, types = None, is_method = False):
+        '''
+Override parameter defaults via `os.environ[prefix + param_name]`.
+Maps UPPER_CASE env vars map to lower_case param names.
+camelCase isn\'t supported (because Windows ignores case).
+
+Precedence (highest first):
+
+- call (`foo(a=3)`)
+- environ (`FOO_A=2`)
+- signature (`def foo(a=1)`)
+
+Parameters
+----------
+prefix  : str
+    Env var prefix, e.g. "FOO_"
+types  : dict, optional
+    Fallback mappings `{\'param_name\': type, ...}` if types cannot be
+    inferred from function signature.
+    Consider using `types=collections.defaultdict(lambda: ast.literal_eval)`.
+is_method  : bool, optional
+    Whether to use `functools.partialmethod`. If (default: False) use `functools.partial`.
+
+Examples
+--------
+```
+$ cat foo.py
+from tqdm.utils import envwrap
+@envwrap("FOO_")
+def test(a=1, b=2, c=3):
+    print(f"received: a={a}, b={b}, c={c}")
+
+$ FOO_A=42 FOO_C=1337 python -c \'import foo; foo.test(c=99)\'
+received: a=42, b=2, c=99
+```
+'''
+        if types is None:
+            pass
+        types = { }
+        i = len(prefix)
+        env_overrides = { k[i:].lower(): v for k, v in os.environ.items() if k.startswith(prefix) }
+        part = partialmethod if is_method else partial
+        
+        def wrap(func):
+            params = signature(func).parameters
+            overrides = { k: v for k, v in env_overrides.items() if k in params }
+            for param in overrides:
+                if param.annotation is not param.empty:
+                    for typ in getattr(param.annotation, '__args__', (param.annotation,)):
+                        
+                        overrides[k] = typ(overrides[k])
+                        getattr(param.annotation, '__args__', (param.annotation,))
+                        continue
+                        continue
+                        if param.default is not None:
+                            overrides[k] = type(param.default)(overrides[k])
+                            continue
+                        
+                        try:
+                            overrides[k] = types[k](overrides[k])
+                            continue
+                            return part(*(func,), **{ })
+                            except Exception:
+                                continue
+                        except KeyError:
+                            continue
+
+
+
+        return wrap
+
+    
+    class FormatReplace(object):
+        '''
+>>> a = FormatReplace(\'something\')
+>>> f"{a:5d}"
+\'something\'
+'''
+        
+        def __init__(self, replace = ''):
+            self.replace = replace
+            self.format_called = 0
+
+        
+        def __format__(self, _):
+            self.format_called += 1
+            return self.replace
+
+
+    
+    class Comparable(object):
+        '''Assumes child has self._comparable attr/@property'''
+        
+        def __lt__(self, other):
+            return self._comparable < other._comparable
+
+        
+        def __le__(self, other):
+            if not self < other:
+                self < other
+            return self == other
+
+        
+        def __eq__(self, other):
+            return self._comparable == other._comparable
+
+        
+        def __ne__(self, other):
+            return not (self == other)
+
+        
+        def __gt__(self, other):
+            return not (self <= other)
+
+        
+        def __ge__(self, other):
+            return not (self < other)
+
+
+    
+    class ObjectWrapper(object):
+        
+        def __getattr__(self, name):
+            return getattr(self._wrapped, name)
+
+        
+        def __setattr__(self, name, value):
+            return setattr(self._wrapped, name, value)
+
+        
+        def wrapper_getattr(self, name):
+            '''Actual `self.getattr` rather than self._wrapped.getattr'''
+            
+            try:
+                return object.__getattr__(self, name)
+            except AttributeError:
+                return getattr(self, name)
+
+
+        
+        def wrapper_setattr(self, name, value):
+            '''Actual `self.setattr` rather than self._wrapped.setattr'''
+            return object.__setattr__(self, name, value)
+
+        
+        def __init__(self, wrapped):
+            '''
+Thin wrapper around a given object
+'''
+            self.wrapper_setattr('_wrapped', wrapped)
+
+
+    
+    class SimpleTextIOWrapper(ObjectWrapper):
+        """
+Change only `.write()` of the wrapped object by encoding the passed
+value and passing the result to the wrapped object's `.write()` method.
+"""
+        
+        def __init__(self, wrapped, encoding):
+            __class__().__init__(wrapped)
+            self.wrapper_setattr('encoding', encoding)
+
+        
+        def write(self, s):
+            """
+Encode `s` and pass to the wrapped object's `.write()` method.
+"""
+            return self._wrapped.write(s.encode(self.wrapper_getattr('encoding')))
+
+        
+        def __eq__(self, other):
+            return self._wrapped == getattr(other, '_wrapped', other)
+
+        __static_attributes__ = ()
+        __classcell__ = __class__
+        return __class__
+
+    
+    class DisableOnWriteError(ObjectWrapper):
+        '''
+Disable the given `tqdm_instance` upon `write()` or `flush()` errors.
+'''
+        disable_on_exception = staticmethod()
+        
+        def __init__(self, wrapped, tqdm_instance):
+            __class__().__init__(wrapped)
+            if hasattr(wrapped, 'write'):
+                pass
+            self.wrapper_setattr('write', self.disable_on_exception(tqdm_instance, wrapped.write))
+            if hasattr(wrapped, 'flush'):
+                self.wrapper_setattr('flush', self.disable_on_exception(tqdm_instance, wrapped.flush))
+
+        
+        def __eq__(self, other):
+            return self._wrapped == getattr(other, '_wrapped', other)
+
+        __static_attributes__ = ()
+        __classcell__ = __class__
+        return __class__
+
+    
+    class CallbackIOWrapper(ObjectWrapper):
+        
+        def __init__(self, callback, stream, method = 'read'):
+            """
+Wrap a given `file`-like object's `read()` or `write()` to report
+lengths to the given `callback`
+"""
+            __class__().__init__(stream)
+            func = getattr(stream, method)
+            if method == 'write':
+                write = wraps(func)()
+                self.wrapper_setattr('write', write)
+            return None
+            if method == 'read':
+                read = wraps(func)()
+                self.wrapper_setattr('read', read)
+            return None
+            raise KeyError('Can only wrap read/write methods')
+
+        __static_attributes__ = ()
+        __classcell__ = __class__
+        return __class__
+
+    
+    def _is_utf(encoding):
+        
+        try:
+            '█▉'.encode(encoding)
+            return True
+        except UnicodeEncodeError:
+            return False
+            except Exception:
+                
+                try:
+                    if not encoding.lower().startswith('utf-'):
+                        encoding.lower().startswith('utf-')
+                    return 'U8' == encoding
+                except Exception:
+                    return False
+
+
+
+    
+    def _supports_unicode(fp):
+        
+        try:
+            return _is_utf(fp.encoding)
+        except AttributeError:
+            return False
+
+
+    
+    def _is_ascii(s):
+        if isinstance(s, str):
+            for c in s:
+                if not ord(c) > 255:
+                    continue
+                s
+                return False
+        return True
+        return _supports_unicode(s)
+
+    
+    def _screen_shape_wrapper():
+        '''
+Return a function which returns console dimensions (width, height).
+Supported: linux, osx, windows, cygwin.
+'''
+        _screen_shape = None
+        if IS_WIN:
+            _screen_shape = _screen_shape_windows
+            if _screen_shape is None:
+                pass
+        _screen_shape = _screen_shape_tput
+        if IS_NIX:
+            pass
+        _screen_shape = _screen_shape_linux
+        return _screen_shape
+
+    
+    def _screen_shape_windows(fp):
+        
+        try:
+            import struct
+            create_string_buffer = create_string_buffer
+            windll = windll
+            import ctypes
+            stdin = stdin
+            stdout = stdout
+            import sys
+            io_handle = -12
+            if fp == stdin:
+                io_handle = -10
+            elif fp == stdout:
+                pass
+            io_handle = -11
+            h = windll.kernel32.GetStdHandle(io_handle)
+            csbi = create_string_buffer(22)
+            res = windll.kernel32.GetConsoleScreenBufferInfo(h, csbi)
+            if res:
+                (_bufx, _bufy, _curx, _cury, _wattr, left, top, right, bottom, _maxx, _maxy) = struct.unpack('hhhhHhhhhhh', csbi.raw)
+            return (right - left, bottom - top)
+            return (None, None)
+        except Exception:
+            return (None, None)
+
+
+    
+    def _screen_shape_tput(*_):
+        '''cygwin xterm (windows)'''
+        
+        import shlex
+        check_call = check_call
+        import subprocess
+        
+        return [ int(check_call(shlex.split('tput ' + i))) - 1 for None in ('cols', 'lines') ]
+        
+        try:
+            pass
+        except Exception:
+            return (None, None)
+
+
+
+
+    
+    def _screen_shape_linux(fp):
+        
+        array = array
+        import array
+        ioctl = ioctl
+        import fcntl
+        TIOCGWINSZ = TIOCGWINSZ
+        import termios
+        
+        try:
+            (rows, cols) = array('h', ioctl(fp, TIOCGWINSZ, '\x00\x00\x00\x00\x00\x00\x00\x00'))[:2]
+            return (cols, rows)
+        except Exception:
+            
+            
+            passreturn None
+
+            return (None, None)
+            return (None, None)
+
+
+
+
+    
+    def _environ_cols_wrapper():
+        '''
+Return a function which returns console width.
+Supported: linux, osx, windows, cygwin.
+'''
+        'Use `_screen_shape_wrapper()(file)[0]` instead of `_environ_cols_wrapper()(file)`'(DeprecationWarning, stacklevel = 2)
+        shape = _screen_shape_wrapper()
+        if not shape:
+            pass
+        return None
+        inner = wraps(shape)()
+        return inner
+
+    
+    def _term_move_up():
+        if os.name == 'nt' and colorama is None:
+            pass
+        return ''
+        return '\x1b[A'
+
+    
+    def _text_width(s):
+        return sum(            for ch in .0:
+                pass
+            yield 1
+            2
+            continue
+)
+
+    
+    def disp_len(data):
+        '''
+Returns the real on-screen length of a string which may contain
+ANSI control codes and wide chars.
+'''
+        return _text_width(RE_ANSI.sub('', data))
+
+    
+    def disp_trim(data, length):
+        '''
+Trim a string which may contain ANSI control characters.
+'''
+        if len(data) == disp_len(data):
+            pass
+        return data[:length]
+        ansi_present = bool(RE_ANSI.search(data))
+        if disp_len(data) > length:
+            data = data[:-1]
+            if disp_len(data) > length:
+                continue
+        if ansi_present and bool(RE_ANSI.search(data)):
+            if data.endswith('\x1b[0m'):
+                pass
+            return data
+        return data + '\x1b[0m'
+        return data
+
+    return None
+except TypeError:
+    colorama.init()
+    continue
+    except ImportError:
+        colorama = None
+    continue

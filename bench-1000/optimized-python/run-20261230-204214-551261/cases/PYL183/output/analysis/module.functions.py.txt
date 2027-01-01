@@ -1,0 +1,43 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 891 行
+def _defaultdict_pprint(obj, p, cycle):
+    cls_ctor = CallExpression.factory(obj.__class__.__name__)
+    if cycle:
+        p.pretty(cls_ctor(RawText('...')))
+        return None
+    p.pretty(cls_ctor(obj.default_factory, dict(obj)))
+    return None
+
+# 原文件第 898 行
+def _ordereddict_pprint(obj, p, cycle):
+    cls_ctor = CallExpression.factory(obj.__class__.__name__)
+    if cycle:
+        p.pretty(cls_ctor(RawText('...')))
+        return None
+    if len(obj):
+        p.pretty(cls_ctor(list(obj.items())))
+        return None
+    p.pretty(cls_ctor())
+    return None
+
+# 原文件第 916 行
+def _counter_pprint(obj, p, cycle):
+    cls_ctor = CallExpression.factory(obj.__class__.__name__)
+    if cycle:
+        p.pretty(cls_ctor(RawText('...')))
+        return None
+    if len(obj):
+        p.pretty(cls_ctor(dict(obj.most_common())))
+        return None
+    p.pretty(cls_ctor())
+    return None
+
+# 原文件第 926 行
+def _userlist_pprint(obj, p, cycle):
+    cls_ctor = CallExpression.factory(obj.__class__.__name__)
+    if cycle:
+        p.pretty(cls_ctor(RawText('...')))
+        return None
+    p.pretty(cls_ctor(obj.data))
+    return None

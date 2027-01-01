@@ -1,0 +1,1240 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Text wrapping and filling.\n')
+              STORE_NAME               0 (__doc__)
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (re)
+              STORE_NAME               1 (re)
+
+ 10           BUILD_LIST               0
+              LOAD_CONST               3 (('TextWrapper', 'wrap', 'fill', 'dedent', 'indent', 'shorten'))
+              LIST_EXTEND              1
+              STORE_NAME               2 (__all__)
+
+ 15           LOAD_CONST               4 ('\t\n\x0b\x0c\r ')
+              STORE_NAME               3 (_whitespace)
+
+ 17           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object TextWrapper at 0x0000016FE349D230, file "textwrap.py", line 17>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('TextWrapper')
+              CALL                     2
+              STORE_NAME               4 (TextWrapper)
+
+373           LOAD_CONST              16 ((70,))
+              LOAD_CONST               7 (<code object wrap at 0x0000016FE36D2CD0, file "textwrap.py", line 373>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (wrap)
+
+386           LOAD_CONST              16 ((70,))
+              LOAD_CONST               8 (<code object fill at 0x0000016FE36D2DE0, file "textwrap.py", line 386>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (fill)
+
+398           LOAD_CONST               9 (<code object shorten at 0x0000016FE3647CB0, file "textwrap.py", line 398>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (shorten)
+
+416           LOAD_NAME                1 (re)
+              LOAD_ATTR               16 (compile)
+              PUSH_NULL
+              LOAD_CONST              10 ('^[ \t]+$')
+              LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (MULTILINE)
+              CALL                     2
+              STORE_NAME              10 (_whitespace_only_re)
+
+417           LOAD_NAME                1 (re)
+              LOAD_ATTR               16 (compile)
+              PUSH_NULL
+              LOAD_CONST              11 ('(^[ \t]*)(?:[^ \t\n])')
+              LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (MULTILINE)
+              CALL                     2
+              STORE_NAME              11 (_leading_whitespace_re)
+
+419           LOAD_CONST              12 (<code object dedent at 0x0000016FE349C190, file "textwrap.py", line 419>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (dedent)
+
+470           LOAD_CONST              17 ((None,))
+              LOAD_CONST              13 (<code object indent at 0x0000016FE3566D80, file "textwrap.py", line 470>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (indent)
+
+494           LOAD_NAME               14 (__name__)
+              LOAD_CONST              14 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       15 (to L1)
+
+497           LOAD_NAME               15 (print)
+              PUSH_NULL
+              LOAD_NAME               12 (dedent)
+              PUSH_NULL
+              LOAD_CONST              15 ('Hello there.\n  This is indented.')
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+494   L1:     RETURN_CONST             2 (None)
+
+Disassembly of <code object TextWrapper at 0x0000016FE349D230, file "textwrap.py", line 17>:
+ 17           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('TextWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (17)
+              STORE_NAME               3 (__firstlineno__)
+
+ 18           LOAD_CONST               2 ('\nObject for wrapping/filling text.  The public interface consists of\nthe wrap() and fill() methods; the other methods are just there for\nsubclasses to override in order to tweak the default behaviour.\nIf you want to completely replace the main wrapping algorithm,\nyou\'ll probably have to override _wrap_chunks().\n\nSeveral instance attributes control various aspects of wrapping:\n  width (default: 70)\n    the maximum width of wrapped lines (unless break_long_words\n    is false)\n  initial_indent (default: "")\n    string that will be prepended to the first line of wrapped\n    output.  Counts towards the line\'s width.\n  subsequent_indent (default: "")\n    string that will be prepended to all lines save the first\n    of wrapped output; also counts towards each line\'s width.\n  expand_tabs (default: true)\n    Expand tabs in input text to spaces before further processing.\n    Each tab will become 0 .. \'tabsize\' spaces, depending on its position\n    in its line.  If false, each tab is treated as a single character.\n  tabsize (default: 8)\n    Expand tabs in input text to 0 .. \'tabsize\' spaces, unless\n    \'expand_tabs\' is false.\n  replace_whitespace (default: true)\n    Replace all whitespace characters in the input text by spaces\n    after tab expansion.  Note that if expand_tabs is false and\n    replace_whitespace is true, every tab will be converted to a\n    single space!\n  fix_sentence_endings (default: false)\n    Ensure that sentence-ending punctuation is always followed\n    by two spaces.  Off by default because the algorithm is\n    (unavoidably) imperfect.\n  break_long_words (default: true)\n    Break words longer than \'width\'.  If false, those words will not\n    be broken, and some lines might be longer than \'width\'.\n  break_on_hyphens (default: true)\n    Allow breaking hyphenated words. If true, wrapping will occur\n    preferably on whitespaces and right after hyphens part of\n    compound words.\n  drop_whitespace (default: true)\n    Drop leading and trailing whitespace from lines.\n  max_lines (default: None)\n    Truncate wrapped lines.\n  placeholder (default: \' [...]\')\n    Append to the last line of truncated text.\n')
+              STORE_NAME               4 (__doc__)
+
+ 66           LOAD_NAME                5 (dict)
+              LOAD_ATTR               13 (fromkeys + NULL|self)
+              LOAD_NAME                7 (map)
+              PUSH_NULL
+              LOAD_NAME                8 (ord)
+              LOAD_NAME                9 (_whitespace)
+              CALL                     2
+              LOAD_NAME                8 (ord)
+              PUSH_NULL
+              LOAD_CONST               3 (' ')
+              CALL                     1
+              CALL                     2
+              STORE_NAME              10 (unicode_whitespace_trans)
+
+ 74           LOAD_CONST               4 ('[\\w!"\\\'&.,?]')
+              STORE_NAME              11 (word_punct)
+
+ 75           LOAD_CONST               5 ('[^\\d\\W]')
+              STORE_NAME              12 (letter)
+
+ 76           LOAD_CONST               6 ('[%s]')
+              LOAD_NAME               13 (re)
+              LOAD_ATTR               28 (escape)
+              PUSH_NULL
+              LOAD_NAME                9 (_whitespace)
+              CALL                     1
+              BINARY_OP                6 (%)
+              STORE_NAME              15 (whitespace)
+
+ 77           LOAD_CONST               7 ('[^')
+              LOAD_NAME               15 (whitespace)
+              LOAD_CONST               8 (1)
+              LOAD_CONST               9 (None)
+              BINARY_SLICE
+              BINARY_OP                0 (+)
+              STORE_NAME              16 (nowhitespace)
+
+ 78           LOAD_NAME               13 (re)
+              LOAD_ATTR               34 (compile)
+              PUSH_NULL
+              LOAD_CONST              10 ('\n        ( # any whitespace\n          %(ws)s+\n        | # em-dash between words\n          (?<=%(wp)s) -{2,} (?=\\w)\n        | # word, possibly hyphenated\n          %(nws)s+? (?:\n            # hyphenated word\n              -(?: (?<=%(lt)s{2}-) | (?<=%(lt)s-%(lt)s-))\n              (?= %(lt)s -? %(lt)s)\n            | # end of word\n              (?=%(ws)s|\\Z)\n            | # em-dash\n              (?<=%(wp)s) (?=-{2,}\\w)\n            )\n        )')
+
+ 93           LOAD_NAME               11 (word_punct)
+              LOAD_NAME               12 (letter)
+
+ 94           LOAD_NAME               15 (whitespace)
+              LOAD_NAME               16 (nowhitespace)
+
+ 93           LOAD_CONST              11 (('wp', 'lt', 'ws', 'nws'))
+              BUILD_CONST_KEY_MAP      4
+
+ 78           BINARY_OP                6 (%)
+
+ 95           LOAD_NAME               13 (re)
+              LOAD_ATTR               36 (VERBOSE)
+
+ 78           CALL                     2
+              STORE_NAME              19 (wordsep_re)
+
+ 96           DELETE_NAME             11 (word_punct)
+              DELETE_NAME             12 (letter)
+              DELETE_NAME             16 (nowhitespace)
+
+102           LOAD_NAME               13 (re)
+              LOAD_ATTR               34 (compile)
+              PUSH_NULL
+              LOAD_CONST              12 ('(%s+)')
+              LOAD_NAME               15 (whitespace)
+              BINARY_OP                6 (%)
+              CALL                     1
+              STORE_NAME              20 (wordsep_simple_re)
+
+103           DELETE_NAME             15 (whitespace)
+
+107           LOAD_NAME               13 (re)
+              LOAD_ATTR               34 (compile)
+              PUSH_NULL
+              LOAD_CONST              13 ('[a-z][\\.\\!\\?][\\"\\\']?\\Z')
+              CALL                     1
+              STORE_NAME              21 (sentence_end_re)
+
+113           NOP
+
+114           NOP
+
+115           NOP
+
+116           NOP
+
+117           NOP
+
+118           NOP
+
+119           NOP
+
+120           NOP
+
+121           NOP
+
+122           NOP
+
+112           LOAD_CONST              26 ((70, '', '', True, True, False, True, True, True, 8))
+
+124           LOAD_CONST               9 (None)
+
+125           LOAD_CONST              14 (' [...]')
+
+112           LOAD_CONST              15 (('max_lines', 'placeholder'))
+              BUILD_CONST_KEY_MAP      2
+              LOAD_CONST              16 (<code object __init__ at 0x0000016FE36471B0, file "textwrap.py", line 112>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              22 (__init__)
+
+143           LOAD_CONST              17 (<code object _munge_whitespace at 0x0000016FE366C7B0, file "textwrap.py", line 143>)
+              MAKE_FUNCTION
+              STORE_NAME              23 (_munge_whitespace)
+
+157           LOAD_CONST              18 (<code object _split at 0x0000016FE3B28370, file "textwrap.py", line 157>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (_split)
+
+179           LOAD_CONST              19 (<code object _fix_sentence_endings at 0x0000016FE35D5B30, file "textwrap.py", line 179>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (_fix_sentence_endings)
+
+197           LOAD_CONST              20 (<code object _handle_long_word at 0x0000016FE349D6F0, file "textwrap.py", line 197>)
+              MAKE_FUNCTION
+              STORE_NAME              26 (_handle_long_word)
+
+238           LOAD_CONST              21 (<code object _wrap_chunks at 0x0000016FE3209530, file "textwrap.py", line 238>)
+              MAKE_FUNCTION
+              STORE_NAME              27 (_wrap_chunks)
+
+341           LOAD_CONST              22 (<code object _split_chunks at 0x0000016FE36D08B0, file "textwrap.py", line 341>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (_split_chunks)
+
+347           LOAD_CONST              23 (<code object wrap at 0x0000016FE3647B50, file "textwrap.py", line 347>)
+              MAKE_FUNCTION
+              STORE_NAME              29 (wrap)
+
+361           LOAD_CONST              24 (<code object fill at 0x0000016FE36D0AD0, file "textwrap.py", line 361>)
+              MAKE_FUNCTION
+              STORE_NAME              30 (fill)
+              LOAD_CONST              25 (('break_long_words', 'break_on_hyphens', 'drop_whitespace', 'expand_tabs', 'fix_sentence_endings', 'initial_indent', 'max_lines', 'placeholder', 'replace_whitespace', 'subsequent_indent', 'tabsize', 'width'))
+              STORE_NAME              31 (__static_attributes__)
+              RETURN_CONST             9 (None)
+
+Disassembly of <code object __init__ at 0x0000016FE36471B0, file "textwrap.py", line 112>:
+112           RESUME                   0
+
+126           LOAD_FAST_LOAD_FAST     16 (width, self)
+              STORE_ATTR               0 (width)
+
+127           LOAD_FAST_LOAD_FAST     32 (initial_indent, self)
+              STORE_ATTR               1 (initial_indent)
+
+128           LOAD_FAST_LOAD_FAST     48 (subsequent_indent, self)
+              STORE_ATTR               2 (subsequent_indent)
+
+129           LOAD_FAST_LOAD_FAST     64 (expand_tabs, self)
+              STORE_ATTR               3 (expand_tabs)
+
+130           LOAD_FAST_LOAD_FAST     80 (replace_whitespace, self)
+              STORE_ATTR               4 (replace_whitespace)
+
+131           LOAD_FAST_LOAD_FAST     96 (fix_sentence_endings, self)
+              STORE_ATTR               5 (fix_sentence_endings)
+
+132           LOAD_FAST_LOAD_FAST    112 (break_long_words, self)
+              STORE_ATTR               6 (break_long_words)
+
+133           LOAD_FAST_LOAD_FAST    128 (drop_whitespace, self)
+              STORE_ATTR               7 (drop_whitespace)
+
+134           LOAD_FAST_LOAD_FAST    144 (break_on_hyphens, self)
+              STORE_ATTR               8 (break_on_hyphens)
+
+135           LOAD_FAST_LOAD_FAST    160 (tabsize, self)
+              STORE_ATTR               9 (tabsize)
+
+136           LOAD_FAST_LOAD_FAST    176 (max_lines, self)
+              STORE_ATTR              10 (max_lines)
+
+137           LOAD_FAST_LOAD_FAST    192 (placeholder, self)
+              STORE_ATTR              11 (placeholder)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _munge_whitespace at 0x0000016FE366C7B0, file "textwrap.py", line 143>:
+143           RESUME                   0
+
+150           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (expand_tabs)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L1)
+
+151           LOAD_FAST                1 (text)
+              LOAD_ATTR                3 (expandtabs + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (tabsize)
+              CALL                     1
+              STORE_FAST               1 (text)
+
+152   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (replace_whitespace)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L2)
+
+153           LOAD_FAST                1 (text)
+              LOAD_ATTR                9 (translate + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (unicode_whitespace_trans)
+              CALL                     1
+              STORE_FAST               1 (text)
+
+154   L2:     LOAD_FAST                1 (text)
+              RETURN_VALUE
+
+Disassembly of <code object _split at 0x0000016FE3B28370, file "textwrap.py", line 157>:
+ 157           RESUME                   0
+
+ 172           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (break_on_hyphens)
+               LOAD_CONST               1 (True)
+               IS_OP                    0
+               POP_JUMP_IF_FALSE       28 (to L1)
+
+ 173           LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (wordsep_re)
+               LOAD_ATTR                5 (split + NULL|self)
+               LOAD_FAST                1 (text)
+               CALL                     1
+               STORE_FAST               2 (chunks)
+               JUMP_FORWARD            27 (to L2)
+
+ 175   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (wordsep_simple_re)
+               LOAD_ATTR                5 (split + NULL|self)
+               LOAD_FAST                1 (text)
+               CALL                     1
+               STORE_FAST               2 (chunks)
+
+ 176   L2:     LOAD_FAST                2 (chunks)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      3 (c)
+               SWAP                     2
+       L3:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L4:     FOR_ITER                13 (to L7)
+               STORE_FAST_LOAD_FAST    51 (c, c)
+               TO_BOOL
+       L5:     POP_JUMP_IF_TRUE         2 (to L6)
+               JUMP_BACKWARD           11 (to L4)
+       L6:     LOAD_FAST                3 (c)
+               LIST_APPEND              2
+               JUMP_BACKWARD           15 (to L4)
+       L7:     END_FOR
+               POP_TOP
+       L8:     STORE_FAST               2 (chunks)
+               STORE_FAST               3 (c)
+
+ 177           LOAD_FAST                2 (chunks)
+               RETURN_VALUE
+
+  --   L9:     SWAP                     2
+               POP_TOP
+
+ 176           SWAP                     2
+               STORE_FAST               3 (c)
+               RERAISE                  0
+ExceptionTable:
+  L3 to L5 -> L9 [2]
+  L6 to L8 -> L9 [2]
+
+Disassembly of <code object _fix_sentence_endings at 0x0000016FE35D5B30, file "textwrap.py", line 179>:
+179           RESUME                   0
+
+188           LOAD_CONST               1 (0)
+              STORE_FAST               2 (i)
+
+189           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (sentence_end_re)
+              LOAD_ATTR                2 (search)
+              STORE_FAST               3 (patsearch)
+
+190           LOAD_FAST                2 (i)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                1 (chunks)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       65 (to L5)
+
+191   L1:     LOAD_FAST_LOAD_FAST     18 (chunks, i)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_SUBSCR
+              LOAD_CONST               3 (' ')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       28 (to L2)
+              LOAD_FAST                3 (patsearch)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     18 (chunks, i)
+              BINARY_SUBSCR
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L2)
+
+192           LOAD_CONST               4 ('  ')
+              LOAD_FAST_LOAD_FAST     18 (chunks, i)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_SUBSCR
+
+193           LOAD_FAST                2 (i)
+              LOAD_CONST               5 (2)
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (i)
+              JUMP_FORWARD             5 (to L3)
+
+195   L2:     LOAD_FAST                2 (i)
+              LOAD_CONST               2 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (i)
+
+190   L3:     LOAD_FAST                2 (i)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                1 (chunks)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L4)
+              JUMP_BACKWARD           64 (to L1)
+      L4:     RETURN_CONST             6 (None)
+      L5:     RETURN_CONST             6 (None)
+
+Disassembly of <code object _handle_long_word at 0x0000016FE349D6F0, file "textwrap.py", line 197>:
+197           RESUME                   0
+
+207           LOAD_FAST                4 (width)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        3 (to L1)
+
+208           LOAD_CONST               1 (1)
+              STORE_FAST               5 (space_left)
+              JUMP_FORWARD             4 (to L2)
+
+210   L1:     LOAD_FAST_LOAD_FAST     67 (width, cur_len)
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (space_left)
+
+214   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (break_long_words)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      123 (to L4)
+
+215           LOAD_FAST                5 (space_left)
+              STORE_FAST               6 (end)
+
+216           LOAD_FAST                1 (reversed_chunks)
+              LOAD_CONST               2 (-1)
+              BINARY_SUBSCR
+              STORE_FAST               7 (chunk)
+
+217           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (break_on_hyphens)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       71 (to L3)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                7 (chunk)
+              CALL                     1
+              LOAD_FAST                5 (space_left)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       56 (to L3)
+
+220           LOAD_FAST                7 (chunk)
+              LOAD_ATTR                7 (rfind + NULL|self)
+              LOAD_CONST               3 ('-')
+              LOAD_CONST               4 (0)
+              LOAD_FAST                5 (space_left)
+              CALL                     3
+              STORE_FAST               8 (hyphen)
+
+221           LOAD_FAST                8 (hyphen)
+              LOAD_CONST               4 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       31 (to L3)
+              LOAD_GLOBAL              9 (any + NULL)
+              LOAD_CONST               5 (<code object <genexpr> at 0x0000016FE36C1530, file "textwrap.py", line 221>)
+              MAKE_FUNCTION
+              LOAD_FAST                7 (chunk)
+              LOAD_CONST               6 (None)
+              LOAD_FAST                8 (hyphen)
+              BINARY_SLICE
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L3)
+
+222           LOAD_FAST                8 (hyphen)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               6 (end)
+
+223   L3:     LOAD_FAST                2 (cur_line)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                7 (chunk)
+              LOAD_CONST               6 (None)
+              LOAD_FAST                6 (end)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+
+224           LOAD_FAST_LOAD_FAST    118 (chunk, end)
+              LOAD_CONST               6 (None)
+              BINARY_SLICE
+              LOAD_FAST                1 (reversed_chunks)
+              LOAD_CONST               2 (-1)
+              STORE_SUBSCR
+              RETURN_CONST             6 (None)
+
+229   L4:     LOAD_FAST                2 (cur_line)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        32 (to L5)
+
+230           LOAD_FAST                2 (cur_line)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                1 (reversed_chunks)
+              LOAD_ATTR               13 (pop + NULL|self)
+              CALL                     0
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             6 (None)
+
+229   L5:     RETURN_CONST             6 (None)
+
+Disassembly of <code object <genexpr> at 0x0000016FE36C1530, file "textwrap.py", line 221>:
+ 221           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               STORE_FAST_LOAD_FAST    17 (c, c)
+               LOAD_CONST               0 ('-')
+               COMPARE_OP             103 (!=)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _wrap_chunks at 0x0000016FE3209530, file "textwrap.py", line 238>:
+238            RESUME                   0
+
+251            BUILD_LIST               0
+               STORE_FAST               2 (lines)
+
+252            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (width)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       24 (to L1)
+
+253            LOAD_GLOBAL              3 (ValueError + NULL)
+               LOAD_CONST               2 ('invalid width %r (must be > 0)')
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (width)
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+254    L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (max_lines)
+               POP_JUMP_IF_NONE       113 (to L4)
+
+255            LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (max_lines)
+               LOAD_CONST               3 (1)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       13 (to L2)
+
+256            LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (subsequent_indent)
+               STORE_FAST               3 (indent)
+               JUMP_FORWARD            12 (to L3)
+
+258    L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (initial_indent)
+               STORE_FAST               3 (indent)
+
+259    L3:     LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                3 (indent)
+               CALL                     1
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (placeholder)
+               LOAD_ATTR               15 (lstrip + NULL|self)
+               CALL                     0
+               CALL                     1
+               BINARY_OP                0 (+)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (width)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       11 (to L4)
+
+260            LOAD_GLOBAL              3 (ValueError + NULL)
+               LOAD_CONST               4 ('placeholder too large for max width')
+               CALL                     1
+               RAISE_VARARGS            1
+
+264    L4:     LOAD_FAST                1 (chunks)
+               LOAD_ATTR               17 (reverse + NULL|self)
+               CALL                     0
+               POP_TOP
+
+266            LOAD_FAST                1 (chunks)
+               TO_BOOL
+               EXTENDED_ARG             3
+               POP_JUMP_IF_FALSE      777 (to L23)
+
+270    L5:     BUILD_LIST               0
+               STORE_FAST               4 (cur_line)
+
+271            LOAD_CONST               1 (0)
+               STORE_FAST               5 (cur_len)
+
+274            LOAD_FAST                2 (lines)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       13 (to L6)
+
+275            LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (subsequent_indent)
+               STORE_FAST               3 (indent)
+               JUMP_FORWARD            12 (to L7)
+
+277    L6:     LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (initial_indent)
+               STORE_FAST               3 (indent)
+
+280    L7:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (width)
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                3 (indent)
+               CALL                     1
+               BINARY_OP               10 (-)
+               STORE_FAST               6 (width)
+
+284            LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (drop_whitespace)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       33 (to L8)
+               LOAD_FAST                1 (chunks)
+               LOAD_CONST               5 (-1)
+               BINARY_SUBSCR
+               LOAD_ATTR               21 (strip + NULL|self)
+               CALL                     0
+               LOAD_CONST               6 ('')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       10 (to L8)
+               LOAD_FAST                2 (lines)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L8)
+
+285            LOAD_FAST                1 (chunks)
+               LOAD_CONST               5 (-1)
+               DELETE_SUBSCR
+
+287    L8:     LOAD_FAST                1 (chunks)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       68 (to L12)
+
+288    L9:     LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                1 (chunks)
+               LOAD_CONST               5 (-1)
+               BINARY_SUBSCR
+               CALL                     1
+               STORE_FAST               7 (l)
+
+291            LOAD_FAST_LOAD_FAST     87 (cur_len, l)
+               BINARY_OP                0 (+)
+               LOAD_FAST                6 (width)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       36 (to L10)
+
+292            LOAD_FAST                4 (cur_line)
+               LOAD_ATTR               23 (append + NULL|self)
+               LOAD_FAST                1 (chunks)
+               LOAD_ATTR               25 (pop + NULL|self)
+               CALL                     0
+               CALL                     1
+               POP_TOP
+
+293            LOAD_FAST_LOAD_FAST     87 (cur_len, l)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (cur_len)
+               JUMP_FORWARD             1 (to L11)
+
+297   L10:     JUMP_FORWARD             9 (to L12)
+
+287   L11:     LOAD_FAST                1 (chunks)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L12)
+               JUMP_BACKWARD           68 (to L9)
+
+301   L12:     LOAD_FAST                1 (chunks)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       61 (to L13)
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                1 (chunks)
+               LOAD_CONST               5 (-1)
+               BINARY_SUBSCR
+               CALL                     1
+               LOAD_FAST                6 (width)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       43 (to L13)
+
+302            LOAD_FAST                0 (self)
+               LOAD_ATTR               27 (_handle_long_word + NULL|self)
+               LOAD_FAST_LOAD_FAST     20 (chunks, cur_line)
+               LOAD_FAST_LOAD_FAST     86 (cur_len, width)
+               CALL                     4
+               POP_TOP
+
+303            LOAD_GLOBAL             29 (sum + NULL)
+               LOAD_GLOBAL             31 (map + NULL)
+               LOAD_GLOBAL             10 (len)
+               LOAD_FAST                4 (cur_line)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               5 (cur_len)
+
+306   L13:     LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (drop_whitespace)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       50 (to L14)
+               LOAD_FAST                4 (cur_line)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       43 (to L14)
+               LOAD_FAST                4 (cur_line)
+               LOAD_CONST               5 (-1)
+               BINARY_SUBSCR
+               LOAD_ATTR               21 (strip + NULL|self)
+               CALL                     0
+               LOAD_CONST               6 ('')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       20 (to L14)
+
+307            LOAD_FAST                5 (cur_len)
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                4 (cur_line)
+               LOAD_CONST               5 (-1)
+               BINARY_SUBSCR
+               CALL                     1
+               BINARY_OP               23 (-=)
+               STORE_FAST               5 (cur_len)
+
+308            LOAD_FAST                4 (cur_line)
+               LOAD_CONST               5 (-1)
+               DELETE_SUBSCR
+
+310   L14:     LOAD_FAST                4 (cur_line)
+               TO_BOOL
+               EXTENDED_ARG             1
+               POP_JUMP_IF_FALSE      439 (to L22)
+
+311            LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (max_lines)
+               POP_JUMP_IF_NONE        96 (to L16)
+
+312            LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                2 (lines)
+               CALL                     1
+               LOAD_CONST               3 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (max_lines)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE        68 (to L16)
+
+313            LOAD_FAST                1 (chunks)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       56 (to L15)
+
+314            LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (drop_whitespace)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       81 (to L17)
+
+315            LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                1 (chunks)
+               CALL                     1
+               LOAD_CONST               3 (1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       66 (to L17)
+
+316            LOAD_FAST                1 (chunks)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               LOAD_ATTR               21 (strip + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_TRUE        42 (to L17)
+      L15:     LOAD_FAST_LOAD_FAST     86 (cur_len, width)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       37 (to L17)
+
+319   L16:     LOAD_FAST                2 (lines)
+               LOAD_ATTR               23 (append + NULL|self)
+               LOAD_FAST                3 (indent)
+               LOAD_CONST               6 ('')
+               LOAD_ATTR               33 (join + NULL|self)
+               LOAD_FAST                4 (cur_line)
+               CALL                     1
+               BINARY_OP                0 (+)
+               CALL                     1
+               POP_TOP
+               EXTENDED_ARG             1
+               JUMP_FORWARD           293 (to L22)
+
+321   L17:     LOAD_FAST                4 (cur_line)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      147 (to L20)
+
+322   L18:     LOAD_FAST                4 (cur_line)
+               LOAD_CONST               5 (-1)
+               BINARY_SUBSCR
+               LOAD_ATTR               21 (strip + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE       94 (to L19)
+
+323            LOAD_FAST                5 (cur_len)
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (placeholder)
+               CALL                     1
+               BINARY_OP                0 (+)
+               LOAD_FAST                6 (width)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       66 (to L19)
+
+324            LOAD_FAST                4 (cur_line)
+               LOAD_ATTR               23 (append + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (placeholder)
+               CALL                     1
+               POP_TOP
+
+325            LOAD_FAST                2 (lines)
+               LOAD_ATTR               23 (append + NULL|self)
+               LOAD_FAST                3 (indent)
+               LOAD_CONST               6 ('')
+               LOAD_ATTR               33 (join + NULL|self)
+               LOAD_FAST                4 (cur_line)
+               CALL                     1
+               BINARY_OP                0 (+)
+               CALL                     1
+               POP_TOP
+
+326            NOP
+
+337            NOP
+
+339            LOAD_FAST                2 (lines)
+               RETURN_VALUE
+
+327   L19:     LOAD_FAST                5 (cur_len)
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                4 (cur_line)
+               LOAD_CONST               5 (-1)
+               BINARY_SUBSCR
+               CALL                     1
+               BINARY_OP               23 (-=)
+               STORE_FAST               5 (cur_len)
+
+328            LOAD_FAST                4 (cur_line)
+               LOAD_CONST               5 (-1)
+               DELETE_SUBSCR
+
+321            LOAD_FAST                4 (cur_line)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L20)
+               JUMP_BACKWARD          147 (to L18)
+
+330   L20:     LOAD_FAST                2 (lines)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       86 (to L21)
+
+331            LOAD_FAST                2 (lines)
+               LOAD_CONST               5 (-1)
+               BINARY_SUBSCR
+               LOAD_ATTR               35 (rstrip + NULL|self)
+               CALL                     0
+               STORE_FAST               8 (prev_line)
+
+332            LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                8 (prev_line)
+               CALL                     1
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (placeholder)
+               CALL                     1
+               BINARY_OP                0 (+)
+
+333            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (width)
+
+332            COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       20 (to L21)
+
+334            LOAD_FAST_LOAD_FAST    128 (prev_line, self)
+               LOAD_ATTR               12 (placeholder)
+               BINARY_OP                0 (+)
+               LOAD_FAST                2 (lines)
+               LOAD_CONST               5 (-1)
+               STORE_SUBSCR
+
+335            NOP
+
+339            LOAD_FAST                2 (lines)
+               RETURN_VALUE
+
+336   L21:     LOAD_FAST                2 (lines)
+               LOAD_ATTR               23 (append + NULL|self)
+               LOAD_FAST_LOAD_FAST     48 (indent, self)
+               LOAD_ATTR               12 (placeholder)
+               LOAD_ATTR               15 (lstrip + NULL|self)
+               CALL                     0
+               BINARY_OP                0 (+)
+               CALL                     1
+               POP_TOP
+
+337            NOP
+
+339            LOAD_FAST                2 (lines)
+               RETURN_VALUE
+
+266   L22:     LOAD_FAST                1 (chunks)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L23)
+               EXTENDED_ARG             3
+               JUMP_BACKWARD          777 (to L5)
+
+339   L23:     LOAD_FAST                2 (lines)
+               RETURN_VALUE
+
+Disassembly of <code object _split_chunks at 0x0000016FE36D08B0, file "textwrap.py", line 341>:
+341           RESUME                   0
+
+342           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_munge_whitespace + NULL|self)
+              LOAD_FAST                1 (text)
+              CALL                     1
+              STORE_FAST               1 (text)
+
+343           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_split + NULL|self)
+              LOAD_FAST                1 (text)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object wrap at 0x0000016FE3647B50, file "textwrap.py", line 347>:
+347           RESUME                   0
+
+356           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_split_chunks + NULL|self)
+              LOAD_FAST                1 (text)
+              CALL                     1
+              STORE_FAST               2 (chunks)
+
+357           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (fix_sentence_endings)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+358           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (_fix_sentence_endings + NULL|self)
+              LOAD_FAST                2 (chunks)
+              CALL                     1
+              POP_TOP
+
+359   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_wrap_chunks + NULL|self)
+              LOAD_FAST                2 (chunks)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object fill at 0x0000016FE36D0AD0, file "textwrap.py", line 361>:
+361           RESUME                   0
+
+368           LOAD_CONST               1 ('\n')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (wrap + NULL|self)
+              LOAD_FAST                1 (text)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object wrap at 0x0000016FE36D2CD0, file "textwrap.py", line 373>:
+373           RESUME                   0
+
+383           LOAD_GLOBAL              1 (TextWrapper + NULL)
+              LOAD_CONST               2 (())
+              LOAD_CONST               1 ('width')
+              LOAD_FAST                1 (width)
+              BUILD_MAP                1
+              LOAD_FAST                2 (kwargs)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              STORE_FAST               3 (w)
+
+384           LOAD_FAST                3 (w)
+              LOAD_ATTR                3 (wrap + NULL|self)
+              LOAD_FAST                0 (text)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object fill at 0x0000016FE36D2DE0, file "textwrap.py", line 386>:
+386           RESUME                   0
+
+395           LOAD_GLOBAL              1 (TextWrapper + NULL)
+              LOAD_CONST               2 (())
+              LOAD_CONST               1 ('width')
+              LOAD_FAST                1 (width)
+              BUILD_MAP                1
+              LOAD_FAST                2 (kwargs)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              STORE_FAST               3 (w)
+
+396           LOAD_FAST                3 (w)
+              LOAD_ATTR                3 (fill + NULL|self)
+              LOAD_FAST                0 (text)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object shorten at 0x0000016FE3647CB0, file "textwrap.py", line 398>:
+398           RESUME                   0
+
+410           LOAD_GLOBAL              1 (TextWrapper + NULL)
+              LOAD_CONST               4 (())
+              LOAD_FAST                1 (width)
+              LOAD_CONST               1 (1)
+              LOAD_CONST               2 (('width', 'max_lines'))
+              BUILD_CONST_KEY_MAP      2
+              LOAD_FAST                2 (kwargs)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              STORE_FAST               3 (w)
+
+411           LOAD_FAST                3 (w)
+              LOAD_ATTR                3 (fill + NULL|self)
+              LOAD_CONST               3 (' ')
+              LOAD_ATTR                5 (join + NULL|self)
+              LOAD_FAST                0 (text)
+              LOAD_ATTR                7 (strip + NULL|self)
+              CALL                     0
+              LOAD_ATTR                9 (split + NULL|self)
+              CALL                     0
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object dedent at 0x0000016FE349C190, file "textwrap.py", line 419>:
+419           RESUME                   0
+
+434           LOAD_CONST               1 (None)
+              STORE_FAST               1 (margin)
+
+435           LOAD_GLOBAL              0 (_whitespace_only_re)
+              LOAD_ATTR                3 (sub + NULL|self)
+              LOAD_CONST               2 ('')
+              LOAD_FAST                0 (text)
+              CALL                     2
+              STORE_FAST               0 (text)
+
+436           LOAD_GLOBAL              4 (_leading_whitespace_re)
+              LOAD_ATTR                7 (findall + NULL|self)
+              LOAD_FAST                0 (text)
+              CALL                     1
+              STORE_FAST               2 (indents)
+
+437           LOAD_FAST                2 (indents)
+              GET_ITER
+      L1:     FOR_ITER               105 (to L8)
+              STORE_FAST               3 (indent)
+
+438           LOAD_FAST                1 (margin)
+              POP_JUMP_IF_NOT_NONE     4 (to L2)
+
+439           LOAD_FAST                3 (indent)
+              STORE_FAST               1 (margin)
+              JUMP_BACKWARD           10 (to L1)
+
+443   L2:     LOAD_FAST                3 (indent)
+              LOAD_ATTR                9 (startswith + NULL|self)
+              LOAD_FAST                1 (margin)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L3)
+
+444           JUMP_BACKWARD           34 (to L1)
+
+448   L3:     LOAD_FAST                1 (margin)
+              LOAD_ATTR                9 (startswith + NULL|self)
+              LOAD_FAST                3 (indent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        4 (to L4)
+
+449           LOAD_FAST                3 (indent)
+              STORE_FAST               1 (margin)
+              JUMP_BACKWARD           60 (to L1)
+
+454   L4:     LOAD_GLOBAL             11 (enumerate + NULL)
+              LOAD_GLOBAL             13 (zip + NULL)
+              LOAD_FAST_LOAD_FAST     19 (margin, indent)
+              CALL                     2
+              CALL                     1
+              GET_ITER
+      L5:     FOR_ITER                21 (to L7)
+              UNPACK_SEQUENCE          2
+              STORE_FAST               4 (i)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (x, y)
+
+455           LOAD_FAST_LOAD_FAST     86 (x, y)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE         2 (to L6)
+              JUMP_BACKWARD           15 (to L5)
+
+456   L6:     LOAD_FAST                1 (margin)
+              LOAD_CONST               1 (None)
+              LOAD_FAST                4 (i)
+              BINARY_SLICE
+              STORE_FAST               1 (margin)
+
+457           POP_TOP
+              JUMP_BACKWARD          103 (to L1)
+
+454   L7:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD          107 (to L1)
+
+437   L8:     END_FOR
+              POP_TOP
+
+460           NOP
+
+465           LOAD_FAST                1 (margin)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L9)
+
+466           LOAD_GLOBAL             16 (re)
+              LOAD_ATTR                2 (sub)
+              PUSH_NULL
+              LOAD_CONST               3 ('(?m)^')
+              LOAD_FAST                1 (margin)
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 ('')
+              LOAD_FAST                0 (text)
+              CALL                     3
+              STORE_FAST               0 (text)
+
+467   L9:     LOAD_FAST                0 (text)
+              RETURN_VALUE
+
+Disassembly of <code object indent at 0x0000016FE3566D80, file "textwrap.py", line 470>:
+470           RESUME                   0
+
+478           LOAD_FAST                2 (predicate)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+
+483           LOAD_CONST               1 (<code object <lambda> at 0x0000016FE36C1130, file "textwrap.py", line 483>)
+              MAKE_FUNCTION
+              STORE_FAST               2 (predicate)
+
+485   L1:     BUILD_LIST               0
+              STORE_FAST               3 (prefixed_lines)
+
+486           LOAD_FAST                0 (text)
+              LOAD_ATTR                1 (splitlines + NULL|self)
+              LOAD_CONST               2 (True)
+              CALL                     1
+              GET_ITER
+      L2:     FOR_ITER                50 (to L4)
+              STORE_FAST               4 (line)
+
+487           LOAD_FAST                2 (predicate)
+              PUSH_NULL
+              LOAD_FAST                4 (line)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L3)
+
+488           LOAD_FAST                3 (prefixed_lines)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                1 (prefix)
+              CALL                     1
+              POP_TOP
+
+489   L3:     LOAD_FAST                3 (prefixed_lines)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                4 (line)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           52 (to L2)
+
+486   L4:     END_FOR
+              POP_TOP
+
+491           LOAD_CONST               3 ('')
+              LOAD_ATTR                5 (join + NULL|self)
+              LOAD_FAST                3 (prefixed_lines)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x0000016FE36C1130, file "textwrap.py", line 483>:
+483           RESUME                   0
+              LOAD_FAST                0 (s)
+              LOAD_ATTR                1 (isspace + NULL|self)
+              CALL                     0
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE

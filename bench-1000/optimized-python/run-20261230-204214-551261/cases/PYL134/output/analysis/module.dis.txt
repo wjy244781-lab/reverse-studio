@@ -1,0 +1,2226 @@
+  0           RESUME                   0
+
+  9           LOAD_CONST               0 ('Class for profiling Python code.')
+              STORE_NAME               0 (__doc__)
+
+ 27           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (importlib.machinery)
+              STORE_NAME               2 (importlib)
+
+ 28           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (io)
+              STORE_NAME               3 (io)
+
+ 29           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              4 (sys)
+              STORE_NAME               4 (sys)
+
+ 30           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              5 (time)
+              STORE_NAME               5 (time)
+
+ 31           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              6 (marshal)
+              STORE_NAME               6 (marshal)
+
+ 33           BUILD_LIST               0
+              LOAD_CONST               3 (('run', 'runctx', 'Profile'))
+              LIST_EXTEND              1
+              STORE_NAME               7 (__all__)
+
+ 43           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               4 (<code object _Utils at 0x000001FBAA690130, file "profile.py", line 43>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('_Utils')
+              CALL                     2
+              STORE_NAME               8 (_Utils)
+
+ 82           LOAD_CONST              12 ((None, -1))
+              LOAD_CONST               6 (<code object run at 0x000001FBAA17BEE0, file "profile.py", line 82>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (run)
+
+ 95           LOAD_CONST              12 ((None, -1))
+              LOAD_CONST               7 (<code object runctx at 0x000001FBAA22D350, file "profile.py", line 95>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (runctx)
+
+104           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object Profile at 0x000001FBAA1537E0, file "profile.py", line 104>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('Profile')
+              CALL                     2
+              STORE_NAME              11 (Profile)
+
+555           LOAD_CONST              10 (<code object main at 0x000001FBAA32FED0, file "profile.py", line 555>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (main)
+
+615           LOAD_NAME               13 (__name__)
+              LOAD_CONST              11 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+616           LOAD_NAME               12 (main)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+615   L1:     RETURN_CONST             2 (None)
+
+Disassembly of <code object _Utils at 0x000001FBAA690130, file "profile.py", line 43>:
+ 43           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_Utils')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (43)
+              STORE_NAME               3 (__firstlineno__)
+
+ 44           LOAD_CONST               2 ('Support class for utility functions which are shared by\nprofile.py and cProfile.py modules.\nNot supposed to be used directly.\n')
+              STORE_NAME               4 (__doc__)
+
+ 49           LOAD_CONST               3 (<code object __init__ at 0x000001FBAA25C650, file "profile.py", line 49>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+
+ 52           LOAD_CONST               4 (<code object run at 0x000001FBAA0E6F10, file "profile.py", line 52>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (run)
+
+ 61           LOAD_CONST               5 (<code object runctx at 0x000001FBAA206290, file "profile.py", line 61>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (runctx)
+
+ 70           LOAD_CONST               6 (<code object _show at 0x000001FBAA6D6310, file "profile.py", line 70>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_show)
+              LOAD_CONST               7 (('profiler',))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             8 (None)
+
+Disassembly of <code object __init__ at 0x000001FBAA25C650, file "profile.py", line 49>:
+ 49           RESUME                   0
+
+ 50           LOAD_FAST_LOAD_FAST     16 (profiler, self)
+              STORE_ATTR               0 (profiler)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object run at 0x000001FBAA0E6F10, file "profile.py", line 52>:
+  52           RESUME                   0
+
+  53           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (profiler + NULL|self)
+               CALL                     0
+               STORE_FAST               4 (prof)
+
+  54           NOP
+
+  55   L1:     LOAD_FAST                4 (prof)
+               LOAD_ATTR                3 (run + NULL|self)
+               LOAD_FAST                1 (statement)
+               CALL                     1
+               POP_TOP
+
+  59   L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (_show + NULL|self)
+               LOAD_FAST_LOAD_FAST     66 (prof, filename)
+               LOAD_FAST                3 (sort)
+               CALL                     3
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  56           LOAD_GLOBAL              4 (SystemExit)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+  57   L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 31 (to L2)
+
+  56   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+       L7:     PUSH_EXC_INFO
+
+  59           LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (_show + NULL|self)
+               LOAD_FAST_LOAD_FAST     66 (prof, filename)
+               LOAD_FAST                3 (sort)
+               CALL                     3
+               POP_TOP
+               RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L4 to L5 -> L7 [0]
+  L5 to L6 -> L6 [1] lasti
+  L6 to L7 -> L7 [0]
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object runctx at 0x000001FBAA206290, file "profile.py", line 61>:
+  61           RESUME                   0
+
+  62           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (profiler + NULL|self)
+               CALL                     0
+               STORE_FAST               6 (prof)
+
+  63           NOP
+
+  64   L1:     LOAD_FAST                6 (prof)
+               LOAD_ATTR                3 (runctx + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (statement, globals)
+               LOAD_FAST                3 (locals)
+               CALL                     3
+               POP_TOP
+
+  68   L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (_show + NULL|self)
+               LOAD_FAST_LOAD_FAST    100 (prof, filename)
+               LOAD_FAST                5 (sort)
+               CALL                     3
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  65           LOAD_GLOBAL              4 (SystemExit)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+  66   L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 31 (to L2)
+
+  65   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+       L7:     PUSH_EXC_INFO
+
+  68           LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (_show + NULL|self)
+               LOAD_FAST_LOAD_FAST    100 (prof, filename)
+               LOAD_FAST                5 (sort)
+               CALL                     3
+               POP_TOP
+               RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L4 to L5 -> L7 [0]
+  L5 to L6 -> L6 [1] lasti
+  L6 to L7 -> L7 [0]
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object _show at 0x000001FBAA6D6310, file "profile.py", line 70>:
+ 70           RESUME                   0
+
+ 71           LOAD_FAST                2 (filename)
+              POP_JUMP_IF_NONE        18 (to L1)
+
+ 72           LOAD_FAST                1 (prof)
+              LOAD_ATTR                1 (dump_stats + NULL|self)
+              LOAD_FAST                2 (filename)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+ 74   L1:     LOAD_FAST                1 (prof)
+              LOAD_ATTR                3 (print_stats + NULL|self)
+              LOAD_FAST                3 (sort)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object run at 0x000001FBAA17BEE0, file "profile.py", line 82>:
+ 82           RESUME                   0
+
+ 93           LOAD_GLOBAL              1 (_Utils + NULL)
+              LOAD_GLOBAL              2 (Profile)
+              CALL                     1
+              LOAD_ATTR                5 (run + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (statement, filename)
+              LOAD_FAST                2 (sort)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object runctx at 0x000001FBAA22D350, file "profile.py", line 95>:
+ 95           RESUME                   0
+
+101           LOAD_GLOBAL              1 (_Utils + NULL)
+              LOAD_GLOBAL              2 (Profile)
+              CALL                     1
+              LOAD_ATTR                5 (runctx + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (statement, globals)
+              LOAD_FAST_LOAD_FAST     35 (locals, filename)
+              LOAD_FAST                4 (sort)
+              CALL                     5
+              RETURN_VALUE
+
+Disassembly of <code object Profile at 0x000001FBAA1537E0, file "profile.py", line 104>:
+104           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Profile')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (104)
+              STORE_NAME               3 (__firstlineno__)
+
+105           LOAD_CONST               2 ('Profiler class.\n\nself.cur is always a tuple.  Each such tuple corresponds to a stack\nframe that is currently active (self.cur[-2]).  The following are the\ndefinitions of its members.  We use this external "parallel stack" to\navoid contaminating the program that we are profiling. (old profiler\nused to write into the frames local dictionary!!) Derived classes\ncan change the definition of some entries, as long as they leave\n[-2:] intact (frame and previous tuple).  In case an internal error is\ndetected, the -3 element is used as the function name.\n\n[ 0] = Time that needs to be charged to the parent frame\'s function.\n       It is used so that a function call will not have to access the\n       timing data for the parent frame.\n[ 1] = Total time spent in this frame\'s function, excluding time in\n       subfunctions (this latter is tallied in cur[2]).\n[ 2] = Total time spent in subfunctions, excluding time executing the\n       frame\'s function (this latter is tallied in cur[1]).\n[-3] = Name of the function that corresponds to this frame.\n[-2] = Actual frame that we correspond to (used to sync exception handling).\n[-1] = Our parent 6-tuple (corresponds to frame.f_back).\n\nTiming data for each function is stored as a 5-tuple in the dictionary\nself.timings[].  The index is always the name stored in self.cur[-3].\nThe following are the definitions of the members:\n\n[0] = The number of times this function was called, not counting direct\n      or indirect recursion,\n[1] = Number of times this function appears on the stack, minus one\n[2] = Total time spent internal to this function\n[3] = Cumulative time that this function was present on the stack.  In\n      non-recursive functions, this is the total execution time from start\n      to finish of each invocation of a function, including time spent in\n      all subfunctions.\n[4] = A dictionary indicating for each function name, the number of times\n      it was called by us.\n')
+              STORE_NAME               4 (__doc__)
+
+143           LOAD_CONST               3 (0)
+              STORE_NAME               5 (bias)
+
+145           LOAD_CONST              32 ((None, None))
+              LOAD_CONST               5 (<code object __init__ at 0x000001FBAA2C79F0, file "profile.py", line 145>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (__init__)
+
+184           LOAD_CONST               6 (<code object trace_dispatch at 0x000001FBA9F8DE50, file "profile.py", line 184>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (trace_dispatch)
+
+202           LOAD_CONST               7 (<code object trace_dispatch_i at 0x000001FBAA171420, file "profile.py", line 202>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (trace_dispatch_i)
+
+217           LOAD_CONST               8 (<code object trace_dispatch_mac at 0x000001FBAA13F0F0, file "profile.py", line 217>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (trace_dispatch_mac)
+
+231           LOAD_CONST               9 (<code object trace_dispatch_l at 0x000001FBAA1715F0, file "profile.py", line 231>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (trace_dispatch_l)
+
+250           LOAD_CONST              10 (<code object trace_dispatch_exception at 0x000001FBAA689A70, file "profile.py", line 250>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (trace_dispatch_exception)
+
+258           LOAD_CONST              11 (<code object trace_dispatch_call at 0x000001FBA9DE6CC0, file "profile.py", line 258>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (trace_dispatch_call)
+
+280           LOAD_CONST              12 (<code object trace_dispatch_c_call at 0x000001FBAA1F9B80, file "profile.py", line 280>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (trace_dispatch_c_call)
+
+291           LOAD_CONST              13 (<code object trace_dispatch_return at 0x000001FBAA31D3F0, file "profile.py", line 291>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (trace_dispatch_return)
+
+330           LOAD_NAME               12 (trace_dispatch_call)
+
+331           LOAD_NAME               11 (trace_dispatch_exception)
+
+332           LOAD_NAME               14 (trace_dispatch_return)
+
+333           LOAD_NAME               13 (trace_dispatch_c_call)
+
+334           LOAD_NAME               14 (trace_dispatch_return)
+
+335           LOAD_NAME               14 (trace_dispatch_return)
+
+329           LOAD_CONST              14 (('call', 'exception', 'return', 'c_call', 'c_exception', 'c_return'))
+              BUILD_CONST_KEY_MAP      6
+              STORE_NAME              15 (dispatch)
+
+345           LOAD_CONST              15 (<code object set_cmd at 0x000001FBAA685B80, file "profile.py", line 345>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (set_cmd)
+
+350           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              16 (<code object fake_code at 0x000001FBAA249020, file "profile.py", line 350>)
+              MAKE_FUNCTION
+              LOAD_CONST              17 ('fake_code')
+              CALL                     2
+              STORE_NAME              17 (fake_code)
+
+360           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              18 (<code object fake_frame at 0x000001FBAA24BC30, file "profile.py", line 360>)
+              MAKE_FUNCTION
+              LOAD_CONST              19 ('fake_frame')
+              CALL                     2
+              STORE_NAME              18 (fake_frame)
+
+365           LOAD_CONST              20 (<code object simulate_call at 0x000001FBAA6B5DE0, file "profile.py", line 365>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (simulate_call)
+
+377           LOAD_CONST              21 (<code object simulate_cmd_complete at 0x000001FBAA1717C0, file "profile.py", line 377>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (simulate_cmd_complete)
+
+388           LOAD_CONST              33 ((-1,))
+              LOAD_CONST              22 (<code object print_stats at 0x000001FBAA1EE430, file "profile.py", line 388>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              21 (print_stats)
+
+394           LOAD_CONST              23 (<code object dump_stats at 0x000001FBAA1EED30, file "profile.py", line 394>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (dump_stats)
+
+399           LOAD_CONST              24 (<code object create_stats at 0x000001FBAA22F880, file "profile.py", line 399>)
+              MAKE_FUNCTION
+              STORE_NAME              23 (create_stats)
+
+403           LOAD_CONST              25 (<code object snapshot_stats at 0x000001FBAA151E90, file "profile.py", line 403>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (snapshot_stats)
+
+416           LOAD_CONST              26 (<code object run at 0x000001FBAA22FAA0, file "profile.py", line 416>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (run)
+
+421           LOAD_CONST              27 (<code object runctx at 0x000001FBAA1532D0, file "profile.py", line 421>)
+              MAKE_FUNCTION
+              STORE_NAME              26 (runctx)
+
+431           LOAD_CONST              28 (<code object runcall at 0x000001FBAA16A330, file "profile.py", line 431>)
+              MAKE_FUNCTION
+              STORE_NAME              27 (runcall)
+
+480           LOAD_CONST              34 ((0,))
+              LOAD_CONST              29 (<code object calibrate at 0x000001FBAA1EEEB0, file "profile.py", line 480>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              28 (calibrate)
+
+491           LOAD_CONST              30 (<code object _calibrate_inner at 0x000001FBAA2D0450, file "profile.py", line 491>)
+              MAKE_FUNCTION
+              STORE_NAME              29 (_calibrate_inner)
+              LOAD_CONST              31 (('bias', 'c_func_name', 'cmd', 'cur', 'dispatcher', 'get_time', 'stats', 't', 'timer', 'timings'))
+              STORE_NAME              30 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x000001FBAA2C79F0, file "profile.py", line 145>:
+ 145            RESUME                   0
+
+ 146            BUILD_MAP                0
+                LOAD_FAST                0 (self)
+                STORE_ATTR               0 (timings)
+
+ 147            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               1 (cur)
+
+ 148            LOAD_CONST               1 ('')
+                LOAD_FAST                0 (self)
+                STORE_ATTR               2 (cmd)
+
+ 149            LOAD_CONST               1 ('')
+                LOAD_FAST                0 (self)
+                STORE_ATTR               3 (c_func_name)
+
+ 151            LOAD_FAST                2 (bias)
+                POP_JUMP_IF_NOT_NONE    12 (to L1)
+
+ 152            LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (bias)
+                STORE_FAST               2 (bias)
+
+ 153    L1:     LOAD_FAST_LOAD_FAST     32 (bias, self)
+                STORE_ATTR               4 (bias)
+
+ 155            LOAD_FAST                1 (timer)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        46 (to L2)
+
+ 156            LOAD_GLOBAL             10 (time)
+                LOAD_ATTR               12 (process_time)
+                COPY                     1
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (timer)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               8 (get_time)
+
+ 157            LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (trace_dispatch_i)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              10 (dispatcher)
+                JUMP_FORWARD            92 (to L7)
+
+ 159    L2:     LOAD_FAST_LOAD_FAST     16 (timer, self)
+                STORE_ATTR               7 (timer)
+
+ 160            LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (timer + NULL|self)
+                CALL                     0
+                STORE_FAST               3 (t)
+
+ 161            NOP
+
+ 162    L3:     LOAD_GLOBAL             23 (len + NULL)
+                LOAD_FAST                3 (t)
+                CALL                     1
+                STORE_FAST               4 (length)
+
+ 167    L4:     LOAD_FAST                4 (length)
+                LOAD_CONST               2 (2)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       18 (to L5)
+
+ 168            LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (trace_dispatch)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              10 (dispatcher)
+                JUMP_FORWARD            17 (to L6)
+
+ 170    L5:     LOAD_FAST                0 (self)
+                LOAD_ATTR               26 (trace_dispatch_l)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              10 (dispatcher)
+
+ 176    L6:     LOAD_FAST                1 (timer)
+                LOAD_GLOBAL             28 (sum)
+                BUILD_TUPLE              2
+                LOAD_CONST               3 (<code object get_time_timer at 0x000001FBAA184F30, file "profile.py", line 176>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_FAST               5 (get_time_timer)
+
+ 178            LOAD_FAST_LOAD_FAST     80 (get_time_timer, self)
+                STORE_ATTR               8 (get_time)
+
+ 179    L7:     LOAD_FAST                0 (self)
+                LOAD_ATTR               17 (get_time + NULL|self)
+                CALL                     0
+                LOAD_FAST                0 (self)
+                STORE_ATTR              16 (t)
+
+ 180            LOAD_FAST                0 (self)
+                LOAD_ATTR               35 (simulate_call + NULL|self)
+                LOAD_CONST               4 ('profiler')
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --    L8:     PUSH_EXC_INFO
+
+ 163            LOAD_GLOBAL             30 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       26 (to L10)
+                POP_TOP
+
+ 164            LOAD_FAST_LOAD_FAST     16 (timer, self)
+                STORE_ATTR               8 (get_time)
+
+ 165            LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (trace_dispatch_i)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              10 (dispatcher)
+        L9:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 74 (to L7)
+
+ 163   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L8 [0]
+  L8 to L9 -> L11 [1] lasti
+  L10 to L11 -> L11 [1] lasti
+
+Disassembly of <code object get_time_timer at 0x000001FBAA184F30, file "profile.py", line 176>:
+176           RESUME                   0
+
+177           LOAD_FAST                1 (sum)
+              PUSH_NULL
+              LOAD_FAST                0 (timer)
+              PUSH_NULL
+              CALL                     0
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object trace_dispatch at 0x000001FBA9F8DE50, file "profile.py", line 184>:
+184           RESUME                   0
+
+185           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (timer)
+              STORE_FAST               4 (timer)
+
+186           LOAD_FAST                4 (timer)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               5 (t)
+
+187           LOAD_FAST                5 (t)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                5 (t)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              BINARY_OP                0 (+)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (t)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (bias)
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (t)
+
+189           LOAD_FAST                2 (event)
+              LOAD_CONST               3 ('c_call')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+190           LOAD_FAST                3 (arg)
+              LOAD_ATTR                6 (__name__)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (c_func_name)
+
+192   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (dispatch)
+              LOAD_FAST                2 (event)
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (self, frame)
+              LOAD_FAST                5 (t)
+              CALL                     3
+              TO_BOOL
+              POP_JUMP_IF_FALSE       24 (to L2)
+
+193           LOAD_FAST                4 (timer)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               5 (t)
+
+194           LOAD_FAST                5 (t)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                5 (t)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              BINARY_OP                0 (+)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (t)
+              RETURN_CONST             0 (None)
+
+196   L2:     LOAD_FAST                4 (timer)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               6 (r)
+
+197           LOAD_FAST                6 (r)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                6 (r)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              BINARY_OP                0 (+)
+              LOAD_FAST                5 (t)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (t)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object trace_dispatch_i at 0x000001FBAA171420, file "profile.py", line 202>:
+202           RESUME                   0
+
+203           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (timer)
+              STORE_FAST               4 (timer)
+
+204           LOAD_FAST                4 (timer)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (t)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (bias)
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (t)
+
+206           LOAD_FAST                2 (event)
+              LOAD_CONST               1 ('c_call')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+207           LOAD_FAST                3 (arg)
+              LOAD_ATTR                6 (__name__)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (c_func_name)
+
+209   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (dispatch)
+              LOAD_FAST                2 (event)
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (self, frame)
+              LOAD_FAST                5 (t)
+              CALL                     3
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L2)
+
+210           LOAD_FAST                4 (timer)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (t)
+              RETURN_CONST             0 (None)
+
+212   L2:     LOAD_FAST                4 (timer)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                5 (t)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (t)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object trace_dispatch_mac at 0x000001FBAA13F0F0, file "profile.py", line 217>:
+217           RESUME                   0
+
+218           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (timer)
+              STORE_FAST               4 (timer)
+
+219           LOAD_FAST                4 (timer)
+              PUSH_NULL
+              CALL                     0
+              LOAD_CONST               1 (60.0)
+              BINARY_OP               11 (/)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (t)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (bias)
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (t)
+
+221           LOAD_FAST                2 (event)
+              LOAD_CONST               2 ('c_call')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+222           LOAD_FAST                3 (arg)
+              LOAD_ATTR                6 (__name__)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (c_func_name)
+
+224   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (dispatch)
+              LOAD_FAST                2 (event)
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (self, frame)
+              LOAD_FAST                5 (t)
+              CALL                     3
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L2)
+
+225           LOAD_FAST                4 (timer)
+              PUSH_NULL
+              CALL                     0
+              LOAD_CONST               1 (60.0)
+              BINARY_OP               11 (/)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (t)
+              RETURN_CONST             0 (None)
+
+227   L2:     LOAD_FAST                4 (timer)
+              PUSH_NULL
+              CALL                     0
+              LOAD_CONST               1 (60.0)
+              BINARY_OP               11 (/)
+              LOAD_FAST                5 (t)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (t)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object trace_dispatch_l at 0x000001FBAA1715F0, file "profile.py", line 231>:
+231           RESUME                   0
+
+232           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (get_time)
+              STORE_FAST               4 (get_time)
+
+233           LOAD_FAST                4 (get_time)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (t)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (bias)
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (t)
+
+235           LOAD_FAST                2 (event)
+              LOAD_CONST               1 ('c_call')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+236           LOAD_FAST                3 (arg)
+              LOAD_ATTR                6 (__name__)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (c_func_name)
+
+238   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (dispatch)
+              LOAD_FAST                2 (event)
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (self, frame)
+              LOAD_FAST                5 (t)
+              CALL                     3
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L2)
+
+239           LOAD_FAST                4 (get_time)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (t)
+              RETURN_CONST             0 (None)
+
+241   L2:     LOAD_FAST                4 (get_time)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                5 (t)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (t)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object trace_dispatch_exception at 0x000001FBAA689A70, file "profile.py", line 250>:
+250           RESUME                   0
+
+251           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              UNPACK_SEQUENCE          6
+              STORE_FAST_STORE_FAST   52 (rpt, rit)
+              STORE_FAST_STORE_FAST   86 (ret, rfn)
+              STORE_FAST_STORE_FAST  120 (rframe, rcur)
+
+252           LOAD_FAST_LOAD_FAST    113 (rframe, frame)
+              IS_OP                    1
+              POP_JUMP_IF_FALSE       24 (to L1)
+              LOAD_FAST                8 (rcur)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+253           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (trace_dispatch_return + NULL|self)
+              LOAD_FAST_LOAD_FAST    114 (rframe, t)
+              CALL                     2
+              RETURN_VALUE
+
+254   L1:     LOAD_FAST_LOAD_FAST     52 (rpt, rit)
+              LOAD_FAST                2 (t)
+              BINARY_OP                0 (+)
+              LOAD_FAST_LOAD_FAST     86 (ret, rfn)
+              LOAD_FAST_LOAD_FAST    120 (rframe, rcur)
+              BUILD_TUPLE              6
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (cur)
+
+255           RETURN_CONST             1 (1)
+
+Disassembly of <code object trace_dispatch_call at 0x000001FBA9DE6CC0, file "profile.py", line 258>:
+258           RESUME                   0
+
+259           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      212 (to L2)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR                2 (f_back)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              LOAD_CONST               1 (-2)
+              BINARY_SUBSCR
+              IS_OP                    1
+              POP_JUMP_IF_FALSE      184 (to L2)
+
+260           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              UNPACK_SEQUENCE          6
+              STORE_FAST_STORE_FAST   52 (rpt, rit)
+              STORE_FAST_STORE_FAST   86 (ret, rfn)
+              STORE_FAST_STORE_FAST  120 (rframe, rcur)
+
+261           LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                7 (rframe)
+              LOAD_GLOBAL              6 (Profile)
+              LOAD_ATTR                8 (fake_frame)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE       137 (to L2)
+
+262           LOAD_FAST                7 (rframe)
+              LOAD_ATTR                2 (f_back)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR                2 (f_back)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE        31 (to L1)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST               2 ('Bad call')
+              LOAD_FAST                6 (rfn)
+
+263           LOAD_FAST_LOAD_FAST    119 (rframe, rframe)
+              LOAD_ATTR                2 (f_back)
+
+264           LOAD_FAST_LOAD_FAST     17 (frame, frame)
+              LOAD_ATTR                2 (f_back)
+
+262           BUILD_TUPLE              6
+              CALL                     0
+              RAISE_VARARGS            1
+
+265   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (trace_dispatch_return + NULL|self)
+              LOAD_FAST                7 (rframe)
+              LOAD_CONST               3 (0)
+              CALL                     2
+              POP_TOP
+
+266           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              POP_JUMP_IF_NONE        50 (to L2)
+
+267           LOAD_FAST                1 (frame)
+              LOAD_ATTR                2 (f_back)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              LOAD_CONST               1 (-2)
+              BINARY_SUBSCR
+              IS_OP                    0
+              POP_JUMP_IF_TRUE        22 (to L2)
+
+266           LOAD_ASSERTION_ERROR
+
+267           LOAD_CONST               2 ('Bad call')
+
+268           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              LOAD_CONST               4 (-3)
+              BINARY_SUBSCR
+
+267           BUILD_TUPLE              2
+
+266           CALL                     0
+              RAISE_VARARGS            1
+
+269   L2:     LOAD_FAST                1 (frame)
+              LOAD_ATTR               12 (f_code)
+              STORE_FAST               9 (fcode)
+
+270           LOAD_FAST                9 (fcode)
+              LOAD_ATTR               14 (co_filename)
+              LOAD_FAST                9 (fcode)
+              LOAD_ATTR               16 (co_firstlineno)
+              LOAD_FAST                9 (fcode)
+              LOAD_ATTR               18 (co_name)
+              BUILD_TUPLE              3
+              STORE_FAST              10 (fn)
+
+271           LOAD_FAST                2 (t)
+              LOAD_CONST               3 (0)
+              LOAD_CONST               3 (0)
+              LOAD_FAST_LOAD_FAST    161 (fn, frame)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              BUILD_TUPLE              6
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (cur)
+
+272           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (timings)
+              STORE_FAST              11 (timings)
+
+273           LOAD_FAST_LOAD_FAST    171 (fn, timings)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       19 (to L3)
+
+274           LOAD_FAST_LOAD_FAST    186 (timings, fn)
+              BINARY_SUBSCR
+              UNPACK_SEQUENCE          5
+              STORE_FAST_STORE_FAST  205 (cc, ns)
+              STORE_FAST_STORE_FAST  239 (tt, ct)
+              STORE_FAST              16 (callers)
+
+275           LOAD_FAST_LOAD_FAST    205 (cc, ns)
+              LOAD_CONST               5 (1)
+              BINARY_OP                0 (+)
+              LOAD_FAST_LOAD_FAST    239 (tt, ct)
+              LOAD_FAST               16 (callers)
+              BUILD_TUPLE              5
+              LOAD_FAST_LOAD_FAST    186 (timings, fn)
+              STORE_SUBSCR
+
+278           RETURN_CONST             5 (1)
+
+277   L3:     LOAD_CONST               3 (0)
+              LOAD_CONST               3 (0)
+              LOAD_CONST               3 (0)
+              LOAD_CONST               3 (0)
+              BUILD_MAP                0
+              BUILD_TUPLE              5
+              LOAD_FAST_LOAD_FAST    186 (timings, fn)
+              STORE_SUBSCR
+
+278           RETURN_CONST             5 (1)
+
+Disassembly of <code object trace_dispatch_c_call at 0x000001FBAA1F9B80, file "profile.py", line 280>:
+280           RESUME                   0
+
+281           LOAD_CONST               1 ('')
+              LOAD_CONST               2 (0)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (c_func_name)
+              BUILD_TUPLE              3
+              STORE_FAST               3 (fn)
+
+282           LOAD_FAST                2 (t)
+              LOAD_CONST               2 (0)
+              LOAD_CONST               2 (0)
+              LOAD_FAST_LOAD_FAST     49 (fn, frame)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (cur)
+              BUILD_TUPLE              6
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (cur)
+
+283           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (timings)
+              STORE_FAST               4 (timings)
+
+284           LOAD_FAST_LOAD_FAST     52 (fn, timings)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       19 (to L1)
+
+285           LOAD_FAST_LOAD_FAST     67 (timings, fn)
+              BINARY_SUBSCR
+              UNPACK_SEQUENCE          5
+              STORE_FAST_STORE_FAST   86 (cc, ns)
+              STORE_FAST_STORE_FAST  120 (tt, ct)
+              STORE_FAST               9 (callers)
+
+286           LOAD_FAST_LOAD_FAST     86 (cc, ns)
+              LOAD_CONST               3 (1)
+              BINARY_OP                0 (+)
+              LOAD_FAST_LOAD_FAST    120 (tt, ct)
+              LOAD_FAST                9 (callers)
+              BUILD_TUPLE              5
+              LOAD_FAST_LOAD_FAST     67 (timings, fn)
+              STORE_SUBSCR
+
+289           RETURN_CONST             3 (1)
+
+288   L1:     LOAD_CONST               2 (0)
+              LOAD_CONST               2 (0)
+              LOAD_CONST               2 (0)
+              LOAD_CONST               2 (0)
+              BUILD_MAP                0
+              BUILD_TUPLE              5
+              LOAD_FAST_LOAD_FAST     67 (timings, fn)
+              STORE_SUBSCR
+
+289           RETURN_CONST             3 (1)
+
+Disassembly of <code object trace_dispatch_return at 0x000001FBAA31D3F0, file "profile.py", line 291>:
+291           RESUME                   0
+
+292           LOAD_FAST_LOAD_FAST     16 (frame, self)
+              LOAD_ATTR                0 (cur)
+              LOAD_CONST               1 (-2)
+              BINARY_SUBSCR
+              IS_OP                    1
+              POP_JUMP_IF_FALSE       80 (to L2)
+
+293           LOAD_FAST_LOAD_FAST     16 (frame, self)
+              LOAD_ATTR                0 (cur)
+              LOAD_CONST               1 (-2)
+              BINARY_SUBSCR
+              LOAD_ATTR                2 (f_back)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE        22 (to L1)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST               2 ('Bad return')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              LOAD_CONST               3 (-3)
+              BINARY_SUBSCR
+              BUILD_TUPLE              2
+              CALL                     0
+              RAISE_VARARGS            1
+
+294   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (trace_dispatch_return + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              LOAD_CONST               1 (-2)
+              BINARY_SUBSCR
+              LOAD_CONST               4 (0)
+              CALL                     2
+              POP_TOP
+
+299   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              UNPACK_SEQUENCE          6
+              STORE_FAST_STORE_FAST   52 (rpt, rit)
+              STORE_FAST_STORE_FAST   86 (ret, rfn)
+              STORE_FAST_STORE_FAST   23 (frame, rcur)
+
+300           LOAD_FAST_LOAD_FAST     66 (rit, t)
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (rit)
+
+301           LOAD_FAST_LOAD_FAST     69 (rit, ret)
+              BINARY_OP                0 (+)
+              STORE_FAST               8 (frame_total)
+
+303           LOAD_FAST                7 (rcur)
+              UNPACK_SEQUENCE          6
+              STORE_FAST_STORE_FAST  154 (ppt, pit)
+              STORE_FAST_STORE_FAST  188 (pet, pfn)
+              STORE_FAST_STORE_FAST  222 (pframe, pcur)
+
+304           LOAD_FAST_LOAD_FAST    154 (ppt, pit)
+              LOAD_FAST                3 (rpt)
+              BINARY_OP                0 (+)
+              LOAD_FAST_LOAD_FAST    184 (pet, frame_total)
+              BINARY_OP                0 (+)
+              LOAD_FAST_LOAD_FAST    205 (pfn, pframe)
+              LOAD_FAST               14 (pcur)
+              BUILD_TUPLE              6
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (cur)
+
+306           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (timings)
+              STORE_FAST              15 (timings)
+
+307           LOAD_FAST_LOAD_FAST    246 (timings, rfn)
+              BINARY_SUBSCR
+              UNPACK_SEQUENCE          5
+              STORE_FAST              16 (cc)
+              STORE_FAST              17 (ns)
+              STORE_FAST              18 (tt)
+              STORE_FAST              19 (ct)
+              STORE_FAST              20 (callers)
+
+308           LOAD_FAST               17 (ns)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L3)
+
+313           LOAD_FAST               19 (ct)
+              LOAD_FAST                8 (frame_total)
+              BINARY_OP                0 (+)
+              STORE_FAST              19 (ct)
+
+314           LOAD_FAST               16 (cc)
+              LOAD_CONST               5 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST              16 (cc)
+
+316   L3:     LOAD_FAST               12 (pfn)
+              LOAD_FAST               20 (callers)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       12 (to L4)
+
+317           LOAD_FAST               20 (callers)
+              LOAD_FAST               12 (pfn)
+              BINARY_SUBSCR
+              LOAD_CONST               5 (1)
+              BINARY_OP                0 (+)
+              LOAD_FAST               20 (callers)
+              LOAD_FAST               12 (pfn)
+              STORE_SUBSCR
+              JUMP_FORWARD             5 (to L5)
+
+322   L4:     LOAD_CONST               5 (1)
+              LOAD_FAST               20 (callers)
+              LOAD_FAST               12 (pfn)
+              STORE_SUBSCR
+
+324   L5:     LOAD_FAST               16 (cc)
+              LOAD_FAST               17 (ns)
+              LOAD_CONST               5 (1)
+              BINARY_OP               10 (-)
+              LOAD_FAST               18 (tt)
+              LOAD_FAST                4 (rit)
+              BINARY_OP                0 (+)
+              LOAD_FAST               19 (ct)
+              LOAD_FAST               20 (callers)
+              BUILD_TUPLE              5
+              LOAD_FAST_LOAD_FAST    246 (timings, rfn)
+              STORE_SUBSCR
+
+326           RETURN_CONST             5 (1)
+
+Disassembly of <code object set_cmd at 0x000001FBAA685B80, file "profile.py", line 345>:
+345           RESUME                   0
+
+346           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cur)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              TO_BOOL
+              POP_JUMP_IF_FALSE        1 (to L1)
+              RETURN_CONST             0 (None)
+
+347   L1:     LOAD_FAST_LOAD_FAST     16 (cmd, self)
+              STORE_ATTR               1 (cmd)
+
+348           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (simulate_call + NULL|self)
+              LOAD_FAST                1 (cmd)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object fake_code at 0x000001FBAA249020, file "profile.py", line 350>:
+350           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Profile.fake_code')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (350)
+              STORE_NAME               3 (__firstlineno__)
+
+351           LOAD_CONST               2 (<code object __init__ at 0x000001FBAA691F30, file "profile.py", line 351>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+357           LOAD_CONST               3 (<code object __repr__ at 0x000001FBAA685CB0, file "profile.py", line 357>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__repr__)
+              LOAD_CONST               4 (('co_filename', 'co_firstlineno', 'co_line', 'co_name'))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000001FBAA691F30, file "profile.py", line 351>:
+351           RESUME                   0
+
+352           LOAD_FAST_LOAD_FAST     16 (filename, self)
+              STORE_ATTR               0 (co_filename)
+
+353           LOAD_FAST_LOAD_FAST     32 (line, self)
+              STORE_ATTR               1 (co_line)
+
+354           LOAD_FAST_LOAD_FAST     48 (name, self)
+              STORE_ATTR               2 (co_name)
+
+355           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (co_firstlineno)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __repr__ at 0x000001FBAA685CB0, file "profile.py", line 357>:
+357           RESUME                   0
+
+358           LOAD_GLOBAL              1 (repr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (co_filename)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (co_line)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (co_name)
+              BUILD_TUPLE              3
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object fake_frame at 0x000001FBAA24BC30, file "profile.py", line 360>:
+360           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Profile.fake_frame')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (360)
+              STORE_NAME               3 (__firstlineno__)
+
+361           LOAD_CONST               2 (<code object __init__ at 0x000001FBAA24A6A0, file "profile.py", line 361>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+              LOAD_CONST               3 (('f_back', 'f_code'))
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x000001FBAA24A6A0, file "profile.py", line 361>:
+361           RESUME                   0
+
+362           LOAD_FAST_LOAD_FAST     16 (code, self)
+              STORE_ATTR               0 (f_code)
+
+363           LOAD_FAST_LOAD_FAST     32 (prior, self)
+              STORE_ATTR               1 (f_back)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object simulate_call at 0x000001FBAA6B5DE0, file "profile.py", line 365>:
+365           RESUME                   0
+
+366           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (fake_code + NULL|self)
+              LOAD_CONST               1 ('profile')
+              LOAD_CONST               2 (0)
+              LOAD_FAST                1 (name)
+              CALL                     3
+              STORE_FAST               2 (code)
+
+367           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (cur)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L1)
+
+368           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (cur)
+              LOAD_CONST               3 (-2)
+              BINARY_SUBSCR
+              STORE_FAST               3 (pframe)
+              JUMP_FORWARD             2 (to L2)
+
+370   L1:     LOAD_CONST               0 (None)
+              STORE_FAST               3 (pframe)
+
+371   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (fake_frame + NULL|self)
+              LOAD_FAST_LOAD_FAST     35 (code, pframe)
+              CALL                     2
+              STORE_FAST               4 (frame)
+
+372           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (dispatch)
+              LOAD_CONST               4 ('call')
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      4 (self, frame)
+              LOAD_CONST               2 (0)
+              CALL                     3
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object simulate_cmd_complete at 0x000001FBAA1717C0, file "profile.py", line 377>:
+377           RESUME                   0
+
+378           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (get_time)
+              STORE_FAST               1 (get_time)
+
+379           LOAD_FAST                1 (get_time)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (t)
+              BINARY_OP               10 (-)
+              STORE_FAST               2 (t)
+
+380           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (cur)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              TO_BOOL
+              POP_JUMP_IF_FALSE       59 (to L2)
+
+383   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (dispatch)
+              LOAD_CONST               2 ('return')
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      0 (self, self)
+              LOAD_ATTR                4 (cur)
+              LOAD_CONST               3 (-2)
+              BINARY_SUBSCR
+              LOAD_FAST                2 (t)
+              CALL                     3
+              POP_TOP
+
+384           LOAD_CONST               4 (0)
+              STORE_FAST               2 (t)
+
+380           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (cur)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L2)
+              JUMP_BACKWARD           59 (to L1)
+
+385   L2:     LOAD_FAST                1 (get_time)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                2 (t)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (t)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object print_stats at 0x000001FBAA1EE430, file "profile.py", line 388>:
+388           RESUME                   0
+
+389           LOAD_CONST               1 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              0 (pstats)
+              STORE_FAST               2 (pstats)
+
+390           LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST                1 (sort)
+              LOAD_GLOBAL              4 (tuple)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L1)
+
+391           LOAD_FAST                1 (sort)
+              BUILD_TUPLE              1
+              STORE_FAST               1 (sort)
+
+392   L1:     LOAD_FAST                2 (pstats)
+              LOAD_ATTR                7 (Stats + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              LOAD_ATTR                9 (strip_dirs + NULL|self)
+              CALL                     0
+              LOAD_ATTR               10 (sort_stats)
+              PUSH_NULL
+              LOAD_FAST                1 (sort)
+              CALL_FUNCTION_EX         0
+              LOAD_ATTR               13 (print_stats + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object dump_stats at 0x000001FBAA1EED30, file "profile.py", line 394>:
+ 394           RESUME                   0
+
+ 395           LOAD_GLOBAL              1 (open + NULL)
+               LOAD_FAST                1 (file)
+               LOAD_CONST               1 ('wb')
+               CALL                     2
+               BEFORE_WITH
+       L1:     STORE_FAST               2 (f)
+
+ 396           LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (create_stats + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 397           LOAD_GLOBAL              4 (marshal)
+               LOAD_ATTR                6 (dump)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (stats)
+               LOAD_FAST                2 (f)
+               CALL                     2
+               POP_TOP
+
+ 395   L2:     LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_CONST             0 (None)
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L4)
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [1] lasti
+  L3 to L5 -> L6 [3] lasti
+
+Disassembly of <code object create_stats at 0x000001FBAA22F880, file "profile.py", line 399>:
+399           RESUME                   0
+
+400           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (simulate_cmd_complete + NULL|self)
+              CALL                     0
+              POP_TOP
+
+401           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (snapshot_stats + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object snapshot_stats at 0x000001FBAA151E90, file "profile.py", line 403>:
+403           RESUME                   0
+
+404           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (stats)
+
+405           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (timings)
+              LOAD_ATTR                5 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                73 (to L4)
+              UNPACK_SEQUENCE          2
+              STORE_FAST               1 (func)
+              UNPACK_SEQUENCE          5
+              STORE_FAST_STORE_FAST   35 (cc, ns)
+              STORE_FAST_STORE_FAST   69 (tt, ct)
+              STORE_FAST               6 (callers)
+
+406           LOAD_FAST                6 (callers)
+              LOAD_ATTR                7 (copy + NULL|self)
+              CALL                     0
+              STORE_FAST               6 (callers)
+
+407           LOAD_CONST               1 (0)
+              STORE_FAST               7 (nc)
+
+408           LOAD_FAST                6 (callers)
+              LOAD_ATTR                9 (values + NULL|self)
+              CALL                     0
+              GET_ITER
+      L2:     FOR_ITER                 7 (to L3)
+              STORE_FAST               8 (callcnt)
+
+409           LOAD_FAST_LOAD_FAST    120 (nc, callcnt)
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (nc)
+              JUMP_BACKWARD            9 (to L2)
+
+408   L3:     END_FOR
+              POP_TOP
+
+410           LOAD_FAST_LOAD_FAST     39 (cc, nc)
+              LOAD_FAST_LOAD_FAST     69 (tt, ct)
+              LOAD_FAST                6 (callers)
+              BUILD_TUPLE              5
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stats)
+              LOAD_FAST                1 (func)
+              STORE_SUBSCR
+              JUMP_BACKWARD           75 (to L1)
+
+405   L4:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object run at 0x000001FBAA22FAA0, file "profile.py", line 416>:
+416           RESUME                   0
+
+417           LOAD_CONST               1 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              0 (__main__)
+              STORE_FAST               2 (__main__)
+
+418           LOAD_FAST                2 (__main__)
+              LOAD_ATTR                2 (__dict__)
+              STORE_FAST               3 (dict)
+
+419           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (runctx + NULL|self)
+              LOAD_FAST_LOAD_FAST     19 (cmd, dict)
+              LOAD_FAST                3 (dict)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object runctx at 0x000001FBAA1532D0, file "profile.py", line 421>:
+ 421           RESUME                   0
+
+ 422           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (set_cmd + NULL|self)
+               LOAD_FAST                1 (cmd)
+               CALL                     1
+               POP_TOP
+
+ 423           LOAD_GLOBAL              2 (sys)
+               LOAD_ATTR                4 (setprofile)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (dispatcher)
+               CALL                     1
+               POP_TOP
+
+ 424           NOP
+
+ 425   L1:     LOAD_GLOBAL              9 (exec + NULL)
+               LOAD_FAST_LOAD_FAST     18 (cmd, globals)
+               LOAD_FAST                3 (locals)
+               CALL                     3
+               POP_TOP
+
+ 427   L2:     LOAD_GLOBAL              2 (sys)
+               LOAD_ATTR                4 (setprofile)
+               PUSH_NULL
+               LOAD_CONST               0 (None)
+               CALL                     1
+               POP_TOP
+
+ 428           LOAD_FAST                0 (self)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 427           LOAD_GLOBAL              2 (sys)
+               LOAD_ATTR                4 (setprofile)
+               PUSH_NULL
+               LOAD_CONST               0 (None)
+               CALL                     1
+               POP_TOP
+               RERAISE                  0
+
+  --   L4:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L4 [1] lasti
+
+Disassembly of <code object runcall at 0x000001FBAA16A330, file "profile.py", line 431>:
+ 431           RESUME                   0
+
+ 432           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (set_cmd + NULL|self)
+               LOAD_GLOBAL              3 (repr + NULL)
+               LOAD_FAST                1 (func)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+
+ 433           LOAD_GLOBAL              4 (sys)
+               LOAD_ATTR                6 (setprofile)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (dispatcher)
+               CALL                     1
+               POP_TOP
+
+ 434           NOP
+
+ 435   L1:     LOAD_FAST                1 (func)
+               PUSH_NULL
+               LOAD_FAST                2 (args)
+               BUILD_MAP                0
+               LOAD_FAST                3 (kw)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+
+ 437   L2:     LOAD_GLOBAL              4 (sys)
+               LOAD_ATTR                6 (setprofile)
+               PUSH_NULL
+               LOAD_CONST               0 (None)
+               CALL                     1
+               POP_TOP
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 437           LOAD_GLOBAL              4 (sys)
+               LOAD_ATTR                6 (setprofile)
+               PUSH_NULL
+               LOAD_CONST               0 (None)
+               CALL                     1
+               POP_TOP
+               RERAISE                  0
+
+  --   L4:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L4 [1] lasti
+
+Disassembly of <code object calibrate at 0x000001FBAA1EEEB0, file "profile.py", line 480>:
+ 480           RESUME                   0
+
+ 481           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (__class__)
+               LOAD_GLOBAL              2 (Profile)
+               IS_OP                    1
+               POP_JUMP_IF_FALSE       11 (to L1)
+
+ 482           LOAD_GLOBAL              5 (TypeError + NULL)
+               LOAD_CONST               1 ('Subclasses must override .calibrate().')
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 484   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (bias)
+               STORE_FAST               3 (saved_bias)
+
+ 485           LOAD_CONST               2 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               3 (bias)
+
+ 486           NOP
+
+ 487   L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR                9 (_calibrate_inner + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (m, verbose)
+               CALL                     2
+
+ 489   L3:     LOAD_FAST_LOAD_FAST     48 (saved_bias, self)
+               STORE_ATTR               3 (bias)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 489           LOAD_FAST_LOAD_FAST     48 (saved_bias, self)
+               STORE_ATTR               3 (bias)
+               RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L5 [1] lasti
+
+Disassembly of <code object _calibrate_inner at 0x000001FBAA2D0450, file "profile.py", line 491>:
+491           RESUME                   0
+
+492           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (get_time)
+              STORE_FAST               3 (get_time)
+
+500           LOAD_CONST               1 (<code object f1 at 0x000001FBAA692030, file "profile.py", line 500>)
+              MAKE_FUNCTION
+              STORE_FAST               4 (f1)
+
+504           LOAD_FAST                4 (f1)
+              BUILD_TUPLE              1
+              LOAD_CONST               2 (<code object f at 0x000001FBAA692130, file "profile.py", line 504>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_FAST               5 (f)
+
+508           LOAD_FAST                5 (f)
+              PUSH_NULL
+              LOAD_FAST                1 (m)
+              CALL                     1
+              POP_TOP
+
+511           LOAD_FAST                3 (get_time)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               6 (t0)
+
+512           LOAD_FAST                5 (f)
+              PUSH_NULL
+              LOAD_FAST                1 (m)
+              CALL                     1
+              POP_TOP
+
+513           LOAD_FAST                3 (get_time)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               7 (t1)
+
+514           LOAD_FAST_LOAD_FAST    118 (t1, t0)
+              BINARY_OP               10 (-)
+              STORE_FAST               8 (elapsed_noprofile)
+
+515           LOAD_FAST                2 (verbose)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+
+516           LOAD_GLOBAL              3 (print + NULL)
+              LOAD_CONST               3 ('elapsed time without profiling =')
+              LOAD_FAST                8 (elapsed_noprofile)
+              CALL                     2
+              POP_TOP
+
+521   L1:     LOAD_GLOBAL              5 (Profile + NULL)
+              CALL                     0
+              STORE_FAST               9 (p)
+
+522           LOAD_FAST                3 (get_time)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               6 (t0)
+
+523           LOAD_FAST                9 (p)
+              LOAD_ATTR                7 (runctx + NULL|self)
+              LOAD_CONST               4 ('f(m)')
+              LOAD_GLOBAL              9 (globals + NULL)
+              CALL                     0
+              LOAD_GLOBAL             11 (locals + NULL)
+              CALL                     0
+              CALL                     3
+              POP_TOP
+
+524           LOAD_FAST                3 (get_time)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               7 (t1)
+
+525           LOAD_FAST_LOAD_FAST    118 (t1, t0)
+              BINARY_OP               10 (-)
+              STORE_FAST              10 (elapsed_profile)
+
+526           LOAD_FAST                2 (verbose)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L2)
+
+527           LOAD_GLOBAL              3 (print + NULL)
+              LOAD_CONST               5 ('elapsed time with profiling =')
+              LOAD_FAST               10 (elapsed_profile)
+              CALL                     2
+              POP_TOP
+
+530   L2:     LOAD_CONST               6 (0.0)
+              STORE_FAST              11 (total_calls)
+
+531           LOAD_CONST               6 (0.0)
+              STORE_FAST              12 (reported_time)
+
+533           LOAD_FAST                9 (p)
+              LOAD_ATTR               12 (timings)
+              LOAD_ATTR               15 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L3:     FOR_ITER                33 (to L5)
+
+532           UNPACK_SEQUENCE          2
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST  222 (filename, line)
+              STORE_FAST              15 (funcname)
+              UNPACK_SEQUENCE          5
+              STORE_FAST              16 (cc)
+              STORE_FAST              17 (ns)
+              STORE_FAST              18 (tt)
+              STORE_FAST              19 (ct)
+              STORE_FAST              20 (callers)
+
+534           LOAD_FAST               15 (funcname)
+              LOAD_CONST               7 (('f', 'f1'))
+              CONTAINS_OP              0
+              POP_JUMP_IF_TRUE         2 (to L4)
+              JUMP_BACKWARD           23 (to L3)
+
+535   L4:     LOAD_FAST               11 (total_calls)
+              LOAD_FAST               16 (cc)
+              BINARY_OP               13 (+=)
+              STORE_FAST              11 (total_calls)
+
+536           LOAD_FAST               12 (reported_time)
+              LOAD_FAST               18 (tt)
+              BINARY_OP               13 (+=)
+              STORE_FAST              12 (reported_time)
+              JUMP_BACKWARD           35 (to L3)
+
+533   L5:     END_FOR
+              POP_TOP
+
+538           LOAD_FAST                2 (verbose)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       24 (to L6)
+
+539           LOAD_GLOBAL              3 (print + NULL)
+              LOAD_CONST               8 ("'CPU seconds' profiler reported =")
+              LOAD_FAST               12 (reported_time)
+              CALL                     2
+              POP_TOP
+
+540           LOAD_GLOBAL              3 (print + NULL)
+              LOAD_CONST               9 ('total # calls =')
+              LOAD_FAST               11 (total_calls)
+              CALL                     2
+              POP_TOP
+
+541   L6:     LOAD_FAST_LOAD_FAST    177 (total_calls, m)
+              LOAD_CONST              10 (1)
+              BINARY_OP                0 (+)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       14 (to L7)
+
+542           LOAD_GLOBAL             17 (ValueError + NULL)
+              LOAD_CONST              11 ('internal error: total calls = %d')
+              LOAD_FAST               11 (total_calls)
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+548   L7:     LOAD_FAST_LOAD_FAST    200 (reported_time, elapsed_noprofile)
+              BINARY_OP               10 (-)
+              LOAD_CONST              12 (2.0)
+              BINARY_OP               11 (/)
+              LOAD_FAST               11 (total_calls)
+              BINARY_OP               11 (/)
+              STORE_FAST              21 (mean)
+
+549           LOAD_FAST                2 (verbose)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L8)
+
+550           LOAD_GLOBAL              3 (print + NULL)
+              LOAD_CONST              13 ('mean stopwatch overhead per profile event =')
+              LOAD_FAST               21 (mean)
+              CALL                     2
+              POP_TOP
+
+551   L8:     LOAD_FAST               21 (mean)
+              RETURN_VALUE
+
+Disassembly of <code object f1 at 0x000001FBAA692030, file "profile.py", line 500>:
+500           RESUME                   0
+
+501           LOAD_GLOBAL              1 (range + NULL)
+              LOAD_FAST                0 (n)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                 5 (to L2)
+              STORE_FAST               1 (i)
+
+502           LOAD_CONST               1 (1)
+              STORE_FAST               2 (x)
+              JUMP_BACKWARD            7 (to L1)
+
+501   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object f at 0x000001FBAA692130, file "profile.py", line 504>:
+504           RESUME                   0
+
+505           LOAD_GLOBAL              1 (range + NULL)
+              LOAD_FAST                0 (m)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                11 (to L2)
+              STORE_FAST               2 (i)
+
+506           LOAD_FAST                1 (f1)
+              PUSH_NULL
+              LOAD_CONST               1 (100)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           13 (to L1)
+
+505   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object main at 0x000001FBAA32FED0, file "profile.py", line 555>:
+ 555            RESUME                   0
+
+ 556            LOAD_CONST               1 (0)
+                LOAD_CONST               0 (None)
+                IMPORT_NAME              0 (os)
+                STORE_FAST               0 (os)
+
+ 557            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (('OptionParser',))
+                IMPORT_NAME              1 (optparse)
+                IMPORT_FROM              2 (OptionParser)
+                STORE_FAST               1 (OptionParser)
+                POP_TOP
+
+ 559            LOAD_CONST               3 ('profile.py [-o output_file_path] [-s sort] [-m module | scriptfile] [arg] ...')
+                STORE_FAST               2 (usage)
+
+ 560            LOAD_FAST                1 (OptionParser)
+                PUSH_NULL
+                LOAD_FAST                2 (usage)
+                LOAD_CONST               4 (('usage',))
+                CALL_KW                  1
+                STORE_FAST               3 (parser)
+
+ 561            LOAD_CONST               5 (False)
+                LOAD_FAST                3 (parser)
+                STORE_ATTR               3 (allow_interspersed_args)
+
+ 562            LOAD_FAST                3 (parser)
+                LOAD_ATTR                9 (add_option + NULL|self)
+                LOAD_CONST               6 ('-o')
+                LOAD_CONST               7 ('--outfile')
+                LOAD_CONST               8 ('outfile')
+
+ 563            LOAD_CONST               9 ('Save stats to <outfile>')
+                LOAD_CONST               0 (None)
+
+ 562            LOAD_CONST              10 (('dest', 'help', 'default'))
+                CALL_KW                  5
+                POP_TOP
+
+ 564            LOAD_FAST                3 (parser)
+                LOAD_ATTR                9 (add_option + NULL|self)
+                LOAD_CONST              11 ('-m')
+                LOAD_CONST              12 ('module')
+                LOAD_CONST              13 ('store_true')
+
+ 565            LOAD_CONST              14 ('Profile a library module.')
+                LOAD_CONST               5 (False)
+
+ 564            LOAD_CONST              15 (('dest', 'action', 'help', 'default'))
+                CALL_KW                  5
+                POP_TOP
+
+ 566            LOAD_FAST                3 (parser)
+                LOAD_ATTR                9 (add_option + NULL|self)
+                LOAD_CONST              16 ('-s')
+                LOAD_CONST              17 ('--sort')
+                LOAD_CONST              18 ('sort')
+
+ 567            LOAD_CONST              19 ('Sort order when printing to stdout, based on pstats.Stats class')
+
+ 568            LOAD_CONST              20 (-1)
+
+ 566            LOAD_CONST              10 (('dest', 'help', 'default'))
+                CALL_KW                  5
+                POP_TOP
+
+ 570            LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               12 (argv)
+                LOAD_CONST              21 (1)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                TO_BOOL
+                POP_JUMP_IF_TRUE        38 (to L1)
+
+ 571            LOAD_FAST                3 (parser)
+                LOAD_ATTR               15 (print_usage + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 572            LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               16 (exit)
+                PUSH_NULL
+                LOAD_CONST              22 (2)
+                CALL                     1
+                POP_TOP
+
+ 574    L1:     LOAD_FAST                3 (parser)
+                LOAD_ATTR               19 (parse_args + NULL|self)
+                CALL                     0
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   69 (options, args)
+
+ 575            LOAD_FAST                5 (args)
+                LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               12 (argv)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                STORE_SLICE
+
+ 579            LOAD_FAST                4 (options)
+                LOAD_ATTR               20 (outfile)
+                POP_JUMP_IF_NONE        42 (to L2)
+
+ 580            LOAD_FAST                0 (os)
+                LOAD_ATTR               22 (path)
+                LOAD_ATTR               25 (abspath + NULL|self)
+                LOAD_FAST                4 (options)
+                LOAD_ATTR               20 (outfile)
+                CALL                     1
+                LOAD_FAST                4 (options)
+                STORE_ATTR              10 (outfile)
+
+ 582    L2:     LOAD_GLOBAL             27 (len + NULL)
+                LOAD_FAST                5 (args)
+                CALL                     1
+                LOAD_CONST               1 (0)
+                COMPARE_OP             148 (bool(>))
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      259 (to L10)
+
+ 583            LOAD_FAST                4 (options)
+                LOAD_ATTR               28 (module)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       25 (to L3)
+
+ 584            LOAD_CONST               1 (0)
+                LOAD_CONST               0 (None)
+                IMPORT_NAME             15 (runpy)
+                STORE_FAST               6 (runpy)
+
+ 585            LOAD_CONST              23 ("run_module(modname, run_name='__main__')")
+                STORE_FAST               7 (code)
+
+ 587            LOAD_FAST                6 (runpy)
+                LOAD_ATTR               32 (run_module)
+
+ 588            LOAD_FAST                5 (args)
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+
+ 586            LOAD_CONST              24 (('run_module', 'modname'))
+                BUILD_CONST_KEY_MAP      2
+                STORE_FAST               8 (globs)
+                JUMP_FORWARD           179 (to L7)
+
+ 591    L3:     LOAD_FAST                5 (args)
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+                STORE_FAST               9 (progname)
+
+ 592            LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               22 (path)
+                LOAD_ATTR               35 (insert + NULL|self)
+                LOAD_CONST               1 (0)
+                LOAD_FAST                0 (os)
+                LOAD_ATTR               22 (path)
+                LOAD_ATTR               37 (dirname + NULL|self)
+                LOAD_FAST                9 (progname)
+                CALL                     1
+                CALL                     2
+                POP_TOP
+
+ 593            LOAD_GLOBAL             38 (io)
+                LOAD_ATTR               40 (open_code)
+                PUSH_NULL
+                LOAD_FAST                9 (progname)
+                CALL                     1
+                BEFORE_WITH
+        L4:     STORE_FAST              10 (fp)
+
+ 594            LOAD_GLOBAL             43 (compile + NULL)
+                LOAD_FAST               10 (fp)
+                LOAD_ATTR               45 (read + NULL|self)
+                CALL                     0
+                LOAD_FAST                9 (progname)
+                LOAD_CONST              25 ('exec')
+                CALL                     3
+                STORE_FAST               7 (code)
+
+ 593    L5:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+ 595    L6:     LOAD_GLOBAL             46 (importlib)
+                LOAD_ATTR               48 (machinery)
+                LOAD_ATTR               51 (ModuleSpec + NULL|self)
+                LOAD_CONST              26 ('__main__')
+                LOAD_CONST               0 (None)
+
+ 596            LOAD_FAST                9 (progname)
+
+ 595            LOAD_CONST              27 (('name', 'loader', 'origin'))
+                CALL_KW                  3
+                STORE_FAST              11 (spec)
+
+ 598            LOAD_FAST               11 (spec)
+
+ 599            LOAD_FAST               11 (spec)
+                LOAD_ATTR               52 (origin)
+
+ 600            LOAD_FAST               11 (spec)
+                LOAD_ATTR               54 (name)
+
+ 601            LOAD_CONST               0 (None)
+
+ 602            LOAD_CONST               0 (None)
+
+ 597            LOAD_CONST              28 (('__spec__', '__file__', '__name__', '__package__', '__cached__'))
+                BUILD_CONST_KEY_MAP      5
+                STORE_FAST               8 (globs)
+
+ 604    L7:     NOP
+
+ 605    L8:     LOAD_GLOBAL             57 (runctx + NULL)
+                LOAD_FAST_CHECK          7 (code)
+                LOAD_FAST                8 (globs)
+                LOAD_CONST               0 (None)
+                LOAD_FAST                4 (options)
+                LOAD_ATTR               20 (outfile)
+                LOAD_FAST                4 (options)
+                LOAD_ATTR               58 (sort)
+                CALL                     5
+                POP_TOP
+
+ 612    L9:     LOAD_FAST                3 (parser)
+                RETURN_VALUE
+
+ 611   L10:     LOAD_FAST                3 (parser)
+                LOAD_ATTR               15 (print_usage + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 612            LOAD_FAST                3 (parser)
+                RETURN_VALUE
+
+ 593   L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L12)
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 129 (to L6)
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L15:     PUSH_EXC_INFO
+
+ 606            LOAD_GLOBAL             60 (BrokenPipeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       54 (to L19)
+                STORE_FAST              12 (exc)
+
+ 608   L16:     LOAD_CONST               0 (None)
+                LOAD_GLOBAL             10 (sys)
+                STORE_ATTR              31 (stdout)
+
+ 609            LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               16 (exit)
+                PUSH_NULL
+                LOAD_FAST               12 (exc)
+                LOAD_ATTR               64 (errno)
+                CALL                     1
+                POP_TOP
+       L17:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST              12 (exc)
+                DELETE_FAST             12 (exc)
+
+ 612            LOAD_FAST                3 (parser)
+                RETURN_VALUE
+
+  --   L18:     LOAD_CONST               0 (None)
+                STORE_FAST              12 (exc)
+                DELETE_FAST             12 (exc)
+                RERAISE                  1
+
+ 606   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L4 to L5 -> L11 [1] lasti
+  L8 to L9 -> L15 [0]
+  L11 to L13 -> L14 [3] lasti
+  L15 to L16 -> L20 [1] lasti
+  L16 to L17 -> L18 [1] lasti
+  L18 to L20 -> L20 [1] lasti

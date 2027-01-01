@@ -1,0 +1,26 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 431 行
+def _get_iscased(flags):
+    if not flags & SRE_FLAG_IGNORECASE:
+        return None
+    if flags & SRE_FLAG_UNICODE:
+        return _sre.unicode_iscased
+    return _sre.ascii_iscased
+
+# 原文件第 573 行
+def isstring(obj):
+    return isinstance(obj, (str, bytes))
+
+# 原文件第 576 行
+def _code(p, flags):
+    flags = p.state.flags | flags
+    code = []
+    _compile_info(code, p, flags)
+    _compile(code, p.data, flags)
+    code.append(SUCCESS)
+    return code
+
+# 原文件第 591 行
+def _hex_code(code):
+    return '[%s]' % ', '.join(('%#0*x' % (_sre.CODESIZE * 2 + 2, x) for x in code))

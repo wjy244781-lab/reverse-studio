@@ -1,0 +1,21 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 47 行
+def out(x):
+    OutputDebugString('_nsis.py: ' + x)
+    return None
+
+# 原文件第 50 行
+def err(x):
+    OutputDebugString('_nsis.py: Error: ' + x)
+    return None
+
+# 原文件第 108 行
+def add_condabin_to_path():
+    if allusers:
+        print('PATH manipulation is disabled in All Users mode.', file=sys.stderr)
+        return None
+    from _system_path import add_to_system_path, broadcast_environment_settings_change
+    add_to_system_path(os.path.normpath(os.path.join(ROOT_PREFIX, 'condabin')), allusers)
+    broadcast_environment_settings_change()
+    return None

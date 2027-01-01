@@ -1,0 +1,322 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nAlgorithms for asteroidal triples and asteroidal numbers in graphs.\n\nAn asteroidal triple in a graph G is a set of three non-adjacent vertices\nu, v and w such that there exist a path between any two of them that avoids\nclosed neighborhood of the third. More formally, v_j, v_k belongs to the same\nconnected component of G - N[v_i], where N[v_i] denotes the closed neighborhood\nof v_i. A graph which does not contain any asteroidal triples is called\nan AT-free graph. The class of AT-free graphs is a graph class for which\nmany NP-complete problems are solvable in polynomial time. Amongst them,\nindependent set and coloring.\n')
+              STORE_NAME               0 (__doc__)
+
+ 14           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (networkx)
+              STORE_NAME               2 (nx)
+
+ 15           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('not_implemented_for',))
+              IMPORT_NAME              3 (networkx.utils)
+              IMPORT_FROM              4 (not_implemented_for)
+              STORE_NAME               4 (not_implemented_for)
+              POP_TOP
+
+ 17           LOAD_CONST               4 ('is_at_free')
+              LOAD_CONST               5 ('find_asteroidal_triple')
+              BUILD_LIST               2
+              STORE_NAME               5 (__all__)
+
+ 20           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               6 ('directed')
+              CALL                     1
+
+ 21           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               7 ('multigraph')
+              CALL                     1
+
+ 22           LOAD_NAME                2 (nx)
+              LOAD_ATTR               12 (_dispatchable)
+
+ 23           LOAD_CONST               8 (<code object find_asteroidal_triple at 0x000001D7A2E7DAF0, file "networkx/algorithms/asteroidal.py", line 20>)
+              MAKE_FUNCTION
+
+ 22           CALL                     0
+
+ 21           CALL                     0
+
+ 20           CALL                     0
+
+ 23           STORE_NAME               7 (find_asteroidal_triple)
+
+ 86           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               6 ('directed')
+              CALL                     1
+
+ 87           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               7 ('multigraph')
+              CALL                     1
+
+ 88           LOAD_NAME                2 (nx)
+              LOAD_ATTR               12 (_dispatchable)
+
+ 89           LOAD_CONST               9 (<code object is_at_free at 0x000001D7A2FF6100, file "networkx/algorithms/asteroidal.py", line 86>)
+              MAKE_FUNCTION
+
+ 88           CALL                     0
+
+ 87           CALL                     0
+
+ 86           CALL                     0
+
+ 89           STORE_NAME               8 (is_at_free)
+
+120           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               6 ('directed')
+              CALL                     1
+
+121           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               7 ('multigraph')
+              CALL                     1
+
+122           LOAD_NAME                2 (nx)
+              LOAD_ATTR               12 (_dispatchable)
+
+123           LOAD_CONST              10 (<code object create_component_structure at 0x000001D7A2EC8EC0, file "networkx/algorithms/asteroidal.py", line 120>)
+              MAKE_FUNCTION
+
+122           CALL                     0
+
+121           CALL                     0
+
+120           CALL                     0
+
+123           STORE_NAME               9 (create_component_structure)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object find_asteroidal_triple at 0x000001D7A2E7DAF0, file "networkx/algorithms/asteroidal.py", line 20>:
+ 20           RESUME                   0
+
+ 61           LOAD_GLOBAL              1 (set + NULL)
+              LOAD_FAST                0 (G)
+              LOAD_ATTR                2 (nodes)
+              CALL                     1
+              STORE_FAST               1 (V)
+
+ 63           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                1 (V)
+              CALL                     1
+              LOAD_CONST               1 (6)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+ 65           RETURN_CONST             2 (None)
+
+ 67   L1:     LOAD_GLOBAL              7 (create_component_structure + NULL)
+              LOAD_FAST                0 (G)
+              CALL                     1
+              STORE_FAST               2 (component_structure)
+
+ 69           LOAD_GLOBAL              8 (nx)
+              LOAD_ATTR               10 (non_edges)
+              PUSH_NULL
+              LOAD_FAST                0 (G)
+              CALL                     1
+              GET_ITER
+      L2:     FOR_ITER               151 (to L8)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (u, v)
+
+ 70           LOAD_GLOBAL              1 (set + NULL)
+              LOAD_FAST_LOAD_FAST      3 (G, u)
+              BINARY_SUBSCR
+              CALL                     1
+              LOAD_ATTR               13 (union + NULL|self)
+              LOAD_FAST                3 (u)
+              BUILD_LIST               1
+              CALL                     1
+              STORE_FAST               5 (u_neighborhood)
+
+ 71           LOAD_GLOBAL              1 (set + NULL)
+              LOAD_FAST_LOAD_FAST      4 (G, v)
+              BINARY_SUBSCR
+              CALL                     1
+              LOAD_ATTR               13 (union + NULL|self)
+              LOAD_FAST                4 (v)
+              BUILD_LIST               1
+              CALL                     1
+              STORE_FAST               6 (v_neighborhood)
+
+ 72           LOAD_FAST                5 (u_neighborhood)
+              LOAD_ATTR               13 (union + NULL|self)
+              LOAD_FAST                6 (v_neighborhood)
+              CALL                     1
+              STORE_FAST               7 (union_of_neighborhoods)
+
+ 73           LOAD_FAST_LOAD_FAST     23 (V, union_of_neighborhoods)
+              BINARY_OP               10 (-)
+              GET_ITER
+      L3:     FOR_ITER                63 (to L7)
+              STORE_FAST               8 (w)
+
+ 78           LOAD_FAST_LOAD_FAST     35 (component_structure, u)
+              BINARY_SUBSCR
+              LOAD_FAST                4 (v)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     35 (component_structure, u)
+              BINARY_SUBSCR
+              LOAD_FAST                8 (w)
+              BINARY_SUBSCR
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L4)
+              JUMP_BACKWARD           21 (to L3)
+
+ 79   L4:     LOAD_FAST_LOAD_FAST     36 (component_structure, v)
+              BINARY_SUBSCR
+              LOAD_FAST                3 (u)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     36 (component_structure, v)
+              BINARY_SUBSCR
+              LOAD_FAST                8 (w)
+              BINARY_SUBSCR
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L5)
+              JUMP_BACKWARD           39 (to L3)
+
+ 80   L5:     LOAD_FAST_LOAD_FAST     40 (component_structure, w)
+              BINARY_SUBSCR
+              LOAD_FAST                3 (u)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     40 (component_structure, w)
+              BINARY_SUBSCR
+              LOAD_FAST                4 (v)
+              BINARY_SUBSCR
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L6)
+              JUMP_BACKWARD           57 (to L3)
+
+ 82   L6:     LOAD_FAST_LOAD_FAST     52 (u, v)
+              LOAD_FAST                8 (w)
+              BUILD_LIST               3
+              SWAP                     2
+              POP_TOP
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+ 73   L7:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD          153 (to L2)
+
+ 69   L8:     END_FOR
+              POP_TOP
+
+ 83           RETURN_CONST             2 (None)
+
+Disassembly of <code object is_at_free at 0x000001D7A2FF6100, file "networkx/algorithms/asteroidal.py", line 86>:
+ 86           RESUME                   0
+
+117           LOAD_GLOBAL              1 (find_asteroidal_triple + NULL)
+              LOAD_FAST                0 (G)
+              CALL                     1
+              LOAD_CONST               1 (None)
+              IS_OP                    0
+              RETURN_VALUE
+
+Disassembly of <code object create_component_structure at 0x000001D7A2EC8EC0, file "networkx/algorithms/asteroidal.py", line 120>:
+120           RESUME                   0
+
+147           LOAD_GLOBAL              1 (set + NULL)
+              LOAD_FAST                0 (G)
+              LOAD_ATTR                2 (nodes)
+              CALL                     1
+              STORE_FAST               1 (V)
+
+148           BUILD_MAP                0
+              STORE_FAST               2 (component_structure)
+
+149           LOAD_FAST                1 (V)
+              GET_ITER
+      L1:     FOR_ITER               139 (to L8)
+              STORE_FAST               3 (v)
+
+150           LOAD_CONST               1 (0)
+              STORE_FAST               4 (label)
+
+151           LOAD_GLOBAL              1 (set + NULL)
+              LOAD_FAST_LOAD_FAST      3 (G, v)
+              BINARY_SUBSCR
+              CALL                     1
+              LOAD_ATTR                5 (union + NULL|self)
+              LOAD_FAST                3 (v)
+              BUILD_SET                1
+              CALL                     1
+              STORE_FAST               5 (closed_neighborhood)
+
+152           BUILD_MAP                0
+              STORE_FAST               6 (row_dict)
+
+153           LOAD_FAST                5 (closed_neighborhood)
+              GET_ITER
+      L2:     FOR_ITER                 7 (to L3)
+              STORE_FAST               7 (u)
+
+154           LOAD_CONST               1 (0)
+              LOAD_FAST_LOAD_FAST    103 (row_dict, u)
+              STORE_SUBSCR
+              JUMP_BACKWARD            9 (to L2)
+
+153   L3:     END_FOR
+              POP_TOP
+
+156           LOAD_FAST                0 (G)
+              LOAD_ATTR                7 (subgraph + NULL|self)
+              LOAD_GLOBAL              1 (set + NULL)
+              LOAD_FAST                0 (G)
+              LOAD_ATTR                2 (nodes)
+              CALL                     1
+              LOAD_FAST                5 (closed_neighborhood)
+              BINARY_OP               10 (-)
+              CALL                     1
+              STORE_FAST               8 (G_reduced)
+
+157           LOAD_GLOBAL              8 (nx)
+              LOAD_ATTR               10 (connected_components)
+              PUSH_NULL
+              LOAD_FAST                8 (G_reduced)
+              CALL                     1
+              GET_ITER
+      L4:     FOR_ITER                21 (to L7)
+              STORE_FAST               9 (cc)
+
+158           LOAD_FAST                4 (label)
+              LOAD_CONST               2 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (label)
+
+159           LOAD_FAST                9 (cc)
+              GET_ITER
+      L5:     FOR_ITER                 7 (to L6)
+              STORE_FAST               7 (u)
+
+160           LOAD_FAST_LOAD_FAST     70 (label, row_dict)
+              LOAD_FAST                7 (u)
+              STORE_SUBSCR
+              JUMP_BACKWARD            9 (to L5)
+
+159   L6:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           23 (to L4)
+
+157   L7:     END_FOR
+              POP_TOP
+
+162           LOAD_FAST_LOAD_FAST     98 (row_dict, component_structure)
+              LOAD_FAST                3 (v)
+              STORE_SUBSCR
+              JUMP_BACKWARD          141 (to L1)
+
+149   L8:     END_FOR
+              POP_TOP
+
+164           LOAD_FAST                2 (component_structure)
+              RETURN_VALUE

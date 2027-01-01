@@ -1,0 +1,88 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_NAME                3 (n)
+              LOAD_CONST               3 (3)
+              LOAD_CONST               4 (-2)
+              LOAD_CONST               0 (0)
+              LOAD_CONST               5 (7)
+              LOAD_NAME                3 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              LOAD_CONST               3 (3)
+              BUILD_LIST               7
+              STORE_NAME               4 (a)
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               6 (('bisect_left',))
+              IMPORT_NAME              5 (bisect)
+              IMPORT_FROM              6 (bisect_left)
+              STORE_NAME               6 (bisect_left)
+              POP_TOP
+
+  5           BUILD_LIST               0
+              STORE_NAME               7 (tails)
+
+  6           LOAD_NAME                4 (a)
+              GET_ITER
+      L1:     FOR_ITER                48 (to L3)
+              STORE_NAME               8 (v)
+
+  7           LOAD_NAME                6 (bisect_left)
+              PUSH_NULL
+              LOAD_NAME                7 (tails)
+              LOAD_NAME                8 (v)
+              CALL                     2
+              STORE_NAME               9 (pos)
+
+  8           LOAD_NAME                9 (pos)
+              LOAD_NAME               10 (len)
+              PUSH_NULL
+              LOAD_NAME                7 (tails)
+              CALL                     1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       19 (to L2)
+
+  9           LOAD_NAME                7 (tails)
+              LOAD_ATTR               23 (append + NULL|self)
+              LOAD_NAME                8 (v)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           43 (to L1)
+
+ 11   L2:     LOAD_NAME                8 (v)
+              LOAD_NAME                7 (tails)
+              LOAD_NAME                9 (pos)
+              STORE_SUBSCR
+              JUMP_BACKWARD           50 (to L1)
+
+  6   L3:     END_FOR
+              POP_TOP
+
+ 12           LOAD_NAME               10 (len)
+              PUSH_NULL
+              LOAD_NAME                7 (tails)
+              CALL                     1
+              LOAD_NAME                7 (tails)
+              BUILD_TUPLE              2
+              STORE_NAME              12 (result)
+
+ 13           LOAD_NAME               13 (print)
+              PUSH_NULL
+              LOAD_NAME               12 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

@@ -1,0 +1,816 @@
+'''
+Customisable progressbar decorator for iterators.
+Includes a default `range` iterator printing to `stderr`.
+
+Usage:
+>>> from tqdm import trange, tqdm
+>>> for i in trange(10):
+...     ...
+'''
+import sys
+from collections import OrderedDict, defaultdict
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+from numbers import Number
+from time import time
+from warnings import warn
+from weakref import WeakSet
+from _monitor import TMonitor
+from utils import CallbackIOWrapper, Comparable, DisableOnWriteError, FormatReplace, SimpleTextIOWrapper, _is_ascii, _screen_shape_wrapper, _supports_unicode, _term_move_up, disp_len, disp_trim, envwrap
+__author__ = 'https://github.com/tqdm/tqdm#contributions'
+__all__ = [
+    'tqdm',
+    'trange',
+    'TqdmTypeError',
+    'TqdmKeyError',
+    'TqdmWarning',
+    'TqdmExperimentalWarning',
+    'TqdmDeprecationWarning',
+    'TqdmMonitorWarning']
+
+class TqdmTypeError(TypeError):
+    pass
+
+
+class TqdmKeyError(KeyError):
+    pass
+
+
+class TqdmWarning(Warning):
+    '''base class for all tqdm warnings.
+
+Used for non-external-code-breaking errors, such as garbled printing.
+'''
+    
+    def __init__(self, msg, fp_write = None, *a, **k):
+        if fp_write is not None:
+            fp_write('\n' + self.__class__.__name__ + ': ' + str(msg).rstrip() + '\n')
+        return None
+        __class__().__init__(*(msg, *a), **{ })
+
+    __static_attributes__ = ()
+    __classcell__ = __class__
+    return __class__
+
+
+class TqdmExperimentalWarning(FutureWarning, TqdmWarning):
+    '''beta feature, unstable API and behaviour'''
+    pass
+
+
+class TqdmDeprecationWarning(DeprecationWarning, TqdmWarning):
+    pass
+
+
+class TqdmMonitorWarning(RuntimeWarning, TqdmWarning):
+    '''tqdm monitor errors which do not affect external functionality'''
+    pass
+
+
+def TRLock(*args, **kwargs):
+    '''threading RLock'''
+    
+    try:
+        RLock = RLock
+        import threading
+        return RLock(*args, **{ })
+    except (ImportError, OSError):
+        return None
+
+
+
+class TqdmDefaultWriteLock(object):
+    '''
+Provide a default write lock for thread and multiprocessing safety.
+Works only on platforms supporting `fork` (so Windows is excluded).
+You must initialise a `tqdm` or `TqdmDefaultWriteLock` instance
+before forking in order for the write lock to work.
+On Windows, you need to supply the lock from the parent to the children as
+an argument to joblib or the parallelism lib you use.
+'''
+    th_lock = TRLock()
+    
+    def __init__(self):
+        cls = type(self)
+        root_lock = cls.th_lock
+        if root_lock is not None:
+            pass
+        root_lock.acquire()
+        cls.create_mp_lock()
+        self.locks = [ lk for lk in (cls.mp_lock, cls.th_lock) if lk is None ]
+        if root_lock is not None:
+            root_lock.release()
+
+    
+    def acquire(self, *a, **k):
+        for lock in self.locks:
+            lock.acquire(*a, **{ })
+
+    
+    def release(self):
+        for lock in self.locks[::-1]:
+            lock.release()
+
+    
+    def __enter__(self):
+        self.acquire()
+
+    
+    def __exit__(self, *exc):
+        self.release()
+
+    create_mp_lock = classmethod()
+    create_th_lock = classmethod()
+
+
+class Bar(object):
+    '''
+`str.format`-able bar with format specifiers: `[width][type]`
+
+- `width`
+  + unspecified (default): use `self.default_len`
+  + `int >= 0`: overrides `self.default_len`
+  + `int < 0`: subtract from `self.default_len`
+- `type`
+  + `a`: ascii (`charset=self.ASCII` override)
+  + `u`: unicode (`charset=self.UTF` override)
+  + `b`: blank (`charset="  "` override)
+'''
+    ASCII = ' 123456789#'
+    UTF = ' ' + ''.join(map(chr, range(9615, 9607, -1)))
+    BLANK = '  '
+    COLOUR_RESET = '\x1b[0m'
+    COLOUR_RGB = '\x1b[38;2;%d;%d;%dm'
+    COLOURS = {
+        'BLACK': '\x1b[30m',
+        'RED': '\x1b[31m',
+        'GREEN': '\x1b[32m',
+        'YELLOW': '\x1b[33m',
+        'BLUE': '\x1b[34m',
+        'MAGENTA': '\x1b[35m',
+        'CYAN': '\x1b[36m',
+        'WHITE': '\x1b[37m' }
+    
+    def __init__(self, frac, default_len = 10, charset = UTF, colour = None):
+        if not 0 <= frac or frac <= 1:
+            pass
+        
+        'clamping frac to range [0, 1]'(TqdmWarning, stacklevel = 2)
+        frac = max(0, min(1, frac))
+        if not default_len > 0:
+            pass
+        raise AssertionError
+        self.frac = frac
+        self.default_len = default_len
+        self.charset = charset
+        self.colour = colour
+
+    colour = property()
+    colour = colour.setter()
+    
+    def __format__(self, format_spec):
+        if format_spec:
+            _type = format_spec[-1].lower()
+            
+            charset = {
+                'a': self.ASCII,
+                'u': self.UTF,
+                'b': self.BLANK }[_type]
+            format_spec = format_spec[:-1]
+            if format_spec:
+                N_BARS = int(format_spec)
+                if N_BARS < 0:
+                    pass
+                N_BARS += self.default_len
+            else:
+                N_BARS = self.default_lencharset = self.charsetN_BARS = self.default_lennsyms = len(charset) - 1(bar_length, frac_bar_length) = divmod(int(self.frac * N_BARS * nsyms), nsyms)res = charset[-1] * bar_lengthif bar_length < N_BARS:
+                pass
+
+        res = res + charset[frac_bar_length] + charset[0] * (N_BARS - bar_length - 1)
+        if self.colour:
+            pass
+        return self.colour + res + self.COLOUR_RESET
+        return res
+        except KeyError:
+            charset = self.charset
+        continue
+
+
+
+class EMA(object):
+    '''
+Exponential moving average: smoothing to give progressively lower
+weights to older values.
+
+Parameters
+----------
+smoothing  : float, optional
+    Smoothing factor in range [0, 1], [default: 0.3].
+    Increase to give more weight to recent values.
+    Ranges from 0 (yields old value) to 1 (yields new value).
+'''
+    
+    def __init__(self, smoothing = 0.3):
+        self.alpha = smoothing
+        self.last = 0
+        self.calls = 0
+
+    
+    def __call__(self, x = None):
+        '''
+Parameters
+----------
+x  : float
+    New value to include in EMA.
+'''
+        beta = 1 - self.alpha
+        if x is not None:
+            self.last = self.alpha * x + beta * self.last
+            self.calls += 1
+        if self.calls:
+            pass
+        return self.last / (1 - beta ** self.calls)
+        return self.last
+
+
+
+class tqdm(Comparable):
+    '''
+Decorate an iterable object, returning an iterator which acts exactly
+like the original iterable, but prints a dynamically updating
+progressbar every time a value is requested.
+
+Parameters
+----------
+iterable  : iterable, optional
+    Iterable to decorate with a progressbar.
+    Leave blank to manually manage the updates.
+desc  : str, optional
+    Prefix for the progressbar.
+total  : int or float, optional
+    The number of expected iterations. If unspecified,
+    len(iterable) is used if possible. If float("inf") or as a last
+    resort, only basic progress statistics are displayed
+    (no ETA, no progressbar).
+    If `gui` is True and this parameter needs subsequent updating,
+    specify an initial arbitrary large positive number,
+    e.g. 9e9.
+leave  : bool, optional
+    If [default: True], keeps all traces of the progressbar
+    upon termination of iteration.
+    If `None`, will leave only if `position` is `0`.
+file  : `io.TextIOWrapper` or `io.StringIO`, optional
+    Specifies where to output the progress messages
+    (default: sys.stderr). Uses `file.write(str)` and `file.flush()`
+    methods.  For encoding, see `write_bytes`.
+ncols  : int, optional
+    The width of the entire output message. If specified,
+    dynamically resizes the progressbar to stay within this bound.
+    If unspecified, attempts to use environment width. The
+    fallback is a meter width of 10 and no limit for the counter and
+    statistics. If 0, will not print any meter (only stats).
+mininterval  : float, optional
+    Minimum progress display update interval [default: 0.1] seconds.
+maxinterval  : float, optional
+    Maximum progress display update interval [default: 10] seconds.
+    Automatically adjusts `miniters` to correspond to `mininterval`
+    after long display update lag. Only works if `dynamic_miniters`
+    or monitor thread is enabled.
+miniters  : int or float, optional
+    Minimum progress display update interval, in iterations.
+    If 0 and `dynamic_miniters`, will automatically adjust to equal
+    `mininterval` (more CPU efficient, good for tight loops).
+    If > 0, will skip display of specified number of iterations.
+    Tweak this and `mininterval` to get very efficient loops.
+    If your progress is erratic with both fast and slow iterations
+    (network, skipping items, etc) you should set miniters=1.
+ascii  : bool or str, optional
+    If unspecified or False, use unicode (smooth blocks) to fill
+    the meter. The fallback is to use ASCII characters " 123456789#".
+disable  : bool, optional
+    Whether to disable the entire progressbar wrapper
+    [default: False]. If set to None, disable on non-TTY.
+unit  : str, optional
+    String that will be used to define the unit of each iteration
+    [default: it].
+unit_scale  : bool or int or float, optional
+    If 1 or True, the number of iterations will be reduced/scaled
+    automatically and a metric prefix following the
+    International System of Units standard will be added
+    (kilo, mega, etc.) [default: False]. If any other non-zero
+    number, will scale `total` and `n`.
+dynamic_ncols  : bool, optional
+    If set, constantly alters `ncols` and `nrows` to the
+    environment (allowing for window resizes) [default: False].
+smoothing  : float, optional
+    Exponential moving average smoothing factor for speed estimates
+    (ignored in GUI mode). Ranges from 0 (average speed) to 1
+    (current/instantaneous speed) [default: 0.3].
+bar_format  : str, optional
+    Specify a custom bar string formatting. May impact performance.
+    [default: \'{l_bar}{bar}{r_bar}\'], where
+    l_bar=\'{desc}: {percentage:3.0f}%|\' and
+    r_bar=\'| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, \'
+        \'{rate_fmt}{postfix}]\'
+    Possible vars: l_bar, bar, r_bar, n, n_fmt, total, total_fmt,
+        percentage, elapsed, elapsed_s, ncols, nrows, desc, unit,
+        rate, rate_fmt, rate_noinv, rate_noinv_fmt,
+        rate_inv, rate_inv_fmt, postfix, unit_divisor,
+        remaining, remaining_s, eta.
+    Note that a trailing ": " is automatically removed after {desc}
+    if the latter is empty.
+initial  : int or float, optional
+    The initial counter value. Useful when restarting a progress
+    bar [default: 0]. If using float, consider specifying `{n:.3f}`
+    or similar in `bar_format`, or specifying `unit_scale`.
+position  : int, optional
+    Specify the line offset to print this bar (starting from 0)
+    Automatic if unspecified.
+    Useful to manage multiple bars at once (eg, from threads).
+postfix  : dict or *, optional
+    Specify additional stats to display at the end of the bar.
+    Calls `set_postfix(**postfix)` if possible (dict).
+unit_divisor  : float, optional
+    [default: 1000], ignored unless `unit_scale` is True.
+write_bytes  : bool, optional
+    Whether to write bytes. If (default: False) will write unicode.
+lock_args  : tuple, optional
+    Passed to `refresh` for intermediate output
+    (initialisation, iterating, and updating).
+nrows  : int, optional
+    The screen height. If specified, hides nested bars outside this
+    bound. If unspecified, attempts to use environment height.
+    The fallback is 20.
+colour  : str, optional
+    Bar colour (e.g. \'green\', \'#00ff00\').
+delay  : float, optional
+    Don\'t display until [default: 0] seconds have elapsed.
+gui  : bool, optional
+    WARNING: internal parameter - do not use.
+    Use tqdm.gui.tqdm(...) instead. If set, will attempt to use
+    matplotlib animations for a graphical output [default: False].
+
+Returns
+-------
+out  : decorated iterator.
+'''
+    monitor_interval = 10
+    monitor = None
+    _instances = WeakSet()
+    format_sizeof = staticmethod()
+    format_interval = staticmethod()
+    format_num = staticmethod()
+    status_printer = staticmethod()
+    format_meter = staticmethod()
+    
+    def __new__(cls, *_, **__):
+        instance = object.__new__(cls)
+        cls.get_lock()
+        cls._instances.add(instance)
+        if cls.monitor_interval:
+            if not cls.monitor is not None or cls.monitor.report():
+                
+                try:
+                    cls.monitor = TMonitor(cls, cls.monitor_interval)
+                    None(None, None)
+                    return instance
+                except Exception as e:
+                    'tqdm:disabling monitor support (monitor_interval = 0) due to:\n' + str(e)(TqdmMonitorWarning, stacklevel = 2)
+                    cls.monitor_interval = 0
+                    e = None
+                    continue
+                    e = None
+                    with None:
+                        if not None:
+                            pass
+                    warn
+                    return instance
+
+
+    _get_free_pos = classmethod()
+    _decr_instances = classmethod()
+    write = classmethod()
+    external_write_mode = classmethod()
+    set_lock = classmethod()
+    get_lock = classmethod()
+    pandas = classmethod()
+    __init__ = 'TQDM_'(is_method = True, types = {
+        'total': float,
+        'ncols': int,
+        'miniters': float,
+        'position': int,
+        'nrows': int })()
+    
+    def __bool__(self):
+        if self.total is not None:
+            pass
+        return self.total > 0
+        if self.iterable is None:
+            pass
+        raise TypeError('bool() undefined when iterable == total == None')
+        return bool(self.iterable)
+
+    
+    def __len__(self):
+        if self.iterable is None:
+            pass
+        return self.total
+        if hasattr(self.iterable, 'shape'):
+            pass
+        return self.iterable.shape[0]
+        if hasattr(self.iterable, '__len__'):
+            pass
+        return len(self.iterable)
+        if hasattr(self.iterable, '__length_hint__'):
+            pass
+        return self.iterable.__length_hint__()
+        return getattr(self, 'total', None)
+
+    
+    def __reversed__(self):
+        
+        try:
+            orig = self.iterable
+            self.iterable = reversed(self.iterable)
+            self.iterable = orig
+            return self.__iter__()
+        except AttributeError:
+            raise TypeError("'tqdm' object is not reversible")
+            self.iterable = orig
+
+
+    
+    def __contains__(self, item):
+        contains = getattr(self.iterable, '__contains__', None)
+        if contains is not None:
+            pass
+        return contains(item)
+        return item in self.__iter__()
+
+    
+    def __enter__(self):
+        return self
+
+    
+    def __exit__(self, exc_type, exc_value, traceback):
+        
+        try:
+            self.close()
+            return None
+        except AttributeError:
+            if (exc_type, exc_value, traceback) == (None, None, None):
+                pass
+            raise 
+            'AttributeError ignored'(TqdmWarning, stacklevel = 2)
+            return None
+
+
+    
+    def __del__(self):
+        self.close()
+
+    
+    def __str__(self):
+        return self.format_meter(*(), **{ })
+
+    _comparable = property()
+    
+    def __hash__(self):
+        return id(self)
+
+    
+    def __iter__(self):
+        '''Backward-compatibility to use: for x in tqdm(iterable)'''
+        iterable = self.iterable
+        if self.disable:
+            for obj in iterable:
+                yield obj
+                iterable
+        return None
+        mininterval = self.mininterval
+        last_print_t = self.last_print_t
+        last_print_n = self.last_print_n
+        min_start_t = self.start_t + self.delay
+        n = self.n
+        time = self._time
+        for obj in iterable:
+            yield obj
+            iterable
+            n += 1
+            if not n - last_print_n >= self.miniters:
+                continue
+            cur_t = time()
+            dt = cur_t - last_print_t
+            if not dt >= mininterval:
+                continue
+            if not cur_t >= min_start_t:
+                continue
+            self.update(n - last_print_n)
+            last_print_n = self.last_print_n
+            last_print_t = self.last_print_t
+        self.n = n
+        self.close()
+        return None
+        self.n = n
+        self.close()
+
+    
+    def update(self, n = 1):
+        '''
+Manually update the progress bar, useful for streams
+such as reading files.
+E.g.:
+>>> t = tqdm(total=filesize) # Initialise
+>>> for current_buffer in stream:
+...    ...
+...    t.update(len(current_buffer))
+>>> t.close()
+The last line is highly recommended, but possibly not necessary if
+`t.update()` will be called in such a way that `filesize` will be
+exactly reached and printed.
+
+Parameters
+----------
+n  : int or float, optional
+    Increment to add to the internal counter of iterations
+    [default: 1]. If using float, consider specifying `{n:.3f}`
+    or similar in `bar_format`, or specifying `unit_scale`.
+
+Returns
+-------
+out  : bool or None
+    True if a `display()` was triggered.
+'''
+        if self.disable:
+            pass
+        return None
+        if n < 0:
+            self.last_print_n += n
+        self.n += n
+        if self.n - self.last_print_n >= self.miniters:
+            cur_t = self._time()
+            dt = cur_t - self.last_print_t
+            if dt >= self.mininterval:
+                if cur_t >= self.start_t + self.delay:
+                    cur_t = self._time()
+                    dn = self.n - self.last_print_n
+                    if self.smoothing and dt and dn:
+                        self._ema_dn(dn)
+                    self._ema_dt(dt)
+                    None(lock_args = self.lock_args)
+                    if self.dynamic_miniters:
+                        if self.maxinterval and dt >= self.maxinterval:
+                            if not self.mininterval:
+                                self.mininterval
+                            self.miniters = dn * self.maxinterval / dt
+                        elif self.smoothing:
+                            self.miniters = self._ema_miniters(dn * self.mininterval / dt if self.mininterval and dt else 1)
+                        else:
+                            self.miniters = max(self.miniters, dn)
+                    self.last_print_n = self.n
+                    self.last_print_t = cur_t
+                return True
+
+    
+    def close(self):
+        '''Cleanup and (if leave=False) close the progressbar.'''
+        if self.disable:
+            pass
+        return None
+        self.disable = True
+        pos = abs(self.pos)
+        self._decr_instances(self)
+        if self.last_print_t < self.start_t + self.delay:
+            pass
+        return None
+        if getattr(self, 'sp', None) is None:
+            pass
+        return None
+        
+        def fp_write(s):
+            self.fp.write(str(s))
+
+        
+        try:
+            fp_write('')
+            leave = pos == 0 if self.leave is None else self.leave
+            self._lock
+            if leave:
+                
+                self._ema_dt = lambda : pass
+                None(pos = 0)
+                fp_write('\n')
+            elif not None(msg = '', pos = pos) and pos:
+                pass
+            fp_write('\r')
+            self.display(None, None)
+            return None
+        except ValueError as e:
+            if 'closed' in str(e):
+                e = None
+                del e
+            return None
+            raise 
+            e = None
+            with None:
+                if not None:
+                    pass
+            return None
+
+
+    
+    def clear(self, nolock = False):
+        '''Clear current bar display.'''
+        if self.disable:
+            pass
+        return None
+        if not nolock:
+            pass
+        self._lock.acquire()
+        pos = abs(self.pos)
+        if not self.nrows:
+            self.nrows
+        if pos < 20:
+            self.moveto(pos)
+            self.sp('')
+            self.fp.write('\r')
+        self.moveto(-pos)
+        if not nolock:
+            self._lock.release()
+
+    
+    def refresh(self, nolock = False, lock_args = None):
+        """
+Force refresh the display of this bar.
+
+Parameters
+----------
+nolock  : bool, optional
+    If `True`, does not lock.
+    If [default: `False`]: calls `acquire()` on internal lock.
+lock_args  : tuple, optional
+    Passed to internal lock's `acquire()`.
+    If specified, will only `display()` if `acquire()` returns `True`.
+"""
+        if self.disable:
+            pass
+        return None
+        if not nolock:
+            if lock_args:
+                if not self._lock.acquire(*lock_args):
+                    pass
+                return False
+        self._lock.acquire()
+        self.display()
+        if not nolock:
+            pass
+        self._lock.release()
+        return True
+
+    
+    def unpause(self):
+        '''Restart tqdm timer from last print time.'''
+        if self.disable:
+            pass
+        return None
+        cur_t = self._time()
+        self.start_t += cur_t - self.last_print_t
+        self.last_print_t = cur_t
+
+    
+    def reset(self, total = None):
+        '''
+Resets to 0 iterations for repeated use.
+
+Consider combining with `leave=True`.
+
+Parameters
+----------
+total  : int or float, optional. Total to use for the new bar.
+'''
+        self.n = 0
+        if total is not None:
+            self.total = total
+        if self.disable:
+            pass
+        return None
+        self.last_print_n = 0
+        self.last_print_t = self._time()
+        self.start_t = self._time()
+        self._ema_dn = EMA(self.smoothing)
+        self._ema_dt = EMA(self.smoothing)
+        self._ema_miniters = EMA(self.smoothing)
+        self.refresh()
+
+    
+    def set_description(self, desc = None, refresh = True):
+        '''
+Set/modify description of the progress bar.
+
+Parameters
+----------
+desc  : str, optional
+refresh  : bool, optional
+    Forces refresh [default: True].
+'''
+        self.desc = desc + ': ' if desc else ''
+        if refresh:
+            self.refresh()
+
+    
+    def set_description_str(self, desc = None, refresh = True):
+        """Set/modify description without ': ' appended."""
+        if not desc:
+            desc
+        self.desc = ''
+        if refresh:
+            self.refresh()
+
+    
+    def set_postfix(self, ordered_dict = None, refresh = True, **kwargs):
+        '''
+Set/modify postfix (additional stats)
+with automatic formatting based on datatype.
+
+Parameters
+----------
+ordered_dict  : dict or OrderedDict, optional
+refresh  : bool, optional
+    Forces refresh [default: True].
+kwargs  : dict, optional
+'''
+        postfix = OrderedDict([] if ordered_dict is None else ordered_dict)
+        for key in sorted(kwargs.keys()):
+            postfix[key] = kwargs[key]
+        for key in postfix.keys():
+            if isinstance(postfix[key], Number):
+                postfix[key] = self.format_num(postfix[key])
+                continue
+            if isinstance(postfix[key], str):
+                continue
+            postfix[key] = str(postfix[key])
+        self.postfix = ', '.join(            (key + '=' + postfix[key].strip() for key in .0)
+)
+        if refresh:
+            self.refresh()
+
+    
+    def set_postfix_str(self, s = '', refresh = True):
+        '''
+Postfix without dictionary expansion, similar to prefix handling.
+'''
+        self.postfix = str(s)
+        if refresh:
+            self.refresh()
+
+    
+    def moveto(self, n):
+        self.fp.write('\n' * n + _term_move_up() * -n)
+        getattr(self.fp, 'flush', (lambda : pass))()
+
+    format_dict = property()
+    
+    def display(self, msg = None, pos = None):
+        '''
+Use `self.sp` to display `msg` in the specified `pos`.
+
+Consider overloading this function when inheriting to use e.g.:
+`self.some_frontend(**self.format_dict)` instead of `self.sp`.
+
+Parameters
+----------
+msg  : str, optional. What to display (default: `repr(self)`).
+pos  : int, optional. Position to `moveto`
+  (default: `abs(self.pos)`).
+'''
+        if pos is None:
+            pass
+        pos = abs(self.pos)
+        if not self.nrows:
+            self.nrows
+        nrows = 20
+        if pos >= nrows - 1:
+            if pos >= nrows:
+                pass
+            return False
+        if None or msg is None:
+            pass
+        msg = ' ... (more hidden) ...'
+        if not hasattr(self, 'sp'):
+            pass
+        raise 'Please use `tqdm.gui.tqdm(...)` instead of `tqdm(..., gui=True)`\n'(fp_write = getattr(self.fp, 'write', sys.stderr.write))
+        if pos:
+            pass
+        self.moveto(pos)
+        self.sp(self.__str__() if msg is None else msg)
+        if pos:
+            pass
+        self.moveto(-pos)
+        return True
+
+    wrapattr = classmethod()
+
+
+def trange(*args, **kwargs):
+    '''Shortcut for tqdm(range(*args), **kwargs).'''
+    return tqdm(*(range(*args),), **{ })

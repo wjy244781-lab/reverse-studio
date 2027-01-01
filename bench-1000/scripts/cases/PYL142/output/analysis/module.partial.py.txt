@@ -1,0 +1,1031 @@
+'''Abstract Base Classes (ABCs) for collections, according to PEP 3119.
+
+Unit tests are in test_collections.
+'''
+from abc import ABCMeta, abstractmethod
+import sys
+GenericAlias = type(list[int])
+EllipsisType = type(...)
+
+def _f():
+    pass
+
+FunctionType = type(_f)
+del _f
+__all__ = [
+    'Awaitable',
+    'Coroutine',
+    'AsyncIterable',
+    'AsyncIterator',
+    'AsyncGenerator',
+    'Hashable',
+    'Iterable',
+    'Iterator',
+    'Generator',
+    'Reversible',
+    'Sized',
+    'Container',
+    'Callable',
+    'Collection',
+    'Set',
+    'MutableSet',
+    'Mapping',
+    'MutableMapping',
+    'MappingView',
+    'KeysView',
+    'ItemsView',
+    'ValuesView',
+    'Sequence',
+    'MutableSequence',
+    'ByteString',
+    'Buffer']
+__name__ = 'collections.abc'
+bytes_iterator = type(iter(b''))
+bytearray_iterator = type(iter(bytearray()))
+dict_keyiterator = type(iter({ }.keys()))
+dict_valueiterator = type(iter({ }.values()))
+dict_itemiterator = type(iter({ }.items()))
+list_iterator = type(iter([]))
+list_reverseiterator = type(iter(reversed([])))
+range_iterator = type(iter(range(0)))
+longrange_iterator = type(iter(range(1 << 1000)))
+set_iterator = type(iter(set()))
+str_iterator = type(iter(''))
+tuple_iterator = type(iter(()))
+zip_iterator = type(iter(zip()))
+dict_keys = type({ }.keys())
+dict_values = type({ }.values())
+dict_items = type({ }.items())
+mappingproxy = type(type.__dict__)
+
+def _get_framelocalsproxy():
+    return type(sys._getframe().f_locals)
+
+framelocalsproxy = _get_framelocalsproxy()
+del _get_framelocalsproxy
+generator = type((lambda : pass)())
+
+async def _coro():
+    pass
+
+_coro = _coro()
+coroutine = type(_coro)
+_coro.close()
+del _coro
+
+def _ag():
+    pass
+
+_ag = _ag()
+async_generator = type(_ag)
+del _ag
+
+def _check_methods(C, *methods):
+    mro = C.__mro__
+    for method in methods:
+        for B in mro:
+            if not method in B.__dict__:
+                continue
+            if B.__dict__[method] is None:
+                mro
+                methods
+            return NotImplemented
+        NotImplemented
+        return None
+    return True
+
+
+class Hashable:
+    __slots__ = ()
+    __hash__ = abstractmethod()
+    __subclasshook__ = classmethod()
+
+
+class Awaitable:
+    __slots__ = ()
+    __await__ = abstractmethod()
+    __subclasshook__ = classmethod()
+    __class_getitem__ = classmethod(GenericAlias)
+
+
+class Coroutine(Awaitable):
+    __slots__ = ()
+    send = abstractmethod()
+    throw = abstractmethod()
+    
+    def close(self):
+        '''Raise GeneratorExit inside coroutine.
+        '''
+        
+        try:
+            self.throw(GeneratorExit)
+            raise RuntimeError('coroutine ignored GeneratorExit')
+        except (GeneratorExit, StopIteration):
+            return None
+
+
+    __subclasshook__ = classmethod()
+
+Coroutine.register(coroutine)
+
+class AsyncIterable:
+    __slots__ = ()
+    __aiter__ = abstractmethod()
+    __subclasshook__ = classmethod()
+    __class_getitem__ = classmethod(GenericAlias)
+
+
+class AsyncIterator(AsyncIterable):
+    __slots__ = ()
+    __anext__ = abstractmethod()
+    
+    def __aiter__(self):
+        return self
+
+    __subclasshook__ = classmethod()
+
+
+class AsyncGenerator(AsyncIterator):
+    __slots__ = ()
+    
+    async def __anext__(self):
+        '''Return the next item from the asynchronous generator.
+When exhausted, raise StopAsyncIteration.
+'''
+        continue
+        return <NODE:28>
+        continue
+
+    asend = abstractmethod()
+    athrow = abstractmethod()
+    
+    async def aclose(self):
+        '''Raise GeneratorExit inside coroutine.
+        '''
+        
+        
+        continue
+        <NODE:28>
+        raise RuntimeError('asynchronous generator ignored GeneratorExit')
+        
+        try:
+            continue
+        except (GeneratorExit, StopAsyncIteration):
+            return None
+
+
+
+
+    __subclasshook__ = classmethod()
+
+AsyncGenerator.register(async_generator)
+
+class Iterable:
+    __slots__ = ()
+    __iter__ = abstractmethod()
+    __subclasshook__ = classmethod()
+    __class_getitem__ = classmethod(GenericAlias)
+
+
+class Iterator(Iterable):
+    __slots__ = ()
+    __next__ = abstractmethod()
+    
+    def __iter__(self):
+        return self
+
+    __subclasshook__ = classmethod()
+
+Iterator.register(bytes_iterator)
+Iterator.register(bytearray_iterator)
+Iterator.register(dict_keyiterator)
+Iterator.register(dict_valueiterator)
+Iterator.register(dict_itemiterator)
+Iterator.register(list_iterator)
+Iterator.register(list_reverseiterator)
+Iterator.register(range_iterator)
+Iterator.register(longrange_iterator)
+Iterator.register(set_iterator)
+Iterator.register(str_iterator)
+Iterator.register(tuple_iterator)
+Iterator.register(zip_iterator)
+
+class Reversible(Iterable):
+    __slots__ = ()
+    __reversed__ = abstractmethod()
+    __subclasshook__ = classmethod()
+
+
+class Generator(Iterator):
+    __slots__ = ()
+    
+    def __next__(self):
+        '''Return the next item from the generator.
+When exhausted, raise StopIteration.
+'''
+        return self.send(None)
+
+    send = abstractmethod()
+    throw = abstractmethod()
+    
+    def close(self):
+        '''Raise GeneratorExit inside generator.
+        '''
+        
+        try:
+            self.throw(GeneratorExit)
+            raise RuntimeError('generator ignored GeneratorExit')
+        except (GeneratorExit, StopIteration):
+            return None
+
+
+    __subclasshook__ = classmethod()
+
+Generator.register(generator)
+
+class Sized:
+    __slots__ = ()
+    __len__ = abstractmethod()
+    __subclasshook__ = classmethod()
+
+
+class Container:
+    __slots__ = ()
+    __contains__ = abstractmethod()
+    __subclasshook__ = classmethod()
+    __class_getitem__ = classmethod(GenericAlias)
+
+
+class Collection(Container, Iterable, Sized):
+    __slots__ = ()
+    __subclasshook__ = classmethod()
+
+
+class Buffer:
+    __slots__ = ()
+    __buffer__ = abstractmethod()
+    __subclasshook__ = classmethod()
+
+
+class _CallableGenericAlias(GenericAlias):
+    '''Represent `Callable[argtypes, resulttype]`.
+
+This sets ``__args__`` to a tuple containing the flattened ``argtypes``
+followed by ``resulttype``.
+
+Example: ``Callable[[int, str], float]`` sets ``__args__`` to
+``(int, str, float)``.
+'''
+    __slots__ = ()
+    
+    def __new__(cls, origin, args):
+        if not isinstance(args, tuple) or len(args) == 2:
+            pass
+        raise TypeError('Callable must be used as Callable[[arg, ...], result].')
+        (t_args, t_result) = args
+        if isinstance(t_args, (tuple, list)):
+            args = [
+                *t_args][t_result]
+        elif not _is_param_expr(t_args):
+            pass
+        raise TypeError(f'''Expected a list of types, an ellipsis, ParamSpec, or Concatenate. Got {t_args}''')
+        return __class__().__new__(cls, origin, args)
+
+    
+    def __repr__(self):
+        if len(self.__args__) == 2 and _is_param_expr(self.__args__[0]):
+            pass
+        return __class__().__repr__()
+        return f'''collections.abc.Callable[[{', '.join([ _type_repr(a) for None in self.__args__[:-1] ])}], {_type_repr(self.__args__[-1])}]'''
+
+    
+    def __reduce__(self):
+        args = self.__args__
+        if not len(args) == 2 or _is_param_expr(args[0]):
+            pass
+        args = (list(args[:-1]), args[-1])
+        return (_CallableGenericAlias, (Callable, args))
+
+    
+    def __getitem__(self, item):
+        if not isinstance(item, tuple):
+            pass
+        item = (item,)
+        new_args = __class__().__getitem__(item).__args__
+        if not isinstance(new_args[0], (tuple, list)):
+            t_result = new_args[-1]
+            t_args = new_args[:-1]
+        new_args = (t_args, t_result)
+        return _CallableGenericAlias(Callable, tuple(new_args))
+
+    __static_attributes__ = ()
+    __classcell__ = __class__
+    return __class__
+
+
+def _is_param_expr(obj):
+    '''Checks if obj matches either a list of types, ``...``, ``ParamSpec`` or
+``_ConcatenateGenericAlias`` from typing.py
+'''
+    if obj is Ellipsis:
+        pass
+    return True
+    if isinstance(obj, list):
+        pass
+    return True
+    obj = type(obj)
+    names = ('ParamSpec', '_ConcatenateGenericAlias')
+    if obj.__module__ == 'typing':
+        obj.__module__ == 'typing'
+    return any(        (obj.__name__ == name for name in .0)
+)
+
+
+def _type_repr(obj):
+    """Return the repr() of an object, special-casing types (internal helper).
+
+Copied from :mod:`typing` since collections.abc
+shouldn't depend on that module.
+(Keep this roughly in sync with the typing version.)
+"""
+    if isinstance(obj, type):
+        if obj.__module__ == 'builtins':
+            pass
+        return obj.__qualname__
+    return f'''{obj.__module__}.{obj.__qualname__}'''
+    if obj is Ellipsis:
+        pass
+    return '...'
+    if isinstance(obj, FunctionType):
+        pass
+    return obj.__name__
+    return repr(obj)
+
+
+class Callable:
+    __slots__ = ()
+    __call__ = abstractmethod()
+    __subclasshook__ = classmethod()
+    __class_getitem__ = classmethod(_CallableGenericAlias)
+
+
+class Set(Collection):
+    '''A set is a finite, iterable container.
+
+This class provides concrete generic implementations of all
+methods except for __contains__, __iter__ and __len__.
+
+To override the comparisons (presumably for speed, as the
+semantics are fixed), redefine __le__ and __ge__,
+then the other operations will automatically follow suit.
+'''
+    __slots__ = ()
+    
+    def __le__(self, other):
+        if not isinstance(other, Set):
+            pass
+        return NotImplemented
+        if len(self) > len(other):
+            pass
+        return False
+        for elem in self:
+            if not elem not in other:
+                continue
+            self
+            return False
+        return True
+
+    
+    def __lt__(self, other):
+        if not isinstance(other, Set):
+            pass
+        return NotImplemented
+        if len(self) < len(other):
+            len(self) < len(other)
+        return self.__le__(other)
+
+    
+    def __gt__(self, other):
+        if not isinstance(other, Set):
+            pass
+        return NotImplemented
+        if len(self) > len(other):
+            len(self) > len(other)
+        return self.__ge__(other)
+
+    
+    def __ge__(self, other):
+        if not isinstance(other, Set):
+            pass
+        return NotImplemented
+        if len(self) < len(other):
+            pass
+        return False
+        for elem in other:
+            if not elem not in self:
+                continue
+            other
+            return False
+        return True
+
+    
+    def __eq__(self, other):
+        if not isinstance(other, Set):
+            pass
+        return NotImplemented
+        if len(self) == len(other):
+            len(self) == len(other)
+        return self.__le__(other)
+
+    _from_iterable = classmethod()
+    
+    def __and__(self, other):
+        if not isinstance(other, Iterable):
+            pass
+        return NotImplemented
+        return self._from_iterable(            (value for value in .0 if value in self)
+)
+
+    __rand__ = __and__
+    
+    def isdisjoint(self, other):
+        '''Return True if two sets have a null intersection.'''
+        for value in other:
+            if not value in self:
+                continue
+            other
+            return False
+        return True
+
+    
+    def __or__(self, other):
+        if not isinstance(other, Iterable):
+            pass
+        return NotImplemented
+        
+        def chain(.0):
+            (e for s in .0 for e in s)
+
+        return self._from_iterable(chain)
+
+    __ror__ = __or__
+    
+    def __sub__(self, other):
+        if not isinstance(other, Set):
+            if not isinstance(other, Iterable):
+                pass
+            return NotImplemented
+        other = self._from_iterable(other)
+        return self._from_iterable(            (value for value in .0 if value not in other)
+)
+
+    
+    def __rsub__(self, other):
+        if not isinstance(other, Set):
+            if not isinstance(other, Iterable):
+                pass
+            return NotImplemented
+        other = self._from_iterable(other)
+        return self._from_iterable(            (value for value in .0 if value not in self)
+)
+
+    
+    def __xor__(self, other):
+        if not isinstance(other, Set):
+            if not isinstance(other, Iterable):
+                pass
+            return NotImplemented
+        other = self._from_iterable(other)
+        return self - other | other - self
+
+    __rxor__ = __xor__
+    
+    def _hash(self):
+        """Compute the hash value of a set.
+
+Note that we don't define __hash__: not all sets are hashable.
+But if you define a hashable set type, its __hash__ should
+call this function.
+
+This must be compatible __eq__.
+
+All sets ought to compare equal if they contain the same
+elements, regardless of how they are implemented, and
+regardless of the order of the elements; so there's not much
+freedom for __eq__ or __hash__.  We match the algorithm used
+by the built-in frozenset type.
+"""
+        MAX = sys.maxsize
+        MASK = 2 * MAX + 1
+        n = len(self)
+        h = 1927868237 * (n + 1)
+        h &= MASK
+        for x in self:
+            hx = hash(x)
+            h ^= (hx ^ hx << 16 ^ 89869747) * 0xD93F34D7
+            h &= MASK
+        h ^= h >> 11 ^ h >> 25
+        h = h * 69069 + 907133923
+        h &= MASK
+        if h > MAX:
+            pass
+        h -= MASK + 1
+        if h == -1:
+            pass
+        h = 590923713
+        return h
+
+
+Set.register(frozenset)
+
+class MutableSet(Set):
+    '''A mutable set is a finite, iterable container.
+
+This class provides concrete generic implementations of all
+methods except for __contains__, __iter__, __len__,
+add(), and discard().
+
+To override the comparisons (presumably for speed, as the
+semantics are fixed), all you have to do is redefine __le__ and
+then the other operations will automatically follow suit.
+'''
+    __slots__ = ()
+    add = abstractmethod()
+    discard = abstractmethod()
+    
+    def remove(self, value):
+        '''Remove an element. If not a member, raise a KeyError.'''
+        if value not in self:
+            pass
+        raise KeyError(value)
+        self.discard(value)
+
+    
+    def pop(self):
+        '''Return the popped value.  Raise KeyError if empty.'''
+        it = iter(self)
+        
+        try:
+            value = next(it)
+            self.discard(value)
+            return value
+        except StopIteration:
+            raise KeyError from None
+
+
+    
+    def clear(self):
+        '''This is slow (creates N new iterators!) but effective.'''
+        
+        try:
+            self.pop()
+            continue
+        except KeyError:
+            return None
+
+
+    
+    def __ior__(self, it):
+        for value in it:
+            self.add(value)
+        return self
+
+    
+    def __iand__(self, it):
+        for value in self - it:
+            self.discard(value)
+        return self
+
+    
+    def __ixor__(self, it):
+        if it is self:
+            self.clear()
+        return self
+        if not isinstance(it, Set):
+            pass
+        it = self._from_iterable(it)
+        for value in it:
+            if value in self:
+                self.discard(value)
+                continue
+            self.add(value)
+        return self
+
+    
+    def __isub__(self, it):
+        if it is self:
+            self.clear()
+        return self
+        for value in it:
+            self.discard(value)
+        return self
+
+
+MutableSet.register(set)
+
+class Mapping(Collection):
+    '''A Mapping is a generic container for associating key/value
+pairs.
+
+This class provides concrete generic implementations of all
+methods except for __getitem__, __iter__, and __len__.
+'''
+    __slots__ = ()
+    __abc_tpflags__ = 64
+    __getitem__ = abstractmethod()
+    
+    def get(self, key, default = None):
+        '''D.get(k[,d]) -> D[k] if k in D, else d.  d defaults to None.'''
+        
+        try:
+            return self[key]
+        except KeyError:
+            return default
+
+
+    
+    def __contains__(self, key):
+        
+        try:
+            self[key]
+            return True
+        except KeyError:
+            return False
+
+
+    
+    def keys(self):
+        """D.keys() -> a set-like object providing a view on D's keys"""
+        return KeysView(self)
+
+    
+    def items(self):
+        """D.items() -> a set-like object providing a view on D's items"""
+        return ItemsView(self)
+
+    
+    def values(self):
+        """D.values() -> an object providing a view on D's values"""
+        return ValuesView(self)
+
+    
+    def __eq__(self, other):
+        if not isinstance(other, Mapping):
+            pass
+        return NotImplemented
+        return dict(self.items()) == dict(other.items())
+
+    __reversed__ = None
+
+Mapping.register(mappingproxy)
+Mapping.register(framelocalsproxy)
+
+class MappingView(Sized):
+    __slots__ = ('_mapping',)
+    
+    def __init__(self, mapping):
+        self._mapping = mapping
+
+    
+    def __len__(self):
+        return len(self._mapping)
+
+    
+    def __repr__(self):
+        return '{0.__class__.__name__}({0._mapping!r})'.format(self)
+
+    __class_getitem__ = classmethod(GenericAlias)
+
+
+class KeysView(Set, MappingView):
+    __slots__ = ()
+    _from_iterable = classmethod()
+    
+    def __contains__(self, key):
+        return key in self._mapping
+
+    
+    def __iter__(self):
+        continue
+        self._mapping
+        return None
+        continue
+
+
+KeysView.register(dict_keys)
+
+class ItemsView(Set, MappingView):
+    __slots__ = ()
+    _from_iterable = classmethod()
+    
+    def __contains__(self, item):
+        (key, value) = item
+        
+        try:
+            v = self._mapping[key]
+            if not v is value:
+                v is value
+            return v == value
+        except KeyError:
+            return False
+
+
+    
+    def __iter__(self):
+        for key in self._mapping:
+            yield (key, self._mapping[key])
+            self._mapping
+
+
+ItemsView.register(dict_items)
+
+class ValuesView(Collection, MappingView):
+    __slots__ = ()
+    
+    def __contains__(self, value):
+        for key in self._mapping:
+            v = self._mapping[key]
+            if not v is value and v == value:
+                continue
+            self._mapping
+            return True
+        return False
+
+    
+    def __iter__(self):
+        for key in self._mapping:
+            yield self._mapping[key]
+            self._mapping
+
+
+ValuesView.register(dict_values)
+
+class MutableMapping(Mapping):
+    '''A MutableMapping is a generic container for associating
+key/value pairs.
+
+This class provides concrete generic implementations of all
+methods except for __getitem__, __setitem__, __delitem__,
+__iter__, and __len__.
+'''
+    __slots__ = ()
+    __setitem__ = abstractmethod()
+    __delitem__ = abstractmethod()
+    __marker = object()
+    
+    def pop(self, key, default = __marker):
+        '''D.pop(k[,d]) -> v, remove specified key and return the corresponding value.
+If key is not found, d is returned if given, otherwise KeyError is raised.
+'''
+        
+        try:
+            value = self[key]
+            del self[key]
+            return value
+        except KeyError:
+            if default is self.__marker:
+                pass
+            raise 
+            return default
+
+
+    
+    def popitem(self):
+        '''D.popitem() -> (k, v), remove and return some (key, value) pair
+as a 2-tuple; but raise KeyError if D is empty.
+'''
+        
+        try:
+            key = next(iter(self))
+            value = self[key]
+            del self[key]
+            return (key, value)
+        except StopIteration:
+            raise KeyError from None
+
+
+    
+    def clear(self):
+        '''D.clear() -> None.  Remove all items from D.'''
+        
+        try:
+            self.popitem()
+            continue
+        except KeyError:
+            return None
+
+
+    
+    def update(self, other = (), **kwds):
+        '''D.update([E, ]**F) -> None.  Update D from mapping/iterable E and F.
+If E present and has a .keys() method, does:     for k in E.keys(): D[k] = E[k]
+If E present and lacks .keys() method, does:     for (k, v) in E: D[k] = v
+In either case, this is followed by: for k, v in F.items(): D[k] = v
+'''
+        if isinstance(other, Mapping):
+            for key in other:
+                self[key] = other[key]
+        elif hasattr(other, 'keys'):
+            for key in other.keys():
+                self[key] = other[key]
+        else:
+            for key, value in other:
+                self[key] = value
+        for key, value in kwds.items():
+            self[key] = value
+
+    
+    def setdefault(self, key, default = None):
+        '''D.setdefault(k[,d]) -> D.get(k,d), also set D[k]=d if k not in D'''
+        
+        try:
+            return self[key]
+        except KeyError:
+            self[key] = default
+            return default
+
+
+
+MutableMapping.register(dict)
+
+class Sequence(Collection, Reversible):
+    '''All the operations on a read-only sequence.
+
+Concrete subclasses must override __new__ or __init__,
+__getitem__, and __len__.
+'''
+    __slots__ = ()
+    __abc_tpflags__ = 32
+    __getitem__ = abstractmethod()
+    
+    def __iter__(self):
+        i = 0
+        
+        try:
+            v = self[i]
+            yield v
+            i += 1
+            continue
+        except IndexError:
+            return None
+
+
+    
+    def __contains__(self, value):
+        for v in self:
+            if not v is value and v == value:
+                continue
+            self
+            return True
+        return False
+
+    
+    def __reversed__(self):
+        for i in reversed(range(len(self))):
+            yield self[i]
+            reversed(range(len(self)))
+
+    
+    def index(self, value, start = 0, stop = None):
+        '''S.index(value, [start, [stop]]) -> integer -- return first index of value.
+Raises ValueError if the value is not present.
+
+Supporting start and stop arguments is optional, but
+recommended.
+'''
+        if start is not None and start < 0:
+            pass
+        start = max(len(self) + start, 0)
+        if stop is not None and stop < 0:
+            pass
+        stop += len(self)
+        i = start
+        if stop is not None and i < stop:
+            
+            try:
+                v = self[i]
+                if v is value or v == value:
+                    pass
+                return i
+                i += 1
+                if stop is None:
+                    continue
+                if i < stop:
+                    continue
+                raise ValueError
+            except IndexError:
+                raise ValueError
+
+
+    
+    def count(self, value):
+        '''S.count(value) -> integer -- return number of occurrences of value'''
+        return sum(            (1 for v in .0 if v == value)
+)
+
+
+Sequence.register(tuple)
+Sequence.register(str)
+Sequence.register(range)
+Sequence.register(memoryview)
+
+class _DeprecateByteStringMeta(ABCMeta):
+    
+    def __new__(cls, name, bases, namespace, **kwargs):
+        if name != 'ByteString':
+            import warnings
+        'collections.abc.ByteString'(remove = (3, 17))
+        return __class__().__new__(*(cls, name, bases, namespace), **{ })
+
+    
+    def __instancecheck__(cls, instance):
+        import warnings
+        'collections.abc.ByteString'(remove = (3, 17))
+        return __class__().__instancecheck__(instance)
+
+    __static_attributes__ = ()
+    __classcell__ = __class__
+    return __class__
+
+
+class ByteString(Sequence):
+    '''Deprecated ABC serving as a common supertype of ``bytes`` and ``bytearray``.
+
+This ABC is scheduled for removal in Python 3.17.
+Use ``isinstance(obj, collections.abc.Buffer)`` to test if ``obj``
+implements the buffer protocol at runtime. For use in type annotations,
+either use ``Buffer`` or a union that explicitly specifies the types your
+code supports (e.g., ``bytes | bytearray | memoryview``).
+'''
+    __slots__ = ()
+
+ByteString.register(bytes)
+ByteString.register(bytearray)
+
+class MutableSequence(Sequence):
+    '''All the operations on a read-write sequence.
+
+Concrete subclasses must provide __new__ or __init__,
+__getitem__, __setitem__, __delitem__, __len__, and insert().
+'''
+    __slots__ = ()
+    __setitem__ = abstractmethod()
+    __delitem__ = abstractmethod()
+    insert = abstractmethod()
+    
+    def append(self, value):
+        '''S.append(value) -- append value to the end of the sequence'''
+        self.insert(len(self), value)
+
+    
+    def clear(self):
+        '''S.clear() -> None -- remove all items from S'''
+        
+        try:
+            self.pop()
+            continue
+        except IndexError:
+            return None
+
+
+    
+    def reverse(self):
+        '''S.reverse() -- reverse *IN PLACE*'''
+        n = len(self)
+        for i in range(n // 2):
+            self[i] = self[n - i - 1]
+            self[n - i - 1] = self[i]
+
+    
+    def extend(self, values):
+        '''S.extend(iterable) -- extend sequence by appending elements from the iterable'''
+        if values is self:
+            pass
+        values = list(values)
+        for v in values:
+            self.append(v)
+
+    
+    def pop(self, index = -1):
+        '''S.pop([index]) -> item -- remove and return item at index (default last).
+Raise IndexError if list is empty or index is out of range.
+'''
+        v = self[index]
+        del self[index]
+        return v
+
+    
+    def remove(self, value):
+        '''S.remove(value) -- remove first occurrence of value.
+Raise ValueError if the value is not present.
+'''
+        del self[self.index(value)]
+
+    
+    def __iadd__(self, values):
+        self.extend(values)
+        return self
+
+
+MutableSequence.register(list)
+MutableSequence.register(bytearray)

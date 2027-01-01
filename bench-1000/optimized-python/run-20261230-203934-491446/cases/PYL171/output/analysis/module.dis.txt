@@ -1,0 +1,3645 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ("Temporary files.\n\nThis module provides generic, low- and high-level interfaces for\ncreating temporary files and directories.  All of the interfaces\nprovided by this module can be used without fear of race conditions\nexcept for 'mktemp'.  'mktemp' is subject to race conditions and\nshould not be used; it is provided for backward compatibility only.\n\nThe default path names are returned as str.  If you supply bytes as\ninput, all return values will be in bytes.  Ex:\n\n    >>> tempfile.mkstemp()\n    (4, '/tmp/tmptpu9nin8')\n    >>> tempfile.mkdtemp(suffix=b'')\n    b'/tmp/tmppbi8f0hy'\n\nThis module also provides some data items to the user:\n\n  TMP_MAX  - maximum number of names that will be tried before\n             giving up.\n  tempdir  - If this is set to a string before the first use of\n             any routine from this module, it will be considered as\n             another candidate location to store temporary files.\n")
+              STORE_NAME               0 (__doc__)
+
+ 26           BUILD_LIST               0
+              LOAD_CONST               1 (('NamedTemporaryFile', 'TemporaryFile', 'SpooledTemporaryFile', 'TemporaryDirectory', 'mkstemp', 'mkdtemp', 'mktemp', 'TMP_MAX', 'gettempprefix', 'tempdir', 'gettempdir', 'gettempprefixb', 'gettempdirb'))
+              LIST_EXTEND              1
+              STORE_NAME               1 (__all__)
+
+ 39           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              2 (functools)
+              STORE_NAME               3 (_functools)
+
+ 40           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              4 (warnings)
+              STORE_NAME               5 (_warnings)
+
+ 41           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              6 (io)
+              STORE_NAME               7 (_io)
+
+ 42           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              8 (os)
+              STORE_NAME               9 (_os)
+
+ 43           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             10 (shutil)
+              STORE_NAME              11 (_shutil)
+
+ 44           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             12 (errno)
+              STORE_NAME              13 (_errno)
+
+ 45           LOAD_CONST               2 (0)
+              LOAD_CONST               4 (('Random',))
+              IMPORT_NAME             14 (random)
+              IMPORT_FROM             15 (Random)
+              STORE_NAME              16 (_Random)
+              POP_TOP
+
+ 46           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             17 (sys)
+              STORE_NAME              18 (_sys)
+
+ 47           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             19 (types)
+              STORE_NAME              20 (_types)
+
+ 48           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             21 (weakref)
+              STORE_NAME              22 (_weakref)
+
+ 49           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             23 (_thread)
+              STORE_NAME              23 (_thread)
+
+ 50           LOAD_NAME               23 (_thread)
+              LOAD_ATTR               48 (allocate_lock)
+              STORE_NAME              25 (_allocate_lock)
+
+ 52           LOAD_NAME                9 (_os)
+              LOAD_ATTR               52 (O_RDWR)
+              LOAD_NAME                9 (_os)
+              LOAD_ATTR               54 (O_CREAT)
+              BINARY_OP                7 (|)
+              LOAD_NAME                9 (_os)
+              LOAD_ATTR               56 (O_EXCL)
+              BINARY_OP                7 (|)
+              STORE_NAME              29 (_text_openflags)
+
+ 53           LOAD_NAME               30 (hasattr)
+              PUSH_NULL
+              LOAD_NAME                9 (_os)
+              LOAD_CONST               5 ('O_NOFOLLOW')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L1)
+
+ 54           LOAD_NAME               29 (_text_openflags)
+              LOAD_NAME                9 (_os)
+              LOAD_ATTR               62 (O_NOFOLLOW)
+              BINARY_OP               20 (|=)
+              STORE_NAME              29 (_text_openflags)
+
+ 56   L1:     LOAD_NAME               29 (_text_openflags)
+              STORE_NAME              32 (_bin_openflags)
+
+ 57           LOAD_NAME               30 (hasattr)
+              PUSH_NULL
+              LOAD_NAME                9 (_os)
+              LOAD_CONST               6 ('O_BINARY')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L2)
+
+ 58           LOAD_NAME               32 (_bin_openflags)
+              LOAD_NAME                9 (_os)
+              LOAD_ATTR               66 (O_BINARY)
+              BINARY_OP               20 (|=)
+              STORE_NAME              32 (_bin_openflags)
+
+ 60   L2:     LOAD_NAME               30 (hasattr)
+              PUSH_NULL
+              LOAD_NAME                9 (_os)
+              LOAD_CONST               7 ('TMP_MAX')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L3)
+
+ 61           LOAD_NAME                9 (_os)
+              LOAD_ATTR               68 (TMP_MAX)
+              STORE_NAME              34 (TMP_MAX)
+              JUMP_FORWARD             2 (to L4)
+
+ 63   L3:     LOAD_CONST               8 (10000)
+              STORE_NAME              34 (TMP_MAX)
+
+ 69   L4:     LOAD_CONST               9 ('tmp')
+              STORE_NAME              35 (template)
+
+ 73           LOAD_NAME               25 (_allocate_lock)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              36 (_once_lock)
+
+ 76           LOAD_CONST              10 (<code object _exists at 0x000002AB560161F0, file "tempfile.py", line 76>)
+              MAKE_FUNCTION
+              STORE_NAME              37 (_exists)
+
+ 85           LOAD_CONST              11 (<code object _infer_return_type at 0x000002AB55C3F140, file "tempfile.py", line 85>)
+              MAKE_FUNCTION
+              STORE_NAME              38 (_infer_return_type)
+
+114           LOAD_CONST              12 (<code object _sanitize_params at 0x000002AB55FD9210, file "tempfile.py", line 114>)
+              MAKE_FUNCTION
+              STORE_NAME              39 (_sanitize_params)
+
+132           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              13 (<code object _RandomNameSequence at 0x000002AB55FD1F30, file "tempfile.py", line 132>)
+              MAKE_FUNCTION
+              LOAD_CONST              14 ('_RandomNameSequence')
+              CALL                     2
+              STORE_NAME              40 (_RandomNameSequence)
+
+156           LOAD_CONST              15 (<code object _candidate_tempdir_list at 0x000002AB55C3C940, file "tempfile.py", line 156>)
+              MAKE_FUNCTION
+              STORE_NAME              41 (_candidate_tempdir_list)
+
+183           LOAD_CONST              46 ((None,))
+              LOAD_CONST              16 (<code object _get_default_tempdir at 0x000002AB5594A0F0, file "tempfile.py", line 183>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              42 (_get_default_tempdir)
+
+228           LOAD_CONST               3 (None)
+              STORE_GLOBAL            43 (_name_sequence)
+
+230           LOAD_CONST              17 (<code object _get_candidate_names at 0x000002AB55FD9070, file "tempfile.py", line 230>)
+              MAKE_FUNCTION
+              STORE_NAME              44 (_get_candidate_names)
+
+244           LOAD_CONST              18 (<code object _mkstemp_inner at 0x000002AB5594A580, file "tempfile.py", line 244>)
+              MAKE_FUNCTION
+              STORE_NAME              45 (_mkstemp_inner)
+
+273           LOAD_CONST              19 (<code object _dont_follow_symlinks at 0x000002AB55B39B80, file "tempfile.py", line 273>)
+              MAKE_FUNCTION
+              STORE_NAME              46 (_dont_follow_symlinks)
+
+280           LOAD_CONST              20 (<code object _resetperms at 0x000002AB55B075D0, file "tempfile.py", line 280>)
+              MAKE_FUNCTION
+              STORE_NAME              47 (_resetperms)
+
+292           LOAD_CONST              21 (<code object gettempprefix at 0x000002AB55FD2130, file "tempfile.py", line 292>)
+              MAKE_FUNCTION
+              STORE_NAME              48 (gettempprefix)
+
+296           LOAD_CONST              22 (<code object gettempprefixb at 0x000002AB55FD1D30, file "tempfile.py", line 296>)
+              MAKE_FUNCTION
+              STORE_NAME              49 (gettempprefixb)
+
+300           LOAD_CONST               3 (None)
+              STORE_GLOBAL            50 (tempdir)
+
+302           LOAD_CONST              23 (<code object _gettempdir at 0x000002AB55FD93B0, file "tempfile.py", line 302>)
+              MAKE_FUNCTION
+              STORE_NAME              51 (_gettempdir)
+
+314           LOAD_CONST              24 (<code object gettempdir at 0x000002AB55B6C030, file "tempfile.py", line 314>)
+              MAKE_FUNCTION
+              STORE_NAME              52 (gettempdir)
+
+318           LOAD_CONST              25 (<code object gettempdirb at 0x000002AB55B6D460, file "tempfile.py", line 318>)
+              MAKE_FUNCTION
+              STORE_NAME              53 (gettempdirb)
+
+322           LOAD_CONST              47 ((None, None, None, False))
+              LOAD_CONST              26 (<code object mkstemp at 0x000002AB55FC5B80, file "tempfile.py", line 322>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              54 (mkstemp)
+
+361           LOAD_CONST              48 ((None, None, None))
+              LOAD_CONST              27 (<code object mkdtemp at 0x000002AB5594A910, file "tempfile.py", line 361>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              55 (mkdtemp)
+
+401           LOAD_CONST              28 ('')
+              LOAD_NAME               35 (template)
+              LOAD_CONST               3 (None)
+              BUILD_TUPLE              3
+              LOAD_CONST              29 (<code object mktemp at 0x000002AB55A830F0, file "tempfile.py", line 401>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              56 (mktemp)
+
+433           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              30 (<code object _TemporaryFileCloser at 0x000002AB55FCDCF0, file "tempfile.py", line 433>)
+              MAKE_FUNCTION
+              LOAD_CONST              31 ('_TemporaryFileCloser')
+              CALL                     2
+              STORE_NAME              57 (_TemporaryFileCloser)
+
+476           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              32 (<code object _TemporaryFileWrapper at 0x000002AB55B6FAA0, file "tempfile.py", line 476>)
+              MAKE_FUNCTION
+              LOAD_CONST              33 ('_TemporaryFileWrapper')
+              CALL                     2
+              STORE_NAME              58 (_TemporaryFileWrapper)
+
+538           NOP
+
+539           NOP
+
+540           NOP
+
+538           LOAD_CONST              49 (('w+b', -1, None, None, None, None, None, True))
+
+540           LOAD_CONST               3 (None)
+
+541           LOAD_CONST              34 (True)
+
+538           LOAD_CONST              35 (('errors', 'delete_on_close'))
+              BUILD_CONST_KEY_MAP      2
+              LOAD_CONST              36 (<code object NamedTemporaryFile at 0x000002AB55CA85A0, file "tempfile.py", line 538>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              59 (NamedTemporaryFile)
+
+600           LOAD_NAME                9 (_os)
+              LOAD_ATTR              120 (name)
+              LOAD_CONST              37 ('posix')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE        16 (to L5)
+              LOAD_NAME               18 (_sys)
+              LOAD_ATTR              122 (platform)
+              LOAD_CONST              38 ('cygwin')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L6)
+
+603   L5:     LOAD_NAME               59 (NamedTemporaryFile)
+              STORE_NAME              62 (TemporaryFile)
+              JUMP_FORWARD            21 (to L7)
+
+609   L6:     LOAD_NAME               30 (hasattr)
+              PUSH_NULL
+              LOAD_NAME                9 (_os)
+              LOAD_CONST              39 ('O_TMPFILE')
+              CALL                     2
+              STORE_GLOBAL            63 (_O_TMPFILE_WORKS)
+
+611           NOP
+
+612           NOP
+
+613           NOP
+
+611           LOAD_CONST              50 (('w+b', -1, None, None, None, None, None))
+
+613           LOAD_CONST               3 (None)
+
+611           LOAD_CONST              40 (('errors',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST              41 (<code object TemporaryFile at 0x000002AB55CB2300, file "tempfile.py", line 611>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              62 (TemporaryFile)
+
+686   L7:     LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              42 (<code object SpooledTemporaryFile at 0x000002AB55CD94E0, file "tempfile.py", line 686>)
+              MAKE_FUNCTION
+              LOAD_CONST              43 ('SpooledTemporaryFile')
+              LOAD_NAME                7 (_io)
+              LOAD_ATTR              128 (IOBase)
+              CALL                     3
+              STORE_NAME              65 (SpooledTemporaryFile)
+
+865           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              44 (<code object TemporaryDirectory at 0x000002AB55B07CB0, file "tempfile.py", line 865>)
+              MAKE_FUNCTION
+              LOAD_CONST              45 ('TemporaryDirectory')
+              CALL                     2
+              STORE_NAME              66 (TemporaryDirectory)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object _exists at 0x000002AB560161F0, file "tempfile.py", line 76>:
+  76           RESUME                   0
+
+  77           NOP
+
+  78   L1:     LOAD_GLOBAL              0 (_os)
+               LOAD_ATTR                2 (lstat)
+               PUSH_NULL
+               LOAD_FAST                0 (fn)
+               CALL                     1
+               POP_TOP
+
+  82   L2:     RETURN_CONST             1 (True)
+
+  --   L3:     PUSH_EXC_INFO
+
+  79           LOAD_GLOBAL              4 (OSError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+  80   L4:     POP_EXCEPT
+               RETURN_CONST             2 (False)
+
+  79   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _infer_return_type at 0x000002AB55C3F140, file "tempfile.py", line 85>:
+ 85            RESUME                   0
+
+ 87            LOAD_CONST               1 (None)
+               STORE_FAST               1 (return_type)
+
+ 88            LOAD_FAST                0 (args)
+               GET_ITER
+       L1:     FOR_ITER               136 (to L7)
+               STORE_FAST               2 (arg)
+
+ 89            LOAD_FAST                2 (arg)
+               POP_JUMP_IF_NOT_NONE     2 (to L2)
+
+ 90            JUMP_BACKWARD            8 (to L1)
+
+ 92    L2:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                2 (arg)
+               LOAD_GLOBAL              2 (_os)
+               LOAD_ATTR                4 (PathLike)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       22 (to L3)
+
+ 93            LOAD_GLOBAL              2 (_os)
+               LOAD_ATTR                6 (fspath)
+               PUSH_NULL
+               LOAD_FAST                2 (arg)
+               CALL                     1
+               STORE_FAST               2 (arg)
+
+ 95    L3:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                2 (arg)
+               LOAD_GLOBAL              8 (bytes)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       28 (to L5)
+
+ 96            LOAD_FAST                1 (return_type)
+               LOAD_GLOBAL             10 (str)
+               IS_OP                    0
+               POP_JUMP_IF_FALSE       11 (to L4)
+
+ 97            LOAD_GLOBAL             13 (TypeError + NULL)
+               LOAD_CONST               2 ("Can't mix bytes and non-bytes in path components.")
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 99    L4:     LOAD_GLOBAL              8 (bytes)
+               STORE_FAST               1 (return_type)
+               JUMP_BACKWARD          110 (to L1)
+
+101    L5:     LOAD_FAST                1 (return_type)
+               LOAD_GLOBAL              8 (bytes)
+               IS_OP                    0
+               POP_JUMP_IF_FALSE       11 (to L6)
+
+102            LOAD_GLOBAL             13 (TypeError + NULL)
+               LOAD_CONST               2 ("Can't mix bytes and non-bytes in path components.")
+               CALL                     1
+               RAISE_VARARGS            1
+
+104    L6:     LOAD_GLOBAL             10 (str)
+               STORE_FAST               1 (return_type)
+               JUMP_BACKWARD          138 (to L1)
+
+ 88    L7:     END_FOR
+               POP_TOP
+
+105            LOAD_FAST                1 (return_type)
+               POP_JUMP_IF_NOT_NONE    44 (to L10)
+
+106            LOAD_GLOBAL             14 (tempdir)
+               POP_JUMP_IF_NONE        25 (to L8)
+               LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_GLOBAL             14 (tempdir)
+               LOAD_GLOBAL             10 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L9)
+
+107    L8:     LOAD_GLOBAL             10 (str)
+               RETURN_VALUE
+
+110    L9:     LOAD_GLOBAL              8 (bytes)
+               RETURN_VALUE
+
+111   L10:     LOAD_FAST                1 (return_type)
+               RETURN_VALUE
+
+Disassembly of <code object _sanitize_params at 0x000002AB55FD9210, file "tempfile.py", line 114>:
+114           RESUME                   0
+
+116           LOAD_GLOBAL              1 (_infer_return_type + NULL)
+              LOAD_FAST_LOAD_FAST      1 (prefix, suffix)
+              LOAD_FAST                2 (dir)
+              CALL                     3
+              STORE_FAST               3 (output_type)
+
+117           LOAD_FAST                1 (suffix)
+              POP_JUMP_IF_NOT_NONE     7 (to L1)
+
+118           LOAD_FAST                3 (output_type)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               1 (suffix)
+
+119   L1:     LOAD_FAST                0 (prefix)
+              POP_JUMP_IF_NOT_NONE    42 (to L3)
+
+120           LOAD_FAST                3 (output_type)
+              LOAD_GLOBAL              2 (str)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE        7 (to L2)
+
+121           LOAD_GLOBAL              4 (template)
+              STORE_FAST               0 (prefix)
+              JUMP_FORWARD            26 (to L3)
+
+123   L2:     LOAD_GLOBAL              6 (_os)
+              LOAD_ATTR                8 (fsencode)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (template)
+              CALL                     1
+              STORE_FAST               0 (prefix)
+
+124   L3:     LOAD_FAST                2 (dir)
+              POP_JUMP_IF_NOT_NONE    30 (to L5)
+
+125           LOAD_FAST                3 (output_type)
+              LOAD_GLOBAL              2 (str)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE       11 (to L4)
+
+126           LOAD_GLOBAL             11 (gettempdir + NULL)
+              CALL                     0
+              STORE_FAST               2 (dir)
+              JUMP_FORWARD            10 (to L5)
+
+128   L4:     LOAD_GLOBAL             13 (gettempdirb + NULL)
+              CALL                     0
+              STORE_FAST               2 (dir)
+
+129   L5:     LOAD_FAST_LOAD_FAST      1 (prefix, suffix)
+              LOAD_FAST_LOAD_FAST     35 (dir, output_type)
+              BUILD_TUPLE              4
+              RETURN_VALUE
+
+Disassembly of <code object _RandomNameSequence at 0x000002AB55FD1F30, file "tempfile.py", line 132>:
+132           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_RandomNameSequence')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (132)
+              STORE_NAME               3 (__firstlineno__)
+
+133           LOAD_CONST               2 ('An instance of _RandomNameSequence generates an endless\nsequence of unpredictable strings which can safely be incorporated\ninto file names.  Each string is eight characters long.  Multiple\nthreads can safely use the same instance at the same time.\n\n_RandomNameSequence is an iterator.')
+              STORE_NAME               4 (__doc__)
+
+140           LOAD_CONST               3 ('abcdefghijklmnopqrstuvwxyz0123456789_')
+              STORE_NAME               5 (characters)
+
+142           LOAD_NAME                6 (property)
+
+143           LOAD_CONST               4 (<code object rng at 0x000002AB55B07470, file "tempfile.py", line 142>)
+              MAKE_FUNCTION
+
+142           CALL                     0
+
+143           STORE_NAME               7 (rng)
+
+150           LOAD_CONST               5 (<code object __iter__ at 0x000002AB5602C9F0, file "tempfile.py", line 150>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__iter__)
+
+153           LOAD_CONST               6 (<code object __next__ at 0x000002AB55FC5920, file "tempfile.py", line 153>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (__next__)
+              LOAD_CONST               7 (('_rng', '_rng_pid'))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST             8 (None)
+
+Disassembly of <code object rng at 0x000002AB55B07470, file "tempfile.py", line 142>:
+142           RESUME                   0
+
+144           LOAD_GLOBAL              0 (_os)
+              LOAD_ATTR                2 (getpid)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               1 (cur_pid)
+
+145           LOAD_FAST                1 (cur_pid)
+              LOAD_GLOBAL              5 (getattr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_CONST               1 ('_rng_pid')
+              LOAD_CONST               0 (None)
+              CALL                     3
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       21 (to L1)
+
+146           LOAD_GLOBAL              7 (_Random + NULL)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (_rng)
+
+147           LOAD_FAST_LOAD_FAST     16 (cur_pid, self)
+              STORE_ATTR               5 (_rng_pid)
+
+148   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_rng)
+              RETURN_VALUE
+
+Disassembly of <code object __iter__ at 0x000002AB5602C9F0, file "tempfile.py", line 150>:
+150           RESUME                   0
+
+151           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __next__ at 0x000002AB55FC5920, file "tempfile.py", line 153>:
+153           RESUME                   0
+
+154           LOAD_CONST               1 ('')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (rng)
+              LOAD_ATTR                5 (choices + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (characters)
+              LOAD_CONST               2 (8)
+              LOAD_CONST               3 (('k',))
+              CALL_KW                  2
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _candidate_tempdir_list at 0x000002AB55C3C940, file "tempfile.py", line 156>:
+ 156            RESUME                   0
+
+ 160            BUILD_LIST               0
+                STORE_FAST               0 (dirlist)
+
+ 163            LOAD_CONST               1 (('TMPDIR', 'TEMP', 'TMP'))
+                GET_ITER
+        L1:     FOR_ITER                51 (to L3)
+                STORE_FAST               1 (envname)
+
+ 164            LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR                2 (getenv)
+                PUSH_NULL
+                LOAD_FAST                1 (envname)
+                CALL                     1
+                STORE_FAST               2 (dirname)
+
+ 165            LOAD_FAST                2 (dirname)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L2)
+                JUMP_BACKWARD           34 (to L1)
+        L2:     LOAD_FAST                0 (dirlist)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_FAST                2 (dirname)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           53 (to L1)
+
+ 163    L3:     END_FOR
+                POP_TOP
+
+ 168            LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR                6 (name)
+                LOAD_CONST               2 ('nt')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       82 (to L4)
+
+ 169            LOAD_FAST                0 (dirlist)
+                LOAD_ATTR                9 (extend + NULL|self)
+                LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR               10 (path)
+                LOAD_ATTR               13 (expanduser + NULL|self)
+                LOAD_CONST               3 ('~\\AppData\\Local\\Temp')
+                CALL                     1
+
+ 170            LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR               10 (path)
+                LOAD_ATTR               15 (expandvars + NULL|self)
+                LOAD_CONST               4 ('%SYSTEMROOT%\\Temp')
+                CALL                     1
+
+ 171            LOAD_CONST               5 ('c:\\temp')
+                LOAD_CONST               6 ('c:\\tmp')
+                LOAD_CONST               7 ('\\temp')
+                LOAD_CONST               8 ('\\tmp')
+
+ 169            BUILD_LIST               6
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            19 (to L5)
+
+ 173    L4:     LOAD_FAST                0 (dirlist)
+                LOAD_ATTR                9 (extend + NULL|self)
+                BUILD_LIST               0
+                LOAD_CONST               9 (('/tmp', '/var/tmp', '/usr/tmp'))
+                LIST_EXTEND              1
+                CALL                     1
+                POP_TOP
+
+ 176    L5:     NOP
+
+ 177    L6:     LOAD_FAST                0 (dirlist)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR               16 (getcwd)
+                PUSH_NULL
+                CALL                     0
+                CALL                     1
+                POP_TOP
+
+ 181    L7:     LOAD_FAST                0 (dirlist)
+                RETURN_VALUE
+
+  --    L8:     PUSH_EXC_INFO
+
+ 178            LOAD_GLOBAL             18 (AttributeError)
+                LOAD_GLOBAL             20 (OSError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       35 (to L10)
+                POP_TOP
+
+ 179            LOAD_FAST                0 (dirlist)
+                LOAD_ATTR                5 (append + NULL|self)
+                LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR               22 (curdir)
+                CALL                     1
+                POP_TOP
+        L9:     POP_EXCEPT
+
+ 181            LOAD_FAST                0 (dirlist)
+                RETURN_VALUE
+
+ 178   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L6 to L7 -> L8 [0]
+  L8 to L9 -> L11 [1] lasti
+  L10 to L11 -> L11 [1] lasti
+
+Disassembly of <code object _get_default_tempdir at 0x000002AB5594A0F0, file "tempfile.py", line 183>:
+ 183            RESUME                   0
+
+ 192            LOAD_GLOBAL              1 (_RandomNameSequence + NULL)
+                CALL                     0
+                STORE_FAST               1 (namer)
+
+ 193            LOAD_FAST                0 (dirlist)
+                POP_JUMP_IF_NOT_NONE    10 (to L1)
+
+ 194            LOAD_GLOBAL              3 (_candidate_tempdir_list + NULL)
+                CALL                     0
+                STORE_FAST               0 (dirlist)
+
+ 196    L1:     LOAD_FAST                0 (dirlist)
+                GET_ITER
+        L2:     FOR_ITER               217 (to L13)
+                STORE_FAST               2 (dir)
+
+ 197            LOAD_FAST                2 (dir)
+                LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR                6 (curdir)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       31 (to L3)
+
+ 198            LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR                8 (path)
+                LOAD_ATTR               11 (abspath + NULL|self)
+                LOAD_FAST                2 (dir)
+                CALL                     1
+                STORE_FAST               2 (dir)
+
+ 200    L3:     LOAD_GLOBAL             13 (range + NULL)
+                LOAD_CONST               1 (100)
+                CALL                     1
+                GET_ITER
+        L4:     FOR_ITER               148 (to L12)
+                STORE_FAST               3 (seq)
+
+ 201            LOAD_GLOBAL             15 (next + NULL)
+                LOAD_FAST                1 (namer)
+                CALL                     1
+                STORE_FAST               4 (name)
+
+ 202            LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR                8 (path)
+                LOAD_ATTR               17 (join + NULL|self)
+                LOAD_FAST_LOAD_FAST     36 (dir, name)
+                CALL                     2
+                STORE_FAST               5 (filename)
+
+ 203            NOP
+
+ 204    L5:     LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR               18 (open)
+                PUSH_NULL
+                LOAD_FAST                5 (filename)
+                LOAD_GLOBAL             20 (_bin_openflags)
+                LOAD_CONST               2 (384)
+                CALL                     3
+                STORE_FAST               6 (fd)
+
+ 205    L6:     NOP
+
+ 206            NOP
+
+ 207    L7:     LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR               22 (write)
+                PUSH_NULL
+                LOAD_FAST                6 (fd)
+                LOAD_CONST               3 (b'blat')
+                CALL                     2
+                POP_TOP
+
+ 209    L8:     LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR               24 (close)
+                PUSH_NULL
+                LOAD_FAST                6 (fd)
+                CALL                     1
+                POP_TOP
+        L9:     NOP
+
+ 211   L10:     LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR               26 (unlink)
+                PUSH_NULL
+                LOAD_FAST                5 (filename)
+                CALL                     1
+                POP_TOP
+
+ 212            LOAD_FAST                2 (dir)
+       L11:     SWAP                     2
+                POP_TOP
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 200   L12:     END_FOR
+                POP_TOP
+                JUMP_BACKWARD          219 (to L2)
+
+ 196   L13:     END_FOR
+                POP_TOP
+
+ 224            LOAD_GLOBAL             43 (FileNotFoundError + NULL)
+                LOAD_GLOBAL             44 (_errno)
+                LOAD_ATTR               46 (ENOENT)
+
+ 225            LOAD_CONST               5 ('No usable temporary directory found in %s')
+
+ 226            LOAD_FAST                0 (dirlist)
+
+ 225            BINARY_OP                6 (%)
+
+ 224            CALL                     2
+                RAISE_VARARGS            1
+
+  --   L14:     PUSH_EXC_INFO
+
+ 209            LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR               24 (close)
+                PUSH_NULL
+                LOAD_FAST                6 (fd)
+                CALL                     1
+                POP_TOP
+                RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L16:     PUSH_EXC_INFO
+
+ 211            LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR               26 (unlink)
+                PUSH_NULL
+                LOAD_FAST                5 (filename)
+                CALL                     1
+                POP_TOP
+                RERAISE                  0
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L18:     PUSH_EXC_INFO
+
+ 213            LOAD_GLOBAL             28 (FileExistsError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L20)
+                POP_TOP
+
+ 214   L19:     POP_EXCEPT
+                JUMP_BACKWARD          252 (to L4)
+
+ 215   L20:     LOAD_GLOBAL             30 (PermissionError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      108 (to L23)
+                POP_TOP
+
+ 218            LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR               32 (name)
+                LOAD_CONST               4 ('nt')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       82 (to L22)
+                LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR                8 (path)
+                LOAD_ATTR               35 (isdir + NULL|self)
+                LOAD_FAST                2 (dir)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       46 (to L22)
+
+ 219            LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR               36 (access)
+                PUSH_NULL
+                LOAD_FAST                2 (dir)
+                LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR               38 (W_OK)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        4 (to L22)
+
+ 220   L21:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          363 (to L4)
+
+ 221   L22:     POP_EXCEPT
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          433 (to L2)
+
+ 222   L23:     LOAD_GLOBAL             40 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L25)
+                POP_TOP
+
+ 223   L24:     POP_EXCEPT
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          447 (to L2)
+
+ 222   L25:     RERAISE                  0
+
+  --   L26:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L6 -> L18 [2]
+  L7 to L8 -> L14 [2]
+  L8 to L9 -> L16 [2]
+  L10 to L11 -> L18 [2]
+  L14 to L15 -> L15 [3] lasti
+  L15 to L16 -> L16 [2]
+  L16 to L17 -> L17 [3] lasti
+  L17 to L18 -> L18 [2]
+  L18 to L19 -> L26 [3] lasti
+  L20 to L21 -> L26 [3] lasti
+  L23 to L24 -> L26 [3] lasti
+  L25 to L26 -> L26 [3] lasti
+
+Disassembly of <code object _get_candidate_names at 0x000002AB55FD9070, file "tempfile.py", line 230>:
+ 230           RESUME                   0
+
+ 234           LOAD_GLOBAL              0 (_name_sequence)
+               POP_JUMP_IF_NOT_NONE    64 (to L3)
+
+ 235           LOAD_GLOBAL              2 (_once_lock)
+               LOAD_ATTR                5 (acquire + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 236           NOP
+
+ 237   L1:     LOAD_GLOBAL              0 (_name_sequence)
+               POP_JUMP_IF_NOT_NONE    10 (to L2)
+
+ 238           LOAD_GLOBAL              7 (_RandomNameSequence + NULL)
+               CALL                     0
+               STORE_GLOBAL             0 (_name_sequence)
+
+ 240   L2:     LOAD_GLOBAL              2 (_once_lock)
+               LOAD_ATTR                9 (release + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 241           LOAD_GLOBAL              0 (_name_sequence)
+               RETURN_VALUE
+       L3:     LOAD_GLOBAL              0 (_name_sequence)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 240           LOAD_GLOBAL              2 (_once_lock)
+               LOAD_ATTR                9 (release + NULL|self)
+               CALL                     0
+               POP_TOP
+               RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L5 -> L5 [1] lasti
+
+Disassembly of <code object _mkstemp_inner at 0x000002AB5594A580, file "tempfile.py", line 244>:
+ 244            RESUME                   0
+
+ 247            LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR                5 (abspath + NULL|self)
+                LOAD_FAST                0 (dir)
+                CALL                     1
+                STORE_FAST               0 (dir)
+
+ 248            LOAD_GLOBAL              7 (_get_candidate_names + NULL)
+                CALL                     0
+                STORE_FAST               5 (names)
+
+ 249            LOAD_FAST                4 (output_type)
+                LOAD_GLOBAL              8 (bytes)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE       26 (to L1)
+
+ 250            LOAD_GLOBAL             11 (map + NULL)
+                LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR               12 (fsencode)
+                LOAD_FAST                5 (names)
+                CALL                     2
+                STORE_FAST               5 (names)
+
+ 252    L1:     LOAD_GLOBAL             15 (range + NULL)
+                LOAD_GLOBAL             16 (TMP_MAX)
+                CALL                     1
+                GET_ITER
+        L2:     FOR_ITER               101 (to L5)
+                STORE_FAST               6 (seq)
+
+ 253            LOAD_GLOBAL             19 (next + NULL)
+                LOAD_FAST                5 (names)
+                CALL                     1
+                STORE_FAST               7 (name)
+
+ 254            LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR               21 (join + NULL|self)
+                LOAD_FAST_LOAD_FAST      1 (dir, pre)
+                LOAD_FAST                7 (name)
+                BINARY_OP                0 (+)
+                LOAD_FAST                2 (suf)
+                BINARY_OP                0 (+)
+                CALL                     2
+                STORE_FAST               8 (file)
+
+ 255            LOAD_GLOBAL             22 (_sys)
+                LOAD_ATTR               24 (audit)
+                PUSH_NULL
+                LOAD_CONST               1 ('tempfile.mkstemp')
+                LOAD_FAST                8 (file)
+                CALL                     2
+                POP_TOP
+
+ 256            NOP
+
+ 257    L3:     LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR               26 (open)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    131 (file, flags)
+                LOAD_CONST               2 (384)
+                CALL                     3
+                STORE_FAST               9 (fd)
+
+ 268    L4:     LOAD_FAST_LOAD_FAST    152 (fd, file)
+                BUILD_TUPLE              2
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 252    L5:     END_FOR
+                POP_TOP
+
+ 270            LOAD_GLOBAL             29 (FileExistsError + NULL)
+                LOAD_GLOBAL             40 (_errno)
+                LOAD_ATTR               42 (EEXIST)
+
+ 271            LOAD_CONST               4 ('No usable temporary file name found')
+
+ 270            CALL                     2
+                RAISE_VARARGS            1
+
+  --    L6:     PUSH_EXC_INFO
+
+ 258            LOAD_GLOBAL             28 (FileExistsError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L8)
+                POP_TOP
+
+ 259    L7:     POP_EXCEPT
+                JUMP_BACKWARD          144 (to L2)
+
+ 260    L8:     LOAD_GLOBAL             30 (PermissionError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      103 (to L11)
+                POP_TOP
+
+ 263            LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR               32 (name)
+                LOAD_CONST               3 ('nt')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       81 (to L10)
+                LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR               35 (isdir + NULL|self)
+                LOAD_FAST                0 (dir)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       45 (to L10)
+
+ 264            LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR               36 (access)
+                PUSH_NULL
+                LOAD_FAST                0 (dir)
+                LOAD_GLOBAL              0 (_os)
+                LOAD_ATTR               38 (W_OK)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L10)
+
+ 265    L9:     POP_EXCEPT
+                JUMP_BACKWARD          254 (to L2)
+
+ 267   L10:     RAISE_VARARGS            0
+
+ 260   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L6 [1]
+  L6 to L7 -> L12 [2] lasti
+  L8 to L9 -> L12 [2] lasti
+  L10 to L12 -> L12 [2] lasti
+
+Disassembly of <code object _dont_follow_symlinks at 0x000002AB55B39B80, file "tempfile.py", line 273>:
+273           RESUME                   0
+
+275           LOAD_FAST                0 (func)
+              LOAD_GLOBAL              0 (_os)
+              LOAD_ATTR                2 (supports_follow_symlinks)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       13 (to L1)
+
+276           LOAD_FAST                0 (func)
+              PUSH_NULL
+              LOAD_FAST                1 (path)
+              BUILD_LIST               1
+              LOAD_FAST                2 (args)
+              LIST_EXTEND              1
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              LOAD_CONST               1 ('follow_symlinks')
+              LOAD_CONST               2 (False)
+              BUILD_MAP                1
+              CALL_FUNCTION_EX         1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+277   L1:     LOAD_GLOBAL              0 (_os)
+              LOAD_ATTR                4 (path)
+              LOAD_ATTR                7 (islink + NULL|self)
+              LOAD_FAST                1 (path)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        10 (to L2)
+
+278           LOAD_FAST                0 (func)
+              PUSH_NULL
+              LOAD_FAST                1 (path)
+              BUILD_LIST               1
+              LOAD_FAST                2 (args)
+              LIST_EXTEND              1
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              CALL_FUNCTION_EX         0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+277   L2:     RETURN_CONST             0 (None)
+
+Disassembly of <code object _resetperms at 0x000002AB55B075D0, file "tempfile.py", line 280>:
+ 280           RESUME                   0
+
+ 281           NOP
+
+ 282   L1:     LOAD_GLOBAL              0 (_os)
+               LOAD_ATTR                2 (chflags)
+               STORE_FAST               1 (chflags)
+
+ 286   L2:     LOAD_GLOBAL              5 (_dont_follow_symlinks + NULL)
+               LOAD_FAST_LOAD_FAST     16 (chflags, path)
+               LOAD_CONST               1 (0)
+               CALL                     3
+               POP_TOP
+
+ 287   L3:     LOAD_GLOBAL              5 (_dont_follow_symlinks + NULL)
+               LOAD_GLOBAL              0 (_os)
+               LOAD_ATTR                8 (chmod)
+               LOAD_FAST                0 (path)
+               LOAD_CONST               2 (448)
+               CALL                     3
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     PUSH_EXC_INFO
+
+ 283           LOAD_GLOBAL              6 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L6)
+               POP_TOP
+
+ 284   L5:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 40 (to L3)
+
+ 283   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+Disassembly of <code object gettempprefix at 0x000002AB55FD2130, file "tempfile.py", line 292>:
+292           RESUME                   0
+
+294           LOAD_GLOBAL              0 (_os)
+              LOAD_ATTR                2 (fsdecode)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (template)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object gettempprefixb at 0x000002AB55FD1D30, file "tempfile.py", line 296>:
+296           RESUME                   0
+
+298           LOAD_GLOBAL              0 (_os)
+              LOAD_ATTR                2 (fsencode)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (template)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _gettempdir at 0x000002AB55FD93B0, file "tempfile.py", line 302>:
+ 302           RESUME                   0
+
+ 305           LOAD_GLOBAL              0 (tempdir)
+               POP_JUMP_IF_NOT_NONE    64 (to L3)
+
+ 306           LOAD_GLOBAL              2 (_once_lock)
+               LOAD_ATTR                5 (acquire + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 307           NOP
+
+ 308   L1:     LOAD_GLOBAL              0 (tempdir)
+               POP_JUMP_IF_NOT_NONE    10 (to L2)
+
+ 309           LOAD_GLOBAL              7 (_get_default_tempdir + NULL)
+               CALL                     0
+               STORE_GLOBAL             0 (tempdir)
+
+ 311   L2:     LOAD_GLOBAL              2 (_once_lock)
+               LOAD_ATTR                9 (release + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 312           LOAD_GLOBAL              0 (tempdir)
+               RETURN_VALUE
+       L3:     LOAD_GLOBAL              0 (tempdir)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 311           LOAD_GLOBAL              2 (_once_lock)
+               LOAD_ATTR                9 (release + NULL|self)
+               CALL                     0
+               POP_TOP
+               RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L5 -> L5 [1] lasti
+
+Disassembly of <code object gettempdir at 0x000002AB55B6C030, file "tempfile.py", line 314>:
+314           RESUME                   0
+
+316           LOAD_GLOBAL              0 (_os)
+              LOAD_ATTR                2 (fsdecode)
+              PUSH_NULL
+              LOAD_GLOBAL              5 (_gettempdir + NULL)
+              CALL                     0
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object gettempdirb at 0x000002AB55B6D460, file "tempfile.py", line 318>:
+318           RESUME                   0
+
+320           LOAD_GLOBAL              0 (_os)
+              LOAD_ATTR                2 (fsencode)
+              PUSH_NULL
+              LOAD_GLOBAL              5 (_gettempdir + NULL)
+              CALL                     0
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object mkstemp at 0x000002AB55FC5B80, file "tempfile.py", line 322>:
+322           RESUME                   0
+
+351           LOAD_GLOBAL              1 (_sanitize_params + NULL)
+              LOAD_FAST_LOAD_FAST     16 (prefix, suffix)
+              LOAD_FAST                2 (dir)
+              CALL                     3
+              UNPACK_SEQUENCE          4
+              STORE_FAST_STORE_FAST   16 (prefix, suffix)
+              STORE_FAST_STORE_FAST   36 (dir, output_type)
+
+353           LOAD_FAST                3 (text)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L1)
+
+354           LOAD_GLOBAL              2 (_text_openflags)
+              STORE_FAST               5 (flags)
+              JUMP_FORWARD             6 (to L2)
+
+356   L1:     LOAD_GLOBAL              4 (_bin_openflags)
+              STORE_FAST               5 (flags)
+
+358   L2:     LOAD_GLOBAL              7 (_mkstemp_inner + NULL)
+              LOAD_FAST_LOAD_FAST     33 (dir, prefix)
+              LOAD_FAST_LOAD_FAST      5 (suffix, flags)
+              LOAD_FAST                4 (output_type)
+              CALL                     5
+              RETURN_VALUE
+
+Disassembly of <code object mkdtemp at 0x000002AB5594A910, file "tempfile.py", line 361>:
+ 361            RESUME                   0
+
+ 374            LOAD_GLOBAL              1 (_sanitize_params + NULL)
+                LOAD_FAST_LOAD_FAST     16 (prefix, suffix)
+                LOAD_FAST                2 (dir)
+                CALL                     3
+                UNPACK_SEQUENCE          4
+                STORE_FAST_STORE_FAST   16 (prefix, suffix)
+                STORE_FAST_STORE_FAST   35 (dir, output_type)
+
+ 376            LOAD_GLOBAL              3 (_get_candidate_names + NULL)
+                CALL                     0
+                STORE_FAST               4 (names)
+
+ 377            LOAD_FAST                3 (output_type)
+                LOAD_GLOBAL              4 (bytes)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE       26 (to L1)
+
+ 378            LOAD_GLOBAL              7 (map + NULL)
+                LOAD_GLOBAL              8 (_os)
+                LOAD_ATTR               10 (fsencode)
+                LOAD_FAST                4 (names)
+                CALL                     2
+                STORE_FAST               4 (names)
+
+ 380    L1:     LOAD_GLOBAL             13 (range + NULL)
+                LOAD_GLOBAL             14 (TMP_MAX)
+                CALL                     1
+                GET_ITER
+        L2:     FOR_ITER               129 (to L5)
+                STORE_FAST               5 (seq)
+
+ 381            LOAD_GLOBAL             17 (next + NULL)
+                LOAD_FAST                4 (names)
+                CALL                     1
+                STORE_FAST               6 (name)
+
+ 382            LOAD_GLOBAL              8 (_os)
+                LOAD_ATTR               18 (path)
+                LOAD_ATTR               21 (join + NULL|self)
+                LOAD_FAST_LOAD_FAST     33 (dir, prefix)
+                LOAD_FAST                6 (name)
+                BINARY_OP                0 (+)
+                LOAD_FAST                0 (suffix)
+                BINARY_OP                0 (+)
+                CALL                     2
+                STORE_FAST               7 (file)
+
+ 383            LOAD_GLOBAL             22 (_sys)
+                LOAD_ATTR               24 (audit)
+                PUSH_NULL
+                LOAD_CONST               1 ('tempfile.mkdtemp')
+                LOAD_FAST                7 (file)
+                CALL                     2
+                POP_TOP
+
+ 384            NOP
+
+ 385    L3:     LOAD_GLOBAL              8 (_os)
+                LOAD_ATTR               26 (mkdir)
+                PUSH_NULL
+                LOAD_FAST                7 (file)
+                LOAD_CONST               2 (448)
+                CALL                     2
+                POP_TOP
+
+ 396    L4:     LOAD_GLOBAL              8 (_os)
+                LOAD_ATTR               18 (path)
+                LOAD_ATTR               41 (abspath + NULL|self)
+                LOAD_FAST                7 (file)
+                CALL                     1
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 380    L5:     END_FOR
+                POP_TOP
+
+ 398            LOAD_GLOBAL             29 (FileExistsError + NULL)
+                LOAD_GLOBAL             42 (_errno)
+                LOAD_ATTR               44 (EEXIST)
+
+ 399            LOAD_CONST               4 ('No usable temporary directory name found')
+
+ 398            CALL                     2
+                RAISE_VARARGS            1
+
+  --    L6:     PUSH_EXC_INFO
+
+ 386            LOAD_GLOBAL             28 (FileExistsError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L8)
+                POP_TOP
+
+ 387    L7:     POP_EXCEPT
+                JUMP_BACKWARD          172 (to L2)
+
+ 388    L8:     LOAD_GLOBAL             30 (PermissionError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      104 (to L11)
+                POP_TOP
+
+ 391            LOAD_GLOBAL              8 (_os)
+                LOAD_ATTR               32 (name)
+                LOAD_CONST               3 ('nt')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       82 (to L10)
+                LOAD_GLOBAL              8 (_os)
+                LOAD_ATTR               18 (path)
+                LOAD_ATTR               35 (isdir + NULL|self)
+                LOAD_FAST                2 (dir)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       46 (to L10)
+
+ 392            LOAD_GLOBAL              8 (_os)
+                LOAD_ATTR               36 (access)
+                PUSH_NULL
+                LOAD_FAST                2 (dir)
+                LOAD_GLOBAL              8 (_os)
+                LOAD_ATTR               38 (W_OK)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        4 (to L10)
+
+ 393    L9:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          283 (to L2)
+
+ 395   L10:     RAISE_VARARGS            0
+
+ 388   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L6 [1]
+  L6 to L7 -> L12 [2] lasti
+  L8 to L9 -> L12 [2] lasti
+  L10 to L12 -> L12 [2] lasti
+
+Disassembly of <code object mktemp at 0x000002AB55A830F0, file "tempfile.py", line 401>:
+401           RESUME                   0
+
+419           LOAD_FAST                2 (dir)
+              POP_JUMP_IF_NOT_NONE    10 (to L1)
+
+420           LOAD_GLOBAL              1 (gettempdir + NULL)
+              CALL                     0
+              STORE_FAST               2 (dir)
+
+422   L1:     LOAD_GLOBAL              3 (_get_candidate_names + NULL)
+              CALL                     0
+              STORE_FAST               3 (names)
+
+423           LOAD_GLOBAL              5 (range + NULL)
+              LOAD_GLOBAL              6 (TMP_MAX)
+              CALL                     1
+              GET_ITER
+      L2:     FOR_ITER                71 (to L4)
+              STORE_FAST               4 (seq)
+
+424           LOAD_GLOBAL              9 (next + NULL)
+              LOAD_FAST                3 (names)
+              CALL                     1
+              STORE_FAST               5 (name)
+
+425           LOAD_GLOBAL             10 (_os)
+              LOAD_ATTR               12 (path)
+              LOAD_ATTR               15 (join + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (dir, prefix)
+              LOAD_FAST                5 (name)
+              BINARY_OP                0 (+)
+              LOAD_FAST                0 (suffix)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               6 (file)
+
+426           LOAD_GLOBAL             17 (_exists + NULL)
+              LOAD_FAST                6 (file)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L3)
+              JUMP_BACKWARD           69 (to L2)
+
+427   L3:     LOAD_FAST                6 (file)
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+423   L4:     END_FOR
+              POP_TOP
+
+429           LOAD_GLOBAL             19 (FileExistsError + NULL)
+              LOAD_GLOBAL             20 (_errno)
+              LOAD_ATTR               22 (EEXIST)
+
+430           LOAD_CONST               1 ('No usable temporary filename found')
+
+429           CALL                     2
+              RAISE_VARARGS            1
+
+Disassembly of <code object _TemporaryFileCloser at 0x000002AB55FCDCF0, file "tempfile.py", line 433>:
+433           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_TemporaryFileCloser')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (433)
+              STORE_NAME               3 (__firstlineno__)
+
+434           LOAD_CONST               2 ("A separate object allowing proper closing of a temporary file's\nunderlying file object, without adding a __del__ method to the\ntemporary file.")
+              STORE_NAME               4 (__doc__)
+
+438           LOAD_CONST               3 (False)
+              STORE_NAME               5 (cleanup_called)
+
+439           LOAD_CONST               3 (False)
+              STORE_NAME               6 (close_called)
+
+441           LOAD_CONST              11 ((True, True))
+              LOAD_CONST               4 (<code object __init__ at 0x000002AB55FD2230, file "tempfile.py", line 441>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (__init__)
+
+447           LOAD_NAME                8 (_os)
+              LOAD_ATTR               18 (name)
+              LOAD_CONST               5 ('nt')
+              COMPARE_OP              72 (==)
+              LOAD_NAME                8 (_os)
+              LOAD_ATTR               20 (unlink)
+              BUILD_TUPLE              2
+              LOAD_CONST               6 (<code object cleanup at 0x000002AB55CB35D0, file "tempfile.py", line 447>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              11 (cleanup)
+
+463           LOAD_CONST               7 (<code object close at 0x000002AB55970180, file "tempfile.py", line 463>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (close)
+
+472           LOAD_CONST               8 (<code object __del__ at 0x000002AB55B8BC30, file "tempfile.py", line 472>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (__del__)
+              LOAD_CONST               9 (('cleanup_called', 'close_called', 'delete', 'delete_on_close', 'file', 'name'))
+              STORE_NAME              14 (__static_attributes__)
+              RETURN_CONST            10 (None)
+
+Disassembly of <code object __init__ at 0x000002AB55FD2230, file "tempfile.py", line 441>:
+441           RESUME                   0
+
+442           LOAD_FAST_LOAD_FAST     16 (file, self)
+              STORE_ATTR               0 (file)
+
+443           LOAD_FAST_LOAD_FAST     32 (name, self)
+              STORE_ATTR               1 (name)
+
+444           LOAD_FAST_LOAD_FAST     48 (delete, self)
+              STORE_ATTR               2 (delete)
+
+445           LOAD_FAST_LOAD_FAST     64 (delete_on_close, self)
+              STORE_ATTR               3 (delete_on_close)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object cleanup at 0x000002AB55CB35D0, file "tempfile.py", line 447>:
+ 447            RESUME                   0
+
+ 448            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (cleanup_called)
+                TO_BOOL
+                POP_JUMP_IF_TRUE       121 (to L8)
+
+ 449            LOAD_CONST               1 (True)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               0 (cleanup_called)
+
+ 450            NOP
+
+ 451    L1:     LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (close_called)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        33 (to L2)
+
+ 452            LOAD_CONST               1 (True)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               1 (close_called)
+
+ 453            LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (file)
+                LOAD_ATTR                7 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 457    L2:     LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (delete)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       45 (to L7)
+                LOAD_FAST                1 (windows)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L3)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (delete_on_close)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        20 (to L6)
+
+ 458    L3:     NOP
+
+ 459    L4:     LOAD_FAST                2 (unlink)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (name)
+                CALL                     1
+                POP_TOP
+        L5:     RETURN_CONST             0 (None)
+
+ 457    L6:     RETURN_CONST             0 (None)
+        L7:     RETURN_CONST             0 (None)
+
+ 448    L8:     RETURN_CONST             0 (None)
+
+  --    L9:     PUSH_EXC_INFO
+
+ 460            LOAD_GLOBAL             14 (FileNotFoundError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L11)
+                POP_TOP
+
+ 461   L10:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+
+ 460   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L13:     PUSH_EXC_INFO
+
+ 457            LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (delete)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       61 (to L22)
+                LOAD_FAST                1 (windows)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L14)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (delete_on_close)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        36 (to L21)
+
+ 458   L14:     NOP
+
+ 459   L15:     LOAD_FAST                2 (unlink)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (name)
+                CALL                     1
+                POP_TOP
+       L16:     RERAISE                  0
+
+  --   L17:     PUSH_EXC_INFO
+
+ 460            LOAD_GLOBAL             14 (FileNotFoundError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L19)
+                POP_TOP
+
+ 461   L18:     POP_EXCEPT
+                RERAISE                  0
+
+ 460   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 457   L21:     RERAISE                  0
+       L22:     RERAISE                  0
+
+  --   L23:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L13 [0]
+  L4 to L5 -> L9 [0]
+  L9 to L10 -> L12 [1] lasti
+  L11 to L12 -> L12 [1] lasti
+  L13 to L14 -> L23 [1] lasti
+  L15 to L16 -> L17 [2]
+  L16 to L17 -> L23 [1] lasti
+  L17 to L18 -> L20 [3] lasti
+  L18 to L19 -> L23 [1] lasti
+  L19 to L20 -> L20 [3] lasti
+  L20 to L23 -> L23 [1] lasti
+
+Disassembly of <code object close at 0x000002AB55970180, file "tempfile.py", line 463>:
+ 463           RESUME                   0
+
+ 464           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (close_called)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        87 (to L5)
+
+ 465           LOAD_CONST               1 (True)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (close_called)
+
+ 466           NOP
+
+ 467   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (file)
+               LOAD_ATTR                5 (close + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 469   L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (delete)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       35 (to L4)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (delete_on_close)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L3)
+
+ 470           LOAD_FAST                0 (self)
+               LOAD_ATTR               11 (cleanup + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+ 469   L3:     RETURN_CONST             0 (None)
+       L4:     RETURN_CONST             0 (None)
+
+ 464   L5:     RETURN_CONST             0 (None)
+
+  --   L6:     PUSH_EXC_INFO
+
+ 469           LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (delete)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       35 (to L8)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (delete_on_close)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L7)
+
+ 470           LOAD_FAST                0 (self)
+               LOAD_ATTR               11 (cleanup + NULL|self)
+               CALL                     0
+               POP_TOP
+               RERAISE                  0
+
+ 469   L7:     RERAISE                  0
+       L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L6 [0]
+  L6 to L9 -> L9 [1] lasti
+
+Disassembly of <code object __del__ at 0x000002AB55B8BC30, file "tempfile.py", line 472>:
+472           RESUME                   0
+
+473           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (cleanup + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _TemporaryFileWrapper at 0x000002AB55B6FAA0, file "tempfile.py", line 476>:
+476           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_TemporaryFileWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (476)
+              STORE_NAME               3 (__firstlineno__)
+
+477           LOAD_CONST               2 ('Temporary file wrapper\n\nThis class provides a wrapper around files opened for\ntemporary use.  In particular, it seeks to automatically\nremove the file when it is no longer needed.\n')
+              STORE_NAME               4 (__doc__)
+
+484           LOAD_CONST              11 ((True, True))
+              LOAD_CONST               3 (<code object __init__ at 0x000002AB55B6D680, file "tempfile.py", line 484>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+490           LOAD_CONST               4 (<code object __getattr__ at 0x000002AB55AB1420, file "tempfile.py", line 490>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__getattr__)
+
+511           LOAD_CONST               5 (<code object __enter__ at 0x000002AB55B6F880, file "tempfile.py", line 511>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__enter__)
+
+517           LOAD_CONST               6 (<code object __exit__ at 0x000002AB55FCE1F0, file "tempfile.py", line 517>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__exit__)
+
+522           LOAD_CONST               7 (<code object close at 0x000002AB55FD2330, file "tempfile.py", line 522>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (close)
+
+529           LOAD_CONST               8 (<code object __iter__ at 0x000002AB55B6F990, file "tempfile.py", line 529>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (__iter__)
+              LOAD_CONST               9 (('_closer', 'file', 'name'))
+              STORE_NAME              11 (__static_attributes__)
+              RETURN_CONST            10 (None)
+
+Disassembly of <code object __init__ at 0x000002AB55B6D680, file "tempfile.py", line 484>:
+484           RESUME                   0
+
+485           LOAD_FAST_LOAD_FAST     16 (file, self)
+              STORE_ATTR               0 (file)
+
+486           LOAD_FAST_LOAD_FAST     32 (name, self)
+              STORE_ATTR               1 (name)
+
+487           LOAD_GLOBAL              5 (_TemporaryFileCloser + NULL)
+              LOAD_FAST_LOAD_FAST     18 (file, name)
+              LOAD_FAST                3 (delete)
+
+488           LOAD_FAST                4 (delete_on_close)
+
+487           CALL                     4
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (_closer)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __getattr__ at 0x000002AB55AB1420, file "tempfile.py", line 490>:
+  --           MAKE_CELL                5 (func)
+
+ 490           RESUME                   0
+
+ 494           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (__dict__)
+               LOAD_CONST               1 ('file')
+               BINARY_SUBSCR
+               STORE_FAST               2 (file)
+
+ 495           LOAD_GLOBAL              3 (getattr + NULL)
+               LOAD_FAST_LOAD_FAST     33 (file, name)
+               CALL                     2
+               STORE_FAST               3 (a)
+
+ 496           LOAD_GLOBAL              5 (hasattr + NULL)
+               LOAD_FAST                3 (a)
+               LOAD_CONST               2 ('__call__')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       52 (to L1)
+
+ 497           LOAD_FAST                3 (a)
+               STORE_DEREF              5 (func)
+
+ 498           LOAD_GLOBAL              6 (_functools)
+               LOAD_ATTR                8 (wraps)
+               PUSH_NULL
+               LOAD_DEREF               5 (func)
+               CALL                     1
+
+ 499           LOAD_FAST                5 (func)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object func_wrapper at 0x000002AB55FB7670, file "tempfile.py", line 498>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 498           CALL                     0
+
+ 499           STORE_FAST               4 (func_wrapper)
+
+ 503           LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (_closer)
+               LOAD_FAST                4 (func_wrapper)
+               STORE_ATTR               5 (_closer)
+
+ 504           LOAD_FAST                4 (func_wrapper)
+               STORE_FAST               3 (a)
+
+ 505   L1:     LOAD_GLOBAL             13 (isinstance + NULL)
+               LOAD_FAST                3 (a)
+               LOAD_GLOBAL             14 (int)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L2)
+
+ 506           LOAD_GLOBAL             17 (setattr + NULL)
+               LOAD_FAST_LOAD_FAST      1 (self, name)
+               LOAD_FAST                3 (a)
+               CALL                     3
+               POP_TOP
+
+ 507   L2:     LOAD_FAST                3 (a)
+               RETURN_VALUE
+
+Disassembly of <code object func_wrapper at 0x000002AB55FB7670, file "tempfile.py", line 498>:
+  --           COPY_FREE_VARS           1
+
+ 498           RESUME                   0
+
+ 500           LOAD_DEREF               2 (func)
+               PUSH_NULL
+               LOAD_FAST                0 (args)
+               BUILD_MAP                0
+               LOAD_FAST                1 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x000002AB55B6F880, file "tempfile.py", line 511>:
+511           RESUME                   0
+
+512           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (file)
+              LOAD_ATTR                3 (__enter__ + NULL|self)
+              CALL                     0
+              POP_TOP
+
+513           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x000002AB55FCE1F0, file "tempfile.py", line 517>:
+517           RESUME                   0
+
+518           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (file)
+              LOAD_ATTR                3 (__exit__ + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (exc, value)
+              LOAD_FAST                3 (tb)
+              CALL                     3
+              STORE_FAST               4 (result)
+
+519           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_closer)
+              LOAD_ATTR                7 (cleanup + NULL|self)
+              CALL                     0
+              POP_TOP
+
+520           LOAD_FAST                4 (result)
+              RETURN_VALUE
+
+Disassembly of <code object close at 0x000002AB55FD2330, file "tempfile.py", line 522>:
+522           RESUME                   0
+
+526           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_closer)
+              LOAD_ATTR                3 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object __iter__ at 0x000002AB55B6F990, file "tempfile.py", line 529>:
+ 529           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 535           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (file)
+               GET_ITER
+       L2:     FOR_ITER                 7 (to L3)
+               STORE_FAST               1 (line)
+
+ 536           LOAD_FAST                1 (line)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD            9 (to L2)
+
+ 535   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object NamedTemporaryFile at 0x000002AB55CA85A0, file "tempfile.py", line 538>:
+  --            MAKE_CELL                4 (suffix)
+                MAKE_CELL                5 (prefix)
+                MAKE_CELL                6 (dir)
+                MAKE_CELL               13 (flags)
+                MAKE_CELL               14 (name)
+                MAKE_CELL               15 (output_type)
+
+ 538            RESUME                   0
+
+ 565            LOAD_GLOBAL              1 (_sanitize_params + NULL)
+                LOAD_DEREF               5 (prefix)
+                LOAD_DEREF               4 (suffix)
+                LOAD_DEREF               6 (dir)
+                CALL                     3
+                UNPACK_SEQUENCE          4
+                STORE_DEREF              5 (prefix)
+                STORE_DEREF              4 (suffix)
+                STORE_DEREF              6 (dir)
+                STORE_DEREF             15 (output_type)
+
+ 567            LOAD_GLOBAL              2 (_bin_openflags)
+                STORE_DEREF             13 (flags)
+
+ 571            LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR                6 (name)
+                LOAD_CONST               1 ('nt')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       33 (to L1)
+                LOAD_FAST                7 (delete)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       26 (to L1)
+                LOAD_FAST                9 (delete_on_close)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       19 (to L1)
+
+ 572            LOAD_DEREF              13 (flags)
+                LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR                8 (O_TEMPORARY)
+                BINARY_OP               20 (|=)
+                STORE_DEREF             13 (flags)
+
+ 574    L1:     LOAD_CONST               2 ('b')
+                LOAD_FAST                0 (mode)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE       22 (to L2)
+
+ 575            LOAD_GLOBAL             10 (_io)
+                LOAD_ATTR               12 (text_encoding)
+                PUSH_NULL
+                LOAD_FAST                2 (encoding)
+                CALL                     1
+                STORE_FAST               2 (encoding)
+
+ 577    L2:     LOAD_CONST               3 (None)
+                STORE_DEREF             14 (name)
+
+ 578            LOAD_FAST                6 (dir)
+                LOAD_FAST               13 (flags)
+                LOAD_FAST               14 (name)
+                LOAD_FAST               15 (output_type)
+                LOAD_FAST                5 (prefix)
+                LOAD_FAST                4 (suffix)
+                BUILD_TUPLE              6
+                LOAD_CONST               4 (<code object opener at 0x000002AB55FD2430, file "tempfile.py", line 578>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST              10 (opener)
+
+ 582            NOP
+
+ 583    L3:     LOAD_GLOBAL             10 (_io)
+                LOAD_ATTR               14 (open)
+                PUSH_NULL
+                LOAD_DEREF               6 (dir)
+                LOAD_FAST_LOAD_FAST      1 (mode, buffering)
+
+ 584            LOAD_FAST_LOAD_FAST     50 (newline, encoding)
+                LOAD_FAST                8 (errors)
+
+ 585            LOAD_FAST               10 (opener)
+
+ 583            LOAD_CONST               5 (('buffering', 'newline', 'encoding', 'errors', 'opener'))
+                CALL_KW                  7
+                STORE_FAST              11 (file)
+
+ 586    L4:     NOP
+
+ 587    L5:     LOAD_GLOBAL             17 (getattr + NULL)
+                LOAD_FAST               11 (file)
+                LOAD_CONST               6 ('buffer')
+                LOAD_FAST               11 (file)
+                CALL                     3
+                STORE_FAST              12 (raw)
+
+ 588            LOAD_GLOBAL             17 (getattr + NULL)
+                LOAD_FAST               12 (raw)
+                LOAD_CONST               7 ('raw')
+                LOAD_FAST               12 (raw)
+                CALL                     3
+                STORE_FAST              12 (raw)
+
+ 589            LOAD_DEREF              14 (name)
+                LOAD_FAST               12 (raw)
+                STORE_ATTR               3 (name)
+
+ 590            LOAD_GLOBAL             19 (_TemporaryFileWrapper + NULL)
+                LOAD_FAST               11 (file)
+                LOAD_DEREF              14 (name)
+                LOAD_FAST_LOAD_FAST    121 (delete, delete_on_close)
+                CALL                     4
+        L6:     RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+ 591            POP_TOP
+
+ 592            LOAD_FAST               11 (file)
+                LOAD_ATTR               21 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 593            RAISE_VARARGS            0
+
+  --    L8:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+        L9:     PUSH_EXC_INFO
+
+ 594            POP_TOP
+
+ 595            LOAD_DEREF              14 (name)
+                POP_JUMP_IF_NONE        56 (to L11)
+
+ 596            LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR                6 (name)
+                LOAD_CONST               1 ('nt')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       14 (to L10)
+                LOAD_FAST                7 (delete)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        7 (to L10)
+                LOAD_FAST                9 (delete_on_close)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        22 (to L11)
+
+ 597   L10:     LOAD_GLOBAL              4 (_os)
+                LOAD_ATTR               22 (unlink)
+                PUSH_NULL
+                LOAD_DEREF              14 (name)
+                CALL                     1
+                POP_TOP
+
+ 598   L11:     RAISE_VARARGS            0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L9 [0]
+  L5 to L6 -> L7 [0]
+  L7 to L8 -> L8 [1] lasti
+  L8 to L9 -> L9 [0]
+  L9 to L12 -> L12 [1] lasti
+
+Disassembly of <code object opener at 0x000002AB55FD2430, file "tempfile.py", line 578>:
+  --           COPY_FREE_VARS           6
+
+ 578           RESUME                   0
+
+ 580           LOAD_GLOBAL              1 (_mkstemp_inner + NULL)
+               LOAD_DEREF               2 (dir)
+               LOAD_DEREF               6 (prefix)
+               LOAD_DEREF               7 (suffix)
+               LOAD_DEREF               3 (flags)
+               LOAD_DEREF               5 (output_type)
+               CALL                     5
+               UNPACK_SEQUENCE          2
+               STORE_FAST               1 (fd)
+               STORE_DEREF              4 (name)
+
+ 581           LOAD_FAST                1 (fd)
+               RETURN_VALUE
+
+Disassembly of <code object TemporaryFile at 0x000002AB55CB2300, file "tempfile.py", line 611>:
+  --            MAKE_CELL                4 (suffix)
+                MAKE_CELL                5 (prefix)
+                MAKE_CELL                6 (dir)
+                MAKE_CELL               11 (fd)
+                MAKE_CELL               12 (flags)
+                MAKE_CELL               13 (output_type)
+
+ 611            RESUME                   0
+
+ 629            LOAD_CONST               1 ('b')
+                LOAD_FAST                0 (mode)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE       22 (to L1)
+
+ 630            LOAD_GLOBAL              0 (_io)
+                LOAD_ATTR                2 (text_encoding)
+                PUSH_NULL
+                LOAD_FAST                2 (encoding)
+                CALL                     1
+                STORE_FAST               2 (encoding)
+
+ 632    L1:     LOAD_GLOBAL              5 (_sanitize_params + NULL)
+                LOAD_DEREF               5 (prefix)
+                LOAD_DEREF               4 (suffix)
+                LOAD_DEREF               6 (dir)
+                CALL                     3
+                UNPACK_SEQUENCE          4
+                STORE_DEREF              5 (prefix)
+                STORE_DEREF              4 (suffix)
+                STORE_DEREF              6 (dir)
+                STORE_DEREF             13 (output_type)
+
+ 634            LOAD_GLOBAL              6 (_bin_openflags)
+                STORE_DEREF             12 (flags)
+
+ 635            LOAD_GLOBAL              8 (_O_TMPFILE_WORKS)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       69 (to L4)
+
+ 636            LOAD_CONST               2 (None)
+                STORE_DEREF             11 (fd)
+
+ 637            LOAD_FAST                6 (dir)
+                LOAD_FAST               11 (fd)
+                LOAD_FAST               12 (flags)
+                BUILD_TUPLE              3
+                LOAD_CONST               3 (<code object opener at 0x000002AB55FFDA70, file "tempfile.py", line 637>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               8 (opener)
+
+ 642            NOP
+
+ 643    L2:     LOAD_GLOBAL              0 (_io)
+                LOAD_ATTR               10 (open)
+                PUSH_NULL
+                LOAD_DEREF               6 (dir)
+                LOAD_FAST_LOAD_FAST      1 (mode, buffering)
+
+ 644            LOAD_FAST_LOAD_FAST     50 (newline, encoding)
+
+ 645            LOAD_FAST_LOAD_FAST    120 (errors, opener)
+
+ 643            LOAD_CONST               4 (('buffering', 'newline', 'encoding', 'errors', 'opener'))
+                CALL_KW                  7
+                STORE_FAST               9 (file)
+
+ 646            LOAD_GLOBAL             13 (getattr + NULL)
+                LOAD_FAST                9 (file)
+                LOAD_CONST               5 ('buffer')
+                LOAD_FAST                9 (file)
+                CALL                     3
+                STORE_FAST              10 (raw)
+
+ 647            LOAD_GLOBAL             13 (getattr + NULL)
+                LOAD_FAST               10 (raw)
+                LOAD_CONST               6 ('raw')
+                LOAD_FAST               10 (raw)
+                CALL                     3
+                STORE_FAST              10 (raw)
+
+ 648            LOAD_DEREF              11 (fd)
+                LOAD_FAST               10 (raw)
+                STORE_ATTR               7 (name)
+
+ 649            LOAD_FAST                9 (file)
+        L3:     RETURN_VALUE
+
+ 668    L4:     LOAD_CONST               2 (None)
+                STORE_DEREF             11 (fd)
+
+ 669            LOAD_FAST                6 (dir)
+                LOAD_FAST               11 (fd)
+                LOAD_FAST               12 (flags)
+                LOAD_FAST               13 (output_type)
+                LOAD_FAST                5 (prefix)
+                LOAD_FAST                4 (suffix)
+                BUILD_TUPLE              6
+                LOAD_CONST               8 (<code object opener at 0x000002AB55B2E430, file "tempfile.py", line 669>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST               8 (opener)
+
+ 678            LOAD_GLOBAL              0 (_io)
+                LOAD_ATTR               10 (open)
+                PUSH_NULL
+                LOAD_DEREF               6 (dir)
+                LOAD_FAST_LOAD_FAST      1 (mode, buffering)
+
+ 679            LOAD_FAST_LOAD_FAST     50 (newline, encoding)
+                LOAD_FAST                7 (errors)
+
+ 680            LOAD_FAST                8 (opener)
+
+ 678            LOAD_CONST               4 (('buffering', 'newline', 'encoding', 'errors', 'opener'))
+                CALL_KW                  7
+                STORE_FAST               9 (file)
+
+ 681            LOAD_GLOBAL             13 (getattr + NULL)
+                LOAD_FAST                9 (file)
+                LOAD_CONST               5 ('buffer')
+                LOAD_FAST                9 (file)
+                CALL                     3
+                STORE_FAST              10 (raw)
+
+ 682            LOAD_GLOBAL             13 (getattr + NULL)
+                LOAD_FAST               10 (raw)
+                LOAD_CONST               6 ('raw')
+                LOAD_FAST               10 (raw)
+                CALL                     3
+                STORE_FAST              10 (raw)
+
+ 683            LOAD_DEREF              11 (fd)
+                LOAD_FAST               10 (raw)
+                STORE_ATTR               7 (name)
+
+ 684            LOAD_FAST                9 (file)
+                RETURN_VALUE
+
+  --    L5:     PUSH_EXC_INFO
+
+ 650            LOAD_GLOBAL             16 (IsADirectoryError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L7)
+                POP_TOP
+
+ 656            LOAD_CONST               7 (False)
+                STORE_GLOBAL             4 (_O_TMPFILE_WORKS)
+        L6:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 86 (to L4)
+
+ 657    L7:     LOAD_GLOBAL             18 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L9)
+                POP_TOP
+
+ 665    L8:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 97 (to L4)
+
+ 657    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L5 [0]
+  L5 to L6 -> L10 [1] lasti
+  L7 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+
+Disassembly of <code object opener at 0x000002AB55FFDA70, file "tempfile.py", line 637>:
+  --           COPY_FREE_VARS           3
+
+ 637           RESUME                   0
+
+ 639           LOAD_DEREF               4 (flags)
+               LOAD_GLOBAL              0 (_os)
+               LOAD_ATTR                2 (O_TMPFILE)
+               BINARY_OP                7 (|)
+               LOAD_GLOBAL              0 (_os)
+               LOAD_ATTR                4 (O_CREAT)
+               UNARY_INVERT
+               BINARY_OP                1 (&)
+               STORE_FAST               1 (flags2)
+
+ 640           LOAD_GLOBAL              0 (_os)
+               LOAD_ATTR                6 (open)
+               PUSH_NULL
+               LOAD_DEREF               2 (dir)
+               LOAD_FAST                1 (flags2)
+               LOAD_CONST               1 (384)
+               CALL                     3
+               STORE_DEREF              3 (fd)
+
+ 641           LOAD_DEREF               3 (fd)
+               RETURN_VALUE
+
+Disassembly of <code object opener at 0x000002AB55B2E430, file "tempfile.py", line 669>:
+  --           COPY_FREE_VARS           6
+
+ 669           RESUME                   0
+
+ 671           LOAD_GLOBAL              1 (_mkstemp_inner + NULL)
+               LOAD_DEREF               3 (dir)
+               LOAD_DEREF               7 (prefix)
+               LOAD_DEREF               8 (suffix)
+               LOAD_DEREF               5 (flags)
+               LOAD_DEREF               6 (output_type)
+               CALL                     5
+               UNPACK_SEQUENCE          2
+               STORE_DEREF              4 (fd)
+               STORE_FAST               1 (name)
+
+ 672           NOP
+
+ 673   L1:     LOAD_GLOBAL              2 (_os)
+               LOAD_ATTR                4 (unlink)
+               PUSH_NULL
+               LOAD_FAST                1 (name)
+               CALL                     1
+               POP_TOP
+
+ 677   L2:     LOAD_DEREF               4 (fd)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 674           LOAD_GLOBAL              6 (BaseException)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       28 (to L6)
+               STORE_FAST               2 (e)
+
+ 675   L4:     LOAD_GLOBAL              2 (_os)
+               LOAD_ATTR                8 (close)
+               PUSH_NULL
+               LOAD_DEREF               4 (fd)
+               CALL                     1
+               POP_TOP
+
+ 676           RAISE_VARARGS            0
+
+  --   L5:     LOAD_CONST               0 (None)
+               STORE_FAST               2 (e)
+               DELETE_FAST              2 (e)
+               RERAISE                  1
+
+ 674   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti
+
+Disassembly of <code object SpooledTemporaryFile at 0x000002AB55CD94E0, file "tempfile.py", line 686>:
+686           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('SpooledTemporaryFile')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (686)
+              STORE_NAME               3 (__firstlineno__)
+
+687           LOAD_CONST               2 ('Temporary file wrapper, specialized to switch from BytesIO\nor StringIO to a real file when it exceeds a certain size or\nwhen a fileno is needed.\n')
+              STORE_NAME               4 (__doc__)
+
+691           LOAD_CONST               3 (False)
+              STORE_NAME               5 (_rolled)
+
+693           NOP
+
+694           NOP
+
+695           NOP
+
+693           LOAD_CONST              39 ((0, 'w+b', -1, None, None, None, None, None))
+
+695           LOAD_CONST               4 (None)
+
+693           LOAD_CONST               5 (('errors',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST               6 (<code object __init__ at 0x000002AB55AB15F0, file "tempfile.py", line 693>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (__init__)
+
+710           LOAD_NAME                7 (classmethod)
+              PUSH_NULL
+              LOAD_NAME                8 (_types)
+              LOAD_ATTR               18 (GenericAlias)
+              CALL                     1
+              STORE_NAME              10 (__class_getitem__)
+
+712           LOAD_CONST               7 (<code object _check at 0x000002AB55B3A590, file "tempfile.py", line 712>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (_check)
+
+718           LOAD_CONST               8 (<code object rollover at 0x000002AB5597BA50, file "tempfile.py", line 718>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (rollover)
+
+739           LOAD_CONST               9 (<code object __enter__ at 0x000002AB56016430, file "tempfile.py", line 739>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (__enter__)
+
+744           LOAD_CONST              10 (<code object __exit__ at 0x000002AB55FD2530, file "tempfile.py", line 744>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (__exit__)
+
+748           LOAD_CONST              11 (<code object __iter__ at 0x000002AB55FD2630, file "tempfile.py", line 748>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (__iter__)
+
+751           LOAD_CONST              12 (<code object __del__ at 0x000002AB55B3A700, file "tempfile.py", line 751>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (__del__)
+
+761           LOAD_CONST              13 (<code object close at 0x000002AB55FD2730, file "tempfile.py", line 761>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (close)
+
+764           LOAD_NAME               18 (property)
+
+765           LOAD_CONST              14 (<code object closed at 0x000002AB55FD2830, file "tempfile.py", line 764>)
+              MAKE_FUNCTION
+
+764           CALL                     0
+
+765           STORE_NAME              19 (closed)
+
+768           LOAD_NAME               18 (property)
+
+769           LOAD_CONST              15 (<code object encoding at 0x000002AB55FD2930, file "tempfile.py", line 768>)
+              MAKE_FUNCTION
+
+768           CALL                     0
+
+769           STORE_NAME              20 (encoding)
+
+772           LOAD_NAME               18 (property)
+
+773           LOAD_CONST              16 (<code object errors at 0x000002AB55FD2A30, file "tempfile.py", line 772>)
+              MAKE_FUNCTION
+
+772           CALL                     0
+
+773           STORE_NAME              21 (errors)
+
+776           LOAD_CONST              17 (<code object fileno at 0x000002AB56016550, file "tempfile.py", line 776>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (fileno)
+
+780           LOAD_CONST              18 (<code object flush at 0x000002AB55FD2B30, file "tempfile.py", line 780>)
+              MAKE_FUNCTION
+              STORE_NAME              23 (flush)
+
+783           LOAD_CONST              19 (<code object isatty at 0x000002AB55FD2C30, file "tempfile.py", line 783>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (isatty)
+
+786           LOAD_NAME               18 (property)
+
+787           LOAD_CONST              20 (<code object mode at 0x000002AB55FCE330, file "tempfile.py", line 786>)
+              MAKE_FUNCTION
+
+786           CALL                     0
+
+787           STORE_NAME              25 (mode)
+
+793           LOAD_NAME               18 (property)
+
+794           LOAD_CONST              21 (<code object name at 0x000002AB56016670, file "tempfile.py", line 793>)
+              MAKE_FUNCTION
+
+793           CALL                     0
+
+794           STORE_NAME              26 (name)
+
+800           LOAD_NAME               18 (property)
+
+801           LOAD_CONST              22 (<code object newlines at 0x000002AB55FD2D30, file "tempfile.py", line 800>)
+              MAKE_FUNCTION
+
+800           CALL                     0
+
+801           STORE_NAME              27 (newlines)
+
+804           LOAD_CONST              23 (<code object readable at 0x000002AB55FD2E30, file "tempfile.py", line 804>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (readable)
+
+807           LOAD_CONST              24 (<code object read at 0x000002AB55FD2F30, file "tempfile.py", line 807>)
+              MAKE_FUNCTION
+              STORE_NAME              29 (read)
+
+810           LOAD_CONST              25 (<code object read1 at 0x000002AB55FD3030, file "tempfile.py", line 810>)
+              MAKE_FUNCTION
+              STORE_NAME              30 (read1)
+
+813           LOAD_CONST              26 (<code object readinto at 0x000002AB55FD3130, file "tempfile.py", line 813>)
+              MAKE_FUNCTION
+              STORE_NAME              31 (readinto)
+
+816           LOAD_CONST              27 (<code object readinto1 at 0x000002AB55FD3230, file "tempfile.py", line 816>)
+              MAKE_FUNCTION
+              STORE_NAME              32 (readinto1)
+
+819           LOAD_CONST              28 (<code object readline at 0x000002AB55FD3330, file "tempfile.py", line 819>)
+              MAKE_FUNCTION
+              STORE_NAME              33 (readline)
+
+822           LOAD_CONST              29 (<code object readlines at 0x000002AB55FD3430, file "tempfile.py", line 822>)
+              MAKE_FUNCTION
+              STORE_NAME              34 (readlines)
+
+825           LOAD_CONST              30 (<code object seekable at 0x000002AB55FD3530, file "tempfile.py", line 825>)
+              MAKE_FUNCTION
+              STORE_NAME              35 (seekable)
+
+828           LOAD_CONST              31 (<code object seek at 0x000002AB55FD3630, file "tempfile.py", line 828>)
+              MAKE_FUNCTION
+              STORE_NAME              36 (seek)
+
+831           LOAD_CONST              32 (<code object tell at 0x000002AB55FD3730, file "tempfile.py", line 831>)
+              MAKE_FUNCTION
+              STORE_NAME              37 (tell)
+
+834           LOAD_CONST              40 ((None,))
+              LOAD_CONST              33 (<code object truncate at 0x000002AB55B2EEB0, file "tempfile.py", line 834>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              38 (truncate)
+
+842           LOAD_CONST              34 (<code object writable at 0x000002AB55FD3830, file "tempfile.py", line 842>)
+              MAKE_FUNCTION
+              STORE_NAME              39 (writable)
+
+845           LOAD_CONST              35 (<code object write at 0x000002AB55FC6040, file "tempfile.py", line 845>)
+              MAKE_FUNCTION
+              STORE_NAME              40 (write)
+
+851           LOAD_CONST              36 (<code object writelines at 0x000002AB56034030, file "tempfile.py", line 851>)
+              MAKE_FUNCTION
+              STORE_NAME              41 (writelines)
+
+861           LOAD_CONST              37 (<code object detach at 0x000002AB55FD3930, file "tempfile.py", line 861>)
+              MAKE_FUNCTION
+              STORE_NAME              42 (detach)
+              LOAD_CONST              38 (('_TemporaryFileArgs', '_file', '_max_size', '_rolled'))
+              STORE_NAME              43 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x000002AB55AB15F0, file "tempfile.py", line 693>:
+693           RESUME                   0
+
+696           LOAD_CONST               1 ('b')
+              LOAD_FAST                2 (mode)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       27 (to L1)
+
+697           LOAD_GLOBAL              0 (_io)
+              LOAD_ATTR                2 (BytesIO)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (_file)
+              JUMP_FORWARD            68 (to L2)
+
+699   L1:     LOAD_GLOBAL              0 (_io)
+              LOAD_ATTR                6 (text_encoding)
+              PUSH_NULL
+              LOAD_FAST                4 (encoding)
+              CALL                     1
+              STORE_FAST               4 (encoding)
+
+700           LOAD_GLOBAL              0 (_io)
+              LOAD_ATTR                8 (TextIOWrapper)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (_io)
+              LOAD_ATTR                2 (BytesIO)
+              PUSH_NULL
+              CALL                     0
+
+701           LOAD_FAST_LOAD_FAST     73 (encoding, errors)
+
+702           LOAD_FAST                5 (newline)
+
+700           LOAD_CONST               2 (('encoding', 'errors', 'newline'))
+              CALL_KW                  4
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (_file)
+
+703   L2:     LOAD_FAST_LOAD_FAST     16 (max_size, self)
+              STORE_ATTR               5 (_max_size)
+
+704           LOAD_CONST               3 (False)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (_rolled)
+
+705           LOAD_FAST_LOAD_FAST     35 (mode, buffering)
+
+706           LOAD_FAST_LOAD_FAST    103 (suffix, prefix)
+
+707           LOAD_FAST_LOAD_FAST     69 (encoding, newline)
+
+708           LOAD_FAST_LOAD_FAST    137 (dir, errors)
+
+705           LOAD_CONST               4 (('mode', 'buffering', 'suffix', 'prefix', 'encoding', 'newline', 'dir', 'errors'))
+              BUILD_CONST_KEY_MAP      8
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (_TemporaryFileArgs)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _check at 0x000002AB55B3A590, file "tempfile.py", line 712>:
+712           RESUME                   0
+
+713           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_rolled)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        1 (to L1)
+              RETURN_CONST             0 (None)
+
+714   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_max_size)
+              STORE_FAST               2 (max_size)
+
+715           LOAD_FAST                2 (max_size)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       38 (to L3)
+              LOAD_FAST                1 (file)
+              LOAD_ATTR                5 (tell + NULL|self)
+              CALL                     0
+              LOAD_FAST                2 (max_size)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       17 (to L2)
+
+716           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (rollover + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+715   L2:     RETURN_CONST             0 (None)
+      L3:     RETURN_CONST             0 (None)
+
+Disassembly of <code object rollover at 0x000002AB5597BA50, file "tempfile.py", line 718>:
+718           RESUME                   0
+
+719           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_rolled)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        1 (to L1)
+              RETURN_CONST             0 (None)
+
+720   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_file)
+              STORE_FAST               1 (file)
+
+721           LOAD_GLOBAL              5 (TemporaryFile + NULL)
+              LOAD_CONST               4 (())
+              BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_TemporaryFileArgs)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              COPY                     1
+              STORE_FAST_LOAD_FAST    32 (newfile, self)
+              STORE_ATTR               1 (_file)
+
+722           LOAD_FAST                0 (self)
+              DELETE_ATTR              3 (_TemporaryFileArgs)
+
+724           LOAD_FAST                1 (file)
+              LOAD_ATTR                9 (tell + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (pos)
+
+725           LOAD_GLOBAL             11 (hasattr + NULL)
+              LOAD_FAST                2 (newfile)
+              LOAD_CONST               1 ('buffer')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       56 (to L2)
+
+726           LOAD_FAST                2 (newfile)
+              LOAD_ATTR               12 (buffer)
+              LOAD_ATTR               15 (write + NULL|self)
+              LOAD_FAST                1 (file)
+              LOAD_ATTR               17 (detach + NULL|self)
+              CALL                     0
+              LOAD_ATTR               19 (getvalue + NULL|self)
+              CALL                     0
+              CALL                     1
+              POP_TOP
+              JUMP_FORWARD            31 (to L3)
+
+728   L2:     LOAD_FAST                2 (newfile)
+              LOAD_ATTR               15 (write + NULL|self)
+              LOAD_FAST                1 (file)
+              LOAD_ATTR               19 (getvalue + NULL|self)
+              CALL                     0
+              CALL                     1
+              POP_TOP
+
+729   L3:     LOAD_FAST                2 (newfile)
+              LOAD_ATTR               21 (seek + NULL|self)
+              LOAD_FAST                3 (pos)
+              LOAD_CONST               2 (0)
+              CALL                     2
+              POP_TOP
+
+731           LOAD_CONST               3 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (_rolled)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __enter__ at 0x000002AB56016430, file "tempfile.py", line 739>:
+739           RESUME                   0
+
+740           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                2 (closed)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+741           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               1 ('Cannot enter context with closed file')
+              CALL                     1
+              RAISE_VARARGS            1
+
+742   L1:     LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x000002AB55FD2530, file "tempfile.py", line 744>:
+744           RESUME                   0
+
+745           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __iter__ at 0x000002AB55FD2630, file "tempfile.py", line 748>:
+748           RESUME                   0
+
+749           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (__iter__ + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object __del__ at 0x000002AB55B3A700, file "tempfile.py", line 751>:
+751           RESUME                   0
+
+752           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (closed)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        59 (to L1)
+
+753           LOAD_GLOBAL              2 (_warnings)
+              LOAD_ATTR                4 (warn)
+              PUSH_NULL
+
+754           LOAD_CONST               1 ('Unclosed file {!r}')
+              LOAD_ATTR                7 (format + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+
+755           LOAD_GLOBAL              8 (ResourceWarning)
+
+756           LOAD_CONST               2 (2)
+
+757           LOAD_FAST                0 (self)
+
+753           LOAD_CONST               3 (('stacklevel', 'source'))
+              CALL_KW                  4
+              POP_TOP
+
+759           LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+752   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object close at 0x000002AB55FD2730, file "tempfile.py", line 761>:
+761           RESUME                   0
+
+762           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object closed at 0x000002AB55FD2830, file "tempfile.py", line 764>:
+764           RESUME                   0
+
+766           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                2 (closed)
+              RETURN_VALUE
+
+Disassembly of <code object encoding at 0x000002AB55FD2930, file "tempfile.py", line 768>:
+768           RESUME                   0
+
+770           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                2 (encoding)
+              RETURN_VALUE
+
+Disassembly of <code object errors at 0x000002AB55FD2A30, file "tempfile.py", line 772>:
+772           RESUME                   0
+
+774           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                2 (errors)
+              RETURN_VALUE
+
+Disassembly of <code object fileno at 0x000002AB56016550, file "tempfile.py", line 776>:
+776           RESUME                   0
+
+777           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (rollover + NULL|self)
+              CALL                     0
+              POP_TOP
+
+778           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_file)
+              LOAD_ATTR                5 (fileno + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object flush at 0x000002AB55FD2B30, file "tempfile.py", line 780>:
+780           RESUME                   0
+
+781           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (flush + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object isatty at 0x000002AB55FD2C30, file "tempfile.py", line 783>:
+783           RESUME                   0
+
+784           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (isatty + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object mode at 0x000002AB55FCE330, file "tempfile.py", line 786>:
+ 786           RESUME                   0
+
+ 788           NOP
+
+ 789   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_file)
+               LOAD_ATTR                2 (mode)
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 790           LOAD_GLOBAL              4 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       18 (to L5)
+               POP_TOP
+
+ 791           LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (_TemporaryFileArgs)
+               LOAD_CONST               1 ('mode')
+               BINARY_SUBSCR
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+ 790   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object name at 0x000002AB56016670, file "tempfile.py", line 793>:
+ 793           RESUME                   0
+
+ 795           NOP
+
+ 796   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_file)
+               LOAD_ATTR                2 (name)
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 797           LOAD_GLOBAL              4 (AttributeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+ 798   L4:     POP_EXCEPT
+               RETURN_CONST             0 (None)
+
+ 797   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object newlines at 0x000002AB55FD2D30, file "tempfile.py", line 800>:
+800           RESUME                   0
+
+802           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                2 (newlines)
+              RETURN_VALUE
+
+Disassembly of <code object readable at 0x000002AB55FD2E30, file "tempfile.py", line 804>:
+804           RESUME                   0
+
+805           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (readable + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object read at 0x000002AB55FD2F30, file "tempfile.py", line 807>:
+807           RESUME                   0
+
+808           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                2 (read)
+              PUSH_NULL
+              LOAD_FAST                1 (args)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object read1 at 0x000002AB55FD3030, file "tempfile.py", line 810>:
+810           RESUME                   0
+
+811           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                2 (read1)
+              PUSH_NULL
+              LOAD_FAST                1 (args)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object readinto at 0x000002AB55FD3130, file "tempfile.py", line 813>:
+813           RESUME                   0
+
+814           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (readinto + NULL|self)
+              LOAD_FAST                1 (b)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object readinto1 at 0x000002AB55FD3230, file "tempfile.py", line 816>:
+816           RESUME                   0
+
+817           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (readinto1 + NULL|self)
+              LOAD_FAST                1 (b)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object readline at 0x000002AB55FD3330, file "tempfile.py", line 819>:
+819           RESUME                   0
+
+820           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                2 (readline)
+              PUSH_NULL
+              LOAD_FAST                1 (args)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object readlines at 0x000002AB55FD3430, file "tempfile.py", line 822>:
+822           RESUME                   0
+
+823           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                2 (readlines)
+              PUSH_NULL
+              LOAD_FAST                1 (args)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object seekable at 0x000002AB55FD3530, file "tempfile.py", line 825>:
+825           RESUME                   0
+
+826           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (seekable + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object seek at 0x000002AB55FD3630, file "tempfile.py", line 828>:
+828           RESUME                   0
+
+829           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                2 (seek)
+              PUSH_NULL
+              LOAD_FAST                1 (args)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object tell at 0x000002AB55FD3730, file "tempfile.py", line 831>:
+831           RESUME                   0
+
+832           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (tell + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object truncate at 0x000002AB55B2EEB0, file "tempfile.py", line 834>:
+834           RESUME                   0
+
+835           LOAD_FAST                1 (size)
+              POP_JUMP_IF_NOT_NONE    26 (to L1)
+
+836           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (truncate + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+838   L1:     LOAD_FAST_LOAD_FAST     16 (size, self)
+              LOAD_ATTR                4 (_max_size)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       16 (to L2)
+
+839           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (rollover + NULL|self)
+              CALL                     0
+              POP_TOP
+
+840   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (truncate + NULL|self)
+              LOAD_FAST                1 (size)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object writable at 0x000002AB55FD3830, file "tempfile.py", line 842>:
+842           RESUME                   0
+
+843           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (writable + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object write at 0x000002AB55FC6040, file "tempfile.py", line 845>:
+845           RESUME                   0
+
+846           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              STORE_FAST               2 (file)
+
+847           LOAD_FAST                2 (file)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_FAST                1 (s)
+              CALL                     1
+              STORE_FAST               3 (rv)
+
+848           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (_check + NULL|self)
+              LOAD_FAST                2 (file)
+              CALL                     1
+              POP_TOP
+
+849           LOAD_FAST                3 (rv)
+              RETURN_VALUE
+
+Disassembly of <code object writelines at 0x000002AB56034030, file "tempfile.py", line 851>:
+851           RESUME                   0
+
+852           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_max_size)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE        17 (to L1)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_rolled)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L2)
+
+853   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_file)
+              LOAD_ATTR                7 (writelines + NULL|self)
+              LOAD_FAST                1 (iterable)
+              CALL                     1
+              RETURN_VALUE
+
+855   L2:     LOAD_GLOBAL              9 (iter + NULL)
+              LOAD_FAST                1 (iterable)
+              CALL                     1
+              STORE_FAST               2 (it)
+
+856           LOAD_FAST                2 (it)
+              GET_ITER
+      L3:     FOR_ITER                66 (to L5)
+              STORE_FAST               3 (line)
+
+857           LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (write + NULL|self)
+              LOAD_FAST                3 (line)
+              CALL                     1
+              POP_TOP
+
+858           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_rolled)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L4)
+              JUMP_BACKWARD           39 (to L3)
+
+859   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_file)
+              LOAD_ATTR                7 (writelines + NULL|self)
+              LOAD_FAST                2 (it)
+              CALL                     1
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+856   L5:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object detach at 0x000002AB55FD3930, file "tempfile.py", line 861>:
+861           RESUME                   0
+
+862           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_file)
+              LOAD_ATTR                3 (detach + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object TemporaryDirectory at 0x000002AB55B07CB0, file "tempfile.py", line 865>:
+865           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('TemporaryDirectory')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (865)
+              STORE_NAME               3 (__firstlineno__)
+
+866           LOAD_CONST               2 ('Create and return a temporary directory.  This has the same\nbehavior as mkdtemp but can be used as a context manager.  For\nexample:\n\n    with TemporaryDirectory() as tmpdir:\n        ...\n\nUpon exiting the context, the directory and everything contained\nin it are removed (unless delete=False is passed or an exception\nis raised during cleanup and ignore_cleanup_errors is not True).\n\nOptional Arguments:\n    suffix - A str suffix for the directory name.  (see mkdtemp)\n    prefix - A str prefix for the directory name.  (see mkdtemp)\n    dir - A directory to create this temp dir in.  (see mkdtemp)\n    ignore_cleanup_errors - False; ignore exceptions during cleanup?\n    delete - True; whether the directory is automatically deleted.\n')
+              STORE_NAME               4 (__doc__)
+
+885           NOP
+
+886           NOP
+
+885           LOAD_CONST              14 ((None, None, None, False))
+
+886           LOAD_CONST               4 (True)
+
+885           LOAD_CONST               5 (('delete',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST               6 (<code object __init__ at 0x000002AB55A932D0, file "tempfile.py", line 885>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+895           LOAD_NAME                6 (classmethod)
+
+896           LOAD_CONST              15 ((False, False))
+              LOAD_CONST               7 (<code object _rmtree at 0x000002AB55B6FCC0, file "tempfile.py", line 895>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+895           CALL                     0
+
+896           STORE_NAME               7 (_rmtree)
+
+937           LOAD_NAME                6 (classmethod)
+
+938           LOAD_CONST              16 ((False, True))
+              LOAD_CONST               8 (<code object _cleanup at 0x000002AB55FC62A0, file "tempfile.py", line 937>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+937           CALL                     0
+
+938           STORE_NAME               8 (_cleanup)
+
+943           LOAD_CONST               9 (<code object __repr__ at 0x000002AB55FC63D0, file "tempfile.py", line 943>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (__repr__)
+
+946           LOAD_CONST              10 (<code object __enter__ at 0x000002AB55B8BD20, file "tempfile.py", line 946>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (__enter__)
+
+949           LOAD_CONST              11 (<code object __exit__ at 0x000002AB55B6FDD0, file "tempfile.py", line 949>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (__exit__)
+
+953           LOAD_CONST              12 (<code object cleanup at 0x000002AB55A937E0, file "tempfile.py", line 953>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (cleanup)
+
+957           LOAD_NAME                6 (classmethod)
+              PUSH_NULL
+              LOAD_NAME               13 (_types)
+              LOAD_ATTR               28 (GenericAlias)
+              CALL                     1
+              STORE_NAME              15 (__class_getitem__)
+              LOAD_CONST              13 (('_delete', '_finalizer', '_ignore_cleanup_errors', 'name'))
+              STORE_NAME              16 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x000002AB55A932D0, file "tempfile.py", line 885>:
+885           RESUME                   0
+
+887           LOAD_GLOBAL              1 (mkdtemp + NULL)
+              LOAD_FAST_LOAD_FAST     18 (suffix, prefix)
+              LOAD_FAST                3 (dir)
+              CALL                     3
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (name)
+
+888           LOAD_FAST_LOAD_FAST     64 (ignore_cleanup_errors, self)
+              STORE_ATTR               2 (_ignore_cleanup_errors)
+
+889           LOAD_FAST_LOAD_FAST     80 (delete, self)
+              STORE_ATTR               3 (_delete)
+
+890           LOAD_GLOBAL              8 (_weakref)
+              LOAD_ATTR               10 (finalize)
+              PUSH_NULL
+
+891           LOAD_FAST_LOAD_FAST      0 (self, self)
+              LOAD_ATTR               12 (_cleanup)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (name)
+
+892           LOAD_CONST               1 ('Implicitly cleaning up {!r}')
+              LOAD_ATTR               15 (format + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+
+893           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_ignore_cleanup_errors)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_delete)
+
+890           LOAD_CONST               2 (('warn_message', 'ignore_errors', 'delete'))
+              CALL_KW                  6
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (_finalizer)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _rmtree at 0x000002AB55B6FCC0, file "tempfile.py", line 895>:
+  --           MAKE_CELL                0 (cls)
+               MAKE_CELL                1 (name)
+               MAKE_CELL                2 (ignore_errors)
+               MAKE_CELL                3 (repeated)
+
+ 895           RESUME                   0
+
+ 897           LOAD_FAST                0 (cls)
+               LOAD_FAST                2 (ignore_errors)
+               LOAD_FAST                1 (name)
+               LOAD_FAST                3 (repeated)
+               BUILD_TUPLE              4
+               LOAD_CONST               1 (<code object onexc at 0x000002AB5594ACC0, file "tempfile.py", line 897>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               4 (onexc)
+
+ 935           LOAD_GLOBAL              0 (_shutil)
+               LOAD_ATTR                2 (rmtree)
+               PUSH_NULL
+               LOAD_DEREF               1 (name)
+               LOAD_FAST                4 (onexc)
+               LOAD_CONST               2 (('onexc',))
+               CALL_KW                  2
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object onexc at 0x000002AB5594ACC0, file "tempfile.py", line 897>:
+  --            COPY_FREE_VARS           4
+
+ 897            RESUME                   0
+
+ 898            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                2 (exc)
+                LOAD_GLOBAL              2 (PermissionError)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE      104 (to L8)
+
+ 899            LOAD_DEREF               6 (repeated)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       15 (to L2)
+                LOAD_FAST                1 (path)
+                LOAD_DEREF               5 (name)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        9 (to L2)
+
+ 900            LOAD_DEREF               4 (ignore_errors)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        1 (to L1)
+
+ 901            RETURN_CONST             0 (None)
+
+ 902    L1:     RAISE_VARARGS            0
+
+ 904    L2:     NOP
+
+ 905    L3:     LOAD_FAST                1 (path)
+                LOAD_DEREF               5 (name)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       40 (to L4)
+
+ 906            LOAD_GLOBAL              5 (_resetperms + NULL)
+                LOAD_GLOBAL              6 (_os)
+                LOAD_ATTR                8 (path)
+                LOAD_ATTR               11 (dirname + NULL|self)
+                LOAD_FAST                1 (path)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 907    L4:     LOAD_GLOBAL              5 (_resetperms + NULL)
+                LOAD_FAST                1 (path)
+                CALL                     1
+                POP_TOP
+
+ 909    L5:     NOP
+
+ 910    L6:     LOAD_GLOBAL              6 (_os)
+                LOAD_ATTR               12 (unlink)
+                PUSH_NULL
+                LOAD_FAST                1 (path)
+                CALL                     1
+                POP_TOP
+        L7:     RETURN_CONST             0 (None)
+
+ 929    L8:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                2 (exc)
+                LOAD_GLOBAL             22 (FileNotFoundError)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        1 (to L9)
+
+ 930            RETURN_CONST             0 (None)
+
+ 932    L9:     LOAD_DEREF               4 (ignore_errors)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L10)
+
+ 933            RAISE_VARARGS            0
+
+ 932   L10:     RETURN_CONST             0 (None)
+
+  --   L11:     PUSH_EXC_INFO
+
+ 911            LOAD_GLOBAL             14 (IsADirectoryError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       19 (to L14)
+                POP_TOP
+
+ 912            LOAD_DEREF               3 (cls)
+                LOAD_ATTR               17 (_rmtree + NULL|self)
+                LOAD_FAST                1 (path)
+                LOAD_DEREF               4 (ignore_errors)
+                LOAD_CONST               1 (('ignore_errors',))
+                CALL_KW                  2
+                POP_TOP
+       L12:     POP_EXCEPT
+       L13:     RETURN_CONST             0 (None)
+
+ 913   L14:     LOAD_GLOBAL              2 (PermissionError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      105 (to L22)
+                POP_TOP
+
+ 921            LOAD_GLOBAL              6 (_os)
+                LOAD_ATTR                8 (path)
+                LOAD_ATTR               19 (isdir + NULL|self)
+                LOAD_FAST                1 (path)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       36 (to L15)
+                LOAD_GLOBAL              6 (_os)
+                LOAD_ATTR                8 (path)
+                LOAD_ATTR               21 (isjunction + NULL|self)
+                LOAD_FAST                1 (path)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L19)
+
+ 922   L15:     LOAD_DEREF               4 (ignore_errors)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L18)
+
+ 923   L16:     POP_EXCEPT
+       L17:     RETURN_CONST             0 (None)
+
+ 924   L18:     RAISE_VARARGS            0
+
+ 925   L19:     LOAD_DEREF               3 (cls)
+                LOAD_ATTR               17 (_rmtree + NULL|self)
+                LOAD_FAST                1 (path)
+                LOAD_DEREF               4 (ignore_errors)
+
+ 926            LOAD_FAST                1 (path)
+                LOAD_DEREF               5 (name)
+                COMPARE_OP              72 (==)
+
+ 925            LOAD_CONST               2 (('ignore_errors', 'repeated'))
+                CALL_KW                  3
+                POP_TOP
+       L20:     POP_EXCEPT
+       L21:     RETURN_CONST             0 (None)
+
+ 913   L22:     RERAISE                  0
+
+  --   L23:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L24:     PUSH_EXC_INFO
+
+ 927            LOAD_GLOBAL             22 (FileNotFoundError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L26)
+                POP_TOP
+
+ 928   L25:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+
+ 927   L26:     RERAISE                  0
+
+  --   L27:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L5 -> L24 [0]
+  L6 to L7 -> L11 [0]
+  L11 to L12 -> L23 [1] lasti
+  L12 to L13 -> L24 [0]
+  L14 to L16 -> L23 [1] lasti
+  L16 to L17 -> L24 [0]
+  L18 to L20 -> L23 [1] lasti
+  L20 to L21 -> L24 [0]
+  L22 to L23 -> L23 [1] lasti
+  L23 to L24 -> L24 [0]
+  L24 to L25 -> L27 [1] lasti
+  L26 to L27 -> L27 [1] lasti
+
+Disassembly of <code object _cleanup at 0x000002AB55FC62A0, file "tempfile.py", line 937>:
+937           RESUME                   0
+
+939           LOAD_FAST                4 (delete)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       43 (to L1)
+
+940           LOAD_FAST                0 (cls)
+              LOAD_ATTR                1 (_rmtree + NULL|self)
+              LOAD_FAST_LOAD_FAST     19 (name, ignore_errors)
+              LOAD_CONST               1 (('ignore_errors',))
+              CALL_KW                  2
+              POP_TOP
+
+941           LOAD_GLOBAL              2 (_warnings)
+              LOAD_ATTR                4 (warn)
+              PUSH_NULL
+              LOAD_FAST                2 (warn_message)
+              LOAD_GLOBAL              6 (ResourceWarning)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+939   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object __repr__ at 0x000002AB55FC63D0, file "tempfile.py", line 943>:
+943           RESUME                   0
+
+944           LOAD_CONST               1 ('<{} {!r}>')
+              LOAD_ATTR                1 (format + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (__class__)
+              LOAD_ATTR                4 (__name__)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (name)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x000002AB55B8BD20, file "tempfile.py", line 946>:
+946           RESUME                   0
+
+947           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (name)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x000002AB55B6FDD0, file "tempfile.py", line 949>:
+949           RESUME                   0
+
+950           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_delete)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+951           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (cleanup + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+950   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object cleanup at 0x000002AB55A937E0, file "tempfile.py", line 953>:
+953           RESUME                   0
+
+954           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_finalizer)
+              LOAD_ATTR                3 (detach + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE        46 (to L1)
+              LOAD_GLOBAL              4 (_os)
+              LOAD_ATTR                6 (path)
+              LOAD_ATTR                9 (exists + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (name)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       37 (to L2)
+
+955   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (_rmtree + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (name)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (_ignore_cleanup_errors)
+              LOAD_CONST               1 (('ignore_errors',))
+              CALL_KW                  2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+954   L2:     RETURN_CONST             0 (None)

@@ -1,0 +1,2089 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('A parser for HTML and XHTML.')
+              STORE_NAME               0 (__doc__)
+
+ 11           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (re)
+              STORE_NAME               1 (re)
+
+ 12           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (_markupbase)
+              STORE_NAME               2 (_markupbase)
+
+ 14           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('unescape',))
+              IMPORT_NAME              3 (html)
+              IMPORT_FROM              4 (unescape)
+              STORE_NAME               4 (unescape)
+              POP_TOP
+
+ 15           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('html5',))
+              IMPORT_NAME              5 (html.entities)
+              IMPORT_FROM              6 (html5)
+              STORE_NAME               7 (html5_entities)
+              POP_TOP
+
+ 18           LOAD_CONST               5 ('HTMLParser')
+              BUILD_LIST               1
+              STORE_NAME               8 (__all__)
+
+ 22           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST               6 ('[&<]')
+              CALL                     1
+              STORE_NAME              10 (interesting_normal)
+
+ 23           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST               7 ('&[a-zA-Z#]')
+              CALL                     1
+              STORE_NAME              11 (incomplete)
+
+ 25           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST               8 ('&([a-zA-Z][-.a-zA-Z0-9]*)[^a-zA-Z0-9]')
+              CALL                     1
+              STORE_NAME              12 (entityref)
+
+ 26           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST               9 ('&#(?:[0-9]+|[xX][0-9a-fA-F]+)[^0-9a-fA-F]')
+              CALL                     1
+              STORE_NAME              13 (charref)
+
+ 27           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              10 ('&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*)[;=]?')
+              CALL                     1
+              STORE_NAME              14 (attr_charref)
+
+ 29           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              11 ('<[a-zA-Z]')
+              CALL                     1
+              STORE_NAME              15 (starttagopen)
+
+ 30           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              12 ('</[a-zA-Z]')
+              CALL                     1
+              STORE_NAME              16 (endtagopen)
+
+ 31           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              13 ('>')
+              CALL                     1
+              STORE_NAME              17 (piclose)
+
+ 32           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              14 ('--!?>')
+              CALL                     1
+              STORE_NAME              18 (commentclose)
+
+ 33           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              15 ('-?>')
+              CALL                     1
+              STORE_NAME              19 (commentabruptclose)
+
+ 43           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              16 ('([a-zA-Z][^\\t\\n\\r\\f />]*)(?:[\\t\\n\\r\\f ]|/(?!>))*')
+              CALL                     1
+              STORE_NAME              20 (tagfind_tolerant)
+
+ 44           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              17 ('\n  (\n    (?<=[\'"\\t\\n\\r\\f /])[^\\t\\n\\r\\f />][^\\t\\n\\r\\f /=>]*  # attribute name\n   )\n  ([\\t\\n\\r\\f ]*=[\\t\\n\\r\\f ]*        # value indicator\n    (\'[^\']*\'                        # LITA-enclosed value\n    |"[^"]*"                        # LIT-enclosed value\n    |(?![\'"])[^>\\t\\n\\r\\f ]*         # bare value\n    )\n   )?\n  (?:[\\t\\n\\r\\f ]|/(?!>))*           # possibly followed by a space\n')
+
+ 55           LOAD_NAME                1 (re)
+              LOAD_ATTR               42 (VERBOSE)
+
+ 44           CALL                     2
+              STORE_NAME              22 (attrfind_tolerant)
+
+ 56           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              18 ('\n  [a-zA-Z][^\\t\\n\\r\\f />]*           # tag name\n  [\\t\\n\\r\\f /]*                     # optional whitespace before attribute name\n  (?:(?<=[\'"\\t\\n\\r\\f /])[^\\t\\n\\r\\f />][^\\t\\n\\r\\f /=>]*  # attribute name\n    (?:[\\t\\n\\r\\f ]*=[\\t\\n\\r\\f ]*    # value indicator\n      (?:\'[^\']*\'                    # LITA-enclosed value\n        |"[^"]*"                    # LIT-enclosed value\n        |(?![\'"])[^>\\t\\n\\r\\f ]*     # bare value\n       )\n     )?\n    [\\t\\n\\r\\f /]*                   # possibly followed by a space\n   )*\n   >?\n')
+
+ 69           LOAD_NAME                1 (re)
+              LOAD_ATTR               42 (VERBOSE)
+
+ 56           CALL                     2
+              STORE_NAME              23 (locatetagend)
+
+ 72           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              19 ('\n  <[a-zA-Z][^\\t\\n\\r\\f />\\x00]*       # tag name\n  (?:[\\s/]*                          # optional whitespace before attribute name\n    (?:(?<=[\'"\\s/])[^\\s/>][^\\s/=>]*  # attribute name\n      (?:\\s*=+\\s*                    # value indicator\n        (?:\'[^\']*\'                   # LITA-enclosed value\n          |"[^"]*"                   # LIT-enclosed value\n          |(?![\'"])[^>\\s]*           # bare value\n         )\n        \\s*                          # possibly followed by a space\n       )?(?:\\s|/(?!>))*\n     )*\n   )?\n  \\s*                                # trailing whitespace\n')
+
+ 86           LOAD_NAME                1 (re)
+              LOAD_ATTR               42 (VERBOSE)
+
+ 72           CALL                     2
+              STORE_NAME              24 (locatestarttagend_tolerant)
+
+ 87           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              13 ('>')
+              CALL                     1
+              STORE_NAME              25 (endendtag)
+
+ 88           LOAD_NAME                1 (re)
+              LOAD_ATTR               18 (compile)
+              PUSH_NULL
+              LOAD_CONST              20 ('</\\s*([a-zA-Z][-.a-zA-Z0-9:_]*)\\s*>')
+              CALL                     1
+              STORE_NAME              26 (endtagfind)
+
+ 92           LOAD_CONST              21 (<code object _replace_attr_charref at 0x000001D438B2EF10, file "html/parser.py", line 92>)
+              MAKE_FUNCTION
+              STORE_NAME              27 (_replace_attr_charref)
+
+104           LOAD_CONST              22 (<code object _unescape_attrvalue at 0x000001D438C12630, file "html/parser.py", line 104>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (_unescape_attrvalue)
+
+108           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              23 (<code object HTMLParser at 0x000001D438BB0FF0, file "html/parser.py", line 108>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('HTMLParser')
+              LOAD_NAME                2 (_markupbase)
+              LOAD_ATTR               58 (ParserBase)
+              CALL                     3
+              STORE_NAME              30 (HTMLParser)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object _replace_attr_charref at 0x000001D438B2EF10, file "html/parser.py", line 92>:
+ 92           RESUME                   0
+
+ 93           LOAD_FAST                0 (match)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               1 (0)
+              CALL                     1
+              STORE_FAST               1 (ref)
+
+ 95           LOAD_FAST                1 (ref)
+              LOAD_ATTR                3 (startswith + NULL|self)
+              LOAD_CONST               2 ('&#')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+ 96           LOAD_GLOBAL              5 (unescape + NULL)
+              LOAD_FAST                1 (ref)
+              CALL                     1
+              RETURN_VALUE
+
+ 99   L1:     LOAD_FAST                1 (ref)
+              LOAD_ATTR                7 (endswith + NULL|self)
+              LOAD_CONST               3 ('=')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        24 (to L2)
+              LOAD_FAST                1 (ref)
+              LOAD_CONST               4 (1)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              LOAD_GLOBAL              8 (html5_entities)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+100           LOAD_GLOBAL              5 (unescape + NULL)
+              LOAD_FAST                1 (ref)
+              CALL                     1
+              RETURN_VALUE
+
+102   L2:     LOAD_FAST                1 (ref)
+              RETURN_VALUE
+
+Disassembly of <code object _unescape_attrvalue at 0x000001D438C12630, file "html/parser.py", line 104>:
+104           RESUME                   0
+
+105           LOAD_GLOBAL              0 (attr_charref)
+              LOAD_ATTR                3 (sub + NULL|self)
+              LOAD_GLOBAL              4 (_replace_attr_charref)
+              LOAD_FAST                0 (s)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object HTMLParser at 0x000001D438BB0FF0, file "html/parser.py", line 108>:
+  --           MAKE_CELL                0 (__class__)
+
+ 108           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('HTMLParser')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (108)
+               STORE_NAME               3 (__firstlineno__)
+
+ 109           LOAD_CONST               2 ('Find tags and other markup and call handler functions.\n\nUsage:\n    p = HTMLParser()\n    p.feed(data)\n    ...\n    p.close()\n\nStart tags are handled by calling self.handle_starttag() or\nself.handle_startendtag(); end tags by self.handle_endtag().  The\ndata between tags is passed from the parser to the derived class\nby calling self.handle_data() with the data as argument (the data\nmay be split up in arbitrary chunks).  If convert_charrefs is\nTrue the character references are converted automatically to the\ncorresponding Unicode character (and self.handle_data() is no\nlonger split in chunks), otherwise they are passed by calling\nself.handle_entityref() or self.handle_charref() with the string\ncontaining respectively the named or numeric reference as the\nargument.\n')
+               STORE_NAME               4 (__doc__)
+
+ 130           LOAD_CONST               3 (('script', 'style'))
+               STORE_NAME               5 (CDATA_CONTENT_ELEMENTS)
+
+ 131           LOAD_CONST               4 (('textarea', 'title'))
+               STORE_NAME               6 (RCDATA_CONTENT_ELEMENTS)
+
+ 133           LOAD_CONST               5 (True)
+               LOAD_CONST               6 (('convert_charrefs',))
+               BUILD_CONST_KEY_MAP      1
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               7 (<code object __init__ at 0x000001D438C86310, file "html/parser.py", line 133>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME               7 (__init__)
+
+ 143           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               8 (<code object reset at 0x000001D438BE74B0, file "html/parser.py", line 143>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               8 (reset)
+
+ 153           LOAD_CONST               9 (<code object feed at 0x000001D438C86430, file "html/parser.py", line 153>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (feed)
+
+ 162           LOAD_CONST              10 (<code object close at 0x000001D438C804E0, file "html/parser.py", line 162>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (close)
+
+ 166           LOAD_CONST              11 (None)
+               STORE_NAME              11 (_HTMLParser__starttag_text)
+
+ 168           LOAD_CONST              12 (<code object get_starttag_text at 0x000001D438C805D0, file "html/parser.py", line 168>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (get_starttag_text)
+
+ 172           LOAD_CONST              13 (False)
+               LOAD_CONST              14 (('escapable',))
+               BUILD_CONST_KEY_MAP      1
+               LOAD_CONST              15 (<code object set_cdata_mode at 0x000001D438A3E010, file "html/parser.py", line 172>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME              13 (set_cdata_mode)
+
+ 182           LOAD_CONST              16 (<code object clear_cdata_mode at 0x000001D438C10F30, file "html/parser.py", line 182>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (clear_cdata_mode)
+
+ 187           LOAD_CONST              37 ((True,))
+               LOAD_CONST              17 (<code object _set_support_cdata at 0x000001D438C3E170, file "html/parser.py", line 187>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              15 (_set_support_cdata)
+
+ 203           LOAD_CONST              18 (<code object goahead at 0x000001D438A3C850, file "html/parser.py", line 203>)
+               MAKE_FUNCTION
+               STORE_NAME              16 (goahead)
+
+ 343           LOAD_CONST              19 (<code object parse_html_declaration at 0x000001D438A37340, file "html/parser.py", line 343>)
+               MAKE_FUNCTION
+               STORE_NAME              17 (parse_html_declaration)
+
+ 368           LOAD_CONST              37 ((True,))
+               LOAD_CONST              20 (<code object parse_comment at 0x000001D4388FF0E0, file "html/parser.py", line 368>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              18 (parse_comment)
+
+ 383           LOAD_CONST              38 ((1,))
+               LOAD_CONST              21 (<code object parse_bogus_comment at 0x000001D438B8D7A0, file "html/parser.py", line 383>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              19 (parse_bogus_comment)
+
+ 395           LOAD_CONST              22 (<code object parse_pi at 0x000001D438BB0E30, file "html/parser.py", line 395>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (parse_pi)
+
+ 407           LOAD_CONST              23 (<code object parse_starttag at 0x000001D438900A50, file "html/parser.py", line 407>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (parse_starttag)
+
+ 455           LOAD_CONST              24 (<code object check_for_whole_start_tag at 0x000001D438C21790, file "html/parser.py", line 455>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (check_for_whole_start_tag)
+
+ 465           LOAD_CONST              25 (<code object parse_endtag at 0x000001D438A15D80, file "html/parser.py", line 465>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (parse_endtag)
+
+ 495           LOAD_CONST              26 (<code object handle_startendtag at 0x000001D438BD2010, file "html/parser.py", line 495>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (handle_startendtag)
+
+ 500           LOAD_CONST              27 (<code object handle_starttag at 0x000001D438C79960, file "html/parser.py", line 500>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (handle_starttag)
+
+ 504           LOAD_CONST              28 (<code object handle_endtag at 0x000001D438C79B00, file "html/parser.py", line 504>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (handle_endtag)
+
+ 508           LOAD_CONST              29 (<code object handle_charref at 0x000001D438C79BD0, file "html/parser.py", line 508>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (handle_charref)
+
+ 512           LOAD_CONST              30 (<code object handle_entityref at 0x000001D438C79CA0, file "html/parser.py", line 512>)
+               MAKE_FUNCTION
+               STORE_NAME              28 (handle_entityref)
+
+ 516           LOAD_CONST              31 (<code object handle_data at 0x000001D438C79D70, file "html/parser.py", line 516>)
+               MAKE_FUNCTION
+               STORE_NAME              29 (handle_data)
+
+ 520           LOAD_CONST              32 (<code object handle_comment at 0x000001D438C79E40, file "html/parser.py", line 520>)
+               MAKE_FUNCTION
+               STORE_NAME              30 (handle_comment)
+
+ 524           LOAD_CONST              33 (<code object handle_decl at 0x000001D438C79F10, file "html/parser.py", line 524>)
+               MAKE_FUNCTION
+               STORE_NAME              31 (handle_decl)
+
+ 528           LOAD_CONST              34 (<code object handle_pi at 0x000001D438C79FE0, file "html/parser.py", line 528>)
+               MAKE_FUNCTION
+               STORE_NAME              32 (handle_pi)
+
+ 531           LOAD_CONST              35 (<code object unknown_decl at 0x000001D438C7A0B0, file "html/parser.py", line 531>)
+               MAKE_FUNCTION
+               STORE_NAME              33 (unknown_decl)
+               LOAD_CONST              36 (('__starttag_text', '_escapable', '_support_cdata', 'cdata_elem', 'convert_charrefs', 'interesting', 'lasttag', 'rawdata'))
+               STORE_NAME              34 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              35 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001D438C86310, file "html/parser.py", line 133>:
+  --           COPY_FREE_VARS           1
+
+ 133           RESUME                   0
+
+ 139           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               2 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 140           LOAD_FAST_LOAD_FAST     16 (convert_charrefs, self)
+               STORE_ATTR               2 (convert_charrefs)
+
+ 141           LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (reset + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+Disassembly of <code object reset at 0x000001D438BE74B0, file "html/parser.py", line 143>:
+  --           COPY_FREE_VARS           1
+
+ 143           RESUME                   0
+
+ 145           LOAD_CONST               1 ('')
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (rawdata)
+
+ 146           LOAD_CONST               2 ('???')
+               LOAD_FAST                0 (self)
+               STORE_ATTR               1 (lasttag)
+
+ 147           LOAD_GLOBAL              4 (interesting_normal)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               3 (interesting)
+
+ 148           LOAD_CONST               3 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               4 (cdata_elem)
+
+ 149           LOAD_CONST               4 (True)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               5 (_support_cdata)
+
+ 150           LOAD_CONST               4 (True)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               6 (_escapable)
+
+ 151           LOAD_GLOBAL             14 (super)
+               LOAD_DEREF               1 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         33 (reset + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             3 (None)
+
+Disassembly of <code object feed at 0x000001D438C86430, file "html/parser.py", line 153>:
+153           RESUME                   0
+
+159           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              LOAD_FAST                1 (data)
+              BINARY_OP                0 (+)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (rawdata)
+
+160           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (goahead + NULL|self)
+              LOAD_CONST               1 (0)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object close at 0x000001D438C804E0, file "html/parser.py", line 162>:
+162           RESUME                   0
+
+164           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (goahead + NULL|self)
+              LOAD_CONST               1 (1)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object get_starttag_text at 0x000001D438C805D0, file "html/parser.py", line 168>:
+168           RESUME                   0
+
+170           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_HTMLParser__starttag_text)
+              RETURN_VALUE
+
+Disassembly of <code object set_cdata_mode at 0x000001D438A3E010, file "html/parser.py", line 172>:
+172           RESUME                   0
+
+173           LOAD_FAST                1 (elem)
+              LOAD_ATTR                1 (lower + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (cdata_elem)
+
+174           LOAD_FAST_LOAD_FAST     32 (escapable, self)
+              STORE_ATTR               2 (_escapable)
+
+175           LOAD_FAST                2 (escapable)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       90 (to L1)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (convert_charrefs)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        73 (to L1)
+
+176           LOAD_GLOBAL              8 (re)
+              LOAD_ATTR               10 (compile)
+              PUSH_NULL
+              LOAD_CONST               1 ('&|</%s(?=[\\t\\n\\r\\f />])')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (cdata_elem)
+              BINARY_OP                6 (%)
+
+177           LOAD_GLOBAL              8 (re)
+              LOAD_ATTR               12 (IGNORECASE)
+              LOAD_GLOBAL              8 (re)
+              LOAD_ATTR               14 (ASCII)
+              BINARY_OP                7 (|)
+
+176           CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (interesting)
+              RETURN_CONST             0 (None)
+
+179   L1:     LOAD_GLOBAL              8 (re)
+              LOAD_ATTR               10 (compile)
+              PUSH_NULL
+              LOAD_CONST               2 ('</%s(?=[\\t\\n\\r\\f />])')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (cdata_elem)
+              BINARY_OP                6 (%)
+
+180           LOAD_GLOBAL              8 (re)
+              LOAD_ATTR               12 (IGNORECASE)
+              LOAD_GLOBAL              8 (re)
+              LOAD_ATTR               14 (ASCII)
+              BINARY_OP                7 (|)
+
+179           CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (interesting)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object clear_cdata_mode at 0x000001D438C10F30, file "html/parser.py", line 182>:
+182           RESUME                   0
+
+183           LOAD_GLOBAL              0 (interesting_normal)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (interesting)
+
+184           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (cdata_elem)
+
+185           LOAD_CONST               1 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (_escapable)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _set_support_cdata at 0x000001D438C3E170, file "html/parser.py", line 187>:
+187           RESUME                   0
+
+198           LOAD_FAST_LOAD_FAST     16 (flag, self)
+              STORE_ATTR               0 (_support_cdata)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object goahead at 0x000001D438A3C850, file "html/parser.py", line 203>:
+ 203            RESUME                   0
+
+ 204            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (rawdata)
+                STORE_FAST               2 (rawdata)
+
+ 205            LOAD_CONST               1 (0)
+                STORE_FAST               3 (i)
+
+ 206            LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST                2 (rawdata)
+                CALL                     1
+                STORE_FAST               4 (n)
+
+ 207    L1:     LOAD_FAST_LOAD_FAST     52 (i, n)
+                COMPARE_OP              18 (bool(<))
+                EXTENDED_ARG             5
+                POP_JUMP_IF_FALSE     1486 (to L49)
+
+ 208    L2:     LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (convert_charrefs)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      124 (to L5)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (cdata_elem)
+                TO_BOOL
+                POP_JUMP_IF_TRUE       107 (to L5)
+
+ 209            LOAD_FAST                2 (rawdata)
+                LOAD_ATTR                9 (find + NULL|self)
+                LOAD_CONST               2 ('<')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                STORE_FAST               5 (j)
+
+ 210            LOAD_FAST                5 (j)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       82 (to L4)
+
+ 217            LOAD_FAST                2 (rawdata)
+                LOAD_ATTR               11 (rfind + NULL|self)
+                LOAD_CONST               3 ('&')
+                LOAD_GLOBAL             13 (max + NULL)
+                LOAD_FAST_LOAD_FAST     52 (i, n)
+                LOAD_CONST               4 (34)
+                BINARY_OP               10 (-)
+                CALL                     2
+                CALL                     2
+                STORE_FAST               6 (amppos)
+
+ 218            LOAD_FAST                6 (amppos)
+                LOAD_CONST               1 (0)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       44 (to L3)
+
+ 219            LOAD_GLOBAL             14 (re)
+                LOAD_ATTR               16 (compile)
+                PUSH_NULL
+                LOAD_CONST               5 ('[\\t\\n\\r\\f ;]')
+                CALL                     1
+                LOAD_ATTR               19 (search + NULL|self)
+                LOAD_FAST_LOAD_FAST     38 (rawdata, amppos)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L3)
+
+ 220            EXTENDED_ARG             5
+                JUMP_FORWARD          1348 (to L49)
+
+ 221    L3:     LOAD_FAST                4 (n)
+                STORE_FAST               5 (j)
+
+  --    L4:     JUMP_FORWARD            72 (to L8)
+
+ 223    L5:     LOAD_FAST                0 (self)
+                LOAD_ATTR               20 (interesting)
+                LOAD_ATTR               19 (search + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                CALL                     2
+                STORE_FAST               7 (match)
+
+ 224            LOAD_FAST                7 (match)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L6)
+
+ 225            LOAD_FAST                7 (match)
+                LOAD_ATTR               23 (start + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (j)
+                JUMP_FORWARD            21 (to L8)
+
+ 227    L6:     LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (cdata_elem)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L7)
+
+ 228            EXTENDED_ARG             4
+                JUMP_FORWARD          1275 (to L49)
+
+ 229    L7:     LOAD_FAST                4 (n)
+                STORE_FAST               5 (j)
+
+ 230    L8:     LOAD_FAST_LOAD_FAST     53 (i, j)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       82 (to L10)
+
+ 231            LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (convert_charrefs)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       46 (to L9)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (_escapable)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       29 (to L9)
+
+ 232            LOAD_FAST                0 (self)
+                LOAD_ATTR               27 (handle_data + NULL|self)
+                LOAD_GLOBAL             29 (unescape + NULL)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_FAST                5 (j)
+                BINARY_SLICE
+                CALL                     1
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            19 (to L10)
+
+ 234    L9:     LOAD_FAST                0 (self)
+                LOAD_ATTR               27 (handle_data + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_FAST                5 (j)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+
+ 235   L10:     LOAD_FAST                0 (self)
+                LOAD_ATTR               31 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     53 (i, j)
+                CALL                     2
+                STORE_FAST               3 (i)
+
+ 236            LOAD_FAST_LOAD_FAST     52 (i, n)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L11)
+                EXTENDED_ARG             4
+                JUMP_FORWARD          1162 (to L49)
+
+ 237   L11:     LOAD_FAST                2 (rawdata)
+                LOAD_ATTR               32 (startswith)
+                STORE_FAST               8 (startswith)
+
+ 238            LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST               2 ('<')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                EXTENDED_ARG             2
+                POP_JUMP_IF_FALSE      648 (to L36)
+
+ 239            LOAD_GLOBAL             34 (starttagopen)
+                LOAD_ATTR               37 (match + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L12)
+
+ 240            LOAD_FAST                0 (self)
+                LOAD_ATTR               39 (parse_starttag + NULL|self)
+                LOAD_FAST                3 (i)
+                CALL                     1
+                STORE_FAST               9 (k)
+                JUMP_FORWARD           169 (to L19)
+
+ 241   L12:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST               6 ('</')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L13)
+
+ 242            LOAD_FAST                0 (self)
+                LOAD_ATTR               41 (parse_endtag + NULL|self)
+                LOAD_FAST                3 (i)
+                CALL                     1
+                STORE_FAST               9 (k)
+                JUMP_FORWARD           137 (to L19)
+
+ 243   L13:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST               7 ('<!--')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L14)
+
+ 244            LOAD_FAST                0 (self)
+                LOAD_ATTR               43 (parse_comment + NULL|self)
+                LOAD_FAST                3 (i)
+                CALL                     1
+                STORE_FAST               9 (k)
+                JUMP_FORWARD           105 (to L19)
+
+ 245   L14:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST               8 ('<?')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L15)
+
+ 246            LOAD_FAST                0 (self)
+                LOAD_ATTR               45 (parse_pi + NULL|self)
+                LOAD_FAST                3 (i)
+                CALL                     1
+                STORE_FAST               9 (k)
+                JUMP_FORWARD            73 (to L19)
+
+ 247   L15:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST               9 ('<!')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L16)
+
+ 248            LOAD_FAST                0 (self)
+                LOAD_ATTR               47 (parse_html_declaration + NULL|self)
+                LOAD_FAST                3 (i)
+                CALL                     1
+                STORE_FAST               9 (k)
+                JUMP_FORWARD            41 (to L19)
+
+ 249   L16:     LOAD_FAST                3 (i)
+                LOAD_CONST              10 (1)
+                BINARY_OP                0 (+)
+                LOAD_FAST                4 (n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_TRUE         7 (to L17)
+                LOAD_FAST                1 (end)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       23 (to L18)
+
+ 250   L17:     LOAD_FAST                0 (self)
+                LOAD_ATTR               27 (handle_data + NULL|self)
+                LOAD_CONST               2 ('<')
+                CALL                     1
+                POP_TOP
+
+ 251            LOAD_FAST                3 (i)
+                LOAD_CONST              10 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               9 (k)
+                JUMP_FORWARD             2 (to L19)
+
+ 253   L18:     EXTENDED_ARG             3
+                JUMP_FORWARD           922 (to L49)
+
+ 254   L19:     LOAD_FAST                9 (k)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              18 (bool(<))
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      409 (to L35)
+
+ 255            LOAD_FAST                1 (end)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L20)
+
+ 256            EXTENDED_ARG             3
+                JUMP_FORWARD           906 (to L49)
+
+ 257   L20:     LOAD_GLOBAL             34 (starttagopen)
+                LOAD_ATTR               37 (match + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L21)
+
+ 258            EXTENDED_ARG             1
+                JUMP_FORWARD           370 (to L34)
+
+ 259   L21:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST               6 ('</')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       80 (to L24)
+
+ 260            LOAD_FAST                3 (i)
+                LOAD_CONST              11 (2)
+                BINARY_OP                0 (+)
+                LOAD_FAST                4 (n)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       19 (to L22)
+
+ 261            LOAD_FAST                0 (self)
+                LOAD_ATTR               27 (handle_data + NULL|self)
+                LOAD_CONST               6 ('</')
+                CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_FORWARD           328 (to L34)
+
+ 262   L22:     LOAD_GLOBAL             48 (endtagopen)
+                LOAD_ATTR               37 (match + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L23)
+
+ 263            EXTENDED_ARG             1
+                JUMP_FORWARD           300 (to L34)
+
+ 266   L23:     LOAD_FAST                0 (self)
+                LOAD_ATTR               51 (handle_comment + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_CONST              11 (2)
+                BINARY_OP                0 (+)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_FORWARD           276 (to L34)
+
+ 267   L24:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST               7 ('<!--')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       75 (to L29)
+
+ 268            LOAD_FAST                4 (n)
+                STORE_FAST               5 (j)
+
+ 269            LOAD_CONST              12 (('--!', '--', '-'))
+                GET_ITER
+       L25:     FOR_ITER                44 (to L27)
+                STORE_FAST              10 (suffix)
+
+ 270            LOAD_FAST                2 (rawdata)
+                LOAD_ATTR               53 (endswith + NULL|self)
+                LOAD_FAST_LOAD_FAST    163 (suffix, i)
+                LOAD_CONST              13 (4)
+                BINARY_OP                0 (+)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L26)
+                JUMP_BACKWARD           30 (to L25)
+
+ 271   L26:     LOAD_FAST                5 (j)
+                LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST               10 (suffix)
+                CALL                     1
+                BINARY_OP               23 (-=)
+                STORE_FAST               5 (j)
+
+ 272            POP_TOP
+                JUMP_FORWARD             2 (to L28)
+
+ 269   L27:     END_FOR
+                POP_TOP
+
+ 273   L28:     LOAD_FAST                0 (self)
+                LOAD_ATTR               51 (handle_comment + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_CONST              13 (4)
+                BINARY_OP                0 (+)
+                LOAD_FAST                5 (j)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD           187 (to L34)
+
+ 274   L29:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST              14 ('<![CDATA[')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       40 (to L30)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               54 (_support_cdata)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       23 (to L30)
+
+ 275            LOAD_FAST                0 (self)
+                LOAD_ATTR               57 (unknown_decl + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_CONST              15 (3)
+                BINARY_OP                0 (+)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD           133 (to L34)
+
+ 276   L30:     LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_FAST                3 (i)
+                LOAD_CONST              16 (9)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LOAD_ATTR               59 (lower + NULL|self)
+                CALL                     0
+                LOAD_CONST              17 ('<!doctype')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       23 (to L31)
+
+ 277            LOAD_FAST                0 (self)
+                LOAD_ATTR               61 (handle_decl + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_CONST              11 (2)
+                BINARY_OP                0 (+)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            85 (to L34)
+
+ 278   L31:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST               9 ('<!')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       23 (to L32)
+
+ 280            LOAD_FAST                0 (self)
+                LOAD_ATTR               51 (handle_comment + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_CONST              11 (2)
+                BINARY_OP                0 (+)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            48 (to L34)
+
+ 281   L32:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST               8 ('<?')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       23 (to L33)
+
+ 282            LOAD_FAST                0 (self)
+                LOAD_ATTR               63 (handle_pi + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_CONST              11 (2)
+                BINARY_OP                0 (+)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            11 (to L34)
+
+ 284   L33:     LOAD_GLOBAL             65 (AssertionError + NULL)
+                LOAD_CONST              18 ('we should not get here!')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 285   L34:     LOAD_FAST                4 (n)
+                STORE_FAST               9 (k)
+
+ 286   L35:     LOAD_FAST                0 (self)
+                LOAD_ATTR               31 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     57 (i, k)
+                CALL                     2
+                STORE_FAST               3 (i)
+                EXTENDED_ARG             1
+                JUMP_FORWARD           479 (to L48)
+
+ 287   L36:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST              19 ('&#')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE      174 (to L40)
+
+ 288            LOAD_GLOBAL             66 (charref)
+                LOAD_ATTR               37 (match + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                CALL                     2
+                STORE_FAST               7 (match)
+
+ 289            LOAD_FAST                7 (match)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       94 (to L38)
+
+ 290            LOAD_FAST                7 (match)
+                LOAD_ATTR               69 (group + NULL|self)
+                CALL                     0
+                LOAD_CONST              11 (2)
+                LOAD_CONST              20 (-1)
+                BINARY_SLICE
+                STORE_FAST              11 (name)
+
+ 291            LOAD_FAST                0 (self)
+                LOAD_ATTR               71 (handle_charref + NULL|self)
+                LOAD_FAST               11 (name)
+                CALL                     1
+                POP_TOP
+
+ 292            LOAD_FAST                7 (match)
+                LOAD_ATTR               73 (end + NULL|self)
+                CALL                     0
+                STORE_FAST               9 (k)
+
+ 293            LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST              21 (';')
+                LOAD_FAST                9 (k)
+                LOAD_CONST              10 (1)
+                BINARY_OP               10 (-)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         5 (to L37)
+
+ 294            LOAD_FAST                9 (k)
+                LOAD_CONST              10 (1)
+                BINARY_OP               10 (-)
+                STORE_FAST               9 (k)
+
+ 295   L37:     LOAD_FAST                0 (self)
+                LOAD_ATTR               31 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     57 (i, k)
+                CALL                     2
+                STORE_FAST               3 (i)
+
+ 296            EXTENDED_ARG             4
+                JUMP_BACKWARD         1141 (to L1)
+
+ 298   L38:     LOAD_CONST              21 (';')
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       42 (to L39)
+
+ 299            LOAD_FAST                0 (self)
+                LOAD_ATTR               27 (handle_data + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_FAST                3 (i)
+                LOAD_CONST              11 (2)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+
+ 300            LOAD_FAST                0 (self)
+                LOAD_ATTR               31 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     51 (i, i)
+                LOAD_CONST              11 (2)
+                BINARY_OP                0 (+)
+                CALL                     2
+                STORE_FAST               3 (i)
+
+ 301   L39:     EXTENDED_ARG             1
+                JUMP_FORWARD           299 (to L49)
+
+ 302   L40:     LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST               3 ('&')
+                LOAD_FAST                3 (i)
+                CALL                     2
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      269 (to L47)
+
+ 303            LOAD_GLOBAL             74 (entityref)
+                LOAD_ATTR               37 (match + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                CALL                     2
+                STORE_FAST               7 (match)
+
+ 304            LOAD_FAST                7 (match)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       92 (to L42)
+
+ 305            LOAD_FAST                7 (match)
+                LOAD_ATTR               69 (group + NULL|self)
+                LOAD_CONST              10 (1)
+                CALL                     1
+                STORE_FAST              11 (name)
+
+ 306            LOAD_FAST                0 (self)
+                LOAD_ATTR               77 (handle_entityref + NULL|self)
+                LOAD_FAST               11 (name)
+                CALL                     1
+                POP_TOP
+
+ 307            LOAD_FAST                7 (match)
+                LOAD_ATTR               73 (end + NULL|self)
+                CALL                     0
+                STORE_FAST               9 (k)
+
+ 308            LOAD_FAST                8 (startswith)
+                PUSH_NULL
+                LOAD_CONST              21 (';')
+                LOAD_FAST                9 (k)
+                LOAD_CONST              10 (1)
+                BINARY_OP               10 (-)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         5 (to L41)
+
+ 309            LOAD_FAST                9 (k)
+                LOAD_CONST              10 (1)
+                BINARY_OP               10 (-)
+                STORE_FAST               9 (k)
+
+ 310   L41:     LOAD_FAST                0 (self)
+                LOAD_ATTR               31 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     57 (i, k)
+                CALL                     2
+                STORE_FAST               3 (i)
+
+ 311            EXTENDED_ARG             5
+                JUMP_BACKWARD         1328 (to L1)
+
+ 312   L42:     LOAD_GLOBAL             78 (incomplete)
+                LOAD_ATTR               37 (match + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                CALL                     2
+                STORE_FAST               7 (match)
+
+ 313            LOAD_FAST                7 (match)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       73 (to L45)
+
+ 315            LOAD_FAST                1 (end)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       65 (to L44)
+                LOAD_FAST                7 (match)
+                LOAD_ATTR               69 (group + NULL|self)
+                CALL                     0
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       43 (to L44)
+
+ 316            LOAD_FAST                7 (match)
+                LOAD_ATTR               73 (end + NULL|self)
+                CALL                     0
+                STORE_FAST               9 (k)
+
+ 317            LOAD_FAST_LOAD_FAST    147 (k, i)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        2 (to L43)
+
+ 318            LOAD_FAST                4 (n)
+                STORE_FAST               9 (k)
+
+ 319   L43:     LOAD_FAST                0 (self)
+                LOAD_ATTR               31 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     51 (i, i)
+                LOAD_CONST              10 (1)
+                BINARY_OP                0 (+)
+                CALL                     2
+                STORE_FAST               3 (i)
+
+ 321   L44:     JUMP_FORWARD            63 (to L49)
+
+ 322   L45:     LOAD_FAST                3 (i)
+                LOAD_CONST              10 (1)
+                BINARY_OP                0 (+)
+                LOAD_FAST                4 (n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       38 (to L46)
+
+ 325            LOAD_FAST                0 (self)
+                LOAD_ATTR               27 (handle_data + NULL|self)
+                LOAD_CONST               3 ('&')
+                CALL                     1
+                POP_TOP
+
+ 326            LOAD_FAST                0 (self)
+                LOAD_ATTR               31 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     51 (i, i)
+                LOAD_CONST              10 (1)
+                BINARY_OP                0 (+)
+                CALL                     2
+                STORE_FAST               3 (i)
+                JUMP_FORWARD             8 (to L48)
+
+ 328   L46:     JUMP_FORWARD            15 (to L49)
+
+ 330   L47:     LOAD_ASSERTION_ERROR
+                LOAD_CONST              22 ('interesting.search() lied')
+                CALL                     0
+                RAISE_VARARGS            1
+
+ 207   L48:     LOAD_FAST_LOAD_FAST     52 (i, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        3 (to L49)
+                EXTENDED_ARG             5
+                JUMP_BACKWARD         1486 (to L2)
+
+ 332   L49:     LOAD_FAST                1 (end)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      104 (to L52)
+                LOAD_FAST_LOAD_FAST     52 (i, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       99 (to L52)
+
+ 333            LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (convert_charrefs)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       46 (to L50)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (_escapable)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       29 (to L50)
+
+ 334            LOAD_FAST                0 (self)
+                LOAD_ATTR               27 (handle_data + NULL|self)
+                LOAD_GLOBAL             29 (unescape + NULL)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_FAST                4 (n)
+                BINARY_SLICE
+                CALL                     1
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            19 (to L51)
+
+ 336   L50:     LOAD_FAST                0 (self)
+                LOAD_ATTR               27 (handle_data + NULL|self)
+                LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_FAST                4 (n)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+
+ 337   L51:     LOAD_FAST                0 (self)
+                LOAD_ATTR               31 (updatepos + NULL|self)
+                LOAD_FAST_LOAD_FAST     52 (i, n)
+                CALL                     2
+                STORE_FAST               3 (i)
+
+ 338   L52:     LOAD_FAST_LOAD_FAST     35 (rawdata, i)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                LOAD_FAST                0 (self)
+                STORE_ATTR               0 (rawdata)
+                RETURN_CONST             0 (None)
+
+Disassembly of <code object parse_html_declaration at 0x000001D438A37340, file "html/parser.py", line 343>:
+343           RESUME                   0
+
+344           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              STORE_FAST               2 (rawdata)
+
+345           LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_CONST               2 ('<!')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         7 (to L1)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST               3 ('unexpected call to parse_html_declaration()')
+              CALL                     0
+              RAISE_VARARGS            1
+
+347   L1:     LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               4 (4)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_CONST               5 ('<!--')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L2)
+
+349           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (parse_comment + NULL|self)
+              LOAD_FAST                1 (i)
+              CALL                     1
+              RETURN_VALUE
+
+350   L2:     LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               6 (9)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_CONST               7 ('<![CDATA[')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       72 (to L4)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_support_cdata)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       55 (to L4)
+
+351           LOAD_FAST                2 (rawdata)
+              LOAD_ATTR                7 (find + NULL|self)
+              LOAD_CONST               8 (']]>')
+              LOAD_FAST                1 (i)
+              LOAD_CONST               6 (9)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               3 (j)
+
+352           LOAD_FAST                3 (j)
+              LOAD_CONST               9 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        1 (to L3)
+
+353           RETURN_CONST            10 (-1)
+
+354   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (unknown_decl + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_CONST              11 (3)
+              BINARY_OP                0 (+)
+              LOAD_FAST                3 (j)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+
+355           LOAD_FAST                3 (j)
+              LOAD_CONST              11 (3)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+356   L4:     LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               6 (9)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_ATTR               11 (lower + NULL|self)
+              CALL                     0
+              LOAD_CONST              12 ('<!doctype')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       55 (to L6)
+
+358           LOAD_FAST                2 (rawdata)
+              LOAD_ATTR                7 (find + NULL|self)
+              LOAD_CONST              13 ('>')
+              LOAD_FAST                1 (i)
+              LOAD_CONST               6 (9)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               4 (gtpos)
+
+359           LOAD_FAST                4 (gtpos)
+              LOAD_CONST              10 (-1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L5)
+
+360           RETURN_CONST            10 (-1)
+
+361   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (handle_decl + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              LOAD_FAST                4 (gtpos)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+
+362           LOAD_FAST                4 (gtpos)
+              LOAD_CONST              14 (1)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+364   L6:     LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (parse_bogus_comment + NULL|self)
+              LOAD_FAST                1 (i)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object parse_comment at 0x000001D4388FF0E0, file "html/parser.py", line 368>:
+368           RESUME                   0
+
+369           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              STORE_FAST               3 (rawdata)
+
+370           LOAD_FAST                3 (rawdata)
+              LOAD_ATTR                3 (startswith + NULL|self)
+              LOAD_CONST               1 ('<!--')
+              LOAD_FAST                1 (i)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         7 (to L1)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST               2 ('unexpected call to parse_comment()')
+              CALL                     0
+              RAISE_VARARGS            1
+
+371   L1:     LOAD_GLOBAL              4 (commentclose)
+              LOAD_ATTR                7 (search + NULL|self)
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_CONST               3 (4)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               4 (match)
+
+372           LOAD_FAST                4 (match)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        32 (to L2)
+
+373           LOAD_GLOBAL              8 (commentabruptclose)
+              LOAD_ATTR               11 (match + NULL|self)
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_CONST               3 (4)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               4 (match)
+
+374           LOAD_FAST                4 (match)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L2)
+
+375           RETURN_CONST             4 (-1)
+
+376   L2:     LOAD_FAST                2 (report)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       38 (to L3)
+
+377           LOAD_FAST                4 (match)
+              LOAD_ATTR               13 (start + NULL|self)
+              CALL                     0
+              STORE_FAST               5 (j)
+
+378           LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (handle_comment + NULL|self)
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_CONST               3 (4)
+              BINARY_OP                0 (+)
+              LOAD_FAST                5 (j)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+
+379   L3:     LOAD_FAST                4 (match)
+              LOAD_ATTR               17 (end + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object parse_bogus_comment at 0x000001D438B8D7A0, file "html/parser.py", line 383>:
+383           RESUME                   0
+
+384           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              STORE_FAST               3 (rawdata)
+
+385           LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_CONST               2 (('<!', '</'))
+              CONTAINS_OP              0
+              POP_JUMP_IF_TRUE         7 (to L1)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST               3 ('unexpected call to parse_bogus_comment()')
+              CALL                     0
+              RAISE_VARARGS            1
+
+387   L1:     LOAD_FAST                3 (rawdata)
+              LOAD_ATTR                3 (find + NULL|self)
+              LOAD_CONST               4 ('>')
+              LOAD_FAST                1 (i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               4 (pos)
+
+388           LOAD_FAST                4 (pos)
+              LOAD_CONST               5 (-1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+389           RETURN_CONST             5 (-1)
+
+390   L2:     LOAD_FAST                2 (report)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       22 (to L3)
+
+391           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (handle_comment + NULL|self)
+              LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              LOAD_FAST                4 (pos)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+
+392   L3:     LOAD_FAST                4 (pos)
+              LOAD_CONST               6 (1)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object parse_pi at 0x000001D438BB0E30, file "html/parser.py", line 395>:
+395           RESUME                   0
+
+396           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              STORE_FAST               2 (rawdata)
+
+397           LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_CONST               2 ('<?')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         7 (to L1)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST               3 ('unexpected call to parse_pi()')
+              CALL                     0
+              RAISE_VARARGS            1
+
+398   L1:     LOAD_GLOBAL              2 (piclose)
+              LOAD_ATTR                5 (search + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               3 (match)
+
+399           LOAD_FAST                3 (match)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L2)
+
+400           RETURN_CONST             4 (-1)
+
+401   L2:     LOAD_FAST                3 (match)
+              LOAD_ATTR                7 (start + NULL|self)
+              CALL                     0
+              STORE_FAST               4 (j)
+
+402           LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (handle_pi + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              LOAD_FAST                4 (j)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+
+403           LOAD_FAST                3 (match)
+              LOAD_ATTR               11 (end + NULL|self)
+              CALL                     0
+              STORE_FAST               4 (j)
+
+404           LOAD_FAST                4 (j)
+              RETURN_VALUE
+
+Disassembly of <code object parse_starttag at 0x000001D438900A50, file "html/parser.py", line 407>:
+407            RESUME                   0
+
+410            LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (_HTMLParser__starttag_text)
+
+411            LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (check_for_whole_start_tag + NULL|self)
+               LOAD_FAST                1 (i)
+               CALL                     1
+               STORE_FAST               2 (endpos)
+
+412            LOAD_FAST                2 (endpos)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L1)
+
+413            LOAD_FAST                2 (endpos)
+               RETURN_VALUE
+
+414    L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (rawdata)
+               STORE_FAST               3 (rawdata)
+
+415            LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+               LOAD_FAST                2 (endpos)
+               BINARY_SLICE
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (_HTMLParser__starttag_text)
+
+418            BUILD_LIST               0
+               STORE_FAST               4 (attrs)
+
+419            LOAD_GLOBAL              6 (tagfind_tolerant)
+               LOAD_ATTR                9 (match + NULL|self)
+               LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+               LOAD_CONST               2 (1)
+               BINARY_OP                0 (+)
+               CALL                     2
+               STORE_FAST               5 (match)
+
+420            LOAD_FAST                5 (match)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         7 (to L2)
+               LOAD_ASSERTION_ERROR
+               LOAD_CONST               3 ('unexpected call to parse_starttag()')
+               CALL                     0
+               RAISE_VARARGS            1
+
+421    L2:     LOAD_FAST                5 (match)
+               LOAD_ATTR               11 (end + NULL|self)
+               CALL                     0
+               STORE_FAST               6 (k)
+
+422            LOAD_FAST                5 (match)
+               LOAD_ATTR               13 (group + NULL|self)
+               LOAD_CONST               2 (1)
+               CALL                     1
+               LOAD_ATTR               15 (lower + NULL|self)
+               CALL                     0
+               COPY                     1
+               LOAD_FAST                0 (self)
+               STORE_ATTR               8 (lasttag)
+               STORE_FAST               7 (tag)
+
+423            LOAD_FAST_LOAD_FAST     98 (k, endpos)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE      183 (to L12)
+
+424    L3:     LOAD_GLOBAL             18 (attrfind_tolerant)
+               LOAD_ATTR                9 (match + NULL|self)
+               LOAD_FAST_LOAD_FAST     54 (rawdata, k)
+               CALL                     2
+               STORE_FAST               8 (m)
+
+425            LOAD_FAST                8 (m)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L4)
+
+426            JUMP_FORWARD           154 (to L12)
+
+427    L4:     LOAD_FAST                8 (m)
+               LOAD_ATTR               13 (group + NULL|self)
+               LOAD_CONST               2 (1)
+               LOAD_CONST               4 (2)
+               LOAD_CONST               5 (3)
+               CALL                     3
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST  154 (attrname, rest)
+               STORE_FAST              11 (attrvalue)
+
+428            LOAD_FAST               10 (rest)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         3 (to L5)
+
+429            LOAD_CONST               0 (None)
+               STORE_FAST              11 (attrvalue)
+               JUMP_FORWARD            48 (to L10)
+
+430    L5:     LOAD_FAST               11 (attrvalue)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               2 (1)
+               BINARY_SLICE
+               LOAD_CONST               6 ("'")
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        9 (to L6)
+               LOAD_FAST               11 (attrvalue)
+               LOAD_CONST               7 (-1)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE        24 (to L9)
+               JUMP_FORWARD             1 (to L7)
+       L6:     POP_TOP
+
+431    L7:     LOAD_FAST               11 (attrvalue)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               2 (1)
+               BINARY_SLICE
+               LOAD_CONST               8 ('"')
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        9 (to L8)
+               LOAD_FAST               11 (attrvalue)
+               LOAD_CONST               7 (-1)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        8 (to L10)
+               JUMP_FORWARD             2 (to L9)
+       L8:     POP_TOP
+               JUMP_FORWARD             5 (to L10)
+
+432    L9:     LOAD_FAST               11 (attrvalue)
+               LOAD_CONST               2 (1)
+               LOAD_CONST               7 (-1)
+               BINARY_SLICE
+               STORE_FAST              11 (attrvalue)
+
+433   L10:     LOAD_FAST               11 (attrvalue)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       11 (to L11)
+
+434            LOAD_GLOBAL             21 (_unescape_attrvalue + NULL)
+               LOAD_FAST               11 (attrvalue)
+               CALL                     1
+               STORE_FAST              11 (attrvalue)
+
+435   L11:     LOAD_FAST                4 (attrs)
+               LOAD_ATTR               23 (append + NULL|self)
+               LOAD_FAST                9 (attrname)
+               LOAD_ATTR               15 (lower + NULL|self)
+               CALL                     0
+               LOAD_FAST               11 (attrvalue)
+               BUILD_TUPLE              2
+               CALL                     1
+               POP_TOP
+
+436            LOAD_FAST                8 (m)
+               LOAD_ATTR               11 (end + NULL|self)
+               CALL                     0
+               STORE_FAST               6 (k)
+
+423            LOAD_FAST_LOAD_FAST     98 (k, endpos)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L12)
+               JUMP_BACKWARD          183 (to L3)
+
+438   L12:     LOAD_FAST_LOAD_FAST     54 (rawdata, k)
+               LOAD_FAST                2 (endpos)
+               BINARY_SLICE
+               LOAD_ATTR               25 (strip + NULL|self)
+               CALL                     0
+               STORE_FAST              12 (end)
+
+439            LOAD_FAST               12 (end)
+               LOAD_CONST               9 (('>', '/>'))
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       21 (to L13)
+
+440            LOAD_FAST                0 (self)
+               LOAD_ATTR               27 (handle_data + NULL|self)
+               LOAD_FAST_LOAD_FAST     49 (rawdata, i)
+               LOAD_FAST                2 (endpos)
+               BINARY_SLICE
+               CALL                     1
+               POP_TOP
+
+441            LOAD_FAST                2 (endpos)
+               RETURN_VALUE
+
+442   L13:     LOAD_FAST               12 (end)
+               LOAD_ATTR               29 (endswith + NULL|self)
+               LOAD_CONST              10 ('/>')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       19 (to L14)
+
+444            LOAD_FAST                0 (self)
+               LOAD_ATTR               31 (handle_startendtag + NULL|self)
+               LOAD_FAST_LOAD_FAST    116 (tag, attrs)
+               CALL                     2
+               POP_TOP
+
+451            LOAD_FAST                2 (endpos)
+               RETURN_VALUE
+
+446   L14:     LOAD_FAST                0 (self)
+               LOAD_ATTR               33 (handle_starttag + NULL|self)
+               LOAD_FAST_LOAD_FAST    116 (tag, attrs)
+               CALL                     2
+               POP_TOP
+
+447            LOAD_FAST_LOAD_FAST    112 (tag, self)
+               LOAD_ATTR               34 (CDATA_CONTENT_ELEMENTS)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       19 (to L15)
+
+448            LOAD_FAST                0 (self)
+               LOAD_ATTR               37 (set_cdata_mode + NULL|self)
+               LOAD_FAST                7 (tag)
+               CALL                     1
+               POP_TOP
+
+451            LOAD_FAST                2 (endpos)
+               RETURN_VALUE
+
+449   L15:     LOAD_FAST_LOAD_FAST    112 (tag, self)
+               LOAD_ATTR               38 (RCDATA_CONTENT_ELEMENTS)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       16 (to L16)
+
+450            LOAD_FAST                0 (self)
+               LOAD_ATTR               37 (set_cdata_mode + NULL|self)
+               LOAD_FAST                7 (tag)
+               LOAD_CONST              11 (True)
+               LOAD_CONST              12 (('escapable',))
+               CALL_KW                  2
+               POP_TOP
+
+451   L16:     LOAD_FAST                2 (endpos)
+               RETURN_VALUE
+
+Disassembly of <code object check_for_whole_start_tag at 0x000001D438C21790, file "html/parser.py", line 455>:
+455           RESUME                   0
+
+456           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              STORE_FAST               2 (rawdata)
+
+457           LOAD_GLOBAL              2 (locatetagend)
+              LOAD_ATTR                5 (match + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               3 (match)
+
+458           LOAD_FAST                3 (match)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+459   L1:     LOAD_FAST                3 (match)
+              LOAD_ATTR                7 (end + NULL|self)
+              CALL                     0
+              STORE_FAST               4 (j)
+
+460           LOAD_FAST_LOAD_FAST     36 (rawdata, j)
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              BINARY_SUBSCR
+              LOAD_CONST               2 ('>')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+461           RETURN_CONST             3 (-1)
+
+462   L2:     LOAD_FAST                4 (j)
+              RETURN_VALUE
+
+Disassembly of <code object parse_endtag at 0x000001D438A15D80, file "html/parser.py", line 465>:
+465           RESUME                   0
+
+468           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rawdata)
+              STORE_FAST               2 (rawdata)
+
+469           LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_CONST               2 ('</')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         7 (to L1)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST               3 ('unexpected call to parse_endtag')
+              CALL                     0
+              RAISE_VARARGS            1
+
+470   L1:     LOAD_FAST                2 (rawdata)
+              LOAD_ATTR                3 (find + NULL|self)
+              LOAD_CONST               4 ('>')
+              LOAD_FAST                1 (i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              CALL                     2
+              LOAD_CONST               5 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+471           RETURN_CONST             6 (-1)
+
+472   L2:     LOAD_GLOBAL              4 (endtagopen)
+              LOAD_ATTR                7 (match + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        36 (to L4)
+
+473           LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              LOAD_FAST                1 (i)
+              LOAD_CONST               7 (3)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_CONST               4 ('>')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L3)
+
+475           LOAD_FAST                1 (i)
+              LOAD_CONST               7 (3)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+477   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (parse_bogus_comment + NULL|self)
+              LOAD_FAST                1 (i)
+              CALL                     1
+              RETURN_VALUE
+
+479   L4:     LOAD_GLOBAL             10 (locatetagend)
+              LOAD_ATTR                7 (match + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               3 (match)
+
+480           LOAD_FAST                3 (match)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L5)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+481   L5:     LOAD_FAST                3 (match)
+              LOAD_ATTR               13 (end + NULL|self)
+              CALL                     0
+              STORE_FAST               4 (j)
+
+482           LOAD_FAST_LOAD_FAST     36 (rawdata, j)
+              LOAD_CONST               8 (1)
+              BINARY_OP               10 (-)
+              BINARY_SUBSCR
+              LOAD_CONST               4 ('>')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        1 (to L6)
+
+483           RETURN_CONST             6 (-1)
+
+487   L6:     LOAD_GLOBAL             14 (tagfind_tolerant)
+              LOAD_ATTR                7 (match + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (rawdata, i)
+              LOAD_CONST               1 (2)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               3 (match)
+
+488           LOAD_FAST                3 (match)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L7)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+489   L7:     LOAD_FAST                3 (match)
+              LOAD_ATTR               17 (group + NULL|self)
+              LOAD_CONST               8 (1)
+              CALL                     1
+              LOAD_ATTR               19 (lower + NULL|self)
+              CALL                     0
+              STORE_FAST               5 (tag)
+
+490           LOAD_FAST                0 (self)
+              LOAD_ATTR               21 (handle_endtag + NULL|self)
+              LOAD_FAST                5 (tag)
+              CALL                     1
+              POP_TOP
+
+491           LOAD_FAST                0 (self)
+              LOAD_ATTR               23 (clear_cdata_mode + NULL|self)
+              CALL                     0
+              POP_TOP
+
+492           LOAD_FAST                4 (j)
+              RETURN_VALUE
+
+Disassembly of <code object handle_startendtag at 0x000001D438BD2010, file "html/parser.py", line 495>:
+495           RESUME                   0
+
+496           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (handle_starttag + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (tag, attrs)
+              CALL                     2
+              POP_TOP
+
+497           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (handle_endtag + NULL|self)
+              LOAD_FAST                1 (tag)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object handle_starttag at 0x000001D438C79960, file "html/parser.py", line 500>:
+500           RESUME                   0
+
+501           RETURN_CONST             0 (None)
+
+Disassembly of <code object handle_endtag at 0x000001D438C79B00, file "html/parser.py", line 504>:
+504           RESUME                   0
+
+505           RETURN_CONST             0 (None)
+
+Disassembly of <code object handle_charref at 0x000001D438C79BD0, file "html/parser.py", line 508>:
+508           RESUME                   0
+
+509           RETURN_CONST             0 (None)
+
+Disassembly of <code object handle_entityref at 0x000001D438C79CA0, file "html/parser.py", line 512>:
+512           RESUME                   0
+
+513           RETURN_CONST             0 (None)
+
+Disassembly of <code object handle_data at 0x000001D438C79D70, file "html/parser.py", line 516>:
+516           RESUME                   0
+
+517           RETURN_CONST             0 (None)
+
+Disassembly of <code object handle_comment at 0x000001D438C79E40, file "html/parser.py", line 520>:
+520           RESUME                   0
+
+521           RETURN_CONST             0 (None)
+
+Disassembly of <code object handle_decl at 0x000001D438C79F10, file "html/parser.py", line 524>:
+524           RESUME                   0
+
+525           RETURN_CONST             0 (None)
+
+Disassembly of <code object handle_pi at 0x000001D438C79FE0, file "html/parser.py", line 528>:
+528           RESUME                   0
+
+529           RETURN_CONST             0 (None)
+
+Disassembly of <code object unknown_decl at 0x000001D438C7A0B0, file "html/parser.py", line 531>:
+531           RESUME                   0
+
+532           RETURN_CONST             0 (None)

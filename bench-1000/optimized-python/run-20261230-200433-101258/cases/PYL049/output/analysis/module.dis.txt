@@ -1,0 +1,3375 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('Random variable generators.\n\n    bytes\n    -----\n           uniform bytes (values between 0 and 255)\n\n    integers\n    --------\n           uniform within range\n\n    sequences\n    ---------\n           pick random element\n           pick random sample\n           pick weighted random sample\n           generate random permutation\n\n    distributions on the real line:\n    ------------------------------\n           uniform\n           triangular\n           normal (Gaussian)\n           lognormal\n           negative exponential\n           gamma\n           beta\n           pareto\n           Weibull\n\n    distributions on the circle (angles 0 to 2pi)\n    ---------------------------------------------\n           circular uniform\n           von Mises\n\n    discrete distributions\n    ----------------------\n           binomial\n\n\nGeneral notes on the underlying Mersenne Twister core generator:\n\n* The period is 2**19937-1.\n* It is one of the most extensively tested generators in existence.\n* The random() method is implemented in C, executes in a single Python step,\n  and is, therefore, threadsafe.\n\n')
+               STORE_NAME               0 (__doc__)
+
+  53           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (('log', 'exp', 'pi', 'e', 'ceil'))
+               IMPORT_NAME              1 (math)
+               IMPORT_FROM              2 (log)
+               STORE_NAME               3 (_log)
+               IMPORT_FROM              4 (exp)
+               STORE_NAME               5 (_exp)
+               IMPORT_FROM              6 (pi)
+               STORE_NAME               7 (_pi)
+               IMPORT_FROM              8 (e)
+               STORE_NAME               9 (_e)
+               IMPORT_FROM             10 (ceil)
+               STORE_NAME              11 (_ceil)
+               POP_TOP
+
+  54           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (('sqrt', 'acos', 'cos', 'sin'))
+               IMPORT_NAME              1 (math)
+               IMPORT_FROM             12 (sqrt)
+               STORE_NAME              13 (_sqrt)
+               IMPORT_FROM             14 (acos)
+               STORE_NAME              15 (_acos)
+               IMPORT_FROM             16 (cos)
+               STORE_NAME              17 (_cos)
+               IMPORT_FROM             18 (sin)
+               STORE_NAME              19 (_sin)
+               POP_TOP
+
+  55           LOAD_CONST               1 (0)
+               LOAD_CONST               4 (('tau', 'floor', 'isfinite'))
+               IMPORT_NAME              1 (math)
+               IMPORT_FROM             20 (tau)
+               STORE_NAME              21 (TWOPI)
+               IMPORT_FROM             22 (floor)
+               STORE_NAME              23 (_floor)
+               IMPORT_FROM             24 (isfinite)
+               STORE_NAME              25 (_isfinite)
+               POP_TOP
+
+  56           LOAD_CONST               1 (0)
+               LOAD_CONST               5 (('lgamma', 'fabs', 'log2'))
+               IMPORT_NAME              1 (math)
+               IMPORT_FROM             26 (lgamma)
+               STORE_NAME              27 (_lgamma)
+               IMPORT_FROM             28 (fabs)
+               STORE_NAME              29 (_fabs)
+               IMPORT_FROM             30 (log2)
+               STORE_NAME              31 (_log2)
+               POP_TOP
+
+  57           LOAD_CONST               1 (0)
+               LOAD_CONST               6 (('urandom',))
+               IMPORT_NAME             32 (os)
+               IMPORT_FROM             33 (urandom)
+               STORE_NAME              34 (_urandom)
+               POP_TOP
+
+  58           LOAD_CONST               1 (0)
+               LOAD_CONST               7 (('Sequence',))
+               IMPORT_NAME             35 (_collections_abc)
+               IMPORT_FROM             36 (Sequence)
+               STORE_NAME              37 (_Sequence)
+               POP_TOP
+
+  59           LOAD_CONST               1 (0)
+               LOAD_CONST               8 (('index',))
+               IMPORT_NAME             38 (operator)
+               IMPORT_FROM             39 (index)
+               STORE_NAME              40 (_index)
+               POP_TOP
+
+  60           LOAD_CONST               1 (0)
+               LOAD_CONST               9 (('accumulate', 'repeat'))
+               IMPORT_NAME             41 (itertools)
+               IMPORT_FROM             42 (accumulate)
+               STORE_NAME              43 (_accumulate)
+               IMPORT_FROM             44 (repeat)
+               STORE_NAME              45 (_repeat)
+               POP_TOP
+
+  61           LOAD_CONST               1 (0)
+               LOAD_CONST              10 (('bisect',))
+               IMPORT_NAME             46 (bisect)
+               IMPORT_FROM             46 (bisect)
+               STORE_NAME              47 (_bisect)
+               POP_TOP
+
+  62           LOAD_CONST               1 (0)
+               LOAD_CONST              11 (None)
+               IMPORT_NAME             32 (os)
+               STORE_NAME              48 (_os)
+
+  63           LOAD_CONST               1 (0)
+               LOAD_CONST              11 (None)
+               IMPORT_NAME             49 (_random)
+               STORE_NAME              49 (_random)
+
+  65           BUILD_LIST               0
+               LOAD_CONST              12 (('Random', 'SystemRandom', 'betavariate', 'binomialvariate', 'choice', 'choices', 'expovariate', 'gammavariate', 'gauss', 'getrandbits', 'getstate', 'lognormvariate', 'normalvariate', 'paretovariate', 'randbytes', 'randint', 'random', 'randrange', 'sample', 'seed', 'setstate', 'shuffle', 'triangular', 'uniform', 'vonmisesvariate', 'weibullvariate'))
+               LIST_EXTEND              1
+               STORE_NAME              50 (__all__)
+
+  94           LOAD_CONST              13 (4)
+               LOAD_NAME                5 (_exp)
+               PUSH_NULL
+               LOAD_CONST              14 (-0.5)
+               CALL                     1
+               BINARY_OP                5 (*)
+               LOAD_NAME               13 (_sqrt)
+               PUSH_NULL
+               LOAD_CONST              15 (2.0)
+               CALL                     1
+               BINARY_OP               11 (/)
+               STORE_NAME              51 (NV_MAGICCONST)
+
+  95           LOAD_NAME                3 (_log)
+               PUSH_NULL
+               LOAD_CONST              16 (4.0)
+               CALL                     1
+               STORE_NAME              52 (LOG4)
+
+  96           LOAD_CONST              17 (1.0)
+               LOAD_NAME                3 (_log)
+               PUSH_NULL
+               LOAD_CONST              18 (4.5)
+               CALL                     1
+               BINARY_OP                0 (+)
+               STORE_NAME              53 (SG_MAGICCONST)
+
+  97           LOAD_CONST              19 (53)
+               STORE_NAME              54 (BPF)
+
+  98           LOAD_CONST              20 (2)
+               LOAD_NAME               54 (BPF)
+               UNARY_NEGATIVE
+               BINARY_OP                8 (**)
+               STORE_NAME              55 (RECIP_BPF)
+
+  99           LOAD_CONST              21 (1)
+               STORE_NAME              56 (_ONE)
+
+ 100           LOAD_CONST              11 (None)
+               STORE_GLOBAL            57 (_sha512)
+
+ 103           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              22 (<code object Random at 0x000001DBB08A5430, file "random.py", line 103>)
+               MAKE_FUNCTION
+               LOAD_CONST              23 ('Random')
+               LOAD_NAME               49 (_random)
+               LOAD_ATTR              116 (Random)
+               CALL                     3
+               STORE_NAME              58 (Random)
+
+ 880           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              24 (<code object SystemRandom at 0x000001DBB08B2DE0, file "random.py", line 880>)
+               MAKE_FUNCTION
+               LOAD_CONST              25 ('SystemRandom')
+               LOAD_NAME               58 (Random)
+               CALL                     3
+               STORE_NAME              59 (SystemRandom)
+
+ 924           LOAD_NAME               58 (Random)
+               PUSH_NULL
+               CALL                     0
+               STORE_NAME              60 (_inst)
+
+ 925           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              122 (seed)
+               STORE_NAME              61 (seed)
+
+ 926           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              124 (random)
+               STORE_NAME              62 (random)
+
+ 927           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              126 (uniform)
+               STORE_NAME              63 (uniform)
+
+ 928           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              128 (triangular)
+               STORE_NAME              64 (triangular)
+
+ 929           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              130 (randint)
+               STORE_NAME              65 (randint)
+
+ 930           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              132 (choice)
+               STORE_NAME              66 (choice)
+
+ 931           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              134 (randrange)
+               STORE_NAME              67 (randrange)
+
+ 932           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              136 (sample)
+               STORE_NAME              68 (sample)
+
+ 933           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              138 (shuffle)
+               STORE_NAME              69 (shuffle)
+
+ 934           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              140 (choices)
+               STORE_NAME              70 (choices)
+
+ 935           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              142 (normalvariate)
+               STORE_NAME              71 (normalvariate)
+
+ 936           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              144 (lognormvariate)
+               STORE_NAME              72 (lognormvariate)
+
+ 937           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              146 (expovariate)
+               STORE_NAME              73 (expovariate)
+
+ 938           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              148 (vonmisesvariate)
+               STORE_NAME              74 (vonmisesvariate)
+
+ 939           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              150 (gammavariate)
+               STORE_NAME              75 (gammavariate)
+
+ 940           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              152 (gauss)
+               STORE_NAME              76 (gauss)
+
+ 941           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              154 (betavariate)
+               STORE_NAME              77 (betavariate)
+
+ 942           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              156 (binomialvariate)
+               STORE_NAME              78 (binomialvariate)
+
+ 943           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              158 (paretovariate)
+               STORE_NAME              79 (paretovariate)
+
+ 944           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              160 (weibullvariate)
+               STORE_NAME              80 (weibullvariate)
+
+ 945           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              162 (getstate)
+               STORE_NAME              81 (getstate)
+
+ 946           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              164 (setstate)
+               STORE_NAME              82 (setstate)
+
+ 947           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              166 (getrandbits)
+               STORE_NAME              83 (getrandbits)
+
+ 948           LOAD_NAME               60 (_inst)
+               LOAD_ATTR              168 (randbytes)
+               STORE_NAME              84 (randbytes)
+
+ 954           LOAD_CONST              26 (<code object _test_generator at 0x000001DBB08A5830, file "random.py", line 954>)
+               MAKE_FUNCTION
+               STORE_NAME              85 (_test_generator)
+
+ 971           LOAD_CONST              35 ((10000,))
+               LOAD_CONST              27 (<code object _test at 0x000001DBB06A1720, file "random.py", line 971>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              86 (_test)
+
+ 995           LOAD_NAME               87 (hasattr)
+               PUSH_NULL
+               LOAD_NAME               48 (_os)
+               LOAD_CONST              28 ('fork')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       26 (to L1)
+
+ 996           LOAD_NAME               48 (_os)
+               LOAD_ATTR              176 (register_at_fork)
+               PUSH_NULL
+               LOAD_NAME               60 (_inst)
+               LOAD_ATTR              122 (seed)
+               LOAD_CONST              29 (('after_in_child',))
+               CALL_KW                  1
+               POP_TOP
+
+1003   L1:     LOAD_CONST              30 ('arg_list')
+               LOAD_NAME               89 (list)
+               LOAD_NAME               90 (str)
+               BINARY_SUBSCR
+               LOAD_CONST              11 (None)
+               BINARY_OP                7 (|)
+               BUILD_TUPLE              2
+               LOAD_CONST              31 (<code object _parse_args at 0x000001DBB069EC00, file "random.py", line 1003>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              91 (_parse_args)
+
+1030           LOAD_CONST              36 ((None,))
+               LOAD_CONST              30 ('arg_list')
+               LOAD_NAME               89 (list)
+               LOAD_NAME               90 (str)
+               BINARY_SUBSCR
+               LOAD_CONST              11 (None)
+               BINARY_OP                7 (|)
+               LOAD_CONST              32 ('return')
+               LOAD_NAME               92 (int)
+               LOAD_NAME               90 (str)
+               BINARY_OP                7 (|)
+               BUILD_TUPLE              4
+               LOAD_CONST              33 (<code object main at 0x000001DBB0936320, file "random.py", line 1030>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              93 (main)
+
+1069           LOAD_NAME               94 (__name__)
+               LOAD_CONST              34 ('__main__')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       14 (to L2)
+
+1070           LOAD_NAME               95 (print)
+               PUSH_NULL
+               LOAD_NAME               93 (main)
+               PUSH_NULL
+               CALL                     0
+               CALL                     1
+               POP_TOP
+               RETURN_CONST            11 (None)
+
+1069   L2:     RETURN_CONST            11 (None)
+
+Disassembly of <code object Random at 0x000001DBB08A5430, file "random.py", line 103>:
+  --           MAKE_CELL                0 (__class__)
+
+ 103           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Random')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (103)
+               STORE_NAME               3 (__firstlineno__)
+
+ 104           LOAD_CONST               2 ("Random number generator base class used by bound module functions.\n\nUsed to instantiate instances of Random to get generators that don't\nshare state.\n\nClass Random can also be subclassed if you want to use a different basic\ngenerator of your own devising: in that case, override the following\nmethods:  random(), seed(), getstate(), and setstate().\nOptionally, implement a getrandbits() method so that randrange()\ncan cover arbitrarily large ranges.\n\n")
+               STORE_NAME               4 (__doc__)
+
+ 117           LOAD_CONST               3 (3)
+               STORE_NAME               5 (VERSION)
+
+ 119           LOAD_CONST              38 ((None,))
+               LOAD_CONST               5 (<code object __init__ at 0x000001DBB08A1330, file "random.py", line 119>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (__init__)
+
+ 128           LOAD_CONST              39 ((None, 2))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               6 (<code object seed at 0x000001DBB08F2ED0, file "random.py", line 128>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (seed)
+
+ 176           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               7 (<code object getstate at 0x000001DBB0D20B70, file "random.py", line 176>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               8 (getstate)
+
+ 180           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               8 (<code object setstate at 0x000001DBB07C3860, file "random.py", line 180>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               9 (setstate)
+
+ 213           LOAD_CONST               9 (<code object __getstate__ at 0x000001DBB07E6100, file "random.py", line 213>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__getstate__)
+
+ 216           LOAD_CONST              10 (<code object __setstate__ at 0x000001DBB0884990, file "random.py", line 216>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (__setstate__)
+
+ 219           LOAD_CONST              11 (<code object __reduce__ at 0x000001DBB07DB440, file "random.py", line 219>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (__reduce__)
+
+ 225           LOAD_CONST              12 (<code object __init_subclass__ at 0x000001DBB07B5B30, file "random.py", line 225>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (__init_subclass__)
+
+ 245           LOAD_CONST              13 (<code object _randbelow_with_getrandbits at 0x000001DBB0888B70, file "random.py", line 245>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (_randbelow_with_getrandbits)
+
+ 255           LOAD_CONST              14 (1)
+               LOAD_NAME               15 (BPF)
+               BINARY_OP                3 (<<)
+               BUILD_TUPLE              1
+               LOAD_CONST              15 (<code object _randbelow_without_getrandbits at 0x000001DBB0D081D0, file "random.py", line 255>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              16 (_randbelow_without_getrandbits)
+
+ 275           LOAD_NAME               14 (_randbelow_with_getrandbits)
+               STORE_NAME              17 (_randbelow)
+
+ 288           LOAD_CONST              16 (<code object randbytes at 0x000001DBB0D20DB0, file "random.py", line 288>)
+               MAKE_FUNCTION
+               STORE_NAME              18 (randbytes)
+
+ 295           LOAD_CONST               4 (None)
+               LOAD_NAME               19 (_ONE)
+               BUILD_TUPLE              2
+               LOAD_CONST              17 (<code object randrange at 0x000001DBB08E1120, file "random.py", line 295>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              20 (randrange)
+
+ 336           LOAD_CONST              18 (<code object randint at 0x000001DBB08A1730, file "random.py", line 336>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (randint)
+
+ 345           LOAD_CONST              19 (<code object choice at 0x000001DBB08891B0, file "random.py", line 345>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (choice)
+
+ 354           LOAD_CONST              20 (<code object shuffle at 0x000001DBB08271B0, file "random.py", line 354>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (shuffle)
+
+ 363           LOAD_CONST               4 (None)
+               LOAD_CONST              21 (('counts',))
+               BUILD_CONST_KEY_MAP      1
+               LOAD_CONST              22 (<code object sample at 0x000001DBB05E2830, file "random.py", line 363>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME              24 (sample)
+
+ 458           LOAD_CONST              38 ((None,))
+               LOAD_CONST               4 (None)
+               LOAD_CONST              14 (1)
+               LOAD_CONST              23 (('cum_weights', 'k'))
+               BUILD_CONST_KEY_MAP      2
+               LOAD_CONST              24 (<code object choices at 0x000001DBB06A0700, file "random.py", line 458>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              25 (choices)
+
+ 498           LOAD_CONST              25 (<code object uniform at 0x000001DBB08A1830, file "random.py", line 498>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (uniform)
+
+ 509           LOAD_CONST              40 ((0.0, 1.0, None))
+               LOAD_CONST              26 (<code object triangular at 0x000001DBB084C7B0, file "random.py", line 509>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              27 (triangular)
+
+ 534           LOAD_CONST              41 ((0.0, 1.0))
+               LOAD_CONST              27 (<code object normalvariate at 0x000001DBB0855E60, file "random.py", line 534>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              28 (normalvariate)
+
+ 555           LOAD_CONST              41 ((0.0, 1.0))
+               LOAD_CONST              28 (<code object gauss at 0x000001DBB07C6330, file "random.py", line 555>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              29 (gauss)
+
+ 593           LOAD_CONST              29 (<code object lognormvariate at 0x000001DBB08A1930, file "random.py", line 593>)
+               MAKE_FUNCTION
+               STORE_NAME              30 (lognormvariate)
+
+ 603           LOAD_CONST              42 ((1.0,))
+               LOAD_CONST              30 (<code object expovariate at 0x000001DBB08B0AD0, file "random.py", line 603>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              31 (expovariate)
+
+ 623           LOAD_CONST              31 (<code object vonmisesvariate at 0x000001DBB03D6520, file "random.py", line 623>)
+               MAKE_FUNCTION
+               STORE_NAME              32 (vonmisesvariate)
+
+ 665           LOAD_CONST              32 (<code object gammavariate at 0x000001DBB06A0A60, file "random.py", line 665>)
+               MAKE_FUNCTION
+               STORE_NAME              33 (gammavariate)
+
+ 734           LOAD_CONST              33 (<code object betavariate at 0x000001DBB0CFCC10, file "random.py", line 734>)
+               MAKE_FUNCTION
+               STORE_NAME              34 (betavariate)
+
+ 766           LOAD_CONST              34 (<code object paretovariate at 0x000001DBB08A1A30, file "random.py", line 766>)
+               MAKE_FUNCTION
+               STORE_NAME              35 (paretovariate)
+
+ 773           LOAD_CONST              35 (<code object weibullvariate at 0x000001DBB0D20FF0, file "random.py", line 773>)
+               MAKE_FUNCTION
+               STORE_NAME              36 (weibullvariate)
+
+ 787           LOAD_CONST              43 ((1, 0.5))
+               LOAD_CONST              36 (<code object binomialvariate at 0x000001DBB06A1230, file "random.py", line 787>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              37 (binomialvariate)
+               LOAD_CONST              37 (('gauss_next',))
+               STORE_NAME              38 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              39 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001DBB08A1330, file "random.py", line 119>:
+119           RESUME                   0
+
+125           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (seed + NULL|self)
+              LOAD_FAST                1 (x)
+              CALL                     1
+              POP_TOP
+
+126           LOAD_CONST               1 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (gauss_next)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object seed at 0x000001DBB08F2ED0, file "random.py", line 128>:
+  --            COPY_FREE_VARS           1
+
+ 128            RESUME                   0
+
+ 146            LOAD_FAST                2 (version)
+                LOAD_CONST               1 (1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      152 (to L9)
+                LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                1 (a)
+                LOAD_GLOBAL              2 (str)
+                LOAD_GLOBAL              4 (bytes)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE      125 (to L9)
+
+ 147            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                1 (a)
+                LOAD_GLOBAL              4 (bytes)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L1)
+                LOAD_FAST                1 (a)
+                LOAD_ATTR                7 (decode + NULL|self)
+                LOAD_CONST               2 ('latin-1')
+                CALL                     1
+                JUMP_FORWARD             1 (to L2)
+        L1:     LOAD_FAST                1 (a)
+        L2:     STORE_FAST               1 (a)
+
+ 148            LOAD_FAST                1 (a)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L3)
+                LOAD_GLOBAL              9 (ord + NULL)
+                LOAD_FAST                1 (a)
+                LOAD_CONST               3 (0)
+                BINARY_SUBSCR
+                CALL                     1
+                LOAD_CONST               4 (7)
+                BINARY_OP                3 (<<)
+                JUMP_FORWARD             1 (to L4)
+        L3:     LOAD_CONST               3 (0)
+        L4:     STORE_FAST               3 (x)
+
+ 149            LOAD_GLOBAL             11 (map + NULL)
+                LOAD_GLOBAL              8 (ord)
+                LOAD_FAST                1 (a)
+                CALL                     2
+                GET_ITER
+        L5:     FOR_ITER                14 (to L6)
+                STORE_FAST               4 (c)
+
+ 150            LOAD_CONST               5 (1000003)
+                LOAD_FAST                3 (x)
+                BINARY_OP                5 (*)
+                LOAD_FAST                4 (c)
+                BINARY_OP               12 (^)
+                LOAD_CONST               6 (18446744073709551615)
+                BINARY_OP                1 (&)
+                STORE_FAST               3 (x)
+                JUMP_BACKWARD           16 (to L5)
+
+ 149    L6:     END_FOR
+                POP_TOP
+
+ 151            LOAD_FAST                3 (x)
+                LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST                1 (a)
+                CALL                     1
+                BINARY_OP               25 (^=)
+                STORE_FAST               3 (x)
+
+ 152            LOAD_FAST                3 (x)
+                LOAD_CONST               7 (-1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L7)
+                LOAD_CONST               8 (-2)
+                JUMP_FORWARD             1 (to L8)
+        L7:     LOAD_FAST                3 (x)
+        L8:     STORE_FAST               1 (a)
+                JUMP_FORWARD           200 (to L14)
+
+ 154    L9:     LOAD_FAST                2 (version)
+                LOAD_CONST               9 (2)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      131 (to L13)
+                LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                1 (a)
+                LOAD_GLOBAL              2 (str)
+                LOAD_GLOBAL              4 (bytes)
+                LOAD_GLOBAL             14 (bytearray)
+                BUILD_TUPLE              3
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       99 (to L13)
+
+ 156            LOAD_GLOBAL             16 (_sha512)
+                POP_JUMP_IF_NOT_NONE     7 (to L11)
+
+ 157            NOP
+
+ 160   L10:     LOAD_CONST               3 (0)
+                LOAD_CONST              11 (('sha512',))
+                IMPORT_NAME              9 (_sha2)
+                IMPORT_FROM             10 (sha512)
+                STORE_GLOBAL             8 (_sha512)
+                POP_TOP
+
+ 165   L11:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                1 (a)
+                LOAD_GLOBAL              2 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       16 (to L12)
+
+ 166            LOAD_FAST                1 (a)
+                LOAD_ATTR               27 (encode + NULL|self)
+                CALL                     0
+                STORE_FAST               1 (a)
+
+ 167   L12:     LOAD_GLOBAL             28 (int)
+                LOAD_ATTR               31 (from_bytes + NULL|self)
+                LOAD_FAST                1 (a)
+                LOAD_GLOBAL             17 (_sha512 + NULL)
+                LOAD_FAST                1 (a)
+                CALL                     1
+                LOAD_ATTR               33 (digest + NULL|self)
+                CALL                     0
+                BINARY_OP                0 (+)
+                CALL                     1
+                STORE_FAST               1 (a)
+                JUMP_FORWARD            63 (to L14)
+
+ 169   L13:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                1 (a)
+                LOAD_GLOBAL             35 (type + NULL)
+                LOAD_CONST              10 (None)
+                CALL                     1
+                LOAD_GLOBAL             28 (int)
+                LOAD_GLOBAL             36 (float)
+                LOAD_GLOBAL              2 (str)
+                LOAD_GLOBAL              4 (bytes)
+                LOAD_GLOBAL             14 (bytearray)
+                BUILD_TUPLE              6
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L14)
+
+ 170            LOAD_GLOBAL             39 (TypeError + NULL)
+                LOAD_CONST              12 ('The only supported seed types are:\nNone, int, float, str, bytes, and bytearray.')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 173   L14:     LOAD_GLOBAL             40 (super)
+                LOAD_DEREF               5 (__class__)
+                LOAD_FAST                0 (self)
+                LOAD_SUPER_ATTR         85 (seed + NULL|self)
+                LOAD_FAST                1 (a)
+                CALL                     1
+                POP_TOP
+
+ 174            LOAD_CONST              10 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              22 (gauss_next)
+                RETURN_CONST            10 (None)
+
+  --   L15:     PUSH_EXC_INFO
+
+ 161            LOAD_GLOBAL             22 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        9 (to L17)
+                POP_TOP
+
+ 163            LOAD_CONST               3 (0)
+                LOAD_CONST              11 (('sha512',))
+                IMPORT_NAME             12 (hashlib)
+                IMPORT_FROM             10 (sha512)
+                STORE_GLOBAL             8 (_sha512)
+                POP_TOP
+       L16:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 189 (to L11)
+
+ 161   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L10 to L11 -> L15 [0]
+  L15 to L16 -> L18 [1] lasti
+  L17 to L18 -> L18 [1] lasti
+
+Disassembly of <code object getstate at 0x000001DBB0D20B70, file "random.py", line 176>:
+  --           COPY_FREE_VARS           1
+
+ 176           RESUME                   0
+
+ 178           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (VERSION)
+               LOAD_GLOBAL              2 (super)
+               LOAD_DEREF               1 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          9 (getstate + NULL|self)
+               CALL                     0
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (gauss_next)
+               BUILD_TUPLE              3
+               RETURN_VALUE
+
+Disassembly of <code object setstate at 0x000001DBB07C3860, file "random.py", line 180>:
+  --           COPY_FREE_VARS           1
+
+ 180           RESUME                   0
+
+ 182           LOAD_FAST                1 (state)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               STORE_FAST               2 (version)
+
+ 183           LOAD_FAST                2 (version)
+               LOAD_CONST               2 (3)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       26 (to L1)
+
+ 184           LOAD_FAST                1 (state)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   35 (version, internalstate)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (gauss_next)
+
+ 185           LOAD_GLOBAL              2 (super)
+               LOAD_DEREF               5 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          9 (setstate + NULL|self)
+               LOAD_FAST                3 (internalstate)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             5 (None)
+
+ 186   L1:     LOAD_FAST                2 (version)
+               LOAD_CONST               3 (2)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       45 (to L4)
+
+ 187           LOAD_FAST                1 (state)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   35 (version, internalstate)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (gauss_next)
+
+ 192           NOP
+
+ 193   L2:     LOAD_GLOBAL              7 (tuple + NULL)
+               LOAD_CONST               4 (<code object <genexpr> at 0x000001DBB08A1430, file "random.py", line 193>)
+               MAKE_FUNCTION
+               LOAD_FAST                3 (internalstate)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               STORE_FAST               3 (internalstate)
+
+ 196   L3:     LOAD_GLOBAL              2 (super)
+               LOAD_DEREF               5 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          9 (setstate + NULL|self)
+               LOAD_FAST                3 (internalstate)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             5 (None)
+
+ 198   L4:     LOAD_GLOBAL              9 (ValueError + NULL)
+               LOAD_CONST               6 ('state with version ')
+
+ 200           LOAD_FAST                2 (version)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               7 (' passed to Random.setstate() of version ')
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (VERSION)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+
+ 198           BUILD_STRING             4
+               CALL                     1
+               RAISE_VARARGS            1
+
+  --   L5:     PUSH_EXC_INFO
+
+ 194           LOAD_GLOBAL              8 (ValueError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       12 (to L8)
+               STORE_FAST               4 (e)
+
+ 195   L6:     LOAD_GLOBAL             10 (TypeError)
+               LOAD_FAST                4 (e)
+               RAISE_VARARGS            2
+
+  --   L7:     LOAD_CONST               5 (None)
+               STORE_FAST               4 (e)
+               DELETE_FAST              4 (e)
+               RERAISE                  1
+
+ 194   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L5 [0]
+  L5 to L6 -> L9 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+  L7 to L9 -> L9 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x000001DBB08A1430, file "random.py", line 193>:
+ 193           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               STORE_FAST_LOAD_FAST    17 (x, x)
+               LOAD_CONST               0 (4294967296)
+               BINARY_OP                6 (%)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object __getstate__ at 0x000001DBB07E6100, file "random.py", line 213>:
+213           RESUME                   0
+
+214           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (getstate + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object __setstate__ at 0x000001DBB0884990, file "random.py", line 216>:
+216           RESUME                   0
+
+217           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (setstate + NULL|self)
+              LOAD_FAST                1 (state)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __reduce__ at 0x000001DBB07DB440, file "random.py", line 219>:
+219           RESUME                   0
+
+220           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_CONST               1 (())
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (getstate + NULL|self)
+              CALL                     0
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object __init_subclass__ at 0x000001DBB07B5B30, file "random.py", line 225>:
+225           RESUME                   0
+
+234           LOAD_FAST                0 (cls)
+              LOAD_ATTR                0 (__mro__)
+              GET_ITER
+      L1:     FOR_ITER                91 (to L5)
+              STORE_FAST               2 (c)
+
+235           LOAD_CONST               1 ('_randbelow')
+              LOAD_FAST                2 (c)
+              LOAD_ATTR                2 (__dict__)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE        2 (to L2)
+
+237           POP_TOP
+              RETURN_CONST             4 (None)
+
+238   L2:     LOAD_CONST               2 ('getrandbits')
+              LOAD_FAST                2 (c)
+              LOAD_ATTR                2 (__dict__)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       19 (to L3)
+
+239           LOAD_FAST                0 (cls)
+              LOAD_ATTR                4 (_randbelow_with_getrandbits)
+              LOAD_FAST                0 (cls)
+              STORE_ATTR               3 (_randbelow)
+
+240           POP_TOP
+              RETURN_CONST             4 (None)
+
+241   L3:     LOAD_CONST               3 ('random')
+              LOAD_FAST                2 (c)
+              LOAD_ATTR                2 (__dict__)
+              CONTAINS_OP              0
+              POP_JUMP_IF_TRUE         2 (to L4)
+              JUMP_BACKWARD           74 (to L1)
+
+242   L4:     LOAD_FAST                0 (cls)
+              LOAD_ATTR                8 (_randbelow_without_getrandbits)
+              LOAD_FAST                0 (cls)
+              STORE_ATTR               3 (_randbelow)
+
+243           POP_TOP
+              RETURN_CONST             4 (None)
+
+234   L5:     END_FOR
+              POP_TOP
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object _randbelow_with_getrandbits at 0x000001DBB0888B70, file "random.py", line 245>:
+245           RESUME                   0
+
+248           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (getrandbits)
+              STORE_FAST               2 (getrandbits)
+
+249           LOAD_FAST                1 (n)
+              LOAD_ATTR                3 (bit_length + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (k)
+
+250           LOAD_FAST                2 (getrandbits)
+              PUSH_NULL
+              LOAD_FAST                3 (k)
+              CALL                     1
+              STORE_FAST               4 (r)
+
+251           LOAD_FAST_LOAD_FAST     65 (r, n)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       15 (to L2)
+
+252   L1:     LOAD_FAST                2 (getrandbits)
+              PUSH_NULL
+              LOAD_FAST                3 (k)
+              CALL                     1
+              STORE_FAST               4 (r)
+
+251           LOAD_FAST_LOAD_FAST     65 (r, n)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE        2 (to L2)
+              JUMP_BACKWARD           15 (to L1)
+
+253   L2:     LOAD_FAST                4 (r)
+              RETURN_VALUE
+
+Disassembly of <code object _randbelow_without_getrandbits at 0x000001DBB0D081D0, file "random.py", line 255>:
+255           RESUME                   0
+
+261           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (random)
+              STORE_FAST               3 (random)
+
+262           LOAD_FAST_LOAD_FAST     18 (n, maxsize)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       33 (to L1)
+
+263           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('warn',))
+              IMPORT_NAME              1 (warnings)
+              IMPORT_FROM              2 (warn)
+              STORE_FAST               4 (warn)
+              POP_TOP
+
+264           LOAD_FAST                4 (warn)
+              PUSH_NULL
+              LOAD_CONST               3 ('Underlying random() generator does not supply \nenough bits to choose from a population range this large.\nTo remove the range limitation, add a getrandbits() method.')
+              CALL                     1
+              POP_TOP
+
+267           LOAD_GLOBAL              7 (_floor + NULL)
+              LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                1 (n)
+              BINARY_OP                5 (*)
+              CALL                     1
+              RETURN_VALUE
+
+268   L1:     LOAD_FAST_LOAD_FAST     33 (maxsize, n)
+              BINARY_OP                6 (%)
+              STORE_FAST               5 (rem)
+
+269           LOAD_FAST_LOAD_FAST     37 (maxsize, rem)
+              BINARY_OP               10 (-)
+              LOAD_FAST                2 (maxsize)
+              BINARY_OP               11 (/)
+              STORE_FAST               6 (limit)
+
+270           LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               7 (r)
+
+271           LOAD_FAST_LOAD_FAST    118 (r, limit)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       14 (to L3)
+
+272   L2:     LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               7 (r)
+
+271           LOAD_FAST_LOAD_FAST    118 (r, limit)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE        2 (to L3)
+              JUMP_BACKWARD           14 (to L2)
+
+273   L3:     LOAD_GLOBAL              7 (_floor + NULL)
+              LOAD_FAST_LOAD_FAST    114 (r, maxsize)
+              BINARY_OP                5 (*)
+              CALL                     1
+              LOAD_FAST                1 (n)
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object randbytes at 0x000001DBB0D20DB0, file "random.py", line 288>:
+288           RESUME                   0
+
+290           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (getrandbits + NULL|self)
+              LOAD_FAST                1 (n)
+              LOAD_CONST               1 (8)
+              BINARY_OP                5 (*)
+              CALL                     1
+              LOAD_ATTR                3 (to_bytes + NULL|self)
+              LOAD_FAST                1 (n)
+              LOAD_CONST               2 ('little')
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object randrange at 0x000001DBB08E1120, file "random.py", line 295>:
+295           RESUME                   0
+
+305           LOAD_GLOBAL              1 (_index + NULL)
+              LOAD_FAST                1 (start)
+              CALL                     1
+              STORE_FAST               4 (istart)
+
+306           LOAD_FAST                2 (stop)
+              POP_JUMP_IF_NOT_NONE    54 (to L3)
+
+309           LOAD_FAST                3 (step)
+              LOAD_GLOBAL              2 (_ONE)
+              IS_OP                    1
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+310           LOAD_GLOBAL              5 (TypeError + NULL)
+              LOAD_CONST               1 ('Missing a non-None stop argument')
+              CALL                     1
+              RAISE_VARARGS            1
+
+311   L1:     LOAD_FAST                4 (istart)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       17 (to L2)
+
+312           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_randbelow + NULL|self)
+              LOAD_FAST                4 (istart)
+              CALL                     1
+              RETURN_VALUE
+
+313   L2:     LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               3 ('empty range for randrange()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+316   L3:     LOAD_GLOBAL              1 (_index + NULL)
+              LOAD_FAST                2 (stop)
+              CALL                     1
+              STORE_FAST               5 (istop)
+
+317           LOAD_FAST_LOAD_FAST     84 (istop, istart)
+              BINARY_OP               10 (-)
+              STORE_FAST               6 (width)
+
+318           LOAD_GLOBAL              1 (_index + NULL)
+              LOAD_FAST                3 (step)
+              CALL                     1
+              STORE_FAST               7 (istep)
+
+320           LOAD_FAST                7 (istep)
+              LOAD_CONST               4 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       43 (to L5)
+
+321           LOAD_FAST                6 (width)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       19 (to L4)
+
+322           LOAD_FAST_LOAD_FAST     64 (istart, self)
+              LOAD_ATTR                7 (_randbelow + NULL|self)
+              LOAD_FAST                6 (width)
+              CALL                     1
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+323   L4:     LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               5 ('empty range in randrange(')
+              LOAD_FAST                1 (start)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (', ')
+              LOAD_FAST                2 (stop)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 (')')
+              BUILD_STRING             5
+              CALL                     1
+              RAISE_VARARGS            1
+
+326   L5:     LOAD_FAST                7 (istep)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       11 (to L6)
+
+327           LOAD_FAST_LOAD_FAST    103 (width, istep)
+              BINARY_OP                0 (+)
+              LOAD_CONST               4 (1)
+              BINARY_OP               10 (-)
+              LOAD_FAST                7 (istep)
+              BINARY_OP                2 (//)
+              STORE_FAST               8 (n)
+              JUMP_FORWARD            28 (to L8)
+
+328   L6:     LOAD_FAST                7 (istep)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L7)
+
+329           LOAD_FAST_LOAD_FAST    103 (width, istep)
+              BINARY_OP                0 (+)
+              LOAD_CONST               4 (1)
+              BINARY_OP                0 (+)
+              LOAD_FAST                7 (istep)
+              BINARY_OP                2 (//)
+              STORE_FAST               8 (n)
+              JUMP_FORWARD            11 (to L8)
+
+331   L7:     LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               8 ('zero step for randrange()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+332   L8:     LOAD_FAST                8 (n)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       21 (to L9)
+
+333           LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               5 ('empty range in randrange(')
+              LOAD_FAST                1 (start)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (', ')
+              LOAD_FAST                2 (stop)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (', ')
+              LOAD_FAST                3 (step)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 (')')
+              BUILD_STRING             7
+              CALL                     1
+              RAISE_VARARGS            1
+
+334   L9:     LOAD_FAST_LOAD_FAST     71 (istart, istep)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_randbelow + NULL|self)
+              LOAD_FAST                8 (n)
+              CALL                     1
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object randint at 0x000001DBB08A1730, file "random.py", line 336>:
+336           RESUME                   0
+
+340           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (randrange + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (a, b)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object choice at 0x000001DBB08891B0, file "random.py", line 345>:
+345           RESUME                   0
+
+350           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                1 (seq)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+351           LOAD_GLOBAL              3 (IndexError + NULL)
+              LOAD_CONST               1 ('Cannot choose from an empty sequence')
+              CALL                     1
+              RAISE_VARARGS            1
+
+352   L1:     LOAD_FAST_LOAD_FAST     16 (seq, self)
+              LOAD_ATTR                5 (_randbelow + NULL|self)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                1 (seq)
+              CALL                     1
+              CALL                     1
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+Disassembly of <code object shuffle at 0x000001DBB08271B0, file "random.py", line 354>:
+354           RESUME                   0
+
+357           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_randbelow)
+              STORE_FAST               2 (randbelow)
+
+358           LOAD_GLOBAL              3 (reversed + NULL)
+              LOAD_GLOBAL              5 (range + NULL)
+              LOAD_CONST               1 (1)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                1 (x)
+              CALL                     1
+              CALL                     2
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                27 (to L2)
+              STORE_FAST               3 (i)
+
+360           LOAD_FAST                2 (randbelow)
+              PUSH_NULL
+              LOAD_FAST                3 (i)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              CALL                     1
+              STORE_FAST               4 (j)
+
+361           LOAD_FAST_LOAD_FAST     20 (x, j)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     19 (x, i)
+              BINARY_SUBSCR
+              SWAP                     2
+              LOAD_FAST_LOAD_FAST     19 (x, i)
+              STORE_SUBSCR
+              LOAD_FAST_LOAD_FAST     20 (x, j)
+              STORE_SUBSCR
+              JUMP_BACKWARD           29 (to L1)
+
+358   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object sample at 0x000001DBB05E2830, file "random.py", line 363>:
+ 363            RESUME                   0
+
+ 416            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                1 (population)
+                LOAD_GLOBAL              2 (_Sequence)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L1)
+
+ 417            LOAD_GLOBAL              5 (TypeError + NULL)
+                LOAD_CONST               1 ('Population must be a sequence.  For dicts or sets, use sorted(d).')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 419    L1:     LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                1 (population)
+                CALL                     1
+                STORE_FAST               4 (n)
+
+ 420            LOAD_FAST                3 (counts)
+                POP_JUMP_IF_NONE       178 (to L11)
+
+ 421            LOAD_GLOBAL              9 (list + NULL)
+                LOAD_GLOBAL             11 (_accumulate + NULL)
+                LOAD_FAST                3 (counts)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               5 (cum_counts)
+
+ 422            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                5 (cum_counts)
+                CALL                     1
+                LOAD_FAST                4 (n)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       11 (to L2)
+
+ 423            LOAD_GLOBAL             13 (ValueError + NULL)
+                LOAD_CONST               3 ('The number of counts does not match the population')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 424    L2:     LOAD_FAST                5 (cum_counts)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       16 (to L3)
+                LOAD_FAST                5 (cum_counts)
+                LOAD_ATTR               15 (pop + NULL|self)
+                CALL                     0
+                JUMP_FORWARD             1 (to L4)
+        L3:     LOAD_CONST               4 (0)
+        L4:     STORE_FAST               6 (total)
+
+ 425            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                6 (total)
+                LOAD_GLOBAL             16 (int)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L5)
+
+ 426            LOAD_GLOBAL              5 (TypeError + NULL)
+                LOAD_CONST               5 ('Counts must be integers')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 427    L5:     LOAD_FAST                6 (total)
+                LOAD_CONST               4 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       11 (to L6)
+
+ 428            LOAD_GLOBAL             13 (ValueError + NULL)
+                LOAD_CONST               6 ('Counts must be non-negative')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 429    L6:     LOAD_FAST                0 (self)
+                LOAD_ATTR               19 (sample + NULL|self)
+                LOAD_GLOBAL             21 (range + NULL)
+                LOAD_FAST                6 (total)
+                CALL                     1
+                LOAD_FAST                2 (k)
+                LOAD_CONST               7 (('k',))
+                CALL_KW                  2
+                STORE_FAST               7 (selections)
+
+ 430            LOAD_GLOBAL             22 (_bisect)
+                STORE_FAST               8 (bisect)
+
+ 431            LOAD_FAST                7 (selections)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      9 (s)
+                SWAP                     2
+        L7:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L8:     FOR_ITER                13 (to L9)
+                STORE_FAST_LOAD_FAST   145 (s, population)
+                LOAD_FAST                8 (bisect)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     89 (cum_counts, s)
+                CALL                     2
+                BINARY_SUBSCR
+                LIST_APPEND              2
+                JUMP_BACKWARD           15 (to L8)
+        L9:     END_FOR
+                POP_TOP
+       L10:     SWAP                     2
+                STORE_FAST               9 (s)
+                RETURN_VALUE
+
+ 432   L11:     LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (_randbelow)
+                STORE_FAST              10 (randbelow)
+
+ 433            LOAD_CONST               4 (0)
+                LOAD_FAST                2 (k)
+                SWAP                     2
+                COPY                     2
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        6 (to L12)
+                LOAD_FAST                4 (n)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_TRUE        13 (to L14)
+                JUMP_FORWARD             1 (to L13)
+       L12:     POP_TOP
+
+ 434   L13:     LOAD_GLOBAL             13 (ValueError + NULL)
+                LOAD_CONST               8 ('Sample larger than population or is negative')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 435   L14:     LOAD_CONST               2 (None)
+                BUILD_LIST               1
+                LOAD_FAST                2 (k)
+                BINARY_OP                5 (*)
+                STORE_FAST              11 (result)
+
+ 436            LOAD_CONST               9 (21)
+                STORE_FAST              12 (setsize)
+
+ 437            LOAD_FAST                2 (k)
+                LOAD_CONST              10 (5)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       30 (to L15)
+
+ 438            LOAD_FAST               12 (setsize)
+                LOAD_CONST              11 (4)
+                LOAD_GLOBAL             27 (_ceil + NULL)
+                LOAD_GLOBAL             29 (_log + NULL)
+                LOAD_FAST                2 (k)
+                LOAD_CONST              12 (3)
+                BINARY_OP                5 (*)
+                LOAD_CONST              11 (4)
+                CALL                     2
+                CALL                     1
+                BINARY_OP                8 (**)
+                BINARY_OP               13 (+=)
+                STORE_FAST              12 (setsize)
+
+ 439   L15:     LOAD_FAST_LOAD_FAST     76 (n, setsize)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       59 (to L18)
+
+ 442            LOAD_GLOBAL              9 (list + NULL)
+                LOAD_FAST                1 (population)
+                CALL                     1
+                STORE_FAST              13 (pool)
+
+ 443            LOAD_GLOBAL             21 (range + NULL)
+                LOAD_FAST                2 (k)
+                CALL                     1
+                GET_ITER
+       L16:     FOR_ITER                31 (to L17)
+                STORE_FAST              14 (i)
+
+ 444            LOAD_FAST               10 (randbelow)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     78 (n, i)
+                BINARY_OP               10 (-)
+                CALL                     1
+                STORE_FAST              15 (j)
+
+ 445            LOAD_FAST_LOAD_FAST    223 (pool, j)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST    190 (result, i)
+                STORE_SUBSCR
+
+ 446            LOAD_FAST_LOAD_FAST    212 (pool, n)
+                LOAD_FAST               14 (i)
+                BINARY_OP               10 (-)
+                LOAD_CONST              13 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST    223 (pool, j)
+                STORE_SUBSCR
+                JUMP_BACKWARD           33 (to L16)
+
+ 443   L17:     END_FOR
+                POP_TOP
+
+ 456            LOAD_FAST               11 (result)
+                RETURN_VALUE
+
+ 448   L18:     LOAD_GLOBAL             31 (set + NULL)
+                CALL                     0
+                STORE_FAST              16 (selected)
+
+ 449            LOAD_FAST               16 (selected)
+                LOAD_ATTR               32 (add)
+                STORE_FAST              17 (selected_add)
+
+ 450            LOAD_GLOBAL             21 (range + NULL)
+                LOAD_FAST                2 (k)
+                CALL                     1
+                GET_ITER
+       L19:     FOR_ITER                47 (to L22)
+                STORE_FAST              14 (i)
+
+ 451            LOAD_FAST               10 (randbelow)
+                PUSH_NULL
+                LOAD_FAST                4 (n)
+                CALL                     1
+                STORE_FAST              15 (j)
+
+ 452            LOAD_FAST               15 (j)
+                LOAD_FAST               16 (selected)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       16 (to L21)
+
+ 453   L20:     LOAD_FAST               10 (randbelow)
+                PUSH_NULL
+                LOAD_FAST                4 (n)
+                CALL                     1
+                STORE_FAST              15 (j)
+
+ 452            LOAD_FAST               15 (j)
+                LOAD_FAST               16 (selected)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        2 (to L21)
+                JUMP_BACKWARD           16 (to L20)
+
+ 454   L21:     LOAD_FAST               17 (selected_add)
+                PUSH_NULL
+                LOAD_FAST               15 (j)
+                CALL                     1
+                POP_TOP
+
+ 455            LOAD_FAST_LOAD_FAST     31 (population, j)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST    190 (result, i)
+                STORE_SUBSCR
+                JUMP_BACKWARD           49 (to L19)
+
+ 450   L22:     END_FOR
+                POP_TOP
+
+ 456            LOAD_FAST               11 (result)
+                RETURN_VALUE
+
+  --   L23:     SWAP                     2
+                POP_TOP
+
+ 431            SWAP                     2
+                STORE_FAST               9 (s)
+                RERAISE                  0
+ExceptionTable:
+  L7 to L10 -> L23 [2]
+
+Disassembly of <code object choices at 0x000001DBB06A0700, file "random.py", line 458>:
+ 458            RESUME                   0
+
+ 465            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (random)
+                STORE_FAST               5 (random)
+
+ 466            LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST                1 (population)
+                CALL                     1
+                STORE_FAST               6 (n)
+
+ 467            LOAD_FAST                3 (cum_weights)
+                POP_JUMP_IF_NOT_NONE    81 (to L8)
+
+ 468            LOAD_FAST                2 (weights)
+                POP_JUMP_IF_NOT_NONE    56 (to L5)
+
+ 469            LOAD_GLOBAL              4 (_floor)
+                STORE_FAST               7 (floor)
+
+ 470            LOAD_FAST                6 (n)
+                LOAD_CONST               2 (0.0)
+                BINARY_OP               13 (+=)
+                STORE_FAST               6 (n)
+
+ 471            LOAD_GLOBAL              7 (_repeat + NULL)
+                LOAD_CONST               1 (None)
+                LOAD_FAST                4 (k)
+                CALL                     2
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      8 (i)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                21 (to L3)
+                STORE_FAST_LOAD_FAST   129 (i, population)
+                LOAD_FAST                7 (floor)
+                PUSH_NULL
+                LOAD_FAST                5 (random)
+                PUSH_NULL
+                CALL                     0
+                LOAD_FAST                6 (n)
+                BINARY_OP                5 (*)
+                CALL                     1
+                BINARY_SUBSCR
+                LIST_APPEND              2
+                JUMP_BACKWARD           23 (to L2)
+        L3:     END_FOR
+                POP_TOP
+        L4:     SWAP                     2
+                STORE_FAST               8 (i)
+                RETURN_VALUE
+
+ 472    L5:     NOP
+
+ 473    L6:     LOAD_GLOBAL              9 (list + NULL)
+                LOAD_GLOBAL             11 (_accumulate + NULL)
+                LOAD_FAST                2 (weights)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               3 (cum_weights)
+        L7:     JUMP_FORWARD            14 (to L9)
+
+ 481    L8:     LOAD_FAST                2 (weights)
+                POP_JUMP_IF_NONE        11 (to L9)
+
+ 482            LOAD_GLOBAL             13 (TypeError + NULL)
+                LOAD_CONST               4 ('Cannot specify both weights and cumulative weights')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 483    L9:     LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST                3 (cum_weights)
+                CALL                     1
+                LOAD_FAST                6 (n)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       11 (to L10)
+
+ 484            LOAD_GLOBAL             19 (ValueError + NULL)
+                LOAD_CONST               5 ('The number of weights does not match the population')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 485   L10:     LOAD_FAST                3 (cum_weights)
+                LOAD_CONST               6 (-1)
+                BINARY_SUBSCR
+                LOAD_CONST               2 (0.0)
+                BINARY_OP                0 (+)
+                STORE_FAST               9 (total)
+
+ 486            LOAD_FAST                9 (total)
+                LOAD_CONST               2 (0.0)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       11 (to L11)
+
+ 487            LOAD_GLOBAL             19 (ValueError + NULL)
+                LOAD_CONST               7 ('Total of weights must be greater than zero')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 488   L11:     LOAD_GLOBAL             21 (_isfinite + NULL)
+                LOAD_FAST                9 (total)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L12)
+
+ 489            LOAD_GLOBAL             19 (ValueError + NULL)
+                LOAD_CONST               8 ('Total of weights must be finite')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 490   L12:     LOAD_GLOBAL             22 (_bisect)
+                STORE_FAST              10 (bisect)
+
+ 491            LOAD_FAST                6 (n)
+                LOAD_CONST               9 (1)
+                BINARY_OP               10 (-)
+                STORE_FAST              11 (hi)
+
+ 493            LOAD_GLOBAL              7 (_repeat + NULL)
+                LOAD_CONST               1 (None)
+                LOAD_FAST                4 (k)
+                CALL                     2
+                GET_ITER
+
+ 492            LOAD_FAST_AND_CLEAR      8 (i)
+                SWAP                     2
+       L13:     BUILD_LIST               0
+                SWAP                     2
+
+ 493            GET_ITER
+       L14:     FOR_ITER                23 (to L15)
+                STORE_FAST               8 (i)
+
+ 492            LOAD_FAST_LOAD_FAST     26 (population, bisect)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     53 (cum_weights, random)
+                PUSH_NULL
+                CALL                     0
+                LOAD_FAST                9 (total)
+                BINARY_OP                5 (*)
+                LOAD_CONST              10 (0)
+                LOAD_FAST               11 (hi)
+                CALL                     4
+                BINARY_SUBSCR
+                LIST_APPEND              2
+                JUMP_BACKWARD           25 (to L14)
+
+ 493   L15:     END_FOR
+                POP_TOP
+
+ 492   L16:     SWAP                     2
+                STORE_FAST               8 (i)
+                RETURN_VALUE
+
+  --   L17:     SWAP                     2
+                POP_TOP
+
+ 471            SWAP                     2
+                STORE_FAST               8 (i)
+                RERAISE                  0
+
+  --   L18:     PUSH_EXC_INFO
+
+ 474            LOAD_GLOBAL             12 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       41 (to L20)
+                POP_TOP
+
+ 475            LOAD_GLOBAL             15 (isinstance + NULL)
+                LOAD_FAST                2 (weights)
+                LOAD_GLOBAL             16 (int)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L19)
+
+ 476            RAISE_VARARGS            0
+
+ 477   L19:     LOAD_FAST                2 (weights)
+                STORE_FAST               4 (k)
+
+ 478            LOAD_GLOBAL             13 (TypeError + NULL)
+
+ 479            LOAD_CONST               3 ('The number of choices must be a keyword argument: k=')
+                LOAD_FAST                4 (k)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+
+ 478            CALL                     1
+
+ 480            LOAD_CONST               1 (None)
+
+ 478            RAISE_VARARGS            2
+
+ 474   L20:     RERAISE                  0
+
+  --   L21:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L22:     SWAP                     2
+                POP_TOP
+
+ 492            SWAP                     2
+                STORE_FAST               8 (i)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L17 [2]
+  L6 to L7 -> L18 [0]
+  L13 to L16 -> L22 [2]
+  L18 to L21 -> L21 [1] lasti
+
+Disassembly of <code object uniform at 0x000001DBB08A1830, file "random.py", line 498>:
+498           RESUME                   0
+
+507           LOAD_FAST_LOAD_FAST     18 (a, b)
+              LOAD_FAST                1 (a)
+              BINARY_OP               10 (-)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (random + NULL|self)
+              CALL                     0
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object triangular at 0x000001DBB084C7B0, file "random.py", line 509>:
+ 509           RESUME                   0
+
+ 523           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (random + NULL|self)
+               CALL                     0
+               STORE_FAST               4 (u)
+
+ 524           NOP
+
+ 525   L1:     LOAD_FAST                3 (mode)
+               POP_JUMP_IF_NOT_NONE     2 (to L2)
+               LOAD_CONST               1 (0.5)
+               JUMP_FORWARD             8 (to L3)
+       L2:     LOAD_FAST_LOAD_FAST     49 (mode, low)
+               BINARY_OP               10 (-)
+               LOAD_FAST_LOAD_FAST     33 (high, low)
+               BINARY_OP               10 (-)
+               BINARY_OP               11 (/)
+       L3:     STORE_FAST               5 (c)
+
+ 528   L4:     LOAD_FAST_LOAD_FAST     69 (u, c)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       12 (to L5)
+
+ 529           LOAD_CONST               2 (1.0)
+               LOAD_FAST                4 (u)
+               BINARY_OP               10 (-)
+               STORE_FAST               4 (u)
+
+ 530           LOAD_CONST               2 (1.0)
+               LOAD_FAST                5 (c)
+               BINARY_OP               10 (-)
+               STORE_FAST               5 (c)
+
+ 531           LOAD_FAST_LOAD_FAST     33 (high, low)
+               STORE_FAST_STORE_FAST   33 (high, low)
+
+ 532   L5:     LOAD_FAST_LOAD_FAST     18 (low, high)
+               LOAD_FAST                1 (low)
+               BINARY_OP               10 (-)
+               LOAD_GLOBAL              5 (_sqrt + NULL)
+               LOAD_FAST_LOAD_FAST     69 (u, c)
+               BINARY_OP                5 (*)
+               CALL                     1
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+  --   L6:     PUSH_EXC_INFO
+
+ 526           LOAD_GLOBAL              2 (ZeroDivisionError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L8)
+               POP_TOP
+
+ 527           LOAD_FAST                1 (low)
+               SWAP                     2
+       L7:     POP_EXCEPT
+               RETURN_VALUE
+
+ 526   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L6 [0]
+  L6 to L7 -> L9 [1] lasti
+  L8 to L9 -> L9 [1] lasti
+
+Disassembly of <code object normalvariate at 0x000001DBB0855E60, file "random.py", line 534>:
+534           RESUME                   0
+
+545           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (random)
+              STORE_FAST               3 (random)
+
+546           NOP
+
+547   L1:     LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               4 (u1)
+
+548           LOAD_CONST               1 (1.0)
+              LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (u2)
+
+549           LOAD_GLOBAL              2 (NV_MAGICCONST)
+              LOAD_FAST                4 (u1)
+              LOAD_CONST               2 (0.5)
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              LOAD_FAST                5 (u2)
+              BINARY_OP               11 (/)
+              STORE_FAST               6 (z)
+
+550           LOAD_FAST_LOAD_FAST    102 (z, z)
+              BINARY_OP                5 (*)
+              LOAD_CONST               3 (4.0)
+              BINARY_OP               11 (/)
+              STORE_FAST               7 (zz)
+
+551           LOAD_FAST                7 (zz)
+              LOAD_GLOBAL              5 (_log + NULL)
+              LOAD_FAST                5 (u2)
+              CALL                     1
+              UNARY_NEGATIVE
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+552           JUMP_FORWARD             2 (to L3)
+
+546   L2:     JUMP_BACKWARD           58 (to L1)
+
+553   L3:     LOAD_FAST_LOAD_FAST     22 (mu, z)
+              LOAD_FAST                2 (sigma)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object gauss at 0x000001DBB07C6330, file "random.py", line 555>:
+555           RESUME                   0
+
+582           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (random)
+              STORE_FAST               3 (random)
+
+583           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (gauss_next)
+              STORE_FAST               4 (z)
+
+584           LOAD_CONST               1 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (gauss_next)
+
+585           LOAD_FAST                4 (z)
+              POP_JUMP_IF_NOT_NONE    78 (to L1)
+
+586           LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              LOAD_GLOBAL              4 (TWOPI)
+              BINARY_OP                5 (*)
+              STORE_FAST               5 (x2pi)
+
+587           LOAD_GLOBAL              7 (_sqrt + NULL)
+              LOAD_CONST               2 (-2.0)
+              LOAD_GLOBAL              9 (_log + NULL)
+              LOAD_CONST               3 (1.0)
+              LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              BINARY_OP               10 (-)
+              CALL                     1
+              BINARY_OP                5 (*)
+              CALL                     1
+              STORE_FAST               6 (g2rad)
+
+588           LOAD_GLOBAL             11 (_cos + NULL)
+              LOAD_FAST                5 (x2pi)
+              CALL                     1
+              LOAD_FAST                6 (g2rad)
+              BINARY_OP                5 (*)
+              STORE_FAST               4 (z)
+
+589           LOAD_GLOBAL             13 (_sin + NULL)
+              LOAD_FAST                5 (x2pi)
+              CALL                     1
+              LOAD_FAST                6 (g2rad)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (gauss_next)
+
+591   L1:     LOAD_FAST_LOAD_FAST     20 (mu, z)
+              LOAD_FAST                2 (sigma)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object lognormvariate at 0x000001DBB08A1930, file "random.py", line 593>:
+593           RESUME                   0
+
+601           LOAD_GLOBAL              1 (_exp + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (normalvariate + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (mu, sigma)
+              CALL                     2
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object expovariate at 0x000001DBB08B0AD0, file "random.py", line 603>:
+603           RESUME                   0
+
+621           LOAD_GLOBAL              1 (_log + NULL)
+              LOAD_CONST               1 (1.0)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (random + NULL|self)
+              CALL                     0
+              BINARY_OP               10 (-)
+              CALL                     1
+              UNARY_NEGATIVE
+              LOAD_FAST                1 (lambd)
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+Disassembly of <code object vonmisesvariate at 0x000001DBB03D6520, file "random.py", line 623>:
+623           RESUME                   0
+
+639           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (random)
+              STORE_FAST               3 (random)
+
+640           LOAD_FAST                2 (kappa)
+              LOAD_CONST               1 (1e-06)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       14 (to L1)
+
+641           LOAD_GLOBAL              2 (TWOPI)
+              LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+643   L1:     LOAD_CONST               2 (0.5)
+              LOAD_FAST                2 (kappa)
+              BINARY_OP               11 (/)
+              STORE_FAST               4 (s)
+
+644           LOAD_FAST                4 (s)
+              LOAD_GLOBAL              5 (_sqrt + NULL)
+              LOAD_CONST               3 (1.0)
+              LOAD_FAST_LOAD_FAST     68 (s, s)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              CALL                     1
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (r)
+
+646           NOP
+
+647   L2:     LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               6 (u1)
+
+648           LOAD_GLOBAL              7 (_cos + NULL)
+              LOAD_GLOBAL              8 (_pi)
+              LOAD_FAST                6 (u1)
+              BINARY_OP                5 (*)
+              CALL                     1
+              STORE_FAST               7 (z)
+
+650           LOAD_FAST_LOAD_FAST    117 (z, r)
+              LOAD_FAST                7 (z)
+              BINARY_OP                0 (+)
+              BINARY_OP               11 (/)
+              STORE_FAST               8 (d)
+
+651           LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               9 (u2)
+
+652           LOAD_FAST                9 (u2)
+              LOAD_CONST               3 (1.0)
+              LOAD_FAST_LOAD_FAST    136 (d, d)
+              BINARY_OP                5 (*)
+              BINARY_OP               10 (-)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE        21 (to L3)
+              LOAD_FAST                9 (u2)
+              LOAD_CONST               3 (1.0)
+              LOAD_FAST                8 (d)
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL             11 (_exp + NULL)
+              LOAD_FAST                8 (d)
+              CALL                     1
+              BINARY_OP                5 (*)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        1 (to L4)
+
+653   L3:     JUMP_FORWARD             2 (to L5)
+
+646   L4:     JUMP_BACKWARD           74 (to L2)
+
+655   L5:     LOAD_CONST               3 (1.0)
+              LOAD_FAST                5 (r)
+              BINARY_OP               11 (/)
+              STORE_FAST              10 (q)
+
+656           LOAD_FAST_LOAD_FAST    167 (q, z)
+              BINARY_OP                0 (+)
+              LOAD_CONST               3 (1.0)
+              LOAD_FAST_LOAD_FAST    167 (q, z)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              BINARY_OP               11 (/)
+              STORE_FAST              11 (f)
+
+657           LOAD_FAST                3 (random)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST              12 (u3)
+
+658           LOAD_FAST               12 (u3)
+              LOAD_CONST               2 (0.5)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       23 (to L6)
+
+659           LOAD_FAST                1 (mu)
+              LOAD_GLOBAL             13 (_acos + NULL)
+              LOAD_FAST               11 (f)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              2 (TWOPI)
+              BINARY_OP                6 (%)
+              STORE_FAST              13 (theta)
+
+663           LOAD_FAST               13 (theta)
+              RETURN_VALUE
+
+661   L6:     LOAD_FAST                1 (mu)
+              LOAD_GLOBAL             13 (_acos + NULL)
+              LOAD_FAST               11 (f)
+              CALL                     1
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL              2 (TWOPI)
+              BINARY_OP                6 (%)
+              STORE_FAST              13 (theta)
+
+663           LOAD_FAST               13 (theta)
+              RETURN_VALUE
+
+Disassembly of <code object gammavariate at 0x000001DBB06A0A60, file "random.py", line 665>:
+665            RESUME                   0
+
+685            LOAD_FAST                1 (alpha)
+               LOAD_CONST               1 (0.0)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_TRUE         6 (to L1)
+               LOAD_FAST                2 (beta)
+               LOAD_CONST               1 (0.0)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       11 (to L2)
+
+686    L1:     LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST               2 ('gammavariate: alpha and beta must be > 0.0')
+               CALL                     1
+               RAISE_VARARGS            1
+
+688    L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (random)
+               STORE_FAST               3 (random)
+
+689            LOAD_FAST                1 (alpha)
+               LOAD_CONST               3 (1.0)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE      156 (to L10)
+
+695            LOAD_GLOBAL              5 (_sqrt + NULL)
+               LOAD_CONST               4 (2.0)
+               LOAD_FAST                1 (alpha)
+               BINARY_OP                5 (*)
+               LOAD_CONST               3 (1.0)
+               BINARY_OP               10 (-)
+               CALL                     1
+               STORE_FAST               4 (ainv)
+
+696            LOAD_FAST                1 (alpha)
+               LOAD_GLOBAL              6 (LOG4)
+               BINARY_OP               10 (-)
+               STORE_FAST               5 (bbb)
+
+697            LOAD_FAST_LOAD_FAST     20 (alpha, ainv)
+               BINARY_OP                0 (+)
+               STORE_FAST               6 (ccc)
+
+699    L3:     NOP
+
+700    L4:     LOAD_FAST                3 (random)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               7 (u1)
+
+701            LOAD_CONST               5 (1e-07)
+               LOAD_FAST                7 (u1)
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        6 (to L5)
+               LOAD_CONST               6 (0.9999999)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE         4 (to L7)
+               JUMP_FORWARD             1 (to L6)
+       L5:     POP_TOP
+
+702    L6:     JUMP_BACKWARD           25 (to L3)
+
+703    L7:     LOAD_CONST               3 (1.0)
+               LOAD_FAST                3 (random)
+               PUSH_NULL
+               CALL                     0
+               BINARY_OP               10 (-)
+               STORE_FAST               8 (u2)
+
+704            LOAD_GLOBAL              9 (_log + NULL)
+               LOAD_FAST                7 (u1)
+               LOAD_CONST               3 (1.0)
+               LOAD_FAST                7 (u1)
+               BINARY_OP               10 (-)
+               BINARY_OP               11 (/)
+               CALL                     1
+               LOAD_FAST                4 (ainv)
+               BINARY_OP               11 (/)
+               STORE_FAST               9 (v)
+
+705            LOAD_FAST                1 (alpha)
+               LOAD_GLOBAL             11 (_exp + NULL)
+               LOAD_FAST                9 (v)
+               CALL                     1
+               BINARY_OP                5 (*)
+               STORE_FAST              10 (x)
+
+706            LOAD_FAST_LOAD_FAST    119 (u1, u1)
+               BINARY_OP                5 (*)
+               LOAD_FAST                8 (u2)
+               BINARY_OP                5 (*)
+               STORE_FAST              11 (z)
+
+707            LOAD_FAST_LOAD_FAST     86 (bbb, ccc)
+               LOAD_FAST                9 (v)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               LOAD_FAST               10 (x)
+               BINARY_OP               10 (-)
+               STORE_FAST              12 (r)
+
+708            LOAD_FAST               12 (r)
+               LOAD_GLOBAL             12 (SG_MAGICCONST)
+               BINARY_OP                0 (+)
+               LOAD_CONST               7 (4.5)
+               LOAD_FAST               11 (z)
+               BINARY_OP                5 (*)
+               BINARY_OP               10 (-)
+               LOAD_CONST               1 (0.0)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_TRUE        15 (to L8)
+               LOAD_FAST               12 (r)
+               LOAD_GLOBAL              9 (_log + NULL)
+               LOAD_FAST               11 (z)
+               CALL                     1
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE        4 (to L9)
+
+709    L8:     LOAD_FAST_LOAD_FAST    162 (x, beta)
+               BINARY_OP                5 (*)
+               RETURN_VALUE
+
+699    L9:     JUMP_BACKWARD          125 (to L4)
+
+711   L10:     LOAD_FAST                1 (alpha)
+               LOAD_CONST               3 (1.0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       23 (to L11)
+
+713            LOAD_GLOBAL              9 (_log + NULL)
+               LOAD_CONST               3 (1.0)
+               LOAD_FAST                3 (random)
+               PUSH_NULL
+               CALL                     0
+               BINARY_OP               10 (-)
+               CALL                     1
+               UNARY_NEGATIVE
+               LOAD_FAST                2 (beta)
+               BINARY_OP                5 (*)
+               RETURN_VALUE
+
+718   L11:     NOP
+
+719   L12:     LOAD_FAST                3 (random)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST              13 (u)
+
+720            LOAD_GLOBAL             14 (_e)
+               LOAD_FAST                1 (alpha)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL             14 (_e)
+               BINARY_OP               11 (/)
+               STORE_FAST              14 (b)
+
+721            LOAD_FAST_LOAD_FAST    237 (b, u)
+               BINARY_OP                5 (*)
+               STORE_FAST              15 (p)
+
+722            LOAD_FAST               15 (p)
+               LOAD_CONST               3 (1.0)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        9 (to L13)
+
+723            LOAD_FAST               15 (p)
+               LOAD_CONST               3 (1.0)
+               LOAD_FAST                1 (alpha)
+               BINARY_OP               11 (/)
+               BINARY_OP                8 (**)
+               STORE_FAST              10 (x)
+               JUMP_FORWARD            17 (to L14)
+
+725   L13:     LOAD_GLOBAL              9 (_log + NULL)
+               LOAD_FAST_LOAD_FAST    239 (b, p)
+               BINARY_OP               10 (-)
+               LOAD_FAST                1 (alpha)
+               BINARY_OP               11 (/)
+               CALL                     1
+               UNARY_NEGATIVE
+               STORE_FAST              10 (x)
+
+726   L14:     LOAD_FAST                3 (random)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               7 (u1)
+
+727            LOAD_FAST               15 (p)
+               LOAD_CONST               3 (1.0)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       17 (to L16)
+
+728            LOAD_FAST_LOAD_FAST    122 (u1, x)
+               LOAD_FAST                1 (alpha)
+               LOAD_CONST               3 (1.0)
+               BINARY_OP               10 (-)
+               BINARY_OP                8 (**)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        5 (to L15)
+
+729            NOP
+
+732            LOAD_FAST_LOAD_FAST    162 (x, beta)
+               BINARY_OP                5 (*)
+               RETURN_VALUE
+
+728   L15:     JUMP_FORWARD            21 (to L17)
+
+730   L16:     LOAD_FAST                7 (u1)
+               LOAD_GLOBAL             11 (_exp + NULL)
+               LOAD_FAST               10 (x)
+               UNARY_NEGATIVE
+               CALL                     1
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        5 (to L17)
+
+731            NOP
+
+732            LOAD_FAST_LOAD_FAST    162 (x, beta)
+               BINARY_OP                5 (*)
+               RETURN_VALUE
+
+718   L17:     JUMP_BACKWARD          112 (to L12)
+
+Disassembly of <code object betavariate at 0x000001DBB0CFCC10, file "random.py", line 734>:
+734           RESUME                   0
+
+761           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (gammavariate + NULL|self)
+              LOAD_FAST                1 (alpha)
+              LOAD_CONST               1 (1.0)
+              CALL                     2
+              STORE_FAST               3 (y)
+
+762           LOAD_FAST                3 (y)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L1)
+
+763           LOAD_FAST_LOAD_FAST     51 (y, y)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (gammavariate + NULL|self)
+              LOAD_FAST                2 (beta)
+              LOAD_CONST               1 (1.0)
+              CALL                     2
+              BINARY_OP                0 (+)
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+764   L1:     RETURN_CONST             2 (0.0)
+
+Disassembly of <code object paretovariate at 0x000001DBB08A1A30, file "random.py", line 766>:
+766           RESUME                   0
+
+770           LOAD_CONST               1 (1.0)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (random + NULL|self)
+              CALL                     0
+              BINARY_OP               10 (-)
+              STORE_FAST               2 (u)
+
+771           LOAD_FAST                2 (u)
+              LOAD_CONST               2 (-1.0)
+              LOAD_FAST                1 (alpha)
+              BINARY_OP               11 (/)
+              BINARY_OP                8 (**)
+              RETURN_VALUE
+
+Disassembly of <code object weibullvariate at 0x000001DBB0D20FF0, file "random.py", line 773>:
+773           RESUME                   0
+
+781           LOAD_CONST               1 (1.0)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (random + NULL|self)
+              CALL                     0
+              BINARY_OP               10 (-)
+              STORE_FAST               3 (u)
+
+782           LOAD_FAST                1 (alpha)
+              LOAD_GLOBAL              3 (_log + NULL)
+              LOAD_FAST                3 (u)
+              CALL                     1
+              UNARY_NEGATIVE
+              LOAD_CONST               1 (1.0)
+              LOAD_FAST                2 (beta)
+              BINARY_OP               11 (/)
+              BINARY_OP                8 (**)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+Disassembly of <code object binomialvariate at 0x000001DBB06A1230, file "random.py", line 787>:
+787            RESUME                   0
+
+804            LOAD_FAST                1 (n)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       11 (to L1)
+
+805            LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST               2 ('n must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+806    L1:     LOAD_FAST                2 (p)
+               LOAD_CONST               3 (0.0)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_TRUE         6 (to L2)
+               LOAD_FAST                2 (p)
+               LOAD_CONST               4 (1.0)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE       26 (to L5)
+
+807    L2:     LOAD_FAST                2 (p)
+               LOAD_CONST               3 (0.0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L3)
+
+808            RETURN_CONST             1 (0)
+
+809    L3:     LOAD_FAST                2 (p)
+               LOAD_CONST               4 (1.0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        2 (to L4)
+
+810            LOAD_FAST                1 (n)
+               RETURN_VALUE
+
+811    L4:     LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST               5 ('p must be in the range 0.0 <= p <= 1.0')
+               CALL                     1
+               RAISE_VARARGS            1
+
+813    L5:     LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (random)
+               STORE_FAST               3 (random)
+
+816            LOAD_FAST                1 (n)
+               LOAD_CONST               6 (1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       19 (to L6)
+
+817            LOAD_GLOBAL              5 (_index + NULL)
+               LOAD_FAST                3 (random)
+               PUSH_NULL
+               CALL                     0
+               LOAD_FAST                2 (p)
+               COMPARE_OP               2 (<)
+               CALL                     1
+               RETURN_VALUE
+
+820    L6:     LOAD_FAST                2 (p)
+               LOAD_CONST               7 (0.5)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       23 (to L7)
+
+821            LOAD_FAST_LOAD_FAST     16 (n, self)
+               LOAD_ATTR                7 (binomialvariate + NULL|self)
+               LOAD_FAST                1 (n)
+               LOAD_CONST               4 (1.0)
+               LOAD_FAST                2 (p)
+               BINARY_OP               10 (-)
+               CALL                     2
+               BINARY_OP               10 (-)
+               RETURN_VALUE
+
+823    L7:     LOAD_FAST_LOAD_FAST     18 (n, p)
+               BINARY_OP                5 (*)
+               LOAD_CONST               8 (10.0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       75 (to L11)
+
+826            LOAD_CONST               1 (0)
+               COPY                     1
+               STORE_FAST_STORE_FAST   69 (x, y)
+
+827            LOAD_GLOBAL              9 (_log2 + NULL)
+               LOAD_CONST               4 (1.0)
+               LOAD_FAST                2 (p)
+               BINARY_OP               10 (-)
+               CALL                     1
+               STORE_FAST               6 (c)
+
+828            LOAD_FAST                6 (c)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L8)
+
+829            LOAD_FAST                4 (x)
+               RETURN_VALUE
+
+830    L8:     NOP
+
+831    L9:     LOAD_FAST                5 (y)
+               LOAD_GLOBAL             11 (_floor + NULL)
+               LOAD_GLOBAL              9 (_log2 + NULL)
+               LOAD_FAST                3 (random)
+               PUSH_NULL
+               CALL                     0
+               CALL                     1
+               LOAD_FAST                6 (c)
+               BINARY_OP               11 (/)
+               CALL                     1
+               LOAD_CONST               6 (1)
+               BINARY_OP                0 (+)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (y)
+
+832            LOAD_FAST_LOAD_FAST     81 (y, n)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE        2 (to L10)
+
+833            LOAD_FAST                4 (x)
+               RETURN_VALUE
+
+834   L10:     LOAD_FAST                4 (x)
+               LOAD_CONST               6 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (x)
+
+830            JUMP_BACKWARD           48 (to L9)
+
+838   L11:     LOAD_FAST_LOAD_FAST     18 (n, p)
+               BINARY_OP                5 (*)
+               LOAD_CONST               8 (10.0)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE        6 (to L12)
+               LOAD_FAST                2 (p)
+               LOAD_CONST               7 (0.5)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_TRUE         2 (to L13)
+      L12:     LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+
+839   L13:     LOAD_CONST              10 (False)
+               STORE_FAST               7 (setup_complete)
+
+841            LOAD_GLOBAL             13 (_sqrt + NULL)
+               LOAD_FAST_LOAD_FAST     18 (n, p)
+               BINARY_OP                5 (*)
+               LOAD_CONST               4 (1.0)
+               LOAD_FAST                2 (p)
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               CALL                     1
+               STORE_FAST               8 (spq)
+
+842            LOAD_CONST              11 (1.15)
+               LOAD_CONST              12 (2.53)
+               LOAD_FAST                8 (spq)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               STORE_FAST               9 (b)
+
+843            LOAD_CONST              13 (-0.0873)
+               LOAD_CONST              14 (0.0248)
+               LOAD_FAST                9 (b)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               LOAD_CONST              15 (0.01)
+               LOAD_FAST                2 (p)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               STORE_FAST              10 (a)
+
+844            LOAD_FAST_LOAD_FAST     18 (n, p)
+               BINARY_OP                5 (*)
+               LOAD_CONST               7 (0.5)
+               BINARY_OP                0 (+)
+               STORE_FAST               6 (c)
+
+845            LOAD_CONST              16 (0.92)
+               LOAD_CONST              17 (4.2)
+               LOAD_FAST                9 (b)
+               BINARY_OP               11 (/)
+               BINARY_OP               10 (-)
+               STORE_FAST              11 (vr)
+
+847   L14:     NOP
+
+849   L15:     LOAD_FAST                3 (random)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST              12 (u)
+
+850            LOAD_FAST               12 (u)
+               LOAD_CONST               7 (0.5)
+               BINARY_OP               23 (-=)
+               STORE_FAST              12 (u)
+
+851            LOAD_CONST               7 (0.5)
+               LOAD_GLOBAL             15 (_fabs + NULL)
+               LOAD_FAST               12 (u)
+               CALL                     1
+               BINARY_OP               10 (-)
+               STORE_FAST              13 (us)
+
+852            LOAD_GLOBAL             11 (_floor + NULL)
+               LOAD_CONST              18 (2.0)
+               LOAD_FAST               10 (a)
+               BINARY_OP                5 (*)
+               LOAD_FAST               13 (us)
+               BINARY_OP               11 (/)
+               LOAD_FAST                9 (b)
+               BINARY_OP                0 (+)
+               LOAD_FAST               12 (u)
+               BINARY_OP                5 (*)
+               LOAD_FAST                6 (c)
+               BINARY_OP                0 (+)
+               CALL                     1
+               STORE_FAST              14 (k)
+
+853            LOAD_FAST               14 (k)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE         5 (to L16)
+               LOAD_FAST_LOAD_FAST    225 (k, n)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE        2 (to L17)
+
+854   L16:     JUMP_BACKWARD           66 (to L14)
+
+858   L17:     LOAD_FAST                3 (random)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST              15 (v)
+
+859            LOAD_FAST               13 (us)
+               LOAD_CONST              19 (0.07)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE        7 (to L18)
+               LOAD_FAST_LOAD_FAST    251 (v, vr)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        2 (to L18)
+
+860            LOAD_FAST               14 (k)
+               RETURN_VALUE
+
+865   L18:     LOAD_FAST                7 (setup_complete)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        79 (to L19)
+
+866            LOAD_CONST              20 (2.83)
+               LOAD_CONST              21 (5.1)
+               LOAD_FAST                9 (b)
+               BINARY_OP               11 (/)
+               BINARY_OP                0 (+)
+               LOAD_FAST                8 (spq)
+               BINARY_OP                5 (*)
+               STORE_FAST              16 (alpha)
+
+867            LOAD_GLOBAL             17 (_log + NULL)
+               LOAD_FAST                2 (p)
+               LOAD_CONST               4 (1.0)
+               LOAD_FAST                2 (p)
+               BINARY_OP               10 (-)
+               BINARY_OP               11 (/)
+               CALL                     1
+               STORE_FAST              17 (lpq)
+
+868            LOAD_GLOBAL             11 (_floor + NULL)
+               LOAD_FAST                1 (n)
+               LOAD_CONST               6 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                2 (p)
+               BINARY_OP                5 (*)
+               CALL                     1
+               STORE_FAST              18 (m)
+
+869            LOAD_GLOBAL             19 (_lgamma + NULL)
+               LOAD_FAST               18 (m)
+               LOAD_CONST               6 (1)
+               BINARY_OP                0 (+)
+               CALL                     1
+               LOAD_GLOBAL             19 (_lgamma + NULL)
+               LOAD_FAST                1 (n)
+               LOAD_FAST               18 (m)
+               BINARY_OP               10 (-)
+               LOAD_CONST               6 (1)
+               BINARY_OP                0 (+)
+               CALL                     1
+               BINARY_OP                0 (+)
+               STORE_FAST              19 (h)
+
+870            LOAD_CONST               9 (True)
+               STORE_FAST               7 (setup_complete)
+
+871   L19:     LOAD_FAST               15 (v)
+               LOAD_FAST_CHECK         16 (alpha)
+               LOAD_FAST_LOAD_FAST    173 (a, us)
+               LOAD_FAST               13 (us)
+               BINARY_OP                5 (*)
+               BINARY_OP               11 (/)
+               LOAD_FAST                9 (b)
+               BINARY_OP                0 (+)
+               BINARY_OP               11 (/)
+               BINARY_OP               18 (*=)
+               STORE_FAST              15 (v)
+
+872            LOAD_GLOBAL             17 (_log + NULL)
+               LOAD_FAST               15 (v)
+               CALL                     1
+               LOAD_FAST_CHECK         19 (h)
+               LOAD_GLOBAL             19 (_lgamma + NULL)
+               LOAD_FAST               14 (k)
+               LOAD_CONST               6 (1)
+               BINARY_OP                0 (+)
+               CALL                     1
+               BINARY_OP               10 (-)
+               LOAD_GLOBAL             19 (_lgamma + NULL)
+               LOAD_FAST_LOAD_FAST     30 (n, k)
+               BINARY_OP               10 (-)
+               LOAD_CONST               6 (1)
+               BINARY_OP                0 (+)
+               CALL                     1
+               BINARY_OP               10 (-)
+               LOAD_FAST               14 (k)
+               LOAD_FAST_CHECK         18 (m)
+               BINARY_OP               10 (-)
+               LOAD_FAST_CHECK         17 (lpq)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        2 (to L20)
+
+873            LOAD_FAST               14 (k)
+               RETURN_VALUE
+
+847   L20:     JUMP_BACKWARD          247 (to L15)
+
+Disassembly of <code object SystemRandom at 0x000001DBB08B2DE0, file "random.py", line 880>:
+880           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('SystemRandom')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (880)
+              STORE_NAME               3 (__firstlineno__)
+
+881           LOAD_CONST               2 ('Alternate random number generator using sources provided\nby the operating system (such as /dev/urandom on Unix or\nCryptGenRandom on Windows).\n\n Not available on all systems (see os.urandom() for details).\n\n')
+              STORE_NAME               4 (__doc__)
+
+889           LOAD_CONST               3 (<code object random at 0x000001DBB0D21110, file "random.py", line 889>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (random)
+
+893           LOAD_CONST               4 (<code object getrandbits at 0x000001DBB0D18D50, file "random.py", line 893>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (getrandbits)
+
+901           LOAD_CONST               5 (<code object randbytes at 0x000001DBB0CD8650, file "random.py", line 901>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (randbytes)
+
+907           LOAD_CONST               6 (<code object seed at 0x000001DBB0CF7290, file "random.py", line 907>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (seed)
+
+911           LOAD_CONST               7 (<code object _notimplemented at 0x000001DBB0CD98B0, file "random.py", line 911>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (_notimplemented)
+
+914           LOAD_NAME                9 (_notimplemented)
+              COPY                     1
+              STORE_NAME              10 (getstate)
+              STORE_NAME              11 (setstate)
+              LOAD_CONST               8 (())
+              STORE_NAME              12 (__static_attributes__)
+              RETURN_CONST             9 (None)
+
+Disassembly of <code object random at 0x000001DBB0D21110, file "random.py", line 889>:
+889           RESUME                   0
+
+891           LOAD_GLOBAL              0 (int)
+              LOAD_ATTR                3 (from_bytes + NULL|self)
+              LOAD_GLOBAL              5 (_urandom + NULL)
+              LOAD_CONST               1 (7)
+              CALL                     1
+              CALL                     1
+              LOAD_CONST               2 (3)
+              BINARY_OP                9 (>>)
+              LOAD_GLOBAL              6 (RECIP_BPF)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+Disassembly of <code object getrandbits at 0x000001DBB0D18D50, file "random.py", line 893>:
+893           RESUME                   0
+
+895           LOAD_FAST                1 (k)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+896           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               2 ('number of bits must be non-negative')
+              CALL                     1
+              RAISE_VARARGS            1
+
+897   L1:     LOAD_FAST                1 (k)
+              LOAD_CONST               3 (7)
+              BINARY_OP                0 (+)
+              LOAD_CONST               4 (8)
+              BINARY_OP                2 (//)
+              STORE_FAST               2 (numbytes)
+
+898           LOAD_GLOBAL              2 (int)
+              LOAD_ATTR                5 (from_bytes + NULL|self)
+              LOAD_GLOBAL              7 (_urandom + NULL)
+              LOAD_FAST                2 (numbytes)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               3 (x)
+
+899           LOAD_FAST_LOAD_FAST     50 (x, numbytes)
+              LOAD_CONST               4 (8)
+              BINARY_OP                5 (*)
+              LOAD_FAST                1 (k)
+              BINARY_OP               10 (-)
+              BINARY_OP                9 (>>)
+              RETURN_VALUE
+
+Disassembly of <code object randbytes at 0x000001DBB0CD8650, file "random.py", line 901>:
+901           RESUME                   0
+
+905           LOAD_GLOBAL              1 (_urandom + NULL)
+              LOAD_FAST                1 (n)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object seed at 0x000001DBB0CF7290, file "random.py", line 907>:
+907           RESUME                   0
+
+909           RETURN_CONST             1 (None)
+
+Disassembly of <code object _notimplemented at 0x000001DBB0CD98B0, file "random.py", line 911>:
+911           RESUME                   0
+
+913           LOAD_GLOBAL              1 (NotImplementedError + NULL)
+              LOAD_CONST               1 ('System entropy source does not have state.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object _test_generator at 0x000001DBB08A5830, file "random.py", line 954>:
+ 954           RESUME                   0
+
+ 955           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (('stdev', 'fmean'))
+               IMPORT_NAME              0 (statistics)
+               IMPORT_FROM              1 (stdev)
+               STORE_FAST               3 (stdev)
+               IMPORT_FROM              2 (fmean)
+               STORE_FAST               4 (mean)
+               POP_TOP
+
+ 956           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (('perf_counter',))
+               IMPORT_NAME              3 (time)
+               IMPORT_FROM              4 (perf_counter)
+               STORE_FAST               5 (perf_counter)
+               POP_TOP
+
+ 958           LOAD_FAST                5 (perf_counter)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               6 (t0)
+
+ 959           LOAD_GLOBAL             11 (_repeat + NULL)
+               LOAD_CONST               0 (None)
+               LOAD_FAST                0 (n)
+               CALL                     2
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      7 (i)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                 7 (to L3)
+               STORE_FAST_LOAD_FAST   113 (i, func)
+               PUSH_NULL
+               LOAD_FAST                2 (args)
+               CALL_FUNCTION_EX         0
+               LIST_APPEND              2
+               JUMP_BACKWARD            9 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     STORE_FAST               8 (data)
+               STORE_FAST               7 (i)
+
+ 960           LOAD_FAST                5 (perf_counter)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               9 (t1)
+
+ 962           LOAD_FAST                4 (mean)
+               PUSH_NULL
+               LOAD_FAST                8 (data)
+               CALL                     1
+               STORE_FAST              10 (xbar)
+
+ 963           LOAD_FAST                3 (stdev)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    138 (data, xbar)
+               CALL                     2
+               STORE_FAST              11 (sigma)
+
+ 964           LOAD_GLOBAL             13 (min + NULL)
+               LOAD_FAST                8 (data)
+               CALL                     1
+               STORE_FAST              12 (low)
+
+ 965           LOAD_GLOBAL             15 (max + NULL)
+               LOAD_FAST                8 (data)
+               CALL                     1
+               STORE_FAST              13 (high)
+
+ 967           LOAD_GLOBAL             17 (print + NULL)
+               LOAD_FAST_LOAD_FAST    150 (t1, t0)
+               BINARY_OP               10 (-)
+               LOAD_CONST               4 ('.3f')
+               FORMAT_WITH_SPEC
+               LOAD_CONST               5 (' sec, ')
+               LOAD_FAST                0 (n)
+               FORMAT_SIMPLE
+               LOAD_CONST               6 (' times ')
+               LOAD_FAST                1 (func)
+               LOAD_ATTR               18 (__name__)
+               FORMAT_SIMPLE
+               LOAD_FAST                2 (args)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             6
+               CALL                     1
+               POP_TOP
+
+ 968           LOAD_GLOBAL             17 (print + NULL)
+               LOAD_CONST               7 ('avg %g, stddev %g, min %g, max %g\n')
+               LOAD_FAST_LOAD_FAST    171 (xbar, sigma)
+               LOAD_FAST_LOAD_FAST    205 (low, high)
+               BUILD_TUPLE              4
+               BINARY_OP                6 (%)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 959           SWAP                     2
+               STORE_FAST               7 (i)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [2]
+
+Disassembly of <code object _test at 0x000001DBB06A1720, file "random.py", line 971>:
+971           RESUME                   0
+
+972           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL              2 (random)
+              LOAD_CONST               1 (())
+              CALL                     3
+              POP_TOP
+
+973           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL              4 (normalvariate)
+              LOAD_CONST               2 ((0.0, 1.0))
+              CALL                     3
+              POP_TOP
+
+974           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL              6 (lognormvariate)
+              LOAD_CONST               2 ((0.0, 1.0))
+              CALL                     3
+              POP_TOP
+
+975           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL              8 (vonmisesvariate)
+              LOAD_CONST               2 ((0.0, 1.0))
+              CALL                     3
+              POP_TOP
+
+976           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             10 (binomialvariate)
+              LOAD_CONST               3 ((15, 0.6))
+              CALL                     3
+              POP_TOP
+
+977           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             10 (binomialvariate)
+              LOAD_CONST               4 ((100, 0.75))
+              CALL                     3
+              POP_TOP
+
+978           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             12 (gammavariate)
+              LOAD_CONST               5 ((0.01, 1.0))
+              CALL                     3
+              POP_TOP
+
+979           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             12 (gammavariate)
+              LOAD_CONST               6 ((0.1, 1.0))
+              CALL                     3
+              POP_TOP
+
+980           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             12 (gammavariate)
+              LOAD_CONST               7 ((0.1, 2.0))
+              CALL                     3
+              POP_TOP
+
+981           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             12 (gammavariate)
+              LOAD_CONST               8 ((0.5, 1.0))
+              CALL                     3
+              POP_TOP
+
+982           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             12 (gammavariate)
+              LOAD_CONST               9 ((0.9, 1.0))
+              CALL                     3
+              POP_TOP
+
+983           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             12 (gammavariate)
+              LOAD_CONST              10 ((1.0, 1.0))
+              CALL                     3
+              POP_TOP
+
+984           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             12 (gammavariate)
+              LOAD_CONST              11 ((2.0, 1.0))
+              CALL                     3
+              POP_TOP
+
+985           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             12 (gammavariate)
+              LOAD_CONST              12 ((20.0, 1.0))
+              CALL                     3
+              POP_TOP
+
+986           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             12 (gammavariate)
+              LOAD_CONST              13 ((200.0, 1.0))
+              CALL                     3
+              POP_TOP
+
+987           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             14 (gauss)
+              LOAD_CONST               2 ((0.0, 1.0))
+              CALL                     3
+              POP_TOP
+
+988           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             16 (betavariate)
+              LOAD_CONST              14 ((3.0, 3.0))
+              CALL                     3
+              POP_TOP
+
+989           LOAD_GLOBAL              1 (_test_generator + NULL)
+              LOAD_FAST                0 (N)
+              LOAD_GLOBAL             18 (triangular)
+              LOAD_CONST              15 ((0.0, 1.0, 0.3333333333333333))
+              CALL                     3
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _parse_args at 0x000001DBB069EC00, file "random.py", line 1003>:
+1003           RESUME                   0
+
+1004           LOAD_CONST               1 (0)
+               LOAD_CONST               0 (None)
+               IMPORT_NAME              0 (argparse)
+               STORE_FAST               1 (argparse)
+
+1005           LOAD_FAST                1 (argparse)
+               LOAD_ATTR                3 (ArgumentParser + NULL|self)
+
+1006           LOAD_FAST                1 (argparse)
+               LOAD_ATTR                4 (RawTextHelpFormatter)
+
+1005           LOAD_CONST               2 (('formatter_class',))
+               CALL_KW                  1
+               STORE_FAST               2 (parser)
+
+1007           LOAD_FAST                2 (parser)
+               LOAD_ATTR                7 (add_mutually_exclusive_group + NULL|self)
+               CALL                     0
+               STORE_FAST               3 (group)
+
+1008           LOAD_FAST                3 (group)
+               LOAD_ATTR                9 (add_argument + NULL|self)
+
+1009           LOAD_CONST               3 ('-c')
+               LOAD_CONST               4 ('--choice')
+               LOAD_CONST               5 ('+')
+
+1010           LOAD_CONST               6 ('print a random choice')
+
+1008           LOAD_CONST               7 (('nargs', 'help'))
+               CALL_KW                  4
+               POP_TOP
+
+1011           LOAD_FAST                3 (group)
+               LOAD_ATTR                9 (add_argument + NULL|self)
+
+1012           LOAD_CONST               8 ('-i')
+               LOAD_CONST               9 ('--integer')
+               LOAD_GLOBAL             10 (int)
+               LOAD_CONST              10 ('N')
+
+1013           LOAD_CONST              11 ('print a random integer between 1 and N inclusive')
+
+1011           LOAD_CONST              12 (('type', 'metavar', 'help'))
+               CALL_KW                  5
+               POP_TOP
+
+1014           LOAD_FAST                3 (group)
+               LOAD_ATTR                9 (add_argument + NULL|self)
+
+1015           LOAD_CONST              13 ('-f')
+               LOAD_CONST              14 ('--float')
+               LOAD_GLOBAL             12 (float)
+               LOAD_CONST              10 ('N')
+
+1016           LOAD_CONST              15 ('print a random floating-point number between 0 and N inclusive')
+
+1014           LOAD_CONST              12 (('type', 'metavar', 'help'))
+               CALL_KW                  5
+               POP_TOP
+
+1017           LOAD_FAST                3 (group)
+               LOAD_ATTR                9 (add_argument + NULL|self)
+
+1018           LOAD_CONST              16 ('--test')
+               LOAD_GLOBAL             10 (int)
+               LOAD_CONST              17 (10000)
+               LOAD_CONST              18 ('?')
+
+1019           LOAD_FAST                1 (argparse)
+               LOAD_ATTR               14 (SUPPRESS)
+
+1017           LOAD_CONST              19 (('type', 'const', 'nargs', 'help'))
+               CALL_KW                  5
+               POP_TOP
+
+1020           LOAD_FAST                2 (parser)
+               LOAD_ATTR                9 (add_argument + NULL|self)
+               LOAD_CONST              20 ('input')
+               LOAD_CONST              21 ('*')
+
+1021           LOAD_CONST              22 ('if no options given, output depends on the input\n    string or multiple: same as --choice\n    integer: same as --integer\n    float: same as --float')
+
+1020           LOAD_CONST               7 (('nargs', 'help'))
+               CALL_KW                  3
+               POP_TOP
+
+1026           LOAD_FAST                2 (parser)
+               LOAD_ATTR               17 (parse_args + NULL|self)
+               LOAD_FAST                0 (arg_list)
+               CALL                     1
+               STORE_FAST               4 (args)
+
+1027           LOAD_FAST_LOAD_FAST     66 (args, parser)
+               LOAD_ATTR               19 (format_help + NULL|self)
+               CALL                     0
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object main at 0x000001DBB0936320, file "random.py", line 1030>:
+1030            RESUME                   0
+
+1031            LOAD_GLOBAL              1 (_parse_args + NULL)
+                LOAD_FAST                0 (arg_list)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (args, help_text)
+
+1034            LOAD_FAST                1 (args)
+                LOAD_ATTR                2 (choice)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       21 (to L1)
+
+1035            LOAD_GLOBAL              3 (choice + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_ATTR                2 (choice)
+                CALL                     1
+                RETURN_VALUE
+
+1037    L1:     LOAD_FAST                1 (args)
+                LOAD_ATTR                4 (integer)
+                POP_JUMP_IF_NONE        22 (to L2)
+
+1038            LOAD_GLOBAL              7 (randint + NULL)
+                LOAD_CONST               1 (1)
+                LOAD_FAST                1 (args)
+                LOAD_ATTR                4 (integer)
+                CALL                     2
+                RETURN_VALUE
+
+1040    L2:     LOAD_FAST                1 (args)
+                LOAD_ATTR                8 (float)
+                POP_JUMP_IF_NONE        22 (to L3)
+
+1041            LOAD_GLOBAL             11 (uniform + NULL)
+                LOAD_CONST               2 (0)
+                LOAD_FAST                1 (args)
+                LOAD_ATTR                8 (float)
+                CALL                     2
+                RETURN_VALUE
+
+1043    L3:     LOAD_FAST                1 (args)
+                LOAD_ATTR               12 (test)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       22 (to L4)
+
+1044            LOAD_GLOBAL             15 (_test + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_ATTR               12 (test)
+                CALL                     1
+                POP_TOP
+
+1045            RETURN_CONST             3 ('')
+
+1048    L4:     LOAD_GLOBAL             17 (len + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_ATTR               18 (input)
+                CALL                     1
+                LOAD_CONST               1 (1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       39 (to L7)
+
+1049            LOAD_FAST                1 (args)
+                LOAD_ATTR               18 (input)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                STORE_FAST               3 (val)
+
+1050            NOP
+
+1052    L5:     LOAD_GLOBAL             21 (int + NULL)
+                LOAD_FAST                3 (val)
+                CALL                     1
+                STORE_FAST               3 (val)
+
+1053            LOAD_GLOBAL              7 (randint + NULL)
+                LOAD_CONST               1 (1)
+                LOAD_FAST                3 (val)
+                CALL                     2
+        L6:     RETURN_VALUE
+
+1063    L7:     LOAD_GLOBAL             17 (len + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_ATTR               18 (input)
+                CALL                     1
+                LOAD_CONST               4 (2)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       21 (to L8)
+
+1064            LOAD_GLOBAL              3 (choice + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_ATTR               18 (input)
+                CALL                     1
+                RETURN_VALUE
+
+1066    L8:     LOAD_FAST                2 (help_text)
+                RETURN_VALUE
+
+  --    L9:     PUSH_EXC_INFO
+
+1054            LOAD_GLOBAL             22 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       70 (to L19)
+                POP_TOP
+
+1055   L10:     NOP
+
+1057   L11:     LOAD_GLOBAL              9 (float + NULL)
+                LOAD_FAST                3 (val)
+                CALL                     1
+                STORE_FAST               3 (val)
+
+1058            LOAD_GLOBAL             11 (uniform + NULL)
+                LOAD_CONST               2 (0)
+                LOAD_FAST                3 (val)
+                CALL                     2
+       L12:     SWAP                     2
+       L13:     POP_EXCEPT
+                RETURN_VALUE
+
+  --   L14:     PUSH_EXC_INFO
+
+1059            LOAD_GLOBAL             22 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       30 (to L17)
+                POP_TOP
+
+1061            LOAD_GLOBAL              3 (choice + NULL)
+                LOAD_FAST                3 (val)
+                LOAD_ATTR               25 (split + NULL|self)
+                CALL                     0
+                CALL                     1
+                SWAP                     2
+       L15:     POP_EXCEPT
+                SWAP                     2
+       L16:     POP_EXCEPT
+                RETURN_VALUE
+
+1059   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+1054   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L6 -> L9 [0]
+  L9 to L10 -> L20 [1] lasti
+  L11 to L12 -> L14 [1]
+  L12 to L13 -> L20 [1] lasti
+  L14 to L15 -> L18 [2] lasti
+  L15 to L16 -> L20 [1] lasti
+  L17 to L18 -> L18 [2] lasti
+  L18 to L20 -> L20 [1] lasti

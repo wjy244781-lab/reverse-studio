@@ -1,0 +1,165 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (1)
+              LOAD_CONST               1 (('StateInline',))
+              IMPORT_NAME              0 (state_inline)
+              IMPORT_FROM              1 (StateInline)
+              STORE_NAME               1 (StateInline)
+              POP_TOP
+
+  4           LOAD_CONST               2 ('state')
+              LOAD_NAME                1 (StateInline)
+              BUILD_TUPLE              2
+              LOAD_CONST               3 (<code object text_collapse at 0x0000019AC55EB8F0, file "markdown_it/rules_inline/text_collapse.py", line 4>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               2 (text_collapse)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object text_collapse at 0x0000019AC55EB8F0, file "markdown_it/rules_inline/text_collapse.py", line 4>:
+  4           RESUME                   0
+
+ 14           LOAD_CONST               1 (0)
+              STORE_FAST               2 (level)
+
+ 15           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              CALL                     1
+              STORE_FAST               3 (maximum)
+
+ 17           LOAD_CONST               1 (0)
+              COPY                     1
+              STORE_FAST_STORE_FAST   69 (curr, last)
+
+ 18           LOAD_FAST_LOAD_FAST     67 (curr, maximum)
+              COMPARE_OP              18 (bool(<))
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      284 (to L7)
+
+ 21   L1:     LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                4 (curr)
+              BINARY_SUBSCR
+              LOAD_ATTR                4 (nesting)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        5 (to L2)
+
+ 22           LOAD_FAST                2 (level)
+              LOAD_CONST               2 (1)
+              BINARY_OP               23 (-=)
+              STORE_FAST               2 (level)
+
+ 23   L2:     LOAD_FAST_LOAD_FAST     32 (level, state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                4 (curr)
+              BINARY_SUBSCR
+              STORE_ATTR               3 (level)
+
+ 24           LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                4 (curr)
+              BINARY_SUBSCR
+              LOAD_ATTR                4 (nesting)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L3)
+
+ 25           LOAD_FAST                2 (level)
+              LOAD_CONST               2 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (level)
+
+ 28   L3:     LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                4 (curr)
+              BINARY_SUBSCR
+              LOAD_ATTR                8 (type)
+              LOAD_CONST               3 ('text')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      117 (to L4)
+
+ 29           LOAD_FAST                4 (curr)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              LOAD_FAST                3 (maximum)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE      108 (to L4)
+
+ 30           LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                4 (curr)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_SUBSCR
+              LOAD_ATTR                8 (type)
+              LOAD_CONST               3 ('text')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       76 (to L4)
+
+ 34           LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                4 (curr)
+              BINARY_SUBSCR
+              LOAD_ATTR               10 (content)
+              LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                4 (curr)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_SUBSCR
+              LOAD_ATTR               10 (content)
+              BINARY_OP                0 (+)
+
+ 33           LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                4 (curr)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_SUBSCR
+              STORE_ATTR               5 (content)
+              JUMP_FORWARD            38 (to L6)
+
+ 37   L4:     LOAD_FAST_LOAD_FAST     69 (curr, last)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       28 (to L5)
+
+ 38           LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                4 (curr)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                5 (last)
+              STORE_SUBSCR
+
+ 39   L5:     LOAD_FAST                5 (last)
+              LOAD_CONST               2 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (last)
+
+ 40   L6:     LOAD_FAST                4 (curr)
+              LOAD_CONST               2 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (curr)
+
+ 18           LOAD_FAST_LOAD_FAST     67 (curr, maximum)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        3 (to L7)
+              EXTENDED_ARG             1
+              JUMP_BACKWARD          284 (to L1)
+
+ 42   L7:     LOAD_FAST_LOAD_FAST     69 (curr, last)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       16 (to L8)
+
+ 43           LOAD_FAST                0 (state)
+              LOAD_ATTR                2 (tokens)
+              LOAD_FAST                5 (last)
+              LOAD_CONST               4 (None)
+              BUILD_SLICE              2
+              DELETE_SUBSCR
+              RETURN_CONST             4 (None)
+
+ 42   L8:     RETURN_CONST             4 (None)

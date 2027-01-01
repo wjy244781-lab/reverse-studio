@@ -1,0 +1,300 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Terminal utilities.')
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('*',))
+              IMPORT_NAME              1 (termios)
+              CALL_INTRINSIC_1         2 (INTRINSIC_IMPORT_STAR)
+              POP_TOP
+
+  7           BUILD_LIST               0
+              LOAD_CONST               3 (('cfmakeraw', 'cfmakecbreak', 'setraw', 'setcbreak'))
+              LIST_EXTEND              1
+              STORE_NAME               2 (__all__)
+
+ 10           LOAD_CONST               1 (0)
+              STORE_NAME               3 (IFLAG)
+
+ 11           LOAD_CONST               4 (1)
+              STORE_NAME               4 (OFLAG)
+
+ 12           LOAD_CONST               5 (2)
+              STORE_NAME               5 (CFLAG)
+
+ 13           LOAD_CONST               6 (3)
+              STORE_NAME               6 (LFLAG)
+
+ 14           LOAD_CONST               7 (4)
+              STORE_NAME               7 (ISPEED)
+
+ 15           LOAD_CONST               8 (5)
+              STORE_NAME               8 (OSPEED)
+
+ 16           LOAD_CONST               9 (6)
+              STORE_NAME               9 (CC)
+
+ 18           LOAD_CONST              10 (<code object cfmakeraw at 0x000001F162935BA0, file "tty.py", line 18>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (cfmakeraw)
+
+ 46           LOAD_CONST              11 (<code object cfmakecbreak at 0x000001F162A0ED30, file "tty.py", line 46>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (cfmakecbreak)
+
+ 59           LOAD_NAME               12 (TCSAFLUSH)
+              BUILD_TUPLE              1
+              LOAD_CONST              12 (<code object setraw at 0x000001F162B27210, file "tty.py", line 59>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (setraw)
+
+ 67           LOAD_NAME               12 (TCSAFLUSH)
+              BUILD_TUPLE              1
+              LOAD_CONST              13 (<code object setcbreak at 0x000001F162B27340, file "tty.py", line 67>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              14 (setcbreak)
+              RETURN_CONST            14 (None)
+
+Disassembly of <code object cfmakeraw at 0x000001F162935BA0, file "tty.py", line 18>:
+ 18           RESUME                   0
+
+ 23           LOAD_FAST                0 (mode)
+              LOAD_GLOBAL              0 (IFLAG)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_GLOBAL              2 (IGNBRK)
+              LOAD_GLOBAL              4 (BRKINT)
+              BINARY_OP                7 (|)
+              LOAD_GLOBAL              6 (IGNPAR)
+              BINARY_OP                7 (|)
+              LOAD_GLOBAL              8 (PARMRK)
+              BINARY_OP                7 (|)
+              LOAD_GLOBAL             10 (INPCK)
+              BINARY_OP                7 (|)
+              LOAD_GLOBAL             12 (ISTRIP)
+              BINARY_OP                7 (|)
+
+ 24           LOAD_GLOBAL             14 (INLCR)
+
+ 23           BINARY_OP                7 (|)
+
+ 24           LOAD_GLOBAL             16 (IGNCR)
+
+ 23           BINARY_OP                7 (|)
+
+ 24           LOAD_GLOBAL             18 (ICRNL)
+
+ 23           BINARY_OP                7 (|)
+
+ 24           LOAD_GLOBAL             20 (IXON)
+
+ 23           BINARY_OP                7 (|)
+
+ 24           LOAD_GLOBAL             22 (IXANY)
+
+ 23           BINARY_OP                7 (|)
+
+ 24           LOAD_GLOBAL             24 (IXOFF)
+
+ 23           BINARY_OP                7 (|)
+              UNARY_INVERT
+              BINARY_OP               14 (&=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+
+ 27           LOAD_FAST                0 (mode)
+              LOAD_GLOBAL             26 (OFLAG)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_GLOBAL             28 (OPOST)
+              UNARY_INVERT
+              BINARY_OP               14 (&=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+
+ 31           LOAD_FAST                0 (mode)
+              LOAD_GLOBAL             30 (CFLAG)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_GLOBAL             32 (PARENB)
+              LOAD_GLOBAL             34 (CSIZE)
+              BINARY_OP                7 (|)
+              UNARY_INVERT
+              BINARY_OP               14 (&=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+
+ 32           LOAD_FAST                0 (mode)
+              LOAD_GLOBAL             30 (CFLAG)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_GLOBAL             36 (CS8)
+              BINARY_OP               20 (|=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+
+ 35           LOAD_FAST                0 (mode)
+              LOAD_GLOBAL             38 (LFLAG)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_GLOBAL             40 (ECHO)
+              LOAD_GLOBAL             42 (ECHOE)
+              BINARY_OP                7 (|)
+              LOAD_GLOBAL             44 (ECHOK)
+              BINARY_OP                7 (|)
+              LOAD_GLOBAL             46 (ECHONL)
+              BINARY_OP                7 (|)
+              LOAD_GLOBAL             48 (ICANON)
+              BINARY_OP                7 (|)
+
+ 36           LOAD_GLOBAL             50 (IEXTEN)
+
+ 35           BINARY_OP                7 (|)
+
+ 36           LOAD_GLOBAL             52 (ISIG)
+
+ 35           BINARY_OP                7 (|)
+
+ 36           LOAD_GLOBAL             54 (NOFLSH)
+
+ 35           BINARY_OP                7 (|)
+
+ 36           LOAD_GLOBAL             56 (TOSTOP)
+
+ 35           BINARY_OP                7 (|)
+              UNARY_INVERT
+              BINARY_OP               14 (&=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+
+ 42           LOAD_GLOBAL             59 (list + NULL)
+              LOAD_FAST                0 (mode)
+              LOAD_GLOBAL             60 (CC)
+              BINARY_SUBSCR
+              CALL                     1
+              LOAD_FAST                0 (mode)
+              LOAD_GLOBAL             60 (CC)
+              STORE_SUBSCR
+
+ 43           LOAD_CONST               1 (1)
+              LOAD_FAST                0 (mode)
+              LOAD_GLOBAL             60 (CC)
+              BINARY_SUBSCR
+              LOAD_GLOBAL             62 (VMIN)
+              STORE_SUBSCR
+
+ 44           LOAD_CONST               2 (0)
+              LOAD_FAST                0 (mode)
+              LOAD_GLOBAL             60 (CC)
+              BINARY_SUBSCR
+              LOAD_GLOBAL             64 (VTIME)
+              STORE_SUBSCR
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object cfmakecbreak at 0x000001F162A0ED30, file "tty.py", line 46>:
+ 46           RESUME                   0
+
+ 49           LOAD_FAST                0 (mode)
+              LOAD_GLOBAL              0 (LFLAG)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_GLOBAL              2 (ECHO)
+              LOAD_GLOBAL              4 (ICANON)
+              BINARY_OP                7 (|)
+              UNARY_INVERT
+              BINARY_OP               14 (&=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+
+ 55           LOAD_GLOBAL              7 (list + NULL)
+              LOAD_FAST                0 (mode)
+              LOAD_GLOBAL              8 (CC)
+              BINARY_SUBSCR
+              CALL                     1
+              LOAD_FAST                0 (mode)
+              LOAD_GLOBAL              8 (CC)
+              STORE_SUBSCR
+
+ 56           LOAD_CONST               1 (1)
+              LOAD_FAST                0 (mode)
+              LOAD_GLOBAL              8 (CC)
+              BINARY_SUBSCR
+              LOAD_GLOBAL             10 (VMIN)
+              STORE_SUBSCR
+
+ 57           LOAD_CONST               2 (0)
+              LOAD_FAST                0 (mode)
+              LOAD_GLOBAL              8 (CC)
+              BINARY_SUBSCR
+              LOAD_GLOBAL             12 (VTIME)
+              STORE_SUBSCR
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object setraw at 0x000001F162B27210, file "tty.py", line 59>:
+ 59           RESUME                   0
+
+ 61           LOAD_GLOBAL              1 (tcgetattr + NULL)
+              LOAD_FAST                0 (fd)
+              CALL                     1
+              STORE_FAST               2 (mode)
+
+ 62           LOAD_GLOBAL              3 (list + NULL)
+              LOAD_FAST                2 (mode)
+              CALL                     1
+              STORE_FAST               3 (new)
+
+ 63           LOAD_GLOBAL              5 (cfmakeraw + NULL)
+              LOAD_FAST                3 (new)
+              CALL                     1
+              POP_TOP
+
+ 64           LOAD_GLOBAL              7 (tcsetattr + NULL)
+              LOAD_FAST_LOAD_FAST      1 (fd, when)
+              LOAD_FAST                3 (new)
+              CALL                     3
+              POP_TOP
+
+ 65           LOAD_FAST                2 (mode)
+              RETURN_VALUE
+
+Disassembly of <code object setcbreak at 0x000001F162B27340, file "tty.py", line 67>:
+ 67           RESUME                   0
+
+ 69           LOAD_GLOBAL              1 (tcgetattr + NULL)
+              LOAD_FAST                0 (fd)
+              CALL                     1
+              STORE_FAST               2 (mode)
+
+ 70           LOAD_GLOBAL              3 (list + NULL)
+              LOAD_FAST                2 (mode)
+              CALL                     1
+              STORE_FAST               3 (new)
+
+ 71           LOAD_GLOBAL              5 (cfmakecbreak + NULL)
+              LOAD_FAST                3 (new)
+              CALL                     1
+              POP_TOP
+
+ 72           LOAD_GLOBAL              7 (tcsetattr + NULL)
+              LOAD_FAST_LOAD_FAST      1 (fd, when)
+              LOAD_FAST                3 (new)
+              CALL                     3
+              POP_TOP
+
+ 73           LOAD_FAST                2 (mode)
+              RETURN_VALUE

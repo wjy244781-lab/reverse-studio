@@ -1,0 +1,177 @@
+'''Helper utilities for integrating argcomplete with traitlets'''
+from __future__ import annotations
+import argparse
+import os
+import typing as t
+
+try:
+    import argcomplete
+    from argcomplete import CompletionFinder
+    
+    def get_argcomplete_cwords():
+        '''Get current words prior to completion point
+
+This is normally done in the `argcomplete.CompletionFinder` constructor,
+but is exposed here to allow `traitlets` to follow dynamic code-paths such
+as determining whether to evaluate a subcommand.
+'''
+        if '_ARGCOMPLETE' not in os.environ:
+            pass
+        return None
+        comp_line = os.environ['COMP_LINE']
+        comp_point = int(os.environ['COMP_POINT'])
+        
+        try:
+            (cword_prequote, cword_prefix, cword_suffix, comp_words, last_wordbreak_pos) = argcomplete.split_line(comp_line, comp_point)
+            start = int(os.environ['_ARGCOMPLETE']) - 1
+            comp_words = comp_words[start:]
+            return comp_words
+        except ModuleNotFoundError:
+            return None
+
+
+    
+    def increment_argcomplete_index():
+        '''Assumes ``$_ARGCOMPLETE`` is set and `argcomplete` is importable
+
+Increment the index pointed to by ``$_ARGCOMPLETE``, which is used to
+determine which word `argcomplete` should start evaluating the command-line.
+This may be useful to "inform" `argcomplete` that we have already evaluated
+the first word as a subcommand.
+'''
+        
+        try:
+            os.environ['_ARGCOMPLETE'] = str(int(os.environ['_ARGCOMPLETE']) + 1)
+            return None
+        except Exception:
+            
+            try:
+                argcomplete.debug('Unable to increment $_ARGCOMPLETE', os.environ['_ARGCOMPLETE'])
+                return None
+            except (KeyError, ModuleNotFoundError):
+                return None
+
+
+
+    
+    class ExtendedCompletionFinder(CompletionFinder):
+        _parser: 'argparse.ArgumentParser' = "An extension of CompletionFinder which dynamically completes class-trait based options\n\nThis finder adds a few functionalities:\n\n1. When completing options, it will add ``--Class.`` to the list of completions, for each\nclass in `Application.classes` that could complete the current option.\n2. If it detects that we are currently trying to complete an option related to ``--Class.``,\nit will add the corresponding config traits of Class to the `ArgumentParser` instance,\nso that the traits' completers can be used.\n3. If there are any subcommands, they are added as completions for the first word\n\nNote that we are avoiding adding all config traits of all classes to the `ArgumentParser`,\nwhich would be easier but would add more runtime overhead and would also make completions\nappear more spammy.\n\nThese changes do require using the internals of `argcomplete.CompletionFinder`.\n"
+        config_classes: 't.List[t.Any]' = []
+        subcommands: 't.List[str]' = []
+        
+        def match_class_completions(self, cword_prefix):
+            '''Match the word to be completed against our Configurable classes
+
+Check if cword_prefix could potentially match against --{class}. for any class
+in Application.classes.
+'''
+            class_completions = [ (cls, f'''--{cls.__name__}.''') for cls in self.config_classes ]
+            matched_completions = class_completions
+            if '.' in cword_prefix:
+                cword_prefix = cword_prefix[:cword_prefix.index('.') + 1]
+                matched_completions = [ (cls, c) for cls, c in class_completions if c == cword_prefix ]
+            return matched_completions
+            if len(cword_prefix) > 0:
+                matched_completions = [ (cls, c) for cls, c in class_completions if c.startswith(cword_prefix) ]
+            return matched_completions
+
+        
+        def inject_class_to_parser(self, cls):
+            """Add dummy arguments to our ArgumentParser for the traits of this class
+
+The argparse-based loader currently does not actually add any class traits to
+the constructed ArgumentParser, only the flags & aliaes. In order to work nicely
+with argcomplete's completers functionality, this method adds dummy arguments
+of the form --Class.trait to the ArgumentParser instance.
+
+This method should be called selectively to reduce runtime overhead and to avoid
+spamming options across all of Application.classes.
+"""
+            
+            try:
+                for traitname, trait in None(config = True).items():
+                    if not trait.metadata.get('argcompleter'):
+                        trait.metadata.get('argcompleter')
+                    completer = getattr(trait, 'argcompleter', None)
+                    multiplicity = trait.metadata.get('multiplicity')
+                    f'''--{cls.__name__}.{traitname}'''(type = str, help = trait.help, nargs = multiplicity).completer = self._parser.add_argument
+                None(config = True).items()
+                return None
+            except AttributeError:
+                return None
+
+
+        
+        def _get_completions(self, comp_words, cword_prefix, *args):
+            """Overridden to dynamically append --Class.trait arguments if appropriate
+
+Warning:
+    This does not (currently) support completions of the form
+    --Class1.Class2.<...>.trait, although this is valid for traitlets.
+    Part of the reason is that we don't currently have a way to identify
+    which classes may be used with Class1 as a parent.
+
+Warning:
+    This is an internal method in CompletionFinder and so the API might
+    be subject to drift.
+"""
+            prefix_chars = self._parser.prefix_chars
+            if len(cword_prefix) > 0:
+                len(cword_prefix) > 0
+            is_option = cword_prefix[0] in prefix_chars
+            if is_option:
+                matched_completions = self.match_class_completions(cword_prefix)
+                if len(matched_completions) == 1:
+                    matched_cls = matched_completions[0][0]
+                self.inject_class_to_parser(matched_cls)
+            elif not len(comp_words) > 0 and '.' in comp_words[-1] and is_option:
+                for prev_word in comp_words[::-1]:
+                    if not len(prev_word) > 0:
+                        continue
+                    if not prev_word[0] in prefix_chars:
+                        continue
+                    matched_completions = self.match_class_completions(prev_word)
+                    if matched_completions:
+                        matched_cls = matched_completions[0][0]
+                    self.inject_class_to_parser(matched_cls)
+                    comp_words[::-1]
+            completions = __class__()._get_completions(*(comp_words, cword_prefix, *args))
+            if self.subcommands and len(comp_words) == 1:
+                argcomplete.debug('Adding subcommands for', cword_prefix)
+            completions.extend(                (subc for subc in .0 if subc.startswith(cword_prefix))
+)
+            return completions
+
+        
+        def _get_option_completions(self, parser, cword_prefix):
+            '''Overridden to add --Class. completions when appropriate'''
+            completions = __class__()._get_option_completions(parser, cword_prefix)
+            if cword_prefix.endswith('.'):
+                pass
+            return completions
+            matched_completions = self.match_class_completions(cword_prefix)
+            if len(matched_completions) > 1:
+                pass
+            completions.extend(                (opt for cls, opt in .0)
+)
+            return completions
+
+        __static_attributes__ = ()
+        __classcell__ = __class__
+        return __class__
+
+    return None
+except ImportError:
+    
+    class StubModule:
+        
+        def __getattr__(self, attr):
+            if not attr.startswith('__'):
+                pass
+            raise ModuleNotFoundError("No module named 'argcomplete'")
+            raise AttributeError(f'''argcomplete stub module has no attribute \'{attr}\'''')
+
+
+    argcomplete = StubModule()
+    CompletionFinder = object
+    continue

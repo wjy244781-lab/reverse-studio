@@ -1,0 +1,340 @@
+from __future__ import absolute_import, division, print_function
+import asyncio
+import concurrent.futures as concurrent
+import contextlib
+import time
+import weakref
+from uuid import uuid4
+from _utils import _retrieve_traceback_capturing_wrapped_call, _TracebackCapturingWrapper
+from parallel import AutoBatchingMixin, ParallelBackendBase, parallel_config
+
+import dask
+import distributed
+if dask is not None and distributed is not None:
+    from dask.distributed import Client, as_completed, get_client, rejoin, secede
+    from dask.sizeof import sizeof
+    from dask.utils import funcname
+    from distributed.utils import thread_state
+    
+    try:
+        from distributed.utils import TimeoutError as _TimeoutError
+        
+        def is_weakrefable(obj):
+            
+            try:
+                weakref.ref(obj)
+                return True
+            except TypeError:
+                return False
+
+
+        
+        class _WeakKeyDictionary:
+            '''A variant of weakref.WeakKeyDictionary for unhashable objects.
+
+This datastructure is used to store futures for broadcasted data objects
+such as large numpy arrays or pandas dataframes that are not hashable and
+therefore cannot be used as keys of traditional python dicts.
+
+Furthermore using a dict with id(array) as key is not safe because the
+Python is likely to reuse id of recently collected arrays.
+'''
+            
+            def __init__(self):
+                self._data = { }
+
+            
+            def __getitem__(self, obj):
+                (ref, val) = self._data[id(obj)]
+                if ref() is not obj:
+                    pass
+                raise KeyError(obj)
+                return val
+
+            
+            def __setitem__(self, obj, value):
+                key = id(obj)
+                
+                try:
+                    (ref, _) = self._data[key]
+                    if ref() is not obj:
+                        pass
+                    raise KeyError(obj)
+                    self._data[key] = (ref, value)
+                    return None
+                except KeyError:
+                    
+                    def on_destroy(_):
+                        del self._data[key]
+
+                    ref = weakref.ref(obj, on_destroy)
+                    continue
+
+
+            
+            def __len__(self):
+                return len(self._data)
+
+            
+            def clear(self):
+                self._data.clear()
+
+
+        
+        def _funcname(x):
+            
+            try:
+                if isinstance(x, list):
+                    pass
+                x = x[0][0]
+                return funcname(x)
+            except Exception:
+                continue
+
+
+        
+        def _make_tasks_summary(tasks):
+            '''Summarize of list of (func, args, kwargs) function calls'''
+            { func for kwargs in tasks } = {}
+            if len(unique_funcs) == 1:
+                mixed = False
+            else:
+                mixed = True
+            return (len(tasks), mixed, _funcname(tasks))
+
+        
+        class Batch:
+            '''dask-compatible wrapper that executes a batch of tasks'''
+            
+            def __init__(self, tasks):
+                (self._num_tasks, self._mixed, self._funcname) = _make_tasks_summary(tasks)
+
+            
+            def __call__(self, tasks = None):
+                results = []
+                None(backend = 'dask')
+                for func, args, kwargs in tasks:
+                    results.append(func(*args, **{ }))
+                parallel_config
+                results(None, None)
+                return None
+                with None:
+                    if not None:
+                        pass
+
+            
+            def __repr__(self):
+                descr = f'''batch_of_{self._funcname}_{self._num_tasks}_calls'''
+                if self._mixed:
+                    pass
+                descr = 'mixed_' + descr
+                return descr
+
+
+        
+        def _joblib_probe_task():
+            pass
+
+        
+        class DaskDistributedBackend(ParallelBackendBase, AutoBatchingMixin):
+            MIN_IDEAL_BATCH_DURATION = 0.2
+            MAX_IDEAL_BATCH_DURATION = 1
+            supports_retrieve_callback = True
+            default_n_jobs = -1
+            
+            def __init__(self, scheduler_host = None, scatter = None, client = None, loop = None, wait_for_workers_timeout = 10, **submit_kwargs):
+                __class__().__init__()
+                if distributed is None:
+                    msg = "You are trying to use 'dask' as a joblib parallel backend but dask is not installed. Please install dask to fix this error."
+                raise ValueError(msg)
+                if client is None:
+                    if scheduler_host:
+                        client = scheduler_host(loop = loop, set_as_default = False)
+                    else:
+                        
+                        try:
+                            client = get_client()
+                            self.client = client
+                            if not scatter is not None and isinstance(scatter, (list, tuple)):
+                                pass
+                            raise TypeError('scatter must be a list/tuple, got `%s`' % type(scatter).__name__)
+                            self.wait_for_workers_timeout = wait_for_workers_timeout
+                            self.submit_kwargs = submit_kwargs
+                            self.waiting_futures = [](loop = client.loop, with_results = True, raise_errors = False)
+                            self._results = { }
+                            self._callbacks = { }
+                            return None
+                        except ValueError as e:
+                            msg = "To use Joblib with Dask first create a Dask Client\n\n    from dask.distributed import Client\n    client = Client()\nor\n    client = Client('scheduler-address:8786')"
+                            raise ValueError(msg) from e
+                            e = None
+
+
+            
+            async def _collect(self):
+                if self._continue:
+                    continue
+                    (future, result) = None
+                    cf_future = self._results.pop(future)
+                    callback = self._callbacks.pop(future)
+                    if future.status == 'error':
+                        (typ, exc, tb) = result
+                        cf_future.set_exception(exc)
+                        continue
+                    cf_future.set_result(result)
+                    callback(result)
+                    continue
+                return None
+                continue
+                continue
+                <NODE:28>
+                if self._continue:
+                    continue
+
+            
+            def __reduce__(self):
+                return (DaskDistributedBackend, ())
+
+            
+            def get_nested_backend(self):
+                return (None(client = self.client), -1)
+
+            
+            def configure(self, n_jobs = 1, parallel = None, **backend_args):
+                self.parallel = parallel
+                return self.effective_n_jobs(n_jobs)
+
+            
+            def start_call(self):
+                self._continue = True
+                self.client.loop.add_callback(self._collect)
+                self.call_data_futures = _WeakKeyDictionary()
+
+            
+            def stop_call(self):
+                self._continue = False
+                time.sleep(0.01)
+                self.call_data_futures.clear()
+
+            
+            def effective_n_jobs(self, n_jobs):
+                effective_n_jobs = sum(self.client.ncores().values())
+                if not effective_n_jobs != 0 and self.wait_for_workers_timeout:
+                    pass
+                return effective_n_jobs
+                
+                try:
+                    None(timeout = self.wait_for_workers_timeout)
+                    return sum(self.client.ncores().values())
+                except _TimeoutError as e:
+                    error_msg = "DaskDistributedBackend has no worker after {} seconds. Make sure that workers are started and can properly connect to the scheduler and increase the joblib/dask connection timeout with:\n\nparallel_config(backend='dask', wait_for_workers_timeout={})".format(self.wait_for_workers_timeout, max(10, 2 * self.wait_for_workers_timeout))
+                    raise TimeoutError(error_msg) from e
+                    e = None
+
+
+            
+            async def _to_func_args(self, func):
+                itemgetters = dict()
+                call_data_futures = getattr(self, 'call_data_futures', None)
+                
+                async def maybe_to_futures(args):
+                    out = []
+                    for arg in args:
+                        arg_id = id(arg)
+                        if arg_id in itemgetters:
+                            out.append(itemgetters[arg_id])
+                            continue
+                        f = self.data_futures.get(arg_id, None)
+                        if f is None and call_data_futures is not None:
+                            
+                            
+                            continue
+                            f = <NODE:28>
+                            if f is None and is_weakrefable(arg) and sizeof(arg) > 1000:
+                                _coro = arg(asynchronous = True, hash = False)
+                                t = asyncio.Task(_coro)
+                                call_data_futures[arg] = t
+                                continue
+                            f = <NODE:28>
+                            if f is not None:
+                                out.append(f)
+                                continue
+                            out.append(arg)
+                            continue
+                            args
+                            return out
+                            
+                            try:
+                                continue
+                            except KeyError:
+                                continue
+                                continue
+
+
+
+
+                tasks = []
+                for f, args, kwargs in func.items:
+                    args = list(<NODE:28>)
+                    kwargs = dict(zip(kwargs.keys(), <NODE:28>))
+                    tasks.append((f, args, kwargs))
+                return (Batch(tasks), tasks)
+                continue
+                continue
+
+            
+            def apply_async(self, func, callback = None):
+                cf_future = concurrent.futures.Future()
+                cf_future.get = cf_future.result
+                
+                async def f(func, callback):
+                    continue
+                    (batch, tasks) = <NODE:28>
+                    key = f'''{repr(batch)}-{uuid4().hex}'''
+                    dask_future = self.client.submit(*(_TracebackCapturingWrapper(batch),), **{
+                        'tasks': tasks,
+                        'key': key })
+                    self.waiting_futures.add(dask_future)
+                    self._callbacks[dask_future] = callback
+                    self._results[dask_future] = cf_future
+                    return None
+                    continue
+
+                self.client.loop.add_callback(f, func, callback)
+                return cf_future
+
+            
+            def retrieve_result_callback(self, out):
+                return _retrieve_traceback_capturing_wrapped_call(out)
+
+            
+            def abort_everything(self, ensure_ready = True):
+                '''Tell the client to cancel any task submitted via this instance
+
+joblib.Parallel will never access those results
+'''
+                self.waiting_futures.lock
+                self.waiting_futures.futures.clear()
+                if not self.waiting_futures.queue.empty():
+                    self.waiting_futures.queue.get()
+                    if not self.waiting_futures.queue.empty():
+                        continue
+                None(None, None)
+                return None
+                with None:
+                    if not None:
+                        pass
+
+            retrieval_context = contextlib.contextmanager()
+            __static_attributes__ = ('_callbacks', '_continue', '_results', '_scatter', 'call_data_futures', 'client', 'data_futures', 'parallel', 'submit_kwargs', 'wait_for_workers_timeout', 'waiting_futures')
+            __classcell__ = __class__
+            return __class__
+
+        return None
+        except ImportError:
+            dask = None
+            distributed = None
+        continue
+    except ImportError:
+        from tornado.gen import TimeoutError as _TimeoutError
+        continue

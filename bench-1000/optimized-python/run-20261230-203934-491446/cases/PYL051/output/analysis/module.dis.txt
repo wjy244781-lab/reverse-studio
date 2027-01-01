@@ -1,0 +1,324 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Registration facilities for DOM. This module should not be used\ndirectly. Instead, the functions getDOMImplementation and\nregisterDOMImplementation should be imported from xml.dom.')
+              STORE_NAME               0 (__doc__)
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (sys)
+              STORE_NAME               1 (sys)
+
+ 12           LOAD_CONST               3 ('xml.dom.minidom')
+
+ 13           LOAD_CONST               4 ('xml.dom.DOMImplementation')
+
+ 11           LOAD_CONST               5 (('minidom', '4DOM'))
+              BUILD_CONST_KEY_MAP      2
+              STORE_NAME               2 (well_known_implementations)
+
+ 19           BUILD_MAP                0
+              STORE_NAME               3 (registered)
+
+ 21           LOAD_CONST               6 (<code object registerDOMImplementation at 0x00000213C24A6950, file "xml/dom/domreg.py", line 21>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (registerDOMImplementation)
+
+ 32           LOAD_CONST               7 (<code object _good_enough at 0x00000213C25061F0, file "xml/dom/domreg.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (_good_enough)
+
+ 39           LOAD_CONST              10 ((None, ()))
+              LOAD_CONST               8 (<code object getDOMImplementation at 0x00000213C1E78FD0, file "xml/dom/domreg.py", line 39>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (getDOMImplementation)
+
+ 82           LOAD_CONST               9 (<code object _parse_feature_string at 0x00000213C1F6F0F0, file "xml/dom/domreg.py", line 82>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (_parse_feature_string)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object registerDOMImplementation at 0x00000213C24A6950, file "xml/dom/domreg.py", line 21>:
+ 21           RESUME                   0
+
+ 30           LOAD_FAST                1 (factory)
+              LOAD_GLOBAL              0 (registered)
+              LOAD_FAST                0 (name)
+              STORE_SUBSCR
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object _good_enough at 0x00000213C25061F0, file "xml/dom/domreg.py", line 32>:
+ 32           RESUME                   0
+
+ 34           LOAD_FAST                1 (features)
+              GET_ITER
+      L1:     FOR_ITER                29 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (f, v)
+
+ 35           LOAD_FAST                0 (dom)
+              LOAD_ATTR                1 (hasFeature + NULL|self)
+              LOAD_FAST_LOAD_FAST     35 (f, v)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L2)
+              JUMP_BACKWARD           29 (to L1)
+
+ 36   L2:     POP_TOP
+              RETURN_CONST             1 (0)
+
+ 34   L3:     END_FOR
+              POP_TOP
+
+ 37           RETURN_CONST             2 (1)
+
+Disassembly of <code object getDOMImplementation at 0x00000213C1E78FD0, file "xml/dom/domreg.py", line 39>:
+  39            RESUME                   0
+
+  52            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              0 (os)
+                STORE_FAST               2 (os)
+
+  53            LOAD_CONST               2 (None)
+                STORE_FAST               3 (creator)
+
+  54            LOAD_GLOBAL              2 (well_known_implementations)
+                LOAD_ATTR                5 (get + NULL|self)
+                LOAD_FAST                0 (name)
+                CALL                     1
+                STORE_FAST               4 (mod)
+
+  55            LOAD_FAST                4 (mod)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       31 (to L1)
+
+  56            LOAD_GLOBAL              7 (__import__ + NULL)
+                LOAD_FAST                4 (mod)
+                BUILD_MAP                0
+                BUILD_MAP                0
+                LOAD_CONST               3 ('getDOMImplementation')
+                BUILD_LIST               1
+                CALL                     4
+                STORE_FAST               4 (mod)
+
+  57            LOAD_FAST                4 (mod)
+                LOAD_ATTR                9 (getDOMImplementation + NULL|self)
+                CALL                     0
+                RETURN_VALUE
+
+  58    L1:     LOAD_FAST                0 (name)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       14 (to L2)
+
+  59            LOAD_GLOBAL             10 (registered)
+                LOAD_FAST                0 (name)
+                BINARY_SUBSCR
+                PUSH_NULL
+                CALL                     0
+                RETURN_VALUE
+
+  60    L2:     LOAD_GLOBAL             12 (sys)
+                LOAD_ATTR               14 (flags)
+                LOAD_ATTR               16 (ignore_environment)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        38 (to L3)
+                LOAD_CONST               4 ('PYTHON_DOM')
+                LOAD_FAST                2 (os)
+                LOAD_ATTR               18 (environ)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       22 (to L3)
+
+  61            LOAD_GLOBAL              9 (getDOMImplementation + NULL)
+                LOAD_FAST                2 (os)
+                LOAD_ATTR               18 (environ)
+                LOAD_CONST               4 ('PYTHON_DOM')
+                BINARY_SUBSCR
+                LOAD_CONST               5 (('name',))
+                CALL_KW                  1
+                RETURN_VALUE
+
+  65    L3:     LOAD_GLOBAL             21 (isinstance + NULL)
+                LOAD_FAST                1 (features)
+                LOAD_GLOBAL             22 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L4)
+
+  66            LOAD_GLOBAL             25 (_parse_feature_string + NULL)
+                LOAD_FAST                1 (features)
+                CALL                     1
+                STORE_FAST               1 (features)
+
+  67    L4:     LOAD_GLOBAL             10 (registered)
+                LOAD_ATTR               27 (values + NULL|self)
+                CALL                     0
+                GET_ITER
+        L5:     FOR_ITER                30 (to L7)
+                STORE_FAST               3 (creator)
+
+  68            LOAD_FAST                3 (creator)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               5 (dom)
+
+  69            LOAD_GLOBAL             29 (_good_enough + NULL)
+                LOAD_FAST_LOAD_FAST     81 (dom, features)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L6)
+                JUMP_BACKWARD           28 (to L5)
+
+  70    L6:     LOAD_FAST                5 (dom)
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+  67    L7:     END_FOR
+                POP_TOP
+
+  72            LOAD_GLOBAL              2 (well_known_implementations)
+                LOAD_ATTR               31 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+        L8:     FOR_ITER                33 (to L12)
+                STORE_FAST               3 (creator)
+
+  73            NOP
+
+  74    L9:     LOAD_GLOBAL              9 (getDOMImplementation + NULL)
+                LOAD_FAST                3 (creator)
+                LOAD_CONST               5 (('name',))
+                CALL_KW                  1
+                STORE_FAST               5 (dom)
+
+  77   L10:     LOAD_GLOBAL             29 (_good_enough + NULL)
+                LOAD_FAST_LOAD_FAST     81 (dom, features)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L11)
+                JUMP_BACKWARD           31 (to L8)
+
+  78   L11:     LOAD_FAST                5 (dom)
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+  72   L12:     END_FOR
+                POP_TOP
+
+  80            LOAD_GLOBAL             35 (ImportError + NULL)
+                LOAD_CONST               6 ('no suitable DOM implementation found')
+                CALL                     1
+                RAISE_VARARGS            1
+
+  --   L13:     PUSH_EXC_INFO
+
+  75            LOAD_GLOBAL             32 (Exception)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L15)
+                POP_TOP
+
+  76   L14:     POP_EXCEPT
+                JUMP_BACKWARD           61 (to L8)
+
+  75   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L9 to L10 -> L13 [1]
+  L13 to L14 -> L16 [2] lasti
+  L15 to L16 -> L16 [2] lasti
+
+Disassembly of <code object _parse_feature_string at 0x00000213C1F6F0F0, file "xml/dom/domreg.py", line 82>:
+ 82           RESUME                   0
+
+ 83           BUILD_LIST               0
+              STORE_FAST               1 (features)
+
+ 84           LOAD_FAST                0 (s)
+              LOAD_ATTR                1 (split + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (parts)
+
+ 85           LOAD_CONST               1 (0)
+              STORE_FAST               3 (i)
+
+ 86           LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                2 (parts)
+              CALL                     1
+              STORE_FAST               4 (length)
+
+ 87           LOAD_FAST_LOAD_FAST     52 (i, length)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       85 (to L4)
+
+ 88   L1:     LOAD_FAST_LOAD_FAST     35 (parts, i)
+              BINARY_SUBSCR
+              STORE_FAST               5 (feature)
+
+ 89           LOAD_FAST                5 (feature)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_CONST               2 ('0123456789')
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       15 (to L2)
+
+ 90           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               3 ('bad feature name: ')
+              LOAD_FAST                5 (feature)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 91   L2:     LOAD_FAST                3 (i)
+              LOAD_CONST               4 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (i)
+
+ 92           LOAD_CONST               0 (None)
+              STORE_FAST               6 (version)
+
+ 93           LOAD_FAST_LOAD_FAST     52 (i, length)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       20 (to L3)
+
+ 94           LOAD_FAST_LOAD_FAST     35 (parts, i)
+              BINARY_SUBSCR
+              STORE_FAST               7 (v)
+
+ 95           LOAD_FAST                7 (v)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_CONST               2 ('0123456789')
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE        7 (to L3)
+
+ 96           LOAD_FAST                3 (i)
+              LOAD_CONST               4 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (i)
+
+ 97           LOAD_FAST                7 (v)
+              STORE_FAST               6 (version)
+
+ 98   L3:     LOAD_FAST                1 (features)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST_LOAD_FAST     86 (feature, version)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+ 87           LOAD_FAST_LOAD_FAST     52 (i, length)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L4)
+              JUMP_BACKWARD           85 (to L1)
+
+ 99   L4:     LOAD_GLOBAL              9 (tuple + NULL)
+              LOAD_FAST                1 (features)
+              CALL                     1
+              RETURN_VALUE

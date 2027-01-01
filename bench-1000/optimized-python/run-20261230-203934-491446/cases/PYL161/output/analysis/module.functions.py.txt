@@ -1,0 +1,19 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 948 行
+def foo(n):
+    print('foo(', n, ')')
+    x = bar(n * 10)
+    print('bar returned', x)
+    return None
+
+# 原文件第 953 行
+def bar(a):
+    print('bar(', a, ')')
+    return a / 2
+
+# 原文件第 957 行
+def test():
+    t = Tdb()
+    t.run('import bdb; bdb.foo(10)')
+    return None

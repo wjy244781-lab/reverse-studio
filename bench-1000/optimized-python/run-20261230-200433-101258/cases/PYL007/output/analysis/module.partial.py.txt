@@ -1,0 +1,54 @@
+import _curses
+_capability_names = {
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{
+        _curses.KEY_UP: 'kcuu1',
+        _curses.KEY_UNDO: 'kund',
+        _curses.KEY_SUSPEND: 'kspd',
+        _curses.KEY_SUNDO: 'kUND',
+        _curses.KEY_STAB: 'khts',
+        _curses.KEY_SSUSPEND: 'kSPD',
+        _curses.KEY_SSAVE: 'kSAV',
+        _curses.KEY_SRSUME: 'kRES',
+        _curses.KEY_SRIGHT: 'kRIT',
+        _curses.KEY_SREPLACE: 'kRPL',
+        _curses.KEY_SREDO: 'kRDO',
+        _curses.KEY_SR: 'kri',
+        _curses.KEY_SPRINT: 'kPRT' } }
+
+def has_key(ch):
+    if isinstance(ch, str):
+        pass
+    ch = ord(ch)
+    capability_name = _capability_names.get(ch)
+    if capability_name is None:
+        pass
+    return False
+    if _curses.tigetstr(capability_name):
+        pass
+    return True
+    return False
+
+if __name__ == '__main__':
+    L = []
+    _curses.initscr()
+    for key in _capability_names.keys():
+        system = _curses.has_key(key)
+        python = has_key(key)
+        if not system != python:
+            continue
+        L.append('Mismatch for key %s, system=%i, Python=%i' % (_curses.keyname(key), system, python))
+    _curses.endwin()
+    for i in L:
+        print(i)
+return None
+return None
+_curses.endwin()
+for i in L:
+    print(i)

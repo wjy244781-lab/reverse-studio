@@ -1,0 +1,879 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('A decorator-based method of constructing IPython magics with `argparse`\noption handling.\n\nNew magic functions can be defined like so::\n\n    from IPython.core.magic_arguments import (argument, magic_arguments,\n        parse_argstring)\n\n    @magic_arguments()\n    @argument(\'-o\', \'--option\', help=\'An optional argument.\')\n    @argument(\'arg\', type=int, help=\'An integer positional argument.\')\n    def magic_cool(self, arg):\n        """ A really cool magic command.\n\n    """\n        args = parse_argstring(magic_cool, arg)\n        ...\n\nThe `@magic_arguments` decorator marks the function as having argparse arguments.\nThe `@argument` decorator adds an argument using the same syntax as argparse\'s\n`add_argument()` method. More sophisticated uses may also require the\n`@argument_group` or `@kwds` decorator to customize the formatting and the\nparsing.\n\nHelp text for the magic is automatically generated from the docstring and the\narguments::\n\n    In[1]: %cool?\n        %cool [-o OPTION] arg\n\n        A really cool magic command.\n\n        positional arguments:\n          arg                   An integer positional argument.\n\n        optional arguments:\n          -o OPTION, --option OPTION\n                                An optional argument.\n\nHere is an elaborated example that uses default parameters in `argument` and calls the `args` in the cell magic::\n\n    from IPython.core.magic import register_cell_magic\n    from IPython.core.magic_arguments import (argument, magic_arguments,\n                                            parse_argstring)\n\n\n    @magic_arguments()\n    @argument(\n        "--option",\n        "-o",\n        help=("Add an option here"),\n    )\n    @argument(\n        "--style",\n        "-s",\n        default="foo",\n        help=("Add some style arguments"),\n    )\n    @register_cell_magic\n    def my_cell_magic(line, cell):\n        args = parse_argstring(my_cell_magic, line)\n        print(f"{args.option=}")\n        print(f"{args.style=}")\n        print(f"{cell=}")\n\nIn a jupyter notebook, this cell magic can be executed like this::\n\n    %%my_cell_magic -o Hello\n    print("bar")\n    i = 42\n\nInheritance diagram:\n\n.. inheritance-diagram:: IPython.core.magic_arguments\n   :parts: 3\n\n')
+              STORE_NAME               0 (__doc__)
+
+ 85           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (argparse)
+              STORE_NAME               1 (argparse)
+
+ 86           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (re)
+              STORE_NAME               2 (re)
+
+ 89           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('UsageError',))
+              IMPORT_NAME              3 (IPython.core.error)
+              IMPORT_FROM              4 (UsageError)
+              STORE_NAME               4 (UsageError)
+              POP_TOP
+
+ 90           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('undoc',))
+              IMPORT_NAME              5 (IPython.utils.decorators)
+              IMPORT_FROM              6 (undoc)
+              STORE_NAME               6 (undoc)
+              POP_TOP
+
+ 91           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('arg_split',))
+              IMPORT_NAME              7 (IPython.utils.process)
+              IMPORT_FROM              8 (arg_split)
+              STORE_NAME               8 (arg_split)
+              POP_TOP
+
+ 92           LOAD_CONST               1 (0)
+              LOAD_CONST               6 (('dedent',))
+              IMPORT_NAME              9 (IPython.utils.text)
+              IMPORT_FROM             10 (dedent)
+              STORE_NAME              10 (dedent)
+              POP_TOP
+
+ 94           LOAD_NAME                2 (re)
+              LOAD_ATTR               22 (compile)
+              PUSH_NULL
+              LOAD_CONST               7 ('[a-zA-Z][a-zA-Z0-9_-]*$')
+              CALL                     1
+              STORE_NAME              12 (NAME_RE)
+
+ 96           LOAD_NAME                6 (undoc)
+
+ 97           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object MagicHelpFormatter at 0x000002D3847F07A0, file "IPython/core/magic_arguments.py", line 96>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('MagicHelpFormatter')
+              LOAD_NAME                1 (argparse)
+              LOAD_ATTR               26 (RawDescriptionHelpFormatter)
+              CALL                     3
+
+ 96           CALL                     0
+
+ 97           STORE_NAME              14 (MagicHelpFormatter)
+
+137           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object MagicArgumentParser at 0x000002D3848A6310, file "IPython/core/magic_arguments.py", line 137>)
+              MAKE_FUNCTION
+              LOAD_CONST              11 ('MagicArgumentParser')
+              LOAD_NAME                1 (argparse)
+              LOAD_ATTR               30 (ArgumentParser)
+              CALL                     3
+              STORE_NAME              16 (MagicArgumentParser)
+
+173           LOAD_CONST              12 (<code object construct_parser at 0x000002D3847A5E30, file "IPython/core/magic_arguments.py", line 173>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (construct_parser)
+
+195           LOAD_CONST              13 (False)
+              LOAD_CONST              14 (('partial',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST              15 (<code object parse_argstring at 0x000002D384832630, file "IPython/core/magic_arguments.py", line 195>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              18 (parse_argstring)
+
+201           LOAD_CONST              16 (<code object real_name at 0x000002D3848074B0, file "IPython/core/magic_arguments.py", line 201>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (real_name)
+
+210           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              17 (<code object ArgDecorator at 0x000002D3847ECE40, file "IPython/core/magic_arguments.py", line 210>)
+              MAKE_FUNCTION
+              LOAD_CONST              18 ('ArgDecorator')
+              CALL                     2
+              STORE_NAME              20 (ArgDecorator)
+
+227           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              19 (<code object magic_arguments at 0x000002D3848A04E0, file "IPython/core/magic_arguments.py", line 227>)
+              MAKE_FUNCTION
+              LOAD_CONST              20 ('magic_arguments')
+              LOAD_NAME               20 (ArgDecorator)
+              CALL                     3
+              STORE_NAME              21 (magic_arguments)
+
+247           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              21 (<code object ArgMethodWrapper at 0x000002D384832730, file "IPython/core/magic_arguments.py", line 247>)
+              MAKE_FUNCTION
+              LOAD_CONST              22 ('ArgMethodWrapper')
+              LOAD_NAME               20 (ArgDecorator)
+              CALL                     3
+              STORE_NAME              22 (ArgMethodWrapper)
+
+271           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              23 (<code object argument at 0x000002D3848A08A0, file "IPython/core/magic_arguments.py", line 271>)
+              MAKE_FUNCTION
+              LOAD_CONST              24 ('argument')
+              LOAD_NAME               22 (ArgMethodWrapper)
+              CALL                     3
+              STORE_NAME              23 (argument)
+
+279           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              25 (<code object defaults at 0x000002D3848A0990, file "IPython/core/magic_arguments.py", line 279>)
+              MAKE_FUNCTION
+              LOAD_CONST              26 ('defaults')
+              LOAD_NAME               22 (ArgMethodWrapper)
+              CALL                     3
+              STORE_NAME              24 (defaults)
+
+287           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              27 (<code object argument_group at 0x000002D3848A0A80, file "IPython/core/magic_arguments.py", line 287>)
+              MAKE_FUNCTION
+              LOAD_CONST              28 ('argument_group')
+              LOAD_NAME               22 (ArgMethodWrapper)
+              CALL                     3
+              STORE_NAME              25 (argument_group)
+
+299           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              29 (<code object kwds at 0x000002D384832830, file "IPython/core/magic_arguments.py", line 299>)
+              MAKE_FUNCTION
+              LOAD_CONST              30 ('kwds')
+              LOAD_NAME               20 (ArgDecorator)
+              CALL                     3
+              STORE_NAME              26 (kwds)
+
+311           BUILD_LIST               0
+              LOAD_CONST              31 (('magic_arguments', 'argument', 'argument_group', 'kwds', 'parse_argstring'))
+              LIST_EXTEND              1
+              STORE_NAME              27 (__all__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object MagicHelpFormatter at 0x000002D3847F07A0, file "IPython/core/magic_arguments.py", line 96>:
+  --           MAKE_CELL                0 (__class__)
+
+  96           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MagicHelpFormatter')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (96)
+               STORE_NAME               3 (__firstlineno__)
+
+  98           LOAD_CONST               2 ('A HelpFormatter with a couple of changes to meet our needs.\n    ')
+               STORE_NAME               4 (__doc__)
+
+ 101           LOAD_CONST               3 (<code object _fill_text at 0x000002D3848A61F0, file "IPython/core/magic_arguments.py", line 101>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (_fill_text)
+
+ 105           LOAD_CONST               4 (<code object _format_action_invocation at 0x000002D384592AF0, file "IPython/core/magic_arguments.py", line 105>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (_format_action_invocation)
+
+ 134           LOAD_CONST               7 (('::\n\n  %',))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               5 (<code object add_usage at 0x000002D384830F30, file "IPython/core/magic_arguments.py", line 134>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (add_usage)
+               LOAD_CONST               6 (())
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object _fill_text at 0x000002D3848A61F0, file "IPython/core/magic_arguments.py", line 101>:
+101           RESUME                   0
+
+102           LOAD_GLOBAL              0 (argparse)
+              LOAD_ATTR                2 (RawDescriptionHelpFormatter)
+              LOAD_ATTR                5 (_fill_text + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_GLOBAL              7 (dedent + NULL)
+              LOAD_FAST                1 (text)
+              CALL                     1
+              LOAD_FAST_LOAD_FAST     35 (width, indent)
+              CALL                     4
+              RETURN_VALUE
+
+Disassembly of <code object _format_action_invocation at 0x000002D384592AF0, file "IPython/core/magic_arguments.py", line 105>:
+105           RESUME                   0
+
+106           LOAD_FAST                1 (action)
+              LOAD_ATTR                0 (option_strings)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        37 (to L1)
+
+107           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_metavar_formatter + NULL|self)
+              LOAD_FAST_LOAD_FAST     17 (action, action)
+              LOAD_ATTR                4 (dest)
+              CALL                     2
+              PUSH_NULL
+              LOAD_CONST               1 (1)
+              CALL                     1
+              UNPACK_SEQUENCE          1
+              STORE_FAST               2 (metavar)
+
+108           LOAD_FAST                2 (metavar)
+              RETURN_VALUE
+
+111   L1:     BUILD_LIST               0
+              STORE_FAST               3 (parts)
+
+115           LOAD_FAST                1 (action)
+              LOAD_ATTR                6 (nargs)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       28 (to L2)
+
+116           LOAD_FAST                3 (parts)
+              LOAD_ATTR                9 (extend + NULL|self)
+              LOAD_FAST                1 (action)
+              LOAD_ATTR                0 (option_strings)
+              CALL                     1
+              POP_TOP
+              JUMP_FORWARD           117 (to L6)
+
+121   L2:     LOAD_FAST                1 (action)
+              LOAD_ATTR                4 (dest)
+              LOAD_ATTR               11 (upper + NULL|self)
+              CALL                     0
+              STORE_FAST               4 (default)
+
+122           LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (_format_args + NULL|self)
+              LOAD_FAST_LOAD_FAST     20 (action, default)
+              CALL                     2
+              STORE_FAST               5 (args_string)
+
+125           LOAD_GLOBAL             14 (NAME_RE)
+              LOAD_ATTR               17 (match + NULL|self)
+              LOAD_FAST                5 (args_string)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         5 (to L3)
+
+126           LOAD_CONST               3 ('<%s>')
+              LOAD_FAST                5 (args_string)
+              BINARY_OP                6 (%)
+              STORE_FAST               5 (args_string)
+
+127   L3:     LOAD_FAST                1 (action)
+              LOAD_ATTR                0 (option_strings)
+              GET_ITER
+      L4:     FOR_ITER                27 (to L5)
+              STORE_FAST               6 (option_string)
+
+128           LOAD_FAST                3 (parts)
+              LOAD_ATTR               19 (append + NULL|self)
+              LOAD_FAST                6 (option_string)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' ')
+              LOAD_FAST                5 (args_string)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           29 (to L4)
+
+127   L5:     END_FOR
+              POP_TOP
+
+130   L6:     LOAD_CONST               5 (', ')
+              LOAD_ATTR               21 (join + NULL|self)
+              LOAD_FAST                3 (parts)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object add_usage at 0x000002D384830F30, file "IPython/core/magic_arguments.py", line 134>:
+  --           COPY_FREE_VARS           1
+
+ 134           RESUME                   0
+
+ 135           LOAD_GLOBAL              0 (super)
+               LOAD_GLOBAL              2 (MagicHelpFormatter)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         11 (add_usage + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (usage, actions)
+               LOAD_FAST_LOAD_FAST     52 (groups, prefix)
+               CALL                     4
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object MagicArgumentParser at 0x000002D3848A6310, file "IPython/core/magic_arguments.py", line 137>:
+  --           MAKE_CELL                0 (__class__)
+
+ 137           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MagicArgumentParser')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (137)
+               STORE_NAME               3 (__firstlineno__)
+
+ 138           LOAD_CONST               2 ('An ArgumentParser tweaked for use by IPython magics.\n    ')
+               STORE_NAME               4 (__doc__)
+
+ 141           LOAD_CONST               3 (None)
+
+ 142           LOAD_CONST               3 (None)
+
+ 143           LOAD_CONST               3 (None)
+
+ 144           LOAD_CONST               3 (None)
+
+ 145           LOAD_CONST               3 (None)
+
+ 146           LOAD_NAME                5 (MagicHelpFormatter)
+
+ 147           LOAD_CONST               4 ('-')
+
+ 148           LOAD_CONST               3 (None)
+
+ 149           LOAD_CONST               5 ('error')
+
+ 150           LOAD_CONST               6 (False)
+
+ 140           BUILD_TUPLE             10
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               7 (<code object __init__ at 0x000002D3847F2010, file "IPython/core/magic_arguments.py", line 140>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (__init__)
+
+ 159           LOAD_CONST               8 (<code object error at 0x000002D3847B2790, file "IPython/core/magic_arguments.py", line 159>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (error)
+
+ 164           LOAD_CONST               6 (False)
+               LOAD_CONST               9 (('partial',))
+               BUILD_CONST_KEY_MAP      1
+               LOAD_CONST              10 (<code object parse_argstring at 0x000002D3847BF370, file "IPython/core/magic_arguments.py", line 164>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME               8 (parse_argstring)
+               LOAD_CONST              11 (())
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              10 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000002D3847F2010, file "IPython/core/magic_arguments.py", line 140>:
+  --           COPY_FREE_VARS           1
+
+ 140           RESUME                   0
+
+ 151           LOAD_FAST                5 (parents)
+               POP_JUMP_IF_NOT_NONE     2 (to L1)
+
+ 152           BUILD_LIST               0
+               STORE_FAST               5 (parents)
+
+ 153   L1:     LOAD_GLOBAL              0 (super)
+               LOAD_GLOBAL              2 (MagicArgumentParser)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         11 (__init__ + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (prog, usage)
+
+ 154           LOAD_FAST_LOAD_FAST     52 (description, epilog)
+
+ 155           LOAD_FAST_LOAD_FAST     86 (parents, formatter_class)
+
+ 156           LOAD_FAST_LOAD_FAST    120 (prefix_chars, argument_default)
+
+ 157           LOAD_FAST_LOAD_FAST    154 (conflict_handler, add_help)
+
+ 153           LOAD_CONST               1 (('prog', 'usage', 'description', 'epilog', 'parents', 'formatter_class', 'prefix_chars', 'argument_default', 'conflict_handler', 'add_help'))
+               CALL_KW                 10
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object error at 0x000002D3847B2790, file "IPython/core/magic_arguments.py", line 159>:
+159           RESUME                   0
+
+162           LOAD_GLOBAL              1 (UsageError + NULL)
+              LOAD_FAST                1 (message)
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object parse_argstring at 0x000002D3847BF370, file "IPython/core/magic_arguments.py", line 164>:
+164           RESUME                   0
+
+167           LOAD_GLOBAL              1 (arg_split + NULL)
+              LOAD_FAST_LOAD_FAST     18 (argstring, partial)
+              TO_BOOL
+              UNARY_NOT
+              LOAD_CONST               1 (('strict',))
+              CALL_KW                  2
+              STORE_FAST               3 (argv)
+
+168           LOAD_FAST                2 (partial)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+169           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (parse_known_args + NULL|self)
+              LOAD_FAST                3 (argv)
+              CALL                     1
+              RETURN_VALUE
+
+170   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (parse_args + NULL|self)
+              LOAD_FAST                3 (argv)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object construct_parser at 0x000002D3847A5E30, file "IPython/core/magic_arguments.py", line 173>:
+173           RESUME                   0
+
+176           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                0 (magic_func)
+              LOAD_CONST               1 ('argcmd_kwds')
+              BUILD_MAP                0
+              CALL                     3
+              STORE_FAST               1 (kwds)
+
+177           LOAD_CONST               2 ('description')
+              LOAD_FAST                1 (kwds)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       16 (to L1)
+
+178           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                0 (magic_func)
+              LOAD_CONST               3 ('__doc__')
+              LOAD_CONST               4 (None)
+              CALL                     3
+              LOAD_FAST                1 (kwds)
+              LOAD_CONST               2 ('description')
+              STORE_SUBSCR
+
+179   L1:     LOAD_GLOBAL              3 (real_name + NULL)
+              LOAD_FAST                0 (magic_func)
+              CALL                     1
+              STORE_FAST               2 (arg_name)
+
+180           LOAD_GLOBAL              5 (MagicArgumentParser + NULL)
+              LOAD_FAST                2 (arg_name)
+              BUILD_TUPLE              1
+              BUILD_MAP                0
+              LOAD_FAST                1 (kwds)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              STORE_FAST               3 (parser)
+
+183           LOAD_CONST               4 (None)
+              STORE_FAST               4 (group)
+
+184           LOAD_FAST                0 (magic_func)
+              LOAD_ATTR                6 (decorators)
+              LOAD_CONST               4 (None)
+              LOAD_CONST               4 (None)
+              LOAD_CONST               5 (-1)
+              BUILD_SLICE              3
+              BINARY_SUBSCR
+              GET_ITER
+      L2:     FOR_ITER                27 (to L4)
+              STORE_FAST               5 (deco)
+
+185           LOAD_FAST                5 (deco)
+              LOAD_ATTR                9 (add_to_parser + NULL|self)
+              LOAD_FAST_LOAD_FAST     52 (parser, group)
+              CALL                     2
+              STORE_FAST               6 (result)
+
+186           LOAD_FAST                6 (result)
+              POP_JUMP_IF_NOT_NONE     2 (to L3)
+              JUMP_BACKWARD           25 (to L2)
+
+187   L3:     LOAD_FAST                6 (result)
+              STORE_FAST               4 (group)
+              JUMP_BACKWARD           29 (to L2)
+
+184   L4:     END_FOR
+              POP_TOP
+
+190           LOAD_FAST                3 (parser)
+              LOAD_ATTR               11 (format_help + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (magic_func)
+              STORE_ATTR               6 (__doc__)
+
+192           LOAD_FAST                3 (parser)
+              RETURN_VALUE
+
+Disassembly of <code object parse_argstring at 0x000002D384832630, file "IPython/core/magic_arguments.py", line 195>:
+195           RESUME                   0
+
+198           LOAD_FAST                0 (magic_func)
+              LOAD_ATTR                0 (parser)
+              LOAD_ATTR                3 (parse_argstring + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (argstring, partial)
+              LOAD_CONST               1 (('partial',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object real_name at 0x000002D3848074B0, file "IPython/core/magic_arguments.py", line 201>:
+201           RESUME                   0
+
+204           LOAD_FAST                0 (magic_func)
+              LOAD_ATTR                0 (__name__)
+              STORE_FAST               1 (magic_name)
+
+205           LOAD_FAST                1 (magic_name)
+              LOAD_ATTR                3 (startswith + NULL|self)
+              LOAD_CONST               1 ('magic_')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L1)
+
+206           LOAD_FAST                1 (magic_name)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_CONST               1 ('magic_')
+              CALL                     1
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              STORE_FAST               1 (magic_name)
+
+207   L1:     LOAD_GLOBAL              7 (getattr + NULL)
+              LOAD_FAST                0 (magic_func)
+              LOAD_CONST               3 ('argcmd_name')
+              LOAD_FAST                1 (magic_name)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object ArgDecorator at 0x000002D3847ECE40, file "IPython/core/magic_arguments.py", line 210>:
+210           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ArgDecorator')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (210)
+              STORE_NAME               3 (__firstlineno__)
+
+211           LOAD_CONST               2 ('Base class for decorators to add ArgumentParser information to a method.\n    ')
+              STORE_NAME               4 (__doc__)
+
+214           LOAD_CONST               3 (<code object __call__ at 0x000002D384807600, file "IPython/core/magic_arguments.py", line 214>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__call__)
+
+221           LOAD_CONST               4 (<code object add_to_parser at 0x000002D384899960, file "IPython/core/magic_arguments.py", line 221>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (add_to_parser)
+              LOAD_CONST               5 (())
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __call__ at 0x000002D384807600, file "IPython/core/magic_arguments.py", line 214>:
+214           RESUME                   0
+
+215           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                1 (func)
+              LOAD_CONST               1 ('has_arguments')
+              LOAD_CONST               2 (False)
+              CALL                     3
+              TO_BOOL
+              POP_JUMP_IF_TRUE        14 (to L1)
+
+216           LOAD_CONST               3 (True)
+              LOAD_FAST                1 (func)
+              STORE_ATTR               1 (has_arguments)
+
+217           BUILD_LIST               0
+              LOAD_FAST                1 (func)
+              STORE_ATTR               2 (decorators)
+
+218   L1:     LOAD_FAST                1 (func)
+              LOAD_ATTR                4 (decorators)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+
+219           LOAD_FAST                1 (func)
+              RETURN_VALUE
+
+Disassembly of <code object add_to_parser at 0x000002D384899960, file "IPython/core/magic_arguments.py", line 221>:
+221           RESUME                   0
+
+224           RETURN_CONST             1 (None)
+
+Disassembly of <code object magic_arguments at 0x000002D3848A04E0, file "IPython/core/magic_arguments.py", line 227>:
+227           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('magic_arguments')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (227)
+              STORE_NAME               3 (__firstlineno__)
+
+228           LOAD_CONST               2 ('Mark the magic as having argparse arguments and possibly adjust the\nname.\n')
+              STORE_NAME               4 (__doc__)
+
+232           LOAD_CONST               7 ((None,))
+              LOAD_CONST               4 (<code object __init__ at 0x000002D38485E170, file "IPython/core/magic_arguments.py", line 232>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+235           LOAD_CONST               5 (<code object __call__ at 0x000002D38487C8D0, file "IPython/core/magic_arguments.py", line 235>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__call__)
+              LOAD_CONST               6 (('name',))
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x000002D38485E170, file "IPython/core/magic_arguments.py", line 232>:
+232           RESUME                   0
+
+233           LOAD_FAST_LOAD_FAST     16 (name, self)
+              STORE_ATTR               0 (name)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __call__ at 0x000002D38487C8D0, file "IPython/core/magic_arguments.py", line 235>:
+235           RESUME                   0
+
+236           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                1 (func)
+              LOAD_CONST               1 ('has_arguments')
+              LOAD_CONST               2 (False)
+              CALL                     3
+              TO_BOOL
+              POP_JUMP_IF_TRUE        14 (to L1)
+
+237           LOAD_CONST               3 (True)
+              LOAD_FAST                1 (func)
+              STORE_ATTR               1 (has_arguments)
+
+238           BUILD_LIST               0
+              LOAD_FAST                1 (func)
+              STORE_ATTR               2 (decorators)
+
+239   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (name)
+              POP_JUMP_IF_NONE        17 (to L2)
+
+240           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (name)
+              LOAD_FAST                1 (func)
+              STORE_ATTR               4 (argcmd_name)
+
+243   L2:     LOAD_GLOBAL             11 (construct_parser + NULL)
+              LOAD_FAST                1 (func)
+              CALL                     1
+              LOAD_FAST                1 (func)
+              STORE_ATTR               6 (parser)
+
+244           LOAD_FAST                1 (func)
+              RETURN_VALUE
+
+Disassembly of <code object ArgMethodWrapper at 0x000002D384832730, file "IPython/core/magic_arguments.py", line 247>:
+247           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ArgMethodWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (247)
+              STORE_NAME               3 (__firstlineno__)
+              SETUP_ANNOTATIONS
+
+249           LOAD_CONST               2 ('\nBase class to define a wrapper for ArgumentParser method.\n\nChild class must define either `_method_name` or `add_to_parser`.\n\n')
+              STORE_NAME               4 (__doc__)
+
+256           LOAD_NAME                5 (str)
+              LOAD_NAME                6 (__annotations__)
+              LOAD_CONST               3 ('_method_name')
+              STORE_SUBSCR
+
+258           LOAD_CONST               4 (<code object __init__ at 0x000002D3848A05D0, file "IPython/core/magic_arguments.py", line 258>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__init__)
+
+262           LOAD_CONST               5 (<code object add_to_parser at 0x000002D3847BF730, file "IPython/core/magic_arguments.py", line 262>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (add_to_parser)
+              LOAD_CONST               6 (('args', 'kwds'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object __init__ at 0x000002D3848A05D0, file "IPython/core/magic_arguments.py", line 258>:
+258           RESUME                   0
+
+259           LOAD_FAST_LOAD_FAST     16 (args, self)
+              STORE_ATTR               0 (args)
+
+260           LOAD_FAST_LOAD_FAST     32 (kwds, self)
+              STORE_ATTR               1 (kwds)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object add_to_parser at 0x000002D3847BF730, file "IPython/core/magic_arguments.py", line 262>:
+262           RESUME                   0
+
+265           LOAD_FAST                2 (group)
+              POP_JUMP_IF_NONE         2 (to L1)
+
+266           LOAD_FAST                2 (group)
+              STORE_FAST               1 (parser)
+
+267   L1:     LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST_LOAD_FAST     16 (parser, self)
+              LOAD_ATTR                2 (_method_name)
+              CALL                     2
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (args)
+              BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (kwds)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              POP_TOP
+
+268           RETURN_CONST             1 (None)
+
+Disassembly of <code object argument at 0x000002D3848A08A0, file "IPython/core/magic_arguments.py", line 271>:
+271           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('argument')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (271)
+              STORE_NAME               3 (__firstlineno__)
+
+272           LOAD_CONST               2 ('Store arguments and keywords to pass to add_argument().\n\nInstances also serve to decorate command methods.\n')
+              STORE_NAME               4 (__doc__)
+
+276           LOAD_CONST               3 ('add_argument')
+              STORE_NAME               5 (_method_name)
+              LOAD_CONST               4 (())
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object defaults at 0x000002D3848A0990, file "IPython/core/magic_arguments.py", line 279>:
+279           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('defaults')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (279)
+              STORE_NAME               3 (__firstlineno__)
+
+280           LOAD_CONST               2 ('Store arguments and keywords to pass to set_defaults().\n\nInstances also serve to decorate command methods.\n')
+              STORE_NAME               4 (__doc__)
+
+284           LOAD_CONST               3 ('set_defaults')
+              STORE_NAME               5 (_method_name)
+              LOAD_CONST               4 (())
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object argument_group at 0x000002D3848A0A80, file "IPython/core/magic_arguments.py", line 287>:
+287           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('argument_group')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (287)
+              STORE_NAME               3 (__firstlineno__)
+
+288           LOAD_CONST               2 ('Store arguments and keywords to pass to add_argument_group().\n\nInstances also serve to decorate command methods.\n')
+              STORE_NAME               4 (__doc__)
+
+293           LOAD_CONST               3 (<code object add_to_parser at 0x000002D3848A6430, file "IPython/core/magic_arguments.py", line 293>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (add_to_parser)
+              LOAD_CONST               4 (())
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object add_to_parser at 0x000002D3848A6430, file "IPython/core/magic_arguments.py", line 293>:
+293           RESUME                   0
+
+296           LOAD_FAST                1 (parser)
+              LOAD_ATTR                0 (add_argument_group)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (args)
+              BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (kwds)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              RETURN_VALUE
+
+Disassembly of <code object kwds at 0x000002D384832830, file "IPython/core/magic_arguments.py", line 299>:
+  --           MAKE_CELL                0 (__class__)
+
+ 299           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('kwds')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (299)
+               STORE_NAME               3 (__firstlineno__)
+
+ 300           LOAD_CONST               2 ('Provide other keywords to the sub-parser constructor.\n    ')
+               STORE_NAME               4 (__doc__)
+
+ 302           LOAD_CONST               3 (<code object __init__ at 0x000002D38485E090, file "IPython/core/magic_arguments.py", line 302>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__init__)
+
+ 305           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object __call__ at 0x000002D3848A6550, file "IPython/core/magic_arguments.py", line 305>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               6 (__call__)
+               LOAD_CONST               5 (('kwds',))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               8 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000002D38485E090, file "IPython/core/magic_arguments.py", line 302>:
+302           RESUME                   0
+
+303           LOAD_FAST_LOAD_FAST     16 (kwds, self)
+              STORE_ATTR               0 (kwds)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __call__ at 0x000002D3848A6550, file "IPython/core/magic_arguments.py", line 305>:
+  --           COPY_FREE_VARS           1
+
+ 305           RESUME                   0
+
+ 306           LOAD_GLOBAL              0 (super)
+               LOAD_GLOBAL              2 (kwds)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         11 (__call__ + NULL|self)
+               LOAD_FAST                1 (func)
+               CALL                     1
+               STORE_FAST               1 (func)
+
+ 307           LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (kwds)
+               LOAD_FAST                1 (func)
+               STORE_ATTR               3 (argcmd_kwds)
+
+ 308           LOAD_FAST                1 (func)
+               RETURN_VALUE

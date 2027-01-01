@@ -1,0 +1,242 @@
+  0           RESUME                   0
+
+ 15           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+ 17           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('IO',))
+              IMPORT_NAME              2 (typing)
+              IMPORT_FROM              3 (IO)
+              STORE_NAME               3 (IO)
+              POP_TOP
+
+ 19           LOAD_CONST               3 (1)
+              LOAD_CONST               4 (('o8',))
+              IMPORT_NAME              4 (_binary)
+              IMPORT_FROM              5 (o8)
+              STORE_NAME               5 (o8)
+              POP_TOP
+
+ 22           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object PaletteFile at 0x0000016690821330, file "PIL/PaletteFile.py", line 22>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('PaletteFile')
+              CALL                     2
+              STORE_NAME               6 (PaletteFile)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object PaletteFile at 0x0000016690821330, file "PIL/PaletteFile.py", line 22>:
+ 22           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('PaletteFile')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (22)
+              STORE_NAME               3 (__firstlineno__)
+
+ 23           LOAD_CONST               2 ('File handler for Teragon-style palette files.')
+              STORE_NAME               4 (__doc__)
+
+ 25           LOAD_CONST               3 ('RGB')
+              STORE_NAME               5 (rawmode)
+
+ 27           LOAD_CONST               8 (('fp', 'IO[bytes]', 'return', 'None'))
+              LOAD_CONST               4 (<code object __init__ at 0x000001669086DF40, file "PIL/PaletteFile.py", line 27>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               6 (__init__)
+
+ 53           LOAD_CONST               9 (('return', 'tuple[bytes, str]'))
+              LOAD_CONST               5 (<code object getpalette at 0x00000166907ABB30, file "PIL/PaletteFile.py", line 53>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               7 (getpalette)
+              LOAD_CONST               6 (('palette',))
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object __init__ at 0x000001669086DF40, file "PIL/PaletteFile.py", line 27>:
+  27            RESUME                   0
+
+  28            LOAD_GLOBAL              1 (range + NULL)
+                LOAD_CONST               1 (256)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      2 (i)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                17 (to L3)
+                STORE_FAST               2 (i)
+                LOAD_GLOBAL              3 (o8 + NULL)
+                LOAD_FAST                2 (i)
+                CALL                     1
+                LOAD_CONST               2 (3)
+                BINARY_OP                5 (*)
+                LIST_APPEND              2
+                JUMP_BACKWARD           19 (to L2)
+        L3:     END_FOR
+                POP_TOP
+        L4:     STORE_FAST               3 (palette)
+                STORE_FAST               2 (i)
+
+  30    L5:     NOP
+
+  31    L6:     LOAD_FAST                1 (fp)
+                LOAD_ATTR                5 (readline + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (s)
+
+  33            LOAD_FAST                4 (s)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L7)
+
+  34            JUMP_FORWARD           154 (to L19)
+
+  35    L7:     LOAD_FAST                4 (s)
+                LOAD_ATTR                7 (startswith + NULL|self)
+                LOAD_CONST               3 (b'#')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L8)
+
+  36            JUMP_BACKWARD           49 (to L5)
+
+  37    L8:     LOAD_GLOBAL              9 (len + NULL)
+                LOAD_FAST                4 (s)
+                CALL                     1
+                LOAD_CONST               4 (100)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       13 (to L9)
+
+  38            LOAD_CONST               5 ('bad palette file')
+                STORE_FAST               5 (msg)
+
+  39            LOAD_GLOBAL             11 (SyntaxError + NULL)
+                LOAD_FAST                5 (msg)
+                CALL                     1
+                RAISE_VARARGS            1
+
+  41    L9:     LOAD_FAST                4 (s)
+                LOAD_ATTR               13 (split + NULL|self)
+                CALL                     0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      6 (x)
+                SWAP                     2
+       L10:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L11:     FOR_ITER                14 (to L12)
+                STORE_FAST               6 (x)
+                LOAD_GLOBAL             15 (int + NULL)
+                LOAD_FAST                6 (x)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           16 (to L11)
+       L12:     END_FOR
+                POP_TOP
+       L13:     STORE_FAST               7 (v)
+                STORE_FAST               6 (x)
+
+  42            NOP
+
+  43   L14:     LOAD_FAST                7 (v)
+                UNPACK_SEQUENCE          4
+                STORE_FAST_STORE_FAST   40 (i, r)
+                STORE_FAST_STORE_FAST  154 (g, b)
+
+  48   L15:     LOAD_CONST               6 (0)
+                LOAD_FAST                2 (i)
+                SWAP                     2
+                COPY                     2
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        6 (to L16)
+                LOAD_CONST               7 (255)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       40 (to L18)
+                JUMP_FORWARD             2 (to L17)
+       L16:     POP_TOP
+                JUMP_FORWARD            37 (to L18)
+
+  49   L17:     LOAD_GLOBAL              3 (o8 + NULL)
+                LOAD_FAST                8 (r)
+                CALL                     1
+                LOAD_GLOBAL              3 (o8 + NULL)
+                LOAD_FAST                9 (g)
+                CALL                     1
+                BINARY_OP                0 (+)
+                LOAD_GLOBAL              3 (o8 + NULL)
+                LOAD_FAST               10 (b)
+                CALL                     1
+                BINARY_OP                0 (+)
+                LOAD_FAST_LOAD_FAST     50 (palette, i)
+                STORE_SUBSCR
+
+  30   L18:     JUMP_BACKWARD          178 (to L6)
+
+  51   L19:     LOAD_CONST               8 (b'')
+                LOAD_ATTR               19 (join + NULL|self)
+                LOAD_FAST                3 (palette)
+                CALL                     1
+                LOAD_FAST                0 (self)
+                STORE_ATTR              10 (palette)
+                RETURN_CONST             0 (None)
+
+  --   L20:     SWAP                     2
+                POP_TOP
+
+  28            SWAP                     2
+                STORE_FAST               2 (i)
+                RERAISE                  0
+
+  --   L21:     SWAP                     2
+                POP_TOP
+
+  41            SWAP                     2
+                STORE_FAST               6 (x)
+                RERAISE                  0
+
+  --   L22:     PUSH_EXC_INFO
+
+  44            LOAD_GLOBAL             16 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       10 (to L24)
+                POP_TOP
+
+  45            LOAD_FAST                7 (v)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   40 (i, r)
+
+  46            LOAD_FAST                8 (r)
+                COPY                     1
+                STORE_FAST_STORE_FAST  154 (g, b)
+       L23:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 107 (to L15)
+
+  44   L24:     RERAISE                  0
+
+  --   L25:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L20 [2]
+  L10 to L13 -> L21 [2]
+  L14 to L15 -> L22 [0]
+  L22 to L23 -> L25 [1] lasti
+  L24 to L25 -> L25 [1] lasti
+
+Disassembly of <code object getpalette at 0x00000166907ABB30, file "PIL/PaletteFile.py", line 53>:
+ 53           RESUME                   0
+
+ 54           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (palette)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (rawmode)
+              BUILD_TUPLE              2
+              RETURN_VALUE

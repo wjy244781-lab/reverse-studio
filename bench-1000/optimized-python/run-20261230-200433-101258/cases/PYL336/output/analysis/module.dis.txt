@@ -1,0 +1,928 @@
+  0           RESUME                   0
+
+ 18           LOAD_CONST               0 ('Reader')
+              LOAD_CONST               1 ('ReaderError')
+              BUILD_LIST               2
+              STORE_NAME               0 (__all__)
+
+ 20           LOAD_CONST               2 (1)
+              LOAD_CONST               3 (('YAMLError', 'Mark'))
+              IMPORT_NAME              1 (error)
+              IMPORT_FROM              2 (YAMLError)
+              STORE_NAME               2 (YAMLError)
+              IMPORT_FROM              3 (Mark)
+              STORE_NAME               3 (Mark)
+              POP_TOP
+
+ 22           LOAD_CONST               4 (0)
+              LOAD_CONST               5 (None)
+              IMPORT_NAME              4 (codecs)
+              STORE_NAME               4 (codecs)
+              LOAD_CONST               4 (0)
+              LOAD_CONST               5 (None)
+              IMPORT_NAME              5 (re)
+              STORE_NAME               5 (re)
+
+ 24           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object ReaderError at 0x0000021DD2696100, file "yaml/reader.py", line 24>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('ReaderError')
+              LOAD_NAME                2 (YAMLError)
+              CALL                     3
+              STORE_NAME               6 (ReaderError)
+
+ 45           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object Reader at 0x0000021DD2BC8AB0, file "yaml/reader.py", line 45>)
+              MAKE_FUNCTION
+              LOAD_CONST               0 ('Reader')
+              LOAD_NAME                7 (object)
+              CALL                     3
+              STORE_NAME               8 (Reader)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object ReaderError at 0x0000021DD2696100, file "yaml/reader.py", line 24>:
+ 24           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ReaderError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (24)
+              STORE_NAME               3 (__firstlineno__)
+
+ 26           LOAD_CONST               2 (<code object __init__ at 0x0000021DD268B330, file "yaml/reader.py", line 26>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+ 33           LOAD_CONST               3 (<code object __str__ at 0x0000021DD2755430, file "yaml/reader.py", line 33>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__str__)
+              LOAD_CONST               4 (('character', 'encoding', 'name', 'position', 'reason'))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x0000021DD268B330, file "yaml/reader.py", line 26>:
+ 26           RESUME                   0
+
+ 27           LOAD_FAST_LOAD_FAST     16 (name, self)
+              STORE_ATTR               0 (name)
+
+ 28           LOAD_FAST_LOAD_FAST     48 (character, self)
+              STORE_ATTR               1 (character)
+
+ 29           LOAD_FAST_LOAD_FAST     32 (position, self)
+              STORE_ATTR               2 (position)
+
+ 30           LOAD_FAST_LOAD_FAST     64 (encoding, self)
+              STORE_ATTR               3 (encoding)
+
+ 31           LOAD_FAST_LOAD_FAST     80 (reason, self)
+              STORE_ATTR               4 (reason)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __str__ at 0x0000021DD2755430, file "yaml/reader.py", line 33>:
+ 33           RESUME                   0
+
+ 34           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (character)
+              LOAD_GLOBAL              4 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       69 (to L1)
+
+ 35           LOAD_CONST               1 ('\'%s\' codec can\'t decode byte #x%02x: %s\n  in "%s", position %d')
+
+ 37           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (encoding)
+              LOAD_GLOBAL              9 (ord + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (character)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (reason)
+
+ 38           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (name)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (position)
+
+ 37           BUILD_TUPLE              5
+
+ 35           BINARY_OP                6 (%)
+              RETURN_VALUE
+
+ 40   L1:     LOAD_CONST               2 ('unacceptable character #x%04x: %s\n  in "%s", position %d')
+
+ 42           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (character)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (reason)
+
+ 43           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (name)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (position)
+
+ 42           BUILD_TUPLE              4
+
+ 40           BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object Reader at 0x0000021DD2BC8AB0, file "yaml/reader.py", line 45>:
+ 45           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Reader')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (45)
+              STORE_NAME               3 (__firstlineno__)
+
+ 59           LOAD_CONST               2 (<code object __init__ at 0x0000021DD2550ED0, file "yaml/reader.py", line 59>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+ 87           LOAD_CONST              14 ((0,))
+              LOAD_CONST               3 (<code object peek at 0x0000021DD25F6D80, file "yaml/reader.py", line 87>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (peek)
+
+ 94           LOAD_CONST              15 ((1,))
+              LOAD_CONST               4 (<code object prefix at 0x0000021DD27184E0, file "yaml/reader.py", line 94>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (prefix)
+
+ 99           LOAD_CONST              15 ((1,))
+              LOAD_CONST               5 (<code object forward at 0x0000021DD283F7B0, file "yaml/reader.py", line 99>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (forward)
+
+114           LOAD_CONST               6 (<code object get_mark at 0x0000021DD2671D40, file "yaml/reader.py", line 114>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (get_mark)
+
+122           LOAD_CONST               7 (<code object determine_encoding at 0x0000021DD2547480, file "yaml/reader.py", line 122>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (determine_encoding)
+
+137           LOAD_NAME               10 (re)
+              LOAD_ATTR               22 (compile)
+              PUSH_NULL
+              LOAD_CONST               8 ('[^\t\n\r -~\x85\xa0-\ud7ff\ue000-�𐀀-\U0010ffff]')
+              CALL                     1
+              STORE_NAME              12 (NON_PRINTABLE)
+
+138           LOAD_CONST               9 (<code object check_printable at 0x0000021DD2755030, file "yaml/reader.py", line 138>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (check_printable)
+
+146           LOAD_CONST              10 (<code object update at 0x0000021DD2859290, file "yaml/reader.py", line 146>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (update)
+
+177           LOAD_CONST              16 ((4096,))
+              LOAD_CONST              11 (<code object update_raw at 0x0000021DD2665B30, file "yaml/reader.py", line 177>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              15 (update_raw)
+              LOAD_CONST              12 (('buffer', 'column', 'encoding', 'eof', 'index', 'line', 'name', 'pointer', 'raw_buffer', 'raw_decode', 'stream', 'stream_pointer'))
+              STORE_NAME              16 (__static_attributes__)
+              RETURN_CONST            13 (None)
+
+Disassembly of <code object __init__ at 0x0000021DD2550ED0, file "yaml/reader.py", line 59>:
+ 59           RESUME                   0
+
+ 60           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (name)
+
+ 61           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (stream)
+
+ 62           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (stream_pointer)
+
+ 63           LOAD_CONST               2 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (eof)
+
+ 64           LOAD_CONST               3 ('')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (buffer)
+
+ 65           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (pointer)
+
+ 66           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (raw_buffer)
+
+ 67           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (raw_decode)
+
+ 68           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (encoding)
+
+ 69           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               9 (index)
+
+ 70           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              10 (line)
+
+ 71           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              11 (column)
+
+ 72           LOAD_GLOBAL             25 (isinstance + NULL)
+              LOAD_FAST                1 (stream)
+              LOAD_GLOBAL             26 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       35 (to L1)
+
+ 73           LOAD_CONST               4 ('<unicode string>')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (name)
+
+ 74           LOAD_FAST                0 (self)
+              LOAD_ATTR               29 (check_printable + NULL|self)
+              LOAD_FAST                1 (stream)
+              CALL                     1
+              POP_TOP
+
+ 75           LOAD_FAST                1 (stream)
+              LOAD_CONST               5 ('\x00')
+              BINARY_OP                0 (+)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (buffer)
+              RETURN_CONST             0 (None)
+
+ 76   L1:     LOAD_GLOBAL             25 (isinstance + NULL)
+              LOAD_FAST                1 (stream)
+              LOAD_GLOBAL             30 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       30 (to L2)
+
+ 77           LOAD_CONST               6 ('<byte string>')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (name)
+
+ 78           LOAD_FAST_LOAD_FAST     16 (stream, self)
+              STORE_ATTR               6 (raw_buffer)
+
+ 79           LOAD_FAST                0 (self)
+              LOAD_ATTR               33 (determine_encoding + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+ 81   L2:     LOAD_FAST_LOAD_FAST     16 (stream, self)
+              STORE_ATTR               1 (stream)
+
+ 82           LOAD_GLOBAL             35 (getattr + NULL)
+              LOAD_FAST                1 (stream)
+              LOAD_CONST               7 ('name')
+              LOAD_CONST               8 ('<file>')
+              CALL                     3
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (name)
+
+ 83           LOAD_CONST               9 (False)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (eof)
+
+ 84           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (raw_buffer)
+
+ 85           LOAD_FAST                0 (self)
+              LOAD_ATTR               33 (determine_encoding + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object peek at 0x0000021DD25F6D80, file "yaml/reader.py", line 87>:
+  87           RESUME                   0
+
+  88           NOP
+
+  89   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (buffer)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (pointer)
+               LOAD_FAST                1 (index)
+               BINARY_OP                0 (+)
+               BINARY_SUBSCR
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  90           LOAD_GLOBAL              4 (IndexError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       51 (to L5)
+               POP_TOP
+
+  91           LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (update + NULL|self)
+               LOAD_FAST                1 (index)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               CALL                     1
+               POP_TOP
+
+  92           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (buffer)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (pointer)
+               LOAD_FAST                1 (index)
+               BINARY_OP                0 (+)
+               BINARY_SUBSCR
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+  90   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object prefix at 0x0000021DD27184E0, file "yaml/reader.py", line 94>:
+ 94           RESUME                   0
+
+ 95           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pointer)
+              LOAD_FAST                1 (length)
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (buffer)
+              CALL                     1
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+ 96           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (update + NULL|self)
+              LOAD_FAST                1 (length)
+              CALL                     1
+              POP_TOP
+
+ 97   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (buffer)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pointer)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pointer)
+              LOAD_FAST                1 (length)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              RETURN_VALUE
+
+Disassembly of <code object forward at 0x0000021DD283F7B0, file "yaml/reader.py", line 99>:
+ 99           RESUME                   0
+
+100           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pointer)
+              LOAD_FAST                1 (length)
+              BINARY_OP                0 (+)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (buffer)
+              CALL                     1
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       20 (to L1)
+
+101           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (update + NULL|self)
+              LOAD_FAST                1 (length)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+
+102   L1:     LOAD_FAST                1 (length)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      179 (to L7)
+
+103   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (buffer)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pointer)
+              BINARY_SUBSCR
+              STORE_FAST               2 (ch)
+
+104           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (pointer)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               0 (pointer)
+
+105           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                8 (index)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               4 (index)
+
+106           LOAD_FAST                2 (ch)
+              LOAD_CONST               2 ('\n\x85\u2028\u2029')
+              CONTAINS_OP              0
+              POP_JUMP_IF_TRUE        35 (to L3)
+
+107           LOAD_FAST                2 (ch)
+              LOAD_CONST               3 ('\r')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       58 (to L4)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (buffer)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pointer)
+              BINARY_SUBSCR
+              LOAD_CONST               4 ('\n')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       29 (to L4)
+
+108   L3:     LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR               10 (line)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               5 (line)
+
+109           LOAD_CONST               5 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (column)
+              JUMP_FORWARD            27 (to L5)
+
+110   L4:     LOAD_FAST                2 (ch)
+              LOAD_CONST               6 ('\ufeff')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       21 (to L5)
+
+111           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR               12 (column)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               6 (column)
+
+112   L5:     LOAD_FAST                1 (length)
+              LOAD_CONST               1 (1)
+              BINARY_OP               23 (-=)
+              STORE_FAST               1 (length)
+
+102           LOAD_FAST                1 (length)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L6)
+              JUMP_BACKWARD          178 (to L2)
+      L6:     RETURN_CONST             0 (None)
+      L7:     RETURN_CONST             0 (None)
+
+Disassembly of <code object get_mark at 0x0000021DD2671D40, file "yaml/reader.py", line 114>:
+114           RESUME                   0
+
+115           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              POP_JUMP_IF_NOT_NONE    76 (to L1)
+
+116           LOAD_GLOBAL              3 (Mark + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (name)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (index)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (line)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (column)
+
+117           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (buffer)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (pointer)
+
+116           CALL                     6
+              RETURN_VALUE
+
+119   L1:     LOAD_GLOBAL              3 (Mark + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (name)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (index)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (line)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (column)
+
+120           LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+
+119           CALL                     6
+              RETURN_VALUE
+
+Disassembly of <code object determine_encoding at 0x0000021DD2547480, file "yaml/reader.py", line 122>:
+122           RESUME                   0
+
+123           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (eof)
+              TO_BOOL
+              POP_JUMP_IF_TRUE       113 (to L3)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (raw_buffer)
+              POP_JUMP_IF_NONE        25 (to L1)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (raw_buffer)
+              CALL                     1
+              LOAD_CONST               1 (2)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       75 (to L3)
+
+124   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (update_raw + NULL|self)
+              CALL                     0
+              POP_TOP
+
+123           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (eof)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        42 (to L3)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (raw_buffer)
+              POP_JUMP_IF_NOT_NONE     2 (to L2)
+              JUMP_BACKWARD           48 (to L1)
+      L2:     LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (raw_buffer)
+              CALL                     1
+              LOAD_CONST               1 (2)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L3)
+              JUMP_BACKWARD           75 (to L1)
+
+125   L3:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (raw_buffer)
+              LOAD_GLOBAL             10 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE      178 (to L6)
+
+126           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (raw_buffer)
+              LOAD_ATTR               13 (startswith + NULL|self)
+              LOAD_GLOBAL             14 (codecs)
+              LOAD_ATTR               16 (BOM_UTF16_LE)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L4)
+
+127           LOAD_GLOBAL             14 (codecs)
+              LOAD_ATTR               18 (utf_16_le_decode)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              10 (raw_decode)
+
+128           LOAD_CONST               2 ('utf-16-le')
+              LOAD_FAST                0 (self)
+              STORE_ATTR              11 (encoding)
+              JUMP_FORWARD           103 (to L6)
+
+129   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (raw_buffer)
+              LOAD_ATTR               13 (startswith + NULL|self)
+              LOAD_GLOBAL             14 (codecs)
+              LOAD_ATTR               24 (BOM_UTF16_BE)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L5)
+
+130           LOAD_GLOBAL             14 (codecs)
+              LOAD_ATTR               26 (utf_16_be_decode)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              10 (raw_decode)
+
+131           LOAD_CONST               3 ('utf-16-be')
+              LOAD_FAST                0 (self)
+              STORE_ATTR              11 (encoding)
+              JUMP_FORWARD            28 (to L6)
+
+133   L5:     LOAD_GLOBAL             14 (codecs)
+              LOAD_ATTR               28 (utf_8_decode)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              10 (raw_decode)
+
+134           LOAD_CONST               4 ('utf-8')
+              LOAD_FAST                0 (self)
+              STORE_ATTR              11 (encoding)
+
+135   L6:     LOAD_FAST                0 (self)
+              LOAD_ATTR               31 (update + NULL|self)
+              LOAD_CONST               5 (1)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object check_printable at 0x0000021DD2755030, file "yaml/reader.py", line 138>:
+138           RESUME                   0
+
+139           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (NON_PRINTABLE)
+              LOAD_ATTR                3 (search + NULL|self)
+              LOAD_FAST                1 (data)
+              CALL                     1
+              STORE_FAST               2 (match)
+
+140           LOAD_FAST                2 (match)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      114 (to L1)
+
+141           LOAD_FAST                2 (match)
+              LOAD_ATTR                5 (group + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (character)
+
+142           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (index)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (buffer)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (pointer)
+              BINARY_OP               10 (-)
+              BINARY_OP                0 (+)
+              LOAD_FAST                2 (match)
+              LOAD_ATTR               15 (start + NULL|self)
+              CALL                     0
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (position)
+
+143           LOAD_GLOBAL             17 (ReaderError + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (name)
+              LOAD_FAST                4 (position)
+              LOAD_GLOBAL             21 (ord + NULL)
+              LOAD_FAST                3 (character)
+              CALL                     1
+
+144           LOAD_CONST               1 ('unicode')
+              LOAD_CONST               2 ('special characters are not allowed')
+
+143           CALL                     5
+              RAISE_VARARGS            1
+
+140   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object update at 0x0000021DD2859290, file "yaml/reader.py", line 146>:
+ 146            RESUME                   0
+
+ 147            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (raw_buffer)
+                POP_JUMP_IF_NOT_NONE     1 (to L1)
+
+ 148            RETURN_CONST             0 (None)
+
+ 149    L1:     LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (buffer)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (pointer)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                LOAD_FAST                0 (self)
+                STORE_ATTR               1 (buffer)
+
+ 150            LOAD_CONST               1 (0)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               2 (pointer)
+
+ 151            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (buffer)
+                CALL                     1
+                LOAD_FAST                1 (length)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE      244 (to L10)
+
+ 152    L2:     LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (eof)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        16 (to L3)
+
+ 153            LOAD_FAST                0 (self)
+                LOAD_ATTR               11 (update_raw + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 154    L3:     LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (raw_decode)
+                POP_JUMP_IF_NONE        43 (to L6)
+
+ 155            NOP
+
+ 156    L4:     LOAD_FAST                0 (self)
+                LOAD_ATTR               13 (raw_decode + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (raw_buffer)
+
+ 157            LOAD_CONST               2 ('strict')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (eof)
+
+ 156            CALL                     3
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   35 (data, converted)
+        L5:     JUMP_FORWARD            23 (to L7)
+
+ 167    L6:     LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (raw_buffer)
+                STORE_FAST               2 (data)
+
+ 168            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                2 (data)
+                CALL                     1
+                STORE_FAST               3 (converted)
+
+ 169    L7:     LOAD_FAST                0 (self)
+                LOAD_ATTR               31 (check_printable + NULL|self)
+                LOAD_FAST                2 (data)
+                CALL                     1
+                POP_TOP
+
+ 170            LOAD_FAST                0 (self)
+                COPY                     1
+                LOAD_ATTR                2 (buffer)
+                LOAD_FAST                2 (data)
+                BINARY_OP               13 (+=)
+                SWAP                     2
+                STORE_ATTR               1 (buffer)
+
+ 171            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (raw_buffer)
+                LOAD_FAST                3 (converted)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                LOAD_FAST                0 (self)
+                STORE_ATTR               0 (raw_buffer)
+
+ 172            LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (eof)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       29 (to L8)
+
+ 173            LOAD_FAST                0 (self)
+                COPY                     1
+                LOAD_ATTR                2 (buffer)
+                LOAD_CONST               3 ('\x00')
+                BINARY_OP               13 (+=)
+                SWAP                     2
+                STORE_ATTR               1 (buffer)
+
+ 174            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               0 (raw_buffer)
+
+ 175            RETURN_CONST             0 (None)
+
+ 151    L8:     LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (buffer)
+                CALL                     1
+                LOAD_FAST                1 (length)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        2 (to L9)
+                JUMP_BACKWARD          243 (to L2)
+        L9:     RETURN_CONST             0 (None)
+       L10:     RETURN_CONST             0 (None)
+
+  --   L11:     PUSH_EXC_INFO
+
+ 158            LOAD_GLOBAL             14 (UnicodeDecodeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      147 (to L16)
+                STORE_FAST               4 (exc)
+
+ 159   L12:     LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (raw_buffer)
+                LOAD_FAST                4 (exc)
+                LOAD_ATTR               16 (start)
+                BINARY_SUBSCR
+                STORE_FAST               5 (character)
+
+ 160            LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (stream)
+                POP_JUMP_IF_NONE        48 (to L13)
+
+ 161            LOAD_FAST                0 (self)
+                LOAD_ATTR               20 (stream_pointer)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (raw_buffer)
+                CALL                     1
+                BINARY_OP               10 (-)
+                LOAD_FAST                4 (exc)
+                LOAD_ATTR               16 (start)
+                BINARY_OP                0 (+)
+                STORE_FAST               6 (position)
+                JUMP_FORWARD            12 (to L14)
+
+ 163   L13:     LOAD_FAST                4 (exc)
+                LOAD_ATTR               16 (start)
+                STORE_FAST               6 (position)
+
+ 164   L14:     LOAD_GLOBAL             23 (ReaderError + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (name)
+                LOAD_FAST_LOAD_FAST    101 (position, character)
+
+ 165            LOAD_FAST                4 (exc)
+                LOAD_ATTR               26 (encoding)
+                LOAD_FAST                4 (exc)
+                LOAD_ATTR               28 (reason)
+
+ 164            CALL                     5
+                RAISE_VARARGS            1
+
+  --   L15:     LOAD_CONST               0 (None)
+                STORE_FAST               4 (exc)
+                DELETE_FAST              4 (exc)
+                RERAISE                  1
+
+ 158   L16:     RERAISE                  0
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L4 to L5 -> L11 [0]
+  L11 to L12 -> L17 [1] lasti
+  L12 to L15 -> L15 [1] lasti
+  L15 to L17 -> L17 [1] lasti
+
+Disassembly of <code object update_raw at 0x0000021DD2665B30, file "yaml/reader.py", line 177>:
+177           RESUME                   0
+
+178           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_ATTR                3 (read + NULL|self)
+              LOAD_FAST                1 (size)
+              CALL                     1
+              STORE_FAST               2 (data)
+
+179           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (raw_buffer)
+              POP_JUMP_IF_NOT_NONE     7 (to L1)
+
+180           LOAD_FAST_LOAD_FAST     32 (data, self)
+              STORE_ATTR               2 (raw_buffer)
+              JUMP_FORWARD            21 (to L2)
+
+182   L1:     LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                4 (raw_buffer)
+              LOAD_FAST                2 (data)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               2 (raw_buffer)
+
+183   L2:     LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                6 (stream_pointer)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST                2 (data)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               3 (stream_pointer)
+
+184           LOAD_FAST                2 (data)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         8 (to L3)
+
+185           LOAD_CONST               1 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (eof)
+              RETURN_CONST             0 (None)
+
+184   L3:     RETURN_CONST             0 (None)

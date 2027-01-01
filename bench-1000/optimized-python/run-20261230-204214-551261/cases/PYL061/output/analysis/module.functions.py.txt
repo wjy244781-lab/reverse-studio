@@ -1,0 +1,12 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 26 行
+def _aix_tag(vrtl, bd):
+    _sz = 32 if sys.maxsize == 2147483647 else 64
+    _bd = bd if bd != 0 else 9988
+    return 'aix-{:1x}{:1d}{:02d}-{:04d}-{}'.format(vrtl[0], vrtl[1], vrtl[2], _bd, _sz)
+
+# 原文件第 36 行
+def _aix_vrtl(vrmf):
+    v, r, tl = vrmf.split('.')[None:3]
+    return [int(v[-1]), int(r), int(tl)]

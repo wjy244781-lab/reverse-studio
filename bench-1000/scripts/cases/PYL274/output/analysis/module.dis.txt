@@ -1,0 +1,1365 @@
+  0           RESUME                   0
+
+  2           LOAD_CONST               0 ('\nThis module offers a parser for ISO-8601 strings\n\nIt is intended to support all valid date, time and datetime formats per the\nISO-8601 specification.\n\n..versionadded:: 2.7.0\n')
+              STORE_NAME               0 (__doc__)
+
+ 10           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('datetime', 'timedelta', 'time', 'date'))
+              IMPORT_NAME              1 (datetime)
+              IMPORT_FROM              1 (datetime)
+              STORE_NAME               1 (datetime)
+              IMPORT_FROM              2 (timedelta)
+              STORE_NAME               2 (timedelta)
+              IMPORT_FROM              3 (time)
+              STORE_NAME               3 (time)
+              IMPORT_FROM              4 (date)
+              STORE_NAME               4 (date)
+              POP_TOP
+
+ 11           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              5 (calendar)
+              STORE_NAME               5 (calendar)
+
+ 12           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('tz',))
+              IMPORT_NAME              6 (dateutil)
+              IMPORT_FROM              7 (tz)
+              STORE_NAME               7 (tz)
+              POP_TOP
+
+ 14           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('wraps',))
+              IMPORT_NAME              8 (functools)
+              IMPORT_FROM              9 (wraps)
+              STORE_NAME               9 (wraps)
+              POP_TOP
+
+ 16           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             10 (re)
+              STORE_NAME              10 (re)
+
+ 17           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             11 (six)
+              STORE_NAME              11 (six)
+
+ 19           LOAD_CONST               6 ('isoparse')
+              LOAD_CONST               7 ('isoparser')
+              BUILD_LIST               2
+              STORE_NAME              12 (__all__)
+
+ 22           LOAD_CONST               8 (<code object _takes_ascii at 0x0000018C10080F30, file "dateutil/parser/isoparser.py", line 22>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_takes_ascii)
+
+ 42           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object isoparser at 0x0000018C1008C930, file "dateutil/parser/isoparser.py", line 42>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 ('isoparser')
+              LOAD_NAME               14 (object)
+              CALL                     3
+              STORE_NAME              15 (isoparser)
+
+415           LOAD_NAME               15 (isoparser)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              16 (DEFAULT_ISOPARSER)
+
+416           LOAD_NAME               16 (DEFAULT_ISOPARSER)
+              LOAD_ATTR               34 (isoparse)
+              STORE_NAME              17 (isoparse)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object _takes_ascii at 0x0000018C10080F30, file "dateutil/parser/isoparser.py", line 22>:
+  --           MAKE_CELL                0 (f)
+
+  22           RESUME                   0
+
+  23           LOAD_GLOBAL              1 (wraps + NULL)
+               LOAD_DEREF               0 (f)
+               CALL                     1
+
+  24           LOAD_FAST                0 (f)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object func at 0x0000018C10018FB0, file "dateutil/parser/isoparser.py", line 23>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  23           CALL                     0
+
+  24           STORE_FAST               1 (func)
+
+  39           LOAD_FAST                1 (func)
+               RETURN_VALUE
+
+Disassembly of <code object func at 0x0000018C10018FB0, file "dateutil/parser/isoparser.py", line 23>:
+  --           COPY_FREE_VARS           1
+               MAKE_CELL                1 (str_in)
+
+  23           RESUME                   0
+
+  26           LOAD_GLOBAL              1 (getattr + NULL)
+               LOAD_DEREF               1 (str_in)
+               LOAD_CONST               1 ('read')
+               LOAD_FAST                1 (str_in)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object <lambda> at 0x0000018C100E9960, file "dateutil/parser/isoparser.py", line 26>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               CALL                     3
+               PUSH_NULL
+               CALL                     0
+               STORE_DEREF              1 (str_in)
+
+  29           LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_DEREF               1 (str_in)
+               LOAD_GLOBAL              4 (six)
+               LOAD_ATTR                6 (text_type)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L2)
+
+  31           NOP
+
+  32   L1:     LOAD_DEREF               1 (str_in)
+               LOAD_ATTR                9 (encode + NULL|self)
+               LOAD_CONST               3 ('ascii')
+               CALL                     1
+               STORE_DEREF              1 (str_in)
+
+  37   L2:     LOAD_DEREF               6 (f)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_DEREF               1 (str_in)
+               BUILD_LIST               2
+               LOAD_FAST                2 (args)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               BUILD_MAP                0
+               LOAD_FAST                3 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  33           LOAD_GLOBAL             10 (UnicodeEncodeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       44 (to L7)
+               STORE_FAST               4 (e)
+
+  34   L4:     LOAD_CONST               4 ('ISO-8601 strings should contain only ASCII characters')
+               STORE_FAST               5 (msg)
+
+  35           LOAD_GLOBAL              4 (six)
+               LOAD_ATTR               12 (raise_from)
+               PUSH_NULL
+               LOAD_GLOBAL             15 (ValueError + NULL)
+               LOAD_FAST                5 (msg)
+               CALL                     1
+               LOAD_FAST                4 (e)
+               CALL                     2
+               POP_TOP
+       L5:     POP_EXCEPT
+               LOAD_CONST               0 (None)
+               STORE_FAST               4 (e)
+               DELETE_FAST              4 (e)
+               JUMP_BACKWARD_NO_INTERRUPT 62 (to L2)
+
+  --   L6:     LOAD_CONST               0 (None)
+               STORE_FAST               4 (e)
+               DELETE_FAST              4 (e)
+               RERAISE                  1
+
+  33   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L8 [1] lasti
+  L4 to L5 -> L6 [1] lasti
+  L6 to L8 -> L8 [1] lasti
+
+Disassembly of <code object <lambda> at 0x0000018C100E9960, file "dateutil/parser/isoparser.py", line 26>:
+  --           COPY_FREE_VARS           1
+
+  26           RESUME                   0
+               LOAD_DEREF               0 (str_in)
+               RETURN_VALUE
+
+Disassembly of <code object isoparser at 0x0000018C1008C930, file "dateutil/parser/isoparser.py", line 42>:
+ 42           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('isoparser')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (42)
+              STORE_NAME               3 (__firstlineno__)
+
+ 43           LOAD_CONST              18 ((None,))
+              LOAD_CONST               3 (<code object __init__ at 0x0000018C100909D0, file "dateutil/parser/isoparser.py", line 43>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+ 59           LOAD_NAME                5 (_takes_ascii)
+
+ 60           LOAD_CONST               4 (<code object isoparse at 0x0000018C0FD70920, file "dateutil/parser/isoparser.py", line 59>)
+              MAKE_FUNCTION
+
+ 59           CALL                     0
+
+ 60           STORE_NAME               6 (isoparse)
+
+148           LOAD_NAME                5 (_takes_ascii)
+
+149           LOAD_CONST               5 (<code object parse_isodate at 0x0000018C0FF2ED30, file "dateutil/parser/isoparser.py", line 148>)
+              MAKE_FUNCTION
+
+148           CALL                     0
+
+149           STORE_NAME               7 (parse_isodate)
+
+165           LOAD_NAME                5 (_takes_ascii)
+
+166           LOAD_CONST               6 (<code object parse_isotime at 0x0000018C100F61F0, file "dateutil/parser/isoparser.py", line 165>)
+              MAKE_FUNCTION
+
+165           CALL                     0
+
+166           STORE_NAME               8 (parse_isotime)
+
+181           LOAD_NAME                5 (_takes_ascii)
+
+182           LOAD_CONST              19 ((True,))
+              LOAD_CONST               7 (<code object parse_tzstr at 0x0000018C1003CE40, file "dateutil/parser/isoparser.py", line 181>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+181           CALL                     0
+
+182           STORE_NAME               9 (parse_tzstr)
+
+202           LOAD_CONST               8 (b'-')
+              STORE_NAME              10 (_DATE_SEP)
+
+203           LOAD_CONST               9 (b':')
+              STORE_NAME              11 (_TIME_SEP)
+
+204           LOAD_NAME               12 (re)
+              LOAD_ATTR               26 (compile)
+              PUSH_NULL
+              LOAD_CONST              10 (b'[\\.,]([0-9]+)')
+              CALL                     1
+              STORE_NAME              14 (_FRACTION_REGEX)
+
+206           LOAD_CONST              11 (<code object _parse_isodate at 0x0000018C100470E0, file "dateutil/parser/isoparser.py", line 206>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (_parse_isodate)
+
+212           LOAD_CONST              12 (<code object _parse_isodate_common at 0x0000018C0FDA7530, file "dateutil/parser/isoparser.py", line 212>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (_parse_isodate_common)
+
+253           LOAD_CONST              13 (<code object _parse_isodate_uncommon at 0x0000018C0FE9D080, file "dateutil/parser/isoparser.py", line 253>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_parse_isodate_uncommon)
+
+297           LOAD_CONST              14 (<code object _calculate_weekdate at 0x0000018C0FF5FC30, file "dateutil/parser/isoparser.py", line 297>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (_calculate_weekdate)
+
+330           LOAD_CONST              15 (<code object _parse_isotime at 0x0000018C0FEA96D0, file "dateutil/parser/isoparser.py", line 330>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (_parse_isotime)
+
+383           LOAD_CONST              19 ((True,))
+              LOAD_CONST              16 (<code object _parse_tzstr at 0x0000018C0FEA9AD0, file "dateutil/parser/isoparser.py", line 383>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              20 (_parse_tzstr)
+              LOAD_CONST              17 (('_sep',))
+              STORE_NAME              21 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x0000018C100909D0, file "dateutil/parser/isoparser.py", line 43>:
+ 43           RESUME                   0
+
+ 50           LOAD_FAST                1 (sep)
+              POP_JUMP_IF_NONE        64 (to L3)
+
+ 51           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                1 (sep)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE        21 (to L1)
+              LOAD_GLOBAL              3 (ord + NULL)
+              LOAD_FAST                1 (sep)
+              CALL                     1
+              LOAD_CONST               3 (128)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE         6 (to L1)
+              LOAD_FAST                1 (sep)
+              LOAD_CONST               4 ('0123456789')
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+ 52   L1:     LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               5 ('Separator must be a single, non-numeric ASCII character')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 55   L2:     LOAD_FAST                1 (sep)
+              LOAD_ATTR                7 (encode + NULL|self)
+              LOAD_CONST               6 ('ascii')
+              CALL                     1
+              STORE_FAST               1 (sep)
+
+ 57   L3:     LOAD_FAST_LOAD_FAST     16 (sep, self)
+              STORE_ATTR               4 (_sep)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object isoparse at 0x0000018C0FD70920, file "dateutil/parser/isoparser.py", line 59>:
+ 59           RESUME                   0
+
+134           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_parse_isodate + NULL|self)
+              LOAD_FAST                1 (dt_str)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (components, pos)
+
+136           LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (dt_str)
+              CALL                     1
+              LOAD_FAST                3 (pos)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       70 (to L3)
+
+137           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_sep)
+              POP_JUMP_IF_NONE        21 (to L1)
+              LOAD_FAST_LOAD_FAST     19 (dt_str, pos)
+              LOAD_FAST                3 (pos)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_sep)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       25 (to L2)
+
+138   L1:     LOAD_FAST_LOAD_FAST     32 (components, self)
+              LOAD_ATTR                7 (_parse_isotime + NULL|self)
+              LOAD_FAST_LOAD_FAST     19 (dt_str, pos)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              CALL                     1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (components)
+              JUMP_FORWARD            11 (to L3)
+
+140   L2:     LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               3 ('String contains unknown ISO components')
+              CALL                     1
+              RAISE_VARARGS            1
+
+142   L3:     LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                2 (components)
+              CALL                     1
+              LOAD_CONST               4 (3)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       32 (to L4)
+              LOAD_FAST                2 (components)
+              LOAD_CONST               4 (3)
+              BINARY_SUBSCR
+              LOAD_CONST               5 (24)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       23 (to L4)
+
+143           LOAD_CONST               6 (0)
+              LOAD_FAST                2 (components)
+              LOAD_CONST               4 (3)
+              STORE_SUBSCR
+
+144           LOAD_GLOBAL             11 (datetime + NULL)
+              LOAD_FAST                2 (components)
+              CALL_FUNCTION_EX         0
+              LOAD_GLOBAL             13 (timedelta + NULL)
+              LOAD_CONST               2 (1)
+              LOAD_CONST               7 (('days',))
+              CALL_KW                  1
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+146   L4:     LOAD_GLOBAL             11 (datetime + NULL)
+              LOAD_FAST                2 (components)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object parse_isodate at 0x0000018C0FF2ED30, file "dateutil/parser/isoparser.py", line 148>:
+148           RESUME                   0
+
+159           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_parse_isodate + NULL|self)
+              LOAD_FAST                1 (datestr)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (components, pos)
+
+160           LOAD_FAST                3 (pos)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (datestr)
+              CALL                     1
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       44 (to L1)
+
+161           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               1 ('String contains unknown ISO ')
+
+162           LOAD_CONST               2 ('components: {!r}')
+              LOAD_ATTR                7 (format + NULL|self)
+              LOAD_FAST                1 (datestr)
+              LOAD_ATTR                9 (decode + NULL|self)
+              LOAD_CONST               3 ('ascii')
+              CALL                     1
+              CALL                     1
+
+161           BINARY_OP                0 (+)
+              CALL                     1
+              RAISE_VARARGS            1
+
+163   L1:     LOAD_GLOBAL             11 (date + NULL)
+              LOAD_FAST                2 (components)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object parse_isotime at 0x0000018C100F61F0, file "dateutil/parser/isoparser.py", line 165>:
+165           RESUME                   0
+
+176           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_parse_isotime + NULL|self)
+              LOAD_FAST                1 (timestr)
+              CALL                     1
+              STORE_FAST               2 (components)
+
+177           LOAD_FAST                2 (components)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_CONST               2 (24)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L1)
+
+178           LOAD_CONST               1 (0)
+              LOAD_FAST                2 (components)
+              LOAD_CONST               1 (0)
+              STORE_SUBSCR
+
+179   L1:     LOAD_GLOBAL              3 (time + NULL)
+              LOAD_FAST                2 (components)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object parse_tzstr at 0x0000018C1003CE40, file "dateutil/parser/isoparser.py", line 181>:
+181           RESUME                   0
+
+199           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_parse_tzstr + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (tzstr, zero_as_utc)
+              LOAD_CONST               1 (('zero_as_utc',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object _parse_isodate at 0x0000018C100470E0, file "dateutil/parser/isoparser.py", line 206>:
+ 206           RESUME                   0
+
+ 207           NOP
+
+ 208   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (_parse_isodate_common + NULL|self)
+               LOAD_FAST                1 (dt_str)
+               CALL                     1
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 209           LOAD_GLOBAL              2 (ValueError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       20 (to L5)
+               POP_TOP
+
+ 210           LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (_parse_isodate_uncommon + NULL|self)
+               LOAD_FAST                1 (dt_str)
+               CALL                     1
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+ 209   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _parse_isodate_common at 0x0000018C0FDA7530, file "dateutil/parser/isoparser.py", line 212>:
+212           RESUME                   0
+
+213           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                1 (dt_str)
+              CALL                     1
+              STORE_FAST               2 (len_str)
+
+214           BUILD_LIST               0
+              LOAD_CONST               1 ((1, 1, 1))
+              LIST_EXTEND              1
+              STORE_FAST               3 (components)
+
+216           LOAD_FAST                2 (len_str)
+              LOAD_CONST               2 (4)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+217           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               3 ('ISO string too short')
+              CALL                     1
+              RAISE_VARARGS            1
+
+220   L1:     LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST                1 (dt_str)
+              LOAD_CONST               4 (0)
+              LOAD_CONST               2 (4)
+              BINARY_SLICE
+              CALL                     1
+              LOAD_FAST                3 (components)
+              LOAD_CONST               4 (0)
+              STORE_SUBSCR
+
+221           LOAD_CONST               2 (4)
+              STORE_FAST               4 (pos)
+
+222           LOAD_FAST_LOAD_FAST     66 (pos, len_str)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE        3 (to L2)
+
+223           LOAD_FAST_LOAD_FAST     52 (components, pos)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+225   L2:     LOAD_FAST_LOAD_FAST     20 (dt_str, pos)
+              LOAD_FAST                4 (pos)
+              LOAD_CONST               5 (1)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_DATE_SEP)
+              COMPARE_OP              72 (==)
+              STORE_FAST               5 (has_sep)
+
+226           LOAD_FAST                5 (has_sep)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L3)
+
+227           LOAD_FAST                4 (pos)
+              LOAD_CONST               5 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (pos)
+
+230   L3:     LOAD_FAST_LOAD_FAST     36 (len_str, pos)
+              BINARY_OP               10 (-)
+              LOAD_CONST               6 (2)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L4)
+
+231           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               7 ('Invalid common month')
+              CALL                     1
+              RAISE_VARARGS            1
+
+233   L4:     LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST_LOAD_FAST     20 (dt_str, pos)
+              LOAD_FAST                4 (pos)
+              LOAD_CONST               6 (2)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              CALL                     1
+              LOAD_FAST                3 (components)
+              LOAD_CONST               5 (1)
+              STORE_SUBSCR
+
+234           LOAD_FAST                4 (pos)
+              LOAD_CONST               6 (2)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (pos)
+
+236           LOAD_FAST_LOAD_FAST     66 (pos, len_str)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       21 (to L6)
+
+237           LOAD_FAST                5 (has_sep)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L5)
+
+238           LOAD_FAST_LOAD_FAST     52 (components, pos)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+240   L5:     LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               8 ('Invalid ISO format')
+              CALL                     1
+              RAISE_VARARGS            1
+
+242   L6:     LOAD_FAST                5 (has_sep)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       37 (to L8)
+
+243           LOAD_FAST_LOAD_FAST     20 (dt_str, pos)
+              LOAD_FAST                4 (pos)
+              LOAD_CONST               5 (1)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_DATE_SEP)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       11 (to L7)
+
+244           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               9 ('Invalid separator in ISO string')
+              CALL                     1
+              RAISE_VARARGS            1
+
+245   L7:     LOAD_FAST                4 (pos)
+              LOAD_CONST               5 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (pos)
+
+248   L8:     LOAD_FAST_LOAD_FAST     36 (len_str, pos)
+              BINARY_OP               10 (-)
+              LOAD_CONST               6 (2)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L9)
+
+249           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST              10 ('Invalid common day')
+              CALL                     1
+              RAISE_VARARGS            1
+
+250   L9:     LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST_LOAD_FAST     20 (dt_str, pos)
+              LOAD_FAST                4 (pos)
+              LOAD_CONST               6 (2)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              CALL                     1
+              LOAD_FAST                3 (components)
+              LOAD_CONST               6 (2)
+              STORE_SUBSCR
+
+251           LOAD_FAST_LOAD_FAST     52 (components, pos)
+              LOAD_CONST               6 (2)
+              BINARY_OP                0 (+)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _parse_isodate_uncommon at 0x0000018C0FE9D080, file "dateutil/parser/isoparser.py", line 253>:
+253           RESUME                   0
+
+254           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                1 (dt_str)
+              CALL                     1
+              LOAD_CONST               1 (4)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+255           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               2 ('ISO string too short')
+              CALL                     1
+              RAISE_VARARGS            1
+
+258   L1:     LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST                1 (dt_str)
+              LOAD_CONST               3 (0)
+              LOAD_CONST               1 (4)
+              BINARY_SLICE
+              CALL                     1
+              STORE_FAST               2 (year)
+
+260           LOAD_FAST                1 (dt_str)
+              LOAD_CONST               1 (4)
+              LOAD_CONST               4 (5)
+              BINARY_SLICE
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_DATE_SEP)
+              COMPARE_OP              72 (==)
+              STORE_FAST               3 (has_sep)
+
+262           LOAD_CONST               1 (4)
+              LOAD_FAST                3 (has_sep)
+              BINARY_OP                0 (+)
+              STORE_FAST               4 (pos)
+
+263           LOAD_FAST_LOAD_FAST     20 (dt_str, pos)
+              LOAD_FAST                4 (pos)
+              LOAD_CONST               5 (1)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_CONST               6 (b'W')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      122 (to L4)
+
+265           LOAD_FAST                4 (pos)
+              LOAD_CONST               5 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (pos)
+
+266           LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST_LOAD_FAST     20 (dt_str, pos)
+              LOAD_FAST                4 (pos)
+              LOAD_CONST               7 (2)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              CALL                     1
+              STORE_FAST               5 (weekno)
+
+267           LOAD_FAST                4 (pos)
+              LOAD_CONST               7 (2)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (pos)
+
+269           LOAD_CONST               5 (1)
+              STORE_FAST               6 (dayno)
+
+270           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                1 (dt_str)
+              CALL                     1
+              LOAD_FAST                4 (pos)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       60 (to L3)
+
+271           LOAD_FAST_LOAD_FAST     20 (dt_str, pos)
+              LOAD_FAST                4 (pos)
+              LOAD_CONST               5 (1)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_DATE_SEP)
+              COMPARE_OP              72 (==)
+              LOAD_FAST                3 (has_sep)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+272           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               8 ('Inconsistent use of dash separator')
+              CALL                     1
+              RAISE_VARARGS            1
+
+274   L2:     LOAD_FAST_LOAD_FAST     67 (pos, has_sep)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (pos)
+
+276           LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST_LOAD_FAST     20 (dt_str, pos)
+              LOAD_FAST                4 (pos)
+              LOAD_CONST               5 (1)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              CALL                     1
+              STORE_FAST               6 (dayno)
+
+277           LOAD_FAST                4 (pos)
+              LOAD_CONST               5 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (pos)
+
+279   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (_calculate_weekdate + NULL|self)
+              LOAD_FAST_LOAD_FAST     37 (year, weekno)
+              LOAD_FAST                6 (dayno)
+              CALL                     3
+              STORE_FAST               7 (base_date)
+              JUMP_FORWARD           140 (to L8)
+
+282   L4:     LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                1 (dt_str)
+              CALL                     1
+              LOAD_FAST                4 (pos)
+              BINARY_OP               10 (-)
+              LOAD_CONST               9 (3)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L5)
+
+283           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST              10 ('Invalid ordinal day')
+              CALL                     1
+              RAISE_VARARGS            1
+
+285   L5:     LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST_LOAD_FAST     20 (dt_str, pos)
+              LOAD_FAST                4 (pos)
+              LOAD_CONST               9 (3)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              CALL                     1
+              STORE_FAST               8 (ordinal_day)
+
+286           LOAD_FAST                4 (pos)
+              LOAD_CONST               9 (3)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (pos)
+
+288           LOAD_FAST                8 (ordinal_day)
+              LOAD_CONST               5 (1)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE        29 (to L6)
+              LOAD_FAST                8 (ordinal_day)
+              LOAD_CONST              11 (365)
+              LOAD_GLOBAL             10 (calendar)
+              LOAD_ATTR               12 (isleap)
+              PUSH_NULL
+              LOAD_FAST                2 (year)
+              CALL                     1
+              BINARY_OP                0 (+)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       29 (to L7)
+
+289   L6:     LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST              10 ('Invalid ordinal day')
+
+290           LOAD_CONST              12 (' {} for year {}')
+              LOAD_ATTR               15 (format + NULL|self)
+              LOAD_FAST_LOAD_FAST    130 (ordinal_day, year)
+              CALL                     2
+
+289           BINARY_OP                0 (+)
+              CALL                     1
+              RAISE_VARARGS            1
+
+292   L7:     LOAD_GLOBAL             17 (date + NULL)
+              LOAD_FAST                2 (year)
+              LOAD_CONST               5 (1)
+              LOAD_CONST               5 (1)
+              CALL                     3
+              LOAD_GLOBAL             19 (timedelta + NULL)
+              LOAD_FAST                8 (ordinal_day)
+              LOAD_CONST               5 (1)
+              BINARY_OP               10 (-)
+              LOAD_CONST              13 (('days',))
+              CALL_KW                  1
+              BINARY_OP                0 (+)
+              STORE_FAST               7 (base_date)
+
+294   L8:     LOAD_FAST                7 (base_date)
+              LOAD_ATTR               20 (year)
+              LOAD_FAST                7 (base_date)
+              LOAD_ATTR               22 (month)
+              LOAD_FAST                7 (base_date)
+              LOAD_ATTR               24 (day)
+              BUILD_LIST               3
+              STORE_FAST               9 (components)
+
+295           LOAD_FAST_LOAD_FAST    148 (components, pos)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _calculate_weekdate at 0x0000018C0FF5FC30, file "dateutil/parser/isoparser.py", line 297>:
+297           RESUME                   0
+
+316           LOAD_CONST               1 (0)
+              LOAD_FAST                2 (week)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        6 (to L1)
+              LOAD_CONST               2 (54)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE        28 (to L3)
+              JUMP_FORWARD             1 (to L2)
+      L1:     POP_TOP
+
+317   L2:     LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               3 ('Invalid week: {}')
+              LOAD_ATTR                3 (format + NULL|self)
+              LOAD_FAST                2 (week)
+              CALL                     1
+              CALL                     1
+              RAISE_VARARGS            1
+
+319   L3:     LOAD_CONST               1 (0)
+              LOAD_FAST                3 (day)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        6 (to L4)
+              LOAD_CONST               4 (8)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE        28 (to L6)
+              JUMP_FORWARD             1 (to L5)
+      L4:     POP_TOP
+
+320   L5:     LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               5 ('Invalid weekday: {}')
+              LOAD_ATTR                3 (format + NULL|self)
+              LOAD_FAST                3 (day)
+              CALL                     1
+              CALL                     1
+              RAISE_VARARGS            1
+
+323   L6:     LOAD_GLOBAL              5 (date + NULL)
+              LOAD_FAST                1 (year)
+              LOAD_CONST               6 (1)
+              LOAD_CONST               7 (4)
+              CALL                     3
+              STORE_FAST               4 (jan_4)
+
+324           LOAD_FAST                4 (jan_4)
+              LOAD_GLOBAL              7 (timedelta + NULL)
+              LOAD_FAST                4 (jan_4)
+              LOAD_ATTR                9 (isocalendar + NULL|self)
+              CALL                     0
+              LOAD_CONST               8 (2)
+              BINARY_SUBSCR
+              LOAD_CONST               6 (1)
+              BINARY_OP               10 (-)
+              LOAD_CONST               9 (('days',))
+              CALL_KW                  1
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (week_1)
+
+327           LOAD_FAST                2 (week)
+              LOAD_CONST               6 (1)
+              BINARY_OP               10 (-)
+              LOAD_CONST              10 (7)
+              BINARY_OP                5 (*)
+              LOAD_FAST                3 (day)
+              LOAD_CONST               6 (1)
+              BINARY_OP               10 (-)
+              BINARY_OP                0 (+)
+              STORE_FAST               6 (week_offset)
+
+328           LOAD_FAST                5 (week_1)
+              LOAD_GLOBAL              7 (timedelta + NULL)
+              LOAD_FAST                6 (week_offset)
+              LOAD_CONST               9 (('days',))
+              CALL_KW                  1
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object _parse_isotime at 0x0000018C0FEA96D0, file "dateutil/parser/isoparser.py", line 330>:
+330            RESUME                   0
+
+331            LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                1 (timestr)
+               CALL                     1
+               STORE_FAST               2 (len_str)
+
+332            BUILD_LIST               0
+               LOAD_CONST               1 ((0, 0, 0, 0, None))
+               LIST_EXTEND              1
+               STORE_FAST               3 (components)
+
+333            LOAD_CONST               2 (0)
+               STORE_FAST               4 (pos)
+
+334            LOAD_CONST               3 (-1)
+               STORE_FAST               5 (comp)
+
+336            LOAD_FAST                2 (len_str)
+               LOAD_CONST               4 (2)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       11 (to L1)
+
+337            LOAD_GLOBAL              3 (ValueError + NULL)
+               LOAD_CONST               5 ('ISO time too short')
+               CALL                     1
+               RAISE_VARARGS            1
+
+339    L1:     LOAD_CONST               6 (False)
+               STORE_FAST               6 (has_sep)
+
+341    L2:     LOAD_FAST_LOAD_FAST     66 (pos, len_str)
+               COMPARE_OP              18 (bool(<))
+               EXTENDED_ARG             1
+               POP_JUMP_IF_FALSE      299 (to L11)
+               LOAD_FAST                5 (comp)
+               LOAD_CONST               7 (5)
+               COMPARE_OP              18 (bool(<))
+               EXTENDED_ARG             1
+               POP_JUMP_IF_FALSE      292 (to L11)
+
+342    L3:     LOAD_FAST                5 (comp)
+               LOAD_CONST               8 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (comp)
+
+344            LOAD_FAST_LOAD_FAST     20 (timestr, pos)
+               LOAD_FAST                4 (pos)
+               LOAD_CONST               8 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LOAD_CONST               9 (b'-+Zz')
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       25 (to L4)
+
+346            LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (_parse_tzstr + NULL|self)
+               LOAD_FAST_LOAD_FAST     20 (timestr, pos)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               CALL                     1
+               LOAD_FAST                3 (components)
+               LOAD_CONST               3 (-1)
+               STORE_SUBSCR
+
+347            LOAD_FAST                2 (len_str)
+               STORE_FAST               4 (pos)
+
+348            JUMP_FORWARD           251 (to L11)
+
+350    L4:     LOAD_FAST                5 (comp)
+               LOAD_CONST               8 (1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       29 (to L5)
+               LOAD_FAST_LOAD_FAST     20 (timestr, pos)
+               LOAD_FAST                4 (pos)
+               LOAD_CONST               8 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (_TIME_SEP)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        8 (to L5)
+
+351            LOAD_CONST              10 (True)
+               STORE_FAST               6 (has_sep)
+
+352            LOAD_FAST                4 (pos)
+               LOAD_CONST               8 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (pos)
+               JUMP_FORWARD            50 (to L7)
+
+353    L5:     LOAD_FAST                5 (comp)
+               LOAD_CONST               4 (2)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       44 (to L7)
+               LOAD_FAST                6 (has_sep)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       37 (to L7)
+
+354            LOAD_FAST_LOAD_FAST     20 (timestr, pos)
+               LOAD_FAST                4 (pos)
+               LOAD_CONST               8 (1)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (_TIME_SEP)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       11 (to L6)
+
+355            LOAD_GLOBAL              3 (ValueError + NULL)
+               LOAD_CONST              11 ('Inconsistent use of colon separator')
+               CALL                     1
+               RAISE_VARARGS            1
+
+356    L6:     LOAD_FAST                4 (pos)
+               LOAD_CONST               8 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (pos)
+
+358    L7:     LOAD_FAST                5 (comp)
+               LOAD_CONST              12 (3)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       23 (to L8)
+
+360            LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST_LOAD_FAST     20 (timestr, pos)
+               LOAD_FAST                4 (pos)
+               LOAD_CONST               4 (2)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               CALL                     1
+               LOAD_FAST_LOAD_FAST     53 (components, comp)
+               STORE_SUBSCR
+
+361            LOAD_FAST                4 (pos)
+               LOAD_CONST               4 (2)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (pos)
+
+363    L8:     LOAD_FAST                5 (comp)
+               LOAD_CONST              12 (3)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      117 (to L10)
+
+365            LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (_FRACTION_REGEX)
+               LOAD_ATTR               13 (match + NULL|self)
+               LOAD_FAST_LOAD_FAST     20 (timestr, pos)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               CALL                     1
+               STORE_FAST               7 (frac)
+
+366            LOAD_FAST                7 (frac)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L9)
+
+367            JUMP_BACKWARD          212 (to L2)
+
+369    L9:     LOAD_FAST                7 (frac)
+               LOAD_ATTR               15 (group + NULL|self)
+               LOAD_CONST               8 (1)
+               CALL                     1
+               LOAD_CONST               0 (None)
+               LOAD_CONST              13 (6)
+               BINARY_SLICE
+               STORE_FAST               8 (us_str)
+
+370            LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST                8 (us_str)
+               CALL                     1
+               LOAD_CONST              14 (10)
+               LOAD_CONST              13 (6)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                8 (us_str)
+               CALL                     1
+               BINARY_OP               10 (-)
+               BINARY_OP                8 (**)
+               BINARY_OP                5 (*)
+               LOAD_FAST_LOAD_FAST     53 (components, comp)
+               STORE_SUBSCR
+
+371            LOAD_FAST                4 (pos)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                7 (frac)
+               LOAD_ATTR               15 (group + NULL|self)
+               CALL                     0
+               CALL                     1
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (pos)
+
+341   L10:     LOAD_FAST_LOAD_FAST     66 (pos, len_str)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        9 (to L11)
+               LOAD_FAST                5 (comp)
+               LOAD_CONST               7 (5)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        3 (to L11)
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          292 (to L3)
+
+373   L11:     LOAD_FAST_LOAD_FAST     66 (pos, len_str)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       11 (to L12)
+
+374            LOAD_GLOBAL              3 (ValueError + NULL)
+               LOAD_CONST              15 ('Unused components in ISO string')
+               CALL                     1
+               RAISE_VARARGS            1
+
+376   L12:     LOAD_FAST                3 (components)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               LOAD_CONST              16 (24)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       37 (to L13)
+
+378            LOAD_GLOBAL             17 (any + NULL)
+               LOAD_CONST              17 (<code object <genexpr> at 0x0000018C10082630, file "dateutil/parser/isoparser.py", line 378>)
+               MAKE_FUNCTION
+               LOAD_FAST                3 (components)
+               LOAD_CONST               8 (1)
+               LOAD_CONST              18 (4)
+               BINARY_SLICE
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       11 (to L13)
+
+379            LOAD_GLOBAL              3 (ValueError + NULL)
+               LOAD_CONST              19 ('Hour may only be 24 at 24:00:00.000')
+               CALL                     1
+               RAISE_VARARGS            1
+
+381   L13:     LOAD_FAST                3 (components)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x0000018C10082630, file "dateutil/parser/isoparser.py", line 378>:
+ 378           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               STORE_FAST_LOAD_FAST    17 (component, component)
+               LOAD_CONST               0 (0)
+               COMPARE_OP             103 (!=)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _parse_tzstr at 0x0000018C0FEA9AD0, file "dateutil/parser/isoparser.py", line 383>:
+383            RESUME                   0
+
+384            LOAD_FAST                1 (tzstr)
+               LOAD_CONST               1 (b'Z')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         6 (to L1)
+               LOAD_FAST                1 (tzstr)
+               LOAD_CONST               2 (b'z')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       16 (to L2)
+
+385    L1:     LOAD_GLOBAL              0 (tz)
+               LOAD_ATTR                2 (UTC)
+               RETURN_VALUE
+
+387    L2:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST                1 (tzstr)
+               CALL                     1
+               LOAD_CONST               3 (frozenset({3, 5, 6}))
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       11 (to L3)
+
+388            LOAD_GLOBAL              7 (ValueError + NULL)
+               LOAD_CONST               4 ('Time zone offset must be 1, 3, 5 or 6 characters')
+               CALL                     1
+               RAISE_VARARGS            1
+
+390    L3:     LOAD_FAST                1 (tzstr)
+               LOAD_CONST               5 (0)
+               LOAD_CONST               6 (1)
+               BINARY_SLICE
+               LOAD_CONST               7 (b'-')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L4)
+
+391            LOAD_CONST               8 (-1)
+               STORE_FAST               3 (mult)
+               JUMP_FORWARD            23 (to L6)
+
+392    L4:     LOAD_FAST                1 (tzstr)
+               LOAD_CONST               5 (0)
+               LOAD_CONST               6 (1)
+               BINARY_SLICE
+               LOAD_CONST               9 (b'+')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L5)
+
+393            LOAD_CONST               6 (1)
+               STORE_FAST               3 (mult)
+               JUMP_FORWARD            11 (to L6)
+
+395    L5:     LOAD_GLOBAL              7 (ValueError + NULL)
+               LOAD_CONST              10 ('Time zone offset requires sign')
+               CALL                     1
+               RAISE_VARARGS            1
+
+397    L6:     LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST                1 (tzstr)
+               LOAD_CONST               6 (1)
+               LOAD_CONST              11 (3)
+               BINARY_SLICE
+               CALL                     1
+               STORE_FAST               4 (hours)
+
+398            LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST                1 (tzstr)
+               CALL                     1
+               LOAD_CONST              11 (3)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L7)
+
+399            LOAD_CONST               5 (0)
+               STORE_FAST               5 (minutes)
+               JUMP_FORWARD            34 (to L10)
+
+401    L7:     LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST_LOAD_FAST     17 (tzstr, tzstr)
+               LOAD_CONST              11 (3)
+               LOAD_CONST              12 (4)
+               BINARY_SLICE
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (_TIME_SEP)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        2 (to L8)
+               LOAD_CONST              12 (4)
+               JUMP_FORWARD             1 (to L9)
+       L8:     LOAD_CONST              11 (3)
+       L9:     LOAD_CONST               0 (None)
+               BINARY_SLICE
+               CALL                     1
+               STORE_FAST               5 (minutes)
+
+403   L10:     LOAD_FAST                2 (zero_as_utc)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       28 (to L11)
+               LOAD_FAST                4 (hours)
+               LOAD_CONST               5 (0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       22 (to L11)
+               LOAD_FAST                5 (minutes)
+               LOAD_CONST               5 (0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       16 (to L11)
+
+404            LOAD_GLOBAL              0 (tz)
+               LOAD_ATTR                2 (UTC)
+               RETURN_VALUE
+
+406   L11:     LOAD_FAST                5 (minutes)
+               LOAD_CONST              13 (59)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       11 (to L12)
+
+407            LOAD_GLOBAL              7 (ValueError + NULL)
+               LOAD_CONST              14 ('Invalid minutes in time zone offset')
+               CALL                     1
+               RAISE_VARARGS            1
+
+409   L12:     LOAD_FAST                4 (hours)
+               LOAD_CONST              15 (23)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       11 (to L13)
+
+410            LOAD_GLOBAL              7 (ValueError + NULL)
+               LOAD_CONST              16 ('Invalid hours in time zone offset')
+               CALL                     1
+               RAISE_VARARGS            1
+
+412   L13:     LOAD_GLOBAL              0 (tz)
+               LOAD_ATTR               12 (tzoffset)
+               PUSH_NULL
+               LOAD_CONST               0 (None)
+               LOAD_FAST_LOAD_FAST     52 (mult, hours)
+               LOAD_CONST              17 (60)
+               BINARY_OP                5 (*)
+               LOAD_FAST                5 (minutes)
+               BINARY_OP                0 (+)
+               BINARY_OP                5 (*)
+               LOAD_CONST              17 (60)
+               BINARY_OP                5 (*)
+               CALL                     2
+               RETURN_VALUE

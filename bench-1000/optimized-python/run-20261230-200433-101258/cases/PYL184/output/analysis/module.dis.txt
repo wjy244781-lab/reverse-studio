@@ -1,0 +1,281 @@
+  0           RESUME                   0
+
+ 17           LOAD_CONST               0 ('\n.. note::\n    This format cannot be automatically recognized, so the\n    class is not registered for use with :py:func:`PIL.Image.open()`.  To open a\n    gd file, use the :py:func:`PIL.GdImageFile.open()` function instead.\n\n.. warning::\n    THE GD FORMAT IS NOT DESIGNED FOR DATA INTERCHANGE.  This\n    implementation is provided for convenience and demonstrational\n    purposes only.\n')
+              STORE_NAME               0 (__doc__)
+
+ 28           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('annotations',))
+              IMPORT_NAME              1 (__future__)
+              IMPORT_FROM              2 (annotations)
+              STORE_NAME               2 (annotations)
+              POP_TOP
+
+ 30           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('IO',))
+              IMPORT_NAME              3 (typing)
+              IMPORT_FROM              4 (IO)
+              STORE_NAME               4 (IO)
+              POP_TOP
+
+ 32           LOAD_CONST               4 (1)
+              LOAD_CONST               5 (('ImageFile', 'ImagePalette', 'UnidentifiedImageError'))
+              IMPORT_NAME              5
+              IMPORT_FROM              6 (ImageFile)
+              STORE_NAME               6 (ImageFile)
+              IMPORT_FROM              7 (ImagePalette)
+              STORE_NAME               7 (ImagePalette)
+              IMPORT_FROM              8 (UnidentifiedImageError)
+              STORE_NAME               8 (UnidentifiedImageError)
+              POP_TOP
+
+ 33           LOAD_CONST               4 (1)
+              LOAD_CONST               6 (('i16be',))
+              IMPORT_NAME              9 (_binary)
+              IMPORT_FROM             10 (i16be)
+              STORE_NAME              11 (i16)
+              POP_TOP
+
+ 34           LOAD_CONST               4 (1)
+              LOAD_CONST               7 (('i32be',))
+              IMPORT_NAME              9 (_binary)
+              IMPORT_FROM             12 (i32be)
+              STORE_NAME              13 (i32)
+              POP_TOP
+
+ 35           LOAD_CONST               4 (1)
+              LOAD_CONST               8 (('StrOrBytesPath',))
+              IMPORT_NAME             14 (_typing)
+              IMPORT_FROM             15 (StrOrBytesPath)
+              STORE_NAME              15 (StrOrBytesPath)
+              POP_TOP
+
+ 38           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object GdImageFile at 0x000002A49279BB30, file "PIL/GdImageFile.py", line 38>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 ('GdImageFile')
+              LOAD_NAME                6 (ImageFile)
+              LOAD_ATTR               12 (ImageFile)
+              CALL                     3
+              STORE_NAME              16 (GdImageFile)
+
+ 84           LOAD_CONST              13 (('r',))
+              LOAD_CONST              14 (('fp', 'StrOrBytesPath | IO[bytes]', 'mode', 'str', 'return', 'GdImageFile'))
+              LOAD_CONST              11 (<code object open at 0x000002A492C886C0, file "PIL/GdImageFile.py", line 84>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              17 (open)
+              RETURN_CONST            12 (None)
+
+Disassembly of <code object GdImageFile at 0x000002A49279BB30, file "PIL/GdImageFile.py", line 38>:
+ 38           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('GdImageFile')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (38)
+              STORE_NAME               3 (__firstlineno__)
+
+ 39           LOAD_CONST               2 ('\nImage plugin for the GD uncompressed format.  Note that this format\nis not supported by the standard :py:func:`PIL.Image.open()` function.  To use\nthis plugin, you have to import the :py:mod:`PIL.GdImageFile` module and\nuse the :py:func:`PIL.GdImageFile.open()` function.\n')
+              STORE_NAME               4 (__doc__)
+
+ 46           LOAD_CONST               3 ('GD')
+              STORE_NAME               5 (format)
+
+ 47           LOAD_CONST               4 ('GD uncompressed images')
+              STORE_NAME               6 (format_description)
+
+ 49           LOAD_CONST               8 (('return', 'None'))
+              LOAD_CONST               5 (<code object _open at 0x000002A492606780, file "PIL/GdImageFile.py", line 49>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               7 (_open)
+              LOAD_CONST               6 (('_mode', '_size', 'palette', 'tile'))
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object _open at 0x000002A492606780, file "PIL/GdImageFile.py", line 49>:
+ 49           RESUME                   0
+
+ 51           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (fp)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 53   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (fp)
+              LOAD_ATTR                3 (read + NULL|self)
+              LOAD_CONST               1 (1037)
+              CALL                     1
+              STORE_FAST               1 (s)
+
+ 55           LOAD_GLOBAL              5 (i16 + NULL)
+              LOAD_FAST                1 (s)
+              CALL                     1
+              LOAD_CONST               2 ((65534, 65535))
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       13 (to L2)
+
+ 56           LOAD_CONST               3 ('Not a valid GD 2.x .gd file')
+              STORE_FAST               2 (msg)
+
+ 57           LOAD_GLOBAL              7 (SyntaxError + NULL)
+              LOAD_FAST                2 (msg)
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 59   L2:     LOAD_CONST               4 ('P')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (_mode)
+
+ 60           LOAD_GLOBAL              5 (i16 + NULL)
+              LOAD_FAST                1 (s)
+              LOAD_CONST               5 (2)
+              CALL                     2
+              LOAD_GLOBAL              5 (i16 + NULL)
+              LOAD_FAST                1 (s)
+              LOAD_CONST               6 (4)
+              CALL                     2
+              BUILD_TUPLE              2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (_size)
+
+ 62           LOAD_FAST                1 (s)
+              LOAD_CONST               7 (6)
+              BINARY_SUBSCR
+              STORE_FAST               3 (true_color)
+
+ 63           LOAD_FAST                3 (true_color)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L3)
+              LOAD_CONST               5 (2)
+              JUMP_FORWARD             1 (to L4)
+      L3:     LOAD_CONST               8 (0)
+      L4:     STORE_FAST               4 (true_color_offset)
+
+ 66           LOAD_GLOBAL             13 (i32 + NULL)
+              LOAD_FAST                1 (s)
+              LOAD_CONST               9 (7)
+              LOAD_FAST                4 (true_color_offset)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               5 (tindex)
+
+ 67           LOAD_FAST                5 (tindex)
+              LOAD_CONST              10 (256)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       14 (to L5)
+
+ 68           LOAD_FAST_LOAD_FAST     80 (tindex, self)
+              LOAD_ATTR               14 (info)
+              LOAD_CONST              11 ('transparency')
+              STORE_SUBSCR
+
+ 70   L5:     LOAD_GLOBAL             16 (ImagePalette)
+              LOAD_ATTR               18 (raw)
+              PUSH_NULL
+
+ 71           LOAD_CONST              12 ('RGBX')
+              LOAD_FAST                1 (s)
+              LOAD_CONST               9 (7)
+              LOAD_FAST                4 (true_color_offset)
+              BINARY_OP                0 (+)
+              LOAD_CONST               7 (6)
+              BINARY_OP                0 (+)
+              LOAD_CONST               9 (7)
+              LOAD_FAST                4 (true_color_offset)
+              BINARY_OP                0 (+)
+              LOAD_CONST               7 (6)
+              BINARY_OP                0 (+)
+              LOAD_CONST              13 (1024)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+
+ 70           CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR              10 (palette)
+
+ 75           LOAD_GLOBAL             22 (ImageFile)
+              LOAD_ATTR               24 (_Tile)
+              PUSH_NULL
+
+ 76           LOAD_CONST              14 ('raw')
+
+ 77           LOAD_CONST              15 ((0, 0))
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (size)
+              BINARY_OP                0 (+)
+
+ 78           LOAD_CONST               9 (7)
+              LOAD_FAST                4 (true_color_offset)
+              BINARY_OP                0 (+)
+              LOAD_CONST               7 (6)
+              BINARY_OP                0 (+)
+              LOAD_CONST              13 (1024)
+              BINARY_OP                0 (+)
+
+ 79           LOAD_CONST              16 ('L')
+
+ 75           CALL                     4
+
+ 74           BUILD_LIST               1
+              LOAD_FAST                0 (self)
+              STORE_ATTR              14 (tile)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object open at 0x000002A492C886C0, file "PIL/GdImageFile.py", line 84>:
+  84           RESUME                   0
+
+  94           LOAD_FAST                1 (mode)
+               LOAD_CONST               1 ('r')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       13 (to L1)
+
+  95           LOAD_CONST               2 ('bad mode')
+               STORE_FAST               2 (msg)
+
+  96           LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_FAST                2 (msg)
+               CALL                     1
+               RAISE_VARARGS            1
+
+  98   L1:     NOP
+
+  99   L2:     LOAD_GLOBAL              3 (GdImageFile + NULL)
+               LOAD_FAST                0 (fp)
+               CALL                     1
+       L3:     RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 100           LOAD_GLOBAL              4 (SyntaxError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       19 (to L7)
+               STORE_FAST               3 (e)
+
+ 101   L5:     LOAD_CONST               3 ('cannot identify this image file')
+               STORE_FAST               2 (msg)
+
+ 102           LOAD_GLOBAL              7 (UnidentifiedImageError + NULL)
+               LOAD_FAST                2 (msg)
+               CALL                     1
+               LOAD_FAST                3 (e)
+               RAISE_VARARGS            2
+
+  --   L6:     LOAD_CONST               4 (None)
+               STORE_FAST               3 (e)
+               DELETE_FAST              3 (e)
+               RERAISE                  1
+
+ 100   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L8 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+  L6 to L8 -> L8 [1] lasti

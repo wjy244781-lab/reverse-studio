@@ -1,0 +1,194 @@
+from fontTools import ttLib
+from fontTools.ttLib.tables import otTables as ot
+
+def buildVarRegionAxis(axisSupport):
+    self = ot.VarRegionAxis()
+    (self.StartCoord, self.PeakCoord, self.EndCoord) = [ float(v) for None in axisSupport ]
+    return self
+
+
+def buildSparseVarRegionAxis(axisIndex, axisSupport):
+    self = ot.SparseVarRegionAxis()
+    self.AxisIndex = axisIndex
+    (self.StartCoord, self.PeakCoord, self.EndCoord) = [ float(v) for None in axisSupport ]
+    return self
+
+
+def buildVarRegion(support, axisTags):
+    if not all(        (tag in axisTags for tag in .0)
+):
+        pass
+    raise AssertionError()
+    self = ot.VarRegion()
+    self.VarRegionAxis = []
+    for tag in axisTags:
+        self.VarRegionAxis.append(buildVarRegionAxis(support.get(tag, (0, 0, 0))))
+    return self
+
+
+def buildSparseVarRegion(support, axisTags):
+    if not all(        (tag in axisTags for tag in .0)
+):
+        pass
+    raise AssertionError()
+    self = ot.SparseVarRegion()
+    self.SparseVarRegionAxis = []
+    for i, tag in enumerate(axisTags):
+        if tag not in support:
+            continue
+        self.SparseVarRegionAxis.append(buildSparseVarRegionAxis(i, support.get(tag, (0, 0, 0))))
+    self.SparseRegionCount = len(self.SparseVarRegionAxis)
+    return self
+
+
+def buildVarRegionList(supports, axisTags):
+    self = ot.VarRegionList()
+    self.RegionAxisCount = len(axisTags)
+    self.Region = []
+    for support in supports:
+        self.Region.append(buildVarRegion(support, axisTags))
+    self.RegionCount = len(self.Region)
+    return self
+
+
+def buildSparseVarRegionList(supports, axisTags):
+    self = ot.SparseVarRegionList()
+    self.RegionAxisCount = len(axisTags)
+    self.Region = []
+    for support in supports:
+        self.Region.append(buildSparseVarRegion(support, axisTags))
+    self.RegionCount = len(self.Region)
+    return self
+
+
+def _reorderItem(lst, mapping):
+    return [ lst[i] for i in mapping ]
+
+
+def VarData_calculateNumShorts(self, optimize = False):
+    count = self.VarRegionCount
+    items = self.Item
+    bit_lengths = [
+        0] * count
+    for item in items:
+        bl = [ (i + (i < -1)).bit_length() for i in item ]
+        bit_lengths = [ max(*pair) for None in zip(bl, bit_lengths) ]
+    for b in bit_lengths:
+        pass
+    continue
+    b + 8 >> 3
+    byte_lengths = bit_lengths
+    longWords = any(        (b > 2 for b in .0)
+)
+    if optimize:
+        mapping = []
+        mapping.extend(            (i for i, b in .0 if b > 2)
+)
+        mapping.extend(            (i for i, b in .0 if b == 2)
+)
+        mapping.extend(            (i for i, b in .0 if b == 1)
+)
+        byte_lengths = _reorderItem(byte_lengths, mapping)
+        self.VarRegionIndex = _reorderItem(self.VarRegionIndex, mapping)
+        self.VarRegionCount = len(self.VarRegionIndex)
+        for None in range(len(items)):
+            items[i] = _reorderItem(items[i], mapping)
+    self.VarRegionCount = len(self.VarRegionIndex)
+    return self
+    max if longWords else max
+
+ot.VarData.calculateNumShorts = VarData_calculateNumShorts
+
+def VarData_CalculateNumShorts(self, optimize = True):
+    '''Deprecated name for VarData_calculateNumShorts() which
+defaults to optimize=True.  Use varData.calculateNumShorts()
+or varData.optimize().'''
+    return self(optimize = optimize)
+
+
+def VarData_optimize(self):
+    return self(optimize = True)
+
+ot.VarData.optimize = VarData_optimize
+
+def buildVarData(varRegionIndices, items, optimize = True):
+    self = ot.VarData()
+    self.VarRegionIndex = list(varRegionIndices)
+    regionCount = len(self.VarRegionIndex)
+    self.VarRegionCount = len(self.VarRegionIndex)
+    records = []
+    self.Item = []
+    if items:
+        for item in items:
+            if not len(item) == regionCount:
+                pass
+            raise AssertionError
+            records.append(list(item))
+    self.ItemCount = len(self.Item)
+    None(optimize = optimize)
+    return self
+
+
+def buildVarStore(varRegionList, varDataList):
+    self = ot.VarStore()
+    self.Format = 1
+    self.VarRegionList = varRegionList
+    self.VarData = list(varDataList)
+    self.VarDataCount = len(self.VarData)
+    return self
+
+
+def buildMultiVarData(varRegionIndices, items):
+    self = ot.MultiVarData()
+    self.Format = 1
+    self.VarRegionIndex = list(varRegionIndices)
+    regionCount = len(self.VarRegionIndex)
+    self.VarRegionCount = len(self.VarRegionIndex)
+    records = []
+    self.Item = []
+    if items:
+        for item in items:
+            if not len(item) == regionCount:
+                pass
+            raise AssertionError
+            records.append(list(item))
+    self.ItemCount = len(self.Item)
+    return self
+
+
+def buildMultiVarStore(varRegionList, multiVarDataList):
+    self = ot.MultiVarStore()
+    self.Format = 1
+    self.SparseVarRegionList = varRegionList
+    self.MultiVarData = list(multiVarDataList)
+    self.MultiVarDataCount = len(self.MultiVarData)
+    return self
+
+
+def buildVarIdxMap(varIdxes, glyphOrder):
+    self = ot.VarIdxMap()
+    self.mapping = { g: v for g, v in zip(glyphOrder, varIdxes) }
+    return self
+
+
+def buildDeltaSetIndexMap(varIdxes):
+    mapping = list(varIdxes)
+    if all(        (i == v for i, v in .0)
+):
+        pass
+    return None
+    self = ot.DeltaSetIndexMap()
+    self.mapping = mapping
+    if len(mapping) > 65535:
+        self.Format = 1
+    return self
+    self.Format = 0
+    return self
+
+
+def buildVarDevTable(varIdx):
+    self = ot.Device()
+    self.DeltaFormat = 32768
+    self.StartSize = varIdx >> 16
+    self.EndSize = varIdx & 65535
+    return self

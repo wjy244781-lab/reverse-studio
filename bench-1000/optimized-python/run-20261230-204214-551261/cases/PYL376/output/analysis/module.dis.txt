@@ -1,0 +1,427 @@
+  0           RESUME                   0
+
+  1           SETUP_ANNOTATIONS
+              LOAD_CONST               0 ('\nEngine classes for :func:`~pandas.eval`\n')
+              STORE_NAME               0 (__doc__)
+
+  4           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('annotations',))
+              IMPORT_NAME              1 (__future__)
+              IMPORT_FROM              2 (annotations)
+              STORE_NAME               2 (annotations)
+              POP_TOP
+
+  6           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (abc)
+              STORE_NAME               3 (abc)
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('TYPE_CHECKING',))
+              IMPORT_NAME              4 (typing)
+              IMPORT_FROM              5 (TYPE_CHECKING)
+              STORE_NAME               5 (TYPE_CHECKING)
+              POP_TOP
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('NumExprClobberingError',))
+              IMPORT_NAME              6 (pandas.errors)
+              IMPORT_FROM              7 (NumExprClobberingError)
+              STORE_NAME               7 (NumExprClobberingError)
+              POP_TOP
+
+ 11           LOAD_CONST               1 (0)
+              LOAD_CONST               6 (('align_terms', 'reconstruct_object'))
+              IMPORT_NAME              8 (pandas.core.computation.align)
+              IMPORT_FROM              9 (align_terms)
+              STORE_NAME               9 (align_terms)
+              IMPORT_FROM             10 (reconstruct_object)
+              STORE_NAME              10 (reconstruct_object)
+              POP_TOP
+
+ 15           LOAD_CONST               1 (0)
+              LOAD_CONST               7 (('MATHOPS', 'REDUCTIONS'))
+              IMPORT_NAME             11 (pandas.core.computation.ops)
+              IMPORT_FROM             12 (MATHOPS)
+              STORE_NAME              12 (MATHOPS)
+              IMPORT_FROM             13 (REDUCTIONS)
+              STORE_NAME              13 (REDUCTIONS)
+              POP_TOP
+
+ 20           LOAD_CONST               1 (0)
+              LOAD_CONST               8 (('printing',))
+              IMPORT_NAME             14 (pandas.io.formats)
+              IMPORT_FROM             15 (printing)
+              STORE_NAME              15 (printing)
+              POP_TOP
+
+ 22           LOAD_NAME                5 (TYPE_CHECKING)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L1)
+
+ 23           LOAD_CONST               1 (0)
+              LOAD_CONST               9 (('Expr',))
+              IMPORT_NAME             16 (pandas.core.computation.expr)
+              IMPORT_FROM             17 (Expr)
+              STORE_NAME              17 (Expr)
+              POP_TOP
+
+ 25   L1:     LOAD_NAME               18 (frozenset)
+              PUSH_NULL
+              LOAD_NAME               12 (MATHOPS)
+              LOAD_NAME               13 (REDUCTIONS)
+              BINARY_OP                0 (+)
+              CALL                     1
+              STORE_NAME              19 (_ne_builtins)
+
+ 28           LOAD_CONST              21 (('expr', 'Expr', 'return', 'None'))
+              LOAD_CONST              10 (<code object _check_ne_builtin_clash at 0x0000027F32F36F10, file "pandas/core/computation/engines.py", line 28>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              20 (_check_ne_builtin_clash)
+
+ 47           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              11 (<code object AbstractEngine at 0x0000027F334D96B0, file "pandas/core/computation/engines.py", line 47>)
+              MAKE_FUNCTION
+              LOAD_CONST              12 ('AbstractEngine')
+              LOAD_NAME                3 (abc)
+              LOAD_ATTR               42 (ABCMeta)
+              LOAD_CONST              13 (('metaclass',))
+              CALL_KW                  3
+              STORE_NAME              22 (AbstractEngine)
+
+107           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              14 (<code object NumExprEngine at 0x0000027F3309A6A0, file "pandas/core/computation/engines.py", line 107>)
+              MAKE_FUNCTION
+              LOAD_CONST              15 ('NumExprEngine')
+              LOAD_NAME               22 (AbstractEngine)
+              CALL                     3
+              STORE_NAME              23 (NumExprEngine)
+
+124           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              16 (<code object PythonEngine at 0x0000027F334E1F30, file "pandas/core/computation/engines.py", line 124>)
+              MAKE_FUNCTION
+              LOAD_CONST              17 ('PythonEngine')
+              LOAD_NAME               22 (AbstractEngine)
+              CALL                     3
+              STORE_NAME              24 (PythonEngine)
+
+141           LOAD_NAME               23 (NumExprEngine)
+
+142           LOAD_NAME               24 (PythonEngine)
+
+140           LOAD_CONST              18 (('numexpr', 'python'))
+              BUILD_CONST_KEY_MAP      2
+              STORE_NAME              25 (ENGINES)
+              LOAD_CONST              19 ('dict[str, type[AbstractEngine]]')
+              LOAD_NAME               26 (__annotations__)
+              LOAD_CONST              20 ('ENGINES')
+              STORE_SUBSCR
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object _check_ne_builtin_clash at 0x0000027F32F36F10, file "pandas/core/computation/engines.py", line 28>:
+  28           RESUME                   0
+
+  37           LOAD_FAST                0 (expr)
+               LOAD_ATTR                0 (names)
+               STORE_FAST               1 (names)
+
+  38           LOAD_FAST                1 (names)
+               LOAD_GLOBAL              2 (_ne_builtins)
+               BINARY_OP                1 (&)
+               STORE_FAST               2 (overlap)
+
+  40           LOAD_FAST                2 (overlap)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       61 (to L5)
+
+  41           LOAD_CONST               1 (', ')
+               LOAD_ATTR                5 (join + NULL|self)
+               LOAD_FAST                2 (overlap)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      3 (x)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                14 (to L3)
+               STORE_FAST               3 (x)
+               LOAD_GLOBAL              7 (repr + NULL)
+               LOAD_FAST                3 (x)
+               CALL                     1
+               LIST_APPEND              2
+               JUMP_BACKWARD           16 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     2
+               STORE_FAST               3 (x)
+               CALL                     1
+               STORE_FAST               4 (s)
+
+  42           LOAD_GLOBAL              9 (NumExprClobberingError + NULL)
+
+  43           LOAD_CONST               2 ('Variables in expression "')
+               LOAD_FAST                0 (expr)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('" overlap with builtins: (')
+               LOAD_FAST                4 (s)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 (')')
+               BUILD_STRING             5
+
+  42           CALL                     1
+               RAISE_VARARGS            1
+
+  40   L5:     RETURN_CONST             5 (None)
+
+  --   L6:     SWAP                     2
+               POP_TOP
+
+  41           SWAP                     2
+               STORE_FAST               3 (x)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L6 [4]
+
+Disassembly of <code object AbstractEngine at 0x0000027F334D96B0, file "pandas/core/computation/engines.py", line 47>:
+ 47           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('AbstractEngine')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (47)
+              STORE_NAME               3 (__firstlineno__)
+
+ 48           LOAD_CONST               2 ('Object serving as a base class for all engines.')
+              STORE_NAME               4 (__doc__)
+
+ 50           LOAD_CONST               3 (False)
+              STORE_NAME               5 (has_neg_frac)
+
+ 52           LOAD_CONST              11 (('return', 'None'))
+              LOAD_CONST               4 (<code object __init__ at 0x0000027F334E0130, file "pandas/core/computation/engines.py", line 52>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               6 (__init__)
+
+ 57           LOAD_CONST              12 (('return', 'str'))
+              LOAD_CONST               5 (<code object convert at 0x0000027F32FCBEE0, file "pandas/core/computation/engines.py", line 57>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               7 (convert)
+
+ 65           LOAD_CONST              13 (('return', 'object'))
+              LOAD_CONST               6 (<code object evaluate at 0x0000027F32FB1D40, file "pandas/core/computation/engines.py", line 65>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               8 (evaluate)
+
+ 86           LOAD_NAME                9 (property)
+
+ 87           LOAD_CONST              14 (('return', 'bool'))
+              LOAD_CONST               7 (<code object _is_aligned at 0x0000027F3307D350, file "pandas/core/computation/engines.py", line 86>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+
+ 86           CALL                     0
+
+ 87           STORE_NAME              10 (_is_aligned)
+
+ 90           LOAD_NAME               11 (abc)
+              LOAD_ATTR               24 (abstractmethod)
+
+ 91           LOAD_CONST               8 (<code object _evaluate at 0x0000027F3353C850, file "pandas/core/computation/engines.py", line 90>)
+              MAKE_FUNCTION
+
+ 90           CALL                     0
+
+ 91           STORE_NAME              13 (_evaluate)
+              LOAD_CONST               9 (('aligned_axes', 'expr', 'result_type'))
+              STORE_NAME              14 (__static_attributes__)
+              RETURN_CONST            10 (None)
+
+Disassembly of <code object __init__ at 0x0000027F334E0130, file "pandas/core/computation/engines.py", line 52>:
+ 52           RESUME                   0
+
+ 53           LOAD_FAST_LOAD_FAST     16 (expr, self)
+              STORE_ATTR               0 (expr)
+
+ 54           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (aligned_axes)
+
+ 55           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (result_type)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object convert at 0x0000027F32FCBEE0, file "pandas/core/computation/engines.py", line 57>:
+ 57           RESUME                   0
+
+ 63           LOAD_GLOBAL              0 (printing)
+              LOAD_ATTR                2 (pprint_thing)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (expr)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object evaluate at 0x0000027F32FB1D40, file "pandas/core/computation/engines.py", line 65>:
+ 65           RESUME                   0
+
+ 77           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_is_aligned)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        44 (to L1)
+
+ 78           LOAD_GLOBAL              3 (align_terms + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (expr)
+              LOAD_ATTR                6 (terms)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (result_type)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (aligned_axes)
+
+ 81   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (_evaluate + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (res)
+
+ 82           LOAD_GLOBAL             15 (reconstruct_object + NULL)
+
+ 83           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (result_type)
+              LOAD_FAST_LOAD_FAST     16 (res, self)
+              LOAD_ATTR               10 (aligned_axes)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (expr)
+              LOAD_ATTR                6 (terms)
+              LOAD_ATTR               16 (return_type)
+
+ 82           CALL                     4
+              RETURN_VALUE
+
+Disassembly of <code object _is_aligned at 0x0000027F3307D350, file "pandas/core/computation/engines.py", line 86>:
+ 86           RESUME                   0
+
+ 88           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (aligned_axes)
+              LOAD_CONST               0 (None)
+              IS_OP                    1
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L1)
+              POP_TOP
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (result_type)
+              LOAD_CONST               0 (None)
+              IS_OP                    1
+      L1:     RETURN_VALUE
+
+Disassembly of <code object _evaluate at 0x0000027F3353C850, file "pandas/core/computation/engines.py", line 90>:
+ 90           RESUME                   0
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object NumExprEngine at 0x0000027F3309A6A0, file "pandas/core/computation/engines.py", line 107>:
+107           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('NumExprEngine')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (107)
+              STORE_NAME               3 (__firstlineno__)
+
+108           LOAD_CONST               2 ('NumExpr engine class')
+              STORE_NAME               4 (__doc__)
+
+110           LOAD_CONST               3 (True)
+              STORE_NAME               5 (has_neg_frac)
+
+112           LOAD_CONST               4 (<code object _evaluate at 0x0000027F3303D230, file "pandas/core/computation/engines.py", line 112>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_evaluate)
+              LOAD_CONST               5 (())
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object _evaluate at 0x0000027F3303D230, file "pandas/core/computation/engines.py", line 112>:
+112           RESUME                   0
+
+113           LOAD_CONST               1 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              0 (numexpr)
+              STORE_FAST               1 (ne)
+
+116           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (convert + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (s)
+
+118           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (expr)
+              LOAD_ATTR                6 (env)
+              STORE_FAST               3 (env)
+
+119           LOAD_FAST                3 (env)
+              LOAD_ATTR                8 (full_scope)
+              STORE_FAST               4 (scope)
+
+120           LOAD_GLOBAL             11 (_check_ne_builtin_clash + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (expr)
+              CALL                     1
+              POP_TOP
+
+121           LOAD_FAST                1 (ne)
+              LOAD_ATTR               13 (evaluate + NULL|self)
+              LOAD_FAST_LOAD_FAST     36 (s, scope)
+              LOAD_CONST               2 (('local_dict',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object PythonEngine at 0x0000027F334E1F30, file "pandas/core/computation/engines.py", line 124>:
+124           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('PythonEngine')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (124)
+              STORE_NAME               3 (__firstlineno__)
+
+125           LOAD_CONST               2 ('\nEvaluate an expression in Python space.\n\nMostly for testing purposes.\n')
+              STORE_NAME               4 (__doc__)
+
+131           LOAD_CONST               3 (False)
+              STORE_NAME               5 (has_neg_frac)
+
+133           LOAD_CONST               4 (<code object evaluate at 0x0000027F3309BC30, file "pandas/core/computation/engines.py", line 133>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (evaluate)
+
+136           LOAD_CONST               8 (('return', 'None'))
+              LOAD_CONST               5 (<code object _evaluate at 0x0000027F3353C9F0, file "pandas/core/computation/engines.py", line 136>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               7 (_evaluate)
+              LOAD_CONST               6 (())
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object evaluate at 0x0000027F3309BC30, file "pandas/core/computation/engines.py", line 133>:
+133           RESUME                   0
+
+134           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (expr + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object _evaluate at 0x0000027F3353C9F0, file "pandas/core/computation/engines.py", line 136>:
+136           RESUME                   0
+
+137           RETURN_CONST             0 (None)

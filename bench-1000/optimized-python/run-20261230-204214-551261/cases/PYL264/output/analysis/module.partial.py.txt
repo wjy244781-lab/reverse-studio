@@ -1,0 +1,420 @@
+'''Pylab (matplotlib) support utilities.'''
+from io import BytesIO
+from binascii import b2a_base64
+from functools import partial
+import warnings
+from IPython.core.display import _pngxy
+from IPython.utils.decorators import flag_calls
+_deprecated_backends = {
+    **{
+        'inline': 'module://matplotlib_inline.backend_inline',
+        'ipympl': 'module://ipympl.backend_nbagg',
+        'widget': 'module://ipympl.backend_nbagg' } }
+_deprecated_backend2gui = dict(zip(_deprecated_backends.values(), _deprecated_backends.keys()))
+_deprecated_backend2gui['GTK'] = 'gtk'
+_deprecated_backend2gui['GTKCairo'] = 'gtk'
+_deprecated_backend2gui['GTK3Cairo'] = 'gtk3'
+_deprecated_backend2gui['GTK4Cairo'] = 'gtk4'
+_deprecated_backend2gui['WX'] = 'wx'
+_deprecated_backend2gui['CocoaAgg'] = 'osx'
+_deprecated_backend2gui['QtAgg'] = 'qt'
+_deprecated_backend2gui['Qt4Agg'] = 'qt4'
+_deprecated_backend2gui['Qt5Agg'] = 'qt5'
+del _deprecated_backend2gui['nbAgg']
+del _deprecated_backend2gui['agg']
+del _deprecated_backend2gui['svg']
+del _deprecated_backend2gui['pdf']
+del _deprecated_backend2gui['ps']
+del _deprecated_backend2gui['module://matplotlib_inline.backend_inline']
+del _deprecated_backend2gui['module://ipympl.backend_nbagg']
+
+def __getattr__(name):
+    if name in ('backends', 'backend2gui'):
+        warnings.warn(f'''{name} is deprecated since IPython 8.24, backends are managed in matplotlib and can be externally registered.''', DeprecationWarning)
+    return globals()[f'''_deprecated_{name}''']
+    raise AttributeError(f'''module {__name__!r} has no attribute {name!r}''')
+
+
+def getfigs(*fig_nums):
+    '''Get a list of matplotlib figures by figure numbers.
+
+If no arguments are given, all available figures are returned.  If the
+argument list contains references to invalid figures, a warning is printed
+but the function continues pasting further figures.
+
+Parameters
+----------
+figs : tuple
+    A tuple of ints giving the figure numbers of the figures to return.
+'''
+    Gcf = Gcf
+    import matplotlib._pylab_helpers
+    if not fig_nums:
+        fig_managers = Gcf.get_all_fig_managers()
+    return [ fm.canvas.figure for fm in fig_managers ]
+    figs = []
+    for num in fig_nums:
+        f = Gcf.figs.get(num)
+        if f is None:
+            print('Warning: figure %s not available.' % num)
+            continue
+        figs.append(f.canvas.figure)
+    return figs
+
+
+def figsize(sizex, sizey):
+    """Set the default figure size to be [sizex, sizey].
+
+This is just an easy to remember, convenience wrapper that sets::
+
+  matplotlib.rcParams['figure.figsize'] = [sizex, sizey]
+"""
+    import matplotlib
+    matplotlib.rcParams['figure.figsize'] = [
+        sizex,
+        sizey]
+
+
+def print_figure(fig, fmt = 'png', bbox_inches = 'tight', base64 = False, **kwargs):
+    """Print a figure to an image, and return the resulting file data
+
+Returned data will be bytes unless ``fmt='svg'``,
+in which case it will be unicode.
+
+Any keyword args are passed to fig.canvas.print_figure,
+such as ``quality`` or ``bbox_inches``.
+
+If `base64` is True, return base64-encoded str instead of raw bytes
+for binary-encoded image formats
+
+.. versionadded:: 7.29
+    base64 argument
+"""
+    if not fig.axes and fig.lines:
+        pass
+    return None
+    dpi = fig.dpi
+    if fmt == 'retina':
+        dpi = dpi * 2
+    fmt = 'png'
+    kw = {
+        'format': fmt,
+        'facecolor': fig.get_facecolor(),
+        'edgecolor': fig.get_edgecolor(),
+        'dpi': dpi,
+        'bbox_inches': bbox_inches }
+    kw.update(kwargs)
+    bytes_io = BytesIO()
+    if fig.canvas is None:
+        FigureCanvasBase = FigureCanvasBase
+        import matplotlib.backend_bases
+    FigureCanvasBase(fig)
+    fig.canvas.print_figure(*(bytes_io,), **{ })
+    data = bytes_io.getvalue()
+    if fmt == 'svg':
+        data = data.decode('utf-8')
+    return data
+    if base64:
+        pass
+    data = data(newline = False).decode('ascii')
+    return data
+
+
+def retina_figure(fig, base64 = False, **kwargs):
+    '''format a figure as a pixel-doubled (retina) PNG
+
+If `base64` is True, return base64-encoded str instead of raw bytes
+for binary-encoded image formats
+
+.. versionadded:: 7.29
+    base64 argument
+'''
+    pngdata = print_figure(*(fig,), **{
+        'fmt': 'retina',
+        'base64': False })
+    if pngdata is None:
+        pass
+    return None
+    (w, h) = _pngxy(pngdata)
+    metadata = {
+        'width': w // 2,
+        'height': h // 2 }
+    if base64:
+        pass
+    pngdata = pngdata(newline = False).decode('ascii')
+    return (pngdata, metadata)
+
+
+def mpl_runner(safe_execfile):
+    '''Factory to return a matplotlib-enabled runner for %run.
+
+Parameters
+----------
+safe_execfile : function
+    This must be a function with the same interface as the
+    :meth:`safe_execfile` method of IPython.
+
+Returns
+-------
+A function suitable for use as the ``runner`` argument of the %run magic
+function.
+'''
+    
+    def mpl_execfile(fname, *where, **kw):
+        '''matplotlib-aware wrapper around safe_execfile.
+
+Its interface is identical to that of the :func:`execfile` builtin.
+
+This is ultimately a call to execfile(), but wrapped in safeties to
+properly handle interactive rendering.'''
+        import matplotlib
+        plt = pyplot
+        import matplotlib.pyplot
+        matplotlib.rc_context({
+            'interactive': False })
+        safe_execfile(*(fname, *where), **{ })
+        None(None, None)
+        if matplotlib.is_interactive():
+            pass
+        plt.show()
+        if plt.draw_if_interactive.called:
+            plt.draw()
+            plt.draw_if_interactive.called = False
+        
+        try:
+            da = plt.draw_all
+            da()
+            return None
+            with None:
+                if not None:
+                    pass
+            continue
+        except AttributeError:
+            return None
+
+
+    return mpl_execfile
+
+
+def _reshow_nbagg_figure(fig):
+    '''reshow an nbagg figure'''
+    
+    try:
+        reshow = fig.canvas.manager.reshow
+        reshow()
+        return None
+    except AttributeError as e:
+        raise NotImplementedError() from e
+        e = None
+
+
+
+def select_figure_formats(shell, formats, **kwargs):
+    """Select figure formats for the inline backend.
+
+Parameters
+----------
+shell : InteractiveShell
+    The main IPython instance.
+formats : str or set
+    One or a set of figure formats to enable: 'png', 'retina', 'jpeg', 'svg', 'pdf'.
+**kwargs : any
+    Extra keyword arguments to be passed to fig.canvas.print_figure.
+"""
+    import matplotlib
+    Figure = Figure
+    import matplotlib.figure
+    svg_formatter = shell.display_formatter.formatters['image/svg+xml']
+    png_formatter = shell.display_formatter.formatters['image/png']
+    jpg_formatter = shell.display_formatter.formatters['image/jpeg']
+    pdf_formatter = shell.display_formatter.formatters['application/pdf']
+    if isinstance(formats, str):
+        pass
+    formats = {
+        formats}
+    formats = set(formats)
+    [ f.pop(Figure, None) for f in shell.display_formatter.formatters.values() ]
+    mplbackend = matplotlib.get_backend().lower()
+    if mplbackend in ('nbagg', 'ipympl', 'widget', 'module://ipympl.backend_nbagg'):
+        formatter = shell.display_formatter.ipython_display_formatter
+    formatter.for_type(Figure, _reshow_nbagg_figure)
+    supported = {
+        'jpg',
+        'pdf',
+        'png',
+        'svg',
+        'jpeg',
+        'png2x',
+        'retina'}
+    bad = formats.difference(supported)
+    if bad:
+        bs = '%s' % ','.join([ repr(f) for None in bad ])
+        gs = '%s' % ','.join([ repr(f) for None in supported ])
+    raise ValueError(f'''supported formats are: {gs!s} not {bs!s}''')
+    if 'png' in formats:
+        pass
+    png_formatter.for_type(Figure, partial(*(print_figure,), **{
+        'fmt': 'png',
+        'base64': True }))
+    if 'retina' in formats or 'png2x' in formats:
+        pass
+    png_formatter.for_type(Figure, partial(*(retina_figure,), **{
+        'base64': True }))
+    if 'jpg' in formats or 'jpeg' in formats:
+        pass
+    jpg_formatter.for_type(Figure, partial(*(print_figure,), **{
+        'fmt': 'jpg',
+        'base64': True }))
+    if 'svg' in formats:
+        pass
+    svg_formatter.for_type(Figure, partial(*(print_figure,), **{
+        'fmt': 'svg' }))
+    if 'pdf' in formats:
+        pdf_formatter.for_type(Figure, partial(*(print_figure,), **{
+            'fmt': 'pdf',
+            'base64': True }))
+
+
+def find_gui_and_backend(gui = None, gui_select = None):
+    """Given a gui string return the gui and mpl backend.
+
+Parameters
+----------
+gui : str
+    Can be one of ('tk','gtk','wx','qt','qt4','inline','agg').
+gui_select : str
+    Can be one of ('tk','gtk','wx','qt','qt4','inline').
+    This is any gui already selected by the shell.
+
+Returns
+-------
+A tuple of (gui, backend) where backend is one of ('TkAgg','GTKAgg',
+'WXAgg','Qt4Agg','module://matplotlib_inline.backend_inline','agg').
+"""
+    import matplotlib
+    if _matplotlib_manages_backends():
+        backend_registry = matplotlib.backends.registry.backend_registry
+        if gui in ('auto', None):
+            backend = matplotlib.rcParamsOrig['backend']
+            (backend, gui) = backend_registry.resolve_backend(backend)
+        else:
+            gui = _convert_gui_to_matplotlib(gui)
+            (backend, gui) = backend_registry.resolve_gui_or_backend(gui)
+        gui = _convert_gui_from_matplotlib(gui)
+    return (gui, backend)
+    mpl_version_info = getattr(matplotlib, '__version_info__', (0, 0))
+    has_unified_qt_backend = mpl_version_info >= (3, 5)
+    backends = backends
+    import IPython.core.pylabtools
+    backends_ = dict(backends)
+    if not has_unified_qt_backend:
+        backends_['qt'] = 'qt5agg'
+    if gui and gui != 'auto':
+        backend = backends_[gui]
+        if gui == 'agg':
+            pass
+        gui = None
+    else:
+        backend = matplotlib.rcParamsOrig['backend']
+        backend2gui = backend2gui
+        import IPython.core.pylabtools
+        gui = backend2gui.get(backend, None)
+        if gui_select and gui != gui_select:
+            gui = gui_select
+        backend = backends_[gui]
+    if gui == 'inline':
+        pass
+    gui = None
+    return (gui, backend)
+
+
+def activate_matplotlib(backend):
+    '''Activate the given backend and set interactive to True.'''
+    import matplotlib
+    matplotlib.interactive(True)
+    matplotlib.rcParams['backend'] = backend
+    plt = pyplot
+    import matplotlib
+    plt.switch_backend(backend)
+    plt.show._needmain = False
+    plt.draw_if_interactive = flag_calls(plt.draw_if_interactive)
+
+
+def import_pylab(user_ns, import_all = True):
+    '''Populate the namespace with pylab-related values.
+
+Imports matplotlib, pylab, numpy, and everything from pylab and numpy.
+
+Also imports a few names from IPython (figsize, display, getfigs)
+
+'''
+    s = 'import numpy\nimport matplotlib\nfrom matplotlib import pylab, mlab, pyplot\nnp = numpy\nplt = pyplot\n'
+    exec(s, user_ns)
+    if import_all:
+        s = 'from matplotlib.pylab import *\nfrom numpy import *\n'
+    exec(s, user_ns)
+    user_ns['figsize'] = figsize
+    display = display
+    import IPython.display
+    user_ns['display'] = display
+    user_ns['getfigs'] = getfigs
+
+_matplotlib_manages_backends_value: bool | None = None
+
+def _matplotlib_manages_backends():
+    '''Return True if Matplotlib manages backends, False otherwise.
+
+If it returns True, the caller can be sure that
+matplotlib.backends.registry.backend_registry is available along with
+member functions resolve_gui_or_backend, resolve_backend, list_all, and
+list_gui_frameworks.
+
+This function can be removed as it will always return True when Python
+3.12, the latest version supported by Matplotlib < 3.9, reaches
+end-of-life in late 2028.
+'''
+    global _matplotlib_manages_backends_value, _matplotlib_manages_backends_value
+    if _matplotlib_manages_backends_value is None:
+        
+        try:
+            backend_registry = backend_registry
+            import matplotlib.backends.registry
+            _matplotlib_manages_backends_value = hasattr(backend_registry, 'resolve_gui_or_backend')
+            return _matplotlib_manages_backends_value
+            return _matplotlib_manages_backends_value
+        except ImportError:
+            _matplotlib_manages_backends_value = False
+            return _matplotlib_manages_backends_value
+
+
+
+def _list_matplotlib_backends_and_gui_loops():
+    '''Return list of all Matplotlib backends and GUI event loops.
+
+This is the list returned by
+    %matplotlib --list
+'''
+    if _matplotlib_manages_backends():
+        backend_registry = backend_registry
+        import matplotlib.backends.registry
+        ret = backend_registry.list_all() + [ _convert_gui_from_matplotlib(gui) for None in backend_registry.list_gui_frameworks() ]
+    else:
+        pylabtools = pylabtools
+        import IPython.core
+        ret = list(pylabtools.backends.keys())
+    return sorted([
+        'auto'] + ret)
+
+
+def _convert_gui_to_matplotlib(gui):
+    if gui and gui.lower() == 'osx':
+        pass
+    return 'macosx'
+    return gui
+
+
+def _convert_gui_from_matplotlib(gui):
+    if gui and gui.lower() == 'macosx':
+        pass
+    return 'osx'
+    return gui

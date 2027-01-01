@@ -1,0 +1,643 @@
+"""
+Environment info about Microsoft Compilers.
+
+>>> getfixture('windows_only')
+>>> ei = EnvironmentInfo('amd64')
+"""
+from __future__ import annotations
+import contextlib
+import itertools
+import json
+import os
+import os.path as os
+import platform
+from typing import TYPE_CHECKING, TypedDict
+from more_itertools import unique_everseen
+import distutils.errors as distutils
+if TYPE_CHECKING:
+    pass
+from typing_extensions import LiteralString, NotRequired
+if TYPE_CHECKING and platform.system() == 'Windows':
+    import winreg
+    from os import environ
+else:
+    
+    class winreg:
+        HKEY_USERS = None
+        HKEY_CURRENT_USER = None
+        HKEY_LOCAL_MACHINE = None
+        HKEY_CLASSES_ROOT = None
+
+    environ: 'dict[str, str]' = dict()
+
+class PlatformInfo:
+    '''
+Current and Target Architectures information.
+
+Parameters
+----------
+arch: str
+    Target architecture.
+'''
+    current_cpu = environ.get('processor_architecture', '').lower()
+    
+    def __init__(self, arch):
+        self.arch = arch.lower().replace('x64', 'amd64')
+
+    target_cpu = property()
+    
+    def target_is_x86(self):
+        '''
+Return True if target CPU is x86 32 bits..
+
+Return
+------
+bool
+    CPU is x86 32 bits
+'''
+        return self.target_cpu == 'x86'
+
+    
+    def current_is_x86(self):
+        '''
+Return True if current CPU is x86 32 bits..
+
+Return
+------
+bool
+    CPU is x86 32 bits
+'''
+        return self.current_cpu == 'x86'
+
+    
+    def current_dir(self, hidex86 = False, x64 = False):
+        """
+Current platform specific subfolder.
+
+Parameters
+----------
+hidex86: bool
+    return '' and not '' if architecture is x86.
+x64: bool
+    return 'd' and not '\x07md64' if architecture is amd64.
+
+Return
+------
+str
+    subfolder: '        arget', or '' (see hidex86 parameter)
+"""
+        if self.current_cpu == 'x86' and hidex86:
+            pass
+        return ''
+        if self.current_cpu == 'amd64' and x64:
+            pass
+        return '\\x64'
+        return f'''\\{self.current_cpu}'''
+
+    
+    def target_dir(self, hidex86 = False, x64 = False):
+        """
+Target platform specific subfolder.
+
+Parameters
+----------
+hidex86: bool
+    return '' and not '\\x86' if architecture is x86.
+x64: bool
+    return '\\x64' and not '\\amd64' if architecture is amd64.
+
+Return
+------
+str
+    subfolder: '\\current', or '' (see hidex86 parameter)
+"""
+        if self.target_cpu == 'x86' and hidex86:
+            pass
+        return ''
+        if self.target_cpu == 'amd64' and x64:
+            pass
+        return '\\x64'
+        return f'''\\{self.target_cpu}'''
+
+    
+    def cross_dir(self, forcex86 = False):
+        """
+Cross platform specific subfolder.
+
+Parameters
+----------
+forcex86: bool
+    Use 'x86' as current architecture even if current architecture is
+    not x86.
+
+Return
+------
+str
+    subfolder: '' if target architecture is current architecture,
+    '\\current_target' if not.
+"""
+        current = 'x86' if forcex86 else self.current_cpu
+        if self.target_cpu == current:
+            pass
+        return ''
+        return self.target_dir().replace('\\', f'''\\{current}_''')
+
+
+
+class RegistryInfo:
+    '''
+Microsoft Visual Studio related registry information.
+
+Parameters
+----------
+platform_info: PlatformInfo
+    "PlatformInfo" instance.
+'''
+    HKEYS = (winreg.HKEY_USERS, winreg.HKEY_CURRENT_USER, winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CLASSES_ROOT)
+    
+    def __init__(self, platform_info):
+        self.pi = platform_info
+
+    visualstudio = property()
+    sxs = property()
+    vc = property()
+    vs = property()
+    vc_for_python = property()
+    microsoft_sdk = property()
+    windows_sdk = property()
+    netfx_sdk = property()
+    windows_kits_roots = property()
+    
+    def microsoft(self, key, x86 = False):
+        '''
+Return key in Microsoft software registry.
+
+Parameters
+----------
+key: str
+    Registry key path where look.
+x86: str
+    Force x86 software registry.
+
+Return
+------
+str
+    Registry key
+'''
+        node64 = '' if self.pi.current_is_x86() or x86 else 'Wow6432Node'
+        return os.path.join('Software', node64, 'Microsoft', key)
+
+    
+    def lookup(self, key, name):
+        '''
+Look for values in registry in Microsoft software registry.
+
+Parameters
+----------
+key: str
+    Registry key path where look.
+name: str
+    Value name to find.
+
+Return
+------
+str
+    value
+'''
+        key_read = winreg.KEY_READ
+        openkey = winreg.OpenKey
+        closekey = winreg.CloseKey
+        ms = self.microsoft
+        for hkey in self.HKEYS:
+            bkey = None
+            
+            bkey = openkey(hkey, ms(key), 0, key_read)
+            
+            if bkey:
+                closekey(bkey)
+                self.HKEYS
+            return winreg.QueryValueEx(bkey, name)[0]
+            return None
+            return None
+            except OSError:
+                if not self.pi.current_is_x86():
+                    
+                    try:
+                        bkey = openkey(hkey, ms(key, True), 0, key_read)
+                        continue
+                    except OSError:
+                        continue
+                        continue
+
+                    if bkey:
+                        closekey(bkey)
+                        continue
+
+
+        continue
+        if bkey:
+            closekey(bkey)
+
+
+
+class SystemInfo:
+    '''
+Microsoft Windows and Visual Studio related system information.
+
+Parameters
+----------
+registry_info: RegistryInfo
+    "RegistryInfo" instance.
+vc_ver: float
+    Required Microsoft Visual C++ version.
+'''
+    WinDir = environ.get('WinDir', '')
+    ProgramFiles = environ.get('ProgramFiles', '')
+    ProgramFilesx86 = environ.get('ProgramFiles(x86)', ProgramFiles)
+    
+    def __init__(self, registry_info, vc_ver = None):
+        self.ri = registry_info
+        self.pi = self.ri.pi
+        self.known_vs_paths = self.find_programdata_vs_vers()
+        if not vc_ver:
+            vc_ver
+        self.vs_ver = self._find_latest_available_vs_ver()
+        self.vc_ver = self._find_latest_available_vs_ver()
+
+    
+    def _find_latest_available_vs_ver(self):
+        '''
+Find the latest VC version
+
+Return
+------
+float
+    version
+'''
+        reg_vc_vers = self.find_reg_vs_vers()
+        if not reg_vc_vers and self.known_vs_paths:
+            pass
+        raise distutils.errors.DistutilsPlatformError('No Microsoft Visual C++ version found')
+        vc_vers = set(reg_vc_vers)
+        vc_vers.update(self.known_vs_paths)
+        return sorted(vc_vers)[-1]
+
+    
+    def find_reg_vs_vers(self):
+        '''
+Find Microsoft Visual Studio versions available in registry.
+
+Return
+------
+list of float
+    Versions
+'''
+        ms = self.ri.microsoft
+        vckeys = (self.ri.vc, self.ri.vc_for_python, self.ri.vs)
+        vs_vers = []
+        for hkey, key in itertools.product(self.ri.HKEYS, vckeys):
+            
+            try:
+                bkey = winreg.OpenKey(hkey, ms(key), 0, winreg.KEY_READ)
+                bkey
+                (subkeys, values, _) = winreg.QueryInfoKey(bkey)
+                for i in range(values):
+                    contextlib.suppress(ValueError)
+                    ver = float(winreg.EnumValue(bkey, i)[0])
+                    if ver not in vs_vers:
+                        pass
+                    vs_vers.append(ver)
+                    range(values)(None, None)
+                for i in range(subkeys):
+                    contextlib.suppress(ValueError)
+                    ver = float(winreg.EnumKey(bkey, i))
+                    if ver not in vs_vers:
+                        pass
+                    vs_vers.append(ver)
+                    range(subkeys)(None, None)
+                None(None, None)
+                continue
+                return sorted(vs_vers)
+            except OSError:
+                continue
+                with None:
+                    if not None:
+                        pass
+                continue
+                with None:
+                    if not None:
+                        pass
+                continue
+                with None:
+                    if not None:
+                        pass
+                continue
+
+
+    
+    def find_programdata_vs_vers(self):
+        '''
+Find Visual studio 2017+ versions from information in
+"C:\\ProgramData\\Microsoft\\VisualStudio\\Packages\\_Instances".
+
+Return
+------
+dict
+    float version as key, path as value.
+'''
+        vs_versions = { }
+        instances_dir = 'C:\\ProgramData\\Microsoft\\VisualStudio\\Packages\\_Instances'
+        
+        hashed_names = os.listdir(instances_dir)
+        for name in hashed_names:
+            
+            state_path = os.path.join(instances_dir, name, 'state.json')
+            state_file = state_path('rt', encoding = 'utf-8')
+            state = json.load(state_file)
+            
+            open(None, None)
+            vs_path = state['installationPath']
+            os.listdir(os.path.join(vs_path, 'VC\\Tools\\MSVC'))
+            vs_versions[self._as_float_version(state['installationVersion'])] = vs_path
+            continue
+            return vs_versions
+            return None
+            with None:
+                if not None:
+                    pass
+            
+            try:
+                continue
+            except (OSError, KeyError):
+                continue
+
+
+
+
+
+    _as_float_version = staticmethod()
+    VSInstallDir = property()
+    VCInstallDir = property()
+    
+    def _guess_vc(self):
+        '''
+Locate Visual C++ for VS2017+.
+
+Return
+------
+str
+    path
+'''
+        if self.vs_ver <= 14:
+            pass
+        return ''
+        
+        vs_dir = self.known_vs_paths[self.vs_ver]
+        guess_vc = os.path.join(vs_dir, 'VC\\Tools\\MSVC')
+        
+        try:
+            vc_ver = os.listdir(guess_vc)[-1]
+            self.vc_ver = self._as_float_version(vc_ver)
+            return os.path.join(guess_vc, vc_ver)
+            except KeyError:
+                vs_dir = self.VSInstallDir
+            continue
+        except (OSError, IndexError):
+            return ''
+
+
+
+    
+    def _guess_vc_legacy(self):
+        '''
+Locate Visual C++ for versions prior to 2017.
+
+Return
+------
+str
+    path
+'''
+        default = os.path.join(self.ProgramFilesx86, f'''Microsoft Visual Studio {self.vs_ver}\\VC''')
+        reg_path = os.path.join(self.ri.vc_for_python, f'''{self.vs_ver}''')
+        python_vc = self.ri.lookup(reg_path, 'installdir')
+        default_vc = os.path.join(python_vc, 'VC') if python_vc else default
+        if not self.ri.lookup(self.ri.vc, f'''{self.vs_ver}'''):
+            self.ri.lookup(self.ri.vc, f'''{self.vs_ver}''')
+        return default_vc
+
+    WindowsSdkVersion = property()
+    WindowsSdkLastVersion = property()
+    WindowsSdkDir = property()
+    WindowsSDKExecutablePath = property()
+    FSharpInstallDir = property()
+    UniversalCRTSdkDir = property()
+    UniversalCRTSdkLastVersion = property()
+    NetFxSdkVersion = property()
+    NetFxSdkDir = property()
+    FrameworkDir32 = property()
+    FrameworkDir64 = property()
+    FrameworkVersion32 = property()
+    FrameworkVersion64 = property()
+    
+    def _find_dot_net_versions(self, bits):
+        '''
+Find Microsoft .NET Framework versions.
+
+Parameters
+----------
+bits: int
+    Platform number of bits: 32 or 64.
+
+Return
+------
+tuple of str
+    versions
+'''
+        reg_ver = self.ri.lookup(self.ri.vc, f'''frameworkver{bits}''')
+        dot_net_dir = getattr(self, f'''FrameworkDir{bits}''')
+        if not reg_ver:
+            reg_ver
+            if not self._use_last_dir_name(dot_net_dir, 'v'):
+                self._use_last_dir_name(dot_net_dir, 'v')
+        ver = ''
+        if self.vs_ver >= 12:
+            pass
+        return (ver, 'v4.0')
+        if self.vs_ver >= 10:
+            if ver.lower()[:2] != 'v4':
+                pass
+            return ('v4.0.30319', 'v3.5')
+        return (ver, 'v3.5')
+        if self.vs_ver == 9:
+            pass
+        return ('v3.5', 'v2.0.50727')
+        if self.vs_ver == 8:
+            pass
+        return ('v3.0', 'v2.0.50727')
+        return ()
+
+    _use_last_dir_name = staticmethod()
+
+
+class _EnvironmentDict(TypedDict):
+    py_vcruntime_redist: 'NotRequired[str | None]' = 883
+
+
+class EnvironmentInfo:
+    '''
+Return environment variables for specified Microsoft Visual C++ version
+and platform : Lib, Include, Path and libpath.
+
+This function is compatible with Microsoft Visual C++ 9.0 to 14.X.
+
+Script created by analysing Microsoft environment configuration files like
+"vcvars[...].bat", "SetEnv.Cmd", "vcbuildtools.bat", ...
+
+Parameters
+----------
+arch: str
+    Target architecture.
+vc_ver: float
+    Required Microsoft Visual C++ version. If not set, autodetect the last
+    version.
+vc_min_ver: float
+    Minimum Microsoft Visual C++ version.
+'''
+    
+    def __init__(self, arch, vc_ver = None, vc_min_ver = 0):
+        self.pi = PlatformInfo(arch)
+        self.ri = RegistryInfo(self.pi)
+        self.si = SystemInfo(self.ri, vc_ver)
+        if self.vc_ver < vc_min_ver:
+            err = 'No suitable Microsoft Visual C++ version found'
+        raise distutils.errors.DistutilsPlatformError(err)
+
+    vs_ver = property()
+    vc_ver = property()
+    VSTools = property()
+    VCIncludes = property()
+    VCLibraries = property()
+    VCStoreRefs = property()
+    VCTools = property()
+    OSLibraries = property()
+    OSIncludes = property()
+    OSLibpath = property()
+    SdkTools = property()
+    
+    def _sdk_tools(self):
+        '''
+Microsoft Windows SDK Tools paths generator.
+
+Return
+------
+generator of str
+    paths
+'''
+        if self.vs_ver < 15:
+            bin_dir = 'Bin' if self.vs_ver <= 11 else 'Bin\\x86'
+            yield os.path.join(self.si.WindowsSdkDir, bin_dir)
+        if not self.pi.current_is_x86():
+            arch_subdir = None(x64 = True)
+            path = f'''Bin{arch_subdir}'''
+            yield os.path.join(self.si.WindowsSdkDir, path)
+        self.pi.current_dir
+        if self.vs_ver in (10, 11):
+            path = f'''Bin\\NETFX 4.0 Tools{arch_subdir}'''
+            yield os.path.join(self.si.WindowsSdkDir, path)
+            None if self.pi.target_is_x86() else self.pi.current_dir
+        elif self.vs_ver >= 15:
+            path = os.path.join(self.si.WindowsSdkDir, 'Bin')
+            arch_subdir = None(x64 = True)
+            sdkver = self.si.WindowsSdkLastVersion
+            yield os.path.join(path, f'''{sdkver}{arch_subdir}''')
+        self.pi.current_dir
+        if self.si.WindowsSDKExecutablePath:
+            yield self.si.WindowsSDKExecutablePath
+
+    _sdk_subdir = property()
+    SdkSetup = property()
+    FxTools = property()
+    NetFxSDKLibraries = property()
+    NetFxSDKIncludes = property()
+    VsTDb = property()
+    MSBuild = property()
+    HTMLHelpWorkshop = property()
+    UCRTLibraries = property()
+    UCRTIncludes = property()
+    _ucrt_subdir = property()
+    FSharp = property()
+    VCRuntimeRedist = property()
+    
+    def return_env(self, exists = True):
+        '''
+Return environment dict.
+
+Parameters
+----------
+exists: bool
+    It True, only return existing paths.
+
+Return
+------
+dict
+    environment
+'''
+        env = None(include = self._build_paths('include', [
+            self.VCIncludes,
+            self.OSIncludes,
+            self.UCRTIncludes,
+            self.NetFxSDKIncludes], exists), lib = self._build_paths('lib', [
+            self.VCLibraries,
+            self.OSLibraries,
+            self.FxTools,
+            self.UCRTLibraries,
+            self.NetFxSDKLibraries], exists), libpath = self._build_paths('libpath', [
+            self.VCLibraries,
+            self.FxTools,
+            self.VCStoreRefs,
+            self.OSLibpath], exists), path = self._build_paths('path', [
+            self.VCTools,
+            self.VSTools,
+            self.VsTDb,
+            self.SdkTools,
+            self.SdkSetup,
+            self.FxTools,
+            self.MSBuild,
+            self.HTMLHelpWorkshop,
+            self.FSharp], exists))
+        if self.vs_ver >= 14 and self.VCRuntimeRedist:
+            env['py_vcruntime_redist'] = self.VCRuntimeRedist
+        return env
+
+    
+    def _build_paths(self, name, spec_path_lists, exists):
+        '''
+Given an environment variable name and specified paths,
+return a pathsep-separated string of paths containing
+unique, extant, directories from those paths and from
+the environment variable. Raise an error if no paths
+are resolved.
+
+Parameters
+----------
+name: str
+    Environment variable name
+spec_path_lists: list of str
+    Paths
+exists: bool
+    It True, only return existing paths.
+
+Return
+------
+str
+    Pathsep-separated paths
+'''
+        spec_paths = itertools.chain.from_iterable(spec_path_lists)
+        env_paths = environ.get(name, '').split(os.pathsep)
+        paths = itertools.chain(spec_paths, env_paths)
+        extant_paths = list(filter(os.path.isdir, paths)) if exists else paths
+        if not extant_paths:
+            msg = f'''{name.upper()} environment variable is empty'''
+        raise distutils.errors.DistutilsPlatformError(msg)
+        unique_paths = unique_everseen(extant_paths)
+        return os.pathsep.join(unique_paths)

@@ -1,0 +1,61 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_CONST               3 (<code object walk at 0x000001BC589361F0, file "main.py", line 3>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (walk)
+
+  8           LOAD_NAME                4 (walk)
+              PUSH_NULL
+              LOAD_NAME                3 (n)
+              LOAD_CONST               4 ((1, None, None))
+              LOAD_CONST               5 ((2, (3, None, None), None))
+              BUILD_TUPLE              3
+              CALL                     1
+              STORE_NAME               5 (result)
+
+  9           LOAD_NAME                6 (print)
+              PUSH_NULL
+              LOAD_NAME                5 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object walk at 0x000001BC589361F0, file "main.py", line 3>:
+  3           RESUME                   0
+
+  4           LOAD_FAST                0 (tree)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+
+  5           BUILD_LIST               0
+              RETURN_VALUE
+
+  6   L1:     LOAD_FAST                0 (tree)
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   18 (value, left)
+              STORE_FAST               3 (right)
+
+  7           LOAD_FAST                1 (value)
+              BUILD_LIST               1
+              LOAD_GLOBAL              1 (walk + NULL)
+              LOAD_FAST                2 (left)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              1 (walk + NULL)
+              LOAD_FAST                3 (right)
+              CALL                     1
+              BINARY_OP                0 (+)
+              RETURN_VALUE

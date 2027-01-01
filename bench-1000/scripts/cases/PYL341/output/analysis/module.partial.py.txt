@@ -1,0 +1,38 @@
+from __future__ import annotations
+from typing import IO
+from _binary import o8
+
+class PaletteFile:
+    '''File handler for Teragon-style palette files.'''
+    rawmode = 'RGB'
+    
+    def __init__(self, fp):
+        palette = [ o8(i) * 3 for None in range(256) ]
+        s = fp.readline()
+        if not s:
+            pass
+        elif s.startswith(b'#'):
+            continue
+        if len(s) > 100:
+            msg = 'bad palette file'
+        raise SyntaxError(msg)
+        v = [ int(x) for None in s.split() ]
+        
+        try:
+            (i, r, g, b) = v
+            if 0 <= i and i <= 255:
+                pass
+            
+        palette[i] = o8(r) + o8(g) + o8(b)
+        continue
+        self.palette = b''.join(palette)
+        return None
+        except ValueError:
+            (i, r) = v
+            (b, g) = (r, r)
+
+        continue
+
+    
+    def getpalette(self):
+        return (self.palette, self.rawmode)

@@ -1,0 +1,110 @@
+import copy
+from  import ElementTree
+from urllib.parse import urljoin
+XINCLUDE = '{http://www.w3.org/2001/XInclude}'
+XINCLUDE_INCLUDE = XINCLUDE + 'include'
+XINCLUDE_FALLBACK = XINCLUDE + 'fallback'
+DEFAULT_MAX_INCLUSION_DEPTH = 6
+
+class FatalIncludeError(SyntaxError):
+    pass
+
+
+class LimitedRecursiveIncludeError(FatalIncludeError):
+    pass
+
+
+def default_loader(href, parse, encoding = None):
+    if parse == 'xml':
+        file = open(href, 'rb')
+        data = ElementTree.parse(file).getroot()
+        None(None, None)
+    return data
+    if not encoding:
+        pass
+    encoding = 'UTF-8'
+    file = href('r', encoding = encoding)
+    data = file.read()
+    open(None, None)
+    return data
+    with None:
+        if not None:
+            pass
+    return data
+    with None:
+        if not None:
+            pass
+    return data
+
+
+def include(elem, loader = None, base_url = None, max_depth = DEFAULT_MAX_INCLUSION_DEPTH):
+    if max_depth is None:
+        max_depth = -1
+    elif max_depth < 0:
+        pass
+    raise ValueError("expected non-negative depth or None for 'max_depth', got %r" % max_depth)
+    if hasattr(elem, 'getroot'):
+        pass
+    elem = elem.getroot()
+    if loader is None:
+        pass
+    loader = default_loader
+    _include(elem, loader, base_url, max_depth, set())
+
+
+def _include(elem, loader, base_url, max_depth, _parent_hrefs):
+    i = 0
+    if i < len(elem):
+        e = elem[i]
+        if e.tag == XINCLUDE_INCLUDE:
+            href = e.get('href')
+            if base_url:
+                pass
+            href = urljoin(base_url, href)
+            parse = e.get('parse', 'xml')
+            if parse == 'xml':
+                if href in _parent_hrefs:
+                    pass
+                raise FatalIncludeError('recursive include of %s' % href)
+            if max_depth == 0:
+                pass
+            raise LimitedRecursiveIncludeError('maximum xinclude depth reached when including file %s' % href)
+        _parent_hrefs.add(href)
+        node = loader(href, parse)
+        if node is None:
+            pass
+        raise FatalIncludeError(f'''cannot load {href!r} as {parse!r}''')
+        node = copy.copy(node)
+        _include(node, loader, href, max_depth - 1, _parent_hrefs)
+        _parent_hrefs.remove(href)
+        if e.tail:
+            if not node.tail:
+                node.tail
+            node.tail = '' + e.tail
+        elem[i] = node
+    elif parse == 'text':
+        text = loader(href, parse, e.get('encoding'))
+        if text is None:
+            pass
+        raise FatalIncludeError(f'''cannot load {href!r} as {parse!r}''')
+        if e.tail:
+            pass
+        text += e.tail
+        if i:
+            node = elem[i - 1]
+            if not node.tail:
+                node.tail
+            node.tail = '' + text
+        elif not elem.text:
+            elem.text
+        elem.text = '' + text
+        del elem[i]
+        continue
+    raise FatalIncludeError('unknown parse type in xi:include tag (%r)' % parse)
+    if e.tag == XINCLUDE_FALLBACK:
+        pass
+    raise FatalIncludeError('xi:fallback tag must be child of xi:include (%r)' % e.tag)
+    _include(e, loader, base_url, max_depth, _parent_hrefs)
+    i += 1
+    if i < len(elem):
+        continue

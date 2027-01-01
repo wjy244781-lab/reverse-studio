@@ -1,0 +1,335 @@
+   0            RESUME                   0
+
+   1            SETUP_ANNOTATIONS
+                LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (errno)
+                STORE_NAME               0 (errno)
+
+   2            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              1 (os)
+                STORE_NAME               1 (os)
+
+   3            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              2 (sys)
+                STORE_NAME               2 (sys)
+
+   6            LOAD_NAME                3 (bool)
+                LOAD_NAME                4 (__annotations__)
+                LOAD_CONST               2 ('CAN_USE_PYREPL')
+                STORE_SUBSCR
+
+   7            LOAD_NAME                5 (str)
+                LOAD_NAME                4 (__annotations__)
+                LOAD_CONST               3 ('FAIL_REASON')
+                STORE_SUBSCR
+
+   8            NOP
+
+   9    L1:     LOAD_NAME                2 (sys)
+                LOAD_ATTR               12 (platform)
+                LOAD_CONST               4 ('win32')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       39 (to L2)
+                LOAD_NAME                2 (sys)
+                LOAD_ATTR               14 (getwindowsversion)
+                PUSH_NULL
+                CALL                     0
+                LOAD_ATTR               16 (build)
+                LOAD_CONST               5 (10586)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        8 (to L2)
+
+  10            LOAD_NAME                9 (RuntimeError)
+                PUSH_NULL
+                LOAD_CONST               6 ('Windows 10 TH2 or later required')
+                CALL                     1
+                RAISE_VARARGS            1
+
+  11    L2:     LOAD_NAME                1 (os)
+                LOAD_ATTR               20 (isatty)
+                PUSH_NULL
+                LOAD_NAME                2 (sys)
+                LOAD_ATTR               22 (stdin)
+                LOAD_ATTR               25 (fileno + NULL|self)
+                CALL                     0
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        20 (to L3)
+
+  12            LOAD_NAME               13 (OSError)
+                PUSH_NULL
+                LOAD_NAME                0 (errno)
+                LOAD_ATTR               28 (ENOTTY)
+                LOAD_CONST               7 ('tty required')
+                LOAD_CONST               8 ('stdin')
+                CALL                     3
+                RAISE_VARARGS            1
+
+  13    L3:     LOAD_CONST               9 (1)
+                LOAD_CONST              10 (('check',))
+                IMPORT_NAME             15 (simple_interact)
+                IMPORT_FROM             16 (check)
+                STORE_NAME              16 (check)
+                POP_TOP
+
+  14            LOAD_NAME               16 (check)
+                PUSH_NULL
+                CALL                     0
+                COPY                     1
+                STORE_NAME              17 (err)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        8 (to L4)
+
+  15            LOAD_NAME                9 (RuntimeError)
+                PUSH_NULL
+                LOAD_NAME               17 (err)
+                CALL                     1
+                RAISE_VARARGS            1
+
+  14    L4:     NOP
+
+  20            LOAD_CONST              11 (True)
+                STORE_NAME              18 (CAN_USE_PYREPL)
+
+  21            LOAD_CONST              12 ('')
+                STORE_NAME              19 (FAIL_REASON)
+
+  24    L5:     LOAD_CONST              16 ((None, False, False))
+                LOAD_CONST              15 (<code object interactive_console at 0x0000022E40FA6790, file "_pyrepl/main.py", line 24>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              22 (interactive_console)
+                RETURN_CONST             1 (None)
+
+  --    L6:     PUSH_EXC_INFO
+
+  16            LOAD_NAME               20 (Exception)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       17 (to L10)
+                STORE_NAME              21 (e)
+
+  17    L7:     LOAD_CONST              13 (False)
+                STORE_NAME              18 (CAN_USE_PYREPL)
+
+  18            LOAD_CONST              14 ("warning: can't use pyrepl: ")
+                LOAD_NAME               21 (e)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                STORE_NAME              19 (FAIL_REASON)
+        L8:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_NAME              21 (e)
+                DELETE_NAME             21 (e)
+                JUMP_BACKWARD_NO_INTERRUPT 24 (to L5)
+
+  --    L9:     LOAD_CONST               1 (None)
+                STORE_NAME              21 (e)
+                DELETE_NAME             21 (e)
+                RERAISE                  1
+
+  16   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L6 [0]
+  L6 to L7 -> L11 [1] lasti
+  L7 to L8 -> L9 [1] lasti
+  L9 to L11 -> L11 [1] lasti
+
+Disassembly of <code object interactive_console at 0x0000022E40FA6790, file "_pyrepl/main.py", line 24>:
+  24            RESUME                   0
+
+  25            LOAD_GLOBAL              0 (CAN_USE_PYREPL)
+                TO_BOOL
+                POP_JUMP_IF_TRUE       105 (to L2)
+
+  26            LOAD_GLOBAL              2 (os)
+                LOAD_ATTR                4 (getenv)
+                PUSH_NULL
+                LOAD_CONST               1 ('PYTHON_BASIC_REPL')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        57 (to L1)
+                LOAD_GLOBAL              6 (FAIL_REASON)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       46 (to L1)
+
+  27            LOAD_CONST               2 (1)
+                LOAD_CONST               3 (('trace',))
+                IMPORT_NAME              4 (trace)
+                IMPORT_FROM              4 (trace)
+                STORE_FAST               3 (trace)
+                POP_TOP
+
+  28            LOAD_FAST                3 (trace)
+                PUSH_NULL
+                LOAD_GLOBAL              6 (FAIL_REASON)
+                CALL                     1
+                POP_TOP
+
+  29            LOAD_GLOBAL             11 (print + NULL)
+                LOAD_GLOBAL              6 (FAIL_REASON)
+                LOAD_GLOBAL             12 (sys)
+                LOAD_ATTR               14 (stderr)
+                LOAD_CONST               4 (('file',))
+                CALL_KW                  2
+                POP_TOP
+
+  30    L1:     LOAD_GLOBAL             12 (sys)
+                LOAD_ATTR               16 (_baserepl)
+                PUSH_NULL
+                CALL                     0
+                RETURN_VALUE
+
+  32    L2:     LOAD_FAST                0 (mainmodule)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L3)
+
+  33            LOAD_FAST                0 (mainmodule)
+                LOAD_ATTR               18 (__dict__)
+                STORE_FAST               4 (namespace)
+                JUMP_FORWARD            34 (to L4)
+
+  35    L3:     LOAD_CONST               5 (0)
+                LOAD_CONST               0 (None)
+                IMPORT_NAME             10 (__main__)
+                STORE_FAST               5 (__main__)
+
+  36            LOAD_FAST                5 (__main__)
+                LOAD_ATTR               18 (__dict__)
+                STORE_FAST               4 (namespace)
+
+  37            LOAD_FAST                4 (namespace)
+                LOAD_ATTR               23 (pop + NULL|self)
+                LOAD_CONST               6 ('__pyrepl_interactive_console')
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+  40    L4:     LOAD_GLOBAL              2 (os)
+                LOAD_ATTR                4 (getenv)
+                PUSH_NULL
+                LOAD_CONST               7 ('PYTHONSTARTUP')
+                CALL                     1
+                STORE_FAST               6 (startup_path)
+
+  41            LOAD_FAST                2 (pythonstartup)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       98 (to L7)
+                LOAD_FAST                6 (startup_path)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       91 (to L7)
+
+  42            LOAD_GLOBAL             12 (sys)
+                LOAD_ATTR               24 (audit)
+                PUSH_NULL
+                LOAD_CONST               8 ('cpython.run_startup')
+                LOAD_FAST                6 (startup_path)
+                CALL                     2
+                POP_TOP
+
+  44            LOAD_CONST               5 (0)
+                LOAD_CONST               0 (None)
+                IMPORT_NAME             13 (tokenize)
+                STORE_FAST               7 (tokenize)
+
+  45            LOAD_FAST                7 (tokenize)
+                LOAD_ATTR               29 (open + NULL|self)
+                LOAD_FAST                6 (startup_path)
+                CALL                     1
+                BEFORE_WITH
+        L5:     STORE_FAST               8 (f)
+
+  46            LOAD_GLOBAL             31 (compile + NULL)
+                LOAD_FAST                8 (f)
+                LOAD_ATTR               33 (read + NULL|self)
+                CALL                     0
+                LOAD_FAST                6 (startup_path)
+                LOAD_CONST               9 ('exec')
+                CALL                     3
+                STORE_FAST               9 (startup_code)
+
+  47            LOAD_GLOBAL             35 (exec + NULL)
+                LOAD_FAST_LOAD_FAST    148 (startup_code, namespace)
+                CALL                     2
+                POP_TOP
+
+  45    L6:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+  51    L7:     LOAD_GLOBAL             37 (hasattr + NULL)
+                LOAD_GLOBAL             12 (sys)
+                LOAD_CONST              10 ('ps1')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L8)
+
+  52            LOAD_CONST              11 ('>>> ')
+                LOAD_GLOBAL             12 (sys)
+                STORE_ATTR              19 (ps1)
+
+  53    L8:     LOAD_GLOBAL             37 (hasattr + NULL)
+                LOAD_GLOBAL             12 (sys)
+                LOAD_CONST              12 ('ps2')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L9)
+
+  54            LOAD_CONST              13 ('... ')
+                LOAD_GLOBAL             12 (sys)
+                STORE_ATTR              20 (ps2)
+
+  56    L9:     LOAD_CONST               2 (1)
+                LOAD_CONST              14 (('InteractiveColoredConsole',))
+                IMPORT_NAME             21 (console)
+                IMPORT_FROM             22 (InteractiveColoredConsole)
+                STORE_FAST              10 (InteractiveColoredConsole)
+                POP_TOP
+
+  57            LOAD_CONST               2 (1)
+                LOAD_CONST              15 (('run_multiline_interactive_console',))
+                IMPORT_NAME             23 (simple_interact)
+                IMPORT_FROM             24 (run_multiline_interactive_console)
+                STORE_FAST              11 (run_multiline_interactive_console)
+                POP_TOP
+
+  58            LOAD_FAST               10 (InteractiveColoredConsole)
+                PUSH_NULL
+                LOAD_FAST                4 (namespace)
+                LOAD_CONST              16 ('<stdin>')
+                LOAD_CONST              17 (('filename',))
+                CALL_KW                  2
+                STORE_FAST              12 (console)
+
+  59            LOAD_FAST               11 (run_multiline_interactive_console)
+                PUSH_NULL
+                LOAD_FAST               12 (console)
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  45   L10:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L11)
+                RERAISE                  2
+       L11:     POP_TOP
+       L12:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 106 (to L7)
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L6 -> L10 [1] lasti
+  L10 to L12 -> L13 [3] lasti

@@ -1,0 +1,16 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 45 行
+def _reduce_socket(s):
+    df = DupFd(s.fileno())
+    return (_rebuild_socket, (df, s.family, s.type, s.proto))
+
+# 原文件第 55 行
+def rebuild_connection(df, readable, writable):
+    fd = df.detach()
+    return Connection(fd, readable, writable)
+
+# 原文件第 60 行
+def reduce_connection(conn):
+    df = DupFd(conn.fileno())
+    return (rebuild_connection, (df, conn.readable, conn.writable))

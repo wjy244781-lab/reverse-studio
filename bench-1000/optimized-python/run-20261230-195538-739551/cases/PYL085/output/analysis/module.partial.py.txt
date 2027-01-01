@@ -1,0 +1,185 @@
+'''This is an alternative to python_reader which tries to emulate
+the CPython prompt as closely as possible, with the exception of
+allowing multiline input and multiline history entries.
+'''
+from __future__ import annotations
+import _sitebuiltins
+import functools
+import os
+import sys
+import code
+from readline import _get_reader, multiline_input
+TYPE_CHECKING = False
+if TYPE_CHECKING:
+    pass
+from typing import Any
+_error: 'tuple[type[Exception], ...] | type[Exception]'
+
+try:
+    from unix_console import _error
+    
+    def check():
+        '''Returns the error message if there is a problem initializing the state.'''
+        
+        try:
+            _get_reader()
+            return ''
+        except _error as e:
+            term = os.environ.get('TERM', '')
+            if os.environ.get('TERM', ''):
+                pass
+            term = f'''; TERM={term}'''
+            if not str(e):
+                str(e)
+                if not repr(e):
+                    repr(e)
+            e = None
+            return str('unknown error') + term
+            e = None
+
+
+    
+    def _strip_final_indent(text):
+        short = text.rstrip(' \t')
+        n = len(short)
+        if n > 0 and text[n - 1] == '\n':
+            pass
+        return short
+        return text
+
+    
+    def _clear_screen():
+        reader = _get_reader()
+        reader.scheduled_commands.append('clear_screen')
+
+    REPL_COMMANDS = {
+        'exit': _sitebuiltins.Quitter('exit', ''),
+        'quit': _sitebuiltins.Quitter('quit', ''),
+        'copyright': _sitebuiltins._Printer('copyright', sys.copyright),
+        'help': _sitebuiltins._Helper(),
+        'clear': _clear_screen,
+        '\x1a': _sitebuiltins.Quitter('\x1a', '') }
+    
+    def _more_lines(console, unicodetext):
+        src = _strip_final_indent(unicodetext)
+        
+        try:
+            code = console.compile(src, '<stdin>', 'single')
+            return code is None
+        except (OverflowError, SyntaxError, ValueError):
+            lines = None(keepends = True)
+            if len(lines) == 1:
+                pass
+            return False
+            last_line = lines[-1]
+            was_indented = last_line.startswith((' ', '\t'))
+            not_empty = last_line.strip() != ''
+            incomplete = not last_line.endswith('\n')
+            if not was_indented:
+                was_indented
+            if not_empty:
+                not_empty
+            return src.splitlines
+
+
+    
+    def run_multiline_interactive_console(console, *, future_flags = 0):
+        _setup = _setup
+        import readline
+        _setup(console.locals)
+        if future_flags:
+            console.compile.compiler.flags |= future_flags
+        more_lines = functools.partial(_more_lines, console)
+        input_n = 0
+        _is_x_showrefcount_set = sys._xoptions.get('showrefcount')
+        _is_pydebug_build = hasattr(sys, 'gettotalrefcount')
+        if _is_x_showrefcount_set:
+            _is_x_showrefcount_set
+        show_ref_count = _is_pydebug_build
+        
+        def maybe_run_command(statement):
+            statement = statement.strip()
+            if statement in console.locals or statement not in REPL_COMMANDS:
+                pass
+            return False
+            reader = _get_reader()
+            reader.history.pop()
+            command = REPL_COMMANDS[statement]
+            if callable(command):
+                reader.suspend_history()
+                command()
+                None(None, None)
+            return True
+            return False
+            with None:
+                if not None:
+                    pass
+            return True
+
+        
+        sys.stdout.flush()
+        
+        ps1 = getattr(sys, 'ps1', '>>> ')
+        ps2 = getattr(sys, 'ps2', '... ')
+        
+        statement = multiline_input(more_lines, ps1, ps2)
+        
+        if maybe_run_command(statement):
+            continue
+        
+        input_name = f'''<python-input-{input_n}>'''
+        more = _strip_final_indent(statement)(filename = input_name, _symbol = 'single')
+        if more:
+            pass
+        raise AssertionError
+        input_n += 1
+        if show_ref_count:
+            pass
+        console.write(f'''[{sys.gettotalrefcount()} refs, {sys.getallocatedblocks()} blocks]\n''')
+        continue
+        except Exception:
+            
+            continue
+            
+            except EOFError:
+                
+                return None
+                
+                try:
+                    pass
+                except KeyboardInterrupt:
+                    r = _get_reader()
+                    r.cmpltn_reset()
+                    if r.input_trans is r.isearch_trans:
+                        pass
+                    r.do_cmd(('isearch-end', [
+                        '']))
+                    r.pos = len(r.get_unicode())
+                    r.dirty = True
+                    r.refresh()
+                    r.in_bracketed_paste = False
+                    console.write('\nKeyboardInterrupt\n')
+                    console.resetbuffer()
+                    continue
+                    except MemoryError:
+                        console.write('\nMemoryError\n')
+                        console.resetbuffer()
+                        continue
+                        raise 
+                        console.showtraceback()
+                        console.resetbuffer()
+                        continue
+
+
+
+
+
+
+
+
+
+
+    return None
+except ModuleNotFoundError:
+    from windows_console import _error
+    continue

@@ -1,0 +1,1412 @@
+   0           RESUME                   0
+
+   5           LOAD_CONST               0 ('Functions for analyzing triads of a graph.')
+               STORE_NAME               0 (__doc__)
+
+   7           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (('defaultdict',))
+               IMPORT_NAME              1 (collections)
+               IMPORT_FROM              2 (defaultdict)
+               STORE_NAME               2 (defaultdict)
+               POP_TOP
+
+   8           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (('combinations', 'permutations'))
+               IMPORT_NAME              3 (itertools)
+               IMPORT_FROM              4 (combinations)
+               STORE_NAME               4 (combinations)
+               IMPORT_FROM              5 (permutations)
+               STORE_NAME               5 (permutations)
+               POP_TOP
+
+  10           LOAD_CONST               1 (0)
+               LOAD_CONST               4 (None)
+               IMPORT_NAME              6 (networkx)
+               STORE_NAME               7 (nx)
+
+  11           LOAD_CONST               1 (0)
+               LOAD_CONST               5 (('not_implemented_for', 'py_random_state'))
+               IMPORT_NAME              8 (networkx.utils)
+               IMPORT_FROM              9 (not_implemented_for)
+               STORE_NAME               9 (not_implemented_for)
+               IMPORT_FROM             10 (py_random_state)
+               STORE_NAME              10 (py_random_state)
+               POP_TOP
+
+  13           BUILD_LIST               0
+               LOAD_CONST               6 (('triadic_census', 'is_triad', 'all_triads', 'triads_by_type', 'triad_type'))
+               LIST_EXTEND              1
+               STORE_NAME              11 (__all__)
+
+  24           LOAD_CONST               7 ((1, 2, 2, 3, 2, 4, 6, 8, 2, 6, 5, 7, 3, 8, 7, 11, 2, 6, 4, 8, 5, 9, 9, 13, 6, 10, 9, 14, 7, 14, 12, 15, 2, 5, 6, 7, 6, 9, 10, 14, 4, 9, 9, 12, 8, 13, 14, 15, 3, 7, 8, 11, 7, 12, 14, 15, 8, 14, 13, 15, 11, 15, 15, 16))
+               STORE_NAME              12 (TRICODES)
+
+  93           LOAD_CONST               8 (('003', '012', '102', '021D', '021U', '021C', '111D', '111U', '030T', '030C', '201', '120D', '120U', '120C', '210', '300'))
+               STORE_NAME              13 (TRIAD_NAMES)
+
+ 114           LOAD_NAME               14 (enumerate)
+               PUSH_NULL
+               LOAD_NAME               12 (TRICODES)
+               CALL                     1
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      0 (i)
+               LOAD_FAST_AND_CLEAR      1 (code)
+               SWAP                     3
+       L1:     BUILD_MAP                0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                14 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST    1 (i, code)
+               LOAD_FAST                0 (i)
+               LOAD_NAME               13 (TRIAD_NAMES)
+               LOAD_FAST                1 (code)
+               LOAD_CONST               9 (1)
+               BINARY_OP               10 (-)
+               BINARY_SUBSCR
+               MAP_ADD                  2
+               JUMP_BACKWARD           16 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     3
+               STORE_FAST               1 (code)
+               STORE_FAST               0 (i)
+               STORE_NAME              15 (TRICODE_TO_NAME)
+
+ 117           LOAD_CONST              10 (<code object _tricode at 0x0000022DE62161F0, file "networkx/algorithms/triads.py", line 117>)
+               MAKE_FUNCTION
+               STORE_NAME              16 (_tricode)
+
+ 129           LOAD_NAME                9 (not_implemented_for)
+               PUSH_NULL
+               LOAD_CONST              11 ('undirected')
+               CALL                     1
+
+ 130           LOAD_NAME                7 (nx)
+               LOAD_ATTR               34 (_dispatchable)
+
+ 131           LOAD_CONST              19 ((None,))
+               LOAD_CONST              12 (<code object triadic_census at 0x0000022DE5FE2700, file "networkx/algorithms/triads.py", line 129>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 130           CALL                     0
+
+ 129           CALL                     0
+
+ 131           STORE_NAME              18 (triadic_census)
+
+ 281           LOAD_NAME                7 (nx)
+               LOAD_ATTR               34 (_dispatchable)
+
+ 282           LOAD_CONST              13 (<code object is_triad at 0x0000022DE6140E30, file "networkx/algorithms/triads.py", line 281>)
+               MAKE_FUNCTION
+
+ 281           CALL                     0
+
+ 282           STORE_NAME              19 (is_triad)
+
+ 311           LOAD_NAME                9 (not_implemented_for)
+               PUSH_NULL
+               LOAD_CONST              11 ('undirected')
+               CALL                     1
+
+ 312           LOAD_NAME                7 (nx)
+               LOAD_ATTR               34 (_dispatchable)
+               PUSH_NULL
+               LOAD_CONST              14 (True)
+               LOAD_CONST              15 (('returns_graph',))
+               CALL_KW                  1
+
+ 313           LOAD_CONST              16 (<code object all_triads at 0x0000022DE61B1790, file "networkx/algorithms/triads.py", line 311>)
+               MAKE_FUNCTION
+
+ 312           CALL                     0
+
+ 311           CALL                     0
+
+ 313           STORE_NAME              20 (all_triads)
+
+ 342           LOAD_NAME                9 (not_implemented_for)
+               PUSH_NULL
+               LOAD_CONST              11 ('undirected')
+               CALL                     1
+
+ 343           LOAD_NAME                7 (nx)
+               LOAD_ATTR               34 (_dispatchable)
+
+ 344           LOAD_CONST              17 (<code object triads_by_type at 0x0000022DE61774B0, file "networkx/algorithms/triads.py", line 342>)
+               MAKE_FUNCTION
+
+ 343           CALL                     0
+
+ 342           CALL                     0
+
+ 344           STORE_NAME              21 (triads_by_type)
+
+ 405           LOAD_NAME                9 (not_implemented_for)
+               PUSH_NULL
+               LOAD_CONST              11 ('undirected')
+               CALL                     1
+
+ 406           LOAD_NAME                7 (nx)
+               LOAD_ATTR               34 (_dispatchable)
+
+ 407           LOAD_CONST              18 (<code object triad_type at 0x0000022DE5FE3FA0, file "networkx/algorithms/triads.py", line 405>)
+               MAKE_FUNCTION
+
+ 406           CALL                     0
+
+ 405           CALL                     0
+
+ 407           STORE_NAME              22 (triad_type)
+               RETURN_CONST             4 (None)
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 114           SWAP                     3
+               STORE_FAST               1 (code)
+               STORE_FAST               0 (i)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [3]
+
+Disassembly of <code object _tricode at 0x0000022DE62161F0, file "networkx/algorithms/triads.py", line 117>:
+  --           MAKE_CELL                0 (G)
+
+ 117           RESUME                   0
+
+ 125           LOAD_FAST_LOAD_FAST     18 (v, u)
+               LOAD_CONST               1 (1)
+               BUILD_TUPLE              3
+               LOAD_FAST_LOAD_FAST     33 (u, v)
+               LOAD_CONST               2 (2)
+               BUILD_TUPLE              3
+               LOAD_FAST_LOAD_FAST     19 (v, w)
+               LOAD_CONST               3 (4)
+               BUILD_TUPLE              3
+               LOAD_FAST_LOAD_FAST     49 (w, v)
+               LOAD_CONST               4 (8)
+               BUILD_TUPLE              3
+               LOAD_FAST_LOAD_FAST     35 (u, w)
+               LOAD_CONST               5 (16)
+               BUILD_TUPLE              3
+               LOAD_FAST_LOAD_FAST     50 (w, u)
+               LOAD_CONST               6 (32)
+               BUILD_TUPLE              3
+               BUILD_TUPLE              6
+               STORE_FAST               4 (combos)
+
+ 126           LOAD_GLOBAL              1 (sum + NULL)
+               LOAD_FAST                0 (G)
+               BUILD_TUPLE              1
+               LOAD_CONST               7 (<code object <genexpr> at 0x0000022DE6162010, file "networkx/algorithms/triads.py", line 126>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST                4 (combos)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x0000022DE6162010, file "networkx/algorithms/triads.py", line 126>:
+  --           COPY_FREE_VARS           1
+
+ 126           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                20 (to L5)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   18 (u, v)
+               STORE_FAST_LOAD_FAST    50 (x, v)
+               LOAD_DEREF               4 (G)
+               LOAD_FAST                1 (u)
+               BINARY_SUBSCR
+               CONTAINS_OP              0
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           16 (to L2)
+       L4:     LOAD_FAST                3 (x)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           22 (to L2)
+       L5:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object triadic_census at 0x0000022DE5FE2700, file "networkx/algorithms/triads.py", line 129>:
+  --            MAKE_CELL               30 (N)
+                MAKE_CELL               31 (dbl_nbrs)
+                MAKE_CELL               32 (nodeset)
+                MAKE_CELL               33 (sgl_nbrs)
+
+ 129            RESUME                   0
+
+ 201            LOAD_GLOBAL              1 (set + NULL)
+                LOAD_FAST                0 (G)
+                LOAD_ATTR                3 (nbunch_iter + NULL|self)
+                LOAD_FAST                1 (nodelist)
+                CALL                     1
+                CALL                     1
+                STORE_DEREF             32 (nodeset)
+
+ 202            LOAD_FAST                1 (nodelist)
+                POP_JUMP_IF_NONE        35 (to L1)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                1 (nodelist)
+                CALL                     1
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_DEREF              32 (nodeset)
+                CALL                     1
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       11 (to L1)
+
+ 203            LOAD_GLOBAL              7 (ValueError + NULL)
+                LOAD_CONST               1 ('nodelist includes duplicate nodes or nodes not in G')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 205    L1:     LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                0 (G)
+                CALL                     1
+                STORE_DEREF             30 (N)
+
+ 206            LOAD_DEREF              30 (N)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_DEREF              32 (nodeset)
+                CALL                     1
+                BINARY_OP               10 (-)
+                STORE_FAST               2 (Nnot)
+
+ 209            LOAD_GLOBAL              9 (enumerate + NULL)
+                LOAD_DEREF              32 (nodeset)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (i)
+                LOAD_FAST_AND_CLEAR      4 (n)
+                SWAP                     3
+        L2:     BUILD_MAP                0
+                SWAP                     2
+                GET_ITER
+        L3:     FOR_ITER                 7 (to L4)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   52 (i, n)
+                LOAD_FAST_LOAD_FAST     67 (n, i)
+                MAP_ADD                  2
+                JUMP_BACKWARD            9 (to L3)
+        L4:     END_FOR
+                POP_TOP
+        L5:     STORE_FAST               5 (m)
+                STORE_FAST               3 (i)
+                STORE_FAST               4 (n)
+
+ 210            LOAD_FAST                2 (Nnot)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       51 (to L6)
+
+ 212            LOAD_FAST                0 (G)
+                LOAD_ATTR               10 (nodes)
+                LOAD_DEREF              32 (nodeset)
+                BINARY_OP               10 (-)
+                STORE_FAST               6 (not_nodeset)
+
+ 213            LOAD_FAST                5 (m)
+                LOAD_ATTR               13 (update + NULL|self)
+                LOAD_FAST               30 (N)
+                BUILD_TUPLE              1
+                LOAD_CONST               2 (<code object <genexpr> at 0x0000022DE61A0F30, file "networkx/algorithms/triads.py", line 213>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                LOAD_GLOBAL              9 (enumerate + NULL)
+                LOAD_FAST                6 (not_nodeset)
+                CALL                     1
+                GET_ITER
+                CALL                     0
+                CALL                     1
+                POP_TOP
+
+ 218    L6:     LOAD_FAST                0 (G)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (n)
+                SWAP                     2
+        L7:     BUILD_MAP                0
+                SWAP                     2
+                GET_ITER
+        L8:     FOR_ITER                62 (to L9)
+                STORE_FAST_LOAD_FAST    68 (n, n)
+                LOAD_FAST                0 (G)
+                LOAD_ATTR               14 (pred)
+                LOAD_FAST                4 (n)
+                BINARY_SUBSCR
+                LOAD_ATTR               17 (keys + NULL|self)
+                CALL                     0
+                LOAD_FAST                0 (G)
+                LOAD_ATTR               18 (succ)
+                LOAD_FAST                4 (n)
+                BINARY_SUBSCR
+                LOAD_ATTR               17 (keys + NULL|self)
+                CALL                     0
+                BINARY_OP                7 (|)
+                MAP_ADD                  2
+                JUMP_BACKWARD           64 (to L8)
+        L9:     END_FOR
+                POP_TOP
+       L10:     STORE_FAST               7 (nbrs)
+                STORE_FAST               4 (n)
+
+ 219            LOAD_FAST                0 (G)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (n)
+                SWAP                     2
+       L11:     BUILD_MAP                0
+                SWAP                     2
+                GET_ITER
+       L12:     FOR_ITER                62 (to L13)
+                STORE_FAST_LOAD_FAST    68 (n, n)
+                LOAD_FAST                0 (G)
+                LOAD_ATTR               14 (pred)
+                LOAD_FAST                4 (n)
+                BINARY_SUBSCR
+                LOAD_ATTR               17 (keys + NULL|self)
+                CALL                     0
+                LOAD_FAST                0 (G)
+                LOAD_ATTR               18 (succ)
+                LOAD_FAST                4 (n)
+                BINARY_SUBSCR
+                LOAD_ATTR               17 (keys + NULL|self)
+                CALL                     0
+                BINARY_OP                1 (&)
+                MAP_ADD                  2
+                JUMP_BACKWARD           64 (to L12)
+       L13:     END_FOR
+                POP_TOP
+       L14:     SWAP                     2
+                STORE_FAST               4 (n)
+                STORE_DEREF             31 (dbl_nbrs)
+
+ 221            LOAD_FAST                2 (Nnot)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      130 (to L19)
+
+ 222            LOAD_FAST_CHECK          6 (not_nodeset)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (n)
+                SWAP                     2
+       L15:     BUILD_MAP                0
+                SWAP                     2
+                GET_ITER
+       L16:     FOR_ITER                62 (to L17)
+                STORE_FAST_LOAD_FAST    68 (n, n)
+                LOAD_FAST                0 (G)
+                LOAD_ATTR               14 (pred)
+                LOAD_FAST                4 (n)
+                BINARY_SUBSCR
+                LOAD_ATTR               17 (keys + NULL|self)
+                CALL                     0
+                LOAD_FAST                0 (G)
+                LOAD_ATTR               18 (succ)
+                LOAD_FAST                4 (n)
+                BINARY_SUBSCR
+                LOAD_ATTR               17 (keys + NULL|self)
+                CALL                     0
+                BINARY_OP               12 (^)
+                MAP_ADD                  2
+                JUMP_BACKWARD           64 (to L16)
+       L17:     END_FOR
+                POP_TOP
+       L18:     SWAP                     2
+                STORE_FAST               4 (n)
+                STORE_DEREF             33 (sgl_nbrs)
+
+ 224            LOAD_GLOBAL             21 (sum + NULL)
+                LOAD_FAST               32 (nodeset)
+                LOAD_FAST               33 (sgl_nbrs)
+                BUILD_TUPLE              2
+                LOAD_CONST               3 (<code object <genexpr> at 0x0000022DE6216310, file "networkx/algorithms/triads.py", line 224>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                LOAD_FAST                6 (not_nodeset)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+                STORE_FAST               8 (sgl)
+
+ 225            LOAD_FAST                8 (sgl)
+                LOAD_CONST               4 (2)
+                BINARY_OP                2 (//)
+                STORE_FAST               9 (sgl_edges_outside)
+
+ 226            LOAD_GLOBAL             21 (sum + NULL)
+                LOAD_FAST               31 (dbl_nbrs)
+                LOAD_FAST               32 (nodeset)
+                BUILD_TUPLE              2
+                LOAD_CONST               5 (<code object <genexpr> at 0x0000022DE6216430, file "networkx/algorithms/triads.py", line 226>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                LOAD_FAST                6 (not_nodeset)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+                STORE_FAST              10 (dbl)
+
+ 227            LOAD_FAST               10 (dbl)
+                LOAD_CONST               4 (2)
+                BINARY_OP                2 (//)
+                STORE_FAST              11 (dbl_edges_outside)
+
+ 230   L19:     LOAD_GLOBAL             22 (dict)
+                LOAD_ATTR               25 (fromkeys + NULL|self)
+                LOAD_GLOBAL             26 (TRIAD_NAMES)
+                LOAD_CONST               6 (0)
+                CALL                     2
+                STORE_FAST              12 (census)
+
+ 232            LOAD_DEREF              32 (nodeset)
+                GET_ITER
+       L20:     EXTENDED_ARG             1
+                FOR_ITER               382 (to L36)
+                STORE_FAST              13 (v)
+
+ 233            LOAD_FAST_LOAD_FAST    125 (nbrs, v)
+                BINARY_SUBSCR
+                STORE_FAST              14 (vnbrs)
+
+ 234            LOAD_DEREF              31 (dbl_nbrs)
+                LOAD_FAST               13 (v)
+                BINARY_SUBSCR
+                STORE_FAST              15 (dbl_vnbrs)
+
+ 235            LOAD_FAST                2 (Nnot)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        8 (to L21)
+
+ 237            LOAD_CONST               6 (0)
+                COPY                     1
+                STORE_FAST              16 (sgl_unbrs_bdy)
+                COPY                     1
+                STORE_FAST              17 (sgl_unbrs_out)
+                COPY                     1
+                STORE_FAST              18 (dbl_unbrs_bdy)
+                STORE_FAST              19 (dbl_unbrs_out)
+
+ 238   L21:     LOAD_FAST               14 (vnbrs)
+                GET_ITER
+       L22:     EXTENDED_ARG             1
+                FOR_ITER               293 (to L34)
+                STORE_FAST              20 (u)
+
+ 239            LOAD_FAST                5 (m)
+                LOAD_FAST               20 (u)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST     93 (m, v)
+                BINARY_SUBSCR
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        2 (to L23)
+
+ 240            JUMP_BACKWARD           17 (to L22)
+
+ 241   L23:     LOAD_FAST                7 (nbrs)
+                LOAD_FAST               20 (u)
+                BINARY_SUBSCR
+                STORE_FAST              21 (unbrs)
+
+ 242            LOAD_FAST               14 (vnbrs)
+                LOAD_FAST               21 (unbrs)
+                BINARY_OP                7 (|)
+                LOAD_FAST               20 (u)
+                LOAD_FAST               13 (v)
+                BUILD_SET                2
+                BINARY_OP               10 (-)
+                STORE_FAST              22 (neighbors)
+
+ 244            LOAD_FAST               22 (neighbors)
+                GET_ITER
+       L24:     FOR_ITER                85 (to L29)
+                STORE_FAST              23 (w)
+
+ 245            LOAD_FAST                5 (m)
+                LOAD_FAST               20 (u)
+                BINARY_SUBSCR
+                LOAD_FAST                5 (m)
+                LOAD_FAST               23 (w)
+                BINARY_SUBSCR
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_TRUE        37 (to L28)
+                LOAD_FAST_LOAD_FAST     93 (m, v)
+                BINARY_SUBSCR
+                LOAD_FAST                5 (m)
+                LOAD_FAST               23 (w)
+                BINARY_SUBSCR
+                SWAP                     2
+                COPY                     2
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       11 (to L26)
+                LOAD_FAST                5 (m)
+                LOAD_FAST               20 (u)
+                BINARY_SUBSCR
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_TRUE         2 (to L25)
+                JUMP_BACKWARD           38 (to L24)
+       L25:     JUMP_FORWARD             3 (to L27)
+       L26:     POP_TOP
+                JUMP_BACKWARD           42 (to L24)
+       L27:     LOAD_FAST_LOAD_FAST    215 (v, nbrs)
+                LOAD_FAST               23 (w)
+                BINARY_SUBSCR
+                CONTAINS_OP              1
+                POP_JUMP_IF_TRUE         2 (to L28)
+                JUMP_BACKWARD           52 (to L24)
+
+ 246   L28:     LOAD_GLOBAL             29 (_tricode + NULL)
+                LOAD_FAST_LOAD_FAST     13 (G, v)
+                LOAD_FAST               20 (u)
+                LOAD_FAST               23 (w)
+                CALL                     4
+                STORE_FAST              24 (code)
+
+ 247            LOAD_FAST               12 (census)
+                LOAD_GLOBAL             30 (TRICODE_TO_NAME)
+                LOAD_FAST               24 (code)
+                BINARY_SUBSCR
+                COPY                     2
+                COPY                     2
+                BINARY_SUBSCR
+                LOAD_CONST               7 (1)
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+                JUMP_BACKWARD           87 (to L24)
+
+ 244   L29:     END_FOR
+                POP_TOP
+
+ 250            LOAD_FAST               20 (u)
+                LOAD_FAST               15 (dbl_vnbrs)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       29 (to L30)
+
+ 251            LOAD_FAST               12 (census)
+                LOAD_CONST               8 ('102')
+                COPY                     2
+                COPY                     2
+                BINARY_SUBSCR
+                LOAD_DEREF              30 (N)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST               22 (neighbors)
+                CALL                     1
+                BINARY_OP               10 (-)
+                LOAD_CONST               4 (2)
+                BINARY_OP               10 (-)
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+                JUMP_FORWARD            28 (to L31)
+
+ 253   L30:     LOAD_FAST               12 (census)
+                LOAD_CONST               9 ('012')
+                COPY                     2
+                COPY                     2
+                BINARY_SUBSCR
+                LOAD_DEREF              30 (N)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST               22 (neighbors)
+                CALL                     1
+                BINARY_OP               10 (-)
+                LOAD_CONST               4 (2)
+                BINARY_OP               10 (-)
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+
+ 258   L31:     LOAD_FAST                2 (Nnot)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L32)
+                JUMP_BACKWARD          195 (to L22)
+       L32:     LOAD_FAST               20 (u)
+                LOAD_DEREF              32 (nodeset)
+                CONTAINS_OP              1
+                POP_JUMP_IF_TRUE         2 (to L33)
+                JUMP_BACKWARD          203 (to L22)
+
+ 259   L33:     LOAD_DEREF              33 (sgl_nbrs)
+                LOAD_FAST               20 (u)
+                BINARY_SUBSCR
+                STORE_FAST              25 (sgl_unbrs)
+
+ 260            LOAD_FAST_CHECK         16 (sgl_unbrs_bdy)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST               25 (sgl_unbrs)
+                LOAD_FAST               14 (vnbrs)
+                LOAD_DEREF              32 (nodeset)
+                BINARY_OP               10 (-)
+                BINARY_OP                1 (&)
+                CALL                     1
+                BINARY_OP               13 (+=)
+                STORE_FAST              16 (sgl_unbrs_bdy)
+
+ 261            LOAD_FAST_CHECK         17 (sgl_unbrs_out)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST               25 (sgl_unbrs)
+                LOAD_FAST               14 (vnbrs)
+                BINARY_OP               10 (-)
+                LOAD_DEREF              32 (nodeset)
+                BINARY_OP               10 (-)
+                CALL                     1
+                BINARY_OP               13 (+=)
+                STORE_FAST              17 (sgl_unbrs_out)
+
+ 262            LOAD_DEREF              31 (dbl_nbrs)
+                LOAD_FAST               20 (u)
+                BINARY_SUBSCR
+                STORE_FAST              26 (dbl_unbrs)
+
+ 263            LOAD_FAST_CHECK         18 (dbl_unbrs_bdy)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST               26 (dbl_unbrs)
+                LOAD_FAST               14 (vnbrs)
+                LOAD_DEREF              32 (nodeset)
+                BINARY_OP               10 (-)
+                BINARY_OP                1 (&)
+                CALL                     1
+                BINARY_OP               13 (+=)
+                STORE_FAST              18 (dbl_unbrs_bdy)
+
+ 264            LOAD_FAST_CHECK         19 (dbl_unbrs_out)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST               26 (dbl_unbrs)
+                LOAD_FAST               14 (vnbrs)
+                BINARY_OP               10 (-)
+                LOAD_DEREF              32 (nodeset)
+                BINARY_OP               10 (-)
+                CALL                     1
+                BINARY_OP               13 (+=)
+                STORE_FAST              19 (dbl_unbrs_out)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          296 (to L22)
+
+ 238   L34:     END_FOR
+                POP_TOP
+
+ 266            LOAD_FAST                2 (Nnot)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L35)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          338 (to L20)
+
+ 268   L35:     LOAD_FAST               12 (census)
+                LOAD_CONST               9 ('012')
+                COPY                     2
+                COPY                     2
+                BINARY_SUBSCR
+                LOAD_FAST_CHECK          9 (sgl_edges_outside)
+                LOAD_FAST_CHECK         17 (sgl_unbrs_out)
+                LOAD_FAST_CHECK         16 (sgl_unbrs_bdy)
+                LOAD_CONST               4 (2)
+                BINARY_OP                2 (//)
+                BINARY_OP                0 (+)
+                BINARY_OP               10 (-)
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+
+ 269            LOAD_FAST               12 (census)
+                LOAD_CONST               8 ('102')
+                COPY                     2
+                COPY                     2
+                BINARY_SUBSCR
+                LOAD_FAST_CHECK         11 (dbl_edges_outside)
+                LOAD_FAST_CHECK         19 (dbl_unbrs_out)
+                LOAD_FAST_CHECK         18 (dbl_unbrs_bdy)
+                LOAD_CONST               4 (2)
+                BINARY_OP                2 (//)
+                BINARY_OP                0 (+)
+                BINARY_OP               10 (-)
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          385 (to L20)
+
+ 232   L36:     END_FOR
+                POP_TOP
+
+ 273            LOAD_DEREF              30 (N)
+                LOAD_DEREF              30 (N)
+                LOAD_CONST               7 (1)
+                BINARY_OP               10 (-)
+                BINARY_OP                5 (*)
+                LOAD_DEREF              30 (N)
+                LOAD_CONST               4 (2)
+                BINARY_OP               10 (-)
+                BINARY_OP                5 (*)
+                LOAD_CONST              10 (6)
+                BINARY_OP                2 (//)
+                STORE_FAST              27 (total_triangles)
+
+ 274            LOAD_FAST_LOAD_FAST     34 (Nnot, Nnot)
+                LOAD_CONST               7 (1)
+                BINARY_OP               10 (-)
+                BINARY_OP                5 (*)
+                LOAD_FAST                2 (Nnot)
+                LOAD_CONST               4 (2)
+                BINARY_OP               10 (-)
+                BINARY_OP                5 (*)
+                LOAD_CONST              10 (6)
+                BINARY_OP                2 (//)
+                STORE_FAST              28 (triangles_without_nodeset)
+
+ 275            LOAD_FAST               27 (total_triangles)
+                LOAD_FAST               28 (triangles_without_nodeset)
+                BINARY_OP               10 (-)
+                STORE_FAST              29 (total_census)
+
+ 276            LOAD_FAST               29 (total_census)
+                LOAD_GLOBAL             21 (sum + NULL)
+                LOAD_FAST               12 (census)
+                LOAD_ATTR               33 (values + NULL|self)
+                CALL                     0
+                CALL                     1
+                BINARY_OP               10 (-)
+                LOAD_FAST               12 (census)
+                LOAD_CONST              11 ('003')
+                STORE_SUBSCR
+
+ 278            LOAD_FAST               12 (census)
+                RETURN_VALUE
+
+  --   L37:     SWAP                     2
+                POP_TOP
+
+ 209            SWAP                     3
+                STORE_FAST               4 (n)
+                STORE_FAST               3 (i)
+                RERAISE                  0
+
+  --   L38:     SWAP                     2
+                POP_TOP
+
+ 218            SWAP                     2
+                STORE_FAST               4 (n)
+                RERAISE                  0
+
+  --   L39:     SWAP                     2
+                POP_TOP
+
+ 219            SWAP                     2
+                STORE_FAST               4 (n)
+                RERAISE                  0
+
+  --   L40:     SWAP                     2
+                POP_TOP
+
+ 222            SWAP                     2
+                STORE_FAST               4 (n)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L5 -> L37 [3]
+  L7 to L10 -> L38 [2]
+  L11 to L14 -> L39 [2]
+  L15 to L18 -> L40 [2]
+
+Disassembly of <code object <genexpr> at 0x0000022DE61A0F30, file "networkx/algorithms/triads.py", line 213>:
+  --           COPY_FREE_VARS           1
+
+ 213           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                13 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (i, n)
+               LOAD_FAST_LOAD_FAST     33 (n, i)
+               LOAD_DEREF               3 (N)
+               BINARY_OP                0 (+)
+               BUILD_TUPLE              2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           15 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x0000022DE6216310, file "networkx/algorithms/triads.py", line 224>:
+  --           COPY_FREE_VARS           2
+
+ 224           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                27 (to L7)
+               STORE_FAST               1 (n)
+               LOAD_DEREF               4 (sgl_nbrs)
+               LOAD_FAST                1 (n)
+               BINARY_SUBSCR
+               GET_ITER
+               GET_ITER
+       L3:     FOR_ITER                14 (to L6)
+               STORE_FAST_LOAD_FAST    34 (nbr, nbr)
+               LOAD_DEREF               3 (nodeset)
+               CONTAINS_OP              1
+       L4:     POP_JUMP_IF_TRUE         2 (to L5)
+               JUMP_BACKWARD           10 (to L3)
+       L5:     LOAD_CONST               0 (1)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           16 (to L3)
+       L6:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           29 (to L2)
+       L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L8 [0] lasti
+  L5 to L8 -> L8 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x0000022DE6216430, file "networkx/algorithms/triads.py", line 226>:
+  --           COPY_FREE_VARS           2
+
+ 226           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                27 (to L7)
+               STORE_FAST               1 (n)
+               LOAD_DEREF               3 (dbl_nbrs)
+               LOAD_FAST                1 (n)
+               BINARY_SUBSCR
+               GET_ITER
+               GET_ITER
+       L3:     FOR_ITER                14 (to L6)
+               STORE_FAST_LOAD_FAST    34 (nbr, nbr)
+               LOAD_DEREF               4 (nodeset)
+               CONTAINS_OP              1
+       L4:     POP_JUMP_IF_TRUE         2 (to L5)
+               JUMP_BACKWARD           10 (to L3)
+       L5:     LOAD_CONST               0 (1)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           16 (to L3)
+       L6:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           29 (to L2)
+       L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L8 [0] lasti
+  L5 to L8 -> L8 [0] lasti
+
+Disassembly of <code object is_triad at 0x0000022DE6140E30, file "networkx/algorithms/triads.py", line 281>:
+  --           MAKE_CELL                0 (G)
+
+ 281           RESUME                   0
+
+ 304           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_DEREF               0 (G)
+               LOAD_GLOBAL              2 (nx)
+               LOAD_ATTR                4 (Graph)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       88 (to L1)
+
+ 305           LOAD_DEREF               0 (G)
+               LOAD_ATTR                7 (order + NULL|self)
+               CALL                     0
+               LOAD_CONST               1 (3)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       68 (to L1)
+               LOAD_GLOBAL              2 (nx)
+               LOAD_ATTR                8 (is_directed)
+               PUSH_NULL
+               LOAD_DEREF               0 (G)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       41 (to L1)
+
+ 306           LOAD_GLOBAL             11 (any + NULL)
+               LOAD_FAST                0 (G)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object <genexpr> at 0x0000022DE6216670, file "networkx/algorithms/triads.py", line 306>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_DEREF               0 (G)
+               LOAD_ATTR               13 (nodes + NULL|self)
+               CALL                     0
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L1)
+
+ 307           RETURN_CONST             3 (True)
+
+ 308   L1:     RETURN_CONST             4 (False)
+
+Disassembly of <code object <genexpr> at 0x0000022DE6216670, file "networkx/algorithms/triads.py", line 306>:
+  --           COPY_FREE_VARS           1
+
+ 306           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                25 (to L3)
+               STORE_FAST_LOAD_FAST    17 (n, n)
+               LOAD_FAST                1 (n)
+               BUILD_TUPLE              2
+               LOAD_DEREF               2 (G)
+               LOAD_ATTR                1 (edges + NULL|self)
+               CALL                     0
+               CONTAINS_OP              0
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           27 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object all_triads at 0x0000022DE61B1790, file "networkx/algorithms/triads.py", line 311>:
+ 311           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 337           LOAD_GLOBAL              1 (combinations + NULL)
+               LOAD_FAST                0 (G)
+               LOAD_ATTR                3 (nodes + NULL|self)
+               CALL                     0
+               LOAD_CONST               1 (3)
+               CALL                     2
+               STORE_FAST               1 (triplets)
+
+ 338           LOAD_FAST                1 (triplets)
+               GET_ITER
+       L2:     FOR_ITER                36 (to L3)
+               STORE_FAST               2 (triplet)
+
+ 339           LOAD_FAST                0 (G)
+               LOAD_ATTR                5 (subgraph + NULL|self)
+               LOAD_FAST                2 (triplet)
+               CALL                     1
+               LOAD_ATTR                7 (copy + NULL|self)
+               CALL                     0
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           38 (to L2)
+
+ 338   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             2 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object triads_by_type at 0x0000022DE61774B0, file "networkx/algorithms/triads.py", line 342>:
+342           RESUME                   0
+
+397           LOAD_GLOBAL              1 (all_triads + NULL)
+              LOAD_FAST                0 (G)
+              CALL                     1
+              STORE_FAST               1 (all_tri)
+
+398           LOAD_GLOBAL              3 (defaultdict + NULL)
+              LOAD_GLOBAL              4 (list)
+              CALL                     1
+              STORE_FAST               2 (tri_by_type)
+
+399           LOAD_FAST                1 (all_tri)
+              GET_ITER
+      L1:     FOR_ITER                33 (to L2)
+              STORE_FAST               3 (triad)
+
+400           LOAD_GLOBAL              7 (triad_type + NULL)
+              LOAD_FAST                3 (triad)
+              CALL                     1
+              STORE_FAST               4 (name)
+
+401           LOAD_FAST_LOAD_FAST     36 (tri_by_type, name)
+              BINARY_SUBSCR
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                3 (triad)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           35 (to L1)
+
+399   L2:     END_FOR
+              POP_TOP
+
+402           LOAD_FAST                2 (tri_by_type)
+              RETURN_VALUE
+
+Disassembly of <code object triad_type at 0x0000022DE5FE3FA0, file "networkx/algorithms/triads.py", line 405>:
+405            RESUME                   0
+
+456            LOAD_GLOBAL              1 (is_triad + NULL)
+               LOAD_FAST                0 (G)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        22 (to L1)
+
+457            LOAD_GLOBAL              2 (nx)
+               LOAD_ATTR                4 (NetworkXAlgorithmError)
+               PUSH_NULL
+               LOAD_CONST               1 ('G is not a triad (order-3 DiGraph)')
+               CALL                     1
+               RAISE_VARARGS            1
+
+458    L1:     LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST                0 (G)
+               LOAD_ATTR                9 (edges + NULL|self)
+               CALL                     0
+               CALL                     1
+               STORE_FAST               1 (num_edges)
+
+459            LOAD_FAST                1 (num_edges)
+               LOAD_CONST               2 (0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L2)
+
+460            RETURN_CONST             3 ('003')
+
+461    L2:     LOAD_FAST                1 (num_edges)
+               LOAD_CONST               4 (1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L3)
+
+462            RETURN_CONST             5 ('012')
+
+463    L3:     LOAD_FAST                1 (num_edges)
+               LOAD_CONST               6 (2)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       95 (to L9)
+
+464            LOAD_FAST                0 (G)
+               LOAD_ATTR                9 (edges + NULL|self)
+               CALL                     0
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (e1, e2)
+
+465            LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                2 (e1)
+               CALL                     1
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                3 (e2)
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L4)
+
+466            RETURN_CONST             7 ('102')
+
+467    L4:     LOAD_FAST                2 (e1)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               LOAD_FAST                3 (e2)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L5)
+
+468            RETURN_CONST             8 ('021D')
+
+469    L5:     LOAD_FAST                2 (e1)
+               LOAD_CONST               4 (1)
+               BINARY_SUBSCR
+               LOAD_FAST                3 (e2)
+               LOAD_CONST               4 (1)
+               BINARY_SUBSCR
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L6)
+
+470            RETURN_CONST             9 ('021U')
+
+471    L6:     LOAD_FAST                2 (e1)
+               LOAD_CONST               4 (1)
+               BINARY_SUBSCR
+               LOAD_FAST                3 (e2)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE        12 (to L7)
+               LOAD_FAST                3 (e2)
+               LOAD_CONST               4 (1)
+               BINARY_SUBSCR
+               LOAD_FAST                2 (e1)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L8)
+
+472    L7:     RETURN_CONST            10 ('021C')
+
+471    L8:     RETURN_CONST            25 (None)
+
+473    L9:     LOAD_FAST                1 (num_edges)
+               LOAD_CONST              11 (3)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      190 (to L17)
+
+474            LOAD_GLOBAL             13 (permutations + NULL)
+               LOAD_FAST                0 (G)
+               LOAD_ATTR                9 (edges + NULL|self)
+               CALL                     0
+               LOAD_CONST              11 (3)
+               CALL                     2
+               GET_ITER
+      L10:     FOR_ITER               159 (to L16)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   35 (e1, e2)
+               STORE_FAST               4 (e3)
+
+475            LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                2 (e1)
+               CALL                     1
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                3 (e2)
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       13 (to L12)
+
+476            LOAD_FAST                4 (e3)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               LOAD_FAST                2 (e1)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        2 (to L11)
+
+477            POP_TOP
+               RETURN_CONST            12 ('111U')
+
+479   L11:     POP_TOP
+               RETURN_CONST            13 ('111D')
+
+480   L12:     LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                2 (e1)
+               CALL                     1
+               LOAD_ATTR               15 (symmetric_difference + NULL|self)
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                3 (e2)
+               CALL                     1
+               CALL                     1
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                4 (e3)
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L13)
+               JUMP_BACKWARD           93 (to L10)
+
+481   L13:     LOAD_FAST                2 (e1)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               LOAD_FAST                3 (e2)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               LOAD_FAST                4 (e3)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               BUILD_SET                3
+               LOAD_FAST                2 (e1)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               LOAD_FAST                3 (e2)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               LOAD_FAST                4 (e3)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               BUILD_SET                3
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       31 (to L14)
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                0 (G)
+               LOAD_ATTR               17 (nodes + NULL|self)
+               CALL                     0
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L15)
+               NOP
+
+482            POP_TOP
+               RETURN_CONST            14 ('030C')
+
+481   L14:     POP_TOP
+
+484            POP_TOP
+               RETURN_CONST            15 ('030T')
+      L15:     POP_TOP
+               RETURN_CONST            15 ('030T')
+
+474   L16:     END_FOR
+               POP_TOP
+               RETURN_CONST            25 (None)
+
+485   L17:     LOAD_FAST                1 (num_edges)
+               LOAD_CONST              16 (4)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      219 (to L27)
+
+486            LOAD_GLOBAL             13 (permutations + NULL)
+               LOAD_FAST                0 (G)
+               LOAD_ATTR                9 (edges + NULL|self)
+               CALL                     0
+               LOAD_CONST              16 (4)
+               CALL                     2
+               GET_ITER
+      L18:     FOR_ITER               188 (to L26)
+               UNPACK_SEQUENCE          4
+               STORE_FAST_STORE_FAST   35 (e1, e2)
+               STORE_FAST_STORE_FAST   69 (e3, e4)
+
+487            LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                2 (e1)
+               CALL                     1
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                3 (e2)
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L19)
+               JUMP_BACKWARD           32 (to L18)
+
+489   L19:     LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                4 (e3)
+               CALL                     1
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                5 (e4)
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        2 (to L20)
+
+490            POP_TOP
+               RETURN_CONST            17 ('201')
+
+491   L20:     LOAD_FAST                4 (e3)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               BUILD_SET                1
+               LOAD_FAST                5 (e4)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               BUILD_SET                1
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       41 (to L21)
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                4 (e3)
+               CALL                     1
+               LOAD_ATTR               19 (intersection + NULL|self)
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                5 (e4)
+               CALL                     1
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        4 (to L22)
+               NOP
+
+492            POP_TOP
+               RETURN_CONST            18 ('120D')
+
+491   L21:     POP_TOP
+
+493   L22:     LOAD_FAST                4 (e3)
+               LOAD_CONST               4 (1)
+               BINARY_SUBSCR
+               BUILD_SET                1
+               LOAD_FAST                5 (e4)
+               LOAD_CONST               4 (1)
+               BINARY_SUBSCR
+               BUILD_SET                1
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       41 (to L23)
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                4 (e3)
+               CALL                     1
+               LOAD_ATTR               19 (intersection + NULL|self)
+               LOAD_GLOBAL             11 (set + NULL)
+               LOAD_FAST                5 (e4)
+               CALL                     1
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        4 (to L24)
+               NOP
+
+494            POP_TOP
+               RETURN_CONST            19 ('120U')
+
+493   L23:     POP_TOP
+
+495   L24:     LOAD_FAST                4 (e3)
+               LOAD_CONST               4 (1)
+               BINARY_SUBSCR
+               LOAD_FAST                5 (e4)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L25)
+               JUMP_BACKWARD          188 (to L18)
+
+496   L25:     POP_TOP
+               RETURN_CONST            20 ('120C')
+
+486   L26:     END_FOR
+               POP_TOP
+               RETURN_CONST            25 (None)
+
+497   L27:     LOAD_FAST                1 (num_edges)
+               LOAD_CONST              21 (5)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L28)
+
+498            RETURN_CONST            22 ('210')
+
+499   L28:     LOAD_FAST                1 (num_edges)
+               LOAD_CONST              23 (6)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L29)
+
+500            RETURN_CONST            24 ('300')
+
+499   L29:     RETURN_CONST            25 (None)

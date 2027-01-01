@@ -1,0 +1,258 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (logging)
+              STORE_NAME               0 (logging)
+
+  3           LOAD_NAME                0 (logging)
+              LOAD_ATTR                2 (getLogger)
+              PUSH_NULL
+              LOAD_CONST               2 ('fontTools.varLib.avar')
+              CALL                     1
+              STORE_NAME               2 (log)
+
+  6           LOAD_CONST               5 ((None,))
+              LOAD_CONST               3 (<code object main at 0x000001DA5BC39B00, file "fontTools/varLib/avar/__main__.py", line 6>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               3 (main)
+
+ 69           LOAD_NAME                4 (__name__)
+              LOAD_CONST               4 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       28 (to L1)
+
+ 70           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              5 (sys)
+              STORE_NAME               5 (sys)
+
+ 72           LOAD_NAME                5 (sys)
+              LOAD_ATTR               12 (exit)
+              PUSH_NULL
+              LOAD_NAME                3 (main)
+              PUSH_NULL
+              CALL                     0
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+ 69   L1:     RETURN_CONST             1 (None)
+
+Disassembly of <code object main at 0x000001DA5BC39B00, file "fontTools/varLib/avar/__main__.py", line 6>:
+  6           RESUME                   0
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('TTFont',))
+              IMPORT_NAME              0 (fontTools.ttLib)
+              IMPORT_FROM              1 (TTFont)
+              STORE_FAST               1 (TTFont)
+              POP_TOP
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('makeOutputFileName',))
+              IMPORT_NAME              2 (fontTools.misc.cliTools)
+              IMPORT_FROM              3 (makeOutputFileName)
+              STORE_FAST               2 (makeOutputFileName)
+              POP_TOP
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('configLogger',))
+              IMPORT_NAME              4 (fontTools)
+              IMPORT_FROM              5 (configLogger)
+              STORE_FAST               3 (configLogger)
+              POP_TOP
+
+ 10           LOAD_CONST               1 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              6 (argparse)
+              STORE_FAST               4 (argparse)
+
+ 11           LOAD_CONST               1 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              7 (sys)
+              STORE_FAST               5 (sys)
+
+ 13           LOAD_GLOBAL             17 (print + NULL)
+
+ 14           LOAD_CONST               5 ('WARNING: This script is deprecated. Use `fonttools varLib.avar.build` or `fonttools varLib.avar.unbuild` instead.\n')
+
+ 16           LOAD_FAST                5 (sys)
+              LOAD_ATTR               18 (stderr)
+
+ 13           LOAD_CONST               6 (('file',))
+              CALL_KW                  2
+              POP_TOP
+
+ 19           LOAD_FAST                0 (args)
+              POP_JUMP_IF_NOT_NONE    15 (to L1)
+
+ 20           LOAD_FAST                5 (sys)
+              LOAD_ATTR               20 (argv)
+              LOAD_CONST               7 (1)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              STORE_FAST               0 (args)
+
+ 22   L1:     LOAD_FAST                4 (argparse)
+              LOAD_ATTR               23 (ArgumentParser + NULL|self)
+
+ 23           LOAD_CONST               8 ('fonttools varLib.avar')
+
+ 24           LOAD_CONST               9 ('Add `avar` table from designspace file to variable font.')
+
+ 22           LOAD_CONST              10 (('description',))
+              CALL_KW                  2
+              STORE_FAST               6 (parser)
+
+ 26           LOAD_FAST                6 (parser)
+              LOAD_ATTR               25 (add_argument + NULL|self)
+              LOAD_CONST              11 ('font')
+              LOAD_CONST              12 ('varfont.ttf')
+              LOAD_CONST              13 ('Variable-font file.')
+              LOAD_CONST              14 (('metavar', 'help'))
+              CALL_KW                  3
+              POP_TOP
+
+ 27           LOAD_FAST                6 (parser)
+              LOAD_ATTR               25 (add_argument + NULL|self)
+
+ 28           LOAD_CONST              15 ('designspace')
+
+ 29           LOAD_CONST              16 ('family.designspace')
+
+ 30           LOAD_CONST              17 ('Designspace file.')
+
+ 31           LOAD_CONST              18 ('?')
+
+ 32           LOAD_CONST               0 (None)
+
+ 27           LOAD_CONST              19 (('metavar', 'help', 'nargs', 'default'))
+              CALL_KW                  5
+              POP_TOP
+
+ 34           LOAD_FAST                6 (parser)
+              LOAD_ATTR               25 (add_argument + NULL|self)
+
+ 35           LOAD_CONST              20 ('-o')
+
+ 36           LOAD_CONST              21 ('--output-file')
+
+ 37           LOAD_GLOBAL             26 (str)
+
+ 38           LOAD_CONST              22 ('Output font file name.')
+
+ 34           LOAD_CONST              23 (('type', 'help'))
+              CALL_KW                  4
+              POP_TOP
+
+ 40           LOAD_FAST                6 (parser)
+              LOAD_ATTR               25 (add_argument + NULL|self)
+
+ 41           LOAD_CONST              24 ('-v')
+              LOAD_CONST              25 ('--verbose')
+              LOAD_CONST              26 ('store_true')
+              LOAD_CONST              27 ('Run more verbosely.')
+
+ 40           LOAD_CONST              28 (('action', 'help'))
+              CALL_KW                  4
+              POP_TOP
+
+ 44           LOAD_FAST                6 (parser)
+              LOAD_ATTR               29 (parse_args + NULL|self)
+              LOAD_FAST                0 (args)
+              CALL                     1
+              STORE_FAST               7 (options)
+
+ 46           LOAD_FAST                3 (configLogger)
+              PUSH_NULL
+              LOAD_FAST                7 (options)
+              LOAD_ATTR               30 (verbose)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L2)
+              LOAD_CONST              29 ('INFO')
+              JUMP_FORWARD             1 (to L3)
+      L2:     LOAD_CONST              30 ('WARNING')
+      L3:     LOAD_CONST              31 (('level',))
+              CALL_KW                  1
+              POP_TOP
+
+ 48           LOAD_FAST                1 (TTFont)
+              PUSH_NULL
+              LOAD_FAST                7 (options)
+              LOAD_ATTR               32 (font)
+              CALL                     1
+              STORE_FAST               8 (font)
+
+ 50           LOAD_FAST                7 (options)
+              LOAD_ATTR               34 (designspace)
+              POP_JUMP_IF_NOT_NONE    15 (to L4)
+
+ 51           LOAD_CONST               7 (1)
+              LOAD_CONST              32 (('unbuild',))
+              IMPORT_NAME             18 (unbuild)
+              IMPORT_FROM             18 (unbuild)
+              STORE_FAST               9 (unbuild)
+              POP_TOP
+
+ 53           LOAD_FAST                9 (unbuild)
+              PUSH_NULL
+              LOAD_FAST                8 (font)
+              CALL                     1
+              POP_TOP
+
+ 54           RETURN_CONST             1 (0)
+
+ 56   L4:     LOAD_CONST               7 (1)
+              LOAD_CONST              33 (('build',))
+              IMPORT_NAME             19 (build)
+              IMPORT_FROM             19 (build)
+              STORE_FAST              10 (build)
+              POP_TOP
+
+ 58           LOAD_FAST               10 (build)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST    135 (font, options)
+              LOAD_ATTR               34 (designspace)
+              CALL                     2
+              POP_TOP
+
+ 60           LOAD_FAST                7 (options)
+              LOAD_ATTR               40 (output_file)
+              POP_JUMP_IF_NOT_NONE    19 (to L5)
+
+ 61           LOAD_FAST                2 (makeOutputFileName)
+              PUSH_NULL
+              LOAD_FAST                7 (options)
+              LOAD_ATTR               32 (font)
+              LOAD_CONST              34 (True)
+              LOAD_CONST              35 ('.avar')
+              LOAD_CONST              36 (('overWrite', 'suffix'))
+              CALL_KW                  3
+              STORE_FAST              11 (outfile)
+              JUMP_FORWARD            12 (to L6)
+
+ 63   L5:     LOAD_FAST                7 (options)
+              LOAD_ATTR               40 (output_file)
+              STORE_FAST              11 (outfile)
+
+ 64   L6:     LOAD_FAST               11 (outfile)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       40 (to L7)
+
+ 65           LOAD_GLOBAL             42 (log)
+              LOAD_ATTR               45 (info + NULL|self)
+              LOAD_CONST              37 ('Saving %s')
+              LOAD_FAST               11 (outfile)
+              CALL                     2
+              POP_TOP
+
+ 66           LOAD_FAST                8 (font)
+              LOAD_ATTR               47 (save + NULL|self)
+              LOAD_FAST               11 (outfile)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+ 64   L7:     RETURN_CONST             0 (None)

@@ -1,0 +1,354 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (os)
+              STORE_NAME               0 (os)
+
+  2           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (re)
+              STORE_NAME               1 (re)
+
+  4           LOAD_NAME                0 (os)
+              LOAD_ATTR                4 (sep)
+              LOAD_NAME                3 (str)
+              PUSH_NULL
+              LOAD_NAME                0 (os)
+              LOAD_ATTR                8 (altsep)
+              CALL                     1
+              LOAD_NAME                5 (bool)
+              PUSH_NULL
+              LOAD_NAME                0 (os)
+              LOAD_ATTR                8 (altsep)
+              CALL                     1
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_NAME               6 (_default_seps)
+
+  7           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               2 (<code object Translator at 0x000002862998B5A0, file "zipfile/_path/glob.py", line 7>)
+              MAKE_FUNCTION
+              LOAD_CONST               3 ('Translator')
+              CALL                     2
+              STORE_NAME               7 (Translator)
+
+104           LOAD_CONST               4 (<code object separate at 0x00000286299EA730, file "zipfile/_path/glob.py", line 104>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (separate)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object Translator at 0x000002862998B5A0, file "zipfile/_path/glob.py", line 7>:
+  7           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Translator')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (7)
+              STORE_NAME               3 (__firstlineno__)
+              SETUP_ANNOTATIONS
+
+  8           LOAD_CONST               2 ("\n>>> Translator('xyz')\nTraceback (most recent call last):\n...\nAssertionError: Invalid separators\n\n>>> Translator('')\nTraceback (most recent call last):\n...\nAssertionError: Invalid separators\n")
+              STORE_NAME               4 (__doc__)
+
+ 20           LOAD_NAME                5 (str)
+              LOAD_NAME                6 (__annotations__)
+              LOAD_CONST               3 ('seps')
+              STORE_SUBSCR
+
+ 22           LOAD_NAME                7 (_default_seps)
+              BUILD_TUPLE              1
+              LOAD_CONST               3 ('seps')
+              LOAD_NAME                5 (str)
+              BUILD_TUPLE              2
+              LOAD_CONST               4 (<code object __init__ at 0x000002862998B340, file "zipfile/_path/glob.py", line 22>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (__init__)
+
+ 26           LOAD_CONST               5 (<code object translate at 0x000002862998B470, file "zipfile/_path/glob.py", line 26>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (translate)
+
+ 32           LOAD_CONST               6 (<code object extend at 0x00000286299EEF70, file "zipfile/_path/glob.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (extend)
+
+ 43           LOAD_CONST               7 (<code object match_dirs at 0x00000286299EEE90, file "zipfile/_path/glob.py", line 43>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (match_dirs)
+
+ 51           LOAD_CONST               8 (<code object translate_core at 0x0000028629A1C8D0, file "zipfile/_path/glob.py", line 51>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (translate_core)
+
+ 66           LOAD_CONST               9 (<code object replace at 0x00000286299591A0, file "zipfile/_path/glob.py", line 66>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (replace)
+
+ 77           LOAD_CONST              10 (<code object restrict_rglob at 0x00000286298DED80, file "zipfile/_path/glob.py", line 77>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (restrict_rglob)
+
+ 91           LOAD_CONST              11 (<code object star_not_empty at 0x000002862999B9F0, file "zipfile/_path/glob.py", line 91>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (star_not_empty)
+              LOAD_CONST              12 (('seps',))
+              STORE_NAME              16 (__static_attributes__)
+              RETURN_CONST            13 (None)
+
+Disassembly of <code object __init__ at 0x000002862998B340, file "zipfile/_path/glob.py", line 22>:
+ 22           RESUME                   0
+
+ 23           LOAD_FAST                1 (seps)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       28 (to L1)
+              LOAD_GLOBAL              1 (set + NULL)
+              LOAD_FAST                1 (seps)
+              CALL                     1
+              LOAD_GLOBAL              1 (set + NULL)
+              LOAD_GLOBAL              2 (_default_seps)
+              CALL                     1
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_TRUE         7 (to L2)
+      L1:     LOAD_ASSERTION_ERROR
+              LOAD_CONST               1 ('Invalid separators')
+              CALL                     0
+              RAISE_VARARGS            1
+
+ 24   L2:     LOAD_FAST_LOAD_FAST     16 (seps, self)
+              STORE_ATTR               2 (seps)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object translate at 0x000002862998B470, file "zipfile/_path/glob.py", line 26>:
+ 26           RESUME                   0
+
+ 30           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (extend + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (match_dirs + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (translate_core + NULL|self)
+              LOAD_FAST                1 (pattern)
+              CALL                     1
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object extend at 0x00000286299EEF70, file "zipfile/_path/glob.py", line 32>:
+ 32           RESUME                   0
+
+ 41           LOAD_CONST               1 ('(?s:')
+              LOAD_FAST                1 (pattern)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (')\\Z')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object match_dirs at 0x00000286299EEE90, file "zipfile/_path/glob.py", line 43>:
+ 43           RESUME                   0
+
+ 49           LOAD_FAST                1 (pattern)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('[/]?')
+              BUILD_STRING             2
+              RETURN_VALUE
+
+Disassembly of <code object translate_core at 0x0000028629A1C8D0, file "zipfile/_path/glob.py", line 51>:
+ 51           RESUME                   0
+
+ 63           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (restrict_rglob + NULL|self)
+              LOAD_FAST                1 (pattern)
+              CALL                     1
+              POP_TOP
+
+ 64           LOAD_CONST               1 ('')
+              LOAD_ATTR                3 (join + NULL|self)
+              LOAD_GLOBAL              5 (map + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (replace)
+              LOAD_GLOBAL              9 (separate + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (star_not_empty + NULL|self)
+              LOAD_FAST                1 (pattern)
+              CALL                     1
+              CALL                     1
+              CALL                     2
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object replace at 0x00000286299591A0, file "zipfile/_path/glob.py", line 66>:
+ 66           RESUME                   0
+
+ 70           LOAD_FAST                1 (match)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               1 ('set')
+              CALL                     1
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE       119 (to L1)
+              POP_TOP
+
+ 71           LOAD_GLOBAL              2 (re)
+              LOAD_ATTR                4 (escape)
+              PUSH_NULL
+              LOAD_FAST                1 (match)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               2 (0)
+              CALL                     1
+              CALL                     1
+
+ 72           LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               3 ('\\*\\*')
+              LOAD_CONST               4 ('.*')
+              CALL                     2
+
+ 73           LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               5 ('\\*')
+              LOAD_CONST               6 ('[^')
+              LOAD_GLOBAL              2 (re)
+              LOAD_ATTR                4 (escape)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (seps)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               7 (']*')
+              BUILD_STRING             3
+              CALL                     2
+
+ 74           LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               8 ('\\?')
+              LOAD_CONST               9 ('[^/]')
+              CALL                     2
+
+ 70   L1:     RETURN_VALUE
+
+Disassembly of <code object restrict_rglob at 0x00000286298DED80, file "zipfile/_path/glob.py", line 77>:
+ 77           RESUME                   0
+
+ 86           LOAD_CONST               1 ('[')
+              LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (escape)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (seps)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (']+')
+              BUILD_STRING             3
+              STORE_FAST               2 (seps_pattern)
+
+ 87           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                6 (split)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     33 (seps_pattern, pattern)
+              CALL                     2
+              STORE_FAST               3 (segments)
+
+ 88           LOAD_GLOBAL              9 (any + NULL)
+              LOAD_CONST               3 (<code object <genexpr> at 0x0000028629980E00, file "zipfile/_path/glob.py", line 88>)
+              MAKE_FUNCTION
+              LOAD_FAST                3 (segments)
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+ 89           LOAD_GLOBAL             11 (ValueError + NULL)
+              LOAD_CONST               4 ('** must appear alone in a path segment')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 88   L1:     RETURN_CONST             5 (None)
+
+Disassembly of <code object <genexpr> at 0x0000028629980E00, file "zipfile/_path/glob.py", line 88>:
+  88           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                22 (to L4)
+               STORE_FAST               1 (segment)
+               LOAD_CONST               0 ('**')
+               LOAD_FAST                1 (segment)
+               CONTAINS_OP              0
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        5 (to L3)
+               POP_TOP
+               LOAD_FAST                1 (segment)
+               LOAD_CONST               0 ('**')
+               COMPARE_OP             103 (!=)
+       L3:     YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           24 (to L2)
+       L4:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L5:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L5 [0] lasti
+
+Disassembly of <code object star_not_empty at 0x000002862999B9F0, file "zipfile/_path/glob.py", line 91>:
+ 91           RESUME                   0
+
+ 96           LOAD_CONST               1 (<code object handle_segment at 0x00000286299E9030, file "zipfile/_path/glob.py", line 96>)
+              MAKE_FUNCTION
+              STORE_FAST               2 (handle_segment)
+
+100           LOAD_CONST               2 ('[^')
+              LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (escape)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (seps)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (']+')
+              BUILD_STRING             3
+              STORE_FAST               3 (not_seps_pattern)
+
+101           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                6 (sub)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     50 (not_seps_pattern, handle_segment)
+              LOAD_FAST                1 (pattern)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object handle_segment at 0x00000286299E9030, file "zipfile/_path/glob.py", line 96>:
+ 96           RESUME                   0
+
+ 97           LOAD_FAST                0 (match)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               1 (0)
+              CALL                     1
+              STORE_FAST               1 (segment)
+
+ 98           LOAD_FAST                1 (segment)
+              LOAD_CONST               2 ('*')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L1)
+              LOAD_CONST               3 ('?*')
+              RETURN_VALUE
+      L1:     LOAD_FAST                1 (segment)
+              RETURN_VALUE
+
+Disassembly of <code object separate at 0x00000286299EA730, file "zipfile/_path/glob.py", line 104>:
+104           RESUME                   0
+
+113           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (finditer)
+              PUSH_NULL
+              LOAD_CONST               1 ('([^\\[]+)|(?P<set>[\\[].*?[\\]])|([\\[][^\\]]*$)')
+              LOAD_FAST                0 (pattern)
+              CALL                     2
+              RETURN_VALUE

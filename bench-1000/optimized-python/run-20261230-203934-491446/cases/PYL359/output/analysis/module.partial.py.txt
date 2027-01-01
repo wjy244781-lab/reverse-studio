@@ -1,0 +1,317 @@
+'''The root `jupyter` command.
+
+This does nothing other than dispatch to subcommands or output path info.
+'''
+from __future__ import annotations
+import argparse
+import errno
+import json
+import os
+import site
+import sys
+import sysconfig
+from pathlib import Path
+from shutil import which
+from subprocess import Popen
+from typing import Any
+from  import paths
+from version import __version__
+
+class JupyterParser(argparse.ArgumentParser):
+    '''A Jupyter argument parser.'''
+    epilog = property()
+    epilog = epilog.setter()
+    
+    def argcomplete(self):
+        '''Trigger auto-completion, if enabled'''
+        
+        try:
+            import argcomplete
+            argcomplete.autocomplete(self)
+            return None
+        except ImportError:
+            return None
+
+
+
+
+def jupyter_parser():
+    '''Create a jupyter parser object.'''
+    parser = None(description = 'Jupyter: Interactive Computing')
+    group = None(required = False)
+    '--version'(action = 'store_true', help = 'show the versions of core jupyter packages and exit')
+    subcommand_action = 'subcommand'(type = str, nargs = '?', help = 'the subcommand to launch')
+    
+    subcommand_action.completer = lambda *args, **kwargs: list_subcommands()
+    '--config-dir'(action = 'store_true', help = 'show Jupyter config dir')
+    '--data-dir'(action = 'store_true', help = 'show Jupyter data dir')
+    '--runtime-dir'(action = 'store_true', help = 'show Jupyter runtime dir')
+    '--paths'(action = 'store_true', help = 'show all Jupyter paths. Add --json for machine-readable format.')
+    '--json'(action = 'store_true', help = 'output paths as machine-readable json')
+    '--debug'(action = 'store_true', help = 'output debug information about paths')
+    return parser
+
+
+def list_subcommands():
+    """List all jupyter subcommands
+
+searches PATH for `jupyter-name`
+
+Returns a list of jupyter's subcommand names, without the `jupyter-` prefix.
+Nested children (e.g. jupyter-sub-subsub) are not included.
+"""
+    subcommand_tuples = set()
+    for d in _path_with_self():
+        
+        try:
+            bin_paths = list(Path(d).iterdir())
+            for path in bin_paths:
+                name = path.name
+                if not name.startswith('jupyter-'):
+                    continue
+                if sys.platform.startswith('win'):
+                    pass
+                name = path.stem
+                subcommand_tuples.add(tuple(name.split('-')[1:]))
+            _path_with_self()
+            continue
+            subcommands = set()
+            for None in subcommand_tuples:
+                sub_tup = None
+                if any(                    (sub_tup[:i] in subcommand_tuples for i in .0)
+):
+                    continue
+            return sorted(subcommands)
+        except OSError:
+            continue
+
+
+
+def _execvp(cmd, argv):
+    '''execvp, except on Windows where it uses Popen
+
+Python provides execvp on Windows, but its behavior is problematic (Python bug#9148).
+'''
+    if sys.platform.startswith('win'):
+        cmd_path = which(cmd)
+        if cmd_path is None:
+            msg = f'''{cmd!r} not found'''
+        raise OSError(msg, errno.ENOENT)
+    p = Popen([
+        cmd_path] + argv[1:])
+    import signal
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
+    p.wait()
+    sys.exit(p.returncode)
+    return None
+    os.execvp(cmd, argv)
+
+
+def _jupyter_abspath(subcommand):
+    '''This method get the abspath of a specified jupyter-subcommand with no
+changes on ENV.
+'''
+    search_path = os.pathsep.join(_path_with_self())
+    jupyter_subcommand = f'''jupyter-{subcommand}'''
+    abs_path = jupyter_subcommand(path = search_path)
+    if abs_path is None:
+        msg = f'''\nJupyter command `{jupyter_subcommand}` not found.'''
+    raise Exception(msg)
+    if not os.access(abs_path, os.X_OK):
+        msg = f'''\nJupyter command `{jupyter_subcommand}` is not executable.'''
+    raise Exception(msg)
+    return abs_path
+
+
+def _path_with_self():
+    """Put `jupyter`'s dir at the front of PATH
+
+Ensures that /path/to/jupyter subcommand
+will do /path/to/jupyter-subcommand
+even if /other/jupyter-subcommand is ahead of it on PATH
+"""
+    if not os.environ.get('PATH'):
+        os.environ.get('PATH')
+    path_list = os.defpath.split(os.pathsep)
+    
+    try:
+        bindir = sysconfig.get_path('scripts')
+        path_list.append(bindir)
+        scripts = [
+            sys.argv[0]]
+        if Path(scripts[0]).is_symlink():
+            pass
+        scripts.append(os.path.realpath(scripts[0]))
+        for script in scripts:
+            bindir = str(Path(script).parent)
+            if not Path(bindir).is_dir():
+                continue
+            if not os.access(script, os.X_OK):
+                continue
+            path_list.insert(0, bindir)
+        return path_list
+    except KeyError:
+        continue
+
+
+
+def _evaluate_argcomplete(parser):
+    '''If argcomplete is enabled, trigger autocomplete or return current words
+
+If the first word looks like a subcommand, return the current command
+that is attempting to be completed so that the subcommand can evaluate it;
+otherwise auto-complete using the main parser.
+'''
+    
+    get_argcomplete_cwords = get_argcomplete_cwords
+    increment_argcomplete_index = increment_argcomplete_index
+    import traitlets.config.argcomplete_config
+    cwords = get_argcomplete_cwords()
+    if not cwords and len(cwords) > 1 and cwords[1].startswith('-'):
+        increment_argcomplete_index()
+    return cwords
+    
+    try:
+        parser.argcomplete()
+        msg = 'Control flow should not reach end of autocomplete()'
+        raise AssertionError(msg)
+    except ImportError:
+        parser.argcomplete()
+        continue
+
+
+
+
+def main():
+    '''The command entry point.'''
+    parser = jupyter_parser()
+    argv = sys.argv
+    subcommand = None
+    if '_ARGCOMPLETE' in os.environ:
+        argv = _evaluate_argcomplete(parser)
+        subcommand = argv[1]
+    elif not len(argv) > 1 and argv[1].startswith('-'):
+        subcommand = argv[1]
+    else:
+        (args, opts) = parser.parse_known_args()
+        subcommand = args.subcommand
+        if args.version:
+            print('Selected Jupyter core packages...')
+            for package in ('IPython', 'ipykernel', 'ipywidgets', 'jupyter_client', 'jupyter_core', 'jupyter_server', 'jupyterlab', 'nbclient', 'nbconvert', 'nbformat', 'notebook', 'qtconsole', 'traitlets'):
+                
+                if package == 'jupyter_core':
+                    version = __version__
+                else:
+                    
+                    mod = __import__(package)
+                    version = mod.__version__
+                    print(f'''{package}:''', version)
+                    continue
+                    return None
+                    if not args.json and args.paths:
+                        pass
+                    sys.exit('--json is only used with --paths')
+                    if not args.debug and args.paths:
+                        pass
+                    sys.exit('--debug is only used with --paths')
+                    if args.debug and args.json:
+                        pass
+                    sys.exit('--debug cannot be used with --json')
+                    if args.config_dir:
+                        print(paths.jupyter_config_dir())
+                    return None
+                    if args.data_dir:
+                        print(paths.jupyter_data_dir())
+                    return None
+                    if args.runtime_dir:
+                        print(paths.jupyter_runtime_dir())
+                    return None
+                    if args.paths:
+                        data = { }
+                        data['runtime'] = [
+                            paths.jupyter_runtime_dir()]
+                        data['config'] = paths.jupyter_config_path()
+                        data['data'] = paths.jupyter_path()
+                        if args.json:
+                            print(json.dumps(data))
+                        return None
+                    if ('IPython', 'ipykernel', 'ipywidgets', 'jupyter_client', 'jupyter_core', 'jupyter_server', 'jupyterlab', 'nbclient', 'nbconvert', 'nbformat', 'notebook', 'qtconsole', 'traitlets').debug:
+                        env = os.environ
+                        if paths.use_platform_dirs():
+                            print('JUPYTER_PLATFORM_DIRS is set to a true value, so we use platformdirs to find platform-specific directories')
+                        else:
+                            print('JUPYTER_PLATFORM_DIRS is set to a false value, or is not set, so we use hardcoded legacy paths for platform-specific directories')
+                        if paths.prefer_environment_over_user():
+                            print('JUPYTER_PREFER_ENV_PATH is set to a true value, or JUPYTER_PREFER_ENV_PATH is not set and we detected a virtual environment, making the environment-level path preferred over the user-level path for data and config')
+                        else:
+                            print('JUPYTER_PREFER_ENV_PATH is set to a false value, or JUPYTER_PREFER_ENV_PATH is not set and we did not detect a virtual environment, making the user-level path preferred over the environment-level path for data and config')
+                        if env.get('JUPYTER_NO_CONFIG'):
+                            print('JUPYTER_NO_CONFIG is set, making the config path list only a single temporary directory')
+                        else:
+                            print('JUPYTER_NO_CONFIG is not set, so we use the full path list for config')
+                        if env.get('JUPYTER_CONFIG_PATH'):
+                            print(f'''JUPYTER_CONFIG_PATH is set to \'{env.get('JUPYTER_CONFIG_PATH')}\', which is prepended to the config path list (unless JUPYTER_NO_CONFIG is set)''')
+                        else:
+                            print('JUPYTER_CONFIG_PATH is not set, so we do not prepend anything to the config paths')
+                        if env.get('JUPYTER_CONFIG_DIR'):
+                            print(f'''JUPYTER_CONFIG_DIR is set to \'{env.get('JUPYTER_CONFIG_DIR')}\', overriding the default user-level config directory''')
+                        else:
+                            print('JUPYTER_CONFIG_DIR is not set, so we use the default user-level config directory')
+                        if site.ENABLE_USER_SITE:
+                            print(f'''Python\'s site.ENABLE_USER_SITE is True, so we add the user site directory \'{site.getuserbase()}\'''')
+                        else:
+                            print(f'''Python\'s site.ENABLE_USER_SITE is not True, so we do not add the Python site user directory \'{site.getuserbase()}\'''')
+                        if env.get('JUPYTER_PATH'):
+                            print(f'''JUPYTER_PATH is set to \'{env.get('JUPYTER_PATH')}\', which is prepended to the data paths''')
+                        else:
+                            print('JUPYTER_PATH is not set, so we do not prepend anything to the data paths')
+                        if env.get('JUPYTER_DATA_DIR'):
+                            print(f'''JUPYTER_DATA_DIR is set to \'{env.get('JUPYTER_DATA_DIR')}\', overriding the default user-level data directory''')
+                        else:
+                            print('JUPYTER_DATA_DIR is not set, so we use the default user-level data directory')
+                        if env.get('JUPYTER_RUNTIME_DIR'):
+                            print(f'''JUPYTER_RUNTIME_DIR is set to \'{env.get('JUPYTER_RUNTIME_DIR')}\', overriding the default runtime directory''')
+                        else:
+                            print('JUPYTER_RUNTIME_DIR is not set, so we use the default runtime directory')
+                    print()
+                    for name in sorted(data):
+                        path = data[name]
+                        print(f'''{name}:''')
+                        for p in path:
+                            print('    ' + p)
+                        sorted(data)
+                    return None
+                    if not subcommand:
+                        None(file = sys.stderr)
+                    sys.exit('\nPlease specify a subcommand or one of the optional arguments.')
+                    
+                    command = _jupyter_abspath(subcommand)
+                    
+                    _execvp(command, [
+                        command] + argv[2:])
+                    return None
+                    except ImportError:
+                        version = 'not installed'
+                        continue
+                        except Exception as e:
+                            None(file = sys.stderr)
+                            if subcommand == 'help':
+                                e = None
+                                del e
+                            return None
+                            sys.exit(str(e))
+                            e = None
+                            continue
+                            e = None
+                        except OSError as e:
+                            sys.exit(f'''Error executing Jupyter command {subcommand!r}: {e}''')
+                            e = None
+                            return None
+                            e = None
+
+
+
+
+
+if __name__ == '__main__':
+    main()

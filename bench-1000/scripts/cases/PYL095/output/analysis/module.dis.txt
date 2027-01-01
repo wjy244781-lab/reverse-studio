@@ -1,0 +1,774 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('Word completion for GNU readline.\n\nThe completer completes keywords, built-ins and globals in a selectable\nnamespace (which defaults to __main__); when completing NAME.NAME..., it\nevaluates (!) the expression up to the last dot and completes its attributes.\n\nIt\'s very cool to do "import sys" type "sys.", hit the completion key (twice),\nand see the list of names defined by the sys module!\n\nTip: to use the tab key as the completion key, call\n\n    readline.parse_and_bind("tab: complete")\n\nNotes:\n\n- Exceptions raised by the completer function are *ignored* (and generally cause\n  the completion to fail).  This is a feature -- since readline sets the tty\n  device in raw (or cbreak) mode, printing a traceback wouldn\'t work well\n  without some complicated hoopla to save, reset and restore the tty state.\n\n- The evaluation of the NAME.NAME... form may cause arbitrary application\n  defined code to be executed if an object with a __getattr__ hook is found.\n  Since it is the responsibility of the application (or the user) to enable this\n  feature, I consider this an acceptable risk.  More complicated expressions\n  (e.g. function calls or indexing operations) are *not* evaluated.\n\n- When the original stdin is not a tty device, GNU readline is never\n  used, and this module (and the readline module) are silently inactive.\n\n')
+               STORE_NAME               0 (__doc__)
+
+  32           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              1 (atexit)
+               STORE_NAME               1 (atexit)
+
+  33           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              2 (builtins)
+               STORE_NAME               2 (builtins)
+
+  34           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              3 (inspect)
+               STORE_NAME               3 (inspect)
+
+  35           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              4 (keyword)
+               STORE_NAME               4 (keyword)
+
+  36           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              5 (re)
+               STORE_NAME               5 (re)
+
+  37           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              6 (__main__)
+               STORE_NAME               6 (__main__)
+
+  38           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              7 (warnings)
+               STORE_NAME               7 (warnings)
+
+  40           LOAD_CONST               3 ('Completer')
+               BUILD_LIST               1
+               STORE_NAME               8 (__all__)
+
+  42           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST               4 (<code object Completer at 0x000002DA5FBD0F30, file "rlcompleter.py", line 42>)
+               MAKE_FUNCTION
+               LOAD_CONST               3 ('Completer')
+               CALL                     2
+               STORE_NAME               9 (Completer)
+
+ 204           LOAD_CONST               5 (<code object get_class_members at 0x000002DA5FBA7600, file "rlcompleter.py", line 204>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (get_class_members)
+
+ 211           NOP
+
+ 212   L1:     LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME             11 (readline)
+               STORE_NAME              11 (readline)
+
+ 216   L2:     LOAD_NAME               11 (readline)
+               LOAD_ATTR               24 (set_completer)
+               PUSH_NULL
+               LOAD_NAME                9 (Completer)
+               PUSH_NULL
+               CALL                     0
+               LOAD_ATTR               26 (complete)
+               CALL                     1
+               POP_TOP
+
+ 220           LOAD_NAME                1 (atexit)
+               LOAD_ATTR               28 (register)
+               PUSH_NULL
+               LOAD_CONST               6 (<code object <lambda> at 0x000002DA5FBD2630, file "rlcompleter.py", line 220>)
+               MAKE_FUNCTION
+               CALL                     1
+               POP_TOP
+
+ 221           LOAD_CONST               7 (True)
+               STORE_NAME              15 (_readline_available)
+               RETURN_CONST             2 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+ 213           LOAD_NAME               16 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L5)
+               POP_TOP
+
+ 214           LOAD_CONST               8 (False)
+               STORE_NAME              15 (_readline_available)
+       L4:     POP_EXCEPT
+               RETURN_CONST             2 (None)
+
+ 213   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object Completer at 0x000002DA5FBD0F30, file "rlcompleter.py", line 42>:
+ 42           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Completer')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (42)
+              STORE_NAME               3 (__firstlineno__)
+
+ 43           LOAD_CONST               9 ((None,))
+              LOAD_CONST               3 (<code object __init__ at 0x000002DA5FBA74B0, file "rlcompleter.py", line 43>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+ 70           LOAD_CONST               4 (<code object complete at 0x000002DA5F8BD590, file "rlcompleter.py", line 70>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (complete)
+
+102           LOAD_CONST               5 (<code object _callable_postfix at 0x000002DA5FA7ED30, file "rlcompleter.py", line 102>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_callable_postfix)
+
+113           LOAD_CONST               6 (<code object global_matches at 0x000002DA5F8B0E30, file "rlcompleter.py", line 113>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (global_matches)
+
+140           LOAD_CONST               7 (<code object attr_matches at 0x000002DA5F9FB360, file "rlcompleter.py", line 140>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (attr_matches)
+              LOAD_CONST               8 (('matches', 'namespace', 'use_main_ns'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x000002DA5FBA74B0, file "rlcompleter.py", line 43>:
+ 43           RESUME                   0
+
+ 58           LOAD_FAST                1 (namespace)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L1)
+              LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (namespace)
+              LOAD_GLOBAL              2 (dict)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+ 59           LOAD_GLOBAL              5 (TypeError + NULL)
+              LOAD_CONST               1 ('namespace must be a dictionary')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 64   L1:     LOAD_FAST                1 (namespace)
+              POP_JUMP_IF_NOT_NONE     8 (to L2)
+
+ 65           LOAD_CONST               3 (1)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (use_main_ns)
+              RETURN_CONST             2 (None)
+
+ 67   L2:     LOAD_CONST               4 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (use_main_ns)
+
+ 68           LOAD_FAST_LOAD_FAST     16 (namespace, self)
+              STORE_ATTR               4 (namespace)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object complete at 0x000002DA5F8BD590, file "rlcompleter.py", line 70>:
+  70            RESUME                   0
+
+  77            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (use_main_ns)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       21 (to L1)
+
+  78            LOAD_GLOBAL              2 (__main__)
+                LOAD_ATTR                4 (__dict__)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               3 (namespace)
+
+  80    L1:     LOAD_FAST                1 (text)
+                LOAD_ATTR                9 (strip + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE        63 (to L4)
+
+  81            LOAD_FAST                2 (state)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       56 (to L3)
+
+  82            LOAD_GLOBAL             10 (_readline_available)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       44 (to L2)
+
+  83            LOAD_GLOBAL             12 (readline)
+                LOAD_ATTR               14 (insert_text)
+                PUSH_NULL
+                LOAD_CONST               2 ('\t')
+                CALL                     1
+                POP_TOP
+
+  84            LOAD_GLOBAL             12 (readline)
+                LOAD_ATTR               16 (redisplay)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+
+  85            RETURN_CONST             3 ('')
+
+  87    L2:     RETURN_CONST             2 ('\t')
+
+  89    L3:     RETURN_CONST             4 (None)
+
+  91    L4:     LOAD_FAST                2 (state)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       80 (to L8)
+
+  92            LOAD_GLOBAL             18 (warnings)
+                LOAD_ATTR               20 (catch_warnings)
+                PUSH_NULL
+                LOAD_CONST               5 ('ignore')
+                LOAD_CONST               6 (('action',))
+                CALL_KW                  1
+                BEFORE_WITH
+        L5:     POP_TOP
+
+  93            LOAD_CONST               7 ('.')
+                LOAD_FAST                1 (text)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       23 (to L6)
+
+  94            LOAD_FAST                0 (self)
+                LOAD_ATTR               23 (attr_matches + NULL|self)
+                LOAD_FAST                1 (text)
+                CALL                     1
+                LOAD_FAST                0 (self)
+                STORE_ATTR              12 (matches)
+                JUMP_FORWARD            22 (to L7)
+
+  96    L6:     LOAD_FAST                0 (self)
+                LOAD_ATTR               27 (global_matches + NULL|self)
+                LOAD_FAST                1 (text)
+                CALL                     1
+                LOAD_FAST                0 (self)
+                STORE_ATTR              12 (matches)
+
+  92    L7:     LOAD_CONST               4 (None)
+                LOAD_CONST               4 (None)
+                LOAD_CONST               4 (None)
+                CALL                     2
+                POP_TOP
+
+  97    L8:     NOP
+
+  98    L9:     LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (matches)
+                LOAD_FAST                2 (state)
+                BINARY_SUBSCR
+       L10:     RETURN_VALUE
+
+  92   L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L12)
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 30 (to L8)
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L15:     PUSH_EXC_INFO
+
+  99            LOAD_GLOBAL             28 (IndexError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L17)
+                POP_TOP
+
+ 100   L16:     POP_EXCEPT
+                RETURN_CONST             4 (None)
+
+  99   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L7 -> L11 [1] lasti
+  L9 to L10 -> L15 [0]
+  L11 to L13 -> L14 [3] lasti
+  L15 to L16 -> L18 [1] lasti
+  L17 to L18 -> L18 [1] lasti
+
+Disassembly of <code object _callable_postfix at 0x000002DA5FA7ED30, file "rlcompleter.py", line 102>:
+ 102           RESUME                   0
+
+ 103           LOAD_GLOBAL              1 (callable + NULL)
+               LOAD_FAST                1 (val)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       50 (to L3)
+
+ 104           LOAD_FAST                2 (word)
+               LOAD_CONST               1 ('(')
+               BINARY_OP               13 (+=)
+               STORE_FAST               2 (word)
+
+ 105           NOP
+
+ 106   L1:     LOAD_GLOBAL              2 (inspect)
+               LOAD_ATTR                4 (signature)
+               PUSH_NULL
+               LOAD_FAST                1 (val)
+               CALL                     1
+               LOAD_ATTR                6 (parameters)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         5 (to L2)
+
+ 107           LOAD_FAST                2 (word)
+               LOAD_CONST               2 (')')
+               BINARY_OP               13 (+=)
+               STORE_FAST               2 (word)
+
+ 111   L2:     LOAD_FAST                2 (word)
+               RETURN_VALUE
+       L3:     LOAD_FAST                2 (word)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 108           LOAD_GLOBAL              8 (ValueError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        4 (to L6)
+               POP_TOP
+
+ 109   L5:     POP_EXCEPT
+
+ 111           LOAD_FAST                2 (word)
+               RETURN_VALUE
+
+ 108   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+Disassembly of <code object global_matches at 0x000002DA5F8B0E30, file "rlcompleter.py", line 113>:
+113            RESUME                   0
+
+120            BUILD_LIST               0
+               STORE_FAST               2 (matches)
+
+121            LOAD_CONST               1 ('__builtins__')
+               BUILD_SET                1
+               STORE_FAST               3 (seen)
+
+122            LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                1 (text)
+               CALL                     1
+               STORE_FAST               4 (n)
+
+123            LOAD_GLOBAL              2 (keyword)
+               LOAD_ATTR                4 (kwlist)
+               LOAD_GLOBAL              2 (keyword)
+               LOAD_ATTR                6 (softkwlist)
+               BINARY_OP                0 (+)
+               GET_ITER
+       L1:     FOR_ITER                71 (to L5)
+               STORE_FAST               5 (word)
+
+124            LOAD_FAST                5 (word)
+               LOAD_CONST               2 (None)
+               LOAD_FAST                4 (n)
+               BINARY_SLICE
+               LOAD_FAST                1 (text)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L2)
+               JUMP_BACKWARD           14 (to L1)
+
+125    L2:     LOAD_FAST                3 (seen)
+               LOAD_ATTR                9 (add + NULL|self)
+               LOAD_FAST                5 (word)
+               CALL                     1
+               POP_TOP
+
+126            LOAD_FAST                5 (word)
+               LOAD_CONST               3 (frozenset({'finally', 'try'}))
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        6 (to L3)
+
+127            LOAD_FAST                5 (word)
+               LOAD_CONST               4 (':')
+               BINARY_OP                0 (+)
+               STORE_FAST               5 (word)
+               JUMP_FORWARD            11 (to L4)
+
+128    L3:     LOAD_FAST                5 (word)
+               LOAD_CONST               5 (frozenset({'continue', 'pass', 'False', 'True', 'break', 'None', 'else', '_'}))
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE        5 (to L4)
+
+131            LOAD_FAST                5 (word)
+               LOAD_CONST               6 (' ')
+               BINARY_OP                0 (+)
+               STORE_FAST               5 (word)
+
+132    L4:     LOAD_FAST                2 (matches)
+               LOAD_ATTR               11 (append + NULL|self)
+               LOAD_FAST                5 (word)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           73 (to L1)
+
+123    L5:     END_FOR
+               POP_TOP
+
+133            LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (namespace)
+               LOAD_GLOBAL             14 (builtins)
+               LOAD_ATTR               16 (__dict__)
+               BUILD_TUPLE              2
+               GET_ITER
+       L6:     FOR_ITER                95 (to L11)
+               STORE_FAST               6 (nspace)
+
+134            LOAD_FAST                6 (nspace)
+               LOAD_ATTR               19 (items + NULL|self)
+               CALL                     0
+               GET_ITER
+       L7:     FOR_ITER                72 (to L10)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   87 (word, val)
+
+135            LOAD_FAST                5 (word)
+               LOAD_CONST               2 (None)
+               LOAD_FAST                4 (n)
+               BINARY_SLICE
+               LOAD_FAST                1 (text)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L8)
+               JUMP_BACKWARD           16 (to L7)
+       L8:     LOAD_FAST_LOAD_FAST     83 (word, seen)
+               CONTAINS_OP              1
+               POP_JUMP_IF_TRUE         2 (to L9)
+               JUMP_BACKWARD           23 (to L7)
+
+136    L9:     LOAD_FAST                3 (seen)
+               LOAD_ATTR                9 (add + NULL|self)
+               LOAD_FAST                5 (word)
+               CALL                     1
+               POP_TOP
+
+137            LOAD_FAST                2 (matches)
+               LOAD_ATTR               11 (append + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               21 (_callable_postfix + NULL|self)
+               LOAD_FAST_LOAD_FAST    117 (val, word)
+               CALL                     2
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           74 (to L7)
+
+134   L10:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           97 (to L6)
+
+133   L11:     END_FOR
+               POP_TOP
+
+138            LOAD_FAST                2 (matches)
+               RETURN_VALUE
+
+Disassembly of <code object attr_matches at 0x000002DA5F9FB360, file "rlcompleter.py", line 140>:
+ 140            RESUME                   0
+
+ 152            LOAD_GLOBAL              0 (re)
+                LOAD_ATTR                2 (match)
+                PUSH_NULL
+                LOAD_CONST               1 ('(\\w+(\\.\\w+)*)\\.(\\w*)')
+                LOAD_FAST                1 (text)
+                CALL                     2
+                STORE_FAST               2 (m)
+
+ 153            LOAD_FAST                2 (m)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L1)
+
+ 154            BUILD_LIST               0
+                RETURN_VALUE
+
+ 155    L1:     LOAD_FAST                2 (m)
+                LOAD_ATTR                5 (group + NULL|self)
+                LOAD_CONST               2 (1)
+                LOAD_CONST               3 (3)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   52 (expr, attr)
+
+ 156            NOP
+
+ 157    L2:     LOAD_GLOBAL              7 (eval + NULL)
+                LOAD_FAST_LOAD_FAST     48 (expr, self)
+                LOAD_ATTR                8 (namespace)
+                CALL                     2
+                STORE_FAST               5 (thisobject)
+
+ 162    L3:     LOAD_GLOBAL             13 (set + NULL)
+                LOAD_GLOBAL             15 (dir + NULL)
+                LOAD_FAST                5 (thisobject)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               6 (words)
+
+ 163            LOAD_FAST                6 (words)
+                LOAD_ATTR               17 (discard + NULL|self)
+                LOAD_CONST               4 ('__builtins__')
+                CALL                     1
+                POP_TOP
+
+ 165            LOAD_GLOBAL             19 (hasattr + NULL)
+                LOAD_FAST                5 (thisobject)
+                LOAD_CONST               5 ('__class__')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       53 (to L4)
+
+ 166            LOAD_FAST                6 (words)
+                LOAD_ATTR               21 (add + NULL|self)
+                LOAD_CONST               5 ('__class__')
+                CALL                     1
+                POP_TOP
+
+ 167            LOAD_FAST                6 (words)
+                LOAD_ATTR               23 (update + NULL|self)
+                LOAD_GLOBAL             25 (get_class_members + NULL)
+                LOAD_FAST                5 (thisobject)
+                LOAD_ATTR               26 (__class__)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 168    L4:     BUILD_LIST               0
+                STORE_FAST               7 (matches)
+
+ 169            LOAD_GLOBAL             29 (len + NULL)
+                LOAD_FAST                4 (attr)
+                CALL                     1
+                STORE_FAST               8 (n)
+
+ 170            LOAD_FAST                4 (attr)
+                LOAD_CONST               6 ('')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L5)
+
+ 171            LOAD_CONST               7 ('_')
+                STORE_FAST               9 (noprefix)
+                JUMP_FORWARD            11 (to L7)
+
+ 172    L5:     LOAD_FAST                4 (attr)
+                LOAD_CONST               7 ('_')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L6)
+
+ 173            LOAD_CONST               8 ('__')
+                STORE_FAST               9 (noprefix)
+                JUMP_FORWARD             2 (to L7)
+
+ 175    L6:     LOAD_CONST               9 (None)
+                STORE_FAST               9 (noprefix)
+
+ 176    L7:     NOP
+
+ 177    L8:     LOAD_FAST                6 (words)
+                GET_ITER
+        L9:     FOR_ITER               170 (to L14)
+                STORE_FAST              10 (word)
+
+ 178            LOAD_FAST               10 (word)
+                LOAD_CONST               9 (None)
+                LOAD_FAST                8 (n)
+                BINARY_SLICE
+                LOAD_FAST                4 (attr)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         2 (to L10)
+                JUMP_BACKWARD           14 (to L9)
+
+ 179   L10:     LOAD_FAST                9 (noprefix)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       14 (to L11)
+                LOAD_FAST               10 (word)
+                LOAD_CONST               9 (None)
+                LOAD_FAST                8 (n)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LOAD_FAST                9 (noprefix)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L11)
+                JUMP_BACKWARD           35 (to L9)
+
+ 180   L11:     LOAD_FAST                3 (expr)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 ('.')
+                LOAD_FAST               10 (word)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                BUILD_STRING             3
+                STORE_FAST              11 (match)
+
+ 181            LOAD_GLOBAL             31 (isinstance + NULL)
+                LOAD_GLOBAL             33 (getattr + NULL)
+                LOAD_GLOBAL             35 (type + NULL)
+                LOAD_FAST                5 (thisobject)
+                CALL                     1
+                LOAD_FAST               10 (word)
+                LOAD_CONST               9 (None)
+                CALL                     3
+
+ 182            LOAD_GLOBAL             36 (property)
+
+ 181            CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       19 (to L12)
+
+ 189            LOAD_FAST                7 (matches)
+                LOAD_ATTR               39 (append + NULL|self)
+                LOAD_FAST               11 (match)
+                CALL                     1
+                POP_TOP
+
+ 190            JUMP_BACKWARD          104 (to L9)
+
+ 191   L12:     LOAD_GLOBAL             33 (getattr + NULL)
+                LOAD_FAST_LOAD_FAST     90 (thisobject, word)
+                LOAD_CONST               9 (None)
+                CALL                     3
+                COPY                     1
+                STORE_FAST              12 (value)
+                POP_JUMP_IF_NONE        34 (to L13)
+
+ 192            LOAD_FAST                7 (matches)
+                LOAD_ATTR               39 (append + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               41 (_callable_postfix + NULL|self)
+                LOAD_FAST_LOAD_FAST    203 (value, match)
+                CALL                     2
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          153 (to L9)
+
+ 194   L13:     LOAD_FAST                7 (matches)
+                LOAD_ATTR               39 (append + NULL|self)
+                LOAD_FAST               11 (match)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          172 (to L9)
+
+ 177   L14:     END_FOR
+                POP_TOP
+
+ 195            LOAD_FAST                7 (matches)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         7 (to L15)
+                LOAD_FAST                9 (noprefix)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L16)
+
+ 196   L15:     JUMP_FORWARD            13 (to L19)
+
+ 197   L16:     LOAD_FAST                9 (noprefix)
+                LOAD_CONST               7 ('_')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L17)
+
+ 198            LOAD_CONST               8 ('__')
+                STORE_FAST               9 (noprefix)
+                JUMP_FORWARD             2 (to L18)
+
+ 200   L17:     LOAD_CONST               9 (None)
+                STORE_FAST               9 (noprefix)
+
+ 176   L18:     JUMP_BACKWARD          204 (to L8)
+
+ 201   L19:     LOAD_FAST                7 (matches)
+                LOAD_ATTR               43 (sort + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 202            LOAD_FAST                7 (matches)
+                RETURN_VALUE
+
+  --   L20:     PUSH_EXC_INFO
+
+ 158            LOAD_GLOBAL             10 (Exception)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L22)
+                POP_TOP
+
+ 159            BUILD_LIST               0
+                SWAP                     2
+       L21:     POP_EXCEPT
+                RETURN_VALUE
+
+ 158   L22:     RERAISE                  0
+
+  --   L23:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L20 [0]
+  L20 to L21 -> L23 [1] lasti
+  L22 to L23 -> L23 [1] lasti
+
+Disassembly of <code object get_class_members at 0x000002DA5FBA7600, file "rlcompleter.py", line 204>:
+204           RESUME                   0
+
+205           LOAD_GLOBAL              1 (dir + NULL)
+              LOAD_FAST                0 (klass)
+              CALL                     1
+              STORE_FAST               1 (ret)
+
+206           LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST                0 (klass)
+              LOAD_CONST               1 ('__bases__')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L3)
+
+207           LOAD_FAST                0 (klass)
+              LOAD_ATTR                4 (__bases__)
+              GET_ITER
+      L1:     FOR_ITER                17 (to L2)
+              STORE_FAST               2 (base)
+
+208           LOAD_FAST                1 (ret)
+              LOAD_GLOBAL              7 (get_class_members + NULL)
+              LOAD_FAST                2 (base)
+              CALL                     1
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (ret)
+              JUMP_BACKWARD           19 (to L1)
+
+207   L2:     END_FOR
+              POP_TOP
+
+209   L3:     LOAD_FAST                1 (ret)
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000002DA5FBD2630, file "rlcompleter.py", line 220>:
+220           RESUME                   0
+              LOAD_GLOBAL              0 (readline)
+              LOAD_ATTR                2 (set_completer)
+              PUSH_NULL
+              LOAD_CONST               0 (None)
+              CALL                     1
+              RETURN_VALUE

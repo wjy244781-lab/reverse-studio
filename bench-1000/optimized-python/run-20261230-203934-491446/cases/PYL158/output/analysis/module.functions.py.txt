@@ -1,0 +1,28 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 40 行
+def main():
+    global filename_only, verbose
+    import getopt
+    try:
+        opts, args = getopt.getopt(sys.argv[1:None], 'qv')
+    except getopt.error as msg:
+        errprint(msg)
+    for o, a in opts:
+        if o == '-q':
+            filename_only = filename_only + 1
+        if o == '-v':
+            verbose = verbose + 1
+    if not args:
+        errprint('Usage:', sys.argv[0], '[-v] file_or_directory ...')
+    for arg in args:
+        check(arg)
+    return None
+
+# 原文件第 271 行
+def format_witnesses(w):
+    firsts = (str(tup[0]) for tup in w)
+    prefix = 'at tab size'
+    if len(w) > 1:
+        prefix = prefix + 's'
+    return prefix + ' ' + ', '.join(firsts)

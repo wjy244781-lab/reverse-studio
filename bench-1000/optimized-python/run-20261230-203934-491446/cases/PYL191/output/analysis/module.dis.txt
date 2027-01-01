@@ -1,0 +1,1313 @@
+  0           RESUME                   0
+
+  1           SETUP_ANNOTATIONS
+              LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (collections.abc)
+              IMPORT_FROM              3 (abc)
+              STORE_NAME               4 (cabc)
+              POP_TOP
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('contextmanager',))
+              IMPORT_NAME              5 (contextlib)
+              IMPORT_FROM              6 (contextmanager)
+              STORE_NAME               6 (contextmanager)
+              POP_TOP
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               4 (('gettext',))
+              IMPORT_NAME              7 (gettext)
+              IMPORT_FROM              7 (gettext)
+              STORE_NAME               8 (_)
+              POP_TOP
+
+  7           LOAD_CONST               5 (1)
+              LOAD_CONST               6 (('term_len',))
+              IMPORT_NAME              9 (_compat)
+              IMPORT_FROM             10 (term_len)
+              STORE_NAME              10 (term_len)
+              POP_TOP
+
+  8           LOAD_CONST               5 (1)
+              LOAD_CONST               7 (('_split_opt',))
+              IMPORT_NAME             11 (parser)
+              IMPORT_FROM             12 (_split_opt)
+              STORE_NAME              12 (_split_opt)
+              POP_TOP
+
+ 11           LOAD_CONST               2 (None)
+              STORE_NAME              13 (FORCED_WIDTH)
+              LOAD_CONST               8 ('int | None')
+              LOAD_NAME               14 (__annotations__)
+              LOAD_CONST               9 ('FORCED_WIDTH')
+              STORE_SUBSCR
+
+ 14           LOAD_CONST              16 (('rows', 'cabc.Iterable[tuple[str, str]]', 'return', 'tuple[int, ...]'))
+              LOAD_CONST              10 (<code object measure_table at 0x0000026687361E90, file "click/formatting.py", line 14>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              15 (measure_table)
+
+ 24           NOP
+
+ 25           NOP
+
+ 24           NOP
+
+ 25           NOP
+
+ 24           NOP
+
+ 26           NOP
+
+ 24           LOAD_CONST              17 (('rows', 'cabc.Iterable[tuple[str, str]]', 'col_count', 'int', 'return', 'cabc.Iterator[tuple[str, ...]]'))
+              LOAD_CONST              11 (<code object iter_rows at 0x00000266878E61F0, file "click/formatting.py", line 24>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              16 (iter_rows)
+
+ 33           NOP
+
+ 34           NOP
+
+ 35           NOP
+
+ 36           NOP
+
+ 31           LOAD_CONST              18 ((78, '', '', False))
+
+ 32           NOP
+
+ 31           NOP
+
+ 33           NOP
+
+ 31           NOP
+
+ 34           NOP
+
+ 31           NOP
+
+ 35           NOP
+
+ 31           NOP
+
+ 36           NOP
+
+ 31           NOP
+
+ 37           NOP
+
+ 31           LOAD_CONST              19 (('text', 'str', 'width', 'int', 'initial_indent', 'str', 'subsequent_indent', 'str', 'preserve_paragraphs', 'bool', 'return', 'str'))
+              LOAD_CONST              12 (<code object wrap_text at 0x00000266871D6290, file "click/formatting.py", line 31>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              17 (wrap_text)
+
+104           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              13 (<code object HelpFormatter at 0x00000266878A9210, file "click/formatting.py", line 104>)
+              MAKE_FUNCTION
+              LOAD_CONST              14 ('HelpFormatter')
+              CALL                     2
+              STORE_NAME              18 (HelpFormatter)
+
+283           LOAD_CONST              20 (('options', 'cabc.Sequence[str]', 'return', 'tuple[str, bool]'))
+              LOAD_CONST              15 (<code object join_options at 0x00000266878A93B0, file "click/formatting.py", line 283>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              19 (join_options)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object measure_table at 0x0000026687361E90, file "click/formatting.py", line 14>:
+ 14           RESUME                   0
+
+ 15           BUILD_MAP                0
+              STORE_FAST               1 (widths)
+
+ 17           LOAD_FAST                0 (rows)
+              GET_ITER
+      L1:     FOR_ITER                62 (to L4)
+              STORE_FAST               2 (row)
+
+ 18           LOAD_GLOBAL              1 (enumerate + NULL)
+              LOAD_FAST                2 (row)
+              CALL                     1
+              GET_ITER
+      L2:     FOR_ITER                44 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (idx, col)
+
+ 19           LOAD_GLOBAL              3 (max + NULL)
+              LOAD_FAST                1 (widths)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_FAST                3 (idx)
+              LOAD_CONST               1 (0)
+              CALL                     2
+              LOAD_GLOBAL              7 (term_len + NULL)
+              LOAD_FAST                4 (col)
+              CALL                     1
+              CALL                     2
+              LOAD_FAST_LOAD_FAST     19 (widths, idx)
+              STORE_SUBSCR
+              JUMP_BACKWARD           46 (to L2)
+
+ 18   L3:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           64 (to L1)
+
+ 17   L4:     END_FOR
+              POP_TOP
+
+ 21           LOAD_GLOBAL              9 (tuple + NULL)
+              LOAD_CONST               2 (<code object <genexpr> at 0x00000266878A0130, file "click/formatting.py", line 21>)
+              MAKE_FUNCTION
+              LOAD_GLOBAL             11 (sorted + NULL)
+              LOAD_FAST                1 (widths)
+              LOAD_ATTR               13 (items + NULL|self)
+              CALL                     0
+              CALL                     1
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000266878A0130, file "click/formatting.py", line 21>:
+  21           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (x, y)
+               LOAD_FAST                2 (y)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object iter_rows at 0x00000266878E61F0, file "click/formatting.py", line 24>:
+  24           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  27           LOAD_FAST                0 (rows)
+               GET_ITER
+       L2:     FOR_ITER                25 (to L3)
+               STORE_FAST               2 (row)
+
+  28           LOAD_FAST                2 (row)
+               LOAD_CONST               1 (('',))
+               LOAD_FAST                1 (col_count)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                2 (row)
+               CALL                     1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           27 (to L2)
+
+  27   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object wrap_text at 0x00000266871D6290, file "click/formatting.py", line 31>:
+  --            MAKE_CELL               12 (buf)
+                MAKE_CELL               13 (indent)
+                MAKE_CELL               14 (p)
+
+  31            RESUME                   0
+
+  56            LOAD_CONST               1 (1)
+                LOAD_CONST               2 (('TextWrapper',))
+                IMPORT_NAME              0 (_textwrap)
+                IMPORT_FROM              1 (TextWrapper)
+                STORE_FAST               5 (TextWrapper)
+                POP_TOP
+
+  58            LOAD_FAST                0 (text)
+                LOAD_ATTR                5 (expandtabs + NULL|self)
+                CALL                     0
+                STORE_FAST               0 (text)
+
+  59            LOAD_FAST                5 (TextWrapper)
+                PUSH_NULL
+
+  60            LOAD_FAST                1 (width)
+
+  61            LOAD_FAST                2 (initial_indent)
+
+  62            LOAD_FAST                3 (subsequent_indent)
+
+  63            LOAD_CONST               3 (False)
+
+  59            LOAD_CONST               4 (('initial_indent', 'subsequent_indent', 'replace_whitespace'))
+                CALL_KW                  4
+                STORE_FAST               6 (wrapper)
+
+  65            LOAD_FAST                4 (preserve_paragraphs)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        17 (to L1)
+
+  66            LOAD_FAST                6 (wrapper)
+                LOAD_ATTR                7 (fill + NULL|self)
+                LOAD_FAST                0 (text)
+                CALL                     1
+                RETURN_VALUE
+
+  68    L1:     BUILD_LIST               0
+                STORE_DEREF             14 (p)
+
+  69            BUILD_LIST               0
+                STORE_DEREF             12 (buf)
+
+  70            LOAD_CONST               5 (None)
+                STORE_DEREF             13 (indent)
+
+  72            LOAD_CONST               9 (('return', 'None'))
+                LOAD_FAST               12 (buf)
+                LOAD_FAST               13 (indent)
+                LOAD_FAST               14 (p)
+                BUILD_TUPLE              3
+                LOAD_CONST               6 (<code object _flush_par at 0x0000026687381420, file "click/formatting.py", line 72>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                SET_FUNCTION_ATTRIBUTE   4 (annotations)
+                STORE_FAST               7 (_flush_par)
+
+  81            LOAD_FAST                0 (text)
+                LOAD_ATTR                9 (splitlines + NULL|self)
+                CALL                     0
+                GET_ITER
+        L2:     FOR_ITER                82 (to L5)
+                STORE_FAST               8 (line)
+
+  82            LOAD_FAST                8 (line)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L3)
+
+  83            LOAD_FAST                7 (_flush_par)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+
+  84            LOAD_CONST               5 (None)
+                STORE_DEREF             13 (indent)
+                JUMP_BACKWARD           21 (to L2)
+
+  86    L3:     LOAD_DEREF              13 (indent)
+                POP_JUMP_IF_NOT_NONE    41 (to L4)
+
+  87            LOAD_GLOBAL             11 (term_len + NULL)
+                LOAD_FAST                8 (line)
+                CALL                     1
+                STORE_FAST               9 (orig_len)
+
+  88            LOAD_FAST                8 (line)
+                LOAD_ATTR               13 (lstrip + NULL|self)
+                CALL                     0
+                STORE_FAST               8 (line)
+
+  89            LOAD_FAST                9 (orig_len)
+                LOAD_GLOBAL             11 (term_len + NULL)
+                LOAD_FAST                8 (line)
+                CALL                     1
+                BINARY_OP               10 (-)
+                STORE_DEREF             13 (indent)
+
+  90    L4:     LOAD_DEREF              12 (buf)
+                LOAD_ATTR               15 (append + NULL|self)
+                LOAD_FAST                8 (line)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           84 (to L2)
+
+  81    L5:     END_FOR
+                POP_TOP
+
+  91            LOAD_FAST                7 (_flush_par)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+
+  93            BUILD_LIST               0
+                STORE_FAST              10 (rv)
+
+  94            LOAD_DEREF              14 (p)
+                GET_ITER
+        L6:     FOR_ITER               107 (to L10)
+                UNPACK_SEQUENCE          3
+                STORE_DEREF             13 (indent)
+                STORE_FAST_STORE_FAST  176 (raw, text)
+
+  95            LOAD_FAST                6 (wrapper)
+                LOAD_ATTR               17 (extra_indent + NULL|self)
+                LOAD_CONST               7 (' ')
+                LOAD_DEREF              13 (indent)
+                BINARY_OP                5 (*)
+                CALL                     1
+                BEFORE_WITH
+        L7:     POP_TOP
+
+  96            LOAD_FAST               11 (raw)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       33 (to L8)
+
+  97            LOAD_FAST               10 (rv)
+                LOAD_ATTR               15 (append + NULL|self)
+                LOAD_FAST                6 (wrapper)
+                LOAD_ATTR               19 (indent_only + NULL|self)
+                LOAD_FAST                0 (text)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            32 (to L9)
+
+  99    L8:     LOAD_FAST               10 (rv)
+                LOAD_ATTR               15 (append + NULL|self)
+                LOAD_FAST                6 (wrapper)
+                LOAD_ATTR                7 (fill + NULL|self)
+                LOAD_FAST                0 (text)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+  95    L9:     LOAD_CONST               5 (None)
+                LOAD_CONST               5 (None)
+                LOAD_CONST               5 (None)
+                CALL                     2
+                POP_TOP
+                JUMP_BACKWARD          109 (to L6)
+
+  94   L10:     END_FOR
+                POP_TOP
+
+ 101            LOAD_CONST               8 ('\n\n')
+                LOAD_ATTR               21 (join + NULL|self)
+                LOAD_FAST               10 (rv)
+                CALL                     1
+                RETURN_VALUE
+
+  95   L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L12)
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD          143 (to L6)
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L7 to L9 -> L11 [2] lasti
+  L11 to L13 -> L14 [4] lasti
+
+Disassembly of <code object _flush_par at 0x0000026687381420, file "click/formatting.py", line 72>:
+  --           COPY_FREE_VARS           3
+
+  72           RESUME                   0
+
+  73           LOAD_DEREF               0 (buf)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L1)
+
+  74           RETURN_CONST             0 (None)
+
+  75   L1:     LOAD_DEREF               0 (buf)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               LOAD_ATTR                1 (strip + NULL|self)
+               CALL                     0
+               LOAD_CONST               2 ('\x08')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       48 (to L3)
+
+  76           LOAD_DEREF               2 (p)
+               LOAD_ATTR                3 (append + NULL|self)
+               LOAD_DEREF               1 (indent)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L2)
+               POP_TOP
+               LOAD_CONST               1 (0)
+       L2:     LOAD_CONST               3 (True)
+               LOAD_CONST               4 ('\n')
+               LOAD_ATTR                5 (join + NULL|self)
+               LOAD_DEREF               0 (buf)
+               LOAD_CONST               5 (1)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               CALL                     1
+               BUILD_TUPLE              3
+               CALL                     1
+               POP_TOP
+               JUMP_FORWARD            44 (to L5)
+
+  78   L3:     LOAD_DEREF               2 (p)
+               LOAD_ATTR                3 (append + NULL|self)
+               LOAD_DEREF               1 (indent)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L4)
+               POP_TOP
+               LOAD_CONST               1 (0)
+       L4:     LOAD_CONST               6 (False)
+               LOAD_CONST               7 (' ')
+               LOAD_ATTR                5 (join + NULL|self)
+               LOAD_DEREF               0 (buf)
+               CALL                     1
+               BUILD_TUPLE              3
+               CALL                     1
+               POP_TOP
+
+  79   L5:     LOAD_DEREF               0 (buf)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               BUILD_SLICE              2
+               DELETE_SUBSCR
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object HelpFormatter at 0x00000266878A9210, file "click/formatting.py", line 104>:
+104           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('HelpFormatter')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (104)
+              STORE_NAME               3 (__firstlineno__)
+
+105           LOAD_CONST               2 ("This class helps with formatting text-based help pages.  It's\nusually just needed for very special internal cases, but it's also\nexposed so that developers can write their own fancy outputs.\n\nAt present, it always writes into memory.\n\n:param indent_increment: the additional increment for each level.\n:param width: the width for the text.  This defaults to the terminal\n              width clamped to a maximum of 78.\n")
+              STORE_NAME               4 (__doc__)
+
+118           NOP
+
+119           NOP
+
+120           NOP
+
+116           LOAD_CONST              17 ((2, None, None))
+
+118           NOP
+
+116           NOP
+
+119           NOP
+
+116           NOP
+
+120           NOP
+
+116           NOP
+
+121           NOP
+
+116           LOAD_CONST              18 (('indent_increment', 'int', 'width', 'int | None', 'max_width', 'int | None', 'return', 'None'))
+              LOAD_CONST               4 (<code object __init__ at 0x00000266872F6F10, file "click/formatting.py", line 116>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+135           LOAD_CONST              19 (('string', 'str', 'return', 'None'))
+              LOAD_CONST               5 (<code object write at 0x000002668743D460, file "click/formatting.py", line 135>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               6 (write)
+
+139           LOAD_CONST              20 (('return', 'None'))
+              LOAD_CONST               6 (<code object indent at 0x000002668743D680, file "click/formatting.py", line 139>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               7 (indent)
+
+143           LOAD_CONST              20 (('return', 'None'))
+              LOAD_CONST               7 (<code object dedent at 0x000002668743F880, file "click/formatting.py", line 143>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               8 (dedent)
+
+147           LOAD_CONST              21 (('', None))
+              LOAD_CONST              22 (('prog', 'str', 'args', 'str', 'prefix', 'str | None', 'return', 'None'))
+              LOAD_CONST               8 (<code object write_usage at 0x00000266875805E0, file "click/formatting.py", line 147>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (write_usage)
+
+185           LOAD_CONST              23 (('heading', 'str', 'return', 'None'))
+              LOAD_CONST               9 (<code object write_heading at 0x00000266878E6550, file "click/formatting.py", line 185>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              10 (write_heading)
+
+189           LOAD_CONST              20 (('return', 'None'))
+              LOAD_CONST              10 (<code object write_paragraph at 0x00000266878E6670, file "click/formatting.py", line 189>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              11 (write_paragraph)
+
+194           LOAD_CONST              24 (('text', 'str', 'return', 'None'))
+              LOAD_CONST              11 (<code object write_text at 0x00000266873D7470, file "click/formatting.py", line 194>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              12 (write_text)
+
+213           NOP
+
+214           NOP
+
+210           LOAD_CONST              25 ((30, 2))
+
+212           NOP
+
+210           NOP
+
+213           NOP
+
+210           NOP
+
+214           NOP
+
+210           NOP
+
+215           NOP
+
+210           LOAD_CONST              26 (('rows', 'cabc.Sequence[tuple[str, str]]', 'col_max', 'int', 'col_spacing', 'int', 'return', 'None'))
+              LOAD_CONST              12 (<code object write_dl at 0x0000026687192FB0, file "click/formatting.py", line 210>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (write_dl)
+
+254           LOAD_NAME               14 (contextmanager)
+
+255           LOAD_CONST              27 (('name', 'str', 'return', 'cabc.Iterator[None]'))
+              LOAD_CONST              13 (<code object section at 0x0000026687416290, file "click/formatting.py", line 254>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+
+254           CALL                     0
+
+255           STORE_NAME              15 (section)
+
+269           LOAD_NAME               14 (contextmanager)
+
+270           LOAD_CONST              28 (('return', 'cabc.Iterator[None]'))
+              LOAD_CONST              14 (<code object indentation at 0x00000266878CDA70, file "click/formatting.py", line 269>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+
+269           CALL                     0
+
+270           STORE_NAME              16 (indentation)
+
+278           LOAD_CONST              29 (('return', 'str'))
+              LOAD_CONST              15 (<code object getvalue at 0x00000266878A2030, file "click/formatting.py", line 278>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              17 (getvalue)
+              LOAD_CONST              16 (('buffer', 'current_indent', 'indent_increment', 'width'))
+              STORE_NAME              18 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x00000266872F6F10, file "click/formatting.py", line 116>:
+116           RESUME                   0
+
+122           LOAD_CONST               1 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              0 (shutil)
+              STORE_FAST               4 (shutil)
+
+124           LOAD_FAST_LOAD_FAST     16 (indent_increment, self)
+              STORE_ATTR               1 (indent_increment)
+
+125           LOAD_FAST                3 (max_width)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+
+126           LOAD_CONST               2 (80)
+              STORE_FAST               3 (max_width)
+
+127   L1:     LOAD_FAST                2 (width)
+              POP_JUMP_IF_NOT_NONE    58 (to L2)
+
+128           LOAD_GLOBAL              4 (FORCED_WIDTH)
+              STORE_FAST               2 (width)
+
+129           LOAD_FAST                2 (width)
+              POP_JUMP_IF_NOT_NONE    49 (to L2)
+
+130           LOAD_GLOBAL              7 (max + NULL)
+              LOAD_GLOBAL              9 (min + NULL)
+              LOAD_FAST                4 (shutil)
+              LOAD_ATTR               11 (get_terminal_size + NULL|self)
+              CALL                     0
+              LOAD_ATTR               12 (columns)
+              LOAD_FAST                3 (max_width)
+              CALL                     2
+              LOAD_CONST               3 (2)
+              BINARY_OP               10 (-)
+              LOAD_CONST               4 (50)
+              CALL                     2
+              STORE_FAST               2 (width)
+
+131   L2:     LOAD_FAST_LOAD_FAST     32 (width, self)
+              STORE_ATTR               7 (width)
+
+132           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (current_indent)
+
+133           BUILD_LIST               0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               9 (buffer)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object write at 0x000002668743D460, file "click/formatting.py", line 135>:
+135           RESUME                   0
+
+137           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (buffer)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                1 (string)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object indent at 0x000002668743D680, file "click/formatting.py", line 139>:
+139           RESUME                   0
+
+141           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (current_indent)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (indent_increment)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               0 (current_indent)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object dedent at 0x000002668743F880, file "click/formatting.py", line 143>:
+143           RESUME                   0
+
+145           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (current_indent)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (indent_increment)
+              BINARY_OP               23 (-=)
+              SWAP                     2
+              STORE_ATTR               0 (current_indent)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object write_usage at 0x00000266875805E0, file "click/formatting.py", line 147>:
+147           RESUME                   0
+
+155           LOAD_FAST                3 (prefix)
+              POP_JUMP_IF_NOT_NONE    14 (to L1)
+
+156           LOAD_GLOBAL              1 (_ + NULL)
+              LOAD_CONST               2 ('Usage:')
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' ')
+              BUILD_STRING             2
+              STORE_FAST               3 (prefix)
+
+158   L1:     LOAD_FAST                3 (prefix)
+              LOAD_CONST               4 ('>')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (current_indent)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              FORMAT_WITH_SPEC
+              LOAD_FAST                1 (prog)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' ')
+              BUILD_STRING             3
+              STORE_FAST               4 (usage_prefix)
+
+159           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (width)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (current_indent)
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (text_width)
+
+161           LOAD_FAST                5 (text_width)
+              LOAD_GLOBAL              7 (term_len + NULL)
+              LOAD_FAST                4 (usage_prefix)
+              CALL                     1
+              LOAD_CONST               5 (20)
+              BINARY_OP                0 (+)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       42 (to L2)
+
+163           LOAD_CONST               3 (' ')
+              LOAD_GLOBAL              7 (term_len + NULL)
+              LOAD_FAST                4 (usage_prefix)
+              CALL                     1
+              BINARY_OP                5 (*)
+              STORE_FAST               6 (indent)
+
+164           LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (write + NULL|self)
+
+165           LOAD_GLOBAL             11 (wrap_text + NULL)
+
+166           LOAD_FAST                2 (args)
+
+167           LOAD_FAST                5 (text_width)
+
+168           LOAD_FAST                4 (usage_prefix)
+
+169           LOAD_FAST                6 (indent)
+
+165           LOAD_CONST               6 (('initial_indent', 'subsequent_indent'))
+              CALL_KW                  4
+
+164           CALL                     1
+              POP_TOP
+              JUMP_FORWARD            96 (to L3)
+
+174   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (write + NULL|self)
+              LOAD_FAST                4 (usage_prefix)
+              CALL                     1
+              POP_TOP
+
+175           LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (write + NULL|self)
+              LOAD_CONST               7 ('\n')
+              CALL                     1
+              POP_TOP
+
+176           LOAD_CONST               3 (' ')
+              LOAD_GLOBAL             13 (max + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (current_indent)
+              LOAD_GLOBAL              7 (term_len + NULL)
+              LOAD_FAST                3 (prefix)
+              CALL                     1
+              CALL                     2
+              LOAD_CONST               8 (4)
+              BINARY_OP                0 (+)
+              BINARY_OP                5 (*)
+              STORE_FAST               6 (indent)
+
+177           LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (write + NULL|self)
+
+178           LOAD_GLOBAL             11 (wrap_text + NULL)
+
+179           LOAD_FAST_LOAD_FAST     37 (args, text_width)
+              LOAD_FAST_LOAD_FAST    102 (indent, indent)
+
+178           LOAD_CONST               6 (('initial_indent', 'subsequent_indent'))
+              CALL_KW                  4
+
+177           CALL                     1
+              POP_TOP
+
+183   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (write + NULL|self)
+              LOAD_CONST               7 ('\n')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object write_heading at 0x00000266878E6550, file "click/formatting.py", line 185>:
+185           RESUME                   0
+
+187           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (write + NULL|self)
+              LOAD_CONST               1 ('')
+              LOAD_CONST               2 ('>')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (current_indent)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              FORMAT_WITH_SPEC
+              LOAD_FAST                1 (heading)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (':\n')
+              BUILD_STRING             3
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object write_paragraph at 0x00000266878E6670, file "click/formatting.py", line 189>:
+189           RESUME                   0
+
+191           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (buffer)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+192           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_CONST               1 ('\n')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+191   L1:     RETURN_CONST             2 (None)
+
+Disassembly of <code object write_text at 0x00000266873D7470, file "click/formatting.py", line 194>:
+194           RESUME                   0
+
+198           LOAD_CONST               1 (' ')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (current_indent)
+              BINARY_OP                5 (*)
+              STORE_FAST               2 (indent)
+
+199           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (write + NULL|self)
+
+200           LOAD_GLOBAL              5 (wrap_text + NULL)
+
+201           LOAD_FAST                1 (text)
+
+202           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (width)
+
+203           LOAD_FAST                2 (indent)
+
+204           LOAD_FAST                2 (indent)
+
+205           LOAD_CONST               2 (True)
+
+200           LOAD_CONST               3 (('initial_indent', 'subsequent_indent', 'preserve_paragraphs'))
+              CALL_KW                  5
+
+199           CALL                     1
+              POP_TOP
+
+208           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_CONST               4 ('\n')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object write_dl at 0x0000026687192FB0, file "click/formatting.py", line 210>:
+210           RESUME                   0
+
+224           LOAD_GLOBAL              1 (list + NULL)
+              LOAD_FAST                1 (rows)
+              CALL                     1
+              STORE_FAST               1 (rows)
+
+225           LOAD_GLOBAL              3 (measure_table + NULL)
+              LOAD_FAST                1 (rows)
+              CALL                     1
+              STORE_FAST               4 (widths)
+
+226           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                4 (widths)
+              CALL                     1
+              LOAD_CONST               1 (2)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+227           LOAD_GLOBAL              7 (TypeError + NULL)
+              LOAD_CONST               2 ('Expected two columns for definition list')
+              CALL                     1
+              RAISE_VARARGS            1
+
+229   L1:     LOAD_GLOBAL              9 (min + NULL)
+              LOAD_FAST                4 (widths)
+              LOAD_CONST               3 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                2 (col_max)
+              CALL                     2
+              LOAD_FAST                3 (col_spacing)
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (first_col)
+
+231           LOAD_GLOBAL             11 (iter_rows + NULL)
+              LOAD_FAST                1 (rows)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                4 (widths)
+              CALL                     1
+              CALL                     2
+              GET_ITER
+      L2:     EXTENDED_ARG             1
+              FOR_ITER               320 (to L9)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  103 (first, second)
+
+232           LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (write + NULL|self)
+              LOAD_CONST               4 ('')
+              LOAD_CONST               5 ('>')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (current_indent)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              FORMAT_WITH_SPEC
+              LOAD_FAST                6 (first)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+233           LOAD_FAST                7 (second)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L3)
+
+234           LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (write + NULL|self)
+              LOAD_CONST               6 ('\n')
+              CALL                     1
+              POP_TOP
+
+235           JUMP_BACKWARD           67 (to L2)
+
+236   L3:     LOAD_GLOBAL             17 (term_len + NULL)
+              LOAD_FAST                6 (first)
+              CALL                     1
+              LOAD_FAST_LOAD_FAST     83 (first_col, col_spacing)
+              BINARY_OP               10 (-)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       33 (to L4)
+
+237           LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (write + NULL|self)
+              LOAD_CONST               7 (' ')
+              LOAD_FAST                5 (first_col)
+              LOAD_GLOBAL             17 (term_len + NULL)
+              LOAD_FAST                6 (first)
+              CALL                     1
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              CALL                     1
+              POP_TOP
+              JUMP_FORWARD            49 (to L5)
+
+239   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (write + NULL|self)
+              LOAD_CONST               6 ('\n')
+              CALL                     1
+              POP_TOP
+
+240           LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (write + NULL|self)
+              LOAD_CONST               7 (' ')
+              LOAD_FAST_LOAD_FAST     80 (first_col, self)
+              LOAD_ATTR               14 (current_indent)
+              BINARY_OP                0 (+)
+              BINARY_OP                5 (*)
+              CALL                     1
+              POP_TOP
+
+242   L5:     LOAD_GLOBAL             19 (max + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (width)
+              LOAD_FAST                5 (first_col)
+              BINARY_OP               10 (-)
+              LOAD_CONST               1 (2)
+              BINARY_OP               10 (-)
+              LOAD_CONST               8 (10)
+              CALL                     2
+              STORE_FAST               8 (text_width)
+
+243           LOAD_GLOBAL             23 (wrap_text + NULL)
+              LOAD_FAST_LOAD_FAST    120 (second, text_width)
+              LOAD_CONST               9 (True)
+              LOAD_CONST              10 (('preserve_paragraphs',))
+              CALL_KW                  3
+              STORE_FAST               9 (wrapped_text)
+
+244           LOAD_FAST                9 (wrapped_text)
+              LOAD_ATTR               25 (splitlines + NULL|self)
+              CALL                     0
+              STORE_FAST              10 (lines)
+
+246           LOAD_FAST               10 (lines)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       76 (to L8)
+
+247           LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (write + NULL|self)
+              LOAD_FAST               10 (lines)
+              LOAD_CONST               3 (0)
+              BINARY_SUBSCR
+              FORMAT_SIMPLE
+              LOAD_CONST               6 ('\n')
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+249           LOAD_FAST               10 (lines)
+              LOAD_CONST              11 (1)
+              LOAD_CONST              12 (None)
+              BINARY_SLICE
+              GET_ITER
+      L6:     FOR_ITER                41 (to L7)
+              STORE_FAST              11 (line)
+
+250           LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (write + NULL|self)
+              LOAD_CONST               4 ('')
+              LOAD_CONST               5 ('>')
+              LOAD_FAST_LOAD_FAST     80 (first_col, self)
+              LOAD_ATTR               14 (current_indent)
+              BINARY_OP                0 (+)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              FORMAT_WITH_SPEC
+              LOAD_FAST               11 (line)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 ('\n')
+              BUILD_STRING             3
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           43 (to L6)
+
+249   L7:     END_FOR
+              POP_TOP
+              EXTENDED_ARG             1
+              JUMP_BACKWARD          303 (to L2)
+
+252   L8:     LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (write + NULL|self)
+              LOAD_CONST               6 ('\n')
+              CALL                     1
+              POP_TOP
+              EXTENDED_ARG             1
+              JUMP_BACKWARD          323 (to L2)
+
+231   L9:     END_FOR
+              POP_TOP
+              RETURN_CONST            12 (None)
+
+Disassembly of <code object section at 0x0000026687416290, file "click/formatting.py", line 254>:
+ 254           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 261           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (write_paragraph + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 262           LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (write_heading + NULL|self)
+               LOAD_FAST                1 (name)
+               CALL                     1
+               POP_TOP
+
+ 263           LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (indent + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 264   L2:     NOP
+
+ 265   L3:     LOAD_CONST               1 (None)
+               YIELD_VALUE              0
+               RESUME                   1
+               POP_TOP
+
+ 267   L4:     LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (dedent + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+ 267           LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (dedent + NULL|self)
+               CALL                     0
+               POP_TOP
+               RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+       L7:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0] lasti
+  L3 to L4 -> L5 [0]
+  L4 to L5 -> L7 [0] lasti
+  L5 to L6 -> L6 [1] lasti
+  L6 to L7 -> L7 [0] lasti
+
+Disassembly of <code object indentation at 0x00000266878CDA70, file "click/formatting.py", line 269>:
+ 269           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 272           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (indent + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 273   L2:     NOP
+
+ 274   L3:     LOAD_CONST               1 (None)
+               YIELD_VALUE              0
+               RESUME                   1
+               POP_TOP
+
+ 276   L4:     LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (dedent + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+ 276           LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (dedent + NULL|self)
+               CALL                     0
+               POP_TOP
+               RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+       L7:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0] lasti
+  L3 to L4 -> L5 [0]
+  L4 to L5 -> L7 [0] lasti
+  L5 to L6 -> L6 [1] lasti
+  L6 to L7 -> L7 [0] lasti
+
+Disassembly of <code object getvalue at 0x00000266878A2030, file "click/formatting.py", line 278>:
+278           RESUME                   0
+
+280           LOAD_CONST               1 ('')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (buffer)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object join_options at 0x00000266878A93B0, file "click/formatting.py", line 283>:
+283           RESUME                   0
+
+289           BUILD_LIST               0
+              STORE_FAST               1 (rv)
+
+290           LOAD_CONST               1 (False)
+              STORE_FAST               2 (any_prefix_is_slash)
+
+292           LOAD_FAST                0 (options)
+              GET_ITER
+      L1:     FOR_ITER                53 (to L3)
+              STORE_FAST               3 (opt)
+
+293           LOAD_GLOBAL              1 (_split_opt + NULL)
+              LOAD_FAST                3 (opt)
+              CALL                     1
+              LOAD_CONST               2 (0)
+              BINARY_SUBSCR
+              STORE_FAST               4 (prefix)
+
+295           LOAD_FAST                4 (prefix)
+              LOAD_CONST               3 ('/')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L2)
+
+296           LOAD_CONST               4 (True)
+              STORE_FAST               2 (any_prefix_is_slash)
+
+298   L2:     LOAD_FAST                1 (rv)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                4 (prefix)
+              CALL                     1
+              LOAD_FAST                3 (opt)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           55 (to L1)
+
+292   L3:     END_FOR
+              POP_TOP
+
+300           LOAD_FAST                1 (rv)
+              LOAD_ATTR                7 (sort + NULL|self)
+              LOAD_CONST               5 (<code object <lambda> at 0x000002668746C650, file "click/formatting.py", line 300>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 (('key',))
+              CALL_KW                  1
+              POP_TOP
+
+301           LOAD_CONST               7 (', ')
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_CONST               8 (<code object <genexpr> at 0x00000266878A1D30, file "click/formatting.py", line 301>)
+              MAKE_FUNCTION
+              LOAD_FAST                1 (rv)
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              LOAD_FAST                2 (any_prefix_is_slash)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000002668746C650, file "click/formatting.py", line 300>:
+300           RESUME                   0
+              LOAD_FAST                0 (x)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000266878A1D30, file "click/formatting.py", line 301>:
+ 301           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               STORE_FAST_LOAD_FAST    17 (x, x)
+               LOAD_CONST               0 (1)
+               BINARY_SUBSCR
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti

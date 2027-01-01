@@ -1,0 +1,957 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nnumerictypes: Define the numeric type objects\n\nThis module is designed so "from numerictypes import \\*" is safe.\nExported symbols include:\n\n  Dictionary with all registered number types (including aliases):\n    sctypeDict\n\n  Type objects (not all will be available, depends on platform):\n      see variable sctypes for which ones you have\n\n    Bit-width names\n\n    int8 int16 int32 int64\n    uint8 uint16 uint32 uint64\n    float16 float32 float64 float96 float128\n    complex64 complex128 complex192 complex256\n    datetime64 timedelta64\n\n    c-based names\n\n    bool\n\n    object_\n\n    void, str_\n\n    byte, ubyte,\n    short, ushort\n    intc, uintc,\n    intp, uintp,\n    int_, uint,\n    longlong, ulonglong,\n\n    single, csingle,\n    double, cdouble,\n    longdouble, clongdouble,\n\n   As part of the type-hierarchy:    xx -- is bit-width\n\n   generic\n     +-> bool                                   (kind=b)\n     +-> number\n     |   +-> integer\n     |   |   +-> signedinteger     (intxx)      (kind=i)\n     |   |   |     byte\n     |   |   |     short\n     |   |   |     intc\n     |   |   |     intp\n     |   |   |     int_\n     |   |   |     longlong\n     |   |   \\-> unsignedinteger  (uintxx)     (kind=u)\n     |   |         ubyte\n     |   |         ushort\n     |   |         uintc\n     |   |         uintp\n     |   |         uint\n     |   |         ulonglong\n     |   +-> inexact\n     |       +-> floating          (floatxx)    (kind=f)\n     |       |     half\n     |       |     single\n     |       |     double\n     |       |     longdouble\n     |       \\-> complexfloating  (complexxx)  (kind=c)\n     |             csingle\n     |             cdouble\n     |             clongdouble\n     +-> flexible\n     |   +-> character\n     |   |     bytes_                           (kind=S)\n     |   |     str_                             (kind=U)\n     |   |\n     |   \\-> void                              (kind=V)\n     \\-> object_ (not used much)               (kind=O)\n\n')
+              STORE_NAME               0 (__doc__)
+
+ 79           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (numbers)
+              STORE_NAME               1 (numbers)
+
+ 80           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (warnings)
+              STORE_NAME               2 (warnings)
+
+ 82           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('set_module',))
+              IMPORT_NAME              3 (numpy._utils)
+              IMPORT_FROM              4 (set_module)
+              STORE_NAME               4 (set_module)
+              POP_TOP
+
+ 84           LOAD_CONST               4 (1)
+              LOAD_CONST               5 (('multiarray',))
+              IMPORT_NAME              5
+              IMPORT_FROM              6 (multiarray)
+              STORE_NAME               7 (ma)
+              POP_TOP
+
+ 85           LOAD_CONST               4 (1)
+              LOAD_CONST               6 (('busday_count', 'busday_offset', 'busdaycalendar', 'datetime_as_string', 'datetime_data', 'dtype', 'is_busday', 'ndarray'))
+              IMPORT_NAME              6 (multiarray)
+              IMPORT_FROM              8 (busday_count)
+              STORE_NAME               8 (busday_count)
+              IMPORT_FROM              9 (busday_offset)
+              STORE_NAME               9 (busday_offset)
+              IMPORT_FROM             10 (busdaycalendar)
+              STORE_NAME              10 (busdaycalendar)
+              IMPORT_FROM             11 (datetime_as_string)
+              STORE_NAME              11 (datetime_as_string)
+              IMPORT_FROM             12 (datetime_data)
+              STORE_NAME              12 (datetime_data)
+              IMPORT_FROM             13 (dtype)
+              STORE_NAME              13 (dtype)
+              IMPORT_FROM             14 (is_busday)
+              STORE_NAME              14 (is_busday)
+              IMPORT_FROM             15 (ndarray)
+              STORE_NAME              15 (ndarray)
+              POP_TOP
+
+ 97           BUILD_LIST               0
+              LOAD_CONST               7 (('ScalarType', 'typecodes', 'issubdtype', 'datetime_data', 'datetime_as_string', 'busday_offset', 'busday_count', 'is_busday', 'busdaycalendar', 'isdtype'))
+              LIST_EXTEND              1
+              STORE_NAME              16 (__all__)
+
+107           LOAD_CONST               1 (0)
+              LOAD_CONST               8 (('bool', 'bytes', 'complex', 'float', 'int', 'object', 'str'))
+              IMPORT_NAME             17 (builtins)
+              IMPORT_FROM             18 (bool)
+              STORE_NAME              18 (bool)
+              IMPORT_FROM             19 (bytes)
+              STORE_NAME              19 (bytes)
+              IMPORT_FROM             20 (complex)
+              STORE_NAME              20 (complex)
+              IMPORT_FROM             21 (float)
+              STORE_NAME              21 (float)
+              IMPORT_FROM             22 (int)
+              STORE_NAME              22 (int)
+              IMPORT_FROM             23 (object)
+              STORE_NAME              23 (object)
+              IMPORT_FROM             24 (str)
+              STORE_NAME              24 (str)
+              POP_TOP
+
+109           LOAD_CONST               4 (1)
+              LOAD_CONST               9 (('_kind_name',))
+              IMPORT_NAME             25 (_dtype)
+              IMPORT_FROM             26 (_kind_name)
+              STORE_NAME              26 (_kind_name)
+              POP_TOP
+
+110           LOAD_CONST               4 (1)
+              LOAD_CONST              10 (('LOWER_TABLE', 'UPPER_TABLE', 'english_capitalize', 'english_lower', 'english_upper'))
+              IMPORT_NAME             27 (_string_helpers)
+              IMPORT_FROM             28 (LOWER_TABLE)
+              STORE_NAME              28 (LOWER_TABLE)
+              IMPORT_FROM             29 (UPPER_TABLE)
+              STORE_NAME              29 (UPPER_TABLE)
+              IMPORT_FROM             30 (english_capitalize)
+              STORE_NAME              30 (english_capitalize)
+              IMPORT_FROM             31 (english_lower)
+              STORE_NAME              31 (english_lower)
+              IMPORT_FROM             32 (english_upper)
+              STORE_NAME              32 (english_upper)
+              POP_TOP
+
+117           LOAD_CONST               4 (1)
+              LOAD_CONST              11 (('allTypes', 'sctypeDict', 'sctypes'))
+              IMPORT_NAME             33 (_type_aliases)
+              IMPORT_FROM             34 (allTypes)
+              STORE_NAME              34 (allTypes)
+              IMPORT_FROM             35 (sctypeDict)
+              STORE_NAME              35 (sctypeDict)
+              IMPORT_FROM             36 (sctypes)
+              STORE_NAME              36 (sctypes)
+              POP_TOP
+
+120           LOAD_NAME               34 (allTypes)
+              LOAD_CONST              12 ('generic')
+              BINARY_SUBSCR
+              STORE_NAME              37 (generic)
+
+122           BUILD_LIST               0
+              LOAD_CONST              13 (('bool', 'int8', 'uint8', 'int16', 'uint16', 'int32', 'uint32', 'int64', 'uint64', 'float16', 'float32', 'float64', 'float96', 'float128', 'complex64', 'complex128', 'complex192', 'complex256', 'object'))
+              LIST_EXTEND              1
+              STORE_NAME              38 (genericTypeRank)
+
+128           LOAD_NAME                4 (set_module)
+              PUSH_NULL
+              LOAD_CONST              14 ('numpy')
+              CALL                     1
+
+129           LOAD_CONST              15 (<code object maximum_sctype at 0x000001AEA875ED30, file "numpy/_core/numerictypes.py", line 128>)
+              MAKE_FUNCTION
+
+128           CALL                     0
+
+129           STORE_NAME              39 (maximum_sctype)
+
+191           LOAD_NAME                4 (set_module)
+              PUSH_NULL
+              LOAD_CONST              14 ('numpy')
+              CALL                     1
+
+192           LOAD_CONST              16 (<code object issctype at 0x000001AEA88C09D0, file "numpy/_core/numerictypes.py", line 191>)
+              MAKE_FUNCTION
+
+191           CALL                     0
+
+192           STORE_NAME              40 (issctype)
+
+239           LOAD_CONST              39 ((None,))
+              LOAD_CONST              17 (<code object obj2sctype at 0x000001AEA8858B10, file "numpy/_core/numerictypes.py", line 239>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              41 (obj2sctype)
+
+293           LOAD_NAME                4 (set_module)
+              PUSH_NULL
+              LOAD_CONST              14 ('numpy')
+              CALL                     1
+
+294           LOAD_CONST              18 (<code object issubclass_ at 0x000001AEA88707A0, file "numpy/_core/numerictypes.py", line 293>)
+              MAKE_FUNCTION
+
+293           CALL                     0
+
+294           STORE_NAME              42 (issubclass_)
+
+335           LOAD_NAME                4 (set_module)
+              PUSH_NULL
+              LOAD_CONST              14 ('numpy')
+              CALL                     1
+
+336           LOAD_CONST              19 (<code object issubsctype at 0x000001AEA8872010, file "numpy/_core/numerictypes.py", line 335>)
+              MAKE_FUNCTION
+
+335           CALL                     0
+
+336           STORE_NAME              43 (issubsctype)
+
+368           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              20 (<code object _PreprocessDTypeError at 0x000001AEA88DE170, file "numpy/_core/numerictypes.py", line 368>)
+              MAKE_FUNCTION
+              LOAD_CONST              21 ('_PreprocessDTypeError')
+              LOAD_NAME               44 (Exception)
+              CALL                     3
+              STORE_NAME              45 (_PreprocessDTypeError)
+
+372           LOAD_CONST              22 (<code object _preprocess_dtype at 0x000001AEA87CEF10, file "numpy/_core/numerictypes.py", line 372>)
+              MAKE_FUNCTION
+              STORE_NAME              46 (_preprocess_dtype)
+
+385           LOAD_NAME                4 (set_module)
+              PUSH_NULL
+              LOAD_CONST              14 ('numpy')
+              CALL                     1
+
+386           LOAD_CONST              23 (<code object isdtype at 0x000001AEA86E4280, file "numpy/_core/numerictypes.py", line 385>)
+              MAKE_FUNCTION
+
+385           CALL                     0
+
+386           STORE_NAME              47 (isdtype)
+
+475           LOAD_NAME                4 (set_module)
+              PUSH_NULL
+              LOAD_CONST              14 ('numpy')
+              CALL                     1
+
+476           LOAD_CONST              24 (<code object issubdtype at 0x000001AEA882D7A0, file "numpy/_core/numerictypes.py", line 475>)
+              MAKE_FUNCTION
+
+475           CALL                     0
+
+476           STORE_NAME              48 (issubdtype)
+
+541           LOAD_NAME                4 (set_module)
+              PUSH_NULL
+              LOAD_CONST              14 ('numpy')
+              CALL                     1
+
+542           LOAD_CONST              25 (<code object sctype2char at 0x000001AEA88FCA40, file "numpy/_core/numerictypes.py", line 541>)
+              MAKE_FUNCTION
+
+541           CALL                     0
+
+542           STORE_NAME              49 (sctype2char)
+
+594           LOAD_CONST              26 (<code object _scalar_type_key at 0x000001AEA8877210, file "numpy/_core/numerictypes.py", line 594>)
+              MAKE_FUNCTION
+              STORE_NAME              50 (_scalar_type_key)
+
+600           LOAD_NAME               22 (int)
+              LOAD_NAME               21 (float)
+              LOAD_NAME               20 (complex)
+              LOAD_NAME               18 (bool)
+              LOAD_NAME               19 (bytes)
+              LOAD_NAME               24 (str)
+              LOAD_NAME               51 (memoryview)
+              BUILD_LIST               7
+              STORE_NAME              52 (ScalarType)
+
+601           LOAD_NAME               52 (ScalarType)
+              LOAD_NAME               53 (sorted)
+              PUSH_NULL
+              LOAD_NAME               54 (dict)
+              LOAD_ATTR              111 (fromkeys + NULL|self)
+              LOAD_NAME               35 (sctypeDict)
+              LOAD_ATTR              112 (values)
+              PUSH_NULL
+              CALL                     0
+              CALL                     1
+              LOAD_NAME               50 (_scalar_type_key)
+              LOAD_CONST              27 (('key',))
+              CALL_KW                  2
+              BINARY_OP               13 (+=)
+              STORE_NAME              52 (ScalarType)
+
+602           LOAD_NAME               57 (tuple)
+              PUSH_NULL
+              LOAD_NAME               52 (ScalarType)
+              CALL                     1
+              STORE_NAME              52 (ScalarType)
+
+606           LOAD_NAME               34 (allTypes)
+              GET_ITER
+      L1:     FOR_ITER                33 (to L2)
+              STORE_NAME              58 (key)
+
+607           LOAD_NAME               34 (allTypes)
+              LOAD_NAME               58 (key)
+              BINARY_SUBSCR
+              LOAD_NAME               59 (globals)
+              PUSH_NULL
+              CALL                     0
+              LOAD_NAME               58 (key)
+              STORE_SUBSCR
+
+608           LOAD_NAME               16 (__all__)
+              LOAD_ATTR              121 (append + NULL|self)
+              LOAD_NAME               58 (key)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           35 (to L1)
+
+606   L2:     END_FOR
+              POP_TOP
+
+610           DELETE_NAME             58 (key)
+
+612           LOAD_CONST              28 ('c')
+
+613           LOAD_CONST              29 ('bhilqnp')
+
+614           LOAD_CONST              30 ('BHILQNP')
+
+615           LOAD_CONST              31 ('efdg')
+
+616           LOAD_CONST              32 ('FDG')
+
+617           LOAD_CONST              33 ('bBhHiIlLqQnNpP')
+
+618           LOAD_CONST              34 ('efdgFDG')
+
+619           LOAD_CONST              35 ('Mm')
+
+620           LOAD_CONST              36 ('?bhilqnpBHILQNPefdgFDGSUVOMm')
+
+612           LOAD_CONST              37 (('Character', 'Integer', 'UnsignedInteger', 'Float', 'Complex', 'AllInteger', 'AllFloat', 'Datetime', 'All'))
+              BUILD_CONST_KEY_MAP      9
+              STORE_NAME              61 (typecodes)
+
+624           LOAD_NAME               35 (sctypeDict)
+              STORE_NAME              62 (typeDict)
+
+626           LOAD_CONST              38 (<code object _register_types at 0x000001AEA8848FB0, file "numpy/_core/numerictypes.py", line 626>)
+              MAKE_FUNCTION
+              STORE_NAME              63 (_register_types)
+
+633           LOAD_NAME               63 (_register_types)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object maximum_sctype at 0x000001AEA875ED30, file "numpy/_core/numerictypes.py", line 128>:
+128           RESUME                   0
+
+173           LOAD_GLOBAL              0 (warnings)
+              LOAD_ATTR                2 (warn)
+              PUSH_NULL
+
+174           LOAD_CONST               1 ('`maximum_sctype` is deprecated. Use an explicit dtype like int64 or float64 instead. (deprecated in NumPy 2.0)')
+
+176           LOAD_GLOBAL              4 (DeprecationWarning)
+
+177           LOAD_CONST               2 (2)
+
+173           LOAD_CONST               3 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+180           LOAD_GLOBAL              7 (obj2sctype + NULL)
+              LOAD_FAST                0 (t)
+              CALL                     1
+              STORE_FAST               1 (g)
+
+181           LOAD_FAST                1 (g)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+
+182           LOAD_FAST                0 (t)
+              RETURN_VALUE
+
+183   L1:     LOAD_FAST                1 (g)
+              STORE_FAST               0 (t)
+
+184           LOAD_GLOBAL              9 (_kind_name + NULL)
+              LOAD_GLOBAL             11 (dtype + NULL)
+              LOAD_FAST                0 (t)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               2 (base)
+
+185           LOAD_FAST                2 (base)
+              LOAD_GLOBAL             12 (sctypes)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       12 (to L2)
+
+186           LOAD_GLOBAL             12 (sctypes)
+              LOAD_FAST                2 (base)
+              BINARY_SUBSCR
+              LOAD_CONST               4 (-1)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+188   L2:     LOAD_FAST                0 (t)
+              RETURN_VALUE
+
+Disassembly of <code object issctype at 0x000001AEA88C09D0, file "numpy/_core/numerictypes.py", line 191>:
+ 191           RESUME                   0
+
+ 227           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                0 (rep)
+               LOAD_GLOBAL              2 (type)
+               LOAD_GLOBAL              4 (dtype)
+               BUILD_TUPLE              2
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L1)
+
+ 228           RETURN_CONST             1 (False)
+
+ 229   L1:     NOP
+
+ 230   L2:     LOAD_GLOBAL              7 (obj2sctype + NULL)
+               LOAD_FAST                0 (rep)
+               CALL                     1
+               STORE_FAST               1 (res)
+
+ 231           LOAD_FAST                1 (res)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       11 (to L4)
+               LOAD_FAST                1 (res)
+               LOAD_GLOBAL              8 (object_)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        1 (to L4)
+
+ 232   L3:     RETURN_CONST             2 (True)
+
+ 234   L4:     RETURN_CONST             1 (False)
+
+  --   L5:     PUSH_EXC_INFO
+
+ 235           LOAD_GLOBAL             10 (Exception)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L7)
+               POP_TOP
+
+ 236   L6:     POP_EXCEPT
+               RETURN_CONST             1 (False)
+
+ 235   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object obj2sctype at 0x000001AEA8858B10, file "numpy/_core/numerictypes.py", line 239>:
+ 239           RESUME                   0
+
+ 279           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                0 (rep)
+               LOAD_GLOBAL              2 (type)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       23 (to L1)
+               LOAD_GLOBAL              5 (issubclass + NULL)
+               LOAD_FAST                0 (rep)
+               LOAD_GLOBAL              6 (generic)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L1)
+
+ 280           LOAD_FAST                0 (rep)
+               RETURN_VALUE
+
+ 282   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                0 (rep)
+               LOAD_GLOBAL              8 (ndarray)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       22 (to L2)
+
+ 283           LOAD_FAST                0 (rep)
+               LOAD_ATTR               10 (dtype)
+               LOAD_ATTR                2 (type)
+               RETURN_VALUE
+
+ 285   L2:     NOP
+
+ 286   L3:     LOAD_GLOBAL             11 (dtype + NULL)
+               LOAD_FAST                0 (rep)
+               CALL                     1
+               STORE_FAST               2 (res)
+
+ 290   L4:     LOAD_FAST                2 (res)
+               LOAD_ATTR                2 (type)
+               RETURN_VALUE
+
+  --   L5:     PUSH_EXC_INFO
+
+ 287           LOAD_GLOBAL             12 (Exception)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L7)
+               POP_TOP
+
+ 288           LOAD_FAST                1 (default)
+               SWAP                     2
+       L6:     POP_EXCEPT
+               RETURN_VALUE
+
+ 287   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object issubclass_ at 0x000001AEA88707A0, file "numpy/_core/numerictypes.py", line 293>:
+ 293           RESUME                   0
+
+ 329           NOP
+
+ 330   L1:     LOAD_GLOBAL              1 (issubclass + NULL)
+               LOAD_FAST_LOAD_FAST      1 (arg1, arg2)
+               CALL                     2
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 331           LOAD_GLOBAL              2 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+ 332   L4:     POP_EXCEPT
+               RETURN_CONST             1 (False)
+
+ 331   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object issubsctype at 0x000001AEA8872010, file "numpy/_core/numerictypes.py", line 335>:
+335           RESUME                   0
+
+365           LOAD_GLOBAL              1 (issubclass + NULL)
+              LOAD_GLOBAL              3 (obj2sctype + NULL)
+              LOAD_FAST                0 (arg1)
+              CALL                     1
+              LOAD_GLOBAL              3 (obj2sctype + NULL)
+              LOAD_FAST                1 (arg2)
+              CALL                     1
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _PreprocessDTypeError at 0x000001AEA88DE170, file "numpy/_core/numerictypes.py", line 368>:
+368           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_PreprocessDTypeError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (368)
+              STORE_NAME               3 (__firstlineno__)
+
+369           LOAD_CONST               2 (())
+              STORE_NAME               4 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object _preprocess_dtype at 0x000001AEA87CEF10, file "numpy/_core/numerictypes.py", line 372>:
+372           RESUME                   0
+
+378           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (dtype)
+              LOAD_GLOBAL              2 (ma)
+              LOAD_ATTR                4 (dtype)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+
+379           LOAD_FAST                0 (dtype)
+              LOAD_ATTR                6 (type)
+              STORE_FAST               0 (dtype)
+
+380   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (dtype)
+              LOAD_GLOBAL              8 (ndarray)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        25 (to L2)
+              LOAD_FAST                0 (dtype)
+              LOAD_GLOBAL             10 (allTypes)
+              LOAD_ATTR               12 (values)
+              PUSH_NULL
+              CALL                     0
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        6 (to L3)
+
+381   L2:     LOAD_GLOBAL             14 (_PreprocessDTypeError)
+              RAISE_VARARGS            1
+
+382   L3:     LOAD_FAST                0 (dtype)
+              RETURN_VALUE
+
+Disassembly of <code object isdtype at 0x000001AEA86E4280, file "numpy/_core/numerictypes.py", line 385>:
+ 385            RESUME                   0
+
+ 426            NOP
+
+ 427    L1:     LOAD_GLOBAL              1 (_preprocess_dtype + NULL)
+                LOAD_FAST                0 (dtype)
+                CALL                     1
+                STORE_FAST               0 (dtype)
+
+ 434    L2:     LOAD_GLOBAL              9 (isinstance + NULL)
+                LOAD_FAST                1 (kind)
+                LOAD_GLOBAL             10 (tuple)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L3)
+                LOAD_FAST                1 (kind)
+                JUMP_FORWARD             2 (to L4)
+        L3:     LOAD_FAST                1 (kind)
+                BUILD_TUPLE              1
+        L4:     STORE_FAST               2 (input_kinds)
+
+ 436            LOAD_GLOBAL             13 (set + NULL)
+                CALL                     0
+                STORE_FAST               3 (processed_kinds)
+
+ 438            LOAD_FAST                2 (input_kinds)
+                GET_ITER
+        L5:     EXTENDED_ARG             1
+                FOR_ITER               335 (to L16)
+                STORE_FAST               1 (kind)
+
+ 439            LOAD_FAST                1 (kind)
+                LOAD_CONST               4 ('bool')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L6)
+
+ 440            LOAD_FAST                3 (processed_kinds)
+                LOAD_ATTR               15 (add + NULL|self)
+                LOAD_GLOBAL             16 (allTypes)
+                LOAD_CONST               4 ('bool')
+                BINARY_SUBSCR
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           36 (to L5)
+
+ 441    L6:     LOAD_FAST                1 (kind)
+                LOAD_CONST               5 ('signed integer')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L7)
+
+ 442            LOAD_FAST                3 (processed_kinds)
+                LOAD_ATTR               19 (update + NULL|self)
+                LOAD_GLOBAL             20 (sctypes)
+                LOAD_CONST               6 ('int')
+                BINARY_SUBSCR
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           68 (to L5)
+
+ 443    L7:     LOAD_FAST                1 (kind)
+                LOAD_CONST               7 ('unsigned integer')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L8)
+
+ 444            LOAD_FAST                3 (processed_kinds)
+                LOAD_ATTR               19 (update + NULL|self)
+                LOAD_GLOBAL             20 (sctypes)
+                LOAD_CONST               8 ('uint')
+                BINARY_SUBSCR
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          100 (to L5)
+
+ 445    L8:     LOAD_FAST                1 (kind)
+                LOAD_CONST               9 ('integral')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       36 (to L9)
+
+ 446            LOAD_FAST                3 (processed_kinds)
+                LOAD_ATTR               19 (update + NULL|self)
+                LOAD_GLOBAL             20 (sctypes)
+                LOAD_CONST               6 ('int')
+                BINARY_SUBSCR
+                LOAD_GLOBAL             20 (sctypes)
+                LOAD_CONST               8 ('uint')
+                BINARY_SUBSCR
+                BINARY_OP                0 (+)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          142 (to L5)
+
+ 447    L9:     LOAD_FAST                1 (kind)
+                LOAD_CONST              10 ('real floating')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L10)
+
+ 448            LOAD_FAST                3 (processed_kinds)
+                LOAD_ATTR               19 (update + NULL|self)
+                LOAD_GLOBAL             20 (sctypes)
+                LOAD_CONST              11 ('float')
+                BINARY_SUBSCR
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          174 (to L5)
+
+ 449   L10:     LOAD_FAST                1 (kind)
+                LOAD_CONST              12 ('complex floating')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L11)
+
+ 450            LOAD_FAST                3 (processed_kinds)
+                LOAD_ATTR               19 (update + NULL|self)
+                LOAD_GLOBAL             20 (sctypes)
+                LOAD_CONST              13 ('complex')
+                BINARY_SUBSCR
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          206 (to L5)
+
+ 451   L11:     LOAD_FAST                1 (kind)
+                LOAD_CONST              14 ('numeric')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       57 (to L12)
+
+ 452            LOAD_FAST                3 (processed_kinds)
+                LOAD_ATTR               19 (update + NULL|self)
+
+ 453            LOAD_GLOBAL             20 (sctypes)
+                LOAD_CONST               6 ('int')
+                BINARY_SUBSCR
+                LOAD_GLOBAL             20 (sctypes)
+                LOAD_CONST               8 ('uint')
+                BINARY_SUBSCR
+                BINARY_OP                0 (+)
+
+ 454            LOAD_GLOBAL             20 (sctypes)
+                LOAD_CONST              11 ('float')
+                BINARY_SUBSCR
+
+ 453            BINARY_OP                0 (+)
+
+ 454            LOAD_GLOBAL             20 (sctypes)
+                LOAD_CONST              13 ('complex')
+                BINARY_SUBSCR
+
+ 453            BINARY_OP                0 (+)
+
+ 452            CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          269 (to L5)
+
+ 456   L12:     LOAD_GLOBAL              9 (isinstance + NULL)
+                LOAD_FAST                1 (kind)
+                LOAD_GLOBAL             22 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       16 (to L13)
+
+ 457            LOAD_GLOBAL             25 (ValueError + NULL)
+
+ 458            LOAD_CONST              15 ('kind argument is a string, but ')
+
+ 459            LOAD_FAST                1 (kind)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                LOAD_CONST              16 (' is not a known kind name.')
+
+ 458            BUILD_STRING             3
+
+ 457            CALL                     1
+                RAISE_VARARGS            1
+
+ 462   L13:     NOP
+
+ 463   L14:     LOAD_GLOBAL              1 (_preprocess_dtype + NULL)
+                LOAD_FAST                1 (kind)
+                CALL                     1
+                STORE_FAST               1 (kind)
+
+ 470   L15:     LOAD_FAST                3 (processed_kinds)
+                LOAD_ATTR               15 (add + NULL|self)
+                LOAD_FAST                1 (kind)
+                CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          338 (to L5)
+
+ 438   L16:     END_FOR
+                POP_TOP
+
+ 472            LOAD_FAST_LOAD_FAST      3 (dtype, processed_kinds)
+                CONTAINS_OP              0
+                RETURN_VALUE
+
+  --   L17:     PUSH_EXC_INFO
+
+ 428            LOAD_GLOBAL              2 (_PreprocessDTypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       26 (to L18)
+                POP_TOP
+
+ 429            LOAD_GLOBAL              5 (TypeError + NULL)
+
+ 430            LOAD_CONST               1 ('dtype argument must be a NumPy dtype, but it is a ')
+
+ 431            LOAD_GLOBAL              7 (type + NULL)
+                LOAD_FAST                0 (dtype)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ('.')
+
+ 430            BUILD_STRING             3
+
+ 429            CALL                     1
+
+ 432            LOAD_CONST               3 (None)
+
+ 429            RAISE_VARARGS            2
+
+ 428   L18:     RERAISE                  0
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L20:     PUSH_EXC_INFO
+
+ 464            LOAD_GLOBAL              2 (_PreprocessDTypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       26 (to L21)
+                POP_TOP
+
+ 465            LOAD_GLOBAL              5 (TypeError + NULL)
+
+ 466            LOAD_CONST              17 ('kind argument must be comprised of NumPy dtypes or strings only, but is a ')
+
+ 468            LOAD_GLOBAL              7 (type + NULL)
+                LOAD_FAST                1 (kind)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ('.')
+
+ 466            BUILD_STRING             3
+
+ 465            CALL                     1
+
+ 469            LOAD_CONST               3 (None)
+
+ 465            RAISE_VARARGS            2
+
+ 464   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L17 [0]
+  L14 to L15 -> L20 [1]
+  L17 to L19 -> L19 [1] lasti
+  L20 to L22 -> L22 [2] lasti
+
+Disassembly of <code object issubdtype at 0x000001AEA882D7A0, file "numpy/_core/numerictypes.py", line 475>:
+475           RESUME                   0
+
+533           LOAD_GLOBAL              1 (issubclass_ + NULL)
+              LOAD_FAST                0 (arg1)
+              LOAD_GLOBAL              2 (generic)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        21 (to L1)
+
+534           LOAD_GLOBAL              5 (dtype + NULL)
+              LOAD_FAST                0 (arg1)
+              CALL                     1
+              LOAD_ATTR                6 (type)
+              STORE_FAST               0 (arg1)
+
+535   L1:     LOAD_GLOBAL              1 (issubclass_ + NULL)
+              LOAD_FAST                1 (arg2)
+              LOAD_GLOBAL              2 (generic)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        21 (to L2)
+
+536           LOAD_GLOBAL              5 (dtype + NULL)
+              LOAD_FAST                1 (arg2)
+              CALL                     1
+              LOAD_ATTR                6 (type)
+              STORE_FAST               1 (arg2)
+
+538   L2:     LOAD_GLOBAL              9 (issubclass + NULL)
+              LOAD_FAST_LOAD_FAST      1 (arg1, arg2)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object sctype2char at 0x000001AEA88FCA40, file "numpy/_core/numerictypes.py", line 541>:
+541           RESUME                   0
+
+585           LOAD_GLOBAL              1 (obj2sctype + NULL)
+              LOAD_FAST                0 (sctype)
+              CALL                     1
+              STORE_FAST               0 (sctype)
+
+586           LOAD_FAST                0 (sctype)
+              POP_JUMP_IF_NOT_NONE    11 (to L1)
+
+587           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_CONST               1 ('unrecognized type')
+              CALL                     1
+              RAISE_VARARGS            1
+
+588   L1:     LOAD_FAST                0 (sctype)
+              LOAD_GLOBAL              4 (sctypeDict)
+              LOAD_ATTR                6 (values)
+              PUSH_NULL
+              CALL                     0
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+590           LOAD_GLOBAL              9 (KeyError + NULL)
+              LOAD_FAST                0 (sctype)
+              CALL                     1
+              RAISE_VARARGS            1
+
+591   L2:     LOAD_GLOBAL             11 (dtype + NULL)
+              LOAD_FAST                0 (sctype)
+              CALL                     1
+              LOAD_ATTR               12 (char)
+              RETURN_VALUE
+
+Disassembly of <code object _scalar_type_key at 0x000001AEA8877210, file "numpy/_core/numerictypes.py", line 594>:
+594           RESUME                   0
+
+596           LOAD_GLOBAL              1 (dtype + NULL)
+              LOAD_FAST                0 (typ)
+              CALL                     1
+              STORE_FAST               1 (dt)
+
+597           LOAD_FAST                1 (dt)
+              LOAD_ATTR                2 (kind)
+              LOAD_ATTR                5 (lower + NULL|self)
+              CALL                     0
+              LOAD_FAST                1 (dt)
+              LOAD_ATTR                6 (itemsize)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _register_types at 0x000001AEA8848FB0, file "numpy/_core/numerictypes.py", line 626>:
+626           RESUME                   0
+
+627           LOAD_GLOBAL              0 (numbers)
+              LOAD_ATTR                2 (Integral)
+              LOAD_ATTR                5 (register + NULL|self)
+              LOAD_GLOBAL              6 (integer)
+              CALL                     1
+              POP_TOP
+
+628           LOAD_GLOBAL              0 (numbers)
+              LOAD_ATTR                8 (Complex)
+              LOAD_ATTR                5 (register + NULL|self)
+              LOAD_GLOBAL             10 (inexact)
+              CALL                     1
+              POP_TOP
+
+629           LOAD_GLOBAL              0 (numbers)
+              LOAD_ATTR               12 (Real)
+              LOAD_ATTR                5 (register + NULL|self)
+              LOAD_GLOBAL             14 (floating)
+              CALL                     1
+              POP_TOP
+
+630           LOAD_GLOBAL              0 (numbers)
+              LOAD_ATTR               16 (Number)
+              LOAD_ATTR                5 (register + NULL|self)
+              LOAD_GLOBAL             18 (number)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)

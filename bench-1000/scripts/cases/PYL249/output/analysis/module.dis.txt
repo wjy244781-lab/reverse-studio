@@ -1,0 +1,239 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('PermutationGroup',))
+              IMPORT_NAME              0 (sympy.combinatorics.perm_groups)
+              IMPORT_FROM              1 (PermutationGroup)
+              STORE_NAME               1 (PermutationGroup)
+              POP_TOP
+
+  2           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('Permutation',))
+              IMPORT_NAME              2 (sympy.combinatorics.permutations)
+              IMPORT_FROM              3 (Permutation)
+              STORE_NAME               3 (Permutation)
+              POP_TOP
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('uniq',))
+              IMPORT_NAME              4 (sympy.utilities.iterables)
+              IMPORT_FROM              5 (uniq)
+              STORE_NAME               5 (uniq)
+              POP_TOP
+
+  5           LOAD_NAME                3 (Permutation)
+              LOAD_ATTR               12 (_af_new)
+              STORE_NAME               6 (_af_new)
+
+  8           LOAD_CONST               4 (<code object DirectProduct at 0x000002464CB3D680, file "sympy/combinatorics/group_constructs.py", line 8>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (DirectProduct)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object DirectProduct at 0x000002464CB3D680, file "sympy/combinatorics/group_constructs.py", line 8>:
+   8            RESUME                   0
+
+  37            BUILD_LIST               0
+                STORE_FAST               1 (degrees)
+
+  38            BUILD_LIST               0
+                STORE_FAST               2 (gens_count)
+
+  39            LOAD_CONST               1 (0)
+                STORE_FAST               3 (total_degree)
+
+  40            LOAD_CONST               1 (0)
+                STORE_FAST               4 (total_gens)
+
+  41            LOAD_FAST                0 (groups)
+                GET_ITER
+        L1:     FOR_ITER                78 (to L2)
+                STORE_FAST               5 (group)
+
+  42            LOAD_FAST                5 (group)
+                LOAD_ATTR                0 (degree)
+                STORE_FAST               6 (current_deg)
+
+  43            LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST                5 (group)
+                LOAD_ATTR                4 (generators)
+                CALL                     1
+                STORE_FAST               7 (current_num_gens)
+
+  44            LOAD_FAST                1 (degrees)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_FAST                6 (current_deg)
+                CALL                     1
+                POP_TOP
+
+  45            LOAD_FAST_LOAD_FAST     54 (total_degree, current_deg)
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (total_degree)
+
+  46            LOAD_FAST                2 (gens_count)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_FAST                7 (current_num_gens)
+                CALL                     1
+                POP_TOP
+
+  47            LOAD_FAST_LOAD_FAST     71 (total_gens, current_num_gens)
+                BINARY_OP               13 (+=)
+                STORE_FAST               4 (total_gens)
+                JUMP_BACKWARD           80 (to L1)
+
+  41    L2:     END_FOR
+                POP_TOP
+
+  48            BUILD_LIST               0
+                STORE_FAST               8 (array_gens)
+
+  49            LOAD_GLOBAL              9 (range + NULL)
+                LOAD_FAST                4 (total_gens)
+                CALL                     1
+                GET_ITER
+        L3:     FOR_ITER                38 (to L4)
+                STORE_FAST               9 (i)
+
+  50            LOAD_FAST                8 (array_gens)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_GLOBAL             11 (list + NULL)
+                LOAD_GLOBAL              9 (range + NULL)
+                LOAD_FAST                3 (total_degree)
+                CALL                     1
+                CALL                     1
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           40 (to L3)
+
+  49    L4:     END_FOR
+                POP_TOP
+
+  51            LOAD_CONST               1 (0)
+                STORE_FAST              10 (current_gen)
+
+  52            LOAD_CONST               1 (0)
+                STORE_FAST               6 (current_deg)
+
+  53            LOAD_GLOBAL              9 (range + NULL)
+                LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST                2 (gens_count)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+        L5:     FOR_ITER                99 (to L12)
+                STORE_FAST               9 (i)
+
+  54            LOAD_GLOBAL              9 (range + NULL)
+                LOAD_FAST_LOAD_FAST    170 (current_gen, current_gen)
+                LOAD_FAST_LOAD_FAST     41 (gens_count, i)
+                BINARY_SUBSCR
+                BINARY_OP                0 (+)
+                CALL                     2
+                GET_ITER
+        L6:     FOR_ITER                62 (to L11)
+                STORE_FAST              11 (j)
+
+  55            LOAD_FAST_LOAD_FAST      9 (groups, i)
+                BINARY_SUBSCR
+                LOAD_ATTR                4 (generators)
+                LOAD_FAST_LOAD_FAST    186 (j, current_gen)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                LOAD_ATTR               12 (array_form)
+                STORE_FAST              12 (gen)
+
+  57            LOAD_FAST               12 (gen)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     13 (x)
+                SWAP                     2
+        L7:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L8:     FOR_ITER                 7 (to L9)
+                STORE_FAST_LOAD_FAST   221 (x, x)
+                LOAD_FAST                6 (current_deg)
+                BINARY_OP                0 (+)
+                LIST_APPEND              2
+                JUMP_BACKWARD            9 (to L8)
+        L9:     END_FOR
+                POP_TOP
+       L10:     SWAP                     2
+                STORE_FAST              13 (x)
+
+  56            LOAD_FAST_LOAD_FAST    139 (array_gens, j)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST    102 (current_deg, current_deg)
+                LOAD_FAST_LOAD_FAST     25 (degrees, i)
+                BINARY_SUBSCR
+                BINARY_OP                0 (+)
+                STORE_SLICE
+                JUMP_BACKWARD           64 (to L6)
+
+  54   L11:     END_FOR
+                POP_TOP
+
+  58            LOAD_FAST_LOAD_FAST    162 (current_gen, gens_count)
+                LOAD_FAST                9 (i)
+                BINARY_SUBSCR
+                BINARY_OP               13 (+=)
+                STORE_FAST              10 (current_gen)
+
+  59            LOAD_FAST_LOAD_FAST     97 (current_deg, degrees)
+                LOAD_FAST                9 (i)
+                BINARY_SUBSCR
+                BINARY_OP               13 (+=)
+                STORE_FAST               6 (current_deg)
+                JUMP_BACKWARD          101 (to L5)
+
+  53   L12:     END_FOR
+                POP_TOP
+
+  60            LOAD_GLOBAL             11 (list + NULL)
+                LOAD_GLOBAL             15 (uniq + NULL)
+                LOAD_FAST                8 (array_gens)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     14 (a)
+                SWAP                     2
+       L13:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L14:     FOR_ITER                23 (to L15)
+                STORE_FAST              14 (a)
+                LOAD_GLOBAL             17 (_af_new + NULL)
+                LOAD_GLOBAL             11 (list + NULL)
+                LOAD_FAST               14 (a)
+                CALL                     1
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           25 (to L14)
+       L15:     END_FOR
+                POP_TOP
+       L16:     SWAP                     2
+                STORE_FAST              14 (a)
+                CALL                     1
+                CALL                     1
+                STORE_FAST              15 (perm_gens)
+
+  61            LOAD_GLOBAL             19 (PermutationGroup + NULL)
+                LOAD_FAST               15 (perm_gens)
+                LOAD_CONST               2 (False)
+                LOAD_CONST               3 (('dups',))
+                CALL_KW                  2
+                RETURN_VALUE
+
+  --   L17:     SWAP                     2
+                POP_TOP
+
+  57            SWAP                     2
+                STORE_FAST              13 (x)
+                RERAISE                  0
+
+  --   L18:     SWAP                     2
+                POP_TOP
+
+  60            SWAP                     2
+                STORE_FAST              14 (a)
+                RERAISE                  0
+ExceptionTable:
+  L7 to L10 -> L17 [4]
+  L13 to L16 -> L18 [6]

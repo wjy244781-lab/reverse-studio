@@ -1,0 +1,459 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('PEP 656 support.\n\nThis module implements logic to detect if the currently running Python is\nlinked against musl, and what musl version is used.\n')
+              STORE_NAME               0 (__doc__)
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('annotations',))
+              IMPORT_NAME              1 (__future__)
+              IMPORT_FROM              2 (annotations)
+              STORE_NAME               2 (annotations)
+              POP_TOP
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (functools)
+              STORE_NAME               3 (functools)
+
+ 10           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              4 (re)
+              STORE_NAME               4 (re)
+
+ 11           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              5 (subprocess)
+              STORE_NAME               5 (subprocess)
+
+ 12           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              6 (sys)
+              STORE_NAME               6 (sys)
+
+ 13           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('Iterator', 'NamedTuple', 'Sequence'))
+              IMPORT_NAME              7 (typing)
+              IMPORT_FROM              8 (Iterator)
+              STORE_NAME               8 (Iterator)
+              IMPORT_FROM              9 (NamedTuple)
+              STORE_NAME               9 (NamedTuple)
+              IMPORT_FROM             10 (Sequence)
+              STORE_NAME              10 (Sequence)
+              POP_TOP
+
+ 15           LOAD_CONST               5 (1)
+              LOAD_CONST               6 (('ELFFile',))
+              IMPORT_NAME             11 (_elffile)
+              IMPORT_FROM             12 (ELFFile)
+              STORE_NAME              12 (ELFFile)
+              POP_TOP
+
+ 18           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object _MuslVersion at 0x0000018D25BE0130, file "packaging/_musllinux.py", line 18>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 ('_MuslVersion')
+              LOAD_NAME                9 (NamedTuple)
+              CALL                     3
+              STORE_NAME              13 (_MuslVersion)
+
+ 23           LOAD_CONST              25 (('output', 'str', 'return', '_MuslVersion | None'))
+              LOAD_CONST               9 (<code object _parse_musl_version at 0x0000018D255276B0, file "packaging/_musllinux.py", line 23>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              14 (_parse_musl_version)
+
+ 33           LOAD_NAME                3 (functools)
+              LOAD_ATTR               30 (lru_cache)
+
+ 34           LOAD_CONST              26 (('executable', 'str', 'return', '_MuslVersion | None'))
+              LOAD_CONST              10 (<code object _get_musl_version at 0x0000018D257A1C30, file "packaging/_musllinux.py", line 33>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+
+ 33           CALL                     0
+
+ 34           STORE_NAME              16 (_get_musl_version)
+
+ 56           LOAD_CONST              27 (('archs', 'Sequence[str]', 'return', 'Iterator[str]'))
+              LOAD_CONST              11 (<code object platform_tags at 0x0000018D25636F10, file "packaging/_musllinux.py", line 56>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              17 (platform_tags)
+
+ 75           LOAD_NAME               18 (__name__)
+              LOAD_CONST              12 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      151 (to L4)
+
+ 76           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             19 (sysconfig)
+              STORE_NAME              19 (sysconfig)
+
+ 78           LOAD_NAME               19 (sysconfig)
+              LOAD_ATTR               40 (get_platform)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              21 (plat)
+
+ 79           LOAD_NAME               21 (plat)
+              LOAD_ATTR               45 (startswith + NULL|self)
+              LOAD_CONST              13 ('linux-')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         7 (to L1)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST              14 ('not linux')
+              CALL                     0
+              RAISE_VARARGS            1
+
+ 81   L1:     LOAD_NAME               23 (print)
+              PUSH_NULL
+              LOAD_CONST              15 ('plat:')
+              LOAD_NAME               21 (plat)
+              CALL                     2
+              POP_TOP
+
+ 82           LOAD_NAME               23 (print)
+              PUSH_NULL
+              LOAD_CONST              16 ('musl:')
+              LOAD_NAME               16 (_get_musl_version)
+              PUSH_NULL
+              LOAD_NAME                6 (sys)
+              LOAD_ATTR               48 (executable)
+              CALL                     1
+              CALL                     2
+              POP_TOP
+
+ 83           LOAD_NAME               23 (print)
+              PUSH_NULL
+              LOAD_CONST              17 ('tags:')
+              LOAD_CONST              18 (' ')
+              LOAD_CONST              19 (('end',))
+              CALL_KW                  2
+              POP_TOP
+
+ 84           LOAD_NAME               17 (platform_tags)
+              PUSH_NULL
+              LOAD_NAME                4 (re)
+              LOAD_ATTR               50 (sub)
+              PUSH_NULL
+              LOAD_CONST              20 ('[.-]')
+              LOAD_CONST              21 ('_')
+              LOAD_NAME               21 (plat)
+              LOAD_ATTR               53 (split + NULL|self)
+              LOAD_CONST              22 ('-')
+              LOAD_CONST               5 (1)
+              CALL                     2
+              LOAD_CONST              23 (-1)
+              BINARY_SUBSCR
+              CALL                     3
+              CALL                     1
+              GET_ITER
+      L2:     FOR_ITER                10 (to L3)
+              STORE_NAME              27 (t)
+
+ 85           LOAD_NAME               23 (print)
+              PUSH_NULL
+              LOAD_NAME               27 (t)
+              LOAD_CONST              24 ('\n      ')
+              LOAD_CONST              19 (('end',))
+              CALL_KW                  2
+              POP_TOP
+              JUMP_BACKWARD           12 (to L2)
+
+ 84   L3:     END_FOR
+              POP_TOP
+              RETURN_CONST             3 (None)
+
+ 75   L4:     RETURN_CONST             3 (None)
+
+Disassembly of <code object _MuslVersion at 0x0000018D25BE0130, file "packaging/_musllinux.py", line 18>:
+ 18           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_MuslVersion')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (18)
+              STORE_NAME               3 (__firstlineno__)
+              SETUP_ANNOTATIONS
+
+ 19           LOAD_CONST               2 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               3 ('major')
+              STORE_SUBSCR
+
+ 20           LOAD_CONST               2 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               4 ('minor')
+              STORE_SUBSCR
+              LOAD_CONST               5 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object _parse_musl_version at 0x0000018D255276B0, file "packaging/_musllinux.py", line 23>:
+  23            RESUME                   0
+
+  24            LOAD_CONST               1 (<code object <genexpr> at 0x0000018D2577D350, file "packaging/_musllinux.py", line 24>)
+                MAKE_FUNCTION
+                LOAD_FAST                0 (output)
+                LOAD_ATTR                1 (splitlines + NULL|self)
+                CALL                     0
+                GET_ITER
+                CALL                     0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      1 (n)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                13 (to L5)
+                STORE_FAST_LOAD_FAST    17 (n, n)
+                TO_BOOL
+        L3:     POP_JUMP_IF_TRUE         2 (to L4)
+                JUMP_BACKWARD           11 (to L2)
+        L4:     LOAD_FAST                1 (n)
+                LIST_APPEND              2
+                JUMP_BACKWARD           15 (to L2)
+        L5:     END_FOR
+                POP_TOP
+        L6:     STORE_FAST               2 (lines)
+                STORE_FAST               1 (n)
+
+  25            LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST                2 (lines)
+                CALL                     1
+                LOAD_CONST               2 (2)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_TRUE        12 (to L7)
+                LOAD_FAST                2 (lines)
+                LOAD_CONST               3 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               0 (None)
+                LOAD_CONST               4 (4)
+                BINARY_SLICE
+                LOAD_CONST               5 ('musl')
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE        1 (to L8)
+
+  26    L7:     RETURN_CONST             0 (None)
+
+  27    L8:     LOAD_GLOBAL              4 (re)
+                LOAD_ATTR                6 (match)
+                PUSH_NULL
+                LOAD_CONST               6 ('Version (\\d+)\\.(\\d+)')
+                LOAD_FAST                2 (lines)
+                LOAD_CONST               7 (1)
+                BINARY_SUBSCR
+                CALL                     2
+                STORE_FAST               3 (m)
+
+  28            LOAD_FAST                3 (m)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L9)
+
+  29            RETURN_CONST             0 (None)
+
+  30    L9:     LOAD_GLOBAL              9 (_MuslVersion + NULL)
+                LOAD_GLOBAL             11 (int + NULL)
+                LOAD_FAST                3 (m)
+                LOAD_ATTR               13 (group + NULL|self)
+                LOAD_CONST               7 (1)
+                CALL                     1
+                CALL                     1
+                LOAD_GLOBAL             11 (int + NULL)
+                LOAD_FAST                3 (m)
+                LOAD_ATTR               13 (group + NULL|self)
+                LOAD_CONST               2 (2)
+                CALL                     1
+                CALL                     1
+                LOAD_CONST               8 (('major', 'minor'))
+                CALL_KW                  2
+                RETURN_VALUE
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+  24            SWAP                     2
+                STORE_FAST               1 (n)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L10 [2]
+  L4 to L6 -> L10 [2]
+
+Disassembly of <code object <genexpr> at 0x0000018D2577D350, file "packaging/_musllinux.py", line 24>:
+  24           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                20 (to L3)
+               STORE_FAST_LOAD_FAST    17 (n, n)
+               LOAD_ATTR                1 (strip + NULL|self)
+               CALL                     0
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           22 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _get_musl_version at 0x0000018D257A1C30, file "packaging/_musllinux.py", line 33>:
+  33            RESUME                   0
+
+  45            NOP
+
+  46    L1:     LOAD_GLOBAL              1 (open + NULL)
+                LOAD_FAST                0 (executable)
+                LOAD_CONST               1 ('rb')
+                CALL                     2
+                BEFORE_WITH
+        L2:     STORE_FAST               1 (f)
+
+  47            LOAD_GLOBAL              3 (ELFFile + NULL)
+                LOAD_FAST                1 (f)
+                CALL                     1
+                LOAD_ATTR                4 (interpreter)
+                STORE_FAST               2 (ld)
+
+  46    L3:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+
+  50    L4:     LOAD_FAST_CHECK          2 (ld)
+                POP_JUMP_IF_NONE         6 (to L5)
+                LOAD_CONST               3 ('musl')
+                LOAD_FAST                2 (ld)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE        1 (to L6)
+
+  51    L5:     RETURN_CONST             2 (None)
+
+  52    L6:     LOAD_GLOBAL             12 (subprocess)
+                LOAD_ATTR               14 (run)
+                PUSH_NULL
+                LOAD_FAST                2 (ld)
+                BUILD_LIST               1
+                LOAD_GLOBAL             12 (subprocess)
+                LOAD_ATTR               16 (PIPE)
+                LOAD_CONST               4 (True)
+                LOAD_CONST               5 (('stderr', 'text'))
+                CALL_KW                  3
+                STORE_FAST               3 (proc)
+
+  53            LOAD_GLOBAL             19 (_parse_musl_version + NULL)
+                LOAD_FAST                3 (proc)
+                LOAD_ATTR               20 (stderr)
+                CALL                     1
+                RETURN_VALUE
+
+  46    L7:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L8)
+                RERAISE                  2
+        L8:     POP_TOP
+        L9:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+       L10:     JUMP_BACKWARD_NO_INTERRUPT 82 (to L4)
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L12:     PUSH_EXC_INFO
+
+  48            LOAD_GLOBAL              6 (OSError)
+                LOAD_GLOBAL              8 (TypeError)
+                LOAD_GLOBAL             10 (ValueError)
+                BUILD_TUPLE              3
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L14)
+                POP_TOP
+
+  49   L13:     POP_EXCEPT
+                RETURN_CONST             2 (None)
+
+  48   L14:     RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L12 [0]
+  L2 to L3 -> L7 [1] lasti
+  L3 to L4 -> L12 [0]
+  L7 to L9 -> L11 [3] lasti
+  L9 to L10 -> L12 [0]
+  L11 to L12 -> L12 [0]
+  L12 to L13 -> L15 [1] lasti
+  L14 to L15 -> L15 [1] lasti
+
+Disassembly of <code object platform_tags at 0x0000018D25636F10, file "packaging/_musllinux.py", line 56>:
+  56           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  67           LOAD_GLOBAL              1 (_get_musl_version + NULL)
+               LOAD_GLOBAL              2 (sys)
+               LOAD_ATTR                4 (executable)
+               CALL                     1
+               STORE_FAST               1 (sys_musl)
+
+  68           LOAD_FAST                1 (sys_musl)
+               POP_JUMP_IF_NOT_NONE     1 (to L2)
+
+  69           RETURN_CONST             1 (None)
+
+  70   L2:     LOAD_FAST                0 (archs)
+               GET_ITER
+       L3:     FOR_ITER                56 (to L6)
+               STORE_FAST               2 (arch)
+
+  71           LOAD_GLOBAL              7 (range + NULL)
+               LOAD_FAST                1 (sys_musl)
+               LOAD_ATTR                8 (minor)
+               LOAD_CONST               2 (-1)
+               LOAD_CONST               2 (-1)
+               CALL                     3
+               GET_ITER
+       L4:     FOR_ITER                26 (to L5)
+               STORE_FAST               3 (minor)
+
+  72           LOAD_CONST               3 ('musllinux_')
+               LOAD_FAST                1 (sys_musl)
+               LOAD_ATTR               10 (major)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 ('_')
+               LOAD_FAST                3 (minor)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 ('_')
+               LOAD_FAST                2 (arch)
+               FORMAT_SIMPLE
+               BUILD_STRING             6
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           28 (to L4)
+
+  71   L5:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           58 (to L3)
+
+  70   L6:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L7:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L7 -> L7 [0] lasti

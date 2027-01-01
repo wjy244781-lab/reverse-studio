@@ -1,0 +1,714 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Manage HTTP Response Headers\n\nMuch of this module is red-handedly pilfered from email.message in the stdlib,\nso portions are Copyright (C) 2001,2002 Python Software Foundation, and were\nwritten by Barry Warsaw.\n')
+              STORE_NAME               0 (__doc__)
+
+ 10           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (re)
+              STORE_NAME               1 (re)
+
+ 11           LOAD_NAME                1 (re)
+              LOAD_ATTR                4 (compile)
+              PUSH_NULL
+              LOAD_CONST               3 ('[ \\(\\)<>@,;:\\\\"/\\[\\]\\?=]')
+              CALL                     1
+              STORE_NAME               3 (tspecials)
+
+ 13           LOAD_CONST               7 ((None, 1))
+              LOAD_CONST               4 (<code object _formatparam at 0x0000020F094881D0, file "wsgiref/headers.py", line 13>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (_formatparam)
+
+ 28           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object Headers at 0x0000020F09498960, file "wsgiref/headers.py", line 28>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('Headers')
+              CALL                     2
+              STORE_NAME               5 (Headers)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object _formatparam at 0x0000020F094881D0, file "wsgiref/headers.py", line 13>:
+ 13           RESUME                   0
+
+ 18           LOAD_FAST                1 (value)
+              POP_JUMP_IF_NONE       101 (to L3)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              LOAD_CONST               1 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       86 (to L3)
+
+ 19           LOAD_FAST                2 (quote)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        26 (to L1)
+              LOAD_GLOBAL              2 (tspecials)
+              LOAD_ATTR                5 (search + NULL|self)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       44 (to L2)
+
+ 20   L1:     LOAD_FAST                1 (value)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               2 ('\\')
+              LOAD_CONST               3 ('\\\\')
+              CALL                     2
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               4 ('"')
+              LOAD_CONST               5 ('\\"')
+              CALL                     2
+              STORE_FAST               1 (value)
+
+ 21           LOAD_FAST                0 (param)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 ('="')
+              LOAD_FAST                1 (value)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('"')
+              BUILD_STRING             4
+              RETURN_VALUE
+
+ 23   L2:     LOAD_FAST                0 (param)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 ('=')
+              LOAD_FAST                1 (value)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+ 25   L3:     LOAD_FAST                0 (param)
+              RETURN_VALUE
+
+Disassembly of <code object Headers at 0x0000020F09498960, file "wsgiref/headers.py", line 28>:
+ 28           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Headers')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (28)
+              STORE_NAME               3 (__firstlineno__)
+
+ 29           LOAD_CONST               2 ('Manage a collection of HTTP response headers')
+              STORE_NAME               4 (__doc__)
+
+ 31           LOAD_CONST              22 ((None,))
+              LOAD_CONST               4 (<code object __init__ at 0x0000020F08FCC7B0, file "wsgiref/headers.py", line 31>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+ 41           LOAD_CONST               5 (<code object _convert_string_type at 0x0000020F09008F30, file "wsgiref/headers.py", line 41>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_convert_string_type)
+
+ 48           LOAD_CONST               6 (<code object __len__ at 0x0000020F09021430, file "wsgiref/headers.py", line 48>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__len__)
+
+ 52           LOAD_CONST               7 (<code object __setitem__ at 0x0000020F094986C0, file "wsgiref/headers.py", line 52>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__setitem__)
+
+ 58           LOAD_CONST               8 (<code object __delitem__ at 0x0000020F09488370, file "wsgiref/headers.py", line 58>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (__delitem__)
+
+ 66           LOAD_CONST               9 (<code object __getitem__ at 0x0000020F08F66100, file "wsgiref/headers.py", line 66>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (__getitem__)
+
+ 77           LOAD_CONST              10 (<code object __contains__ at 0x0000020F09004990, file "wsgiref/headers.py", line 77>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (__contains__)
+
+ 82           LOAD_CONST              11 (<code object get_all at 0x0000020F08EC6D80, file "wsgiref/headers.py", line 82>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (get_all)
+
+ 94           LOAD_CONST              22 ((None,))
+              LOAD_CONST              12 (<code object get at 0x0000020F08FD5730, file "wsgiref/headers.py", line 94>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (get)
+
+103           LOAD_CONST              13 (<code object keys at 0x0000020F094A0B70, file "wsgiref/headers.py", line 103>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (keys)
+
+113           LOAD_CONST              14 (<code object values at 0x0000020F094A0C90, file "wsgiref/headers.py", line 113>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (values)
+
+123           LOAD_CONST              15 (<code object items at 0x0000020F09006010, file "wsgiref/headers.py", line 123>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (items)
+
+133           LOAD_CONST              16 (<code object __repr__ at 0x0000020F094A0ED0, file "wsgiref/headers.py", line 133>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (__repr__)
+
+136           LOAD_CONST              17 (<code object __str__ at 0x0000020F09008B70, file "wsgiref/headers.py", line 136>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (__str__)
+
+141           LOAD_CONST              18 (<code object __bytes__ at 0x0000020F09021130, file "wsgiref/headers.py", line 141>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (__bytes__)
+
+144           LOAD_CONST              19 (<code object setdefault at 0x0000020F08FD5E60, file "wsgiref/headers.py", line 144>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (setdefault)
+
+157           LOAD_CONST              20 (<code object add_header at 0x0000020F08E3BF20, file "wsgiref/headers.py", line 157>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (add_header)
+              LOAD_CONST              21 (('_headers',))
+              STORE_NAME              22 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x0000020F08FCC7B0, file "wsgiref/headers.py", line 31>:
+ 31           RESUME                   0
+
+ 32           LOAD_FAST                1 (headers)
+              POP_JUMP_IF_NONE         2 (to L1)
+              LOAD_FAST                1 (headers)
+              JUMP_FORWARD             1 (to L2)
+      L1:     BUILD_LIST               0
+      L2:     STORE_FAST               1 (headers)
+
+ 33           LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST                1 (headers)
+              CALL                     1
+              LOAD_GLOBAL              2 (list)
+              IS_OP                    1
+              POP_JUMP_IF_FALSE       11 (to L3)
+
+ 34           LOAD_GLOBAL              5 (TypeError + NULL)
+              LOAD_CONST               1 ('Headers must be a list of name/value tuples')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 35   L3:     LOAD_FAST_LOAD_FAST     16 (headers, self)
+              STORE_ATTR               3 (_headers)
+
+ 36           NOP
+
+ 37           LOAD_FAST                1 (headers)
+              GET_ITER
+      L4:     FOR_ITER                39 (to L5)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (k, v)
+
+ 38           LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (_convert_string_type + NULL|self)
+              LOAD_FAST                2 (k)
+              CALL                     1
+              POP_TOP
+
+ 39           LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (_convert_string_type + NULL|self)
+              LOAD_FAST                3 (v)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           41 (to L4)
+
+ 37   L5:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _convert_string_type at 0x0000020F09008F30, file "wsgiref/headers.py", line 41>:
+ 41           RESUME                   0
+
+ 43           LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              LOAD_GLOBAL              2 (str)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+ 44           LOAD_FAST                1 (value)
+              RETURN_VALUE
+
+ 45   L1:     LOAD_GLOBAL              5 (AssertionError + NULL)
+              LOAD_CONST               1 ('Header names/values must be of type str (got {0})')
+
+ 46           LOAD_ATTR                7 (format + NULL|self)
+              LOAD_GLOBAL              9 (repr + NULL)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              CALL                     1
+
+ 45           CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object __len__ at 0x0000020F09021430, file "wsgiref/headers.py", line 48>:
+ 48           RESUME                   0
+
+ 50           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_headers)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __setitem__ at 0x0000020F094986C0, file "wsgiref/headers.py", line 52>:
+ 52           RESUME                   0
+
+ 54           LOAD_FAST_LOAD_FAST      1 (self, name)
+              DELETE_SUBSCR
+
+ 55           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_headers)
+              LOAD_ATTR                3 (append + NULL|self)
+
+ 56           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (_convert_string_type + NULL|self)
+              LOAD_FAST                1 (name)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (_convert_string_type + NULL|self)
+              LOAD_FAST                2 (val)
+              CALL                     1
+              BUILD_TUPLE              2
+
+ 55           CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object __delitem__ at 0x0000020F09488370, file "wsgiref/headers.py", line 58>:
+  58           RESUME                   0
+
+  63           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (_convert_string_type + NULL|self)
+               LOAD_FAST                1 (name)
+               LOAD_ATTR                3 (lower + NULL|self)
+               CALL                     0
+               CALL                     1
+               STORE_FAST               1 (name)
+
+  64           LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (_headers)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      2 (kv)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                29 (to L5)
+               STORE_FAST_LOAD_FAST    34 (kv, kv)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               LOAD_ATTR                3 (lower + NULL|self)
+               CALL                     0
+               LOAD_FAST                1 (name)
+               COMPARE_OP             119 (bool(!=))
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           27 (to L2)
+       L4:     LOAD_FAST                2 (kv)
+               LIST_APPEND              2
+               JUMP_BACKWARD           31 (to L2)
+       L5:     END_FOR
+               POP_TOP
+       L6:     SWAP                     2
+               STORE_FAST               2 (kv)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (_headers)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               STORE_SLICE
+               RETURN_CONST             2 (None)
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+  64           SWAP                     2
+               STORE_FAST               2 (kv)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L7 [2]
+  L4 to L6 -> L7 [2]
+
+Disassembly of <code object __getitem__ at 0x0000020F08F66100, file "wsgiref/headers.py", line 66>:
+ 66           RESUME                   0
+
+ 75           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get + NULL|self)
+              LOAD_FAST                1 (name)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __contains__ at 0x0000020F09004990, file "wsgiref/headers.py", line 77>:
+ 77           RESUME                   0
+
+ 79           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get + NULL|self)
+              LOAD_FAST                1 (name)
+              CALL                     1
+              LOAD_CONST               1 (None)
+              IS_OP                    1
+              RETURN_VALUE
+
+Disassembly of <code object get_all at 0x0000020F08EC6D80, file "wsgiref/headers.py", line 82>:
+  82           RESUME                   0
+
+  90           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (_convert_string_type + NULL|self)
+               LOAD_FAST                1 (name)
+               LOAD_ATTR                3 (lower + NULL|self)
+               CALL                     0
+               CALL                     1
+               STORE_FAST               1 (name)
+
+  91           LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (_headers)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      2 (kv)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                32 (to L5)
+               STORE_FAST_LOAD_FAST    34 (kv, kv)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               LOAD_ATTR                3 (lower + NULL|self)
+               CALL                     0
+               LOAD_FAST                1 (name)
+               COMPARE_OP              88 (bool(==))
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           27 (to L2)
+       L4:     LOAD_FAST                2 (kv)
+               LOAD_CONST               2 (1)
+               BINARY_SUBSCR
+               LIST_APPEND              2
+               JUMP_BACKWARD           34 (to L2)
+       L5:     END_FOR
+               POP_TOP
+       L6:     SWAP                     2
+               STORE_FAST               2 (kv)
+               RETURN_VALUE
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+  91           SWAP                     2
+               STORE_FAST               2 (kv)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L7 [2]
+  L4 to L6 -> L7 [2]
+
+Disassembly of <code object get at 0x0000020F08FD5730, file "wsgiref/headers.py", line 94>:
+ 94           RESUME                   0
+
+ 96           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_convert_string_type + NULL|self)
+              LOAD_FAST                1 (name)
+              LOAD_ATTR                3 (lower + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               1 (name)
+
+ 97           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_headers)
+              GET_ITER
+      L1:     FOR_ITER                29 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (k, v)
+
+ 98           LOAD_FAST                3 (k)
+              LOAD_ATTR                3 (lower + NULL|self)
+              CALL                     0
+              LOAD_FAST                1 (name)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           27 (to L1)
+
+ 99   L2:     LOAD_FAST                4 (v)
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+ 97   L3:     END_FOR
+              POP_TOP
+
+100           LOAD_FAST                2 (default)
+              RETURN_VALUE
+
+Disassembly of <code object keys at 0x0000020F094A0B70, file "wsgiref/headers.py", line 103>:
+ 103           RESUME                   0
+
+ 111           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_headers)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (k)
+               LOAD_FAST_AND_CLEAR      2 (v)
+               SWAP                     3
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                 7 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (k, v)
+               LOAD_FAST                1 (k)
+               LIST_APPEND              2
+               JUMP_BACKWARD            9 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     3
+               STORE_FAST               2 (v)
+               STORE_FAST               1 (k)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 111           SWAP                     3
+               STORE_FAST               2 (v)
+               STORE_FAST               1 (k)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [3]
+
+Disassembly of <code object values at 0x0000020F094A0C90, file "wsgiref/headers.py", line 113>:
+ 113           RESUME                   0
+
+ 121           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_headers)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (k)
+               LOAD_FAST_AND_CLEAR      2 (v)
+               SWAP                     3
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                 7 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (k, v)
+               LOAD_FAST                2 (v)
+               LIST_APPEND              2
+               JUMP_BACKWARD            9 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     3
+               STORE_FAST               2 (v)
+               STORE_FAST               1 (k)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 121           SWAP                     3
+               STORE_FAST               2 (v)
+               STORE_FAST               1 (k)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [3]
+
+Disassembly of <code object items at 0x0000020F09006010, file "wsgiref/headers.py", line 123>:
+123           RESUME                   0
+
+131           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_headers)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x0000020F094A0ED0, file "wsgiref/headers.py", line 133>:
+133           RESUME                   0
+
+134           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('(')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_headers)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (')')
+              BUILD_STRING             4
+              RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x0000020F09008B70, file "wsgiref/headers.py", line 136>:
+ 136           RESUME                   0
+
+ 139           LOAD_CONST               1 ('\r\n')
+               LOAD_ATTR                1 (join + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_headers)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (kv)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                 8 (to L3)
+               STORE_FAST               1 (kv)
+               LOAD_CONST               2 ('%s: %s')
+               LOAD_FAST                1 (kv)
+               BINARY_OP                6 (%)
+               LIST_APPEND              2
+               JUMP_BACKWARD           10 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     2
+               STORE_FAST               1 (kv)
+               LOAD_CONST               3 ('')
+               LOAD_CONST               3 ('')
+               BUILD_LIST               2
+               BINARY_OP                0 (+)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 139           SWAP                     2
+               STORE_FAST               1 (kv)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [4]
+
+Disassembly of <code object __bytes__ at 0x0000020F09021130, file "wsgiref/headers.py", line 141>:
+141           RESUME                   0
+
+142           LOAD_GLOBAL              1 (str + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              LOAD_ATTR                3 (encode + NULL|self)
+              LOAD_CONST               1 ('iso-8859-1')
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object setdefault at 0x0000020F08FD5E60, file "wsgiref/headers.py", line 144>:
+144           RESUME                   0
+
+149           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get + NULL|self)
+              LOAD_FAST                1 (name)
+              CALL                     1
+              STORE_FAST               3 (result)
+
+150           LOAD_FAST                3 (result)
+              POP_JUMP_IF_NOT_NONE    61 (to L1)
+
+151           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_headers)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_convert_string_type + NULL|self)
+              LOAD_FAST                1 (name)
+              CALL                     1
+
+152           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_convert_string_type + NULL|self)
+              LOAD_FAST                2 (value)
+              CALL                     1
+
+151           BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+153           LOAD_FAST                2 (value)
+              RETURN_VALUE
+
+155   L1:     LOAD_FAST                3 (result)
+              RETURN_VALUE
+
+Disassembly of <code object add_header at 0x0000020F08E3BF20, file "wsgiref/headers.py", line 157>:
+157           RESUME                   0
+
+173           BUILD_LIST               0
+              STORE_FAST               4 (parts)
+
+174           LOAD_FAST                2 (_value)
+              POP_JUMP_IF_NONE        34 (to L1)
+
+175           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_convert_string_type + NULL|self)
+              LOAD_FAST                2 (_value)
+              CALL                     1
+              STORE_FAST               2 (_value)
+
+176           LOAD_FAST                4 (parts)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                2 (_value)
+              CALL                     1
+              POP_TOP
+
+177   L1:     LOAD_FAST                3 (_params)
+              LOAD_ATTR                5 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L2:     FOR_ITER               120 (to L4)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (k, v)
+
+178           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_convert_string_type + NULL|self)
+              LOAD_FAST                5 (k)
+              CALL                     1
+              STORE_FAST               5 (k)
+
+179           LOAD_FAST                6 (v)
+              POP_JUMP_IF_NOT_NONE    35 (to L3)
+
+180           LOAD_FAST                4 (parts)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                5 (k)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               2 ('_')
+              LOAD_CONST               3 ('-')
+              CALL                     2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           60 (to L2)
+
+182   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_convert_string_type + NULL|self)
+              LOAD_FAST                6 (v)
+              CALL                     1
+              STORE_FAST               6 (v)
+
+183           LOAD_FAST                4 (parts)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_GLOBAL              9 (_formatparam + NULL)
+              LOAD_FAST                5 (k)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               2 ('_')
+              LOAD_CONST               3 ('-')
+              CALL                     2
+              LOAD_FAST                6 (v)
+              CALL                     2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          122 (to L2)
+
+177   L4:     END_FOR
+              POP_TOP
+
+184           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (_headers)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_convert_string_type + NULL|self)
+              LOAD_FAST                1 (_name)
+              CALL                     1
+              LOAD_CONST               4 ('; ')
+              LOAD_ATTR               13 (join + NULL|self)
+              LOAD_FAST                4 (parts)
+              CALL                     1
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

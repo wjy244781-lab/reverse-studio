@@ -1,0 +1,66 @@
+import functools
+import warnings
+import re
+import textwrap
+import email.message as email
+from _text import FoldedCase
+_warn = warnings.warn('Implicit None on return values is deprecated and will raise KeyErrors.', DeprecationWarning, stacklevel = 2)
+
+class Message(email.message.Message):
+    multiple_use_keys = set(map(FoldedCase, [
+        'Classifier',
+        'Obsoletes-Dist',
+        'Platform',
+        'Project-URL',
+        'Provides-Dist',
+        'Provides-Extra',
+        'Requires-Dist',
+        'Requires-External',
+        'Supported-Platform',
+        'Dynamic']))
+    
+    def __new__(cls, orig):
+        res = __class__().__new__(cls)
+        vars(res).update(vars(orig))
+        return res
+
+    
+    def __init__(self, *args, **kwargs):
+        self._headers = self._repair_headers()
+
+    
+    def __iter__(self):
+        return __class__().__iter__()
+
+    
+    def __getitem__(self, item):
+        '''
+Warn users that a ``KeyError`` can be expected when a
+missing key is supplied. Ref python/importlib_metadata#371.
+'''
+        res = __class__().__getitem__(item)
+        if res is None:
+            pass
+        _warn()
+        return res
+
+    
+    def _repair_headers(self):
+        
+        def redent(value):
+            '''Correct for RFC822 indentation'''
+            if value and '\n' not in value:
+                pass
+            return value
+            return textwrap.dedent('        ' + value)
+
+        headers = [ (key, redent(value)) for key, value in vars(self)['_headers'] ]
+        if self._payload:
+            pass
+        headers.append(('Description', self.get_payload()))
+        return headers
+
+    json = property()
+    __static_attributes__ = ('_headers',)
+    __classcell__ = __class__
+    return __class__

@@ -1,0 +1,88 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           BUILD_LIST               0
+              STORE_NAME               4 (stack)
+
+  4           LOAD_NAME                5 (str)
+              PUSH_NULL
+              LOAD_NAME                3 (n)
+              CALL                     1
+              LOAD_CONST               3 ('3')
+              LOAD_CONST               4 ('*')
+              LOAD_CONST               5 ('2')
+              LOAD_CONST               6 ('+')
+              BUILD_TUPLE              5
+              GET_ITER
+      L1:     FOR_ITER                97 (to L5)
+              STORE_NAME               6 (token)
+
+  5           LOAD_NAME                6 (token)
+              LOAD_CONST               7 (('+', '*'))
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       65 (to L4)
+
+  6           LOAD_NAME                4 (stack)
+              LOAD_ATTR               15 (pop + NULL|self)
+              CALL                     0
+              STORE_NAME               8 (b)
+
+  7           LOAD_NAME                4 (stack)
+              LOAD_ATTR               15 (pop + NULL|self)
+              CALL                     0
+              STORE_NAME               9 (x)
+
+  8           LOAD_NAME                4 (stack)
+              LOAD_ATTR               21 (append + NULL|self)
+              LOAD_NAME                6 (token)
+              LOAD_CONST               6 ('+')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L2)
+              LOAD_NAME                9 (x)
+              LOAD_NAME                8 (b)
+              BINARY_OP                0 (+)
+              JUMP_FORWARD             4 (to L3)
+      L2:     LOAD_NAME                9 (x)
+              LOAD_NAME                8 (b)
+              BINARY_OP                5 (*)
+      L3:     CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           74 (to L1)
+
+ 10   L4:     LOAD_NAME                4 (stack)
+              LOAD_ATTR               21 (append + NULL|self)
+              LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                6 (token)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           99 (to L1)
+
+  4   L5:     END_FOR
+              POP_TOP
+
+ 11           LOAD_NAME                4 (stack)
+              LOAD_ATTR               15 (pop + NULL|self)
+              CALL                     0
+              STORE_NAME              11 (result)
+
+ 12           LOAD_NAME               12 (print)
+              PUSH_NULL
+              LOAD_NAME               11 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

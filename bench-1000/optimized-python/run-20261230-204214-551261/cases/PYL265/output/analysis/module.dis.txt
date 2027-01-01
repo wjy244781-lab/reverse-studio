@@ -1,0 +1,227 @@
+  0           RESUME                   0
+
+ 16           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+ 18           LOAD_CONST               2 (1)
+              LOAD_CONST               3 (('Image', 'ImageFile'))
+              IMPORT_NAME              2
+              IMPORT_FROM              3 (Image)
+              STORE_NAME               3 (Image)
+              IMPORT_FROM              4 (ImageFile)
+              STORE_NAME               4 (ImageFile)
+              POP_TOP
+
+ 26           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               4 (<code object PcdImageFile at 0x0000021685C3BEE0, file "PIL/PcdImagePlugin.py", line 26>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('PcdImageFile')
+              LOAD_NAME                4 (ImageFile)
+              LOAD_ATTR                8 (ImageFile)
+              CALL                     3
+              STORE_NAME               5 (PcdImageFile)
+
+ 66           LOAD_NAME                3 (Image)
+              LOAD_ATTR               12 (register_open)
+              PUSH_NULL
+              LOAD_NAME                5 (PcdImageFile)
+              LOAD_ATTR               14 (format)
+              LOAD_NAME                5 (PcdImageFile)
+              CALL                     2
+              POP_TOP
+
+ 68           LOAD_NAME                3 (Image)
+              LOAD_ATTR               16 (register_extension)
+              PUSH_NULL
+              LOAD_NAME                5 (PcdImageFile)
+              LOAD_ATTR               14 (format)
+              LOAD_CONST               6 ('.pcd')
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object PcdImageFile at 0x0000021685C3BEE0, file "PIL/PcdImagePlugin.py", line 26>:
+ 26           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('PcdImageFile')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (26)
+              STORE_NAME               3 (__firstlineno__)
+
+ 27           LOAD_CONST               2 ('PCD')
+              STORE_NAME               4 (format)
+
+ 28           LOAD_CONST               3 ('Kodak PhotoCD')
+              STORE_NAME               5 (format_description)
+
+ 30           LOAD_CONST               9 (('return', 'None'))
+              LOAD_CONST               4 (<code object _open at 0x0000021685AFBDA0, file "PIL/PcdImagePlugin.py", line 30>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               6 (_open)
+
+ 52           LOAD_CONST               9 (('return', 'None'))
+              LOAD_CONST               5 (<code object load_prepare at 0x0000021685C11E90, file "PIL/PcdImagePlugin.py", line 52>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               7 (load_prepare)
+
+ 57           LOAD_CONST               9 (('return', 'None'))
+              LOAD_CONST               6 (<code object load_end at 0x00000216861817D0, file "PIL/PcdImagePlugin.py", line 57>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               8 (load_end)
+              LOAD_CONST               7 (('_mode', '_size', 'im', 'tile', 'tile_post_rotate'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             8 (None)
+
+Disassembly of <code object _open at 0x0000021685AFBDA0, file "PIL/PcdImagePlugin.py", line 30>:
+ 30           RESUME                   0
+
+ 32           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (fp)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 34   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (fp)
+              LOAD_ATTR                3 (seek + NULL|self)
+              LOAD_CONST               1 (2048)
+              CALL                     1
+              POP_TOP
+
+ 35           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (fp)
+              LOAD_ATTR                5 (read + NULL|self)
+              LOAD_CONST               2 (1539)
+              CALL                     1
+              STORE_FAST               1 (s)
+
+ 37           LOAD_FAST                1 (s)
+              LOAD_ATTR                7 (startswith + NULL|self)
+              LOAD_CONST               3 (b'PCD_')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        13 (to L2)
+
+ 38           LOAD_CONST               4 ('not a PCD file')
+              STORE_FAST               2 (msg)
+
+ 39           LOAD_GLOBAL              9 (SyntaxError + NULL)
+              LOAD_FAST                2 (msg)
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 41   L2:     LOAD_FAST                1 (s)
+              LOAD_CONST               5 (1538)
+              BINARY_SUBSCR
+              LOAD_CONST               6 (3)
+              BINARY_OP                1 (&)
+              STORE_FAST               3 (orientation)
+
+ 42           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (tile_post_rotate)
+
+ 43           LOAD_FAST                3 (orientation)
+              LOAD_CONST               7 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L3)
+
+ 44           LOAD_CONST               8 (90)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (tile_post_rotate)
+              JUMP_FORWARD            13 (to L4)
+
+ 45   L3:     LOAD_FAST                3 (orientation)
+              LOAD_CONST               6 (3)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        7 (to L4)
+
+ 46           LOAD_CONST               9 (270)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (tile_post_rotate)
+
+ 48   L4:     LOAD_CONST              10 ('RGB')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (_mode)
+
+ 49           LOAD_FAST                3 (orientation)
+              LOAD_CONST              11 ((1, 3))
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE        2 (to L5)
+              LOAD_CONST              12 ((512, 768))
+              JUMP_FORWARD             1 (to L6)
+      L5:     LOAD_CONST              13 ((768, 512))
+      L6:     LOAD_FAST                0 (self)
+              STORE_ATTR               7 (_size)
+
+ 50           LOAD_GLOBAL             16 (ImageFile)
+              LOAD_ATTR               18 (_Tile)
+              PUSH_NULL
+              LOAD_CONST              14 ('pcd')
+              LOAD_CONST              15 ((0, 0, 768, 512))
+              LOAD_CONST              16 (196608)
+              CALL                     3
+              BUILD_LIST               1
+              LOAD_FAST                0 (self)
+              STORE_ATTR              10 (tile)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object load_prepare at 0x0000021685C11E90, file "PIL/PcdImagePlugin.py", line 52>:
+ 52           RESUME                   0
+
+ 53           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_im)
+              POP_JUMP_IF_NOT_NONE    64 (to L1)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (tile_post_rotate)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       47 (to L1)
+
+ 54           LOAD_GLOBAL              4 (Image)
+              LOAD_ATTR                6 (core)
+              LOAD_ATTR                9 (new + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (mode)
+              LOAD_CONST               1 ((768, 512))
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (im)
+
+ 55   L1:     LOAD_GLOBAL             14 (ImageFile)
+              LOAD_ATTR               14 (ImageFile)
+              LOAD_ATTR               17 (load_prepare + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object load_end at 0x00000216861817D0, file "PIL/PcdImagePlugin.py", line 57>:
+ 57           RESUME                   0
+
+ 58           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (tile_post_rotate)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       42 (to L1)
+
+ 60           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (rotate + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (tile_post_rotate)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('expand',))
+              CALL_KW                  2
+              LOAD_ATTR                4 (im)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (im)
+              RETURN_CONST             0 (None)
+
+ 58   L1:     RETURN_CONST             0 (None)

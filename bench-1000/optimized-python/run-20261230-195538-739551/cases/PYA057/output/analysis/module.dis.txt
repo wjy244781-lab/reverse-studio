@@ -1,0 +1,86 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 (0)
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (sys)
+               STORE_NAME               0 (sys)
+
+   2           LOAD_NAME                1 (int)
+               PUSH_NULL
+               LOAD_NAME                0 (sys)
+               LOAD_ATTR                4 (argv)
+               LOAD_CONST               2 (1)
+               BINARY_SUBSCR
+               CALL                     1
+               STORE_NAME               3 (n)
+
+   3           LOAD_NAME                3 (n)
+               LOAD_CONST               3 (3)
+               LOAD_CONST               4 (-2)
+               LOAD_CONST               0 (0)
+               LOAD_CONST               5 (7)
+               LOAD_NAME                3 (n)
+               LOAD_CONST               2 (1)
+               BINARY_OP               10 (-)
+               LOAD_CONST               3 (3)
+               BUILD_LIST               7
+               STORE_NAME               4 (a)
+
+   4           LOAD_CONST               0 (0)
+               LOAD_CONST               6 (('groupby',))
+               IMPORT_NAME              5 (itertools)
+               IMPORT_FROM              6 (groupby)
+               STORE_NAME               6 (groupby)
+               POP_TOP
+
+   5           LOAD_NAME                6 (groupby)
+               PUSH_NULL
+               LOAD_NAME                7 (sorted)
+               PUSH_NULL
+               LOAD_NAME                4 (a)
+               CALL                     1
+               CALL                     1
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      0 (key)
+               LOAD_FAST_AND_CLEAR      1 (group)
+               SWAP                     3
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                21 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST    1 (key, group)
+               LOAD_FAST                0 (key)
+               LOAD_NAME                8 (len)
+               PUSH_NULL
+               LOAD_NAME                9 (list)
+               PUSH_NULL
+               LOAD_FAST                1 (group)
+               CALL                     1
+               CALL                     1
+               BUILD_TUPLE              2
+               LIST_APPEND              2
+               JUMP_BACKWARD           23 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     3
+               STORE_FAST               1 (group)
+               STORE_FAST               0 (key)
+               STORE_NAME              10 (result)
+
+   6           LOAD_NAME               11 (print)
+               PUSH_NULL
+               LOAD_NAME               10 (result)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+   5           SWAP                     3
+               STORE_FAST               1 (group)
+               STORE_FAST               0 (key)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [3]

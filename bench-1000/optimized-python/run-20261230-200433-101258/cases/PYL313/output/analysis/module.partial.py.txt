@@ -1,0 +1,191 @@
+import re
+from ast import literal_eval
+from operator import attrgetter
+from typing import Callable, Iterable, List, Match, NamedTuple, Optional, Tuple, Union
+from _emoji_replace import _emoji_replace
+from emoji import EmojiVariant
+from errors import MarkupError
+from style import Style
+from text import Span, Text
+RE_TAGS = re.compile('((\\\\*)\\[([a-z#/@][^[]*?)])', re.VERBOSE)
+RE_HANDLER = re.compile('^([\\w.]*?)(\\(.*?\\))?$')
+
+class Tag(NamedTuple):
+    parameters: Optional[str] = 'A tag in console markup.'
+    
+    def __str__(self):
+        if self.parameters is None:
+            pass
+        return self.name
+        return f'''{self.name} {self.parameters}'''
+
+    markup = property()
+
+_ReStringMatch = Match[str]
+_ReSubCallable = Callable[([
+    _ReStringMatch], str)]
+_EscapeSubMethod = Callable[([
+    _ReSubCallable,
+    str], str)]
+
+def escape(markup, _escape = re.compile('(\\\\*)(\\[[a-z#/@][^[]*?])').sub):
+    """Escapes text so that it won't be interpreted as markup.
+
+Args:
+    markup (str): Content to be inserted in to markup.
+
+Returns:
+    str: Markup with square brackets escaped.
+"""
+    
+    def escape_backslashes(match):
+        '''Called by re.sub replace matches.'''
+        (backslashes, text) = match.groups()
+        return f'''{backslashes}{backslashes}\\{text}'''
+
+    markup = _escape(escape_backslashes, markup)
+    if not markup.endswith('\\') and markup.endswith('\\\\'):
+        pass
+    return markup + '\\'
+    return markup
+
+
+def _parse(markup):
+    '''Parse markup in to an iterable of tuples of (position, text, tag).
+
+Args:
+    markup (str): A string containing console markup
+
+'''
+    position = 0
+    _divmod = divmod
+    _Tag = Tag
+    for match in RE_TAGS.finditer(markup):
+        (full_text, escapes, tag_text) = match.groups()
+        (start, end) = match.span()
+        if start > position:
+            yield (start, markup[position:start], None)
+        RE_TAGS.finditer(markup)
+        if escapes:
+            (backslashes, escaped) = _divmod(len(escapes), 2)
+            if backslashes:
+                yield (start, '\\' * backslashes, None)
+            start += backslashes * 2
+            if escaped:
+                yield (start, full_text[len(escapes):], None)
+                position = end
+                continue
+        (text, equals, parameters) = tag_text.partition('=')
+        yield (start, None, _Tag(text, parameters if equals else None))
+        position = end
+    if position < len(markup):
+        yield (position, markup[position:], None)
+
+
+def render(markup, style = '', emoji = True, emoji_variant = None):
+    '''Render console markup in to a Text instance.
+
+Args:
+    markup (str): A string containing console markup.
+    style: (Union[str, Style]): The style to use.
+    emoji (bool, optional): Also render emoji code. Defaults to True.
+    emoji_variant (str, optional): Optional emoji variant, either "text" or "emoji". Defaults to None.
+
+
+Raises:
+    MarkupError: If there is a syntax error in the markup.
+
+Returns:
+    Text: A test instance.
+'''
+    emoji_replace = _emoji_replace
+    if '[' not in markup:
+        if emoji:
+            pass
+        return markup(default_variant = emoji_variant)(style = style)
+    return markup(style = style)
+    text = None(style = style)
+    append = text.append
+    normalize = Style.normalize
+    style_stack = []
+    pop = style_stack.pop
+    spans = []
+    append_span = spans.append
+    _Span = Span
+    _Tag = Tag
+    
+    def pop_style(style_name):
+        '''Pop tag matching given style name.'''
+        for _, tag in enumerate(reversed(style_stack), 1):
+            if not tag.name == style_name:
+                continue
+            return pop(-index)
+        raise KeyError(style_name)
+
+    for position, plain_text, tag in _parse(markup):
+        if plain_text is not None:
+            plain_text = plain_text.replace('\\[', '[')
+            append(emoji_replace(plain_text) if emoji else plain_text)
+            continue
+        if tag is None:
+            continue
+        if tag.name.startswith('/'):
+            style_name = tag.name[1:].strip()
+            if style_name:
+                style_name = normalize(style_name)
+                
+                try:
+                    (start, open_tag) = pop_style(style_name)
+                try:
+                    (start, open_tag) = pop()
+                    if open_tag.name.startswith('@'):
+                        if open_tag.parameters:
+                            handler_name = ''
+                            parameters = open_tag.parameters.strip()
+                            handler_match = RE_HANDLER.match(parameters)
+                            if handler_match is not None:
+                                (handler_name, match_parameters) = handler_match.groups()
+                            parameters = '()' if match_parameters is None else match_parameters
+                            
+                            meta_params = literal_eval(parameters)
+                            if handler_name:
+                                pass
+                            meta_params = (handler_name, meta_params if isinstance(meta_params, tuple) else (meta_params,))meta_params = ()continueappend_span(_Span(start, len(text), str(open_tag)))continuenormalized_tag = _Tag(normalize(tag.name), tag.parameters)style_stack.append((len(text), normalized_tag))continue_parse(markup)text_length = len(text)if style_stack:
+                                (start, tag) = style_stack.pop()
+                                style = str(tag)
+                                if style:
+                                    pass
+                                append_span(_Span(start, text_length, style))
+                                if style_stack:
+                                    continue
+
+                    text.spans = spans[::-1](key = attrgetter('start'))
+                    return text
+                    except KeyError:
+                        Text
+                    raise None from Text
+                except IndexError:
+                    Text
+                    raise MarkupError(f'''closing tag \'[/]\' at position {position} has nothing to close''') from None
+                    except SyntaxError as error:
+                        raise MarkupError(f'''error parsing {parameters!r} in {open_tag.parameters!r}; {error.msg}''')
+                        error = None
+                    except Exception as error:
+                        raise MarkupError(f'''error parsing {open_tag.parameters!r}; {error}''') from None
+                        error = None
+
+
+if __name__ == '__main__':
+    MARKUP = [
+        '[red]Hello World[/red]',
+        '[magenta]Hello [b]World[/b]',
+        '[bold]Bold[italic] bold and italic [/bold]italic[/italic]',
+        'Click [link=https://www.willmcgugan.com]here[/link] to visit my Blog',
+        ':warning-emoji: [bold red blink] DANGER![/]']
+    from rich import print
+    from rich.table import Table
+    grid = 'Markup'('Result', padding = (0, 1))
+    for markup in MARKUP:
+        grid.add_row(Text(markup), markup)
+    Table
+    print(grid)

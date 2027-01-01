@@ -1,0 +1,386 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Shared AIX support functions.')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (sys)
+              STORE_NAME               1 (sys)
+
+  4           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (sysconfig)
+              STORE_NAME               2 (sysconfig)
+
+  8           LOAD_CONST              10 ((False,))
+              LOAD_CONST               3 (<code object _read_cmd_output at 0x000001A49BD997E0, file "_aix_support.py", line 8>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               3 (_read_cmd_output)
+
+ 26           LOAD_CONST               4 (<code object _aix_tag at 0x000001A49C1D17D0, file "_aix_support.py", line 26>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (_aix_tag)
+
+ 36           LOAD_CONST               5 (<code object _aix_vrtl at 0x000001A49C1996B0, file "_aix_support.py", line 36>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (_aix_vrtl)
+
+ 42           LOAD_CONST               6 (<code object _aix_bos_rte at 0x000001A49BC71D40, file "_aix_support.py", line 42>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_aix_bos_rte)
+
+ 63           LOAD_CONST               7 (<code object aix_platform at 0x000001A49BC8BEE0, file "_aix_support.py", line 63>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (aix_platform)
+
+ 87           LOAD_CONST               8 (<code object _aix_bgt at 0x000001A49C195920, file "_aix_support.py", line 87>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_aix_bgt)
+
+ 95           LOAD_CONST               9 (<code object aix_buildtag at 0x000001A49BCFE430, file "_aix_support.py", line 95>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (aix_buildtag)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object _read_cmd_output at 0x000001A49BD997E0, file "_aix_support.py", line 8>:
+   8           RESUME                   0
+
+  13           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              0 (os)
+               STORE_FAST               2 (os)
+
+  14           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              1 (contextlib)
+               STORE_FAST               3 (contextlib)
+
+  15           LOAD_GLOBAL              5 (open + NULL)
+               LOAD_CONST               3 ('/tmp/_aix_support.')
+
+  16           LOAD_FAST                2 (os)
+               LOAD_ATTR                7 (getpid + NULL|self)
+               CALL                     0
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+
+  15           BUILD_STRING             2
+
+  16           LOAD_CONST               4 ('w+b')
+
+  15           CALL                     2
+               STORE_FAST               4 (fp)
+
+  18           LOAD_FAST                3 (contextlib)
+               LOAD_ATTR                9 (closing + NULL|self)
+               LOAD_FAST                4 (fp)
+               CALL                     1
+               BEFORE_WITH
+       L1:     STORE_FAST               4 (fp)
+
+  19           LOAD_FAST                1 (capture_stderr)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       21 (to L2)
+
+  20           LOAD_FAST                0 (commandstring)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               5 (" >'")
+               LOAD_FAST                4 (fp)
+               LOAD_ATTR               10 (name)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               6 ("' 2>&1")
+               BUILD_STRING             4
+               STORE_FAST               5 (cmd)
+               JUMP_FORWARD            20 (to L3)
+
+  22   L2:     LOAD_FAST                0 (commandstring)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               7 (" 2>/dev/null >'")
+               LOAD_FAST                4 (fp)
+               LOAD_ATTR               10 (name)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 ("'")
+               BUILD_STRING             4
+               STORE_FAST               5 (cmd)
+
+  23   L3:     LOAD_FAST                2 (os)
+               LOAD_ATTR               13 (system + NULL|self)
+               LOAD_FAST                5 (cmd)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        16 (to L4)
+               LOAD_FAST                4 (fp)
+               LOAD_ATTR               15 (read + NULL|self)
+               CALL                     0
+               JUMP_FORWARD             1 (to L5)
+       L4:     LOAD_CONST               2 (None)
+
+  18   L5:     SWAP                     2
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+       L6:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L7)
+               RERAISE                  2
+       L7:     POP_TOP
+       L8:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             2 (None)
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L6 [1] lasti
+  L6 to L8 -> L9 [3] lasti
+
+Disassembly of <code object _aix_tag at 0x000001A49C1D17D0, file "_aix_support.py", line 26>:
+ 26           RESUME                   0
+
+ 29           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (maxsize)
+              LOAD_CONST               1 (2147483647)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L1)
+              LOAD_CONST               2 (32)
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               3 (64)
+      L2:     STORE_FAST               2 (_sz)
+
+ 30           LOAD_FAST                1 (bd)
+              LOAD_CONST               4 (0)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        2 (to L3)
+              LOAD_FAST                1 (bd)
+              JUMP_FORWARD             1 (to L4)
+      L3:     LOAD_CONST               5 (9988)
+      L4:     STORE_FAST               3 (_bd)
+
+ 32           LOAD_CONST               6 ('aix-{:1x}{:1d}{:02d}-{:04d}-{}')
+              LOAD_ATTR                5 (format + NULL|self)
+              LOAD_FAST                0 (vrtl)
+              LOAD_CONST               4 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (vrtl)
+              LOAD_CONST               7 (1)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (vrtl)
+              LOAD_CONST               8 (2)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     50 (_bd, _sz)
+              CALL                     5
+              RETURN_VALUE
+
+Disassembly of <code object _aix_vrtl at 0x000001A49C1996B0, file "_aix_support.py", line 36>:
+ 36           RESUME                   0
+
+ 38           LOAD_FAST                0 (vrmf)
+              LOAD_ATTR                1 (split + NULL|self)
+              LOAD_CONST               1 ('.')
+              CALL                     1
+              LOAD_CONST               0 (None)
+              LOAD_CONST               2 (3)
+              BINARY_SLICE
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   18 (v, r)
+              STORE_FAST               3 (tl)
+
+ 39           LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                1 (v)
+              LOAD_CONST               3 (-1)
+              BINARY_SUBSCR
+              CALL                     1
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                2 (r)
+              CALL                     1
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                3 (tl)
+              CALL                     1
+              BUILD_LIST               3
+              RETURN_VALUE
+
+Disassembly of <code object _aix_bos_rte at 0x000001A49BC71D40, file "_aix_support.py", line 42>:
+  42           RESUME                   0
+
+  52           NOP
+
+  53   L1:     LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              0 (subprocess)
+               STORE_FAST               0 (subprocess)
+
+  54           LOAD_FAST                0 (subprocess)
+               LOAD_ATTR                3 (check_output + NULL|self)
+               BUILD_LIST               0
+               LOAD_CONST               3 (('/usr/bin/lslpp', '-Lqc', 'bos.rte'))
+               LIST_EXTEND              1
+               CALL                     1
+               STORE_FAST               1 (out)
+
+  57   L2:     LOAD_FAST                1 (out)
+               LOAD_ATTR                9 (decode + NULL|self)
+               LOAD_CONST               5 ('utf-8')
+               CALL                     1
+               STORE_FAST               1 (out)
+
+  58           LOAD_FAST                1 (out)
+               LOAD_ATTR               11 (strip + NULL|self)
+               CALL                     0
+               LOAD_ATTR               13 (split + NULL|self)
+               LOAD_CONST               6 (':')
+               CALL                     1
+               STORE_FAST               1 (out)
+
+  59           LOAD_FAST                1 (out)
+               LOAD_CONST               7 (-1)
+               BINARY_SUBSCR
+               LOAD_CONST               8 ('')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       14 (to L3)
+               LOAD_GLOBAL             15 (int + NULL)
+               LOAD_FAST                1 (out)
+               LOAD_CONST               7 (-1)
+               BINARY_SUBSCR
+               CALL                     1
+               JUMP_FORWARD             1 (to L4)
+       L3:     LOAD_CONST               9 (9988)
+       L4:     STORE_FAST               2 (_bd)
+
+  60           LOAD_GLOBAL             17 (str + NULL)
+               LOAD_FAST                1 (out)
+               LOAD_CONST              10 (2)
+               BINARY_SUBSCR
+               CALL                     1
+               LOAD_FAST                2 (_bd)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+  --   L5:     PUSH_EXC_INFO
+
+  55           LOAD_GLOBAL              4 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       14 (to L7)
+               POP_TOP
+
+  56           LOAD_GLOBAL              7 (_read_cmd_output + NULL)
+               LOAD_CONST               4 ('/usr/bin/lslpp -Lqc bos.rte')
+               CALL                     1
+               STORE_FAST               1 (out)
+       L6:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 112 (to L2)
+
+  55   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object aix_platform at 0x000001A49BC8BEE0, file "_aix_support.py", line 63>:
+ 63           RESUME                   0
+
+ 82           LOAD_GLOBAL              1 (_aix_bos_rte + NULL)
+              CALL                     0
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST    1 (vrmf, bd)
+
+ 83           LOAD_GLOBAL              3 (_aix_tag + NULL)
+              LOAD_GLOBAL              5 (_aix_vrtl + NULL)
+              LOAD_FAST                0 (vrmf)
+              CALL                     1
+              LOAD_FAST                1 (bd)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _aix_bgt at 0x000001A49C195920, file "_aix_support.py", line 87>:
+ 87           RESUME                   0
+
+ 89           LOAD_GLOBAL              0 (sysconfig)
+              LOAD_ATTR                2 (get_config_var)
+              PUSH_NULL
+              LOAD_CONST               1 ('BUILD_GNU_TYPE')
+              CALL                     1
+              STORE_FAST               0 (gnu_type)
+
+ 90           LOAD_FAST                0 (gnu_type)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+ 91           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               2 ('BUILD_GNU_TYPE is not defined')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 92   L1:     LOAD_GLOBAL              7 (_aix_vrtl + NULL)
+              LOAD_FAST                0 (gnu_type)
+              LOAD_CONST               3 (('vrmf',))
+              CALL_KW                  1
+              RETURN_VALUE
+
+Disassembly of <code object aix_buildtag at 0x000001A49BCFE430, file "_aix_support.py", line 95>:
+  95           RESUME                   0
+
+ 102           LOAD_GLOBAL              0 (sysconfig)
+               LOAD_ATTR                2 (get_config_var)
+               PUSH_NULL
+               LOAD_CONST               1 ('AIX_BUILDDATE')
+               CALL                     1
+               STORE_FAST               0 (build_date)
+
+ 103           NOP
+
+ 104   L1:     LOAD_GLOBAL              5 (int + NULL)
+               LOAD_FAST                0 (build_date)
+               CALL                     1
+               STORE_FAST               0 (build_date)
+
+ 108   L2:     LOAD_GLOBAL             11 (_aix_tag + NULL)
+               LOAD_GLOBAL             13 (_aix_bgt + NULL)
+               CALL                     0
+               LOAD_FAST                0 (build_date)
+               CALL                     2
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 105           LOAD_GLOBAL              6 (ValueError)
+               LOAD_GLOBAL              8 (TypeError)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       16 (to L4)
+               POP_TOP
+
+ 106           LOAD_GLOBAL              7 (ValueError + NULL)
+               LOAD_CONST               2 ('AIX_BUILDDATE is not defined or invalid: ')
+
+ 107           LOAD_FAST                0 (build_date)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+
+ 106           BUILD_STRING             2
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 105   L4:     RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L5 -> L5 [1] lasti

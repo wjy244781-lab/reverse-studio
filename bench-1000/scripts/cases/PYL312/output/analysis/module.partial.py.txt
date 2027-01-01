@@ -1,0 +1,76 @@
+import sys
+from typing import TYPE_CHECKING, Optional, Union, Literal
+from jupyter import JupyterMixin
+from segment import Segment
+from style import Style
+from _emoji_codes import EMOJI
+from _emoji_replace import _emoji_replace
+if TYPE_CHECKING:
+    pass
+from console import Console, ConsoleOptions, RenderResult
+EmojiVariant = Literal[('emoji', 'text')]
+
+class NoEmoji(Exception):
+    '''No emoji by that name.'''
+    pass
+
+
+class Emoji(JupyterMixin):
+    __slots__ = [
+        'name',
+        'style',
+        '_char',
+        'variant']
+    VARIANTS = {
+        'text': '︎',
+        'emoji': '️' }
+    
+    def __init__(self, name, style = 'none', variant = None):
+        """A single emoji character.
+
+Args:
+    name (str): Name of emoji.
+    style (Union[str, Style], optional): Optional style. Defaults to None.
+
+Raises:
+    NoEmoji: If the emoji doesn't exist.
+"""
+        self.name = name
+        self.style = style
+        self.variant = variant
+        
+        try:
+            self._char = EMOJI[name]
+            if variant is not None:
+                self._char += self.VARIANTS.get(variant, '')
+            return None
+            return None
+        except KeyError:
+            raise NoEmoji(f'''No emoji called {name!r}''')
+
+
+    replace = classmethod()
+    
+    def __repr__(self):
+        return f'''<emoji {self.name!r}>'''
+
+    
+    def __str__(self):
+        return self._char
+
+    
+    def __rich_console__(self, console, options):
+        yield Segment(self._char, console.get_style(self.style))
+
+
+if __name__ == '__main__':
+    import sys
+    from rich.columns import Columns
+    from rich.console import Console
+    console = None(record = True)
+    columns =         (f''':{name}: {name}''' for name in .0 if '‍' not in name)
+(column_first = True)
+    console.print(columns)
+    if len(sys.argv) > 1:
+        console.save_html(sys.argv[1])
+    return None

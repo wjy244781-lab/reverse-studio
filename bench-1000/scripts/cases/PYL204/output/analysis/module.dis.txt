@@ -1,0 +1,2342 @@
+   0            RESUME                   0
+
+   1            LOAD_CONST               0 ('Classes and functions for managing compressors.')
+                STORE_NAME               0 (__doc__)
+
+   3            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              1 (io)
+                STORE_NAME               1 (io)
+
+   4            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              2 (zlib)
+                STORE_NAME               2 (zlib)
+
+   6            LOAD_CONST               1 (0)
+                LOAD_CONST               3 (('LooseVersion',))
+                IMPORT_NAME              3 (joblib.backports)
+                IMPORT_FROM              4 (LooseVersion)
+                STORE_NAME               4 (LooseVersion)
+                POP_TOP
+
+   8            NOP
+
+   9    L1:     LOAD_CONST               1 (0)
+                LOAD_CONST               4 (('RLock',))
+                IMPORT_NAME              5 (threading)
+                IMPORT_FROM              6 (RLock)
+                STORE_NAME               6 (RLock)
+                POP_TOP
+
+  13    L2:     NOP
+
+  14    L3:     LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              9 (bz2)
+                STORE_NAME               9 (bz2)
+
+  18    L4:     NOP
+
+  19    L5:     LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME             10 (lz4)
+                STORE_NAME              10 (lz4)
+
+  20            LOAD_CONST               1 (0)
+                LOAD_CONST               5 (('LZ4FrameFile',))
+                IMPORT_NAME             11 (lz4.frame)
+                IMPORT_FROM             12 (LZ4FrameFile)
+                STORE_NAME              12 (LZ4FrameFile)
+                POP_TOP
+
+  24    L6:     NOP
+
+  25    L7:     LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME             13 (lzma)
+                STORE_NAME              13 (lzma)
+
+  31    L8:     LOAD_CONST               6 ('LZ4 is not installed. Install it with pip: https://python-lz4.readthedocs.io/')
+
+  30            STORE_NAME              14 (LZ4_NOT_INSTALLED_ERROR)
+
+  35            BUILD_MAP                0
+                STORE_GLOBAL            15 (_COMPRESSORS)
+
+  38            LOAD_CONST               7 (b'ZF')
+                STORE_NAME              16 (_ZFILE_PREFIX)
+
+  39            LOAD_CONST               8 (b'x')
+                STORE_NAME              17 (_ZLIB_PREFIX)
+
+  40            LOAD_CONST               9 (b'\x1f\x8b')
+                STORE_NAME              18 (_GZIP_PREFIX)
+
+  41            LOAD_CONST              10 (b'BZ')
+                STORE_NAME              19 (_BZ2_PREFIX)
+
+  42            LOAD_CONST              11 (b'\xfd7zXZ')
+                STORE_NAME              20 (_XZ_PREFIX)
+
+  43            LOAD_CONST              12 (b']\x00')
+                STORE_NAME              21 (_LZMA_PREFIX)
+
+  44            LOAD_CONST              13 (b'\x04"M\x18')
+                STORE_NAME              22 (_LZ4_PREFIX)
+
+  47            LOAD_CONST              37 ((False,))
+                LOAD_CONST              14 (<code object register_compressor at 0x000001D4FFA1B3E0, file "joblib/compressor.py", line 47>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              23 (register_compressor)
+
+  88            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              15 (<code object CompressorWrapper at 0x000001D4FFC40F30, file "joblib/compressor.py", line 88>)
+                MAKE_FUNCTION
+                LOAD_CONST              16 ('CompressorWrapper')
+                CALL                     2
+                STORE_NAME              24 (CompressorWrapper)
+
+ 121            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              17 (<code object BZ2CompressorWrapper at 0x000001D4FFC42630, file "joblib/compressor.py", line 121>)
+                MAKE_FUNCTION
+                LOAD_CONST              18 ('BZ2CompressorWrapper')
+                LOAD_NAME               24 (CompressorWrapper)
+                CALL                     3
+                STORE_NAME              25 (BZ2CompressorWrapper)
+
+ 152            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              19 (<code object LZMACompressorWrapper at 0x000001D4FFC007A0, file "joblib/compressor.py", line 152>)
+                MAKE_FUNCTION
+                LOAD_CONST              20 ('LZMACompressorWrapper')
+                LOAD_NAME               24 (CompressorWrapper)
+                CALL                     3
+                STORE_NAME              26 (LZMACompressorWrapper)
+
+ 184            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              21 (<code object XZCompressorWrapper at 0x000001D4FFCB08A0, file "joblib/compressor.py", line 184>)
+                MAKE_FUNCTION
+                LOAD_CONST              22 ('XZCompressorWrapper')
+                LOAD_NAME               26 (LZMACompressorWrapper)
+                CALL                     3
+                STORE_NAME              27 (XZCompressorWrapper)
+
+ 190            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              23 (<code object LZ4CompressorWrapper at 0x000001D4FFC43130, file "joblib/compressor.py", line 190>)
+                MAKE_FUNCTION
+                LOAD_CONST              24 ('LZ4CompressorWrapper')
+                LOAD_NAME               24 (CompressorWrapper)
+                CALL                     3
+                STORE_NAME              28 (LZ4CompressorWrapper)
+
+ 225            LOAD_CONST               1 (0)
+                STORE_NAME              29 (_MODE_CLOSED)
+
+ 226            LOAD_CONST              25 (1)
+                STORE_NAME              30 (_MODE_READ)
+
+ 227            LOAD_CONST              26 (2)
+                STORE_NAME              31 (_MODE_READ_EOF)
+
+ 228            LOAD_CONST              27 (3)
+                STORE_NAME              32 (_MODE_WRITE)
+
+ 229            LOAD_CONST              28 (8192)
+                STORE_NAME              33 (_BUFFER_SIZE)
+
+ 232            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              29 (<code object BinaryZlibFile at 0x000001D4FFBBD7A0, file "joblib/compressor.py", line 232>)
+                MAKE_FUNCTION
+                LOAD_CONST              30 ('BinaryZlibFile')
+                LOAD_NAME                1 (io)
+                LOAD_ATTR               68 (BufferedIOBase)
+                CALL                     3
+                STORE_NAME              35 (BinaryZlibFile)
+
+ 544            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              31 (<code object ZlibCompressorWrapper at 0x000001D4FFCB0D50, file "joblib/compressor.py", line 544>)
+                MAKE_FUNCTION
+                LOAD_CONST              32 ('ZlibCompressorWrapper')
+                LOAD_NAME               24 (CompressorWrapper)
+                CALL                     3
+                STORE_NAME              36 (ZlibCompressorWrapper)
+
+ 551            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              33 (<code object BinaryGzipFile at 0x000001D4FFCB0E40, file "joblib/compressor.py", line 551>)
+                MAKE_FUNCTION
+                LOAD_CONST              34 ('BinaryGzipFile')
+                LOAD_NAME               35 (BinaryZlibFile)
+                CALL                     3
+                STORE_NAME              37 (BinaryGzipFile)
+
+ 568            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              35 (<code object GzipCompressorWrapper at 0x000001D4FFCB0F30, file "joblib/compressor.py", line 568>)
+                MAKE_FUNCTION
+                LOAD_CONST              36 ('GzipCompressorWrapper')
+                LOAD_NAME               24 (CompressorWrapper)
+                CALL                     3
+                STORE_NAME              38 (GzipCompressorWrapper)
+                RETURN_CONST             2 (None)
+
+  --    L9:     PUSH_EXC_INFO
+
+  10            LOAD_NAME                7 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        9 (to L11)
+                POP_TOP
+
+  11            LOAD_CONST               1 (0)
+                LOAD_CONST               4 (('RLock',))
+                IMPORT_NAME              8 (dummy_threading)
+                IMPORT_FROM              6 (RLock)
+                STORE_NAME               6 (RLock)
+                POP_TOP
+       L10:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 177 (to L2)
+
+  10   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L13:     PUSH_EXC_INFO
+
+  15            LOAD_NAME                7 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L15)
+                POP_TOP
+
+  16            LOAD_CONST               2 (None)
+                STORE_NAME               9 (bz2)
+       L14:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 186 (to L4)
+
+  15   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L17:     PUSH_EXC_INFO
+
+  21            LOAD_NAME                7 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L19)
+                POP_TOP
+
+  22            LOAD_CONST               2 (None)
+                STORE_NAME              10 (lz4)
+       L18:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 189 (to L6)
+
+  21   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L21:     PUSH_EXC_INFO
+
+  26            LOAD_NAME                7 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L23)
+                POP_TOP
+
+  27            LOAD_CONST               2 (None)
+                STORE_NAME              13 (lzma)
+       L22:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 198 (to L8)
+
+  26   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L9 [0]
+  L3 to L4 -> L13 [0]
+  L5 to L6 -> L17 [0]
+  L7 to L8 -> L21 [0]
+  L9 to L10 -> L12 [1] lasti
+  L11 to L12 -> L12 [1] lasti
+  L13 to L14 -> L16 [1] lasti
+  L15 to L16 -> L16 [1] lasti
+  L17 to L18 -> L20 [1] lasti
+  L19 to L20 -> L20 [1] lasti
+  L21 to L22 -> L24 [1] lasti
+  L23 to L24 -> L24 [1] lasti
+
+Disassembly of <code object register_compressor at 0x000001D4FFA1B3E0, file "joblib/compressor.py", line 47>:
+ 47           RESUME                   0
+
+ 58           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (compressor_name)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        26 (to L1)
+
+ 59           LOAD_GLOBAL              5 (ValueError + NULL)
+
+ 60           LOAD_CONST               1 ("Compressor name should be a string, '{}' given.")
+              LOAD_ATTR                7 (format + NULL|self)
+              LOAD_FAST                0 (compressor_name)
+              CALL                     1
+
+ 59           CALL                     1
+              RAISE_VARARGS            1
+
+ 63   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (compressor)
+              LOAD_GLOBAL              8 (CompressorWrapper)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        26 (to L2)
+
+ 64           LOAD_GLOBAL              5 (ValueError + NULL)
+
+ 65           LOAD_CONST               2 ("Compressor should implement the CompressorWrapper interface, '{}' given.")
+
+ 66           LOAD_ATTR                7 (format + NULL|self)
+              LOAD_FAST                1 (compressor)
+              CALL                     1
+
+ 64           CALL                     1
+              RAISE_VARARGS            1
+
+ 69   L2:     LOAD_FAST                1 (compressor)
+              LOAD_ATTR               10 (fileobj_factory)
+              POP_JUMP_IF_NONE       144 (to L4)
+
+ 70           LOAD_GLOBAL             13 (hasattr + NULL)
+              LOAD_FAST                1 (compressor)
+              LOAD_ATTR               10 (fileobj_factory)
+              LOAD_CONST               4 ('read')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       81 (to L3)
+
+ 71           LOAD_GLOBAL             13 (hasattr + NULL)
+              LOAD_FAST                1 (compressor)
+              LOAD_ATTR               10 (fileobj_factory)
+              LOAD_CONST               5 ('write')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       54 (to L3)
+
+ 72           LOAD_GLOBAL             13 (hasattr + NULL)
+              LOAD_FAST                1 (compressor)
+              LOAD_ATTR               10 (fileobj_factory)
+              LOAD_CONST               6 ('seek')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L3)
+
+ 73           LOAD_GLOBAL             13 (hasattr + NULL)
+              LOAD_FAST                1 (compressor)
+              LOAD_ATTR               10 (fileobj_factory)
+              LOAD_CONST               7 ('tell')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        36 (to L4)
+
+ 75   L3:     LOAD_GLOBAL              5 (ValueError + NULL)
+
+ 76           LOAD_CONST               8 ("Compressor 'fileobj_factory' attribute should implement the file object interface, '{}' given.")
+
+ 77           LOAD_ATTR                7 (format + NULL|self)
+
+ 78           LOAD_FAST                1 (compressor)
+              LOAD_ATTR               10 (fileobj_factory)
+
+ 77           CALL                     1
+
+ 75           CALL                     1
+              RAISE_VARARGS            1
+
+ 82   L4:     LOAD_FAST                0 (compressor_name)
+              LOAD_GLOBAL             14 (_COMPRESSORS)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       33 (to L5)
+              LOAD_FAST                2 (force)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        26 (to L5)
+
+ 83           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               9 ("Compressor '{}' already registered.")
+              LOAD_ATTR                7 (format + NULL|self)
+              LOAD_FAST                0 (compressor_name)
+              CALL                     1
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 85   L5:     LOAD_FAST                1 (compressor)
+              LOAD_GLOBAL             14 (_COMPRESSORS)
+              LOAD_FAST                0 (compressor_name)
+              STORE_SUBSCR
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object CompressorWrapper at 0x000001D4FFC40F30, file "joblib/compressor.py", line 88>:
+ 88           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('CompressorWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (88)
+              STORE_NAME               3 (__firstlineno__)
+
+ 89           LOAD_CONST               2 ('A wrapper around a compressor file object.\n\nAttributes\n----------\nobj: a file-like object\n    The object must implement the buffer interface and will be used\n    internally to compress/decompress the data.\nprefix: bytestring\n    A bytestring corresponding to the magic number that identifies the\n    file format associated to the compressor.\nextension: str\n    The file extension used to automatically select this compressor during\n    a dump to a file.\n')
+              STORE_NAME               4 (__doc__)
+
+104           LOAD_CONST               8 ((b'', ''))
+              LOAD_CONST               3 (<code object __init__ at 0x000001D4FFBFC120, file "joblib/compressor.py", line 104>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+109           LOAD_CONST               9 ((None,))
+              LOAD_CONST               5 (<code object compressor_file at 0x000001D4FFCB61F0, file "joblib/compressor.py", line 109>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (compressor_file)
+
+116           LOAD_CONST               6 (<code object decompressor_file at 0x000001D4FFBFCE40, file "joblib/compressor.py", line 116>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (decompressor_file)
+              LOAD_CONST               7 (('extension', 'fileobj_factory', 'prefix'))
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x000001D4FFBFC120, file "joblib/compressor.py", line 104>:
+104           RESUME                   0
+
+105           LOAD_FAST_LOAD_FAST     16 (obj, self)
+              STORE_ATTR               0 (fileobj_factory)
+
+106           LOAD_FAST_LOAD_FAST     32 (prefix, self)
+              STORE_ATTR               1 (prefix)
+
+107           LOAD_FAST_LOAD_FAST     48 (extension, self)
+              STORE_ATTR               2 (extension)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object compressor_file at 0x000001D4FFCB61F0, file "joblib/compressor.py", line 109>:
+109           RESUME                   0
+
+111           LOAD_FAST                2 (compresslevel)
+              POP_JUMP_IF_NOT_NONE    18 (to L1)
+
+112           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (fileobj_factory + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('wb')
+              CALL                     2
+              RETURN_VALUE
+
+114   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (fileobj_factory + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('wb')
+              LOAD_FAST                2 (compresslevel)
+              LOAD_CONST               2 (('compresslevel',))
+              CALL_KW                  3
+              RETURN_VALUE
+
+Disassembly of <code object decompressor_file at 0x000001D4FFBFCE40, file "joblib/compressor.py", line 116>:
+116           RESUME                   0
+
+118           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (fileobj_factory + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('rb')
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object BZ2CompressorWrapper at 0x000001D4FFC42630, file "joblib/compressor.py", line 121>:
+121           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('BZ2CompressorWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (121)
+              STORE_NAME               3 (__firstlineno__)
+
+122           LOAD_NAME                4 (_BZ2_PREFIX)
+              STORE_NAME               5 (prefix)
+
+123           LOAD_CONST               2 ('.bz2')
+              STORE_NAME               6 (extension)
+
+125           LOAD_CONST               3 (<code object __init__ at 0x000001D4FFCB6310, file "joblib/compressor.py", line 125>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__init__)
+
+131           LOAD_CONST               4 (<code object _check_versions at 0x000001D4FFCB04E0, file "joblib/compressor.py", line 131>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_check_versions)
+
+137           LOAD_CONST               9 ((None,))
+              LOAD_CONST               6 (<code object compressor_file at 0x000001D4FFBCF370, file "joblib/compressor.py", line 137>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (compressor_file)
+
+145           LOAD_CONST               7 (<code object decompressor_file at 0x000001D4FFCB6430, file "joblib/compressor.py", line 145>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (decompressor_file)
+              LOAD_CONST               8 (('fileobj_factory',))
+              STORE_NAME              11 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000001D4FFCB6310, file "joblib/compressor.py", line 125>:
+125           RESUME                   0
+
+126           LOAD_GLOBAL              0 (bz2)
+              POP_JUMP_IF_NONE        22 (to L1)
+
+127           LOAD_GLOBAL              0 (bz2)
+              LOAD_ATTR                2 (BZ2File)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (fileobj_factory)
+              RETURN_CONST             0 (None)
+
+129   L1:     LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (fileobj_factory)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _check_versions at 0x000001D4FFCB04E0, file "joblib/compressor.py", line 131>:
+131           RESUME                   0
+
+132           LOAD_GLOBAL              0 (bz2)
+              POP_JUMP_IF_NOT_NONE    11 (to L1)
+
+133           LOAD_GLOBAL              3 (ValueError + NULL)
+
+134           LOAD_CONST               1 ('bz2 module is not compiled on your python standard library.')
+
+133           CALL                     1
+              RAISE_VARARGS            1
+
+132   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object compressor_file at 0x000001D4FFBCF370, file "joblib/compressor.py", line 137>:
+137           RESUME                   0
+
+139           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_check_versions + NULL|self)
+              CALL                     0
+              POP_TOP
+
+140           LOAD_FAST                2 (compresslevel)
+              POP_JUMP_IF_NOT_NONE    18 (to L1)
+
+141           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (fileobj_factory + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('wb')
+              CALL                     2
+              RETURN_VALUE
+
+143   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (fileobj_factory + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('wb')
+              LOAD_FAST                2 (compresslevel)
+              LOAD_CONST               2 (('compresslevel',))
+              CALL_KW                  3
+              RETURN_VALUE
+
+Disassembly of <code object decompressor_file at 0x000001D4FFCB6430, file "joblib/compressor.py", line 145>:
+145           RESUME                   0
+
+147           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_check_versions + NULL|self)
+              CALL                     0
+              POP_TOP
+
+148           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (fileobj_factory + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('rb')
+              CALL                     2
+              STORE_FAST               1 (fileobj)
+
+149           LOAD_FAST                1 (fileobj)
+              RETURN_VALUE
+
+Disassembly of <code object LZMACompressorWrapper at 0x000001D4FFC007A0, file "joblib/compressor.py", line 152>:
+152           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('LZMACompressorWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (152)
+              STORE_NAME               3 (__firstlineno__)
+
+153           LOAD_NAME                4 (_LZMA_PREFIX)
+              STORE_NAME               5 (prefix)
+
+154           LOAD_CONST               2 ('.lzma')
+              STORE_NAME               6 (extension)
+
+155           LOAD_CONST               3 ('FORMAT_ALONE')
+              STORE_NAME               7 (_lzma_format_name)
+
+157           LOAD_CONST               4 (<code object __init__ at 0x000001D4FFC51790, file "joblib/compressor.py", line 157>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__init__)
+
+164           LOAD_CONST               5 (<code object _check_versions at 0x000001D4FFCB05D0, file "joblib/compressor.py", line 164>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (_check_versions)
+
+170           LOAD_CONST              10 ((None,))
+              LOAD_CONST               7 (<code object compressor_file at 0x000001D4FFBCF730, file "joblib/compressor.py", line 170>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (compressor_file)
+
+179           LOAD_CONST               8 (<code object decompressor_file at 0x000001D4FFC42730, file "joblib/compressor.py", line 179>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (decompressor_file)
+              LOAD_CONST               9 (('_lzma_format', 'fileobj_factory'))
+              STORE_NAME              12 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001D4FFC51790, file "joblib/compressor.py", line 157>:
+157           RESUME                   0
+
+158           LOAD_GLOBAL              0 (lzma)
+              POP_JUMP_IF_NONE        53 (to L1)
+
+159           LOAD_GLOBAL              0 (lzma)
+              LOAD_ATTR                2 (LZMAFile)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (fileobj_factory)
+
+160           LOAD_GLOBAL              7 (getattr + NULL)
+              LOAD_GLOBAL              0 (lzma)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_lzma_format_name)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (_lzma_format)
+              RETURN_CONST             0 (None)
+
+162   L1:     LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (fileobj_factory)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _check_versions at 0x000001D4FFCB05D0, file "joblib/compressor.py", line 164>:
+164           RESUME                   0
+
+165           LOAD_GLOBAL              0 (lzma)
+              POP_JUMP_IF_NOT_NONE    11 (to L1)
+
+166           LOAD_GLOBAL              3 (ValueError + NULL)
+
+167           LOAD_CONST               1 ('lzma module is not compiled on your python standard library.')
+
+166           CALL                     1
+              RAISE_VARARGS            1
+
+165   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object compressor_file at 0x000001D4FFBCF730, file "joblib/compressor.py", line 170>:
+170           RESUME                   0
+
+172           LOAD_FAST                2 (compresslevel)
+              POP_JUMP_IF_NOT_NONE    27 (to L1)
+
+173           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (fileobj_factory + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('wb')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_lzma_format)
+              LOAD_CONST               2 (('format',))
+              CALL_KW                  3
+              RETURN_VALUE
+
+175   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (fileobj_factory + NULL|self)
+
+176           LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('wb')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_lzma_format)
+              LOAD_FAST                2 (compresslevel)
+
+175           LOAD_CONST               3 (('format', 'preset'))
+              CALL_KW                  4
+              RETURN_VALUE
+
+Disassembly of <code object decompressor_file at 0x000001D4FFC42730, file "joblib/compressor.py", line 179>:
+179           RESUME                   0
+
+181           LOAD_GLOBAL              0 (lzma)
+              LOAD_ATTR                2 (LZMAFile)
+              PUSH_NULL
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('rb')
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object XZCompressorWrapper at 0x000001D4FFCB08A0, file "joblib/compressor.py", line 184>:
+184           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('XZCompressorWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (184)
+              STORE_NAME               3 (__firstlineno__)
+
+185           LOAD_NAME                4 (_XZ_PREFIX)
+              STORE_NAME               5 (prefix)
+
+186           LOAD_CONST               2 ('.xz')
+              STORE_NAME               6 (extension)
+
+187           LOAD_CONST               3 ('FORMAT_XZ')
+              STORE_NAME               7 (_lzma_format_name)
+              LOAD_CONST               4 (())
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object LZ4CompressorWrapper at 0x000001D4FFC43130, file "joblib/compressor.py", line 190>:
+190           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('LZ4CompressorWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (190)
+              STORE_NAME               3 (__firstlineno__)
+
+191           LOAD_NAME                4 (_LZ4_PREFIX)
+              STORE_NAME               5 (prefix)
+
+192           LOAD_CONST               2 ('.lz4')
+              STORE_NAME               6 (extension)
+
+194           LOAD_CONST               3 (<code object __init__ at 0x000001D4FFC42830, file "joblib/compressor.py", line 194>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__init__)
+
+200           LOAD_CONST               4 (<code object _check_versions at 0x000001D4FFB9B290, file "joblib/compressor.py", line 200>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_check_versions)
+
+209           LOAD_CONST               9 ((None,))
+              LOAD_CONST               6 (<code object compressor_file at 0x000001D4FFBCF9B0, file "joblib/compressor.py", line 209>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (compressor_file)
+
+217           LOAD_CONST               7 (<code object decompressor_file at 0x000001D4FFC02010, file "joblib/compressor.py", line 217>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (decompressor_file)
+              LOAD_CONST               8 (('fileobj_factory',))
+              STORE_NAME              11 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000001D4FFC42830, file "joblib/compressor.py", line 194>:
+194           RESUME                   0
+
+195           LOAD_GLOBAL              0 (lz4)
+              POP_JUMP_IF_NONE        12 (to L1)
+
+196           LOAD_GLOBAL              2 (LZ4FrameFile)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (fileobj_factory)
+              RETURN_CONST             0 (None)
+
+198   L1:     LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (fileobj_factory)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _check_versions at 0x000001D4FFB9B290, file "joblib/compressor.py", line 200>:
+200           RESUME                   0
+
+201           LOAD_GLOBAL              0 (lz4)
+              POP_JUMP_IF_NOT_NONE    15 (to L1)
+
+202           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_GLOBAL              4 (LZ4_NOT_INSTALLED_ERROR)
+              CALL                     1
+              RAISE_VARARGS            1
+
+203   L1:     LOAD_GLOBAL              0 (lz4)
+              LOAD_ATTR                6 (__version__)
+              STORE_FAST               1 (lz4_version)
+
+204           LOAD_FAST                1 (lz4_version)
+              LOAD_ATTR                9 (startswith + NULL|self)
+              LOAD_CONST               1 ('v')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L2)
+
+205           LOAD_FAST                1 (lz4_version)
+              LOAD_CONST               2 (1)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              STORE_FAST               1 (lz4_version)
+
+206   L2:     LOAD_GLOBAL             11 (LooseVersion + NULL)
+              LOAD_FAST                1 (lz4_version)
+              CALL                     1
+              LOAD_GLOBAL             11 (LooseVersion + NULL)
+              LOAD_CONST               3 ('0.19')
+              CALL                     1
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       15 (to L3)
+
+207           LOAD_GLOBAL              3 (ValueError + NULL)
+              LOAD_GLOBAL              4 (LZ4_NOT_INSTALLED_ERROR)
+              CALL                     1
+              RAISE_VARARGS            1
+
+206   L3:     RETURN_CONST             0 (None)
+
+Disassembly of <code object compressor_file at 0x000001D4FFBCF9B0, file "joblib/compressor.py", line 209>:
+209           RESUME                   0
+
+211           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_check_versions + NULL|self)
+              CALL                     0
+              POP_TOP
+
+212           LOAD_FAST                2 (compresslevel)
+              POP_JUMP_IF_NOT_NONE    18 (to L1)
+
+213           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (fileobj_factory + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('wb')
+              CALL                     2
+              RETURN_VALUE
+
+215   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (fileobj_factory + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('wb')
+              LOAD_FAST                2 (compresslevel)
+              LOAD_CONST               2 (('compression_level',))
+              CALL_KW                  3
+              RETURN_VALUE
+
+Disassembly of <code object decompressor_file at 0x000001D4FFC02010, file "joblib/compressor.py", line 217>:
+217           RESUME                   0
+
+219           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_check_versions + NULL|self)
+              CALL                     0
+              POP_TOP
+
+220           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (fileobj_factory + NULL|self)
+              LOAD_FAST                1 (fileobj)
+              LOAD_CONST               1 ('rb')
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object BinaryZlibFile at 0x000001D4FFBBD7A0, file "joblib/compressor.py", line 232>:
+232           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('BinaryZlibFile')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (232)
+              STORE_NAME               3 (__firstlineno__)
+
+233           LOAD_CONST               2 ("A file object providing transparent zlib (de)compression.\n\nTODO python2_drop: is it still needed since we dropped Python 2 support A\nBinaryZlibFile can act as a wrapper for an existing file object, or refer\ndirectly to a named file on disk.\n\nNote that BinaryZlibFile provides only a *binary* file interface: data read\nis returned as bytes, and data to be written should be given as bytes.\n\nThis object is an adaptation of the BZ2File object and is compatible with\nversions of python >= 2.7.\n\nIf filename is a str or bytes object, it gives the name\nof the file to be opened. Otherwise, it should be a file object,\nwhich will be used to read or write the compressed data.\n\nmode can be 'rb' for reading (default) or 'wb' for (over)writing\n\nIf mode is 'wb', compresslevel can be a number between 1\nand 9 specifying the level of compression: 1 produces the least\ncompression, and 9 produces the most compression. 3 is the default.\n")
+              STORE_NAME               4 (__doc__)
+
+256           LOAD_NAME                5 (zlib)
+              LOAD_ATTR               12 (MAX_WBITS)
+              STORE_NAME               7 (wbits)
+
+258           LOAD_CONST              25 (('rb', 3))
+              LOAD_CONST               3 (<code object __init__ at 0x000001D4FF944460, file "joblib/compressor.py", line 258>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (__init__)
+
+296           LOAD_CONST               4 (<code object close at 0x000001D4FFA914C0, file "joblib/compressor.py", line 296>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (close)
+
+322           LOAD_NAME               10 (property)
+
+323           LOAD_CONST               5 (<code object closed at 0x000001D4FFCB0A80, file "joblib/compressor.py", line 322>)
+              MAKE_FUNCTION
+
+322           CALL                     0
+
+323           STORE_NAME              11 (closed)
+
+327           LOAD_CONST               6 (<code object fileno at 0x000001D4FFCB6670, file "joblib/compressor.py", line 327>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (fileno)
+
+332           LOAD_CONST               7 (<code object seekable at 0x000001D4FFC07210, file "joblib/compressor.py", line 332>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (seekable)
+
+336           LOAD_CONST               8 (<code object readable at 0x000001D4FFCB6790, file "joblib/compressor.py", line 336>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (readable)
+
+341           LOAD_CONST               9 (<code object writable at 0x000001D4FFCB8AD0, file "joblib/compressor.py", line 341>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (writable)
+
+348           LOAD_CONST              10 (<code object _check_not_closed at 0x000001D4FFC8CBB0, file "joblib/compressor.py", line 348>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (_check_not_closed)
+
+357           LOAD_CONST              11 (<code object _check_can_read at 0x000001D4FFC174B0, file "joblib/compressor.py", line 357>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_check_can_read)
+
+362           LOAD_CONST              12 (<code object _check_can_write at 0x000001D4FFBCFEB0, file "joblib/compressor.py", line 362>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (_check_can_write)
+
+367           LOAD_CONST              13 (<code object _check_can_seek at 0x000001D4FFBE0E30, file "joblib/compressor.py", line 367>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (_check_can_seek)
+
+379           LOAD_CONST              14 (<code object _fill_buffer at 0x000001D4FFA74220, file "joblib/compressor.py", line 379>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (_fill_buffer)
+
+401           LOAD_CONST              26 ((True,))
+              LOAD_CONST              15 (<code object _read_all at 0x000001D4FF9F13F0, file "joblib/compressor.py", line 401>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              21 (_read_all)
+
+417           LOAD_CONST              26 ((True,))
+              LOAD_CONST              16 (<code object _read_block at 0x000001D4FFA91910, file "joblib/compressor.py", line 417>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              22 (_read_block)
+
+445           LOAD_CONST              27 ((-1,))
+              LOAD_CONST              17 (<code object read at 0x000001D4FFBE0FF0, file "joblib/compressor.py", line 445>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              23 (read)
+
+460           LOAD_CONST              18 (<code object readinto at 0x000001D4FFC51A50, file "joblib/compressor.py", line 460>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (readinto)
+
+468           LOAD_CONST              19 (<code object write at 0x000001D4FF9F28C0, file "joblib/compressor.py", line 468>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (write)
+
+487           LOAD_CONST              20 (<code object _rewind at 0x000001D4FFB5EF10, file "joblib/compressor.py", line 487>)
+              MAKE_FUNCTION
+              STORE_NAME              26 (_rewind)
+
+495           LOAD_CONST              28 ((0,))
+              LOAD_CONST              21 (<code object seek at 0x000001D4FF2078B0, file "joblib/compressor.py", line 495>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              27 (seek)
+
+537           LOAD_CONST              22 (<code object tell at 0x000001D4FFC17600, file "joblib/compressor.py", line 537>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (tell)
+              LOAD_CONST              23 (('_buffer', '_buffer_offset', '_closefp', '_compressor', '_decompressor', '_fp', '_lock', '_mode', '_pos', '_size', 'compresslevel'))
+              STORE_NAME              29 (__static_attributes__)
+              RETURN_CONST            24 (None)
+
+Disassembly of <code object __init__ at 0x000001D4FF944460, file "joblib/compressor.py", line 258>:
+258           RESUME                   0
+
+261           LOAD_GLOBAL              1 (RLock + NULL)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (_lock)
+
+262           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (_fp)
+
+263           LOAD_CONST               1 (False)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (_closefp)
+
+264           LOAD_GLOBAL              8 (_MODE_CLOSED)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (_mode)
+
+265           LOAD_CONST               2 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (_pos)
+
+266           LOAD_CONST               3 (-1)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (_size)
+
+267           LOAD_FAST_LOAD_FAST     48 (compresslevel, self)
+              STORE_ATTR               8 (compresslevel)
+
+269           LOAD_GLOBAL             19 (isinstance + NULL)
+              LOAD_FAST                3 (compresslevel)
+              LOAD_GLOBAL             20 (int)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L2)
+              LOAD_CONST               4 (1)
+              LOAD_FAST                3 (compresslevel)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        6 (to L1)
+              LOAD_CONST               5 (9)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_TRUE        28 (to L3)
+              JUMP_FORWARD             1 (to L2)
+      L1:     POP_TOP
+
+270   L2:     LOAD_GLOBAL             23 (ValueError + NULL)
+
+271           LOAD_CONST               6 ("'compresslevel' must be an integer between 1 and 9. You provided 'compresslevel={}'")
+
+272           LOAD_ATTR               25 (format + NULL|self)
+              LOAD_FAST                3 (compresslevel)
+              CALL                     1
+
+270           CALL                     1
+              RAISE_VARARGS            1
+
+275   L3:     LOAD_FAST                2 (mode)
+              LOAD_CONST               7 ('rb')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       63 (to L4)
+
+276           LOAD_GLOBAL             26 (_MODE_READ)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (_mode)
+
+277           LOAD_GLOBAL             28 (zlib)
+              LOAD_ATTR               30 (decompressobj)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               32 (wbits)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR              17 (_decompressor)
+
+278           LOAD_CONST               8 (b'')
+              LOAD_FAST                0 (self)
+              STORE_ATTR              18 (_buffer)
+
+279           LOAD_CONST               2 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              19 (_buffer_offset)
+              JUMP_FORWARD           112 (to L6)
+
+280   L4:     LOAD_FAST                2 (mode)
+              LOAD_CONST               9 ('wb')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       91 (to L5)
+
+281           LOAD_GLOBAL             40 (_MODE_WRITE)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (_mode)
+
+282           LOAD_GLOBAL             28 (zlib)
+              LOAD_ATTR               42 (compressobj)
+              PUSH_NULL
+
+283           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (compresslevel)
+              LOAD_GLOBAL             28 (zlib)
+              LOAD_ATTR               44 (DEFLATED)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               32 (wbits)
+              LOAD_GLOBAL             28 (zlib)
+              LOAD_ATTR               46 (DEF_MEM_LEVEL)
+              LOAD_CONST               2 (0)
+
+282           CALL                     5
+              LOAD_FAST                0 (self)
+              STORE_ATTR              24 (_compressor)
+              JUMP_FORWARD            15 (to L6)
+
+286   L5:     LOAD_GLOBAL             23 (ValueError + NULL)
+              LOAD_CONST              10 ('Invalid mode: ')
+              LOAD_FAST                2 (mode)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              RAISE_VARARGS            1
+
+288   L6:     LOAD_GLOBAL             19 (isinstance + NULL)
+              LOAD_FAST                1 (filename)
+              LOAD_GLOBAL             50 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       35 (to L7)
+
+289           LOAD_GLOBAL             52 (io)
+              LOAD_ATTR               54 (open)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     18 (filename, mode)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (_fp)
+
+290           LOAD_CONST              11 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (_closefp)
+              RETURN_CONST             0 (None)
+
+291   L7:     LOAD_GLOBAL             57 (hasattr + NULL)
+              LOAD_FAST                1 (filename)
+              LOAD_CONST              12 ('read')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        17 (to L8)
+              LOAD_GLOBAL             57 (hasattr + NULL)
+              LOAD_FAST                1 (filename)
+              LOAD_CONST              13 ('write')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L9)
+
+292   L8:     LOAD_FAST_LOAD_FAST     16 (filename, self)
+              STORE_ATTR               2 (_fp)
+              RETURN_CONST             0 (None)
+
+294   L9:     LOAD_GLOBAL             59 (TypeError + NULL)
+              LOAD_CONST              14 ('filename must be a str or bytes object, or a file')
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object close at 0x000001D4FFA914C0, file "joblib/compressor.py", line 296>:
+ 296            RESUME                   0
+
+ 302            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_lock)
+                BEFORE_WITH
+        L1:     POP_TOP
+
+ 303            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_mode)
+                LOAD_GLOBAL              4 (_MODE_CLOSED)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       10 (to L3)
+
+ 304            NOP
+
+ 302    L2:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+ 305    L3:     NOP
+
+ 306    L4:     LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_mode)
+                LOAD_GLOBAL              6 (_MODE_READ)
+                LOAD_GLOBAL              8 (_MODE_READ_EOF)
+                BUILD_TUPLE              2
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        8 (to L5)
+
+ 307            LOAD_CONST               1 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               5 (_decompressor)
+                JUMP_FORWARD            78 (to L6)
+
+ 308    L5:     LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_mode)
+                LOAD_GLOBAL             12 (_MODE_WRITE)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       58 (to L6)
+
+ 309            LOAD_FAST                0 (self)
+                LOAD_ATTR               14 (_fp)
+                LOAD_ATTR               17 (write + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (_compressor)
+                LOAD_ATTR               21 (flush + NULL|self)
+                CALL                     0
+                CALL                     1
+                POP_TOP
+
+ 310            LOAD_CONST               1 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               9 (_compressor)
+
+ 312    L6:     NOP
+
+ 313    L7:     LOAD_FAST                0 (self)
+                LOAD_ATTR               22 (_closefp)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       26 (to L8)
+
+ 314            LOAD_FAST                0 (self)
+                LOAD_ATTR               14 (_fp)
+                LOAD_ATTR               25 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 316    L8:     LOAD_CONST               1 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (_fp)
+
+ 317            LOAD_CONST               2 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              11 (_closefp)
+
+ 318            LOAD_GLOBAL              4 (_MODE_CLOSED)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               1 (_mode)
+
+ 319            LOAD_CONST               3 (b'')
+                LOAD_FAST                0 (self)
+                STORE_ATTR              13 (_buffer)
+
+ 320            LOAD_CONST               4 (0)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              14 (_buffer_offset)
+        L9:     NOP
+
+ 302            LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+  --   L10:     PUSH_EXC_INFO
+
+ 316            LOAD_CONST               1 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (_fp)
+
+ 317            LOAD_CONST               2 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              11 (_closefp)
+
+ 318            LOAD_GLOBAL              4 (_MODE_CLOSED)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               1 (_mode)
+
+ 319            LOAD_CONST               3 (b'')
+                LOAD_FAST                0 (self)
+                STORE_ATTR              13 (_buffer)
+
+ 320            LOAD_CONST               4 (0)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              14 (_buffer_offset)
+                RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L12:     PUSH_EXC_INFO
+
+ 312   L13:     NOP
+
+ 313   L14:     LOAD_FAST                0 (self)
+                LOAD_ATTR               22 (_closefp)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       26 (to L15)
+
+ 314            LOAD_FAST                0 (self)
+                LOAD_ATTR               14 (_fp)
+                LOAD_ATTR               25 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 316   L15:     LOAD_CONST               1 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (_fp)
+
+ 317            LOAD_CONST               2 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              11 (_closefp)
+
+ 318            LOAD_GLOBAL              4 (_MODE_CLOSED)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               1 (_mode)
+
+ 319            LOAD_CONST               3 (b'')
+                LOAD_FAST                0 (self)
+                STORE_ATTR              13 (_buffer)
+
+ 320            LOAD_CONST               4 (0)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              14 (_buffer_offset)
+                RERAISE                  0
+
+  --   L16:     PUSH_EXC_INFO
+
+ 316            LOAD_CONST               1 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (_fp)
+
+ 317            LOAD_CONST               2 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              11 (_closefp)
+
+ 318            LOAD_GLOBAL              4 (_MODE_CLOSED)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               1 (_mode)
+
+ 319            LOAD_CONST               3 (b'')
+                LOAD_FAST                0 (self)
+                STORE_ATTR              13 (_buffer)
+
+ 320            LOAD_CONST               4 (0)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              14 (_buffer_offset)
+                RERAISE                  0
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 302   L19:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L20)
+                RERAISE                  2
+       L20:     POP_TOP
+       L21:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L19 [1] lasti
+  L4 to L6 -> L12 [1]
+  L7 to L8 -> L10 [1]
+  L8 to L9 -> L19 [1] lasti
+  L10 to L11 -> L11 [2] lasti
+  L11 to L12 -> L19 [1] lasti
+  L12 to L13 -> L18 [2] lasti
+  L14 to L15 -> L16 [3]
+  L15 to L16 -> L18 [2] lasti
+  L16 to L17 -> L17 [4] lasti
+  L17 to L18 -> L18 [2] lasti
+  L18 to L19 -> L19 [1] lasti
+  L19 to L21 -> L22 [3] lasti
+
+Disassembly of <code object closed at 0x000001D4FFCB0A80, file "joblib/compressor.py", line 322>:
+322           RESUME                   0
+
+325           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_mode)
+              LOAD_GLOBAL              2 (_MODE_CLOSED)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object fileno at 0x000001D4FFCB6670, file "joblib/compressor.py", line 327>:
+327           RESUME                   0
+
+329           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_check_not_closed + NULL|self)
+              CALL                     0
+              POP_TOP
+
+330           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_fp)
+              LOAD_ATTR                5 (fileno + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object seekable at 0x000001D4FFC07210, file "joblib/compressor.py", line 332>:
+332           RESUME                   0
+
+334           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (readable + NULL|self)
+              CALL                     0
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       26 (to L1)
+              POP_TOP
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_fp)
+              LOAD_ATTR                5 (seekable + NULL|self)
+              CALL                     0
+      L1:     RETURN_VALUE
+
+Disassembly of <code object readable at 0x000001D4FFCB6790, file "joblib/compressor.py", line 336>:
+336           RESUME                   0
+
+338           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_check_not_closed + NULL|self)
+              CALL                     0
+              POP_TOP
+
+339           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_mode)
+              LOAD_GLOBAL              4 (_MODE_READ)
+              LOAD_GLOBAL              6 (_MODE_READ_EOF)
+              BUILD_TUPLE              2
+              CONTAINS_OP              0
+              RETURN_VALUE
+
+Disassembly of <code object writable at 0x000001D4FFCB8AD0, file "joblib/compressor.py", line 341>:
+341           RESUME                   0
+
+343           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_check_not_closed + NULL|self)
+              CALL                     0
+              POP_TOP
+
+344           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_mode)
+              LOAD_GLOBAL              4 (_MODE_WRITE)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object _check_not_closed at 0x000001D4FFC8CBB0, file "joblib/compressor.py", line 348>:
+348           RESUME                   0
+
+349           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (closed)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       64 (to L2)
+
+350           LOAD_GLOBAL              3 (getattr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_fp)
+              LOAD_CONST               1 ('name')
+              LOAD_CONST               0 (None)
+              CALL                     3
+              STORE_FAST               1 (fname)
+
+351           LOAD_CONST               2 ('I/O operation on closed file')
+              STORE_FAST               2 (msg)
+
+352           LOAD_FAST                1 (fname)
+              POP_JUMP_IF_NONE        20 (to L1)
+
+353           LOAD_FAST                2 (msg)
+              LOAD_CONST               3 (' {}')
+              LOAD_ATTR                7 (format + NULL|self)
+              LOAD_FAST                1 (fname)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (msg)
+
+354   L1:     LOAD_FAST                2 (msg)
+              LOAD_CONST               4 ('.')
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (msg)
+
+355           LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_FAST                2 (msg)
+              CALL                     1
+              RAISE_VARARGS            1
+
+349   L2:     RETURN_CONST             0 (None)
+
+Disassembly of <code object _check_can_read at 0x000001D4FFC174B0, file "joblib/compressor.py", line 357>:
+357           RESUME                   0
+
+358           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_mode)
+              LOAD_GLOBAL              2 (_MODE_READ)
+              LOAD_GLOBAL              4 (_MODE_READ_EOF)
+              BUILD_TUPLE              2
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       38 (to L1)
+
+359           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_check_not_closed + NULL|self)
+              CALL                     0
+              POP_TOP
+
+360           LOAD_GLOBAL              8 (io)
+              LOAD_ATTR               10 (UnsupportedOperation)
+              PUSH_NULL
+              LOAD_CONST               1 ('File not open for reading')
+              CALL                     1
+              RAISE_VARARGS            1
+
+358   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object _check_can_write at 0x000001D4FFBCFEB0, file "joblib/compressor.py", line 362>:
+362           RESUME                   0
+
+363           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_mode)
+              LOAD_GLOBAL              2 (_MODE_WRITE)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       38 (to L1)
+
+364           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (_check_not_closed + NULL|self)
+              CALL                     0
+              POP_TOP
+
+365           LOAD_GLOBAL              6 (io)
+              LOAD_ATTR                8 (UnsupportedOperation)
+              PUSH_NULL
+              LOAD_CONST               1 ('File not open for writing')
+              CALL                     1
+              RAISE_VARARGS            1
+
+363   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object _check_can_seek at 0x000001D4FFBE0E30, file "joblib/compressor.py", line 367>:
+367           RESUME                   0
+
+368           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_mode)
+              LOAD_GLOBAL              2 (_MODE_READ)
+              LOAD_GLOBAL              4 (_MODE_READ_EOF)
+              BUILD_TUPLE              2
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       38 (to L1)
+
+369           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_check_not_closed + NULL|self)
+              CALL                     0
+              POP_TOP
+
+370           LOAD_GLOBAL              8 (io)
+              LOAD_ATTR               10 (UnsupportedOperation)
+              PUSH_NULL
+
+371           LOAD_CONST               1 ('Seeking is only supported on files open for reading')
+
+370           CALL                     1
+              RAISE_VARARGS            1
+
+373   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (_fp)
+              LOAD_ATTR               15 (seekable + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE        22 (to L2)
+
+374           LOAD_GLOBAL              8 (io)
+              LOAD_ATTR               10 (UnsupportedOperation)
+              PUSH_NULL
+
+375           LOAD_CONST               2 ('The underlying file object does not support seeking')
+
+374           CALL                     1
+              RAISE_VARARGS            1
+
+373   L2:     RETURN_CONST             0 (None)
+
+Disassembly of <code object _fill_buffer at 0x000001D4FFA74220, file "joblib/compressor.py", line 379>:
+ 379            RESUME                   0
+
+ 380            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_mode)
+                LOAD_GLOBAL              2 (_MODE_READ_EOF)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        1 (to L1)
+
+ 381            RETURN_CONST             1 (False)
+
+ 384    L1:     LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_buffer_offset)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (_buffer)
+                CALL                     1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      151 (to L6)
+
+ 385    L2:     NOP
+
+ 386    L3:     LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_decompressor)
+                LOAD_ATTR               12 (unused_data)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        31 (to L4)
+                POP_TOP
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               14 (_fp)
+                LOAD_ATTR               17 (read + NULL|self)
+                LOAD_GLOBAL             18 (_BUFFER_SIZE)
+                CALL                     1
+        L4:     STORE_FAST               1 (rawblock)
+
+ 387            LOAD_FAST                1 (rawblock)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         6 (to L5)
+
+ 388            LOAD_GLOBAL             20 (EOFError)
+                RAISE_VARARGS            1
+
+ 387    L5:     NOP
+
+ 395            LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_decompressor)
+                LOAD_ATTR               23 (decompress + NULL|self)
+                LOAD_FAST                1 (rawblock)
+                CALL                     1
+                LOAD_FAST                0 (self)
+                STORE_ATTR               4 (_buffer)
+
+ 396            LOAD_CONST               2 (0)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               2 (_buffer_offset)
+
+ 384            LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_buffer_offset)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (_buffer)
+                CALL                     1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L6)
+                JUMP_BACKWARD          151 (to L2)
+
+ 397    L6:     RETURN_CONST             3 (True)
+
+  --    L7:     PUSH_EXC_INFO
+
+ 389            LOAD_GLOBAL             20 (EOFError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       31 (to L9)
+                POP_TOP
+
+ 391            LOAD_GLOBAL              2 (_MODE_READ_EOF)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               0 (_mode)
+
+ 392            LOAD_FAST                0 (self)
+                LOAD_ATTR               24 (_pos)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              13 (_size)
+
+ 393    L8:     POP_EXCEPT
+                RETURN_CONST             1 (False)
+
+ 389    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L5 -> L7 [0]
+  L7 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+
+Disassembly of <code object _read_all at 0x000001D4FF9F13F0, file "joblib/compressor.py", line 401>:
+401           RESUME                   0
+
+403           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_buffer)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_buffer_offset)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (_buffer)
+
+404           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (_buffer_offset)
+
+406           BUILD_LIST               0
+              STORE_FAST               2 (blocks)
+
+407           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (_fill_buffer + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE      104 (to L3)
+
+408   L1:     LOAD_FAST                1 (return_data)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L2)
+
+409           LOAD_FAST                2 (blocks)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_buffer)
+              CALL                     1
+              POP_TOP
+
+410   L2:     LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                8 (_pos)
+              LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_buffer)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               4 (_pos)
+
+411           LOAD_CONST               2 (b'')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (_buffer)
+
+407           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (_fill_buffer + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L3)
+              JUMP_BACKWARD          104 (to L1)
+
+412   L3:     LOAD_FAST                1 (return_data)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L4)
+
+413           LOAD_CONST               2 (b'')
+              LOAD_ATTR               13 (join + NULL|self)
+              LOAD_FAST                2 (blocks)
+              CALL                     1
+              RETURN_VALUE
+
+412   L4:     RETURN_CONST             0 (None)
+
+Disassembly of <code object _read_block at 0x000001D4FFA91910, file "joblib/compressor.py", line 417>:
+417           RESUME                   0
+
+419           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_buffer_offset)
+              LOAD_FAST                1 (n_bytes)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (end)
+
+420           LOAD_FAST                3 (end)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_buffer)
+              CALL                     1
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       72 (to L2)
+
+421           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_buffer)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_buffer_offset)
+              LOAD_FAST                3 (end)
+              BINARY_SLICE
+              STORE_FAST               4 (data)
+
+422           LOAD_FAST_LOAD_FAST     48 (end, self)
+              STORE_ATTR               0 (_buffer_offset)
+
+423           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                6 (_pos)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                4 (data)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               3 (_pos)
+
+424           LOAD_FAST                2 (return_data)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L1)
+              LOAD_FAST                4 (data)
+              RETURN_VALUE
+      L1:     LOAD_CONST               0 (None)
+              RETURN_VALUE
+
+427   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_buffer)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_buffer_offset)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (_buffer)
+
+428           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (_buffer_offset)
+
+430           BUILD_LIST               0
+              STORE_FAST               5 (blocks)
+
+431           LOAD_FAST                1 (n_bytes)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE      184 (to L7)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (_fill_buffer + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE      163 (to L7)
+
+432   L3:     LOAD_FAST                1 (n_bytes)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_buffer)
+              CALL                     1
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       22 (to L4)
+
+433           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_buffer)
+              LOAD_CONST               0 (None)
+              LOAD_FAST                1 (n_bytes)
+              BINARY_SLICE
+              STORE_FAST               4 (data)
+
+434           LOAD_FAST_LOAD_FAST     16 (n_bytes, self)
+              STORE_ATTR               0 (_buffer_offset)
+              JUMP_FORWARD            19 (to L5)
+
+436   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_buffer)
+              STORE_FAST               4 (data)
+
+437           LOAD_CONST               2 (b'')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (_buffer)
+
+438   L5:     LOAD_FAST                2 (return_data)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L6)
+
+439           LOAD_FAST                5 (blocks)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                4 (data)
+              CALL                     1
+              POP_TOP
+
+440   L6:     LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                6 (_pos)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                4 (data)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               3 (_pos)
+
+441           LOAD_FAST                1 (n_bytes)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                4 (data)
+              CALL                     1
+              BINARY_OP               23 (-=)
+              STORE_FAST               1 (n_bytes)
+
+431           LOAD_FAST                1 (n_bytes)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       23 (to L7)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (_fill_buffer + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L7)
+              JUMP_BACKWARD          163 (to L3)
+
+442   L7:     LOAD_FAST                2 (return_data)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L8)
+
+443           LOAD_CONST               2 (b'')
+              LOAD_ATTR               13 (join + NULL|self)
+              LOAD_FAST                5 (blocks)
+              CALL                     1
+              RETURN_VALUE
+
+442   L8:     RETURN_CONST             0 (None)
+
+Disassembly of <code object read at 0x000001D4FFBE0FF0, file "joblib/compressor.py", line 445>:
+ 445            RESUME                   0
+
+ 451            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_lock)
+                BEFORE_WITH
+        L1:     POP_TOP
+
+ 452            LOAD_FAST                0 (self)
+                LOAD_ATTR                3 (_check_can_read + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 453            LOAD_FAST                1 (size)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       10 (to L3)
+
+ 454            NOP
+
+ 451    L2:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             3 (b'')
+
+ 455    L3:     LOAD_FAST                1 (size)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       25 (to L5)
+
+ 456            LOAD_FAST                0 (self)
+                LOAD_ATTR                5 (_read_all + NULL|self)
+                CALL                     0
+
+ 451    L4:     SWAP                     2
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 458    L5:     LOAD_FAST                0 (self)
+                LOAD_ATTR                7 (_read_block + NULL|self)
+                LOAD_FAST                1 (size)
+                CALL                     1
+
+ 451    L6:     SWAP                     2
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+        L7:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L8)
+                RERAISE                  2
+        L8:     POP_TOP
+        L9:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             2 (None)
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [1] lasti
+  L3 to L4 -> L7 [1] lasti
+  L5 to L6 -> L7 [1] lasti
+  L7 to L9 -> L10 [3] lasti
+
+Disassembly of <code object readinto at 0x000001D4FFC51A50, file "joblib/compressor.py", line 460>:
+ 460           RESUME                   0
+
+ 465           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_lock)
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 466           LOAD_GLOBAL              2 (io)
+               LOAD_ATTR                4 (BufferedIOBase)
+               LOAD_ATTR                7 (readinto + NULL|self)
+               LOAD_FAST_LOAD_FAST      1 (self, b)
+               CALL                     2
+
+ 465   L2:     SWAP                     2
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L4)
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [1] lasti
+  L3 to L5 -> L6 [3] lasti
+
+Disassembly of <code object write at 0x000001D4FF9F28C0, file "joblib/compressor.py", line 468>:
+ 468           RESUME                   0
+
+ 475           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_lock)
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 476           LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (_check_can_write + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 478           LOAD_GLOBAL              5 (isinstance + NULL)
+               LOAD_FAST                1 (data)
+               LOAD_GLOBAL              6 (memoryview)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       16 (to L2)
+
+ 479           LOAD_FAST                1 (data)
+               LOAD_ATTR                9 (tobytes + NULL|self)
+               CALL                     0
+               STORE_FAST               1 (data)
+
+ 481   L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (_compressor)
+               LOAD_ATTR               13 (compress + NULL|self)
+               LOAD_FAST                1 (data)
+               CALL                     1
+               STORE_FAST               2 (compressed)
+
+ 482           LOAD_FAST                0 (self)
+               LOAD_ATTR               14 (_fp)
+               LOAD_ATTR               17 (write + NULL|self)
+               LOAD_FAST                2 (compressed)
+               CALL                     1
+               POP_TOP
+
+ 483           LOAD_FAST                0 (self)
+               COPY                     1
+               LOAD_ATTR               18 (_pos)
+               LOAD_GLOBAL             21 (len + NULL)
+               LOAD_FAST                1 (data)
+               CALL                     1
+               BINARY_OP               13 (+=)
+               SWAP                     2
+               STORE_ATTR               9 (_pos)
+
+ 484           LOAD_GLOBAL             21 (len + NULL)
+               LOAD_FAST                1 (data)
+               CALL                     1
+
+ 475   L3:     SWAP                     2
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+       L4:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L5)
+               RERAISE                  2
+       L5:     POP_TOP
+       L6:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L4 [1] lasti
+  L4 to L6 -> L7 [3] lasti
+
+Disassembly of <code object _rewind at 0x000001D4FFB5EF10, file "joblib/compressor.py", line 487>:
+487           RESUME                   0
+
+488           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_fp)
+              LOAD_ATTR                3 (seek + NULL|self)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               1 (0)
+              CALL                     2
+              POP_TOP
+
+489           LOAD_GLOBAL              4 (_MODE_READ)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (_mode)
+
+490           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (_pos)
+
+491           LOAD_GLOBAL             10 (zlib)
+              LOAD_ATTR               12 (decompressobj)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (wbits)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (_decompressor)
+
+492           LOAD_CONST               2 (b'')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               9 (_buffer)
+
+493           LOAD_CONST               1 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              10 (_buffer_offset)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object seek at 0x000001D4FF2078B0, file "joblib/compressor.py", line 495>:
+ 495            RESUME                   0
+
+ 510            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_lock)
+                BEFORE_WITH
+        L1:     POP_TOP
+
+ 511            LOAD_FAST                0 (self)
+                LOAD_ATTR                3 (_check_can_seek + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 514            LOAD_FAST                2 (whence)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        1 (to L2)
+
+ 515            JUMP_FORWARD            90 (to L6)
+
+ 516    L2:     LOAD_FAST                2 (whence)
+                LOAD_CONST               2 (1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       16 (to L3)
+
+ 517            LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_pos)
+                LOAD_FAST                1 (offset)
+                BINARY_OP                0 (+)
+                STORE_FAST               1 (offset)
+                JUMP_FORWARD            68 (to L6)
+
+ 518    L3:     LOAD_FAST                2 (whence)
+                LOAD_CONST               3 (2)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       47 (to L5)
+
+ 520            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_size)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       15 (to L4)
+
+ 521            LOAD_FAST                0 (self)
+                LOAD_ATTR                9 (_read_all + NULL|self)
+                LOAD_CONST               4 (False)
+                LOAD_CONST               5 (('return_data',))
+                CALL_KW                  1
+                POP_TOP
+
+ 522    L4:     LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_size)
+                LOAD_FAST                1 (offset)
+                BINARY_OP                0 (+)
+                STORE_FAST               1 (offset)
+                JUMP_FORWARD            15 (to L6)
+
+ 524    L5:     LOAD_GLOBAL             11 (ValueError + NULL)
+                LOAD_CONST               6 ('Invalid value for whence: ')
+                LOAD_FAST                2 (whence)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 527    L6:     LOAD_FAST_LOAD_FAST     16 (offset, self)
+                LOAD_ATTR                4 (_pos)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       17 (to L7)
+
+ 528            LOAD_FAST                0 (self)
+                LOAD_ATTR               13 (_rewind + NULL|self)
+                CALL                     0
+                POP_TOP
+                JUMP_FORWARD            14 (to L8)
+
+ 530    L7:     LOAD_FAST_LOAD_FAST     16 (offset, self)
+                LOAD_ATTR                4 (_pos)
+                BINARY_OP               23 (-=)
+                STORE_FAST               1 (offset)
+
+ 533    L8:     LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (_read_block + NULL|self)
+                LOAD_FAST                1 (offset)
+                LOAD_CONST               4 (False)
+                LOAD_CONST               5 (('return_data',))
+                CALL_KW                  2
+                POP_TOP
+
+ 535            LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_pos)
+
+ 510    L9:     SWAP                     2
+                LOAD_CONST               7 (None)
+                LOAD_CONST               7 (None)
+                LOAD_CONST               7 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+       L10:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L11)
+                RERAISE                  2
+       L11:     POP_TOP
+       L12:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             7 (None)
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L9 -> L10 [1] lasti
+  L10 to L12 -> L13 [3] lasti
+
+Disassembly of <code object tell at 0x000001D4FFC17600, file "joblib/compressor.py", line 537>:
+ 537           RESUME                   0
+
+ 539           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_lock)
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 540           LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (_check_not_closed + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 541           LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (_pos)
+
+ 539   L2:     SWAP                     2
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L4)
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [1] lasti
+  L3 to L5 -> L6 [3] lasti
+
+Disassembly of <code object ZlibCompressorWrapper at 0x000001D4FFCB0D50, file "joblib/compressor.py", line 544>:
+544           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ZlibCompressorWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (544)
+              STORE_NAME               3 (__firstlineno__)
+
+545           LOAD_CONST               2 (<code object __init__ at 0x000001D4FFCB8CF0, file "joblib/compressor.py", line 545>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x000001D4FFCB8CF0, file "joblib/compressor.py", line 545>:
+545           RESUME                   0
+
+546           LOAD_GLOBAL              0 (CompressorWrapper)
+              LOAD_ATTR                3 (__init__ + NULL|self)
+
+547           LOAD_FAST                0 (self)
+              LOAD_GLOBAL              4 (BinaryZlibFile)
+              LOAD_GLOBAL              6 (_ZLIB_PREFIX)
+              LOAD_CONST               1 ('.z')
+
+546           LOAD_CONST               2 (('obj', 'prefix', 'extension'))
+              CALL_KW                  4
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object BinaryGzipFile at 0x000001D4FFCB0E40, file "joblib/compressor.py", line 551>:
+551           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('BinaryGzipFile')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (551)
+              STORE_NAME               3 (__firstlineno__)
+
+552           LOAD_CONST               2 ("A file object providing transparent gzip (de)compression.\n\nIf filename is a str or bytes object, it gives the name\nof the file to be opened. Otherwise, it should be a file object,\nwhich will be used to read or write the compressed data.\n\nmode can be 'rb' for reading (default) or 'wb' for (over)writing\n\nIf mode is 'wb', compresslevel can be a number between 1\nand 9 specifying the level of compression: 1 produces the least\ncompression, and 9 produces the most compression. 3 is the default.\n")
+              STORE_NAME               4 (__doc__)
+
+565           LOAD_CONST               3 (31)
+              STORE_NAME               5 (wbits)
+              LOAD_CONST               4 (())
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object GzipCompressorWrapper at 0x000001D4FFCB0F30, file "joblib/compressor.py", line 568>:
+568           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('GzipCompressorWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (568)
+              STORE_NAME               3 (__firstlineno__)
+
+569           LOAD_CONST               2 (<code object __init__ at 0x000001D4FFCB8E00, file "joblib/compressor.py", line 569>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x000001D4FFCB8E00, file "joblib/compressor.py", line 569>:
+569           RESUME                   0
+
+570           LOAD_GLOBAL              0 (CompressorWrapper)
+              LOAD_ATTR                3 (__init__ + NULL|self)
+
+571           LOAD_FAST                0 (self)
+              LOAD_GLOBAL              4 (BinaryGzipFile)
+              LOAD_GLOBAL              6 (_GZIP_PREFIX)
+              LOAD_CONST               1 ('.gz')
+
+570           LOAD_CONST               2 (('obj', 'prefix', 'extension'))
+              CALL_KW                  4
+              POP_TOP
+              RETURN_CONST             0 (None)

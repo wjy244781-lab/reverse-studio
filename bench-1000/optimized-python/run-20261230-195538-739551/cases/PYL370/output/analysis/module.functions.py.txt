@@ -1,0 +1,9 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 24 行
+def _maybe_view_as_subclass(original_array, new_array):
+    if type(original_array) is not type(new_array):
+        new_array = new_array.view(type=type(original_array))
+        if new_array.__array_finalize__:
+            new_array.__array_finalize__(original_array)
+    return new_array

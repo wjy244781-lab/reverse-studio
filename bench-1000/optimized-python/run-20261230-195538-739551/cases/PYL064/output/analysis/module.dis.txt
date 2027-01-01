@@ -1,0 +1,744 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('BaseHTTPServer that implements the Python WSGI protocol (PEP 3333)\n\nThis is both an example of how WSGI can be implemented, and a basis for running\nsimple web applications on a local machine, such as might be done when testing\nor debugging an application.  It has not been reviewed for security issues,\nhowever, and we strongly recommend that you use a "real" web server for\nproduction use.\n\nFor example usage, see the \'if __name__=="__main__"\' block at the end of the\nmodule.  See also the BaseHTTPServer module docs for other API information.\n')
+               STORE_NAME               0 (__doc__)
+
+  13           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (('BaseHTTPRequestHandler', 'HTTPServer'))
+               IMPORT_NAME              1 (http.server)
+               IMPORT_FROM              2 (BaseHTTPRequestHandler)
+               STORE_NAME               2 (BaseHTTPRequestHandler)
+               IMPORT_FROM              3 (HTTPServer)
+               STORE_NAME               3 (HTTPServer)
+               POP_TOP
+
+  14           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (None)
+               IMPORT_NAME              4 (sys)
+               STORE_NAME               4 (sys)
+
+  15           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (None)
+               IMPORT_NAME              5 (urllib.parse)
+               STORE_NAME               6 (urllib)
+
+  16           LOAD_CONST               1 (0)
+               LOAD_CONST               4 (('SimpleHandler',))
+               IMPORT_NAME              7 (wsgiref.handlers)
+               IMPORT_FROM              8 (SimpleHandler)
+               STORE_NAME               8 (SimpleHandler)
+               POP_TOP
+
+  17           LOAD_CONST               1 (0)
+               LOAD_CONST               5 (('python_implementation',))
+               IMPORT_NAME              9 (platform)
+               IMPORT_FROM             10 (python_implementation)
+               STORE_NAME              10 (python_implementation)
+               POP_TOP
+
+  19           LOAD_CONST               6 ('0.2')
+               STORE_NAME              11 (__version__)
+
+  20           BUILD_LIST               0
+               LOAD_CONST               7 (('WSGIServer', 'WSGIRequestHandler', 'demo_app', 'make_server'))
+               LIST_EXTEND              1
+               STORE_NAME              12 (__all__)
+
+  23           LOAD_CONST               8 ('WSGIServer/')
+               LOAD_NAME               11 (__version__)
+               BINARY_OP                0 (+)
+               STORE_NAME              13 (server_version)
+
+  24           LOAD_NAME               10 (python_implementation)
+               PUSH_NULL
+               CALL                     0
+               LOAD_CONST               9 ('/')
+               BINARY_OP                0 (+)
+               LOAD_NAME                4 (sys)
+               LOAD_ATTR               28 (version)
+               LOAD_ATTR               31 (split + NULL|self)
+               CALL                     0
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               BINARY_OP                0 (+)
+               STORE_NAME              16 (sys_version)
+
+  25           LOAD_NAME               13 (server_version)
+               LOAD_CONST              10 (' ')
+               BINARY_OP                0 (+)
+               LOAD_NAME               16 (sys_version)
+               BINARY_OP                0 (+)
+               STORE_NAME              17 (software_version)
+
+  28           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              11 (<code object ServerHandler at 0x0000025B7E6685D0, file "wsgiref/simple_server.py", line 28>)
+               MAKE_FUNCTION
+               LOAD_CONST              12 ('ServerHandler')
+               LOAD_NAME                8 (SimpleHandler)
+               CALL                     3
+               STORE_NAME              18 (ServerHandler)
+
+  42           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              13 (<code object WSGIServer at 0x0000025B7E6DA730, file "wsgiref/simple_server.py", line 42>)
+               MAKE_FUNCTION
+               LOAD_CONST              14 ('WSGIServer')
+               LOAD_NAME                3 (HTTPServer)
+               CALL                     3
+               STORE_NAME              19 (WSGIServer)
+
+  71           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              15 (<code object WSGIRequestHandler at 0x0000025B7E6DA830, file "wsgiref/simple_server.py", line 71>)
+               MAKE_FUNCTION
+               LOAD_CONST              16 ('WSGIRequestHandler')
+               LOAD_NAME                2 (BaseHTTPRequestHandler)
+               CALL                     3
+               STORE_NAME              20 (WSGIRequestHandler)
+
+ 134           LOAD_CONST              17 (<code object demo_app at 0x0000025B7E65CCE0, file "wsgiref/simple_server.py", line 134>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (demo_app)
+
+ 147           LOAD_NAME               19 (WSGIServer)
+               LOAD_NAME               20 (WSGIRequestHandler)
+
+ 146           BUILD_TUPLE              2
+               LOAD_CONST              18 (<code object make_server at 0x0000025B7E672230, file "wsgiref/simple_server.py", line 146>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              22 (make_server)
+
+ 155           LOAD_NAME               23 (__name__)
+               LOAD_CONST              19 ('__main__')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      102 (to L3)
+
+ 156           LOAD_NAME               22 (make_server)
+               PUSH_NULL
+               LOAD_CONST              20 ('')
+               LOAD_CONST              21 (8000)
+               LOAD_NAME               21 (demo_app)
+               CALL                     3
+               BEFORE_WITH
+       L1:     STORE_NAME              24 (httpd)
+
+ 157           LOAD_NAME               24 (httpd)
+               LOAD_ATTR               50 (socket)
+               LOAD_ATTR               53 (getsockname + NULL|self)
+               CALL                     0
+               STORE_NAME              27 (sa)
+
+ 158           LOAD_NAME               28 (print)
+               PUSH_NULL
+               LOAD_CONST              22 ('Serving HTTP on')
+               LOAD_NAME               27 (sa)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               LOAD_CONST              23 ('port')
+               LOAD_NAME               27 (sa)
+               LOAD_CONST              24 (1)
+               BINARY_SUBSCR
+               LOAD_CONST              25 ('...')
+               CALL                     5
+               POP_TOP
+
+ 159           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (None)
+               IMPORT_NAME             29 (webbrowser)
+               STORE_NAME              29 (webbrowser)
+
+ 160           LOAD_NAME               29 (webbrowser)
+               LOAD_ATTR               60 (open)
+               PUSH_NULL
+               LOAD_CONST              26 ('http://localhost:8000/xyz?abc')
+               CALL                     1
+               POP_TOP
+
+ 161           LOAD_NAME               24 (httpd)
+               LOAD_ATTR               63 (handle_request + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 156   L2:     LOAD_CONST               3 (None)
+               LOAD_CONST               3 (None)
+               LOAD_CONST               3 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_CONST             3 (None)
+
+ 155   L3:     RETURN_CONST             3 (None)
+
+ 156   L4:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L5)
+               RERAISE                  2
+       L5:     POP_TOP
+       L6:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             3 (None)
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [1] lasti
+  L4 to L6 -> L7 [3] lasti
+
+Disassembly of <code object ServerHandler at 0x0000025B7E6685D0, file "wsgiref/simple_server.py", line 28>:
+ 28           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ServerHandler')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (28)
+              STORE_NAME               3 (__firstlineno__)
+
+ 30           LOAD_NAME                4 (software_version)
+              STORE_NAME               5 (server_software)
+
+ 32           LOAD_CONST               2 (<code object close at 0x0000025B7E654FF0, file "wsgiref/simple_server.py", line 32>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (close)
+              LOAD_CONST               3 (())
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object close at 0x0000025B7E654FF0, file "wsgiref/simple_server.py", line 32>:
+  32           RESUME                   0
+
+  33           NOP
+
+  34   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (request_handler)
+               LOAD_ATTR                3 (log_request + NULL|self)
+
+  35           LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (status)
+               LOAD_ATTR                7 (split + NULL|self)
+               LOAD_CONST               1 (' ')
+               LOAD_CONST               2 (1)
+               CALL                     2
+               LOAD_CONST               3 (0)
+               BINARY_SUBSCR
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (bytes_sent)
+
+  34           CALL                     2
+               POP_TOP
+
+  38   L2:     LOAD_GLOBAL             10 (SimpleHandler)
+               LOAD_ATTR               12 (close)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  38           LOAD_GLOBAL             10 (SimpleHandler)
+               LOAD_ATTR               12 (close)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               CALL                     1
+               POP_TOP
+               RERAISE                  0
+
+  --   L4:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L4 [1] lasti
+
+Disassembly of <code object WSGIServer at 0x0000025B7E6DA730, file "wsgiref/simple_server.py", line 42>:
+ 42           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('WSGIServer')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (42)
+              STORE_NAME               3 (__firstlineno__)
+
+ 44           LOAD_CONST               2 ('BaseHTTPServer that implements the Python WSGI protocol')
+              STORE_NAME               4 (__doc__)
+
+ 46           LOAD_CONST               3 (None)
+              STORE_NAME               5 (application)
+
+ 48           LOAD_CONST               4 (<code object server_bind at 0x0000025B7E736550, file "wsgiref/simple_server.py", line 48>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (server_bind)
+
+ 53           LOAD_CONST               5 (<code object setup_environ at 0x0000025B7E6CCB30, file "wsgiref/simple_server.py", line 53>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (setup_environ)
+
+ 63           LOAD_CONST               6 (<code object get_app at 0x0000025B7E669200, file "wsgiref/simple_server.py", line 63>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (get_app)
+
+ 66           LOAD_CONST               7 (<code object set_app at 0x0000025B7E636090, file "wsgiref/simple_server.py", line 66>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (set_app)
+              LOAD_CONST               8 (('application', 'base_environ'))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object server_bind at 0x0000025B7E736550, file "wsgiref/simple_server.py", line 48>:
+ 48           RESUME                   0
+
+ 50           LOAD_GLOBAL              0 (HTTPServer)
+              LOAD_ATTR                2 (server_bind)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+
+ 51           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (setup_environ + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object setup_environ at 0x0000025B7E6CCB30, file "wsgiref/simple_server.py", line 53>:
+ 53           RESUME                   0
+
+ 55           BUILD_MAP                0
+              COPY                     1
+              STORE_FAST_LOAD_FAST    16 (env, self)
+              STORE_ATTR               0 (base_environ)
+
+ 56           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (server_name)
+              LOAD_FAST                1 (env)
+              LOAD_CONST               1 ('SERVER_NAME')
+              STORE_SUBSCR
+
+ 57           LOAD_CONST               2 ('CGI/1.1')
+              LOAD_FAST                1 (env)
+              LOAD_CONST               3 ('GATEWAY_INTERFACE')
+              STORE_SUBSCR
+
+ 58           LOAD_GLOBAL              5 (str + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (server_port)
+              CALL                     1
+              LOAD_FAST                1 (env)
+              LOAD_CONST               4 ('SERVER_PORT')
+              STORE_SUBSCR
+
+ 59           LOAD_CONST               5 ('')
+              LOAD_FAST                1 (env)
+              LOAD_CONST               6 ('REMOTE_HOST')
+              STORE_SUBSCR
+
+ 60           LOAD_CONST               5 ('')
+              LOAD_FAST                1 (env)
+              LOAD_CONST               7 ('CONTENT_LENGTH')
+              STORE_SUBSCR
+
+ 61           LOAD_CONST               5 ('')
+              LOAD_FAST                1 (env)
+              LOAD_CONST               8 ('SCRIPT_NAME')
+              STORE_SUBSCR
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object get_app at 0x0000025B7E669200, file "wsgiref/simple_server.py", line 63>:
+ 63           RESUME                   0
+
+ 64           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (application)
+              RETURN_VALUE
+
+Disassembly of <code object set_app at 0x0000025B7E636090, file "wsgiref/simple_server.py", line 66>:
+ 66           RESUME                   0
+
+ 67           LOAD_FAST_LOAD_FAST     16 (application, self)
+              STORE_ATTR               0 (application)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object WSGIRequestHandler at 0x0000025B7E6DA830, file "wsgiref/simple_server.py", line 71>:
+ 71           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('WSGIRequestHandler')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (71)
+              STORE_NAME               3 (__firstlineno__)
+
+ 73           LOAD_CONST               2 ('WSGIServer/')
+              LOAD_NAME                4 (__version__)
+              BINARY_OP                0 (+)
+              STORE_NAME               5 (server_version)
+
+ 75           LOAD_CONST               3 (<code object get_environ at 0x0000025B7E783450, file "wsgiref/simple_server.py", line 75>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (get_environ)
+
+108           LOAD_CONST               4 (<code object get_stderr at 0x0000025B7E7248A0, file "wsgiref/simple_server.py", line 108>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (get_stderr)
+
+111           LOAD_CONST               5 (<code object handle at 0x0000025B7E3B9C70, file "wsgiref/simple_server.py", line 111>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (handle)
+              LOAD_CONST               6 (('command', 'raw_requestline', 'request_version', 'requestline'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object get_environ at 0x0000025B7E783450, file "wsgiref/simple_server.py", line 75>:
+ 75           RESUME                   0
+
+ 76           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (server)
+              LOAD_ATTR                2 (base_environ)
+              LOAD_ATTR                5 (copy + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (env)
+
+ 77           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (request_version)
+              LOAD_FAST                1 (env)
+              LOAD_CONST               1 ('SERVER_PROTOCOL')
+              STORE_SUBSCR
+
+ 78           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (server_version)
+              LOAD_FAST                1 (env)
+              LOAD_CONST               2 ('SERVER_SOFTWARE')
+              STORE_SUBSCR
+
+ 79           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (command)
+              LOAD_FAST                1 (env)
+              LOAD_CONST               3 ('REQUEST_METHOD')
+              STORE_SUBSCR
+
+ 80           LOAD_CONST               4 ('?')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (path)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       31 (to L1)
+
+ 81           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (path)
+              LOAD_ATTR               15 (split + NULL|self)
+              LOAD_CONST               4 ('?')
+              LOAD_CONST               5 (1)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (path, query)
+              JUMP_FORWARD            13 (to L2)
+
+ 83   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (path)
+              LOAD_CONST               6 ('')
+              STORE_FAST_STORE_FAST   50 (query, path)
+
+ 85   L2:     LOAD_GLOBAL             16 (urllib)
+              LOAD_ATTR               18 (parse)
+              LOAD_ATTR               21 (unquote + NULL|self)
+              LOAD_FAST                2 (path)
+              LOAD_CONST               7 ('iso-8859-1')
+              CALL                     2
+              LOAD_FAST                1 (env)
+              LOAD_CONST               8 ('PATH_INFO')
+              STORE_SUBSCR
+
+ 86           LOAD_FAST_LOAD_FAST     49 (query, env)
+              LOAD_CONST               9 ('QUERY_STRING')
+              STORE_SUBSCR
+
+ 87           LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (client_address)
+              LOAD_CONST              10 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                1 (env)
+              LOAD_CONST              11 ('REMOTE_ADDR')
+              STORE_SUBSCR
+
+ 89           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (headers)
+              LOAD_ATTR               27 (get + NULL|self)
+              LOAD_CONST              12 ('content-type')
+              CALL                     1
+              POP_JUMP_IF_NOT_NONE    30 (to L3)
+
+ 90           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (headers)
+              LOAD_ATTR               29 (get_content_type + NULL|self)
+              CALL                     0
+              LOAD_FAST                1 (env)
+              LOAD_CONST              13 ('CONTENT_TYPE')
+              STORE_SUBSCR
+              JUMP_FORWARD            18 (to L4)
+
+ 92   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (headers)
+              LOAD_CONST              12 ('content-type')
+              BINARY_SUBSCR
+              LOAD_FAST                1 (env)
+              LOAD_CONST              13 ('CONTENT_TYPE')
+              STORE_SUBSCR
+
+ 94   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (headers)
+              LOAD_ATTR               27 (get + NULL|self)
+              LOAD_CONST              14 ('content-length')
+              CALL                     1
+              STORE_FAST               4 (length)
+
+ 95           LOAD_FAST                4 (length)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        4 (to L5)
+
+ 96           LOAD_FAST_LOAD_FAST     65 (length, env)
+              LOAD_CONST              15 ('CONTENT_LENGTH')
+              STORE_SUBSCR
+
+ 98   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (headers)
+              LOAD_ATTR               31 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L6:     FOR_ITER                96 (to L9)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (k, v)
+
+ 99           LOAD_FAST                5 (k)
+              LOAD_ATTR               33 (replace + NULL|self)
+              LOAD_CONST              16 ('-')
+              LOAD_CONST              17 ('_')
+              CALL                     2
+              LOAD_ATTR               35 (upper + NULL|self)
+              CALL                     0
+              STORE_FAST_LOAD_FAST    86 (k, v)
+              LOAD_ATTR               37 (strip + NULL|self)
+              CALL                     0
+              STORE_FAST               6 (v)
+
+100           LOAD_FAST_LOAD_FAST     81 (k, env)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE        2 (to L7)
+
+101           JUMP_BACKWARD           59 (to L6)
+
+102   L7:     LOAD_CONST              18 ('HTTP_')
+              LOAD_FAST                5 (k)
+              BINARY_OP                0 (+)
+              LOAD_FAST                1 (env)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       21 (to L8)
+
+103           LOAD_FAST                1 (env)
+              LOAD_CONST              18 ('HTTP_')
+              LOAD_FAST                5 (k)
+              BINARY_OP                0 (+)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_CONST              19 (',')
+              LOAD_FAST                6 (v)
+              BINARY_OP                0 (+)
+              BINARY_OP               13 (+=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+              JUMP_BACKWARD           89 (to L6)
+
+105   L8:     LOAD_FAST_LOAD_FAST     97 (v, env)
+              LOAD_CONST              18 ('HTTP_')
+              LOAD_FAST                5 (k)
+              BINARY_OP                0 (+)
+              STORE_SUBSCR
+              JUMP_BACKWARD           98 (to L6)
+
+ 98   L9:     END_FOR
+              POP_TOP
+
+106           LOAD_FAST                1 (env)
+              RETURN_VALUE
+
+Disassembly of <code object get_stderr at 0x0000025B7E7248A0, file "wsgiref/simple_server.py", line 108>:
+108           RESUME                   0
+
+109           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stderr)
+              RETURN_VALUE
+
+Disassembly of <code object handle at 0x0000025B7E3B9C70, file "wsgiref/simple_server.py", line 111>:
+111           RESUME                   0
+
+114           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rfile)
+              LOAD_ATTR                3 (readline + NULL|self)
+              LOAD_CONST               1 (65537)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (raw_requestline)
+
+115           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (raw_requestline)
+              CALL                     1
+              LOAD_CONST               2 (65536)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       39 (to L1)
+
+116           LOAD_CONST               3 ('')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (requestline)
+
+117           LOAD_CONST               3 ('')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (request_version)
+
+118           LOAD_CONST               3 ('')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (command)
+
+119           LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (send_error + NULL|self)
+              LOAD_CONST               4 (414)
+              CALL                     1
+              POP_TOP
+
+120           RETURN_CONST             5 (None)
+
+122   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (parse_request + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L2)
+
+123           RETURN_CONST             5 (None)
+
+125   L2:     LOAD_GLOBAL             19 (ServerHandler + NULL)
+
+126           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (rfile)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (wfile)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               23 (get_stderr + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               25 (get_environ + NULL|self)
+              CALL                     0
+
+127           LOAD_CONST               6 (False)
+
+125           LOAD_CONST               7 (('multithread',))
+              CALL_KW                  5
+              STORE_FAST               1 (handler)
+
+129           LOAD_FAST_LOAD_FAST      1 (self, handler)
+              STORE_ATTR              13 (request_handler)
+
+130           LOAD_FAST                1 (handler)
+              LOAD_ATTR               29 (run + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               30 (server)
+              LOAD_ATTR               33 (get_app + NULL|self)
+              CALL                     0
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object demo_app at 0x0000025B7E65CCE0, file "wsgiref/simple_server.py", line 134>:
+134           RESUME                   0
+
+135           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('StringIO',))
+              IMPORT_NAME              0 (io)
+              IMPORT_FROM              1 (StringIO)
+              STORE_FAST               2 (StringIO)
+              POP_TOP
+
+136           LOAD_FAST                2 (StringIO)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               3 (stdout)
+
+137           LOAD_GLOBAL              5 (print + NULL)
+              LOAD_CONST               3 ('Hello world!')
+              LOAD_FAST                3 (stdout)
+              LOAD_CONST               4 (('file',))
+              CALL_KW                  2
+              POP_TOP
+
+138           LOAD_GLOBAL              5 (print + NULL)
+              LOAD_FAST                3 (stdout)
+              LOAD_CONST               4 (('file',))
+              CALL_KW                  1
+              POP_TOP
+
+139           LOAD_GLOBAL              7 (sorted + NULL)
+              LOAD_FAST                0 (environ)
+              LOAD_ATTR                9 (items + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               4 (h)
+
+140           LOAD_FAST                4 (h)
+              GET_ITER
+      L1:     FOR_ITER                26 (to L2)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (k, v)
+
+141           LOAD_GLOBAL              5 (print + NULL)
+              LOAD_FAST                5 (k)
+              LOAD_CONST               5 ('=')
+              LOAD_GLOBAL             11 (repr + NULL)
+              LOAD_FAST                6 (v)
+              CALL                     1
+              LOAD_FAST                3 (stdout)
+              LOAD_CONST               4 (('file',))
+              CALL_KW                  4
+              POP_TOP
+              JUMP_BACKWARD           28 (to L1)
+
+140   L2:     END_FOR
+              POP_TOP
+
+142           LOAD_FAST                1 (start_response)
+              PUSH_NULL
+              LOAD_CONST               6 ('200 OK')
+              LOAD_CONST               7 (('Content-Type', 'text/plain; charset=utf-8'))
+              BUILD_LIST               1
+              CALL                     2
+              POP_TOP
+
+143           LOAD_FAST                3 (stdout)
+              LOAD_ATTR               13 (getvalue + NULL|self)
+              CALL                     0
+              LOAD_ATTR               15 (encode + NULL|self)
+              LOAD_CONST               8 ('utf-8')
+              CALL                     1
+              BUILD_LIST               1
+              RETURN_VALUE
+
+Disassembly of <code object make_server at 0x0000025B7E672230, file "wsgiref/simple_server.py", line 146>:
+146           RESUME                   0
+
+150           LOAD_FAST                3 (server_class)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (host, port)
+              BUILD_TUPLE              2
+              LOAD_FAST                4 (handler_class)
+              CALL                     2
+              STORE_FAST               5 (server)
+
+151           LOAD_FAST                5 (server)
+              LOAD_ATTR                1 (set_app + NULL|self)
+              LOAD_FAST                2 (app)
+              CALL                     1
+              POP_TOP
+
+152           LOAD_FAST                5 (server)
+              RETURN_VALUE

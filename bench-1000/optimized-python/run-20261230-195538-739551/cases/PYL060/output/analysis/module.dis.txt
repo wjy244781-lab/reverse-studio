@@ -1,0 +1,459 @@
+  0           RESUME                   0
+
+ 10           LOAD_CONST               0 (<code object _quote_name at 0x0000018670D70E00, file "sqlite3/dump.py", line 10>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (_quote_name)
+
+ 14           LOAD_CONST               1 (<code object _quote_value at 0x0000018670D72230, file "sqlite3/dump.py", line 14>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (_quote_value)
+
+ 18           LOAD_CONST               2 (None)
+              LOAD_CONST               3 (('filter',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST               4 (<code object _iterdump at 0x0000018670E918D0, file "sqlite3/dump.py", line 18>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME               2 (_iterdump)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object _quote_name at 0x0000018670D70E00, file "sqlite3/dump.py", line 10>:
+ 10           RESUME                   0
+
+ 11           LOAD_CONST               1 ('"{0}"')
+              LOAD_ATTR                1 (format + NULL|self)
+              LOAD_FAST                0 (name)
+              LOAD_ATTR                3 (replace + NULL|self)
+              LOAD_CONST               2 ('"')
+              LOAD_CONST               3 ('""')
+              CALL                     2
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _quote_value at 0x0000018670D72230, file "sqlite3/dump.py", line 14>:
+ 14           RESUME                   0
+
+ 15           LOAD_CONST               1 ("'{0}'")
+              LOAD_ATTR                1 (format + NULL|self)
+              LOAD_FAST                0 (value)
+              LOAD_ATTR                3 (replace + NULL|self)
+              LOAD_CONST               2 ("'")
+              LOAD_CONST               3 ("''")
+              CALL                     2
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _iterdump at 0x0000018670E918D0, file "sqlite3/dump.py", line 18>:
+  18            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  27            LOAD_CONST               1 (False)
+                STORE_FAST               2 (writeable_schema)
+
+  28            LOAD_FAST                0 (connection)
+                LOAD_ATTR                1 (cursor + NULL|self)
+                CALL                     0
+                STORE_FAST               3 (cu)
+
+  29            LOAD_CONST               2 (None)
+                LOAD_FAST                3 (cu)
+                STORE_ATTR               1 (row_factory)
+
+  31            LOAD_FAST                3 (cu)
+                LOAD_ATTR                5 (execute + NULL|self)
+                LOAD_CONST               3 ('PRAGMA foreign_key_check')
+                CALL                     1
+                LOAD_ATTR                7 (fetchall + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (violations)
+
+  32            LOAD_FAST                4 (violations)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        4 (to L2)
+
+  33            LOAD_CONST               4 ('PRAGMA foreign_keys=OFF;')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+  34    L2:     LOAD_CONST               5 ('BEGIN TRANSACTION;')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+  36            LOAD_FAST                1 (filter)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        6 (to L3)
+
+  38            LOAD_CONST               6 ('AND "name" LIKE ?')
+                STORE_FAST               5 (filter_name_clause)
+
+  39            LOAD_FAST                1 (filter)
+                BUILD_LIST               1
+                STORE_FAST               6 (params)
+                JUMP_FORWARD             4 (to L4)
+
+  41    L3:     LOAD_CONST               7 ('')
+                STORE_FAST               5 (filter_name_clause)
+
+  42            BUILD_LIST               0
+                STORE_FAST               6 (params)
+
+  44    L4:     LOAD_CONST               8 ('\n        SELECT "name", "type", "sql"\n        FROM "sqlite_master"\n            WHERE "sql" NOT NULL AND\n            "type" == \'table\'\n            ')
+
+  49            LOAD_FAST                5 (filter_name_clause)
+                FORMAT_SIMPLE
+                LOAD_CONST               9 ('\n            ORDER BY "name"\n        ')
+
+  44            BUILD_STRING             3
+                STORE_FAST               7 (q)
+
+  52            LOAD_FAST                3 (cu)
+                LOAD_ATTR                5 (execute + NULL|self)
+                LOAD_FAST_LOAD_FAST    118 (q, params)
+                CALL                     2
+                STORE_FAST               8 (schema_res)
+
+  53            BUILD_LIST               0
+                STORE_FAST               9 (sqlite_sequence)
+
+  54            LOAD_FAST                8 (schema_res)
+                LOAD_ATTR                7 (fetchall + NULL|self)
+                CALL                     0
+                GET_ITER
+        L5:     EXTENDED_ARG             1
+                FOR_ITER               383 (to L22)
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST  171 (table_name, type)
+                STORE_FAST              12 (sql)
+
+  55            LOAD_FAST               10 (table_name)
+                LOAD_CONST              10 ('sqlite_sequence')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       78 (to L10)
+
+  56            LOAD_FAST                3 (cu)
+                LOAD_ATTR                5 (execute + NULL|self)
+                LOAD_CONST              11 ('SELECT * FROM "sqlite_sequence";')
+                CALL                     1
+                STORE_FAST              13 (rows)
+
+  57            LOAD_CONST              12 ('DELETE FROM "sqlite_sequence"')
+                BUILD_LIST               1
+                STORE_FAST               9 (sqlite_sequence)
+
+  58            LOAD_FAST                9 (sqlite_sequence)
+
+  60            LOAD_FAST               13 (rows)
+                LOAD_ATTR                7 (fetchall + NULL|self)
+                CALL                     0
+                GET_ITER
+
+  58            LOAD_FAST_AND_CLEAR     10 (table_name)
+                LOAD_FAST_AND_CLEAR     14 (seq_value)
+                SWAP                     3
+        L6:     BUILD_LIST               0
+                SWAP                     2
+
+  60            GET_ITER
+        L7:     FOR_ITER                23 (to L8)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  174 (table_name, seq_value)
+
+  59            LOAD_CONST              13 ('INSERT INTO "sqlite_sequence" VALUES(')
+                LOAD_GLOBAL              9 (_quote_value + NULL)
+                LOAD_FAST               10 (table_name)
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              14 (',')
+                LOAD_FAST               14 (seq_value)
+                FORMAT_SIMPLE
+                LOAD_CONST              15 (')')
+                BUILD_STRING             5
+                LIST_APPEND              2
+                JUMP_BACKWARD           25 (to L7)
+
+  60    L8:     END_FOR
+                POP_TOP
+
+  58    L9:     SWAP                     3
+                STORE_FAST              14 (seq_value)
+                STORE_FAST              10 (table_name)
+                BINARY_OP               13 (+=)
+                STORE_FAST               9 (sqlite_sequence)
+
+  62            JUMP_BACKWARD           91 (to L5)
+
+  63   L10:     LOAD_FAST               10 (table_name)
+                LOAD_CONST              16 ('sqlite_stat1')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L11)
+
+  64            LOAD_CONST              17 ('ANALYZE "sqlite_master";')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_FORWARD           117 (to L15)
+
+  65   L11:     LOAD_FAST               10 (table_name)
+                LOAD_ATTR               11 (startswith + NULL|self)
+                LOAD_CONST              18 ('sqlite_')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L12)
+
+  66            JUMP_BACKWARD          126 (to L5)
+
+  67   L12:     LOAD_FAST               12 (sql)
+                LOAD_ATTR               11 (startswith + NULL|self)
+                LOAD_CONST              19 ('CREATE VIRTUAL TABLE')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       52 (to L14)
+
+  68            LOAD_FAST                2 (writeable_schema)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         6 (to L13)
+
+  69            LOAD_CONST              20 (True)
+                STORE_FAST               2 (writeable_schema)
+
+  70            LOAD_CONST              21 ('PRAGMA writable_schema=ON;')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+  71   L13:     LOAD_CONST              22 ("INSERT INTO sqlite_master(type,name,tbl_name,rootpage,sql)VALUES('table',{0},{0},0,{1});")
+
+  72            LOAD_ATTR               13 (format + NULL|self)
+
+  73            LOAD_GLOBAL              9 (_quote_value + NULL)
+                LOAD_FAST               10 (table_name)
+                CALL                     1
+
+  74            LOAD_GLOBAL              9 (_quote_value + NULL)
+                LOAD_FAST               12 (sql)
+                CALL                     1
+
+  72            CALL                     2
+
+  71            YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_FORWARD            19 (to L15)
+
+  77   L14:     LOAD_CONST              23 ('{0};')
+                LOAD_ATTR               13 (format + NULL|self)
+                LOAD_FAST               12 (sql)
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+  80   L15:     LOAD_GLOBAL             15 (_quote_name + NULL)
+                LOAD_FAST               10 (table_name)
+                CALL                     1
+                STORE_FAST              15 (table_name_ident)
+
+  81            LOAD_FAST                3 (cu)
+                LOAD_ATTR                5 (execute + NULL|self)
+                LOAD_CONST              24 ('PRAGMA table_info(')
+                LOAD_FAST               15 (table_name_ident)
+                FORMAT_SIMPLE
+                LOAD_CONST              15 (')')
+                BUILD_STRING             3
+                CALL                     1
+                STORE_FAST              16 (res)
+
+  82            LOAD_FAST               16 (res)
+                LOAD_ATTR                7 (fetchall + NULL|self)
+                CALL                     0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     17 (table_info)
+                SWAP                     2
+       L16:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L17:     FOR_ITER                17 (to L18)
+                STORE_FAST              17 (table_info)
+                LOAD_GLOBAL             17 (str + NULL)
+                LOAD_FAST               17 (table_info)
+                LOAD_CONST              25 (1)
+                BINARY_SUBSCR
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           19 (to L17)
+       L18:     END_FOR
+                POP_TOP
+       L19:     STORE_FAST              18 (column_names)
+                STORE_FAST              17 (table_info)
+
+  83            LOAD_CONST              26 ("SELECT 'INSERT INTO {0} VALUES('{1}')' FROM {0};")
+                LOAD_ATTR               13 (format + NULL|self)
+
+  84            LOAD_FAST               15 (table_name_ident)
+
+  85            LOAD_CONST              27 ("','")
+                LOAD_ATTR               19 (join + NULL|self)
+                LOAD_CONST              28 (<code object <genexpr> at 0x0000018670E36550, file "sqlite3/dump.py", line 85>)
+                MAKE_FUNCTION
+
+  86            LOAD_FAST               18 (column_names)
+                GET_ITER
+
+  85            CALL                     0
+                CALL                     1
+
+  83            CALL                     2
+                STORE_FAST               7 (q)
+
+  89            LOAD_FAST                3 (cu)
+                LOAD_ATTR                5 (execute + NULL|self)
+                LOAD_FAST                7 (q)
+                CALL                     1
+                STORE_FAST              19 (query_res)
+
+  90            LOAD_FAST               19 (query_res)
+                GET_ITER
+       L20:     FOR_ITER                25 (to L21)
+                STORE_FAST              20 (row)
+
+  91            LOAD_CONST              23 ('{0};')
+                LOAD_ATTR               13 (format + NULL|self)
+                LOAD_FAST               20 (row)
+                LOAD_CONST              29 (0)
+                BINARY_SUBSCR
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           27 (to L20)
+
+  90   L21:     END_FOR
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          386 (to L5)
+
+  54   L22:     END_FOR
+                POP_TOP
+
+  94            LOAD_CONST              30 ('\n        SELECT "name", "type", "sql"\n        FROM "sqlite_master"\n            WHERE "sql" NOT NULL AND\n            "type" IN (\'index\', \'trigger\', \'view\')\n            ')
+
+  99            LOAD_FAST                5 (filter_name_clause)
+                FORMAT_SIMPLE
+                LOAD_CONST              31 ('\n        ')
+
+  94            BUILD_STRING             3
+                STORE_FAST               7 (q)
+
+ 101            LOAD_FAST                3 (cu)
+                LOAD_ATTR                5 (execute + NULL|self)
+                LOAD_FAST_LOAD_FAST    118 (q, params)
+                CALL                     2
+                STORE_FAST               8 (schema_res)
+
+ 102            LOAD_FAST                8 (schema_res)
+                LOAD_ATTR                7 (fetchall + NULL|self)
+                CALL                     0
+                GET_ITER
+       L23:     FOR_ITER                25 (to L24)
+                UNPACK_SEQUENCE          3
+                STORE_FAST              21 (name)
+                STORE_FAST_STORE_FAST  188 (type, sql)
+
+ 103            LOAD_CONST              23 ('{0};')
+                LOAD_ATTR               13 (format + NULL|self)
+                LOAD_FAST               12 (sql)
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           27 (to L23)
+
+ 102   L24:     END_FOR
+                POP_TOP
+
+ 105            LOAD_FAST                2 (writeable_schema)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        4 (to L25)
+
+ 106            LOAD_CONST              32 ('PRAGMA writable_schema=OFF;')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 110   L25:     LOAD_FAST                9 (sqlite_sequence)
+                GET_ITER
+       L26:     FOR_ITER                22 (to L27)
+                STORE_FAST              20 (row)
+
+ 111            LOAD_CONST              23 ('{0};')
+                LOAD_ATTR               13 (format + NULL|self)
+                LOAD_FAST               20 (row)
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           24 (to L26)
+
+ 110   L27:     END_FOR
+                POP_TOP
+
+ 113            LOAD_CONST              33 ('COMMIT;')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                RETURN_CONST             2 (None)
+
+  --   L28:     SWAP                     2
+                POP_TOP
+
+  58            SWAP                     3
+                STORE_FAST              14 (seq_value)
+                STORE_FAST              10 (table_name)
+                RERAISE                  0
+
+  --   L29:     SWAP                     2
+                POP_TOP
+
+  82            SWAP                     2
+                STORE_FAST              17 (table_info)
+                RERAISE                  0
+
+  --   L30:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L6 -> L30 [0] lasti
+  L6 to L9 -> L28 [5]
+  L9 to L16 -> L30 [0] lasti
+  L16 to L19 -> L29 [3]
+  L19 to L30 -> L30 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x0000018670E36550, file "sqlite3/dump.py", line 85>:
+  85           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+  86           GET_ITER
+       L2:     FOR_ITER                31 (to L3)
+               STORE_FAST               1 (col)
+               LOAD_CONST               0 ('||quote({0})||')
+               LOAD_ATTR                1 (format + NULL|self)
+               LOAD_GLOBAL              3 (_quote_name + NULL)
+               LOAD_FAST                1 (col)
+               CALL                     1
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           33 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti

@@ -1,0 +1,20 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 43 行
+def _parse_python_tzpath(env_var, stacklevel):
+    if not env_var:
+        return ()
+    raw_tzpath = env_var.split(os.pathsep)
+    new_tzpath = tuple(filter(os.path.isabs, raw_tzpath))
+    if len(new_tzpath) != len(raw_tzpath):
+        import warnings
+        msg = _get_invalid_paths_message(raw_tzpath)
+        warnings.warn('Invalid paths specified in PYTHONTZPATH environment variable. ' + msg, InvalidTZPathWarning, stacklevel=stacklevel)
+    return new_tzpath
+
+# 原文件第 66 行
+def _get_invalid_paths_message(tzpaths):
+    invalid_paths = (path for path in tzpaths if not os.path.isabs(path))
+    prefix = '\n    '
+    indented_str = prefix + prefix.join(invalid_paths)
+    return 'Paths should be absolute but found the following relative paths:' + indented_str

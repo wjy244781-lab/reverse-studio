@@ -1,0 +1,56 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('TopologicalSorter',))
+              IMPORT_NAME              4 (graphlib)
+              IMPORT_FROM              5 (TopologicalSorter)
+              STORE_NAME               5 (TopologicalSorter)
+              POP_TOP
+
+  4           LOAD_NAME                5 (TopologicalSorter)
+              PUSH_NULL
+              LOAD_CONST               4 ('read')
+              BUILD_LIST               1
+              LOAD_CONST               5 ('build')
+              BUILD_LIST               1
+              LOAD_NAME                3 (n)
+              LOAD_CONST               0 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        3 (to L1)
+              LOAD_CONST               6 ('launch')
+              BUILD_LIST               1
+              JUMP_FORWARD             1 (to L2)
+      L1:     BUILD_LIST               0
+      L2:     LOAD_CONST               7 (('build', 'launch', 'report'))
+              BUILD_CONST_KEY_MAP      3
+              CALL                     1
+              STORE_NAME               6 (graph)
+
+  5           LOAD_NAME                7 (list)
+              PUSH_NULL
+              LOAD_NAME                6 (graph)
+              LOAD_ATTR               17 (static_order + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_NAME               9 (result)
+
+  6           LOAD_NAME               10 (print)
+              PUSH_NULL
+              LOAD_NAME                9 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

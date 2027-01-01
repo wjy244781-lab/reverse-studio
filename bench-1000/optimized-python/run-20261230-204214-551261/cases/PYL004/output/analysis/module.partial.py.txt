@@ -1,0 +1,251 @@
+'''Implements ThreadPoolExecutor.'''
+__author__ = 'Brian Quinlan (brian@sweetapp.com)'
+from concurrent.futures import _base
+import itertools
+import queue
+import threading
+import types
+import weakref
+import os
+_threads_queues = weakref.WeakKeyDictionary()
+_shutdown = False
+_global_shutdown_lock = threading.Lock()
+
+def _python_exit():
+    global _shutdown
+    _global_shutdown_lock
+    _shutdown = True
+    None(None, None)
+    items = list(_threads_queues.items())
+    for t, q in items:
+        q.put(None)
+    for t, q in items:
+        t.join()
+    return None
+    with None:
+        if not None:
+            pass
+    continue
+
+threading._register_atexit(_python_exit)
+if hasattr(os, 'register_at_fork'):
+    None(before = _global_shutdown_lock.acquire, after_in_child = _global_shutdown_lock._at_fork_reinit, after_in_parent = _global_shutdown_lock.release)
+None(after_in_child = _threads_queues.clear)
+
+class _WorkItem:
+    
+    def __init__(self, future, fn, args, kwargs):
+        self.future = future
+        self.fn = fn
+        self.args = args
+        self.kwargs = kwargs
+
+    
+    def run(self):
+        if not self.future.set_running_or_notify_cancel():
+            pass
+        return None
+        
+        try:
+            result = self.fn(*self.args, **{ })
+            self.future.set_result(result)
+            return None
+        except BaseException as exc:
+            self.future.set_exception(exc)
+            self = None
+            exc = None
+            return None
+            exc = None
+
+
+    __class_getitem__ = classmethod(types.GenericAlias)
+
+
+def _worker(executor_reference, work_queue, initializer, initargs):
+    if initializer is not None:
+        
+        initializer(*initargs)
+        
+        
+        work_item = work_queue.get_nowait()
+        
+        if work_item is not None:
+            work_item.run()
+            del work_item
+            continue
+        executor = executor_reference()
+        if _shutdown and executor is not None and executor._shutdown:
+            if executor is not None:
+                executor._shutdown = True
+            work_queue.put(None)
+        return None
+        
+        del executor
+        continue
+        except BaseException:
+            'Exception in initializer:'(exc_info = True)
+            executor = executor_reference()
+            if executor is not None:
+                pass
+            executor._initializer_failed()
+        return None
+        except queue.Empty:
+            executor = executor_reference()
+            if executor is not None:
+                pass
+            executor._idle_semaphore.release()
+            del executor
+            work_item = None(block = True)
+            
+            continue
+            
+            try:
+                pass
+            except BaseException:
+                'Exception in worker'(exc_info = True)
+                return None
+
+
+
+
+
+
+
+
+
+class BrokenThreadPool(_base.BrokenExecutor):
+    '''
+Raised when a worker thread in a ThreadPoolExecutor failed initializing.
+'''
+    pass
+
+
+class ThreadPoolExecutor(_base.Executor):
+    _counter = itertools.count().__next__
+    
+    def __init__(self, max_workers = None, thread_name_prefix = '', initializer = None, initargs = ()):
+        '''Initializes a new ThreadPoolExecutor instance.
+
+Args:
+    max_workers: The maximum number of threads that can be used to
+        execute the given calls.
+    thread_name_prefix: An optional name prefix to give our threads.
+    initializer: A callable used to initialize worker threads.
+    initargs: A tuple of arguments to pass to the initializer.
+'''
+        if max_workers is None:
+            if not os.process_cpu_count():
+                os.process_cpu_count()
+        max_workers = min(32, 1 + 4)
+        if max_workers <= 0:
+            pass
+        raise ValueError('max_workers must be greater than 0')
+        if not initializer is not None and callable(initializer):
+            pass
+        raise TypeError('initializer must be a callable')
+        self._max_workers = max_workers
+        self._work_queue = queue.SimpleQueue()
+        self._idle_semaphore = threading.Semaphore(0)
+        self._threads = set()
+        self._broken = False
+        self._shutdown = False
+        self._shutdown_lock = threading.Lock()
+        if not thread_name_prefix:
+            thread_name_prefix
+        self._thread_name_prefix = 'ThreadPoolExecutor-%d' % self._counter()
+        self._initializer = initializer
+        self._initargs = initargs
+
+    
+    def submit(self, fn, *args, **kwargs):
+        self._shutdown_lock
+        _global_shutdown_lock
+        if self._broken:
+            pass
+        raise BrokenThreadPool(self._broken)
+        if self._shutdown:
+            pass
+        raise RuntimeError('cannot schedule new futures after shutdown')
+        if _shutdown:
+            pass
+        raise RuntimeError('cannot schedule new futures after interpreter shutdown')
+        f = _base.Future()
+        w = _WorkItem(f, fn, args, kwargs)
+        self._work_queue.put(w)
+        self._adjust_thread_count()
+        f(None, None)
+        None(None, None)
+        return None
+        with None:
+            if not None:
+                pass
+        None(None, None)
+
+    submit.__doc__ = _base.Executor.submit.__doc__
+    
+    def _adjust_thread_count(self):
+        if None(timeout = 0):
+            pass
+        return None
+        
+        def weakref_cb(_, q = self._work_queue):
+            q.put(None)
+
+        num_threads = len(self._threads)
+        if num_threads < self._max_workers:
+            if not self._thread_name_prefix:
+                self._thread_name_prefix
+            thread_name = '%s_%d' % (self, num_threads)
+            t = None(name = thread_name, target = _worker, args = (weakref.ref(self, weakref_cb), self._work_queue, self._initializer, self._initargs))
+            t.start()
+            self._threads.add(t)
+            _threads_queues[t] = self._work_queue
+
+    
+    def _initializer_failed(self):
+        self._shutdown_lock
+        self._broken = 'A thread initializer failed, the thread pool is not usable anymore'
+        
+        try:
+            work_item = self._work_queue.get_nowait()
+            if work_item is not None:
+                pass
+            work_item.future.set_exception(BrokenThreadPool(self._broken))
+            continue
+        except queue.Empty:
+            pass
+
+        None(None, None)
+        return None
+        with None:
+            if not None:
+                pass
+
+    
+    def shutdown(self, wait = True, *, cancel_futures = False):
+        self._shutdown_lock
+        self._shutdown = True
+        if cancel_futures:
+            
+            try:
+                work_item = self._work_queue.get_nowait()
+                if work_item is not None:
+                    pass
+                work_item.future.cancel()
+                continue
+                self._work_queue.put(None)
+                None(None, None)
+                if wait:
+                    for t in self._threads:
+                        t.join()
+                return None
+                return None
+            except queue.Empty:
+                continue
+                with None:
+                    if not None:
+                        pass
+                continue
+
+
+    shutdown.__doc__ = _base.Executor.shutdown.__doc__

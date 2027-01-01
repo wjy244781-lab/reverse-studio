@@ -1,0 +1,1148 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Generic (shallow and deep) copying operations.\n\nInterface summary:\n\n        import copy\n\n        x = copy.copy(y)                # make a shallow copy of y\n        x = copy.deepcopy(y)            # make a deep copy of y\n        x = copy.replace(y, a=1, b=2)   # new object with fields replaced, as defined by `__replace__`\n\nFor module specific errors, copy.Error is raised.\n\nThe difference between shallow and deep copying is only relevant for\ncompound objects (objects that contain other objects, like lists or\nclass instances).\n\n- A shallow copy constructs a new compound object and then (to the\n  extent possible) inserts *the same objects* into it that the\n  original contains.\n\n- A deep copy constructs a new compound object and then, recursively,\n  inserts *copies* into it of the objects found in the original.\n\nTwo problems often exist with deep copy operations that don\'t exist\nwith shallow copy operations:\n\n a) recursive objects (compound objects that, directly or indirectly,\n    contain a reference to themselves) may cause a recursive loop\n\n b) because deep copy copies *everything* it may copy too much, e.g.\n    administrative data structures that should be shared even between\n    copies\n\nPython\'s deep copy operation avoids these problems by:\n\n a) keeping a table of objects already copied during the current\n    copying pass\n\n b) letting user-defined classes override the copying operation or the\n    set of components copied\n\nThis version does not copy types like module, class, function, method,\nnor stack trace, stack frame, nor file, socket, window, nor any\nsimilar types.\n\nClasses can use the same interfaces to control copying that they use\nto control pickling: they can define methods called __getinitargs__(),\n__getstate__() and __setstate__().  See the documentation for module\n"pickle" for information on these methods.\n')
+              STORE_NAME               0 (__doc__)
+
+ 52           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (types)
+              STORE_NAME               1 (types)
+
+ 53           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (weakref)
+              STORE_NAME               2 (weakref)
+
+ 54           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('dispatch_table',))
+              IMPORT_NAME              3 (copyreg)
+              IMPORT_FROM              4 (dispatch_table)
+              STORE_NAME               4 (dispatch_table)
+              POP_TOP
+
+ 56           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               4 (<code object Error at 0x000001B058B79450, file "copy.py", line 56>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('Error')
+              LOAD_NAME                5 (Exception)
+              CALL                     3
+              STORE_NAME               6 (Error)
+
+ 58           LOAD_NAME                6 (Error)
+              STORE_NAME               7 (error)
+
+ 60           BUILD_LIST               0
+              LOAD_CONST               6 (('Error', 'copy', 'deepcopy', 'replace'))
+              LIST_EXTEND              1
+              STORE_NAME               8 (__all__)
+
+ 62           LOAD_CONST               7 (<code object copy at 0x000001B058974140, file "copy.py", line 62>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (copy)
+
+101           BUILD_MAP                0
+              COPY                     1
+              STORE_NAME              10 (_copy_dispatch)
+              STORE_NAME              11 (d)
+
+103           LOAD_CONST               8 (<code object _copy_immutable at 0x000001B058FB70F0, file "copy.py", line 103>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (_copy_immutable)
+
+105           LOAD_NAME                1 (types)
+              LOAD_ATTR               26 (NoneType)
+              LOAD_NAME               14 (int)
+              LOAD_NAME               15 (float)
+              LOAD_NAME               16 (bool)
+              LOAD_NAME               17 (complex)
+              LOAD_NAME               18 (str)
+              LOAD_NAME               19 (tuple)
+
+106           LOAD_NAME               20 (bytes)
+              LOAD_NAME               21 (frozenset)
+              LOAD_NAME               22 (type)
+              LOAD_NAME               23 (range)
+              LOAD_NAME               24 (slice)
+              LOAD_NAME               25 (property)
+
+107           LOAD_NAME                1 (types)
+              LOAD_ATTR               52 (BuiltinFunctionType)
+              LOAD_NAME                1 (types)
+              LOAD_ATTR               54 (EllipsisType)
+
+108           LOAD_NAME                1 (types)
+              LOAD_ATTR               56 (NotImplementedType)
+              LOAD_NAME                1 (types)
+              LOAD_ATTR               58 (FunctionType)
+              LOAD_NAME                1 (types)
+              LOAD_ATTR               60 (CodeType)
+
+109           LOAD_NAME                2 (weakref)
+              LOAD_ATTR               62 (ref)
+
+105           BUILD_TUPLE             19
+              GET_ITER
+      L1:     FOR_ITER                 8 (to L2)
+              STORE_NAME              32 (t)
+
+110           LOAD_NAME               12 (_copy_immutable)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               32 (t)
+              STORE_SUBSCR
+              JUMP_BACKWARD           10 (to L1)
+
+105   L2:     END_FOR
+              POP_TOP
+
+112           LOAD_NAME               33 (list)
+              LOAD_ATTR               18 (copy)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               33 (list)
+              STORE_SUBSCR
+
+113           LOAD_NAME               34 (dict)
+              LOAD_ATTR               18 (copy)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               34 (dict)
+              STORE_SUBSCR
+
+114           LOAD_NAME               35 (set)
+              LOAD_ATTR               18 (copy)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               35 (set)
+              STORE_SUBSCR
+
+115           LOAD_NAME               36 (bytearray)
+              LOAD_ATTR               18 (copy)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               36 (bytearray)
+              STORE_SUBSCR
+
+117           DELETE_NAME             11 (d)
+              DELETE_NAME             32 (t)
+
+119           LOAD_CONST               2 (None)
+              BUILD_LIST               0
+              BUILD_TUPLE              2
+              LOAD_CONST               9 (<code object deepcopy at 0x000001B058BB5230, file "copy.py", line 119>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              37 (deepcopy)
+
+171           BUILD_MAP                0
+              COPY                     1
+              STORE_NAME              38 (_deepcopy_dispatch)
+              STORE_NAME              11 (d)
+
+173           LOAD_CONST              10 (<code object _deepcopy_atomic at 0x000001B058FB7290, file "copy.py", line 173>)
+              MAKE_FUNCTION
+              STORE_NAME              39 (_deepcopy_atomic)
+
+175           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME                1 (types)
+              LOAD_ATTR               26 (NoneType)
+              STORE_SUBSCR
+
+176           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME                1 (types)
+              LOAD_ATTR               54 (EllipsisType)
+              STORE_SUBSCR
+
+177           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME                1 (types)
+              LOAD_ATTR               56 (NotImplementedType)
+              STORE_SUBSCR
+
+178           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               14 (int)
+              STORE_SUBSCR
+
+179           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               15 (float)
+              STORE_SUBSCR
+
+180           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               16 (bool)
+              STORE_SUBSCR
+
+181           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               17 (complex)
+              STORE_SUBSCR
+
+182           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               20 (bytes)
+              STORE_SUBSCR
+
+183           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               18 (str)
+              STORE_SUBSCR
+
+184           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME                1 (types)
+              LOAD_ATTR               60 (CodeType)
+              STORE_SUBSCR
+
+185           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               22 (type)
+              STORE_SUBSCR
+
+186           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               23 (range)
+              STORE_SUBSCR
+
+187           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME                1 (types)
+              LOAD_ATTR               52 (BuiltinFunctionType)
+              STORE_SUBSCR
+
+188           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME                1 (types)
+              LOAD_ATTR               58 (FunctionType)
+              STORE_SUBSCR
+
+189           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME                2 (weakref)
+              LOAD_ATTR               62 (ref)
+              STORE_SUBSCR
+
+190           LOAD_NAME               39 (_deepcopy_atomic)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               25 (property)
+              STORE_SUBSCR
+
+192           LOAD_NAME               37 (deepcopy)
+              BUILD_TUPLE              1
+              LOAD_CONST              11 (<code object _deepcopy_list at 0x000001B058B48B70, file "copy.py", line 192>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              40 (_deepcopy_list)
+
+199           LOAD_NAME               40 (_deepcopy_list)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               33 (list)
+              STORE_SUBSCR
+
+201           LOAD_NAME               37 (deepcopy)
+              BUILD_TUPLE              1
+              LOAD_CONST              12 (<code object _deepcopy_tuple at 0x000001B058FC81D0, file "copy.py", line 201>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              41 (_deepcopy_tuple)
+
+216           LOAD_NAME               41 (_deepcopy_tuple)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               19 (tuple)
+              STORE_SUBSCR
+
+218           LOAD_NAME               37 (deepcopy)
+              BUILD_TUPLE              1
+              LOAD_CONST              13 (<code object _deepcopy_dict at 0x000001B058B48F30, file "copy.py", line 218>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              42 (_deepcopy_dict)
+
+224           LOAD_NAME               42 (_deepcopy_dict)
+              LOAD_NAME               11 (d)
+              LOAD_NAME               34 (dict)
+              STORE_SUBSCR
+
+226           LOAD_CONST              14 (<code object _deepcopy_method at 0x000001B058FBCC10, file "copy.py", line 226>)
+              MAKE_FUNCTION
+              STORE_NAME              43 (_deepcopy_method)
+
+228           LOAD_NAME               43 (_deepcopy_method)
+              LOAD_NAME               11 (d)
+              LOAD_NAME                1 (types)
+              LOAD_ATTR               88 (MethodType)
+              STORE_SUBSCR
+
+230           DELETE_NAME             11 (d)
+
+232           LOAD_CONST              15 (<code object _keep_alive at 0x000001B058FD8810, file "copy.py", line 232>)
+              MAKE_FUNCTION
+              STORE_NAME              45 (_keep_alive)
+
+249           NOP
+
+248           LOAD_CONST              19 ((None, None, None))
+
+250           LOAD_NAME               37 (deepcopy)
+
+248           LOAD_CONST              16 (('deepcopy',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST              17 (<code object _reconstruct at 0x000001B058809B80, file "copy.py", line 248>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              46 (_reconstruct)
+
+293           DELETE_NAME              1 (types)
+              DELETE_NAME              2 (weakref)
+
+296           LOAD_CONST              18 (<code object replace at 0x000001B058FD8960, file "copy.py", line 296>)
+              MAKE_FUNCTION
+              STORE_NAME              47 (replace)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object Error at 0x000001B058B79450, file "copy.py", line 56>:
+ 56           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Error')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (56)
+              STORE_NAME               3 (__firstlineno__)
+
+ 57           LOAD_CONST               2 (())
+              STORE_NAME               4 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object copy at 0x000001B058974140, file "copy.py", line 62>:
+ 62           RESUME                   0
+
+ 68           LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST                0 (x)
+              CALL                     1
+              STORE_FAST               1 (cls)
+
+ 70           LOAD_GLOBAL              2 (_copy_dispatch)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_FAST                1 (cls)
+              CALL                     1
+              STORE_FAST               2 (copier)
+
+ 71           LOAD_FAST                2 (copier)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+ 72           LOAD_FAST                2 (copier)
+              PUSH_NULL
+              LOAD_FAST                0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+ 74   L1:     LOAD_GLOBAL              7 (issubclass + NULL)
+              LOAD_FAST                1 (cls)
+              LOAD_GLOBAL              0 (type)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+ 76           LOAD_GLOBAL              9 (_copy_immutable + NULL)
+              LOAD_FAST                0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+ 78   L2:     LOAD_GLOBAL             11 (getattr + NULL)
+              LOAD_FAST                1 (cls)
+              LOAD_CONST               1 ('__copy__')
+              LOAD_CONST               2 (None)
+              CALL                     3
+              STORE_FAST               2 (copier)
+
+ 79           LOAD_FAST                2 (copier)
+              POP_JUMP_IF_NONE         8 (to L3)
+
+ 80           LOAD_FAST                2 (copier)
+              PUSH_NULL
+              LOAD_FAST                0 (x)
+              CALL                     1
+              RETURN_VALUE
+
+ 82   L3:     LOAD_GLOBAL             12 (dispatch_table)
+              LOAD_ATTR                4 (get)
+              PUSH_NULL
+              LOAD_FAST                1 (cls)
+              CALL                     1
+              STORE_FAST               3 (reductor)
+
+ 83           LOAD_FAST                3 (reductor)
+              POP_JUMP_IF_NONE         9 (to L4)
+
+ 84           LOAD_FAST                3 (reductor)
+              PUSH_NULL
+              LOAD_FAST                0 (x)
+              CALL                     1
+              STORE_FAST               4 (rv)
+              JUMP_FORWARD            67 (to L7)
+
+ 86   L4:     LOAD_GLOBAL             11 (getattr + NULL)
+              LOAD_FAST                0 (x)
+              LOAD_CONST               3 ('__reduce_ex__')
+              LOAD_CONST               2 (None)
+              CALL                     3
+              STORE_FAST               3 (reductor)
+
+ 87           LOAD_FAST                3 (reductor)
+              POP_JUMP_IF_NONE         9 (to L5)
+
+ 88           LOAD_FAST                3 (reductor)
+              PUSH_NULL
+              LOAD_CONST               4 (4)
+              CALL                     1
+              STORE_FAST               4 (rv)
+              JUMP_FORWARD            42 (to L7)
+
+ 90   L5:     LOAD_GLOBAL             11 (getattr + NULL)
+              LOAD_FAST                0 (x)
+              LOAD_CONST               5 ('__reduce__')
+              LOAD_CONST               2 (None)
+              CALL                     3
+              STORE_FAST               3 (reductor)
+
+ 91           LOAD_FAST                3 (reductor)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        8 (to L6)
+
+ 92           LOAD_FAST                3 (reductor)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               4 (rv)
+              JUMP_FORWARD            14 (to L7)
+
+ 94   L6:     LOAD_GLOBAL             15 (Error + NULL)
+              LOAD_CONST               6 ('un(shallow)copyable object of type %s')
+              LOAD_FAST                1 (cls)
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 96   L7:     LOAD_GLOBAL             17 (isinstance + NULL)
+              LOAD_FAST                4 (rv)
+              LOAD_GLOBAL             18 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L8)
+
+ 97           LOAD_FAST                0 (x)
+              RETURN_VALUE
+
+ 98   L8:     LOAD_GLOBAL             21 (_reconstruct + NULL)
+              LOAD_FAST                0 (x)
+              LOAD_CONST               2 (None)
+              BUILD_LIST               2
+              LOAD_FAST                4 (rv)
+              LIST_EXTEND              1
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object _copy_immutable at 0x000001B058FB70F0, file "copy.py", line 103>:
+103           RESUME                   0
+
+104           LOAD_FAST                0 (x)
+              RETURN_VALUE
+
+Disassembly of <code object deepcopy at 0x000001B058BB5230, file "copy.py", line 119>:
+119            RESUME                   0
+
+125            LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST                0 (x)
+               CALL                     1
+               STORE_FAST               3 (d)
+
+126            LOAD_FAST                1 (memo)
+               POP_JUMP_IF_NOT_NONE     3 (to L1)
+
+127            BUILD_MAP                0
+               STORE_FAST               1 (memo)
+               JUMP_FORWARD            23 (to L2)
+
+129    L1:     LOAD_FAST                1 (memo)
+               LOAD_ATTR                3 (get + NULL|self)
+               LOAD_FAST_LOAD_FAST     50 (d, _nil)
+               CALL                     2
+               STORE_FAST               4 (y)
+
+130            LOAD_FAST_LOAD_FAST     66 (y, _nil)
+               IS_OP                    1
+               POP_JUMP_IF_FALSE        2 (to L2)
+
+131            LOAD_FAST                4 (y)
+               RETURN_VALUE
+
+133    L2:     LOAD_GLOBAL              5 (type + NULL)
+               LOAD_FAST                0 (x)
+               CALL                     1
+               STORE_FAST               5 (cls)
+
+135            LOAD_GLOBAL              6 (_deepcopy_dispatch)
+               LOAD_ATTR                3 (get + NULL|self)
+               LOAD_FAST                5 (cls)
+               CALL                     1
+               STORE_FAST               6 (copier)
+
+136            LOAD_FAST                6 (copier)
+               POP_JUMP_IF_NONE         9 (to L3)
+
+137            LOAD_FAST                6 (copier)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (x, memo)
+               CALL                     2
+               STORE_FAST               4 (y)
+               JUMP_FORWARD           199 (to L11)
+
+139    L3:     LOAD_GLOBAL              9 (issubclass + NULL)
+               LOAD_FAST                5 (cls)
+               LOAD_GLOBAL              4 (type)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L4)
+
+140            LOAD_GLOBAL             11 (_deepcopy_atomic + NULL)
+               LOAD_FAST_LOAD_FAST      1 (x, memo)
+               CALL                     2
+               STORE_FAST               4 (y)
+               JUMP_FORWARD           166 (to L11)
+
+142    L4:     LOAD_GLOBAL             13 (getattr + NULL)
+               LOAD_FAST                0 (x)
+               LOAD_CONST               2 ('__deepcopy__')
+               LOAD_CONST               1 (None)
+               CALL                     3
+               STORE_FAST               6 (copier)
+
+143            LOAD_FAST                6 (copier)
+               POP_JUMP_IF_NONE         9 (to L5)
+
+144            LOAD_FAST                6 (copier)
+               PUSH_NULL
+               LOAD_FAST                1 (memo)
+               CALL                     1
+               STORE_FAST               4 (y)
+               JUMP_FORWARD           141 (to L11)
+
+146    L5:     LOAD_GLOBAL             14 (dispatch_table)
+               LOAD_ATTR                2 (get)
+               PUSH_NULL
+               LOAD_FAST                5 (cls)
+               CALL                     1
+               STORE_FAST               7 (reductor)
+
+147            LOAD_FAST                7 (reductor)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        9 (to L6)
+
+148            LOAD_FAST                7 (reductor)
+               PUSH_NULL
+               LOAD_FAST                0 (x)
+               CALL                     1
+               STORE_FAST               8 (rv)
+               JUMP_FORWARD            67 (to L9)
+
+150    L6:     LOAD_GLOBAL             13 (getattr + NULL)
+               LOAD_FAST                0 (x)
+               LOAD_CONST               3 ('__reduce_ex__')
+               LOAD_CONST               1 (None)
+               CALL                     3
+               STORE_FAST               7 (reductor)
+
+151            LOAD_FAST                7 (reductor)
+               POP_JUMP_IF_NONE         9 (to L7)
+
+152            LOAD_FAST                7 (reductor)
+               PUSH_NULL
+               LOAD_CONST               4 (4)
+               CALL                     1
+               STORE_FAST               8 (rv)
+               JUMP_FORWARD            42 (to L9)
+
+154    L7:     LOAD_GLOBAL             13 (getattr + NULL)
+               LOAD_FAST                0 (x)
+               LOAD_CONST               5 ('__reduce__')
+               LOAD_CONST               1 (None)
+               CALL                     3
+               STORE_FAST               7 (reductor)
+
+155            LOAD_FAST                7 (reductor)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        8 (to L8)
+
+156            LOAD_FAST                7 (reductor)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               8 (rv)
+               JUMP_FORWARD            14 (to L9)
+
+158    L8:     LOAD_GLOBAL             17 (Error + NULL)
+
+159            LOAD_CONST               6 ('un(deep)copyable object of type %s')
+               LOAD_FAST                5 (cls)
+               BINARY_OP                6 (%)
+
+158            CALL                     1
+               RAISE_VARARGS            1
+
+160    L9:     LOAD_GLOBAL             19 (isinstance + NULL)
+               LOAD_FAST                8 (rv)
+               LOAD_GLOBAL             20 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L10)
+
+161            LOAD_FAST                0 (x)
+               STORE_FAST               4 (y)
+               JUMP_FORWARD            12 (to L11)
+
+163   L10:     LOAD_GLOBAL             23 (_reconstruct + NULL)
+               LOAD_FAST_LOAD_FAST      1 (x, memo)
+               BUILD_LIST               2
+               LOAD_FAST                8 (rv)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               CALL_FUNCTION_EX         0
+               STORE_FAST               4 (y)
+
+166   L11:     LOAD_FAST_LOAD_FAST     64 (y, x)
+               IS_OP                    1
+               POP_JUMP_IF_FALSE       15 (to L12)
+
+167            LOAD_FAST_LOAD_FAST     65 (y, memo)
+               LOAD_FAST                3 (d)
+               STORE_SUBSCR
+
+168            LOAD_GLOBAL             25 (_keep_alive + NULL)
+               LOAD_FAST_LOAD_FAST      1 (x, memo)
+               CALL                     2
+               POP_TOP
+
+169   L12:     LOAD_FAST                4 (y)
+               RETURN_VALUE
+
+Disassembly of <code object _deepcopy_atomic at 0x000001B058FB7290, file "copy.py", line 173>:
+173           RESUME                   0
+
+174           LOAD_FAST                0 (x)
+              RETURN_VALUE
+
+Disassembly of <code object _deepcopy_list at 0x000001B058B48B70, file "copy.py", line 192>:
+192           RESUME                   0
+
+193           BUILD_LIST               0
+              STORE_FAST               3 (y)
+
+194           LOAD_FAST_LOAD_FAST     49 (y, memo)
+              LOAD_GLOBAL              1 (id + NULL)
+              LOAD_FAST                0 (x)
+              CALL                     1
+              STORE_SUBSCR
+
+195           LOAD_FAST                3 (y)
+              LOAD_ATTR                2 (append)
+              STORE_FAST               4 (append)
+
+196           LOAD_FAST                0 (x)
+              GET_ITER
+      L1:     FOR_ITER                17 (to L2)
+              STORE_FAST               5 (a)
+
+197           LOAD_FAST                4 (append)
+              PUSH_NULL
+              LOAD_FAST                2 (deepcopy)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     81 (a, memo)
+              CALL                     2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           19 (to L1)
+
+196   L2:     END_FOR
+              POP_TOP
+
+198           LOAD_FAST                3 (y)
+              RETURN_VALUE
+
+Disassembly of <code object _deepcopy_tuple at 0x000001B058FC81D0, file "copy.py", line 201>:
+ 201            RESUME                   0
+
+ 202            LOAD_FAST                0 (x)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (a)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                10 (to L3)
+                STORE_FAST_LOAD_FAST    50 (a, deepcopy)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     49 (a, memo)
+                CALL                     2
+                LIST_APPEND              2
+                JUMP_BACKWARD           12 (to L2)
+        L3:     END_FOR
+                POP_TOP
+        L4:     STORE_FAST               4 (y)
+                STORE_FAST               3 (a)
+
+ 205            NOP
+
+ 206    L5:     LOAD_FAST                1 (memo)
+                LOAD_GLOBAL              1 (id + NULL)
+                LOAD_FAST                0 (x)
+                CALL                     1
+                BINARY_SUBSCR
+        L6:     RETURN_VALUE
+
+  --    L7:     SWAP                     2
+                POP_TOP
+
+ 202            SWAP                     2
+                STORE_FAST               3 (a)
+                RERAISE                  0
+
+  --    L8:     PUSH_EXC_INFO
+
+ 207            LOAD_GLOBAL              2 (KeyError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L10)
+                POP_TOP
+
+ 208    L9:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L12)
+
+ 207   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 209   L12:     LOAD_GLOBAL              5 (zip + NULL)
+                LOAD_FAST_LOAD_FAST      4 (x, y)
+                CALL                     2
+                GET_ITER
+       L13:     FOR_ITER                23 (to L15)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (k, j)
+
+ 210            LOAD_FAST_LOAD_FAST     86 (k, j)
+                IS_OP                    1
+                POP_JUMP_IF_TRUE         2 (to L14)
+                JUMP_BACKWARD           11 (to L13)
+
+ 211   L14:     LOAD_GLOBAL              7 (tuple + NULL)
+                LOAD_FAST                4 (y)
+                CALL                     1
+                STORE_FAST               4 (y)
+
+ 212            POP_TOP
+
+ 215            LOAD_FAST                4 (y)
+                RETURN_VALUE
+
+ 209   L15:     END_FOR
+                POP_TOP
+
+ 214            LOAD_FAST                0 (x)
+                STORE_FAST               4 (y)
+
+ 215            LOAD_FAST                4 (y)
+                RETURN_VALUE
+ExceptionTable:
+  L1 to L4 -> L7 [2]
+  L5 to L6 -> L8 [0]
+  L8 to L9 -> L11 [1] lasti
+  L10 to L11 -> L11 [1] lasti
+
+Disassembly of <code object _deepcopy_dict at 0x000001B058B48F30, file "copy.py", line 218>:
+218           RESUME                   0
+
+219           BUILD_MAP                0
+              STORE_FAST               3 (y)
+
+220           LOAD_FAST_LOAD_FAST     49 (y, memo)
+              LOAD_GLOBAL              1 (id + NULL)
+              LOAD_FAST                0 (x)
+              CALL                     1
+              STORE_SUBSCR
+
+221           LOAD_FAST                0 (x)
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                21 (to L2)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (key, value)
+
+222           LOAD_FAST                2 (deepcopy)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     81 (value, memo)
+              CALL                     2
+              LOAD_FAST_LOAD_FAST     50 (y, deepcopy)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     65 (key, memo)
+              CALL                     2
+              STORE_SUBSCR
+              JUMP_BACKWARD           23 (to L1)
+
+221   L2:     END_FOR
+              POP_TOP
+
+223           LOAD_FAST                3 (y)
+              RETURN_VALUE
+
+Disassembly of <code object _deepcopy_method at 0x000001B058FBCC10, file "copy.py", line 226>:
+226           RESUME                   0
+
+227           LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST                0 (x)
+              CALL                     1
+              PUSH_NULL
+              LOAD_FAST                0 (x)
+              LOAD_ATTR                2 (__func__)
+              LOAD_GLOBAL              5 (deepcopy + NULL)
+              LOAD_FAST                0 (x)
+              LOAD_ATTR                6 (__self__)
+              LOAD_FAST                1 (memo)
+              CALL                     2
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _keep_alive at 0x000001B058FD8810, file "copy.py", line 232>:
+ 232           RESUME                   0
+
+ 242           NOP
+
+ 243   L1:     LOAD_FAST                1 (memo)
+               LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST                1 (memo)
+               CALL                     1
+               BINARY_SUBSCR
+               LOAD_ATTR                3 (append + NULL|self)
+               LOAD_FAST                0 (x)
+               CALL                     1
+               POP_TOP
+       L2:     RETURN_CONST             1 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+ 244           LOAD_GLOBAL              4 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       18 (to L5)
+               POP_TOP
+
+ 246           LOAD_FAST                0 (x)
+               BUILD_LIST               1
+               LOAD_FAST                1 (memo)
+               LOAD_GLOBAL              1 (id + NULL)
+               LOAD_FAST                1 (memo)
+               CALL                     1
+               STORE_SUBSCR
+       L4:     POP_EXCEPT
+               RETURN_CONST             1 (None)
+
+ 244   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _reconstruct at 0x000001B058809B80, file "copy.py", line 248>:
+  --            MAKE_CELL                1 (memo)
+                MAKE_CELL                7 (deepcopy)
+
+ 248            RESUME                   0
+
+ 251            LOAD_DEREF               1 (memo)
+                LOAD_CONST               0 (None)
+                IS_OP                    1
+                STORE_FAST               8 (deep)
+
+ 252            LOAD_FAST                8 (deep)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       20 (to L1)
+                LOAD_FAST                3 (args)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L1)
+
+ 253            LOAD_FAST                7 (deepcopy)
+                LOAD_FAST                1 (memo)
+                BUILD_TUPLE              2
+                LOAD_CONST               1 (<code object <genexpr> at 0x000001B058AEBB30, file "copy.py", line 253>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                LOAD_FAST                3 (args)
+                GET_ITER
+                CALL                     0
+                STORE_FAST               3 (args)
+
+ 254    L1:     LOAD_FAST                2 (func)
+                PUSH_NULL
+                LOAD_FAST                3 (args)
+                CALL_FUNCTION_EX         0
+                STORE_FAST               9 (y)
+
+ 255            LOAD_FAST                8 (deep)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       14 (to L2)
+
+ 256            LOAD_FAST                9 (y)
+                LOAD_DEREF               1 (memo)
+                LOAD_GLOBAL              1 (id + NULL)
+                LOAD_FAST                0 (x)
+                CALL                     1
+                STORE_SUBSCR
+
+ 258    L2:     LOAD_FAST                4 (state)
+                POP_JUMP_IF_NONE       164 (to L10)
+
+ 259            LOAD_FAST                8 (deep)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L3)
+
+ 260            LOAD_DEREF               7 (deepcopy)
+                PUSH_NULL
+                LOAD_FAST                4 (state)
+                LOAD_DEREF               1 (memo)
+                CALL                     2
+                STORE_FAST               4 (state)
+
+ 261    L3:     LOAD_GLOBAL              3 (hasattr + NULL)
+                LOAD_FAST                9 (y)
+                LOAD_CONST               2 ('__setstate__')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L4)
+
+ 262            LOAD_FAST                9 (y)
+                LOAD_ATTR                5 (__setstate__ + NULL|self)
+                LOAD_FAST                4 (state)
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD           113 (to L10)
+
+ 264    L4:     LOAD_GLOBAL              7 (isinstance + NULL)
+                LOAD_FAST                4 (state)
+                LOAD_GLOBAL              8 (tuple)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       20 (to L5)
+                LOAD_GLOBAL             11 (len + NULL)
+                LOAD_FAST                4 (state)
+                CALL                     1
+                LOAD_CONST               3 (2)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L5)
+
+ 265            LOAD_FAST                4 (state)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   74 (state, slotstate)
+                JUMP_FORWARD             2 (to L6)
+
+ 267    L5:     LOAD_CONST               0 (None)
+                STORE_FAST              10 (slotstate)
+
+ 268    L6:     LOAD_FAST                4 (state)
+                POP_JUMP_IF_NONE        27 (to L7)
+
+ 269            LOAD_FAST                9 (y)
+                LOAD_ATTR               12 (__dict__)
+                LOAD_ATTR               15 (update + NULL|self)
+                LOAD_FAST                4 (state)
+                CALL                     1
+                POP_TOP
+
+ 270    L7:     LOAD_FAST               10 (slotstate)
+                POP_JUMP_IF_NONE        37 (to L10)
+
+ 271            LOAD_FAST               10 (slotstate)
+                LOAD_ATTR               17 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+        L8:     FOR_ITER                17 (to L9)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  188 (key, value)
+
+ 272            LOAD_GLOBAL             19 (setattr + NULL)
+                LOAD_FAST_LOAD_FAST    155 (y, key)
+                LOAD_FAST               12 (value)
+                CALL                     3
+                POP_TOP
+                JUMP_BACKWARD           19 (to L8)
+
+ 271    L9:     END_FOR
+                POP_TOP
+
+ 274   L10:     LOAD_FAST                5 (listiter)
+                POP_JUMP_IF_NONE        69 (to L16)
+
+ 275            LOAD_FAST                8 (deep)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       36 (to L13)
+
+ 276            LOAD_FAST                5 (listiter)
+                GET_ITER
+       L11:     FOR_ITER                29 (to L12)
+                STORE_FAST              13 (item)
+
+ 277            LOAD_DEREF               7 (deepcopy)
+                PUSH_NULL
+                LOAD_FAST               13 (item)
+                LOAD_DEREF               1 (memo)
+                CALL                     2
+                STORE_FAST              13 (item)
+
+ 278            LOAD_FAST                9 (y)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST               13 (item)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           31 (to L11)
+
+ 276   L12:     END_FOR
+                POP_TOP
+                JUMP_FORWARD            26 (to L16)
+
+ 280   L13:     LOAD_FAST                5 (listiter)
+                GET_ITER
+       L14:     FOR_ITER                20 (to L15)
+                STORE_FAST              13 (item)
+
+ 281            LOAD_FAST                9 (y)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST               13 (item)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           22 (to L14)
+
+ 280   L15:     END_FOR
+                POP_TOP
+
+ 282   L16:     LOAD_FAST                6 (dictiter)
+                POP_JUMP_IF_NONE        57 (to L22)
+
+ 283            LOAD_FAST                8 (deep)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       35 (to L19)
+
+ 284            LOAD_FAST                6 (dictiter)
+                GET_ITER
+       L17:     FOR_ITER                27 (to L18)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  188 (key, value)
+
+ 285            LOAD_DEREF               7 (deepcopy)
+                PUSH_NULL
+                LOAD_FAST               11 (key)
+                LOAD_DEREF               1 (memo)
+                CALL                     2
+                STORE_FAST              11 (key)
+
+ 286            LOAD_DEREF               7 (deepcopy)
+                PUSH_NULL
+                LOAD_FAST               12 (value)
+                LOAD_DEREF               1 (memo)
+                CALL                     2
+                STORE_FAST              12 (value)
+
+ 287            LOAD_FAST_LOAD_FAST    201 (value, y)
+                LOAD_FAST               11 (key)
+                STORE_SUBSCR
+                JUMP_BACKWARD           29 (to L17)
+
+ 284   L18:     END_FOR
+                POP_TOP
+
+ 291            LOAD_FAST                9 (y)
+                RETURN_VALUE
+
+ 289   L19:     LOAD_FAST                6 (dictiter)
+                GET_ITER
+       L20:     FOR_ITER                 9 (to L21)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  188 (key, value)
+
+ 290            LOAD_FAST_LOAD_FAST    201 (value, y)
+                LOAD_FAST               11 (key)
+                STORE_SUBSCR
+                JUMP_BACKWARD           11 (to L20)
+
+ 289   L21:     END_FOR
+                POP_TOP
+
+ 291   L22:     LOAD_FAST                9 (y)
+                RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001B058AEBB30, file "copy.py", line 253>:
+  --           COPY_FREE_VARS           2
+
+ 253           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                14 (to L3)
+               STORE_FAST               1 (arg)
+               LOAD_DEREF               2 (deepcopy)
+               PUSH_NULL
+               LOAD_FAST                1 (arg)
+               LOAD_DEREF               3 (memo)
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           16 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object replace at 0x000001B058FD8960, file "copy.py", line 296>:
+296           RESUME                   0
+
+302           LOAD_FAST                0 (obj)
+              LOAD_ATTR                0 (__class__)
+              STORE_FAST               2 (cls)
+
+303           LOAD_GLOBAL              3 (getattr + NULL)
+              LOAD_FAST                2 (cls)
+              LOAD_CONST               1 ('__replace__')
+              LOAD_CONST               2 (None)
+              CALL                     3
+              STORE_FAST               3 (func)
+
+304           LOAD_FAST                3 (func)
+              POP_JUMP_IF_NOT_NONE    25 (to L1)
+
+305           LOAD_GLOBAL              5 (TypeError + NULL)
+              LOAD_CONST               3 ('replace() does not support ')
+              LOAD_FAST                2 (cls)
+              LOAD_ATTR                6 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' objects')
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+306   L1:     LOAD_FAST                3 (func)
+              PUSH_NULL
+              LOAD_FAST                0 (obj)
+              BUILD_TUPLE              1
+              BUILD_MAP                0
+              LOAD_FAST                1 (changes)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              RETURN_VALUE

@@ -1,0 +1,72 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_NAME                3 (n)
+              LOAD_CONST               3 (3)
+              LOAD_CONST               4 (-2)
+              LOAD_CONST               0 (0)
+              LOAD_CONST               5 (7)
+              LOAD_NAME                3 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              LOAD_CONST               3 (3)
+              BUILD_LIST               7
+              STORE_NAME               4 (a)
+
+  4           LOAD_NAME                4 (a)
+              LOAD_CONST               0 (0)
+              BINARY_SUBSCR
+              COPY                     1
+              STORE_NAME               5 (best)
+              STORE_NAME               6 (current)
+
+  5           LOAD_NAME                4 (a)
+              LOAD_CONST               2 (1)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              GET_ITER
+      L1:     FOR_ITER                24 (to L2)
+              STORE_NAME               7 (v)
+
+  6           LOAD_NAME                8 (max)
+              PUSH_NULL
+              LOAD_NAME                7 (v)
+              LOAD_NAME                7 (v)
+              LOAD_NAME                6 (current)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_NAME               6 (current)
+
+  7           LOAD_NAME                8 (max)
+              PUSH_NULL
+              LOAD_NAME                5 (best)
+              LOAD_NAME                6 (current)
+              CALL                     2
+              STORE_NAME               5 (best)
+              JUMP_BACKWARD           26 (to L1)
+
+  5   L2:     END_FOR
+              POP_TOP
+
+  8           LOAD_NAME                5 (best)
+              STORE_NAME               9 (result)
+
+  9           LOAD_NAME               10 (print)
+              PUSH_NULL
+              LOAD_NAME                9 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

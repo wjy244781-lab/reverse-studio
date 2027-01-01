@@ -1,0 +1,1703 @@
+   0            RESUME                   0
+
+   1            LOAD_CONST               0 ('Implementation of JSONEncoder\n')
+                STORE_NAME               0 (__doc__)
+
+   3            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              1 (re)
+                STORE_NAME               1 (re)
+
+   5            NOP
+
+   6    L1:     LOAD_CONST               1 (0)
+                LOAD_CONST               3 (('encode_basestring_ascii',))
+                IMPORT_NAME              2 (_json)
+                IMPORT_FROM              3 (encode_basestring_ascii)
+                STORE_NAME               4 (c_encode_basestring_ascii)
+                POP_TOP
+
+   9    L2:     NOP
+
+  10    L3:     LOAD_CONST               1 (0)
+                LOAD_CONST               4 (('encode_basestring',))
+                IMPORT_NAME              2 (_json)
+                IMPORT_FROM              6 (encode_basestring)
+                STORE_NAME               7 (c_encode_basestring)
+                POP_TOP
+
+  13    L4:     NOP
+
+  14    L5:     LOAD_CONST               1 (0)
+                LOAD_CONST               5 (('make_encoder',))
+                IMPORT_NAME              2 (_json)
+                IMPORT_FROM              8 (make_encoder)
+                STORE_NAME               9 (c_make_encoder)
+                POP_TOP
+
+  18    L6:     LOAD_NAME                1 (re)
+                LOAD_ATTR               20 (compile)
+                PUSH_NULL
+                LOAD_CONST               6 ('[\\x00-\\x1f\\\\"\\b\\f\\n\\r\\t]')
+                CALL                     1
+                STORE_NAME              11 (ESCAPE)
+
+  19            LOAD_NAME                1 (re)
+                LOAD_ATTR               20 (compile)
+                PUSH_NULL
+                LOAD_CONST               7 ('([\\\\"]|[^\\ -~])')
+                CALL                     1
+                STORE_NAME              12 (ESCAPE_ASCII)
+
+  20            LOAD_NAME                1 (re)
+                LOAD_ATTR               20 (compile)
+                PUSH_NULL
+                LOAD_CONST               8 (b'[\x80-\xff]')
+                CALL                     1
+                STORE_NAME              13 (HAS_UTF8)
+
+  22            LOAD_CONST               9 ('\\\\')
+
+  23            LOAD_CONST              10 ('\\"')
+
+  24            LOAD_CONST              11 ('\\b')
+
+  25            LOAD_CONST              12 ('\\f')
+
+  26            LOAD_CONST              13 ('\\n')
+
+  27            LOAD_CONST              14 ('\\r')
+
+  28            LOAD_CONST              15 ('\\t')
+
+  21            LOAD_CONST              16 (('\\', '"', '\x08', '\x0c', '\n', '\r', '\t'))
+                BUILD_CONST_KEY_MAP      7
+                STORE_NAME              14 (ESCAPE_DCT)
+
+  30            LOAD_NAME               15 (range)
+                PUSH_NULL
+                LOAD_CONST              17 (32)
+                CALL                     1
+                GET_ITER
+        L7:     FOR_ITER                42 (to L8)
+                STORE_NAME              16 (i)
+
+  31            LOAD_NAME               14 (ESCAPE_DCT)
+                LOAD_ATTR               35 (setdefault + NULL|self)
+                LOAD_NAME               18 (chr)
+                PUSH_NULL
+                LOAD_NAME               16 (i)
+                CALL                     1
+                LOAD_CONST              18 ('\\u{0:04x}')
+                LOAD_ATTR               39 (format + NULL|self)
+                LOAD_NAME               16 (i)
+                CALL                     1
+                CALL                     2
+                POP_TOP
+                JUMP_BACKWARD           44 (to L7)
+
+  30    L8:     END_FOR
+                POP_TOP
+
+  33            DELETE_NAME             16 (i)
+
+  35            LOAD_NAME               20 (float)
+                PUSH_NULL
+                LOAD_CONST              19 ('inf')
+                CALL                     1
+                STORE_NAME              21 (INFINITY)
+
+  37            LOAD_CONST              20 (<code object py_encode_basestring at 0x0000021FA5BB0E00, file "json/encoder.py", line 37>)
+                MAKE_FUNCTION
+                STORE_NAME              22 (py_encode_basestring)
+
+  46            LOAD_NAME                7 (c_encode_basestring)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L9)
+                POP_TOP
+                LOAD_NAME               22 (py_encode_basestring)
+        L9:     STORE_NAME               6 (encode_basestring)
+
+  49            LOAD_CONST              21 (<code object py_encode_basestring_ascii at 0x0000021FA5BB2230, file "json/encoder.py", line 49>)
+                MAKE_FUNCTION
+                STORE_NAME              23 (py_encode_basestring_ascii)
+
+  72            LOAD_NAME                4 (c_encode_basestring_ascii)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L10)
+                POP_TOP
+                LOAD_NAME               23 (py_encode_basestring_ascii)
+
+  71   L10:     STORE_NAME               3 (encode_basestring_ascii)
+
+  74            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              22 (<code object JSONEncoder at 0x0000021FA5C76790, file "json/encoder.py", line 74>)
+                MAKE_FUNCTION
+                LOAD_CONST              23 ('JSONEncoder')
+                LOAD_NAME               24 (object)
+                CALL                     3
+                STORE_NAME              25 (JSONEncoder)
+
+ 266            LOAD_NAME               26 (ValueError)
+
+ 267            LOAD_NAME               27 (dict)
+
+ 268            LOAD_NAME               20 (float)
+
+ 269            LOAD_NAME               28 (id)
+
+ 270            LOAD_NAME               29 (int)
+
+ 271            LOAD_NAME               30 (isinstance)
+
+ 272            LOAD_NAME               31 (list)
+
+ 273            LOAD_NAME               32 (str)
+
+ 274            LOAD_NAME               33 (tuple)
+
+ 275            LOAD_NAME               29 (int)
+                LOAD_ATTR               68 (__repr__)
+
+ 263            BUILD_TUPLE             10
+                LOAD_CONST              24 (<code object _make_iterencode at 0x0000021FA5B0ED80, file "json/encoder.py", line 263>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              35 (_make_iterencode)
+                RETURN_CONST             2 (None)
+
+  --   L11:     PUSH_EXC_INFO
+
+   7            LOAD_NAME                5 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L13)
+                POP_TOP
+
+   8            LOAD_CONST               2 (None)
+                STORE_NAME               4 (c_encode_basestring_ascii)
+       L12:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 216 (to L2)
+
+   7   L13:     RERAISE                  0
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L15:     PUSH_EXC_INFO
+
+  11            LOAD_NAME                5 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L17)
+                POP_TOP
+
+  12            LOAD_CONST               2 (None)
+                STORE_NAME               7 (c_encode_basestring)
+       L16:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 223 (to L4)
+
+  11   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L19:     PUSH_EXC_INFO
+
+  15            LOAD_NAME                5 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L21)
+                POP_TOP
+
+  16            LOAD_CONST               2 (None)
+                STORE_NAME               9 (c_make_encoder)
+       L20:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 230 (to L6)
+
+  15   L21:     RERAISE                  0
+
+  --   L22:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L11 [0]
+  L3 to L4 -> L15 [0]
+  L5 to L6 -> L19 [0]
+  L11 to L12 -> L14 [1] lasti
+  L13 to L14 -> L14 [1] lasti
+  L15 to L16 -> L18 [1] lasti
+  L17 to L18 -> L18 [1] lasti
+  L19 to L20 -> L22 [1] lasti
+  L21 to L22 -> L22 [1] lasti
+
+Disassembly of <code object py_encode_basestring at 0x0000021FA5BB0E00, file "json/encoder.py", line 37>:
+ 37           RESUME                   0
+
+ 41           LOAD_CONST               1 (<code object replace at 0x0000021FA5C1A730, file "json/encoder.py", line 41>)
+              MAKE_FUNCTION
+              STORE_FAST               1 (replace)
+
+ 43           LOAD_CONST               2 ('"')
+              LOAD_GLOBAL              0 (ESCAPE)
+              LOAD_ATTR                3 (sub + NULL|self)
+              LOAD_FAST_LOAD_FAST     16 (replace, s)
+              CALL                     2
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 ('"')
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object replace at 0x0000021FA5C1A730, file "json/encoder.py", line 41>:
+ 41           RESUME                   0
+
+ 42           LOAD_GLOBAL              0 (ESCAPE_DCT)
+              LOAD_FAST                0 (match)
+              LOAD_ATTR                3 (group + NULL|self)
+              LOAD_CONST               1 (0)
+              CALL                     1
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+Disassembly of <code object py_encode_basestring_ascii at 0x0000021FA5BB2230, file "json/encoder.py", line 49>:
+ 49           RESUME                   0
+
+ 53           LOAD_CONST               1 (<code object replace at 0x0000021FA5B94FF0, file "json/encoder.py", line 53>)
+              MAKE_FUNCTION
+              STORE_FAST               1 (replace)
+
+ 68           LOAD_CONST               2 ('"')
+              LOAD_GLOBAL              0 (ESCAPE_ASCII)
+              LOAD_ATTR                3 (sub + NULL|self)
+              LOAD_FAST_LOAD_FAST     16 (replace, s)
+              CALL                     2
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 ('"')
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object replace at 0x0000021FA5B94FF0, file "json/encoder.py", line 53>:
+  53           RESUME                   0
+
+  54           LOAD_FAST                0 (match)
+               LOAD_ATTR                1 (group + NULL|self)
+               LOAD_CONST               1 (0)
+               CALL                     1
+               STORE_FAST               1 (s)
+
+  55           NOP
+
+  56   L1:     LOAD_GLOBAL              2 (ESCAPE_DCT)
+               LOAD_FAST                1 (s)
+               BINARY_SUBSCR
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  57           LOAD_GLOBAL              4 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       80 (to L7)
+               POP_TOP
+
+  58           LOAD_GLOBAL              7 (ord + NULL)
+               LOAD_FAST                1 (s)
+               CALL                     1
+               STORE_FAST               2 (n)
+
+  59           LOAD_FAST                2 (n)
+               LOAD_CONST               2 (65536)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       19 (to L5)
+
+  60           LOAD_CONST               3 ('\\u{0:04x}')
+               LOAD_ATTR                9 (format + NULL|self)
+               LOAD_FAST                2 (n)
+               CALL                     1
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+  64   L5:     LOAD_FAST                2 (n)
+               LOAD_CONST               2 (65536)
+               BINARY_OP               23 (-=)
+               STORE_FAST               2 (n)
+
+  65           LOAD_CONST               4 (55296)
+               LOAD_FAST                2 (n)
+               LOAD_CONST               5 (10)
+               BINARY_OP                9 (>>)
+               LOAD_CONST               6 (1023)
+               BINARY_OP                1 (&)
+               BINARY_OP                7 (|)
+               STORE_FAST               3 (s1)
+
+  66           LOAD_CONST               7 (56320)
+               LOAD_FAST                2 (n)
+               LOAD_CONST               6 (1023)
+               BINARY_OP                1 (&)
+               BINARY_OP                7 (|)
+               STORE_FAST               4 (s2)
+
+  67           LOAD_CONST               8 ('\\u{0:04x}\\u{1:04x}')
+               LOAD_ATTR                9 (format + NULL|self)
+               LOAD_FAST_LOAD_FAST     52 (s1, s2)
+               CALL                     2
+               SWAP                     2
+       L6:     POP_EXCEPT
+               RETURN_VALUE
+
+  57   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L8 [1] lasti
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object JSONEncoder at 0x0000021FA5C76790, file "json/encoder.py", line 74>:
+ 74           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('JSONEncoder')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (74)
+              STORE_NAME               3 (__firstlineno__)
+
+ 75           LOAD_CONST               2 ('Extensible JSON <https://json.org> encoder for Python data structures.\n\nSupports the following objects and types by default:\n\n+-------------------+---------------+\n| Python            | JSON          |\n+===================+===============+\n| dict              | object        |\n+-------------------+---------------+\n| list, tuple       | array         |\n+-------------------+---------------+\n| str               | string        |\n+-------------------+---------------+\n| int, float        | number        |\n+-------------------+---------------+\n| True              | true          |\n+-------------------+---------------+\n| False             | false         |\n+-------------------+---------------+\n| None              | null          |\n+-------------------+---------------+\n\nTo extend this to recognize other objects, subclass and implement a\n``.default()`` method with another method that returns a serializable\nobject for ``o`` if possible, otherwise it should call the superclass\nimplementation (to raise ``TypeError``).\n\n')
+              STORE_NAME               4 (__doc__)
+
+103           LOAD_CONST               3 (', ')
+              STORE_NAME               5 (item_separator)
+
+104           LOAD_CONST               4 (': ')
+              STORE_NAME               6 (key_separator)
+
+105           LOAD_CONST               5 (False)
+              LOAD_CONST               6 (True)
+
+106           LOAD_CONST               6 (True)
+              LOAD_CONST               6 (True)
+              LOAD_CONST               5 (False)
+
+107           LOAD_CONST               7 (None)
+              LOAD_CONST               7 (None)
+              LOAD_CONST               7 (None)
+
+105           LOAD_CONST               8 (('skipkeys', 'ensure_ascii', 'check_circular', 'allow_nan', 'sort_keys', 'indent', 'separators', 'default'))
+              BUILD_CONST_KEY_MAP      8
+              LOAD_CONST               9 (<code object __init__ at 0x0000021FA5C4C8D0, file "json/encoder.py", line 105>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME               7 (__init__)
+
+161           LOAD_CONST              10 (<code object default at 0x0000021FA5BB2450, file "json/encoder.py", line 161>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (default)
+
+183           LOAD_CONST              11 (<code object encode at 0x0000021FA5B9CCE0, file "json/encoder.py", line 183>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (encode)
+
+205           LOAD_CONST              14 ((False,))
+              LOAD_CONST              12 (<code object iterencode at 0x0000021FA590ED80, file "json/encoder.py", line 205>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (iterencode)
+              LOAD_CONST              13 (('allow_nan', 'check_circular', 'default', 'ensure_ascii', 'indent', 'item_separator', 'key_separator', 'skipkeys', 'sort_keys'))
+              STORE_NAME              11 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object __init__ at 0x0000021FA5C4C8D0, file "json/encoder.py", line 105>:
+105           RESUME                   0
+
+148           LOAD_FAST_LOAD_FAST     16 (skipkeys, self)
+              STORE_ATTR               0 (skipkeys)
+
+149           LOAD_FAST_LOAD_FAST     32 (ensure_ascii, self)
+              STORE_ATTR               1 (ensure_ascii)
+
+150           LOAD_FAST_LOAD_FAST     48 (check_circular, self)
+              STORE_ATTR               2 (check_circular)
+
+151           LOAD_FAST_LOAD_FAST     64 (allow_nan, self)
+              STORE_ATTR               3 (allow_nan)
+
+152           LOAD_FAST_LOAD_FAST     80 (sort_keys, self)
+              STORE_ATTR               4 (sort_keys)
+
+153           LOAD_FAST_LOAD_FAST     96 (indent, self)
+              STORE_ATTR               5 (indent)
+
+154           LOAD_FAST                7 (separators)
+              POP_JUMP_IF_NONE        16 (to L1)
+
+155           LOAD_FAST                7 (separators)
+              UNPACK_SEQUENCE          2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (item_separator)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (key_separator)
+              JUMP_FORWARD            10 (to L2)
+
+156   L1:     LOAD_FAST                6 (indent)
+              POP_JUMP_IF_NONE         7 (to L2)
+
+157           LOAD_CONST               2 (',')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (item_separator)
+
+158   L2:     LOAD_FAST                8 (default)
+              POP_JUMP_IF_NONE         7 (to L3)
+
+159           LOAD_FAST_LOAD_FAST    128 (default, self)
+              STORE_ATTR               8 (default)
+              RETURN_CONST             1 (None)
+
+158   L3:     RETURN_CONST             1 (None)
+
+Disassembly of <code object default at 0x0000021FA5BB2450, file "json/encoder.py", line 161>:
+161           RESUME                   0
+
+180           LOAD_GLOBAL              1 (TypeError + NULL)
+              LOAD_CONST               1 ('Object of type ')
+              LOAD_FAST                1 (o)
+              LOAD_ATTR                2 (__class__)
+              LOAD_ATTR                4 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' is not JSON serializable')
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object encode at 0x0000021FA5B9CCE0, file "json/encoder.py", line 183>:
+183           RESUME                   0
+
+192           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (o)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       39 (to L2)
+
+193           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (ensure_ascii)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+194           LOAD_GLOBAL              7 (encode_basestring_ascii + NULL)
+              LOAD_FAST                1 (o)
+              CALL                     1
+              RETURN_VALUE
+
+196   L1:     LOAD_GLOBAL              9 (encode_basestring + NULL)
+              LOAD_FAST                1 (o)
+              CALL                     1
+              RETURN_VALUE
+
+200   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (iterencode + NULL|self)
+              LOAD_FAST                1 (o)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('_one_shot',))
+              CALL_KW                  2
+              STORE_FAST               2 (chunks)
+
+201           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                2 (chunks)
+              LOAD_GLOBAL             12 (list)
+              LOAD_GLOBAL             14 (tuple)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L3)
+
+202           LOAD_GLOBAL             13 (list + NULL)
+              LOAD_FAST                2 (chunks)
+              CALL                     1
+              STORE_FAST               2 (chunks)
+
+203   L3:     LOAD_CONST               3 ('')
+              LOAD_ATTR               17 (join + NULL|self)
+              LOAD_FAST                2 (chunks)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object iterencode at 0x0000021FA590ED80, file "json/encoder.py", line 205>:
+205           RESUME                   0
+
+215           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (check_circular)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+
+216           BUILD_MAP                0
+              STORE_FAST               3 (markers)
+              JUMP_FORWARD             2 (to L2)
+
+218   L1:     LOAD_CONST               1 (None)
+              STORE_FAST               3 (markers)
+
+219   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (ensure_ascii)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L3)
+
+220           LOAD_GLOBAL              4 (encode_basestring_ascii)
+              STORE_FAST               4 (_encoder)
+              JUMP_FORWARD             6 (to L4)
+
+222   L3:     LOAD_GLOBAL              6 (encode_basestring)
+              STORE_FAST               4 (_encoder)
+
+224   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (allow_nan)
+
+225           LOAD_GLOBAL             10 (float)
+              LOAD_ATTR               12 (__repr__)
+              LOAD_GLOBAL             14 (INFINITY)
+              LOAD_GLOBAL             14 (INFINITY)
+              UNARY_NEGATIVE
+
+224           BUILD_TUPLE              4
+              LOAD_CONST               2 (<code object floatstr at 0x0000021FA5BCB8A0, file "json/encoder.py", line 224>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_FAST               5 (floatstr)
+
+247           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (indent)
+              POP_JUMP_IF_NONE        31 (to L5)
+              LOAD_GLOBAL             19 (isinstance + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (indent)
+              LOAD_GLOBAL             20 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L6)
+
+248   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (indent)
+              STORE_FAST               6 (indent)
+              JUMP_FORWARD            15 (to L7)
+
+250   L6:     LOAD_CONST               3 (' ')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (indent)
+              BINARY_OP                5 (*)
+              STORE_FAST               6 (indent)
+
+251   L7:     LOAD_FAST                2 (_one_shot)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       85 (to L8)
+              LOAD_GLOBAL             22 (c_make_encoder)
+              POP_JUMP_IF_NONE        78 (to L8)
+
+252           LOAD_GLOBAL             23 (c_make_encoder + NULL)
+
+253           LOAD_FAST_LOAD_FAST     48 (markers, self)
+              LOAD_ATTR               24 (default)
+              LOAD_FAST_LOAD_FAST     70 (_encoder, indent)
+
+254           LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (key_separator)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (item_separator)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               30 (sort_keys)
+
+255           LOAD_FAST                0 (self)
+              LOAD_ATTR               32 (skipkeys)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (allow_nan)
+
+252           CALL                     9
+              STORE_FAST               7 (_iterencode)
+              JUMP_FORWARD            68 (to L9)
+
+257   L8:     LOAD_GLOBAL             35 (_make_iterencode + NULL)
+
+258           LOAD_FAST_LOAD_FAST     48 (markers, self)
+              LOAD_ATTR               24 (default)
+              LOAD_FAST_LOAD_FAST     70 (_encoder, indent)
+              LOAD_FAST                5 (floatstr)
+
+259           LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (key_separator)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (item_separator)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               30 (sort_keys)
+
+260           LOAD_FAST                0 (self)
+              LOAD_ATTR               32 (skipkeys)
+              LOAD_FAST                2 (_one_shot)
+
+257           CALL                    10
+              STORE_FAST               7 (_iterencode)
+
+261   L9:     LOAD_FAST                7 (_iterencode)
+              PUSH_NULL
+              LOAD_FAST                1 (o)
+              LOAD_CONST               4 (0)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object floatstr at 0x0000021FA5BCB8A0, file "json/encoder.py", line 224>:
+224           RESUME                   0
+
+230           LOAD_FAST_LOAD_FAST      0 (o, o)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        3 (to L1)
+
+231           LOAD_CONST               1 ('NaN')
+              STORE_FAST               5 (text)
+              JUMP_FORWARD            24 (to L4)
+
+232   L1:     LOAD_FAST_LOAD_FAST      3 (o, _inf)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L2)
+
+233           LOAD_CONST               2 ('Infinity')
+              STORE_FAST               5 (text)
+              JUMP_FORWARD            16 (to L4)
+
+234   L2:     LOAD_FAST_LOAD_FAST      4 (o, _neginf)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L3)
+
+235           LOAD_CONST               3 ('-Infinity')
+              STORE_FAST               5 (text)
+              JUMP_FORWARD             8 (to L4)
+
+237   L3:     LOAD_FAST                2 (_repr)
+              PUSH_NULL
+              LOAD_FAST                0 (o)
+              CALL                     1
+              RETURN_VALUE
+
+239   L4:     LOAD_FAST                1 (allow_nan)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        23 (to L5)
+
+240           LOAD_GLOBAL              1 (ValueError + NULL)
+
+241           LOAD_CONST               4 ('Out of range float values are not JSON compliant: ')
+
+242           LOAD_GLOBAL              3 (repr + NULL)
+              LOAD_FAST                0 (o)
+              CALL                     1
+
+241           BINARY_OP                0 (+)
+
+240           CALL                     1
+              RAISE_VARARGS            1
+
+244   L5:     LOAD_FAST                5 (text)
+              RETURN_VALUE
+
+Disassembly of <code object _make_iterencode at 0x0000021FA5B0ED80, file "json/encoder.py", line 263>:
+  --           MAKE_CELL                0 (markers)
+               MAKE_CELL                1 (_default)
+               MAKE_CELL                2 (_encoder)
+               MAKE_CELL                3 (_indent)
+               MAKE_CELL                4 (_floatstr)
+               MAKE_CELL                5 (_key_separator)
+               MAKE_CELL                6 (_item_separator)
+               MAKE_CELL                7 (_sort_keys)
+               MAKE_CELL                8 (_skipkeys)
+               MAKE_CELL               10 (ValueError)
+               MAKE_CELL               11 (dict)
+               MAKE_CELL               12 (float)
+               MAKE_CELL               13 (id)
+               MAKE_CELL               14 (int)
+               MAKE_CELL               15 (isinstance)
+               MAKE_CELL               16 (list)
+               MAKE_CELL               17 (str)
+               MAKE_CELL               18 (tuple)
+               MAKE_CELL               19 (_intstr)
+               MAKE_CELL               20 (_iterencode)
+               MAKE_CELL               21 (_iterencode_dict)
+               MAKE_CELL               22 (_iterencode_list)
+
+ 263           RESUME                   0
+
+ 278           LOAD_FAST               10 (ValueError)
+               LOAD_FAST                2 (_encoder)
+               LOAD_FAST                4 (_floatstr)
+               LOAD_FAST                3 (_indent)
+               LOAD_FAST               19 (_intstr)
+               LOAD_FAST                6 (_item_separator)
+               LOAD_FAST               20 (_iterencode)
+               LOAD_FAST               21 (_iterencode_dict)
+               LOAD_FAST               22 (_iterencode_list)
+               LOAD_FAST               11 (dict)
+               LOAD_FAST               12 (float)
+               LOAD_FAST               13 (id)
+               LOAD_FAST               14 (int)
+               LOAD_FAST               15 (isinstance)
+               LOAD_FAST               16 (list)
+               LOAD_FAST                0 (markers)
+               LOAD_FAST               17 (str)
+               LOAD_FAST               18 (tuple)
+               BUILD_TUPLE             18
+               LOAD_CONST               1 (<code object _iterencode_list at 0x0000021FA590C440, file "json/encoder.py", line 278>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF             22 (_iterencode_list)
+
+ 334           LOAD_FAST               10 (ValueError)
+               LOAD_FAST                2 (_encoder)
+               LOAD_FAST                4 (_floatstr)
+               LOAD_FAST                3 (_indent)
+               LOAD_FAST               19 (_intstr)
+               LOAD_FAST                6 (_item_separator)
+               LOAD_FAST               20 (_iterencode)
+               LOAD_FAST               21 (_iterencode_dict)
+               LOAD_FAST               22 (_iterencode_list)
+               LOAD_FAST                5 (_key_separator)
+               LOAD_FAST                8 (_skipkeys)
+               LOAD_FAST                7 (_sort_keys)
+               LOAD_FAST               11 (dict)
+               LOAD_FAST               12 (float)
+               LOAD_FAST               13 (id)
+               LOAD_FAST               14 (int)
+               LOAD_FAST               15 (isinstance)
+               LOAD_FAST               16 (list)
+               LOAD_FAST                0 (markers)
+               LOAD_FAST               17 (str)
+               LOAD_FAST               18 (tuple)
+               BUILD_TUPLE             21
+               LOAD_CONST               2 (<code object _iterencode_dict at 0x0000021FA5CC4800, file "json/encoder.py", line 334>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF             21 (_iterencode_dict)
+
+ 415           LOAD_FAST               10 (ValueError)
+               LOAD_FAST                1 (_default)
+               LOAD_FAST                2 (_encoder)
+               LOAD_FAST                4 (_floatstr)
+               LOAD_FAST               19 (_intstr)
+               LOAD_FAST               20 (_iterencode)
+               LOAD_FAST               21 (_iterencode_dict)
+               LOAD_FAST               22 (_iterencode_list)
+               LOAD_FAST               11 (dict)
+               LOAD_FAST               12 (float)
+               LOAD_FAST               13 (id)
+               LOAD_FAST               14 (int)
+               LOAD_FAST               15 (isinstance)
+               LOAD_FAST               16 (list)
+               LOAD_FAST                0 (markers)
+               LOAD_FAST               17 (str)
+               LOAD_FAST               18 (tuple)
+               BUILD_TUPLE             17
+               LOAD_CONST               3 (<code object _iterencode at 0x0000021FA59E3ED0, file "json/encoder.py", line 415>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF             20 (_iterencode)
+
+ 444           LOAD_DEREF              20 (_iterencode)
+               RETURN_VALUE
+
+Disassembly of <code object _iterencode_list at 0x0000021FA590C440, file "json/encoder.py", line 278>:
+  --            COPY_FREE_VARS          18
+
+ 278            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 279            LOAD_FAST                0 (lst)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         5 (to L2)
+
+ 280            LOAD_CONST               1 ('[]')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 281            RETURN_CONST             0 (None)
+
+ 282    L2:     LOAD_DEREF              24 (markers)
+                POP_JUMP_IF_NONE        27 (to L4)
+
+ 283            LOAD_DEREF              20 (id)
+                PUSH_NULL
+                LOAD_FAST                0 (lst)
+                CALL                     1
+                STORE_FAST               2 (markerid)
+
+ 284            LOAD_FAST                2 (markerid)
+                LOAD_DEREF              24 (markers)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        8 (to L3)
+
+ 285            LOAD_DEREF               9 (ValueError)
+                PUSH_NULL
+                LOAD_CONST               2 ('Circular reference detected')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 286    L3:     LOAD_FAST                0 (lst)
+                LOAD_DEREF              24 (markers)
+                LOAD_FAST                2 (markerid)
+                STORE_SUBSCR
+
+ 287    L4:     LOAD_CONST               3 ('[')
+                STORE_FAST               3 (buf)
+
+ 288            LOAD_DEREF              12 (_indent)
+                POP_JUMP_IF_NONE        23 (to L5)
+
+ 289            LOAD_FAST                1 (_current_indent_level)
+                LOAD_CONST               4 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST               1 (_current_indent_level)
+
+ 290            LOAD_CONST               5 ('\n')
+                LOAD_DEREF              12 (_indent)
+                LOAD_FAST                1 (_current_indent_level)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                STORE_FAST               4 (newline_indent)
+
+ 291            LOAD_DEREF              14 (_item_separator)
+                LOAD_FAST                4 (newline_indent)
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (separator)
+
+ 292            LOAD_FAST_LOAD_FAST     52 (buf, newline_indent)
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (buf)
+                JUMP_FORWARD             4 (to L6)
+
+ 294    L5:     LOAD_CONST               0 (None)
+                STORE_FAST               4 (newline_indent)
+
+ 295            LOAD_DEREF              14 (_item_separator)
+                STORE_FAST               5 (separator)
+
+ 296    L6:     LOAD_CONST               6 (True)
+                STORE_FAST               6 (first)
+
+ 297            LOAD_FAST                0 (lst)
+                GET_ITER
+        L7:     FOR_ITER               212 (to L23)
+                STORE_FAST               7 (value)
+
+ 298            LOAD_FAST                6 (first)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L8)
+
+ 299            LOAD_CONST               7 (False)
+                STORE_FAST               6 (first)
+                JUMP_FORWARD             2 (to L9)
+
+ 301    L8:     LOAD_FAST                5 (separator)
+                STORE_FAST               3 (buf)
+
+ 302    L9:     LOAD_DEREF              22 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                7 (value)
+                LOAD_DEREF              25 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       15 (to L10)
+
+ 303            LOAD_FAST                3 (buf)
+                LOAD_DEREF              10 (_encoder)
+                PUSH_NULL
+                LOAD_FAST                7 (value)
+                CALL                     1
+                BINARY_OP                0 (+)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           44 (to L7)
+
+ 304   L10:     LOAD_FAST                7 (value)
+                POP_JUMP_IF_NOT_NONE     9 (to L11)
+
+ 305            LOAD_FAST                3 (buf)
+                LOAD_CONST               8 ('null')
+                BINARY_OP                0 (+)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           56 (to L7)
+
+ 306   L11:     LOAD_FAST                7 (value)
+                LOAD_CONST               6 (True)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        9 (to L12)
+
+ 307            LOAD_FAST                3 (buf)
+                LOAD_CONST               9 ('true')
+                BINARY_OP                0 (+)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           70 (to L7)
+
+ 308   L12:     LOAD_FAST                7 (value)
+                LOAD_CONST               7 (False)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        9 (to L13)
+
+ 309            LOAD_FAST                3 (buf)
+                LOAD_CONST              10 ('false')
+                BINARY_OP                0 (+)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           84 (to L7)
+
+ 310   L13:     LOAD_DEREF              22 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                7 (value)
+                LOAD_DEREF              21 (int)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       15 (to L14)
+
+ 314            LOAD_FAST                3 (buf)
+                LOAD_DEREF              13 (_intstr)
+                PUSH_NULL
+                LOAD_FAST                7 (value)
+                CALL                     1
+                BINARY_OP                0 (+)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD          113 (to L7)
+
+ 315   L14:     LOAD_DEREF              22 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                7 (value)
+                LOAD_DEREF              19 (float)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       15 (to L15)
+
+ 317            LOAD_FAST                3 (buf)
+                LOAD_DEREF              11 (_floatstr)
+                PUSH_NULL
+                LOAD_FAST                7 (value)
+                CALL                     1
+                BINARY_OP                0 (+)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD          142 (to L7)
+
+ 319   L15:     LOAD_FAST                3 (buf)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 320            LOAD_DEREF              22 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                7 (value)
+                LOAD_DEREF              23 (list)
+                LOAD_DEREF              26 (tuple)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L16)
+
+ 321            LOAD_DEREF              17 (_iterencode_list)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    113 (value, _current_indent_level)
+                CALL                     2
+                STORE_FAST               8 (chunks)
+                JUMP_FORWARD            31 (to L18)
+
+ 322   L16:     LOAD_DEREF              22 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                7 (value)
+                LOAD_DEREF              18 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L17)
+
+ 323            LOAD_DEREF              16 (_iterencode_dict)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    113 (value, _current_indent_level)
+                CALL                     2
+                STORE_FAST               8 (chunks)
+                JUMP_FORWARD             8 (to L18)
+
+ 325   L17:     LOAD_DEREF              15 (_iterencode)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    113 (value, _current_indent_level)
+                CALL                     2
+                STORE_FAST               8 (chunks)
+
+ 326   L18:     LOAD_FAST                8 (chunks)
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               0 (None)
+       L19:     SEND                     3 (to L22)
+       L20:     YIELD_VALUE              1
+       L21:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L19)
+       L22:     END_SEND
+                POP_TOP
+                JUMP_BACKWARD          214 (to L7)
+
+ 297   L23:     END_FOR
+                POP_TOP
+
+ 327            LOAD_FAST                4 (newline_indent)
+                POP_JUMP_IF_NONE        15 (to L24)
+
+ 328            LOAD_FAST                1 (_current_indent_level)
+                LOAD_CONST               4 (1)
+                BINARY_OP               23 (-=)
+                STORE_FAST               1 (_current_indent_level)
+
+ 329            LOAD_CONST               5 ('\n')
+                LOAD_DEREF              12 (_indent)
+                LOAD_FAST                1 (_current_indent_level)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 330   L24:     LOAD_CONST              11 (']')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 331            LOAD_DEREF              24 (markers)
+                POP_JUMP_IF_NONE         4 (to L25)
+
+ 332            LOAD_DEREF              24 (markers)
+                LOAD_FAST_CHECK          2 (markerid)
+                DELETE_SUBSCR
+                RETURN_CONST             0 (None)
+
+ 331   L25:     RETURN_CONST             0 (None)
+
+ 326   L26:     CLEANUP_THROW
+       L27:     JUMP_BACKWARD_NO_INTERRUPT 38 (to L22)
+
+  --   L28:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L20 -> L28 [0] lasti
+  L20 to L21 -> L26 [3]
+  L21 to L27 -> L28 [0] lasti
+
+Disassembly of <code object _iterencode_dict at 0x0000021FA5CC4800, file "json/encoder.py", line 334>:
+  --            COPY_FREE_VARS          21
+
+ 334            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 335            LOAD_FAST                0 (dct)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         5 (to L2)
+
+ 336            LOAD_CONST               1 ('{}')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 337            RETURN_CONST             0 (None)
+
+ 338    L2:     LOAD_DEREF              28 (markers)
+                POP_JUMP_IF_NONE        27 (to L4)
+
+ 339            LOAD_DEREF              24 (id)
+                PUSH_NULL
+                LOAD_FAST                0 (dct)
+                CALL                     1
+                STORE_FAST               2 (markerid)
+
+ 340            LOAD_FAST                2 (markerid)
+                LOAD_DEREF              28 (markers)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        8 (to L3)
+
+ 341            LOAD_DEREF              10 (ValueError)
+                PUSH_NULL
+                LOAD_CONST               2 ('Circular reference detected')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 342    L3:     LOAD_FAST                0 (dct)
+                LOAD_DEREF              28 (markers)
+                LOAD_FAST                2 (markerid)
+                STORE_SUBSCR
+
+ 343    L4:     LOAD_CONST               3 ('{')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 344            LOAD_DEREF              13 (_indent)
+                POP_JUMP_IF_NONE        19 (to L5)
+
+ 345            LOAD_FAST                1 (_current_indent_level)
+                LOAD_CONST               4 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST               1 (_current_indent_level)
+
+ 346            LOAD_CONST               5 ('\n')
+                LOAD_DEREF              13 (_indent)
+                LOAD_FAST                1 (_current_indent_level)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                STORE_FAST               3 (newline_indent)
+
+ 347            LOAD_DEREF              15 (_item_separator)
+                LOAD_FAST                3 (newline_indent)
+                BINARY_OP                0 (+)
+                STORE_FAST               4 (item_separator)
+                JUMP_FORWARD             4 (to L6)
+
+ 349    L5:     LOAD_CONST               0 (None)
+                STORE_FAST               3 (newline_indent)
+
+ 350            LOAD_DEREF              15 (_item_separator)
+                STORE_FAST               4 (item_separator)
+
+ 351    L6:     LOAD_CONST               6 (True)
+                STORE_FAST               5 (first)
+
+ 352            LOAD_DEREF              21 (_sort_keys)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       26 (to L7)
+
+ 353            LOAD_GLOBAL              1 (sorted + NULL)
+                LOAD_FAST                0 (dct)
+                LOAD_ATTR                3 (items + NULL|self)
+                CALL                     0
+                CALL                     1
+                STORE_FAST               6 (items)
+                JUMP_FORWARD            16 (to L8)
+
+ 355    L7:     LOAD_FAST                0 (dct)
+                LOAD_ATTR                3 (items + NULL|self)
+                CALL                     0
+                STORE_FAST               6 (items)
+
+ 356    L8:     LOAD_FAST                6 (items)
+                GET_ITER
+        L9:     EXTENDED_ARG             1
+                FOR_ITER               343 (to L34)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (key, value)
+
+ 357            LOAD_DEREF              26 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                7 (key)
+                LOAD_DEREF              29 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        1 (to L10)
+
+ 358            JUMP_FORWARD           111 (to L17)
+
+ 361   L10:     LOAD_DEREF              26 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                7 (key)
+                LOAD_DEREF              23 (float)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L11)
+
+ 363            LOAD_DEREF              12 (_floatstr)
+                PUSH_NULL
+                LOAD_FAST                7 (key)
+                CALL                     1
+                STORE_FAST               7 (key)
+                JUMP_FORWARD            88 (to L17)
+
+ 364   L11:     LOAD_FAST                7 (key)
+                LOAD_CONST               6 (True)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        3 (to L12)
+
+ 365            LOAD_CONST               7 ('true')
+                STORE_FAST               7 (key)
+                JUMP_FORWARD            80 (to L17)
+
+ 366   L12:     LOAD_FAST                7 (key)
+                LOAD_CONST               8 (False)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        3 (to L13)
+
+ 367            LOAD_CONST               9 ('false')
+                STORE_FAST               7 (key)
+                JUMP_FORWARD            72 (to L17)
+
+ 368   L13:     LOAD_FAST                7 (key)
+                POP_JUMP_IF_NOT_NONE     3 (to L14)
+
+ 369            LOAD_CONST              10 ('null')
+                STORE_FAST               7 (key)
+                JUMP_FORWARD            66 (to L17)
+
+ 370   L14:     LOAD_DEREF              26 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                7 (key)
+                LOAD_DEREF              25 (int)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L15)
+
+ 372            LOAD_DEREF              14 (_intstr)
+                PUSH_NULL
+                LOAD_FAST                7 (key)
+                CALL                     1
+                STORE_FAST               7 (key)
+                JUMP_FORWARD            43 (to L17)
+
+ 373   L15:     LOAD_DEREF              20 (_skipkeys)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L16)
+
+ 374            JUMP_BACKWARD           98 (to L9)
+
+ 376   L16:     LOAD_GLOBAL              5 (TypeError + NULL)
+                LOAD_CONST              11 ('keys must be str, int, float, bool or None, not ')
+
+ 377            LOAD_FAST                7 (key)
+                LOAD_ATTR                6 (__class__)
+                LOAD_ATTR                8 (__name__)
+                FORMAT_SIMPLE
+
+ 376            BUILD_STRING             2
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 378   L17:     LOAD_FAST                5 (first)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L19)
+
+ 379            LOAD_CONST               8 (False)
+                STORE_FAST               5 (first)
+
+ 380            LOAD_FAST                3 (newline_indent)
+                POP_JUMP_IF_NONE         4 (to L18)
+
+ 381            LOAD_FAST                3 (newline_indent)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+  --   L18:     JUMP_FORWARD             4 (to L20)
+
+ 383   L19:     LOAD_FAST                4 (item_separator)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 384   L20:     LOAD_DEREF              11 (_encoder)
+                PUSH_NULL
+                LOAD_FAST                7 (key)
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 385            LOAD_DEREF              19 (_key_separator)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 386            LOAD_DEREF              26 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                8 (value)
+                LOAD_DEREF              29 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L21)
+
+ 387            LOAD_DEREF              11 (_encoder)
+                PUSH_NULL
+                LOAD_FAST                8 (value)
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD          193 (to L9)
+
+ 388   L21:     LOAD_FAST                8 (value)
+                POP_JUMP_IF_NOT_NONE     6 (to L22)
+
+ 389            LOAD_CONST              10 ('null')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD          202 (to L9)
+
+ 390   L22:     LOAD_FAST                8 (value)
+                LOAD_CONST               6 (True)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        6 (to L23)
+
+ 391            LOAD_CONST               7 ('true')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD          213 (to L9)
+
+ 392   L23:     LOAD_FAST                8 (value)
+                LOAD_CONST               8 (False)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        6 (to L24)
+
+ 393            LOAD_CONST               9 ('false')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD          224 (to L9)
+
+ 394   L24:     LOAD_DEREF              26 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                8 (value)
+                LOAD_DEREF              25 (int)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L25)
+
+ 396            LOAD_DEREF              14 (_intstr)
+                PUSH_NULL
+                LOAD_FAST                8 (value)
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD          250 (to L9)
+
+ 397   L25:     LOAD_DEREF              26 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                8 (value)
+                LOAD_DEREF              23 (float)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L26)
+
+ 399            LOAD_DEREF              12 (_floatstr)
+                PUSH_NULL
+                LOAD_FAST                8 (value)
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          277 (to L9)
+
+ 401   L26:     LOAD_DEREF              26 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                8 (value)
+                LOAD_DEREF              27 (list)
+                LOAD_DEREF              30 (tuple)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L27)
+
+ 402            LOAD_DEREF              18 (_iterencode_list)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    129 (value, _current_indent_level)
+                CALL                     2
+                STORE_FAST               9 (chunks)
+                JUMP_FORWARD            31 (to L29)
+
+ 403   L27:     LOAD_DEREF              26 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                8 (value)
+                LOAD_DEREF              22 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L28)
+
+ 404            LOAD_DEREF              17 (_iterencode_dict)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    129 (value, _current_indent_level)
+                CALL                     2
+                STORE_FAST               9 (chunks)
+                JUMP_FORWARD             8 (to L29)
+
+ 406   L28:     LOAD_DEREF              16 (_iterencode)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    129 (value, _current_indent_level)
+                CALL                     2
+                STORE_FAST               9 (chunks)
+
+ 407   L29:     LOAD_FAST                9 (chunks)
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               0 (None)
+       L30:     SEND                     3 (to L33)
+       L31:     YIELD_VALUE              1
+       L32:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L30)
+       L33:     END_SEND
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          346 (to L9)
+
+ 356   L34:     END_FOR
+                POP_TOP
+
+ 408            LOAD_FAST                5 (first)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        18 (to L35)
+                LOAD_FAST                3 (newline_indent)
+                POP_JUMP_IF_NONE        15 (to L35)
+
+ 409            LOAD_FAST                1 (_current_indent_level)
+                LOAD_CONST               4 (1)
+                BINARY_OP               23 (-=)
+                STORE_FAST               1 (_current_indent_level)
+
+ 410            LOAD_CONST               5 ('\n')
+                LOAD_DEREF              13 (_indent)
+                LOAD_FAST                1 (_current_indent_level)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 411   L35:     LOAD_CONST              12 ('}')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 412            LOAD_DEREF              28 (markers)
+                POP_JUMP_IF_NONE         4 (to L36)
+
+ 413            LOAD_DEREF              28 (markers)
+                LOAD_FAST_CHECK          2 (markerid)
+                DELETE_SUBSCR
+                RETURN_CONST             0 (None)
+
+ 412   L36:     RETURN_CONST             0 (None)
+
+ 407   L37:     CLEANUP_THROW
+       L38:     JUMP_BACKWARD_NO_INTERRUPT 46 (to L33)
+
+  --   L39:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L31 -> L39 [0] lasti
+  L31 to L32 -> L37 [3]
+  L32 to L38 -> L39 [0] lasti
+
+Disassembly of <code object _iterencode at 0x0000021FA59E3ED0, file "json/encoder.py", line 415>:
+  --            COPY_FREE_VARS          17
+
+ 415            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 416            LOAD_DEREF              15 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                0 (o)
+                LOAD_DEREF              18 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L2)
+
+ 417            LOAD_DEREF               5 (_encoder)
+                PUSH_NULL
+                LOAD_FAST                0 (o)
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 418    L2:     LOAD_FAST                0 (o)
+                POP_JUMP_IF_NOT_NONE     5 (to L3)
+
+ 419            LOAD_CONST               1 ('null')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 420    L3:     LOAD_FAST                0 (o)
+                LOAD_CONST               2 (True)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        5 (to L4)
+
+ 421            LOAD_CONST               3 ('true')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 422    L4:     LOAD_FAST                0 (o)
+                LOAD_CONST               4 (False)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        5 (to L5)
+
+ 423            LOAD_CONST               5 ('false')
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 424    L5:     LOAD_DEREF              15 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                0 (o)
+                LOAD_DEREF              14 (int)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L6)
+
+ 426            LOAD_DEREF               7 (_intstr)
+                PUSH_NULL
+                LOAD_FAST                0 (o)
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 427    L6:     LOAD_DEREF              15 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                0 (o)
+                LOAD_DEREF              12 (float)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L7)
+
+ 429            LOAD_DEREF               6 (_floatstr)
+                PUSH_NULL
+                LOAD_FAST                0 (o)
+                CALL                     1
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 430    L7:     LOAD_DEREF              15 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                0 (o)
+                LOAD_DEREF              16 (list)
+                LOAD_DEREF              19 (tuple)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L12)
+
+ 431            LOAD_DEREF              10 (_iterencode_list)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (o, _current_indent_level)
+                CALL                     2
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               0 (None)
+        L8:     SEND                     3 (to L11)
+        L9:     YIELD_VALUE              1
+       L10:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L8)
+       L11:     END_SEND
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 432   L12:     LOAD_DEREF              15 (isinstance)
+                PUSH_NULL
+                LOAD_FAST                0 (o)
+                LOAD_DEREF              11 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L17)
+
+ 433            LOAD_DEREF               9 (_iterencode_dict)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (o, _current_indent_level)
+                CALL                     2
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               0 (None)
+       L13:     SEND                     3 (to L16)
+       L14:     YIELD_VALUE              1
+       L15:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L13)
+       L16:     END_SEND
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 435   L17:     LOAD_DEREF              17 (markers)
+                POP_JUMP_IF_NONE        27 (to L19)
+
+ 436            LOAD_DEREF              13 (id)
+                PUSH_NULL
+                LOAD_FAST                0 (o)
+                CALL                     1
+                STORE_FAST               2 (markerid)
+
+ 437            LOAD_FAST                2 (markerid)
+                LOAD_DEREF              17 (markers)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        8 (to L18)
+
+ 438            LOAD_DEREF               3 (ValueError)
+                PUSH_NULL
+                LOAD_CONST               6 ('Circular reference detected')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 439   L18:     LOAD_FAST                0 (o)
+                LOAD_DEREF              17 (markers)
+                LOAD_FAST                2 (markerid)
+                STORE_SUBSCR
+
+ 440   L19:     LOAD_DEREF               4 (_default)
+                PUSH_NULL
+                LOAD_FAST                0 (o)
+                CALL                     1
+                STORE_FAST               0 (o)
+
+ 441            LOAD_DEREF               8 (_iterencode)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (o, _current_indent_level)
+                CALL                     2
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               0 (None)
+       L20:     SEND                     3 (to L23)
+       L21:     YIELD_VALUE              1
+       L22:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L20)
+       L23:     END_SEND
+                POP_TOP
+
+ 442            LOAD_DEREF              17 (markers)
+                POP_JUMP_IF_NONE         4 (to L24)
+
+ 443            LOAD_DEREF              17 (markers)
+                LOAD_FAST_CHECK          2 (markerid)
+                DELETE_SUBSCR
+                RETURN_CONST             0 (None)
+
+ 442   L24:     RETURN_CONST             0 (None)
+
+ 431   L25:     CLEANUP_THROW
+       L26:     JUMP_BACKWARD_NO_INTERRUPT 98 (to L11)
+
+ 433   L27:     CLEANUP_THROW
+       L28:     JUMP_BACKWARD_NO_INTERRUPT 69 (to L16)
+
+ 441   L29:     CLEANUP_THROW
+       L30:     JUMP_BACKWARD_NO_INTERRUPT 16 (to L23)
+
+  --   L31:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L9 -> L31 [0] lasti
+  L9 to L10 -> L25 [2]
+  L10 to L14 -> L31 [0] lasti
+  L14 to L15 -> L27 [2]
+  L15 to L21 -> L31 [0] lasti
+  L21 to L22 -> L29 [2]
+  L22 to L26 -> L31 [0] lasti
+  L27 to L28 -> L31 [0] lasti
+  L29 to L30 -> L31 [0] lasti

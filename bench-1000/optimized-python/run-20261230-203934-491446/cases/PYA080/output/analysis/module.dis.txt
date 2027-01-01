@@ -1,0 +1,79 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 (0)
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (sys)
+               STORE_NAME               0 (sys)
+
+   2           LOAD_NAME                1 (int)
+               PUSH_NULL
+               LOAD_NAME                0 (sys)
+               LOAD_ATTR                4 (argv)
+               LOAD_CONST               2 (1)
+               BINARY_SUBSCR
+               CALL                     1
+               STORE_NAME               3 (n)
+
+   3           LOAD_CONST               0 (0)
+               LOAD_CONST               3 (('StringIO',))
+               IMPORT_NAME              4 (io)
+               IMPORT_FROM              5 (StringIO)
+               STORE_NAME               5 (StringIO)
+               POP_TOP
+
+   4           LOAD_NAME                5 (StringIO)
+               PUSH_NULL
+               CALL                     0
+               BEFORE_WITH
+       L1:     STORE_NAME               6 (f)
+
+   5           LOAD_NAME                6 (f)
+               LOAD_ATTR               15 (write + NULL|self)
+               LOAD_NAME                8 (str)
+               PUSH_NULL
+               LOAD_NAME                3 (n)
+               CALL                     1
+               CALL                     1
+               POP_TOP
+
+   6           LOAD_NAME                6 (f)
+               LOAD_ATTR               19 (getvalue + NULL|self)
+               CALL                     0
+               STORE_NAME              10 (value)
+
+   4   L2:     LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     2
+               POP_TOP
+
+   7   L3:     LOAD_NAME               10 (value)
+               LOAD_NAME                6 (f)
+               LOAD_ATTR               22 (closed)
+               BUILD_TUPLE              2
+               STORE_NAME              12 (result)
+
+   8           LOAD_NAME               13 (print)
+               PUSH_NULL
+               LOAD_NAME               12 (result)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+   4   L4:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L5)
+               RERAISE                  2
+       L5:     POP_TOP
+       L6:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               JUMP_BACKWARD_NO_INTERRUPT 37 (to L3)
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [1] lasti
+  L4 to L6 -> L7 [3] lasti

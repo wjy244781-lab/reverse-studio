@@ -1,0 +1,246 @@
+'''
+A base Application class for Jupyter applications.
+
+All Jupyter applications should inherit from this.
+'''
+from __future__ import annotations
+import logging
+import os
+import sys
+import typing as t
+from copy import deepcopy
+from pathlib import Path
+from shutil import which
+from traitlets import Bool, List, Unicode, observe
+from traitlets.config.application import Application, catch_config_error
+from traitlets.config.loader import ConfigFileNotFound
+from paths import allow_insecure_writes, issue_insecure_write_warning, jupyter_config_dir, jupyter_config_path, jupyter_data_dir, jupyter_path, jupyter_runtime_dir
+from utils import ensure_dir_exists, ensure_event_loop
+base_aliases: 'dict[str, t.Any]' = { }
+if isinstance(Application.aliases, dict):
+    pass
+base_aliases.update(Application.aliases)
+_jupyter_aliases = {
+    'log-level': 'Application.log_level',
+    'config': 'JupyterApp.config_file' }
+base_aliases.update(_jupyter_aliases)
+base_flags: 'dict[str, t.Any]' = { }
+if isinstance(Application.flags, dict):
+    pass
+base_flags.update(Application.flags)
+_jupyter_flags: 'dict[str, t.Any]' = {
+    'debug': ({
+        'Application': {
+            'log_level': logging.DEBUG } }, 'set log level to logging.DEBUG (maximize logging output)'),
+    'generate-config': ({
+        'JupyterApp': {
+            'generate_config': True } }, 'generate default config file'),
+    'y': ({
+        'JupyterApp': {
+            'answer_yes': True } }, 'Answer yes to any questions instead of prompting.') }
+base_flags.update(_jupyter_flags)
+
+class NoStart(Exception):
+    """Exception to raise when an application shouldn't start"""
+    pass
+
+
+class JupyterApp(Application):
+    '''Base class for Jupyter applications'''
+    name = 'jupyter'
+    description = 'A Jupyter Application'
+    aliases = base_aliases
+    flags = base_flags
+    
+    def _log_level_default(self):
+        return logging.INFO
+
+    jupyter_path = List(Unicode())
+    
+    def _jupyter_path_default(self):
+        return jupyter_path()
+
+    config_dir = Unicode()
+    
+    def _config_dir_default(self):
+        return jupyter_config_dir()
+
+    config_file_paths = property()
+    data_dir = Unicode()
+    
+    def _data_dir_default(self):
+        d = jupyter_data_dir()
+        d(mode = 448)
+        return d
+
+    runtime_dir = Unicode()
+    
+    def _runtime_dir_default(self):
+        rd = jupyter_runtime_dir()
+        rd(mode = 448)
+        return rd
+
+    _runtime_dir_changed = observe('runtime_dir')()
+    generate_config = False(config = True, help = 'Generate default config file.')
+    config_file_name = None(config = True, help = 'Specify a config file to load.')
+    
+    def _config_file_name_default(self):
+        if not self.name:
+            pass
+        return ''
+        return self.name.replace('-', '_') + '_config'
+
+    config_file = None(config = True, help = 'Full path of a config file.')
+    answer_yes = False(config = True, help = 'Answer yes to any prompts.')
+    
+    def write_default_config(self):
+        '''Write our default config to a .py config file'''
+        if self.config_file:
+            config_file = self.config_file
+        else:
+            config_file = str(Path(self.config_dir, self.config_file_name + '.py'))
+        if not Path(config_file).exists() and self.answer_yes:
+            answer = ''
+            
+            def ask():
+                prompt = f'''Overwrite {config_file!r} with default config? [y/N]'''
+                
+                try:
+                    if not input(prompt).lower():
+                        input(prompt).lower()
+                    return 'n'
+                except KeyboardInterrupt:
+                    print('')
+                    return 'n'
+
+
+            answer = ask()
+            if not answer.startswith(('y', 'n')):
+                print("Please answer 'yes' or 'no'")
+                answer = ask()
+                if not answer.startswith(('y', 'n')):
+                    continue
+            if answer.startswith('n'):
+                pass
+        return None
+        config_text = self.generate_config_file()
+        print('Writing default config to: {config_file!r}')
+        ensure_dir_exists(Path(config_file).parent.resolve(), 448)
+        f = Path(config_file)(mode = 'w', encoding = 'utf-8')
+        f.write(config_text)
+        Path.open(None, None)
+        return None
+        with None:
+            if not None:
+                pass
+
+    
+    def migrate_config(self):
+        '''Migrate config/data from IPython 3'''
+        
+        try:
+            f_marker = Path.open(Path(self.config_dir, 'migrated'), 'r+')
+            f_marker.close()
+            return None
+        except FileNotFoundError:
+            pass
+        except OSError:
+            return None
+
+        get_ipython_dir = get_ipython_dir
+        migrate = migrate
+        import migrate
+        if not Path(get_ipython_dir()).exists():
+            pass
+        return None
+        migrate()
+
+    
+    def load_config_file(self, suppress_errors = True):
+        '''Load the config file.
+
+By default, errors in loading config are handled, and a warning
+printed on screen. For testing, the suppress_errors option is set
+to False, so errors will make tests fail.
+'''
+        self.log.debug('Searching %s for config files', self.config_file_paths)
+        base_config = 'jupyter_config'
+        
+        base_config(path = self.config_file_paths)
+        if self.config_file:
+            (path, config_file_name) = os.path.split(self.config_file)
+        else:
+            path = self.config_file_paths
+            config_file_name = self.config_file_name
+            if config_file_name and config_file_name == base_config:
+                pass
+            return None
+        
+        try:
+            config_file_name(path = path)
+            return None
+            except ConfigFileNotFound:
+                self.log.debug('Config file %s not found', base_config)
+            continue
+        except ConfigFileNotFound:
+            self.log.debug('Config file not found, skipping: %s', config_file_name)
+            return None
+            except Exception:
+                if suppress_errors and self.raise_config_file_errors:
+                    pass
+                raise 
+                'Error loading config file: %s'(config_file_name, exc_info = True)
+            return None
+
+
+
+    
+    def _find_subcommand(self, name):
+        name = f'''{self.name}-{name}'''
+        if not which(name):
+            which(name)
+        return ''
+
+    _dispatching = property()
+    subcommand = Unicode()
+    initialize = catch_config_error()
+    
+    def start(self):
+        '''Start the whole thing'''
+        if self.subcommand:
+            os.execv(self.subcommand, [
+                self.subcommand] + self.argv[1:])
+        raise NoStart()
+        if self.subapp:
+            self.subapp.start()
+        raise NoStart()
+        if self.generate_config:
+            self.write_default_config()
+        raise NoStart()
+
+    launch_instance = classmethod()
+    __static_attributes__ = ('argv', 'subcommand')
+    __classcell__ = __class__
+    return __class__
+
+
+class JupyterAsyncApp(JupyterApp):
+    '''A Jupyter application that runs on an asyncio loop.'''
+    name = 'jupyter_async'
+    description = 'An Async Jupyter Application'
+    _prefer_selector_loop = False
+    
+    async def initialize_async(self, argv = None):
+        '''Initialize the application asynchronoously.'''
+        pass
+
+    
+    async def start_async(self):
+        '''Run the application in an event loop.'''
+        pass
+
+    _launch_instance = classmethod()
+    launch_instance = classmethod()
+
+if __name__ == '__main__':
+    JupyterApp.launch_instance()

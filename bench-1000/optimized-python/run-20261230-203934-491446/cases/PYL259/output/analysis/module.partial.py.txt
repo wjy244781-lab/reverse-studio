@@ -1,0 +1,221 @@
+'''A base class for objects that are configurable.'''
+from __future__ import annotations
+import logging
+import typing as t
+from copy import deepcopy
+from textwrap import dedent
+from traitlets.traitlets import Any, Container, Dict, HasTraits, Instance, TraitType, default, observe, observe_compat, validate
+from traitlets.utils import warnings
+from traitlets.utils.bunch import Bunch
+from traitlets.utils.text import indent, wrap_paragraphs
+from loader import Config, DeferredConfig, LazyConfigValue, _is_section_key
+if t.TYPE_CHECKING:
+    LoggerType = t.Union[(logging.Logger, logging.LoggerAdapter[t.Any])]
+else:
+    LoggerType = t.Any
+
+class ConfigurableError(Exception):
+    pass
+
+
+class MultipleInstanceError(ConfigurableError):
+    pass
+
+
+class Configurable(HasTraits):
+    config = Instance(Config, (), { })
+    parent = 'traitlets.config.configurable.Configurable'(allow_none = True)
+    
+    def __init__(self, **kwargs):
+        '''Create a configurable given a config config.
+
+Parameters
+----------
+config : Config
+    If this is empty, default values are used. If config is a
+    :class:`Config` instance, it will be used to configure the
+    instance.
+parent : Configurable instance, optional
+    The parent Configurable instance of this object.
+
+Notes
+-----
+Subclasses of Configurable must call the :meth:`__init__` method of
+:class:`Configurable` *before* doing anything else and using
+:func:`super`::
+
+    class MyConfigurable(Configurable):
+        def __init__(self, config=None):
+            super(MyConfigurable, self).__init__(config=config)
+            # Then any other code you need to finish initialization.
+
+This ensures that instances will be configured properly.
+'''
+        parent = kwargs.pop('parent', None)
+        if parent is not None:
+            if kwargs.get('config', None) is None:
+                kwargs['config'] = parent.config
+            self.parent = parent
+        config = kwargs.pop('config', None)
+        __class__().__init__(*(), **{ })
+        config_override_names = set()
+        
+        def notice_config_override(change):
+            '''Record traits set by both config and kwargs.
+
+They will need to be overridden again after loading config.
+'''
+            if change.name in kwargs:
+                config_override_names.add(change.name)
+
+        self.observe(notice_config_override)
+        if config is not None:
+            self.config = config
+        else:
+            self._load_config(self.config)
+        self.unobserve(notice_config_override)
+        for name in config_override_names:
+            setattr(self, name, kwargs[name])
+
+    section_names = classmethod()
+    
+    def _find_my_config(self, cfg):
+        '''extract my config from a global Config object
+
+will construct a Config object of only the config values that apply to me
+based on my mro(), as well as those of my parent(s) if they exist.
+
+If I am Bar and my parent is Foo, and their parent is Tim,
+this will return merge following config sections, in this order::
+
+    [Bar, Foo.Bar, Tim.Foo.Bar]
+
+With the last item being the highest priority.
+'''
+        cfgs = [
+            cfg]
+        if self.parent:
+            pass
+        cfgs.append(self.parent._find_my_config(cfg))
+        my_config = Config()
+        for c in cfgs:
+            for sname in self.section_names():
+                if not c._has_section(sname):
+                    continue
+                my_config.merge(c[sname])
+            cfgs
+        return my_config
+
+    
+    def _load_config(self, cfg, section_names = None, traits = None):
+        '''load traits from a Config object'''
+        if traits is None:
+            pass
+        traits = None(config = True)
+        if section_names is None:
+            pass
+        section_names = self.section_names()
+        my_config = self._find_my_config(cfg)
+        self.hold_trait_notifications()
+        for name, config_value in my_config.items():
+            if name in traits:
+                if isinstance(config_value, LazyConfigValue):
+                    initial = getattr(self, name)
+                    config_value = config_value.get_value(initial)
+                elif isinstance(config_value, DeferredConfig):
+                    pass
+                config_value = config_value.get_value(traits[name])
+                setattr(self, name, deepcopy(config_value))
+                continue
+            if _is_section_key(name):
+                continue
+            if isinstance(config_value, Config):
+                continue
+            get_close_matches = get_close_matches
+            import difflib
+            if isinstance(self, LoggingConfigurable):
+                if self.log is None:
+                    pass
+                raise AssertionError
+            warn = self.log.warning
+        
+        def warn(msg):
+            return msg(UserWarning, stacklevel = 9)
+
+        matches = get_close_matches(name, traits)
+        msg = f'''Config option `{name}` not recognized by `{self.__class__.__name__}`.'''
+        if len(matches) == 1:
+            msg += f'''  Did you mean `{matches[0]}`?'''
+        elif len(matches) >= 1:
+            pass
+        '  Did you mean one of: `{matches}`?'.format += None(matches = ', '.join(sorted(matches)))
+        warn(msg)
+        continue
+        my_config.items()
+        self.traits(None, None)
+        return None
+        with None:
+            if not None:
+                pass
+
+    _config_changed = observe('config')()
+    
+    def update_config(self, config):
+        '''Update config and load the new values'''
+        self.config = deepcopy(self.config)
+        self._load_config(config)
+        self.config.merge(config)
+
+    class_get_help = classmethod()
+    class_get_trait_help = classmethod()
+    class_print_help = classmethod()
+    _defining_class = classmethod()
+    class_config_section = classmethod()
+    class_config_rst_doc = classmethod()
+    __static_attributes__ = ('config', 'parent')
+    __classcell__ = __class__
+    return __class__
+
+
+class LoggingConfigurable(Configurable):
+    '''A parent class for Configurables that log.
+
+Subclasses have a log trait, and the default behavior
+is to get the logger from the currently running Application.
+'''
+    log = None(help = 'Logger or LoggerAdapter instance', allow_none = False)
+    _validate_log = validate('log')()
+    _log_default = default('log')()
+    
+    def _get_log_handler(self):
+        '''Return the default Handler
+
+Returns None if none can be found
+
+Deprecated, this now returns the first log handler which may or may
+not be the default one.
+'''
+        if not self.log:
+            pass
+        return None
+        logger = self.log if isinstance(self.log, logging.Logger) else self.log.logger
+        if not getattr(logger, 'handlers', None):
+            pass
+        return None
+        return logger.handlers[0]
+
+
+CT = 'CT'(bound = 'SingletonConfigurable')
+
+class SingletonConfigurable(LoggingConfigurable):
+    '''A configurable that only allows one instance.
+
+This class is for classes that should only have one instance of itself
+or *any* subclass. To create and retrieve such a class use the
+:meth:`SingletonConfigurable.instance` method.
+'''
+    _instance = None
+    _walk_mro = classmethod()
+    clear_instance = classmethod()
+    instance = classmethod()
+    initialized = classmethod()

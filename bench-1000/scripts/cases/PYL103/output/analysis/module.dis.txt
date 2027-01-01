@@ -1,0 +1,326 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('Bisection algorithms.')
+               STORE_NAME               0 (__doc__)
+
+   4           LOAD_CONST               9 ((0, None))
+               LOAD_CONST               2 (None)
+               LOAD_CONST               3 (('key',))
+               BUILD_CONST_KEY_MAP      1
+               LOAD_CONST               4 (<code object insort_right at 0x000001CD824270E0, file "bisect.py", line 4>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               1 (insort_right)
+
+  21           LOAD_CONST               9 ((0, None))
+               LOAD_CONST               2 (None)
+               LOAD_CONST               3 (('key',))
+               BUILD_CONST_KEY_MAP      1
+               LOAD_CONST               5 (<code object bisect_right at 0x000001CD823E8DB0, file "bisect.py", line 21>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               2 (bisect_right)
+
+  57           LOAD_CONST               9 ((0, None))
+               LOAD_CONST               2 (None)
+               LOAD_CONST               3 (('key',))
+               BUILD_CONST_KEY_MAP      1
+               LOAD_CONST               6 (<code object insort_left at 0x000001CD82427210, file "bisect.py", line 57>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               3 (insort_left)
+
+  74           LOAD_CONST               9 ((0, None))
+               LOAD_CONST               2 (None)
+               LOAD_CONST               3 (('key',))
+               BUILD_CONST_KEY_MAP      1
+               LOAD_CONST               7 (<code object bisect_left at 0x000001CD823EA1F0, file "bisect.py", line 74>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               4 (bisect_left)
+
+ 111           NOP
+
+ 112   L1:     LOAD_CONST               1 (0)
+               LOAD_CONST               8 (('*',))
+               IMPORT_NAME              5 (_bisect)
+               CALL_INTRINSIC_1         2 (INTRINSIC_IMPORT_STAR)
+               POP_TOP
+
+ 117   L2:     LOAD_NAME                2 (bisect_right)
+               STORE_NAME               7 (bisect)
+
+ 118           LOAD_NAME                1 (insort_right)
+               STORE_NAME               8 (insort)
+               RETURN_CONST             2 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+ 113           LOAD_NAME                6 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+ 114   L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 13 (to L2)
+
+ 113   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object insort_right at 0x000001CD824270E0, file "bisect.py", line 4>:
+  4           RESUME                   0
+
+ 14           LOAD_FAST                4 (key)
+              POP_JUMP_IF_NOT_NONE    13 (to L1)
+
+ 15           LOAD_GLOBAL              1 (bisect_right + NULL)
+              LOAD_FAST_LOAD_FAST      1 (a, x)
+              LOAD_FAST_LOAD_FAST     35 (lo, hi)
+              CALL                     4
+              STORE_FAST               2 (lo)
+              JUMP_FORWARD            17 (to L2)
+
+ 17   L1:     LOAD_GLOBAL              1 (bisect_right + NULL)
+              LOAD_FAST_LOAD_FAST      4 (a, key)
+              PUSH_NULL
+              LOAD_FAST                1 (x)
+              CALL                     1
+              LOAD_FAST_LOAD_FAST     35 (lo, hi)
+              LOAD_FAST                4 (key)
+              LOAD_CONST               2 (('key',))
+              CALL_KW                  5
+              STORE_FAST               2 (lo)
+
+ 18   L2:     LOAD_FAST                0 (a)
+              LOAD_ATTR                3 (insert + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (lo, x)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object bisect_right at 0x000001CD823E8DB0, file "bisect.py", line 21>:
+ 21            RESUME                   0
+
+ 34            LOAD_FAST                2 (lo)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       11 (to L1)
+
+ 35            LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST               2 ('lo must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 36    L1:     LOAD_FAST                3 (hi)
+               POP_JUMP_IF_NOT_NONE    11 (to L2)
+
+ 37            LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                0 (a)
+               CALL                     1
+               STORE_FAST               3 (hi)
+
+ 40    L2:     LOAD_FAST                4 (key)
+               POP_JUMP_IF_NOT_NONE    37 (to L7)
+
+ 41            LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       30 (to L6)
+
+ 42    L3:     LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               BINARY_OP                0 (+)
+               LOAD_CONST               3 (2)
+               BINARY_OP                2 (//)
+               STORE_FAST               5 (mid)
+
+ 43            LOAD_FAST_LOAD_FAST     16 (x, a)
+               LOAD_FAST                5 (mid)
+               BINARY_SUBSCR
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        3 (to L4)
+
+ 44            LOAD_FAST                5 (mid)
+               STORE_FAST               3 (hi)
+               JUMP_FORWARD             5 (to L5)
+
+ 46    L4:     LOAD_FAST                5 (mid)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               2 (lo)
+
+ 41    L5:     LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L6)
+               JUMP_BACKWARD           30 (to L3)
+
+ 54    L6:     LOAD_FAST                2 (lo)
+               RETURN_VALUE
+
+ 48    L7:     LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       35 (to L11)
+
+ 49    L8:     LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               BINARY_OP                0 (+)
+               LOAD_CONST               3 (2)
+               BINARY_OP                2 (//)
+               STORE_FAST               5 (mid)
+
+ 50            LOAD_FAST_LOAD_FAST     20 (x, key)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      5 (a, mid)
+               BINARY_SUBSCR
+               CALL                     1
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        3 (to L9)
+
+ 51            LOAD_FAST                5 (mid)
+               STORE_FAST               3 (hi)
+               JUMP_FORWARD             5 (to L10)
+
+ 53    L9:     LOAD_FAST                5 (mid)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               2 (lo)
+
+ 48   L10:     LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L11)
+               JUMP_BACKWARD           35 (to L8)
+
+ 54   L11:     LOAD_FAST                2 (lo)
+               RETURN_VALUE
+
+Disassembly of <code object insort_left at 0x000001CD82427210, file "bisect.py", line 57>:
+ 57           RESUME                   0
+
+ 68           LOAD_FAST                4 (key)
+              POP_JUMP_IF_NOT_NONE    13 (to L1)
+
+ 69           LOAD_GLOBAL              1 (bisect_left + NULL)
+              LOAD_FAST_LOAD_FAST      1 (a, x)
+              LOAD_FAST_LOAD_FAST     35 (lo, hi)
+              CALL                     4
+              STORE_FAST               2 (lo)
+              JUMP_FORWARD            17 (to L2)
+
+ 71   L1:     LOAD_GLOBAL              1 (bisect_left + NULL)
+              LOAD_FAST_LOAD_FAST      4 (a, key)
+              PUSH_NULL
+              LOAD_FAST                1 (x)
+              CALL                     1
+              LOAD_FAST_LOAD_FAST     35 (lo, hi)
+              LOAD_FAST                4 (key)
+              LOAD_CONST               2 (('key',))
+              CALL_KW                  5
+              STORE_FAST               2 (lo)
+
+ 72   L2:     LOAD_FAST                0 (a)
+              LOAD_ATTR                3 (insert + NULL|self)
+              LOAD_FAST_LOAD_FAST     33 (lo, x)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object bisect_left at 0x000001CD823EA1F0, file "bisect.py", line 74>:
+ 74            RESUME                   0
+
+ 87            LOAD_FAST                2 (lo)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       11 (to L1)
+
+ 88            LOAD_GLOBAL              1 (ValueError + NULL)
+               LOAD_CONST               2 ('lo must be non-negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 89    L1:     LOAD_FAST                3 (hi)
+               POP_JUMP_IF_NOT_NONE    11 (to L2)
+
+ 90            LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                0 (a)
+               CALL                     1
+               STORE_FAST               3 (hi)
+
+ 93    L2:     LOAD_FAST                4 (key)
+               POP_JUMP_IF_NOT_NONE    37 (to L7)
+
+ 94            LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       30 (to L6)
+
+ 95    L3:     LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               BINARY_OP                0 (+)
+               LOAD_CONST               3 (2)
+               BINARY_OP                2 (//)
+               STORE_FAST               5 (mid)
+
+ 96            LOAD_FAST_LOAD_FAST      5 (a, mid)
+               BINARY_SUBSCR
+               LOAD_FAST                1 (x)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        6 (to L4)
+
+ 97            LOAD_FAST                5 (mid)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               2 (lo)
+               JUMP_FORWARD             2 (to L5)
+
+ 99    L4:     LOAD_FAST                5 (mid)
+               STORE_FAST               3 (hi)
+
+ 94    L5:     LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L6)
+               JUMP_BACKWARD           30 (to L3)
+
+107    L6:     LOAD_FAST                2 (lo)
+               RETURN_VALUE
+
+101    L7:     LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       36 (to L11)
+
+102    L8:     LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               BINARY_OP                0 (+)
+               LOAD_CONST               3 (2)
+               BINARY_OP                2 (//)
+               STORE_FAST               5 (mid)
+
+103            LOAD_FAST                4 (key)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      5 (a, mid)
+               BINARY_SUBSCR
+               CALL                     1
+               LOAD_FAST                1 (x)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        6 (to L9)
+
+104            LOAD_FAST                5 (mid)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               2 (lo)
+               JUMP_FORWARD             2 (to L10)
+
+106    L9:     LOAD_FAST                5 (mid)
+               STORE_FAST               3 (hi)
+
+101   L10:     LOAD_FAST_LOAD_FAST     35 (lo, hi)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L11)
+               JUMP_BACKWARD           36 (to L8)
+
+107   L11:     LOAD_FAST                2 (lo)
+               RETURN_VALUE

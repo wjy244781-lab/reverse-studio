@@ -1,0 +1,263 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (collections.abc)
+              IMPORT_FROM              3 (abc)
+              STORE_NAME               4 (cabc)
+              POP_TOP
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              5 (textwrap)
+              STORE_NAME               5 (textwrap)
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('contextmanager',))
+              IMPORT_NAME              6 (contextlib)
+              IMPORT_FROM              7 (contextmanager)
+              STORE_NAME               7 (contextmanager)
+              POP_TOP
+
+  8           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               4 (<code object TextWrapper at 0x00000251F1920B70, file "click/_textwrap.py", line 8>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('TextWrapper')
+              LOAD_NAME                5 (textwrap)
+              LOAD_ATTR               16 (TextWrapper)
+              CALL                     3
+              STORE_NAME               8 (TextWrapper)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object TextWrapper at 0x00000251F1920B70, file "click/_textwrap.py", line 8>:
+  8           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('TextWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (8)
+              STORE_NAME               3 (__firstlineno__)
+
+  9           NOP
+
+ 11           NOP
+
+  9           NOP
+
+ 12           NOP
+
+  9           NOP
+
+ 13           NOP
+
+  9           NOP
+
+ 14           NOP
+
+  9           NOP
+
+ 15           NOP
+
+  9           LOAD_CONST               7 (('reversed_chunks', 'list[str]', 'cur_line', 'list[str]', 'cur_len', 'int', 'width', 'int', 'return', 'None'))
+              LOAD_CONST               2 (<code object _handle_long_word at 0x00000251F19081D0, file "click/_textwrap.py", line 9>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (_handle_long_word)
+
+ 27           LOAD_NAME                5 (contextmanager)
+
+ 28           LOAD_CONST               8 (('indent', 'str', 'return', 'cabc.Iterator[None]'))
+              LOAD_CONST               3 (<code object extra_indent at 0x00000251F1908370, file "click/_textwrap.py", line 27>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+
+ 27           CALL                     0
+
+ 28           STORE_NAME               6 (extra_indent)
+
+ 40           LOAD_CONST               9 (('text', 'str', 'return', 'str'))
+              LOAD_CONST               4 (<code object indent_only at 0x00000251F19086B0, file "click/_textwrap.py", line 40>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               7 (indent_only)
+              LOAD_CONST               5 (('initial_indent', 'subsequent_indent'))
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object _handle_long_word at 0x00000251F19081D0, file "click/_textwrap.py", line 9>:
+  9           RESUME                   0
+
+ 16           LOAD_GLOBAL              1 (max + NULL)
+              LOAD_FAST_LOAD_FAST     67 (width, cur_len)
+              BINARY_OP               10 (-)
+              LOAD_CONST               1 (1)
+              CALL                     2
+              STORE_FAST               5 (space_left)
+
+ 18           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (break_long_words)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       36 (to L1)
+
+ 19           LOAD_FAST                1 (reversed_chunks)
+              LOAD_CONST               2 (-1)
+              BINARY_SUBSCR
+              STORE_FAST               6 (last)
+
+ 20           LOAD_FAST                6 (last)
+              LOAD_CONST               0 (None)
+              LOAD_FAST                5 (space_left)
+              BINARY_SLICE
+              STORE_FAST               7 (cut)
+
+ 21           LOAD_FAST_LOAD_FAST    101 (last, space_left)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              STORE_FAST               8 (res)
+
+ 22           LOAD_FAST                2 (cur_line)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST                7 (cut)
+              CALL                     1
+              POP_TOP
+
+ 23           LOAD_FAST_LOAD_FAST    129 (res, reversed_chunks)
+              LOAD_CONST               2 (-1)
+              STORE_SUBSCR
+              RETURN_CONST             0 (None)
+
+ 24   L1:     LOAD_FAST                2 (cur_line)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        32 (to L2)
+
+ 25           LOAD_FAST                2 (cur_line)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST                1 (reversed_chunks)
+              LOAD_ATTR                7 (pop + NULL|self)
+              CALL                     0
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+ 24   L2:     RETURN_CONST             0 (None)
+
+Disassembly of <code object extra_indent at 0x00000251F1908370, file "click/_textwrap.py", line 27>:
+  27           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  29           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (initial_indent)
+               STORE_FAST               2 (old_initial_indent)
+
+  30           LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (subsequent_indent)
+               STORE_FAST               3 (old_subsequent_indent)
+
+  31           LOAD_FAST                0 (self)
+               COPY                     1
+               LOAD_ATTR                0 (initial_indent)
+               LOAD_FAST                1 (indent)
+               BINARY_OP               13 (+=)
+               SWAP                     2
+               STORE_ATTR               0 (initial_indent)
+
+  32           LOAD_FAST                0 (self)
+               COPY                     1
+               LOAD_ATTR                2 (subsequent_indent)
+               LOAD_FAST                1 (indent)
+               BINARY_OP               13 (+=)
+               SWAP                     2
+               STORE_ATTR               1 (subsequent_indent)
+
+  34   L2:     NOP
+
+  35   L3:     LOAD_CONST               0 (None)
+               YIELD_VALUE              0
+               RESUME                   1
+               POP_TOP
+
+  37   L4:     LOAD_FAST_LOAD_FAST     32 (old_initial_indent, self)
+               STORE_ATTR               0 (initial_indent)
+
+  38           LOAD_FAST_LOAD_FAST     48 (old_subsequent_indent, self)
+               STORE_ATTR               1 (subsequent_indent)
+               RETURN_CONST             0 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+  37           LOAD_FAST_LOAD_FAST     32 (old_initial_indent, self)
+               STORE_ATTR               0 (initial_indent)
+
+  38           LOAD_FAST_LOAD_FAST     48 (old_subsequent_indent, self)
+               STORE_ATTR               1 (subsequent_indent)
+               RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+       L7:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0] lasti
+  L3 to L4 -> L5 [0]
+  L4 to L5 -> L7 [0] lasti
+  L5 to L6 -> L6 [1] lasti
+  L6 to L7 -> L7 [0] lasti
+
+Disassembly of <code object indent_only at 0x00000251F19086B0, file "click/_textwrap.py", line 40>:
+ 40           RESUME                   0
+
+ 41           BUILD_LIST               0
+              STORE_FAST               2 (rv)
+
+ 43           LOAD_GLOBAL              1 (enumerate + NULL)
+              LOAD_FAST                1 (text)
+              LOAD_ATTR                3 (splitlines + NULL|self)
+              CALL                     0
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                56 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (idx, line)
+
+ 44           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (initial_indent)
+              STORE_FAST               5 (indent)
+
+ 46           LOAD_FAST                3 (idx)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       12 (to L2)
+
+ 47           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (subsequent_indent)
+              STORE_FAST               5 (indent)
+
+ 49   L2:     LOAD_FAST                2 (rv)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                5 (indent)
+              FORMAT_SIMPLE
+              LOAD_FAST                4 (line)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           58 (to L1)
+
+ 43   L3:     END_FOR
+              POP_TOP
+
+ 51           LOAD_CONST               2 ('\n')
+              LOAD_ATTR               11 (join + NULL|self)
+              LOAD_FAST                2 (rv)
+              CALL                     1
+              RETURN_VALUE

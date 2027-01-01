@@ -1,0 +1,75 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_NAME                4 (abs)
+              PUSH_NULL
+              LOAD_NAME                3 (n)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_NAME               5 (k)
+
+  4           LOAD_CONST               3 (<code object chunks at 0x0000025DE3726310, file "main.py", line 4>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (chunks)
+
+  7           LOAD_NAME                7 (tuple)
+              PUSH_NULL
+              LOAD_NAME                6 (chunks)
+              PUSH_NULL
+              CALL                     0
+              CALL                     1
+              STORE_NAME               8 (result)
+
+  8           LOAD_NAME                9 (print)
+              PUSH_NULL
+              LOAD_NAME                8 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object chunks at 0x0000025DE3726310, file "main.py", line 4>:
+   4           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+   5           LOAD_GLOBAL              1 (range + NULL)
+               LOAD_GLOBAL              2 (k)
+               CALL                     1
+               GET_YIELD_FROM_ITER
+               LOAD_CONST               0 (None)
+       L2:     SEND                     3 (to L5)
+       L3:     YIELD_VALUE              1
+       L4:     RESUME                   2
+               JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+       L5:     END_SEND
+               POP_TOP
+
+   6           LOAD_GLOBAL              4 (n)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+   5   L6:     CLEANUP_THROW
+       L7:     JUMP_BACKWARD_NO_INTERRUPT 13 (to L5)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L8 [0] lasti
+  L3 to L4 -> L6 [2]
+  L4 to L7 -> L8 [0] lasti

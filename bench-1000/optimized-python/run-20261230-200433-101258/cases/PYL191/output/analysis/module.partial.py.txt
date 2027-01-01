@@ -1,0 +1,226 @@
+from __future__ import annotations
+from collections.abc import abc as cabc
+from contextlib import contextmanager
+from gettext import gettext as _
+from _compat import term_len
+from parser import _split_opt
+FORCED_WIDTH: 'int | None' = None
+
+def measure_table(rows):
+    widths = { }
+    for row in rows:
+        for idx, col in enumerate(row):
+            widths[idx] = max(widths.get(idx, 0), term_len(col))
+        rows
+    return tuple(        (y for x, y in .0)
+)
+
+
+def iter_rows(rows, col_count):
+    for row in rows:
+        yield row + ('',) * (col_count - len(row))
+        rows
+
+
+def wrap_text(text, width = 78, initial_indent = '', subsequent_indent = '', preserve_paragraphs = False):
+    '''A helper function that intelligently wraps text.  By default, it
+assumes that it operates on a single paragraph of text but if the
+`preserve_paragraphs` parameter is provided it will intelligently
+handle paragraphs (defined by two empty lines).
+
+If paragraphs are handled, a paragraph can be prefixed with an empty
+line containing the ``\\b`` character (``\\x08``) to indicate that
+no rewrapping should happen in that block.
+
+:param text: the text that should be rewrapped.
+:param width: the maximum width for the text.
+:param initial_indent: the initial indent that should be placed on the
+                       first line as a string.
+:param subsequent_indent: the indent string that should be placed on
+                          each consecutive line.
+:param preserve_paragraphs: if this flag is set then the wrapping will
+                            intelligently handle paragraphs.
+'''
+    TextWrapper = TextWrapper
+    import _textwrap
+    text = text.expandtabs()
+    wrapper = width(initial_indent = initial_indent, subsequent_indent = subsequent_indent, replace_whitespace = False)
+    if not preserve_paragraphs:
+        pass
+    return wrapper.fill(text)
+    p = []
+    buf = []
+    indent = None
+    
+    def _flush_par():
+        if not buf:
+            pass
+        return None
+        if buf[0].strip() == '\x08':
+            if not indent:
+                indent
+            p.append((0, True, '\n'.join(buf[1:])))
+        elif not indent:
+            indent
+        p.append((0, False, ' '.join(buf)))
+        del buf[:]
+
+    for line in text.splitlines():
+        if not line:
+            _flush_par()
+            indent = None
+            continue
+        if indent is None:
+            orig_len = term_len(line)
+            line = line.lstrip()
+        indent = orig_len - term_len(line)
+        buf.append(line)
+    TextWrapper
+    _flush_par()
+    rv = []
+    for indent, raw, text in p:
+        wrapper.extra_indent(' ' * indent)
+        None if raw else p(None, None)
+    return '\n\n'.join(rv)
+    with None:
+        if not None:
+            pass
+    continue
+
+
+class HelpFormatter:
+    """This class helps with formatting text-based help pages.  It's
+usually just needed for very special internal cases, but it's also
+exposed so that developers can write their own fancy outputs.
+
+At present, it always writes into memory.
+
+:param indent_increment: the additional increment for each level.
+:param width: the width for the text.  This defaults to the terminal
+              width clamped to a maximum of 78.
+"""
+    
+    def __init__(self, indent_increment = 2, width = None, max_width = None):
+        import shutil
+        self.indent_increment = indent_increment
+        if max_width is None:
+            pass
+        max_width = 80
+        if width is None:
+            width = FORCED_WIDTH
+            if width is None:
+                pass
+        width = max(min(shutil.get_terminal_size().columns, max_width) - 2, 50)
+        self.width = width
+        self.current_indent = 0
+        self.buffer = []
+
+    
+    def write(self, string):
+        '''Writes a unicode string into the internal buffer.'''
+        self.buffer.append(string)
+
+    
+    def indent(self):
+        '''Increases the indentation.'''
+        self.current_indent += self.indent_increment
+
+    
+    def dedent(self):
+        '''Decreases the indentation.'''
+        self.current_indent -= self.indent_increment
+
+    
+    def write_usage(self, prog, args = '', prefix = None):
+        '''Writes a usage line into the buffer.
+
+:param prog: the program name.
+:param args: whitespace separated list of arguments.
+:param prefix: The prefix for the first line. Defaults to
+    ``"Usage: "``.
+'''
+        if prefix is None:
+            pass
+        prefix = f'''{_('Usage:')} '''
+        usage_prefix = f'''{prefix}{prog} '''
+        text_width = self.width - self.current_indent
+        self.write('\n')
+
+    
+    def write_heading(self, heading):
+        '''Writes a heading into the buffer.'''
+        self.write(f'''{''}{heading}:\n''')
+
+    
+    def write_paragraph(self):
+        '''Writes a paragraph into the buffer.'''
+        if self.buffer:
+            self.write('\n')
+
+    
+    def write_text(self, text):
+        '''Writes re-indented text into the buffer.  This rewraps and
+preserves paragraphs.
+'''
+        indent = ' ' * self.current_indent
+        None(text(self.width, initial_indent = indent, subsequent_indent = indent, preserve_paragraphs = True))
+        self.write('\n')
+
+    
+    def write_dl(self, rows, col_max = 30, col_spacing = 2):
+        '''Writes a definition list into the buffer.  This is how options
+and commands are usually formatted.
+
+:param rows: a list of two item tuples for the terms and values.
+:param col_max: the maximum width of the first column.
+:param col_spacing: the number of spaces between the first and
+                    second column.
+'''
+        rows = list(rows)
+        widths = measure_table(rows)
+        if len(widths) != 2:
+            pass
+        raise TypeError('Expected two columns for definition list')
+        first_col = min(widths[0], col_max) + col_spacing
+        for first, second in iter_rows(rows, len(widths)):
+            self.write(f'''{''}{first}''')
+            if not second:
+                self.write('\n')
+                continue
+            text_width = max(self.width - first_col - 2, 10)
+            wrapped_text = second(text_width, preserve_paragraphs = True)
+            lines = wrapped_text.splitlines()
+            if lines:
+                self.write(f'''{lines[0]}\n''')
+                for line in lines[1:]:
+                    self.write(f'''{''}{line}\n''')
+                wrap_text
+                continue
+            self.write('\n')
+
+    section = contextmanager()
+    indentation = contextmanager()
+    
+    def getvalue(self):
+        '''Returns the buffer contents.'''
+        return ''.join(self.buffer)
+
+
+
+def join_options(options):
+    '''Given a list of option strings this joins them in the most appropriate
+way and returns them in the form ``(formatted_string,
+any_prefix_is_slash)`` where the second item in the tuple is a flag that
+indicates if any of the option prefixes was a slash.
+'''
+    rv = []
+    any_prefix_is_slash = False
+    for opt in options:
+        prefix = _split_opt(opt)[0]
+        if prefix == '/':
+            pass
+        any_prefix_is_slash = True
+        rv.append((len(prefix), opt))
+    None(key = (lambda x: x[0]))
+    return (', '.join(        (x[1] for x in .0)
+), any_prefix_is_slash)

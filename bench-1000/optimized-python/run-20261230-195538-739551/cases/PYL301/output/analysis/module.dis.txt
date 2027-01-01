@@ -1,0 +1,769 @@
+  0           RESUME                   0
+
+  1           SETUP_ANNOTATIONS
+              LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (contextlib)
+              STORE_NAME               2 (contextlib)
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (re)
+              STORE_NAME               3 (re)
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('dataclass',))
+              IMPORT_NAME              4 (dataclasses)
+              IMPORT_FROM              5 (dataclass)
+              STORE_NAME               5 (dataclass)
+              POP_TOP
+
+  6           LOAD_CONST               0 (0)
+              LOAD_CONST               4 (('Iterator', 'NoReturn'))
+              IMPORT_NAME              6 (typing)
+              IMPORT_FROM              7 (Iterator)
+              STORE_NAME               7 (Iterator)
+              IMPORT_FROM              8 (NoReturn)
+              STORE_NAME               8 (NoReturn)
+              POP_TOP
+
+  8           LOAD_CONST               5 (1)
+              LOAD_CONST               6 (('Specifier',))
+              IMPORT_NAME              9 (specifiers)
+              IMPORT_FROM             10 (Specifier)
+              STORE_NAME              10 (Specifier)
+              POP_TOP
+
+ 11           LOAD_NAME                5 (dataclass)
+
+ 12           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object Token at 0x00000213A626A730, file "packaging/_tokenizer.py", line 11>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 ('Token')
+              CALL                     2
+
+ 11           CALL                     0
+
+ 12           STORE_NAME              11 (Token)
+
+ 18           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object ParserSyntaxError at 0x00000213A62C6550, file "packaging/_tokenizer.py", line 18>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 ('ParserSyntaxError')
+              LOAD_NAME               12 (Exception)
+              CALL                     3
+              STORE_NAME              13 (ParserSyntaxError)
+
+ 39           BUILD_MAP                0
+
+ 40           LOAD_CONST              11 ('LEFT_PARENTHESIS')
+              LOAD_CONST              12 ('\\(')
+
+ 39           MAP_ADD                  1
+
+ 41           LOAD_CONST              13 ('RIGHT_PARENTHESIS')
+              LOAD_CONST              14 ('\\)')
+
+ 39           MAP_ADD                  1
+
+ 42           LOAD_CONST              15 ('LEFT_BRACKET')
+              LOAD_CONST              16 ('\\[')
+
+ 39           MAP_ADD                  1
+
+ 43           LOAD_CONST              17 ('RIGHT_BRACKET')
+              LOAD_CONST              18 ('\\]')
+
+ 39           MAP_ADD                  1
+
+ 44           LOAD_CONST              19 ('SEMICOLON')
+              LOAD_CONST              20 (';')
+
+ 39           MAP_ADD                  1
+
+ 45           LOAD_CONST              21 ('COMMA')
+              LOAD_CONST              22 (',')
+
+ 39           MAP_ADD                  1
+
+ 46           LOAD_CONST              23 ('QUOTED_STRING')
+              LOAD_NAME                3 (re)
+              LOAD_ATTR               28 (compile)
+              PUSH_NULL
+
+ 47           LOAD_CONST              24 ('\n            (\n                (\'[^\']*\')\n                |\n                ("[^"]*")\n            )\n        ')
+
+ 54           LOAD_NAME                3 (re)
+              LOAD_ATTR               30 (VERBOSE)
+
+ 46           CALL                     2
+
+ 39           MAP_ADD                  1
+
+ 56           LOAD_CONST              25 ('OP')
+              LOAD_CONST              26 ('(===|==|~=|!=|<=|>=|<|>)')
+
+ 39           MAP_ADD                  1
+
+ 57           LOAD_CONST              27 ('BOOLOP')
+              LOAD_CONST              28 ('\\b(or|and)\\b')
+
+ 39           MAP_ADD                  1
+
+ 58           LOAD_CONST              29 ('IN')
+              LOAD_CONST              30 ('\\bin\\b')
+
+ 39           MAP_ADD                  1
+
+ 59           LOAD_CONST              31 ('NOT')
+              LOAD_CONST              32 ('\\bnot\\b')
+
+ 39           MAP_ADD                  1
+
+ 60           LOAD_CONST              33 ('VARIABLE')
+              LOAD_NAME                3 (re)
+              LOAD_ATTR               28 (compile)
+              PUSH_NULL
+
+ 61           LOAD_CONST              34 ('\n            \\b(\n                python_version\n                |python_full_version\n                |os[._]name\n                |sys[._]platform\n                |platform_(release|system)\n                |platform[._](version|machine|python_implementation)\n                |python_implementation\n                |implementation_(name|version)\n                |extras?\n                |dependency_groups\n            )\\b\n        ')
+
+ 75           LOAD_NAME                3 (re)
+              LOAD_ATTR               30 (VERBOSE)
+
+ 60           CALL                     2
+
+ 39           MAP_ADD                  1
+
+ 77           LOAD_CONST              35 ('SPECIFIER')
+              LOAD_NAME                3 (re)
+              LOAD_ATTR               28 (compile)
+              PUSH_NULL
+
+ 78           LOAD_NAME               10 (Specifier)
+              LOAD_ATTR               32 (_operator_regex_str)
+              LOAD_NAME               10 (Specifier)
+              LOAD_ATTR               34 (_version_regex_str)
+              BINARY_OP                0 (+)
+
+ 79           LOAD_NAME                3 (re)
+              LOAD_ATTR               30 (VERBOSE)
+              LOAD_NAME                3 (re)
+              LOAD_ATTR               36 (IGNORECASE)
+              BINARY_OP                7 (|)
+
+ 77           CALL                     2
+
+ 39           MAP_ADD                  1
+
+ 81           LOAD_CONST              36 ('AT')
+              LOAD_CONST              37 ('\\@')
+
+ 39           MAP_ADD                  1
+
+ 82           LOAD_CONST              38 ('URL')
+              LOAD_CONST              39 ('[^ \\t]+')
+
+ 39           MAP_ADD                  1
+
+ 83           LOAD_CONST              40 ('IDENTIFIER')
+              LOAD_CONST              41 ('\\b[a-zA-Z0-9][a-zA-Z0-9._-]*\\b')
+
+ 39           MAP_ADD                  1
+
+ 84           LOAD_CONST              42 ('VERSION_PREFIX_TRAIL')
+              LOAD_CONST              43 ('\\.\\*')
+
+ 39           MAP_ADD                  1
+
+ 85           LOAD_CONST              44 ('\\+[a-z0-9]+(?:[-_\\.][a-z0-9]+)*')
+
+ 86           LOAD_CONST              45 ('[ \\t]+')
+
+ 87           LOAD_CONST              46 ('$')
+
+ 39           LOAD_CONST              47 (('VERSION_LOCAL_LABEL_TRAIL', 'WS', 'END'))
+              BUILD_CONST_KEY_MAP      3
+              DICT_UPDATE              1
+              STORE_NAME              19 (DEFAULT_RULES)
+              LOAD_CONST              48 ('dict[str, str | re.Pattern[str]]')
+              LOAD_NAME               20 (__annotations__)
+              LOAD_CONST              49 ('DEFAULT_RULES')
+              STORE_SUBSCR
+
+ 91           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              50 (<code object Tokenizer at 0x00000213A6260930, file "packaging/_tokenizer.py", line 91>)
+              MAKE_FUNCTION
+              LOAD_CONST              51 ('Tokenizer')
+              CALL                     2
+              STORE_NAME              21 (Tokenizer)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object Token at 0x00000213A626A730, file "packaging/_tokenizer.py", line 11>:
+ 11           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Token')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (11)
+              STORE_NAME               3 (__firstlineno__)
+              SETUP_ANNOTATIONS
+
+ 13           LOAD_CONST               2 ('str')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               3 ('name')
+              STORE_SUBSCR
+
+ 14           LOAD_CONST               2 ('str')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               4 ('text')
+              STORE_SUBSCR
+
+ 15           LOAD_CONST               5 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               6 ('position')
+              STORE_SUBSCR
+              LOAD_CONST               7 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             8 (None)
+
+Disassembly of <code object ParserSyntaxError at 0x00000213A62C6550, file "packaging/_tokenizer.py", line 18>:
+  --           MAKE_CELL                0 (__class__)
+
+  18           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('ParserSyntaxError')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (18)
+               STORE_NAME               3 (__firstlineno__)
+
+  19           LOAD_CONST               2 ('The provided source text could not be parsed correctly.')
+               STORE_NAME               4 (__doc__)
+
+  21           NOP
+
+  23           NOP
+
+  21           NOP
+
+  25           NOP
+
+  21           NOP
+
+  26           NOP
+
+  21           NOP
+
+  27           NOP
+
+  21           LOAD_CONST               6 (('message', 'str', 'source', 'str', 'span', 'tuple[int, int]', 'return', 'None'))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object __init__ at 0x00000213A6200E00, file "packaging/_tokenizer.py", line 21>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME               5 (__init__)
+
+  34           LOAD_CONST               7 (('return', 'str'))
+               LOAD_CONST               4 (<code object __str__ at 0x00000213A615ED80, file "packaging/_tokenizer.py", line 34>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME               6 (__str__)
+               LOAD_CONST               5 (('message', 'source', 'span'))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               8 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x00000213A6200E00, file "packaging/_tokenizer.py", line 21>:
+  --           COPY_FREE_VARS           1
+
+  21           RESUME                   0
+
+  28           LOAD_FAST_LOAD_FAST     48 (span, self)
+               STORE_ATTR               0 (span)
+
+  29           LOAD_FAST_LOAD_FAST     16 (message, self)
+               STORE_ATTR               1 (message)
+
+  30           LOAD_FAST_LOAD_FAST     32 (source, self)
+               STORE_ATTR               2 (source)
+
+  32           LOAD_GLOBAL              6 (super)
+               LOAD_DEREF               4 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         17 (__init__ + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object __str__ at 0x00000213A615ED80, file "packaging/_tokenizer.py", line 34>:
+ 34           RESUME                   0
+
+ 35           LOAD_CONST               1 (' ')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (span)
+              LOAD_CONST               2 (0)
+              BINARY_SUBSCR
+              BINARY_OP                5 (*)
+              LOAD_CONST               3 ('~')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (span)
+              LOAD_CONST               4 (1)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (span)
+              LOAD_CONST               2 (0)
+              BINARY_SUBSCR
+              BINARY_OP               10 (-)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              LOAD_CONST               5 ('^')
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (marker)
+
+ 36           LOAD_CONST               6 ('\n    ')
+              LOAD_ATTR                3 (join + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (message)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (source)
+              LOAD_FAST                1 (marker)
+              BUILD_LIST               3
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object Tokenizer at 0x00000213A6260930, file "packaging/_tokenizer.py", line 91>:
+ 91           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Tokenizer')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (91)
+              STORE_NAME               3 (__firstlineno__)
+
+ 92           LOAD_CONST               2 ('Context-sensitive token parsing.\n\nProvides methods to examine the input stream to check whether the next token\nmatches.\n')
+              STORE_NAME               4 (__doc__)
+
+ 98           NOP
+
+100           NOP
+
+ 98           NOP
+
+102           NOP
+
+ 98           NOP
+
+103           NOP
+
+ 98           LOAD_CONST              15 (('source', 'str', 'rules', 'dict[str, str | re.Pattern[str]]', 'return', 'None'))
+              LOAD_CONST               3 (<code object __init__ at 0x00000213A60F6D30, file "packaging/_tokenizer.py", line 98>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               5 (__init__)
+
+111           LOAD_CONST              16 (('name', 'str', 'return', 'None'))
+              LOAD_CONST               4 (<code object consume at 0x00000213A62C6670, file "packaging/_tokenizer.py", line 111>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               6 (consume)
+
+116           LOAD_CONST               5 (False)
+              LOAD_CONST               6 (('peek',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST              17 (('name', 'str', 'peek', 'bool', 'return', 'bool'))
+              LOAD_CONST               7 (<code object check at 0x00000213A5F6E340, file "packaging/_tokenizer.py", line 116>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME               7 (check)
+
+137           LOAD_CONST              18 (('name', 'str', 'expected', 'str', 'return', 'Token'))
+              LOAD_CONST               8 (<code object expect at 0x00000213A61D35F0, file "packaging/_tokenizer.py", line 137>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               8 (expect)
+
+146           LOAD_CONST              19 (('return', 'Token'))
+              LOAD_CONST               9 (<code object read at 0x00000213A621B8A0, file "packaging/_tokenizer.py", line 146>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               9 (read)
+
+160           LOAD_CONST              10 (None)
+
+161           LOAD_CONST              10 (None)
+
+156           LOAD_CONST              11 (('span_start', 'span_end'))
+              BUILD_CONST_KEY_MAP      2
+
+158           NOP
+
+156           NOP
+
+160           NOP
+
+156           NOP
+
+161           NOP
+
+156           NOP
+
+162           NOP
+
+156           LOAD_CONST              20 (('message', 'str', 'span_start', 'int | None', 'span_end', 'int | None', 'return', 'NoReturn'))
+              LOAD_CONST              12 (<code object raise_syntax_error at 0x00000213A61D39B0, file "packaging/_tokenizer.py", line 156>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              10 (raise_syntax_error)
+
+174           LOAD_NAME               11 (contextlib)
+              LOAD_ATTR               24 (contextmanager)
+
+175           NOP
+
+176           NOP
+
+175           NOP
+
+176           NOP
+
+175           NOP
+
+176           NOP
+
+175           NOP
+
+177           NOP
+
+175           LOAD_CONST              21 (('open_token', 'str', 'close_token', 'str', 'around', 'str', 'return', 'Iterator[None]'))
+              LOAD_CONST              13 (<code object enclosing_tokens at 0x00000213A61ECEB0, file "packaging/_tokenizer.py", line 174>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+
+174           CALL                     0
+
+175           STORE_NAME              13 (enclosing_tokens)
+              LOAD_CONST              14 (('next_token', 'position', 'rules', 'source'))
+              STORE_NAME              14 (__static_attributes__)
+              RETURN_CONST            10 (None)
+
+Disassembly of <code object __init__ at 0x00000213A60F6D30, file "packaging/_tokenizer.py", line 98>:
+  98           RESUME                   0
+
+ 104           LOAD_FAST_LOAD_FAST     16 (source, self)
+               STORE_ATTR               0 (source)
+
+ 106           LOAD_FAST                2 (rules)
+               LOAD_ATTR                3 (items + NULL|self)
+               CALL                     0
+               GET_ITER
+
+ 105           LOAD_FAST_AND_CLEAR      3 (name)
+               LOAD_FAST_AND_CLEAR      4 (pattern)
+               SWAP                     3
+       L1:     BUILD_MAP                0
+               SWAP                     2
+
+ 106           GET_ITER
+       L2:     FOR_ITER                28 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   52 (name, pattern)
+               LOAD_FAST                3 (name)
+               LOAD_GLOBAL              4 (re)
+               LOAD_ATTR                6 (compile)
+               PUSH_NULL
+               LOAD_FAST                4 (pattern)
+               CALL                     1
+               MAP_ADD                  2
+               JUMP_BACKWARD           30 (to L2)
+       L3:     END_FOR
+               POP_TOP
+
+ 105   L4:     SWAP                     3
+               STORE_FAST               4 (pattern)
+               STORE_FAST               3 (name)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               4 (rules)
+
+ 108           LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               5 (next_token)
+
+ 109           LOAD_CONST               1 (0)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               6 (position)
+               RETURN_CONST             0 (None)
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 105           SWAP                     3
+               STORE_FAST               4 (pattern)
+               STORE_FAST               3 (name)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [3]
+
+Disassembly of <code object consume at 0x00000213A62C6670, file "packaging/_tokenizer.py", line 111>:
+111           RESUME                   0
+
+113           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (check + NULL|self)
+              LOAD_FAST                1 (name)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+114           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (read + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+113   L1:     RETURN_CONST             1 (None)
+
+Disassembly of <code object check at 0x00000213A5F6E340, file "packaging/_tokenizer.py", line 116>:
+116           RESUME                   0
+
+123           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (next_token)
+              POP_JUMP_IF_NONE        25 (to L1)
+              LOAD_ASSERTION_ERROR
+
+124           LOAD_CONST               1 ('Cannot check for ')
+              LOAD_FAST                1 (name)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (', already have ')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (next_token)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             4
+
+123           CALL                     0
+              RAISE_VARARGS            1
+
+126   L1:     LOAD_FAST_LOAD_FAST     16 (name, self)
+              LOAD_ATTR                2 (rules)
+              CONTAINS_OP              0
+              POP_JUMP_IF_TRUE        11 (to L2)
+              LOAD_ASSERTION_ERROR
+              LOAD_CONST               3 ('Unknown token name: ')
+              LOAD_FAST                1 (name)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     0
+              RAISE_VARARGS            1
+
+128   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (rules)
+              LOAD_FAST                1 (name)
+              BINARY_SUBSCR
+              STORE_FAST               3 (expression)
+
+130           LOAD_FAST                3 (expression)
+              LOAD_ATTR                5 (match + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (source)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (position)
+              CALL                     2
+              STORE_FAST               4 (match)
+
+131           LOAD_FAST                4 (match)
+              POP_JUMP_IF_NOT_NONE     1 (to L3)
+
+132           RETURN_CONST             4 (False)
+
+133   L3:     LOAD_FAST                2 (peek)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        30 (to L4)
+
+134           LOAD_GLOBAL             11 (Token + NULL)
+              LOAD_FAST_LOAD_FAST     20 (name, match)
+              LOAD_CONST               5 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (position)
+              CALL                     3
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (next_token)
+
+135   L4:     RETURN_CONST             6 (True)
+
+Disassembly of <code object expect at 0x00000213A61D35F0, file "packaging/_tokenizer.py", line 137>:
+137           RESUME                   0
+
+142           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (check + NULL|self)
+              LOAD_FAST                1 (name)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        20 (to L1)
+
+143           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (raise_syntax_error + NULL|self)
+              LOAD_CONST               1 ('Expected ')
+              LOAD_FAST                2 (expected)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              RAISE_VARARGS            1
+
+144   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (read + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object read at 0x00000213A621B8A0, file "packaging/_tokenizer.py", line 146>:
+146           RESUME                   0
+
+148           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (next_token)
+              STORE_FAST               1 (token)
+
+149           LOAD_FAST                1 (token)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+151   L1:     LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                2 (position)
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                1 (token)
+              LOAD_ATTR                6 (text)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               1 (position)
+
+152           LOAD_CONST               1 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (next_token)
+
+154           LOAD_FAST                1 (token)
+              RETURN_VALUE
+
+Disassembly of <code object raise_syntax_error at 0x00000213A61D39B0, file "packaging/_tokenizer.py", line 156>:
+156           RESUME                   0
+
+165           LOAD_FAST                2 (span_start)
+              POP_JUMP_IF_NOT_NONE    12 (to L1)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (position)
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_FAST                2 (span_start)
+
+166   L2:     LOAD_FAST                3 (span_end)
+              POP_JUMP_IF_NOT_NONE    12 (to L3)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (position)
+              JUMP_FORWARD             1 (to L4)
+      L3:     LOAD_FAST                3 (span_end)
+
+164   L4:     BUILD_TUPLE              2
+              STORE_FAST               4 (span)
+
+168           LOAD_GLOBAL              3 (ParserSyntaxError + NULL)
+
+169           LOAD_FAST                1 (message)
+
+170           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (source)
+
+171           LOAD_FAST                4 (span)
+
+168           LOAD_CONST               1 (('source', 'span'))
+              CALL_KW                  3
+              RAISE_VARARGS            1
+
+Disassembly of <code object enclosing_tokens at 0x00000213A61ECEB0, file "packaging/_tokenizer.py", line 174>:
+ 174           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 178           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (check + NULL|self)
+               LOAD_FAST                1 (open_token)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       29 (to L2)
+
+ 179           LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (position)
+               STORE_FAST               4 (open_position)
+
+ 180           LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (read + NULL|self)
+               CALL                     0
+               POP_TOP
+               JUMP_FORWARD             2 (to L3)
+
+ 182   L2:     LOAD_CONST               0 (None)
+               STORE_FAST               4 (open_position)
+
+ 184   L3:     LOAD_CONST               0 (None)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+ 186           LOAD_FAST                4 (open_position)
+               POP_JUMP_IF_NOT_NONE     1 (to L4)
+
+ 187           RETURN_CONST             0 (None)
+
+ 189   L4:     LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (check + NULL|self)
+               LOAD_FAST                2 (close_token)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        25 (to L5)
+
+ 190           LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (raise_syntax_error + NULL|self)
+
+ 191           LOAD_CONST               1 ('Expected matching ')
+               LOAD_FAST                2 (close_token)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (' for ')
+               LOAD_FAST                1 (open_token)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 (', after ')
+               LOAD_FAST                3 (around)
+               FORMAT_SIMPLE
+               BUILD_STRING             6
+
+ 192           LOAD_FAST                4 (open_position)
+
+ 190           LOAD_CONST               4 (('span_start',))
+               CALL_KW                  2
+               POP_TOP
+
+ 195   L5:     LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (read + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L6 -> L6 [0] lasti

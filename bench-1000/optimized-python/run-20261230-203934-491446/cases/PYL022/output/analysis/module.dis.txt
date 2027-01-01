@@ -1,0 +1,326 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (io)
+              STORE_NAME               0 (io)
+
+  2           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (sys)
+              STORE_NAME               1 (sys)
+
+  5           LOAD_CONST               2 (<code object init_streams at 0x000001E523BCD230, file "_apple_support.py", line 5>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (init_streams)
+
+ 13           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               3 (<code object SystemLog at 0x000001E523C0C030, file "_apple_support.py", line 13>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 ('SystemLog')
+              LOAD_NAME                0 (io)
+              LOAD_ATTR                6 (TextIOWrapper)
+              CALL                     3
+              STORE_NAME               4 (SystemLog)
+
+ 39           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object LogStream at 0x000001E524071F30, file "_apple_support.py", line 39>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('LogStream')
+              LOAD_NAME                0 (io)
+              LOAD_ATTR               10 (RawIOBase)
+              CALL                     3
+              STORE_NAME               6 (LogStream)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object init_streams at 0x000001E523BCD230, file "_apple_support.py", line 5>:
+  5           RESUME                   0
+
+  9           LOAD_GLOBAL              1 (SystemLog + NULL)
+              LOAD_FAST_LOAD_FAST      1 (log_write, stdout_level)
+              LOAD_GLOBAL              2 (sys)
+              LOAD_ATTR                4 (stderr)
+              LOAD_ATTR                6 (errors)
+              LOAD_CONST               1 (('errors',))
+              CALL_KW                  3
+              LOAD_GLOBAL              2 (sys)
+              STORE_ATTR               4 (stdout)
+
+ 10           LOAD_GLOBAL              1 (SystemLog + NULL)
+              LOAD_FAST_LOAD_FAST      2 (log_write, stderr_level)
+              LOAD_GLOBAL              2 (sys)
+              LOAD_ATTR                4 (stderr)
+              LOAD_ATTR                6 (errors)
+              LOAD_CONST               1 (('errors',))
+              CALL_KW                  3
+              LOAD_GLOBAL              2 (sys)
+              STORE_ATTR               2 (stderr)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object SystemLog at 0x000001E523C0C030, file "_apple_support.py", line 13>:
+  --           MAKE_CELL                0 (__class__)
+
+  13           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('SystemLog')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (13)
+               STORE_NAME               3 (__firstlineno__)
+
+  14           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x000001E52409D920, file "_apple_support.py", line 14>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               4 (__init__)
+
+  19           LOAD_CONST               3 (<code object __repr__ at 0x000001E524070130, file "_apple_support.py", line 19>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (__repr__)
+
+  22           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object write at 0x000001E523B51420, file "_apple_support.py", line 22>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               6 (write)
+               LOAD_CONST               5 (())
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               8 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001E52409D920, file "_apple_support.py", line 14>:
+  --           COPY_FREE_VARS           1
+
+  14           RESUME                   0
+
+  15           LOAD_FAST                3 (kwargs)
+               LOAD_ATTR                1 (setdefault + NULL|self)
+               LOAD_CONST               1 ('encoding')
+               LOAD_CONST               2 ('UTF-8')
+               CALL                     2
+               POP_TOP
+
+  16           LOAD_FAST                3 (kwargs)
+               LOAD_ATTR                1 (setdefault + NULL|self)
+               LOAD_CONST               3 ('line_buffering')
+               LOAD_CONST               4 (True)
+               CALL                     2
+               POP_TOP
+
+  17           LOAD_GLOBAL              2 (super)
+               LOAD_DEREF               4 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          8 (__init__)
+               PUSH_NULL
+               LOAD_GLOBAL              7 (LogStream + NULL)
+               LOAD_FAST_LOAD_FAST     18 (log_write, level)
+               CALL                     2
+               BUILD_TUPLE              1
+               BUILD_MAP                0
+               LOAD_FAST                3 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object __repr__ at 0x000001E524070130, file "_apple_support.py", line 19>:
+ 19           RESUME                   0
+
+ 20           LOAD_CONST               1 ('<SystemLog (level ')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (buffer)
+              LOAD_ATTR                2 (level)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (')>')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object write at 0x000001E523B51420, file "_apple_support.py", line 22>:
+  --           COPY_FREE_VARS           1
+
+  22           RESUME                   0
+
+  23           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (s)
+               LOAD_GLOBAL              2 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        33 (to L1)
+
+  24           LOAD_GLOBAL              5 (TypeError + NULL)
+
+  25           LOAD_CONST               1 ('write() argument must be str, not ')
+               LOAD_GLOBAL              7 (type + NULL)
+               LOAD_FAST                1 (s)
+               CALL                     1
+               LOAD_ATTR                8 (__name__)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+
+  24           CALL                     1
+               RAISE_VARARGS            1
+
+  29   L1:     LOAD_GLOBAL              2 (str)
+               LOAD_ATTR               11 (__str__ + NULL|self)
+               LOAD_FAST                1 (s)
+               CALL                     1
+               STORE_FAST               1 (s)
+
+  33           LOAD_FAST                1 (s)
+               LOAD_ATTR               13 (splitlines + NULL|self)
+               LOAD_CONST               2 (True)
+               LOAD_CONST               3 (('keepends',))
+               CALL_KW                  1
+               GET_ITER
+       L2:     FOR_ITER                18 (to L3)
+               STORE_FAST               2 (line)
+
+  34           LOAD_GLOBAL             14 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         33 (write + NULL|self)
+               LOAD_FAST                2 (line)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           20 (to L2)
+
+  33   L3:     END_FOR
+               POP_TOP
+
+  36           LOAD_GLOBAL             19 (len + NULL)
+               LOAD_FAST                1 (s)
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object LogStream at 0x000001E524071F30, file "_apple_support.py", line 39>:
+ 39           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('LogStream')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (39)
+              STORE_NAME               3 (__firstlineno__)
+
+ 40           LOAD_CONST               2 (<code object __init__ at 0x000001E523B64F30, file "_apple_support.py", line 40>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+ 44           LOAD_CONST               3 (<code object __repr__ at 0x000001E523C29020, file "_apple_support.py", line 44>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__repr__)
+
+ 47           LOAD_CONST               4 (<code object writable at 0x000001E5240CC780, file "_apple_support.py", line 47>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (writable)
+
+ 50           LOAD_CONST               5 (<code object write at 0x000001E523C32030, file "_apple_support.py", line 50>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (write)
+              LOAD_CONST               6 (('level', 'log_write'))
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object __init__ at 0x000001E523B64F30, file "_apple_support.py", line 40>:
+ 40           RESUME                   0
+
+ 41           LOAD_FAST_LOAD_FAST     16 (log_write, self)
+              STORE_ATTR               0 (log_write)
+
+ 42           LOAD_FAST_LOAD_FAST     32 (level, self)
+              STORE_ATTR               1 (level)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __repr__ at 0x000001E523C29020, file "_apple_support.py", line 44>:
+ 44           RESUME                   0
+
+ 45           LOAD_CONST               1 ('<LogStream (level ')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (level)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (')>')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object writable at 0x000001E5240CC780, file "_apple_support.py", line 47>:
+ 47           RESUME                   0
+
+ 48           RETURN_CONST             1 (True)
+
+Disassembly of <code object write at 0x000001E523C32030, file "_apple_support.py", line 50>:
+  50           RESUME                   0
+
+  51           LOAD_GLOBAL              1 (type + NULL)
+               LOAD_FAST                1 (b)
+               CALL                     1
+               LOAD_GLOBAL              2 (bytes)
+               IS_OP                    1
+               POP_JUMP_IF_FALSE       21 (to L2)
+
+  52           NOP
+
+  53   L1:     LOAD_GLOBAL              3 (bytes + NULL)
+               LOAD_GLOBAL              5 (memoryview + NULL)
+               LOAD_FAST                1 (b)
+               CALL                     1
+               CALL                     1
+               STORE_FAST               1 (b)
+
+  60   L2:     LOAD_FAST                1 (b)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       44 (to L3)
+
+  64           LOAD_FAST                0 (self)
+               LOAD_ATTR               11 (log_write + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (level)
+               LOAD_FAST                1 (b)
+               LOAD_ATTR               15 (replace + NULL|self)
+               LOAD_CONST               2 (b'\x00')
+               LOAD_CONST               3 (b'\xc0\x80')
+               CALL                     2
+               CALL                     2
+               POP_TOP
+
+  66   L3:     LOAD_GLOBAL             17 (len + NULL)
+               LOAD_FAST                1 (b)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+  54           LOAD_GLOBAL              6 (TypeError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       35 (to L5)
+               POP_TOP
+
+  55           LOAD_GLOBAL              7 (TypeError + NULL)
+
+  56           LOAD_CONST               1 ('write() argument must be bytes-like, not ')
+               LOAD_GLOBAL              1 (type + NULL)
+               LOAD_FAST                1 (b)
+               CALL                     1
+               LOAD_ATTR                8 (__name__)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+
+  55           CALL                     1
+
+  57           LOAD_CONST               0 (None)
+
+  55           RAISE_VARARGS            2
+
+  54   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L6 -> L6 [1] lasti

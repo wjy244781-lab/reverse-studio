@@ -1,0 +1,25 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 299 行
+def _get_module_path(self, fullname):
+    return self.prefix + fullname.rpartition('.')[2]
+
+# 原文件第 303 行
+def _is_dir(self, path):
+    dirpath = path + path_sep
+    return dirpath in self._get_files()
+
+# 原文件第 658 行
+def _eq_mtime(t1, t2):
+    return abs(t1 - t2) <= 1
+
+# 原文件第 711 行
+def _normalize_line_endings(source):
+    source = source.replace(b'\r\n', b'\n')
+    source = source.replace(b'\r', b'\n')
+    return source
+
+# 原文件第 718 行
+def _compile_source(pathname, source):
+    source = _normalize_line_endings(source)
+    return compile(source, pathname, 'exec', dont_inherit=True)

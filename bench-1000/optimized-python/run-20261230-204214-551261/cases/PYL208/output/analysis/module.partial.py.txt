@@ -1,0 +1,131 @@
+from __future__ import annotations
+from collections import namedtuple
+from collections.abc import MutableMapping
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+from _compat import DATACLASS_KWARGS
+from common.utils import isMdAsciiPunct, isPunctChar, isWhiteSpace
+from ruler import StateBase
+from token import Token
+if TYPE_CHECKING:
+    pass
+from markdown_it import MarkdownIt
+Delimiter = dataclass(*(), **{ })()
+Scanned = namedtuple('Scanned', [
+    'can_open',
+    'can_close',
+    'length'])
+
+class StateInline(StateBase):
+    
+    def __init__(self, src, md, env, outTokens):
+        self.src = src
+        self.env = env
+        self.md = md
+        self.tokens = outTokens
+        self.tokens_meta = [
+            None] * len(outTokens)
+        self.pos = 0
+        self.posMax = len(self.src)
+        self.level = 0
+        self.pending = ''
+        self.pendingLevel = 0
+        self.cache = { }
+        self.delimiters = []
+        self._prev_delimiters = []
+        self.backticks = { }
+        self.backticksScanned = False
+
+    
+    def __repr__(self):
+        return f'''{self.__class__.__name__}(pos=[{self.pos} of {self.posMax}], token={len(self.tokens)})'''
+
+    
+    def pushPending(self):
+        token = Token('text', '', 0)
+        token.content = self.pending
+        token.level = self.pendingLevel
+        self.tokens.append(token)
+        self.pending = ''
+        return token
+
+    
+    def push(self, ttype, tag, nesting):
+        '''Push new token to "stream".
+If pending text exists - flush it as text token
+'''
+        if self.pending:
+            pass
+        self.pushPending()
+        token = Token(ttype, tag, nesting)
+        token_meta = None
+        if nesting < 0:
+            self.level -= 1
+            self.delimiters = self._prev_delimiters.pop()
+        token.level = self.level
+        if nesting > 0:
+            self.level += 1
+            self._prev_delimiters.append(self.delimiters)
+            self.delimiters = []
+        token_meta = {
+            'delimiters': self.delimiters }
+        self.pendingLevel = self.level
+        self.tokens.append(token)
+        self.tokens_meta.append(token_meta)
+        return token
+
+    
+    def scanDelims(self, start, canSplitWord):
+        '''
+Scan a sequence of emphasis-like markers, and determine whether
+it can start an emphasis sequence or end an emphasis sequence.
+
+ - start - position to scan from (it should point at a valid marker);
+ - canSplitWord - determine if these markers can be found inside a word
+
+'''
+        pos = start
+        left_flanking = True
+        right_flanking = True
+        maximum = self.posMax
+        marker = self.srcCharCode[start]
+        lastChar = self.srcCharCode[start - 1] if start > 0 else 32
+        if pos < maximum and self.srcCharCode[pos] == marker:
+            pos += 1
+            if pos < maximum and self.srcCharCode[pos] == marker:
+                continue
+        count = pos - start
+        nextChar = self.srcCharCode[pos] if pos < maximum else 32
+        if not isMdAsciiPunct(lastChar):
+            isMdAsciiPunct(lastChar)
+        isLastPunctChar = isPunctChar(chr(lastChar))
+        if not isMdAsciiPunct(nextChar):
+            isMdAsciiPunct(nextChar)
+        isNextPunctChar = isPunctChar(chr(nextChar))
+        isLastWhiteSpace = isWhiteSpace(lastChar)
+        isNextWhiteSpace = isWhiteSpace(nextChar)
+        if isNextWhiteSpace:
+            left_flanking = False
+        elif not isNextPunctChar and isLastWhiteSpace and isLastPunctChar:
+            pass
+        left_flanking = False
+        if isLastWhiteSpace:
+            right_flanking = False
+        elif not isLastPunctChar and isNextWhiteSpace and isNextPunctChar:
+            pass
+        right_flanking = False
+        if not canSplitWord:
+            if left_flanking:
+                left_flanking
+                if not not right_flanking:
+                    not right_flanking
+            can_open = isLastPunctChar
+            if right_flanking:
+                right_flanking
+                if not not left_flanking:
+                    not left_flanking
+            can_close = isNextPunctChar
+        else:
+            can_open = left_flanking
+            can_close = right_flanking
+        return Scanned(can_open, can_close, count)

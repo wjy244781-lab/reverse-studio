@@ -1,0 +1,1356 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ("Parse a Python module and describe its classes and functions.\n\nParse enough of a Python file to recognize imports and class and\nfunction definitions, and to find out the superclasses of a class.\n\nThe interface consists of a single function:\n    readmodule_ex(module, path=None)\nwhere module is the name of a Python module, and path is an optional\nlist of directories where the module is to be searched.  If present,\npath is prepended to the system search path sys.path.  The return value\nis a dictionary.  The keys of the dictionary are the names of the\nclasses and functions defined in the module (including classes that are\ndefined via the from XXX import YYY construct).  The values are\ninstances of classes Class and Function.  One special key/value pair is\npresent for packages: the key '__path__' has a list as its value which\ncontains the package search path.\n\nClasses and Functions have a common superclass: _Object.  Every instance\nhas the following attributes:\n    module  -- name of the module;\n    name    -- name of the object;\n    file    -- file in which the object is defined;\n    lineno  -- line in the file where the object's definition starts;\n    end_lineno -- line in the file where the object's definition ends;\n    parent  -- parent of this object, if any;\n    children -- nested objects contained in this object.\nThe 'children' attribute is a dictionary mapping names to objects.\n\nInstances of Function describe functions with the attributes from _Object,\nplus the following:\n    is_async -- if a function is defined with an 'async' prefix\n\nInstances of Class describe classes with the attributes from _Object,\nplus the following:\n    super   -- list of super classes (Class instances if possible);\n    methods -- mapping of method names to beginning line numbers.\nIf the name of a super class is not recognized, the corresponding\nentry in the list of super classes is not a class instance but a\nstring giving the name of the super class.  Since import statements\nare recognized and imported modules are scanned as well, this\nshouldn't happen often.\n")
+              STORE_NAME               0 (__doc__)
+
+ 44           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (ast)
+              STORE_NAME               1 (ast)
+
+ 45           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (sys)
+              STORE_NAME               2 (sys)
+
+ 46           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (importlib.util)
+              STORE_NAME               4 (importlib)
+
+ 48           BUILD_LIST               0
+              LOAD_CONST               3 (('readmodule', 'readmodule_ex', 'Class', 'Function'))
+              LIST_EXTEND              1
+              STORE_NAME               5 (__all__)
+
+ 50           BUILD_MAP                0
+              STORE_NAME               6 (_modules)
+
+ 53           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               4 (<code object _Object at 0x000002DCD3C9C120, file "pyclbr.py", line 53>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('_Object')
+              CALL                     2
+              STORE_NAME               7 (_Object)
+
+ 68           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object Function at 0x000002DCD3CA07A0, file "pyclbr.py", line 68>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 ('Function')
+              LOAD_NAME                7 (_Object)
+              CALL                     3
+              STORE_NAME               8 (Function)
+
+ 78           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object Class at 0x000002DCD3CA2010, file "pyclbr.py", line 78>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('Class')
+              LOAD_NAME                7 (_Object)
+              CALL                     3
+              STORE_NAME               9 (Class)
+
+ 89           LOAD_CONST              20 ((False,))
+              LOAD_CONST              10 (<code object _nest_function at 0x000002DCD3CA2230, file "pyclbr.py", line 89>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (_nest_function)
+
+ 94           LOAD_CONST              21 ((None,))
+              LOAD_CONST              11 (<code object _nest_class at 0x000002DCD3D58AD0, file "pyclbr.py", line 94>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              11 (_nest_class)
+
+100           LOAD_CONST              21 ((None,))
+              LOAD_CONST              12 (<code object readmodule at 0x000002DCD3CF09D0, file "pyclbr.py", line 100>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              12 (readmodule)
+
+112           LOAD_CONST              21 ((None,))
+              LOAD_CONST              13 (<code object readmodule_ex at 0x000002DCD3CE2630, file "pyclbr.py", line 112>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (readmodule_ex)
+
+122           LOAD_CONST              21 ((None,))
+              LOAD_CONST              14 (<code object _readmodule at 0x000002DCD3AD1E10, file "pyclbr.py", line 122>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              14 (_readmodule)
+
+186           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              15 (<code object _ModuleBrowser at 0x000002DCD3D58CF0, file "pyclbr.py", line 186>)
+              MAKE_FUNCTION
+              LOAD_CONST              16 ('_ModuleBrowser')
+              LOAD_NAME                1 (ast)
+              LOAD_ATTR               30 (NodeVisitor)
+              CALL                     3
+              STORE_NAME              16 (_ModuleBrowser)
+
+269           LOAD_CONST              17 (<code object _create_tree at 0x000002DCD3CB7B40, file "pyclbr.py", line 269>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_create_tree)
+
+275           LOAD_CONST              18 (<code object _main at 0x000002DCD3AE6500, file "pyclbr.py", line 275>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (_main)
+
+313           LOAD_NAME               19 (__name__)
+              LOAD_CONST              19 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+314           LOAD_NAME               18 (_main)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+313   L1:     RETURN_CONST             2 (None)
+
+Disassembly of <code object _Object at 0x000002DCD3C9C120, file "pyclbr.py", line 53>:
+ 53           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_Object')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (53)
+              STORE_NAME               3 (__firstlineno__)
+
+ 54           LOAD_CONST               2 ('Information about Python class or function.')
+              STORE_NAME               4 (__doc__)
+
+ 55           LOAD_CONST               3 (<code object __init__ at 0x000002DCD3CB74B0, file "pyclbr.py", line 55>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+              LOAD_CONST               4 (('children', 'end_lineno', 'file', 'lineno', 'module', 'name', 'parent'))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000002DCD3CB74B0, file "pyclbr.py", line 55>:
+ 55           RESUME                   0
+
+ 56           LOAD_FAST_LOAD_FAST     16 (module, self)
+              STORE_ATTR               0 (module)
+
+ 57           LOAD_FAST_LOAD_FAST     32 (name, self)
+              STORE_ATTR               1 (name)
+
+ 58           LOAD_FAST_LOAD_FAST     48 (file, self)
+              STORE_ATTR               2 (file)
+
+ 59           LOAD_FAST_LOAD_FAST     64 (lineno, self)
+              STORE_ATTR               3 (lineno)
+
+ 60           LOAD_FAST_LOAD_FAST     80 (end_lineno, self)
+              STORE_ATTR               4 (end_lineno)
+
+ 61           LOAD_FAST_LOAD_FAST     96 (parent, self)
+              STORE_ATTR               5 (parent)
+
+ 62           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (children)
+
+ 63           LOAD_FAST                6 (parent)
+              POP_JUMP_IF_NONE        15 (to L1)
+
+ 64           LOAD_FAST_LOAD_FAST      6 (self, parent)
+              LOAD_ATTR               12 (children)
+              LOAD_FAST                2 (name)
+              STORE_SUBSCR
+              RETURN_CONST             0 (None)
+
+ 63   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object Function at 0x000002DCD3CA07A0, file "pyclbr.py", line 68>:
+  --           MAKE_CELL                0 (__class__)
+
+  68           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Function')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (68)
+               STORE_NAME               3 (__firstlineno__)
+
+  69           LOAD_CONST               2 ('Information about a Python function, including methods.')
+               STORE_NAME               4 (__doc__)
+
+  71           NOP
+
+  70           LOAD_CONST               7 ((None, False))
+
+  71           LOAD_CONST               3 (None)
+
+  70           LOAD_CONST               4 (('end_lineno',))
+               BUILD_CONST_KEY_MAP      1
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               5 (<code object __init__ at 0x000002DCD3CB7600, file "pyclbr.py", line 70>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+               LOAD_CONST               6 (('is_async',))
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               7 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000002DCD3CB7600, file "pyclbr.py", line 70>:
+  --           COPY_FREE_VARS           1
+
+  70           RESUME                   0
+
+  72           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               8 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (module, name)
+               LOAD_FAST_LOAD_FAST     52 (file, lineno)
+               LOAD_FAST_LOAD_FAST    117 (end_lineno, parent)
+               CALL                     6
+               POP_TOP
+
+  73           LOAD_FAST_LOAD_FAST     96 (is_async, self)
+               STORE_ATTR               2 (is_async)
+
+  74           LOAD_GLOBAL              7 (isinstance + NULL)
+               LOAD_FAST                5 (parent)
+               LOAD_GLOBAL              8 (Class)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       15 (to L1)
+
+  75           LOAD_FAST_LOAD_FAST     69 (lineno, parent)
+               LOAD_ATTR               10 (methods)
+               LOAD_FAST                2 (name)
+               STORE_SUBSCR
+               RETURN_CONST             0 (None)
+
+  74   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object Class at 0x000002DCD3CA2010, file "pyclbr.py", line 78>:
+  --           MAKE_CELL                0 (__class__)
+
+  78           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Class')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (78)
+               STORE_NAME               3 (__firstlineno__)
+
+  79           LOAD_CONST               2 ('Information about a Python class.')
+               STORE_NAME               4 (__doc__)
+
+  81           NOP
+
+  80           LOAD_CONST               7 ((None,))
+
+  81           LOAD_CONST               3 (None)
+
+  80           LOAD_CONST               4 (('end_lineno',))
+               BUILD_CONST_KEY_MAP      1
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               5 (<code object __init__ at 0x000002DCD3D56310, file "pyclbr.py", line 80>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+               LOAD_CONST               6 (('methods', 'super'))
+               STORE_NAME               6 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               7 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000002DCD3D56310, file "pyclbr.py", line 80>:
+  --           COPY_FREE_VARS           1
+
+  80           RESUME                   0
+
+  82           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               8 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (module, name)
+               LOAD_FAST_LOAD_FAST     69 (file, lineno)
+               LOAD_FAST_LOAD_FAST    118 (end_lineno, parent)
+               CALL                     6
+               POP_TOP
+
+  83           LOAD_FAST                3 (super_)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L1)
+               POP_TOP
+               BUILD_LIST               0
+       L1:     LOAD_FAST                0 (self)
+               STORE_ATTR               0 (super)
+
+  84           BUILD_MAP                0
+               LOAD_FAST                0 (self)
+               STORE_ATTR               2 (methods)
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object _nest_function at 0x000002DCD3CA2230, file "pyclbr.py", line 89>:
+ 89           RESUME                   0
+
+ 91           LOAD_GLOBAL              1 (Function + NULL)
+              LOAD_FAST                0 (ob)
+              LOAD_ATTR                2 (module)
+              LOAD_FAST_LOAD_FAST     16 (func_name, ob)
+              LOAD_ATTR                4 (file)
+              LOAD_FAST                2 (lineno)
+
+ 92           LOAD_FAST_LOAD_FAST      4 (ob, is_async)
+              LOAD_FAST                3 (end_lineno)
+
+ 91           LOAD_CONST               1 (('parent', 'is_async', 'end_lineno'))
+              CALL_KW                  7
+              RETURN_VALUE
+
+Disassembly of <code object _nest_class at 0x000002DCD3D58AD0, file "pyclbr.py", line 94>:
+ 94           RESUME                   0
+
+ 96           LOAD_GLOBAL              1 (Class + NULL)
+              LOAD_FAST                0 (ob)
+              LOAD_ATTR                2 (module)
+              LOAD_FAST_LOAD_FAST     20 (class_name, super)
+              LOAD_FAST                0 (ob)
+              LOAD_ATTR                4 (file)
+              LOAD_FAST                2 (lineno)
+
+ 97           LOAD_FAST_LOAD_FAST      3 (ob, end_lineno)
+
+ 96           LOAD_CONST               1 (('parent', 'end_lineno'))
+              CALL_KW                  7
+              RETURN_VALUE
+
+Disassembly of <code object readmodule at 0x000002DCD3CF09D0, file "pyclbr.py", line 100>:
+100           RESUME                   0
+
+106           BUILD_MAP                0
+              STORE_FAST               2 (res)
+
+107           LOAD_GLOBAL              1 (_readmodule + NULL)
+              LOAD_FAST_LOAD_FAST      1 (module, path)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              POP_TOP
+              BUILD_LIST               0
+      L1:     CALL                     2
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L2:     FOR_ITER                32 (to L4)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (key, value)
+
+108           LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                4 (value)
+              LOAD_GLOBAL              6 (Class)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           28 (to L2)
+
+109   L3:     LOAD_FAST_LOAD_FAST     66 (value, res)
+              LOAD_FAST                3 (key)
+              STORE_SUBSCR
+              JUMP_BACKWARD           34 (to L2)
+
+107   L4:     END_FOR
+              POP_TOP
+
+110           LOAD_FAST                2 (res)
+              RETURN_VALUE
+
+Disassembly of <code object readmodule_ex at 0x000002DCD3CE2630, file "pyclbr.py", line 112>:
+112           RESUME                   0
+
+119           LOAD_GLOBAL              1 (_readmodule + NULL)
+              LOAD_FAST_LOAD_FAST      1 (module, path)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              POP_TOP
+              BUILD_LIST               0
+      L1:     CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _readmodule at 0x000002DCD3AD1E10, file "pyclbr.py", line 122>:
+ 122            RESUME                   0
+
+ 131            LOAD_FAST                2 (inpackage)
+                POP_JUMP_IF_NONE        10 (to L1)
+
+ 132            LOAD_FAST                2 (inpackage)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ('.')
+                LOAD_FAST                0 (module)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                BUILD_STRING             3
+                STORE_FAST               3 (fullmodule)
+                JUMP_FORWARD             2 (to L2)
+
+ 134    L1:     LOAD_FAST                0 (module)
+                STORE_FAST               3 (fullmodule)
+
+ 137    L2:     LOAD_FAST                3 (fullmodule)
+                LOAD_GLOBAL              0 (_modules)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        9 (to L3)
+
+ 138            LOAD_GLOBAL              0 (_modules)
+                LOAD_FAST                3 (fullmodule)
+                BINARY_SUBSCR
+                RETURN_VALUE
+
+ 141    L3:     BUILD_MAP                0
+                STORE_FAST               4 (tree)
+
+ 144            LOAD_FAST                0 (module)
+                LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR                4 (builtin_module_names)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       14 (to L4)
+                LOAD_FAST                2 (inpackage)
+                POP_JUMP_IF_NOT_NONE    11 (to L4)
+
+ 145            LOAD_FAST                4 (tree)
+                LOAD_GLOBAL              0 (_modules)
+                LOAD_FAST                0 (module)
+                STORE_SUBSCR
+
+ 146            LOAD_FAST                4 (tree)
+                RETURN_VALUE
+
+ 149    L4:     LOAD_FAST                0 (module)
+                LOAD_ATTR                7 (rfind + NULL|self)
+                LOAD_CONST               2 ('.')
+                CALL                     1
+                STORE_FAST               5 (i)
+
+ 150            LOAD_FAST                5 (i)
+                LOAD_CONST               3 (0)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       83 (to L7)
+
+ 151            LOAD_FAST                0 (module)
+                LOAD_CONST               1 (None)
+                LOAD_FAST                5 (i)
+                BINARY_SLICE
+                STORE_FAST               6 (package)
+
+ 152            LOAD_FAST_LOAD_FAST      5 (module, i)
+                LOAD_CONST               4 (1)
+                BINARY_OP                0 (+)
+                LOAD_CONST               1 (None)
+                BINARY_SLICE
+                STORE_FAST               7 (submodule)
+
+ 153            LOAD_GLOBAL              9 (_readmodule + NULL)
+                LOAD_FAST_LOAD_FAST     97 (package, path)
+                LOAD_FAST                2 (inpackage)
+                CALL                     3
+                STORE_FAST               8 (parent)
+
+ 154            LOAD_FAST                2 (inpackage)
+                POP_JUMP_IF_NONE         9 (to L5)
+
+ 155            LOAD_FAST                2 (inpackage)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ('.')
+                LOAD_FAST                6 (package)
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                BUILD_STRING             3
+                STORE_FAST               6 (package)
+
+ 156    L5:     LOAD_CONST               5 ('__path__')
+                LOAD_FAST                8 (parent)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE       26 (to L6)
+
+ 157            LOAD_GLOBAL             11 (ImportError + NULL)
+                LOAD_CONST               6 ('No package named {}')
+                LOAD_ATTR               13 (format + NULL|self)
+                LOAD_FAST                6 (package)
+                CALL                     1
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 158    L6:     LOAD_GLOBAL              9 (_readmodule + NULL)
+                LOAD_FAST_LOAD_FAST    120 (submodule, parent)
+                LOAD_CONST               5 ('__path__')
+                BINARY_SUBSCR
+                LOAD_FAST                6 (package)
+                CALL                     3
+                RETURN_VALUE
+
+ 161    L7:     LOAD_CONST               1 (None)
+                STORE_FAST               9 (f)
+
+ 162            LOAD_FAST                2 (inpackage)
+                POP_JUMP_IF_NONE         3 (to L8)
+
+ 163            LOAD_FAST                1 (path)
+                STORE_FAST              10 (search_path)
+                JUMP_FORWARD            19 (to L9)
+
+ 165    L8:     LOAD_FAST                1 (path)
+                LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR               14 (path)
+                BINARY_OP                0 (+)
+                STORE_FAST              10 (search_path)
+
+ 166    L9:     LOAD_GLOBAL             16 (importlib)
+                LOAD_ATTR               18 (util)
+                LOAD_ATTR               21 (_find_spec_from_path + NULL|self)
+                LOAD_FAST_LOAD_FAST     58 (fullmodule, search_path)
+                CALL                     2
+                STORE_FAST              11 (spec)
+
+ 167            LOAD_FAST               11 (spec)
+                POP_JUMP_IF_NOT_NONE    14 (to L10)
+
+ 168            LOAD_GLOBAL             23 (ModuleNotFoundError + NULL)
+                LOAD_CONST               7 ('no module named ')
+                LOAD_FAST                3 (fullmodule)
+                CONVERT_VALUE            2 (repr)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                LOAD_FAST                3 (fullmodule)
+                LOAD_CONST               8 (('name',))
+                CALL_KW                  2
+                RAISE_VARARGS            1
+
+ 169   L10:     LOAD_FAST                4 (tree)
+                LOAD_GLOBAL              0 (_modules)
+                LOAD_FAST                3 (fullmodule)
+                STORE_SUBSCR
+
+ 171            LOAD_FAST               11 (spec)
+                LOAD_ATTR               24 (submodule_search_locations)
+                POP_JUMP_IF_NONE        15 (to L11)
+
+ 172            LOAD_FAST               11 (spec)
+                LOAD_ATTR               24 (submodule_search_locations)
+                LOAD_FAST                4 (tree)
+                LOAD_CONST               5 ('__path__')
+                STORE_SUBSCR
+
+ 173   L11:     NOP
+
+ 174   L12:     LOAD_FAST               11 (spec)
+                LOAD_ATTR               26 (loader)
+                LOAD_ATTR               29 (get_source + NULL|self)
+                LOAD_FAST                3 (fullmodule)
+                CALL                     1
+                STORE_FAST              12 (source)
+
+ 179   L13:     LOAD_FAST               12 (source)
+                POP_JUMP_IF_NOT_NONE     2 (to L14)
+
+ 180            LOAD_FAST                4 (tree)
+                RETURN_VALUE
+
+ 179   L14:     NOP
+
+ 182            LOAD_FAST               11 (spec)
+                LOAD_ATTR               26 (loader)
+                LOAD_ATTR               33 (get_filename + NULL|self)
+                LOAD_FAST                3 (fullmodule)
+                CALL                     1
+                STORE_FAST              13 (fname)
+
+ 183            LOAD_GLOBAL             35 (_create_tree + NULL)
+                LOAD_FAST_LOAD_FAST     49 (fullmodule, path)
+                LOAD_FAST_LOAD_FAST    220 (fname, source)
+                LOAD_FAST_LOAD_FAST     66 (tree, inpackage)
+                CALL                     6
+                RETURN_VALUE
+
+  --   L15:     PUSH_EXC_INFO
+
+ 175            LOAD_GLOBAL             30 (AttributeError)
+                LOAD_GLOBAL             10 (ImportError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L17)
+                POP_TOP
+
+ 177            LOAD_FAST                4 (tree)
+                SWAP                     2
+       L16:     POP_EXCEPT
+                RETURN_VALUE
+
+ 175   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L12 to L13 -> L15 [0]
+  L15 to L16 -> L18 [1] lasti
+  L17 to L18 -> L18 [1] lasti
+
+Disassembly of <code object _ModuleBrowser at 0x000002DCD3D58CF0, file "pyclbr.py", line 186>:
+186           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_ModuleBrowser')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (186)
+              STORE_NAME               3 (__firstlineno__)
+
+187           LOAD_CONST               2 (<code object __init__ at 0x000002DCD3D56430, file "pyclbr.py", line 187>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+195           LOAD_CONST               3 (<code object visit_ClassDef at 0x000002DCD3AE5AC0, file "pyclbr.py", line 195>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (visit_ClassDef)
+
+220           LOAD_CONST               4 (False)
+              LOAD_CONST               5 (('is_async',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST               6 (<code object visit_FunctionDef at 0x000002DCD3AE4A30, file "pyclbr.py", line 220>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME               6 (visit_FunctionDef)
+
+230           LOAD_CONST               7 (<code object visit_AsyncFunctionDef at 0x000002DCD3C9CE40, file "pyclbr.py", line 230>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (visit_AsyncFunctionDef)
+
+233           LOAD_CONST               8 (<code object visit_Import at 0x000002DCD3C78FB0, file "pyclbr.py", line 233>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (visit_Import)
+
+248           LOAD_CONST               9 (<code object visit_ImportFrom at 0x000002DCD3AB89A0, file "pyclbr.py", line 248>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (visit_ImportFrom)
+              LOAD_CONST              10 (('file', 'inpackage', 'module', 'path', 'stack', 'tree'))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST            11 (None)
+
+Disassembly of <code object __init__ at 0x000002DCD3D56430, file "pyclbr.py", line 187>:
+187           RESUME                   0
+
+188           LOAD_FAST_LOAD_FAST     32 (path, self)
+              STORE_ATTR               0 (path)
+
+189           LOAD_FAST_LOAD_FAST     64 (tree, self)
+              STORE_ATTR               1 (tree)
+
+190           LOAD_FAST_LOAD_FAST     48 (file, self)
+              STORE_ATTR               2 (file)
+
+191           LOAD_FAST_LOAD_FAST     16 (module, self)
+              STORE_ATTR               3 (module)
+
+192           LOAD_FAST_LOAD_FAST     80 (inpackage, self)
+              STORE_ATTR               4 (inpackage)
+
+193           BUILD_LIST               0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (stack)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object visit_ClassDef at 0x000002DCD3AE5AC0, file "pyclbr.py", line 195>:
+195           RESUME                   0
+
+196           BUILD_LIST               0
+              STORE_FAST               2 (bases)
+
+197           LOAD_FAST                1 (node)
+              LOAD_ATTR                0 (bases)
+              GET_ITER
+      L1:     FOR_ITER               179 (to L5)
+              STORE_FAST               3 (base)
+
+198           LOAD_GLOBAL              2 (ast)
+              LOAD_ATTR                4 (unparse)
+              PUSH_NULL
+              LOAD_FAST                3 (base)
+              CALL                     1
+              STORE_FAST               4 (name)
+
+199           LOAD_FAST_LOAD_FAST     64 (name, self)
+              LOAD_ATTR                6 (tree)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       32 (to L2)
+
+201           LOAD_FAST                2 (bases)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (tree)
+              LOAD_FAST                4 (name)
+              BINARY_SUBSCR
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           72 (to L1)
+
+202   L2:     LOAD_GLOBAL             11 (len + NULL)
+              LOAD_FAST                4 (name)
+              LOAD_ATTR               13 (split + NULL|self)
+              LOAD_CONST               1 ('.')
+              CALL                     1
+              COPY                     1
+              STORE_FAST               5 (names)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       58 (to L4)
+
+205           LOAD_FAST                5 (names)
+              EXTENDED_ARG             2
+              UNPACK_EX              512
+              STORE_FAST_STORE_FAST  103 (_, module)
+              STORE_FAST               8 (class_)
+
+206           LOAD_FAST                7 (module)
+              LOAD_GLOBAL             14 (_modules)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       41 (to L3)
+
+207           LOAD_FAST                2 (bases)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_GLOBAL             14 (_modules)
+              LOAD_FAST                7 (module)
+              BINARY_SUBSCR
+              LOAD_ATTR               17 (get + NULL|self)
+              LOAD_FAST_LOAD_FAST    132 (class_, name)
+              CALL                     2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          160 (to L1)
+
+206   L3:     JUMP_BACKWARD          162 (to L1)
+
+209   L4:     LOAD_FAST                2 (bases)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                4 (name)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          181 (to L1)
+
+197   L5:     END_FOR
+              POP_TOP
+
+211           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (stack)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L6)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (stack)
+              LOAD_CONST               3 (-1)
+              BINARY_SUBSCR
+              JUMP_FORWARD             1 (to L7)
+      L6:     LOAD_CONST               0 (None)
+      L7:     STORE_FAST               9 (parent)
+
+212           LOAD_GLOBAL             21 (Class + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (module)
+              LOAD_FAST                1 (node)
+              LOAD_ATTR               24 (name)
+              LOAD_FAST_LOAD_FAST     32 (bases, self)
+              LOAD_ATTR               26 (file)
+              LOAD_FAST                1 (node)
+              LOAD_ATTR               28 (lineno)
+
+213           LOAD_FAST_LOAD_FAST    145 (parent, node)
+              LOAD_ATTR               30 (end_lineno)
+
+212           LOAD_CONST               4 (('parent', 'end_lineno'))
+              CALL_KW                  7
+              STORE_FAST               8 (class_)
+
+214           LOAD_FAST                9 (parent)
+              POP_JUMP_IF_NOT_NONE    24 (to L8)
+
+215           LOAD_FAST_LOAD_FAST    128 (class_, self)
+              LOAD_ATTR                6 (tree)
+              LOAD_FAST                1 (node)
+              LOAD_ATTR               24 (name)
+              STORE_SUBSCR
+
+216   L8:     LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (stack)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                8 (class_)
+              CALL                     1
+              POP_TOP
+
+217           LOAD_FAST                0 (self)
+              LOAD_ATTR               33 (generic_visit + NULL|self)
+              LOAD_FAST                1 (node)
+              CALL                     1
+              POP_TOP
+
+218           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (stack)
+              LOAD_ATTR               35 (pop + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object visit_FunctionDef at 0x000002DCD3AE4A30, file "pyclbr.py", line 220>:
+220           RESUME                   0
+
+221           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stack)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L1)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stack)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               0 (None)
+      L2:     STORE_FAST               3 (parent)
+
+222           LOAD_GLOBAL              3 (Function + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (module)
+              LOAD_FAST                1 (node)
+              LOAD_ATTR                6 (name)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (file)
+              LOAD_FAST                1 (node)
+              LOAD_ATTR               10 (lineno)
+
+223           LOAD_FAST_LOAD_FAST     50 (parent, is_async)
+              LOAD_FAST                1 (node)
+              LOAD_ATTR               12 (end_lineno)
+
+222           LOAD_CONST               2 (('end_lineno',))
+              CALL_KW                  7
+              STORE_FAST               4 (function)
+
+224           LOAD_FAST                3 (parent)
+              POP_JUMP_IF_NOT_NONE    24 (to L3)
+
+225           LOAD_FAST_LOAD_FAST     64 (function, self)
+              LOAD_ATTR               14 (tree)
+              LOAD_FAST                1 (node)
+              LOAD_ATTR                6 (name)
+              STORE_SUBSCR
+
+226   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stack)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_FAST                4 (function)
+              CALL                     1
+              POP_TOP
+
+227           LOAD_FAST                0 (self)
+              LOAD_ATTR               19 (generic_visit + NULL|self)
+              LOAD_FAST                1 (node)
+              CALL                     1
+              POP_TOP
+
+228           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stack)
+              LOAD_ATTR               21 (pop + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object visit_AsyncFunctionDef at 0x000002DCD3C9CE40, file "pyclbr.py", line 230>:
+230           RESUME                   0
+
+231           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (visit_FunctionDef + NULL|self)
+              LOAD_FAST                1 (node)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('is_async',))
+              CALL_KW                  2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object visit_Import at 0x000002DCD3C78FB0, file "pyclbr.py", line 233>:
+ 233            RESUME                   0
+
+ 234            LOAD_FAST                1 (node)
+                LOAD_ATTR                0 (col_offset)
+                LOAD_CONST               1 (0)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE        1 (to L1)
+
+ 235            RETURN_CONST             0 (None)
+
+ 237    L1:     LOAD_FAST                1 (node)
+                LOAD_ATTR                2 (names)
+                GET_ITER
+        L2:     FOR_ITER                48 (to L5)
+                STORE_FAST               2 (module)
+
+ 238            NOP
+
+ 239            NOP
+
+ 240    L3:     LOAD_GLOBAL              5 (_readmodule + NULL)
+                LOAD_FAST                2 (module)
+                LOAD_ATTR                6 (name)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (path)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (inpackage)
+                CALL                     3
+                POP_TOP
+        L4:     JUMP_BACKWARD           50 (to L2)
+
+ 237    L5:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --    L6:     PUSH_EXC_INFO
+
+ 241            LOAD_GLOBAL             12 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       26 (to L9)
+                POP_TOP
+
+ 242            LOAD_GLOBAL              5 (_readmodule + NULL)
+                LOAD_FAST                2 (module)
+                LOAD_ATTR                6 (name)
+                BUILD_LIST               0
+                CALL                     2
+                POP_TOP
+        L7:     POP_EXCEPT
+        L8:     JUMP_BACKWARD           88 (to L2)
+
+ 241    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L11:     PUSH_EXC_INFO
+
+ 243            LOAD_GLOBAL             12 (ImportError)
+                LOAD_GLOBAL             14 (SyntaxError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L13)
+                POP_TOP
+
+ 246   L12:     POP_EXCEPT
+                JUMP_BACKWARD          111 (to L2)
+
+ 243   L13:     RERAISE                  0
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L6 [1]
+  L6 to L7 -> L10 [2] lasti
+  L7 to L8 -> L11 [1]
+  L9 to L10 -> L10 [2] lasti
+  L10 to L11 -> L11 [1]
+  L11 to L12 -> L14 [2] lasti
+  L13 to L14 -> L14 [2] lasti
+
+Disassembly of <code object visit_ImportFrom at 0x000002DCD3AB89A0, file "pyclbr.py", line 248>:
+ 248            RESUME                   0
+
+ 249            LOAD_FAST                1 (node)
+                LOAD_ATTR                0 (col_offset)
+                LOAD_CONST               1 (0)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE        1 (to L1)
+
+ 250            RETURN_CONST             0 (None)
+
+ 251    L1:     NOP
+
+ 252    L2:     LOAD_CONST               2 ('.')
+                LOAD_FAST                1 (node)
+                LOAD_ATTR                2 (level)
+                BINARY_OP                5 (*)
+                STORE_FAST               2 (module)
+
+ 253            LOAD_FAST                1 (node)
+                LOAD_ATTR                4 (module)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       14 (to L3)
+
+ 254            LOAD_FAST_LOAD_FAST     33 (module, node)
+                LOAD_ATTR                4 (module)
+                BINARY_OP               13 (+=)
+                STORE_FAST               2 (module)
+
+ 255    L3:     LOAD_GLOBAL              7 (_readmodule + NULL)
+                LOAD_FAST_LOAD_FAST     32 (module, self)
+                LOAD_ATTR                8 (path)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (inpackage)
+                CALL                     3
+                STORE_FAST               2 (module)
+
+ 259    L4:     LOAD_FAST                1 (node)
+                LOAD_ATTR               16 (names)
+                GET_ITER
+        L5:     FOR_ITER               158 (to L12)
+                STORE_FAST               3 (name)
+
+ 260            LOAD_FAST                3 (name)
+                LOAD_ATTR               18 (name)
+                LOAD_FAST                2 (module)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       58 (to L7)
+
+ 261            LOAD_FAST_LOAD_FAST     35 (module, name)
+                LOAD_ATTR               18 (name)
+                BINARY_SUBSCR
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               20 (tree)
+                LOAD_FAST                3 (name)
+                LOAD_ATTR               22 (asname)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        12 (to L6)
+                POP_TOP
+                LOAD_FAST                3 (name)
+                LOAD_ATTR               18 (name)
+        L6:     STORE_SUBSCR
+                JUMP_BACKWARD           77 (to L5)
+
+ 262    L7:     LOAD_FAST                3 (name)
+                LOAD_ATTR               18 (name)
+                LOAD_CONST               3 ('*')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         2 (to L8)
+                JUMP_BACKWARD           95 (to L5)
+
+ 263    L8:     LOAD_FAST                2 (module)
+                LOAD_ATTR               25 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+        L9:     FOR_ITER                43 (to L11)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   69 (import_name, import_value)
+
+ 264            LOAD_FAST                4 (import_name)
+                LOAD_ATTR               27 (startswith + NULL|self)
+                LOAD_CONST               4 ('_')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L10)
+
+ 265            JUMP_BACKWARD           29 (to L9)
+
+ 266   L10:     LOAD_FAST_LOAD_FAST     80 (import_value, self)
+                LOAD_ATTR               20 (tree)
+                LOAD_FAST                4 (import_name)
+                STORE_SUBSCR
+                JUMP_BACKWARD           45 (to L9)
+
+ 263   L11:     END_FOR
+                POP_TOP
+                JUMP_BACKWARD          160 (to L5)
+
+ 259   L12:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L13:     PUSH_EXC_INFO
+
+ 256            LOAD_GLOBAL             12 (ImportError)
+                LOAD_GLOBAL             14 (SyntaxError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L15)
+                POP_TOP
+
+ 257   L14:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+
+ 256   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L4 -> L13 [0]
+  L13 to L14 -> L16 [1] lasti
+  L15 to L16 -> L16 [1] lasti
+
+Disassembly of <code object _create_tree at 0x000002DCD3CB7B40, file "pyclbr.py", line 269>:
+269           RESUME                   0
+
+270           LOAD_GLOBAL              1 (_ModuleBrowser + NULL)
+              LOAD_FAST_LOAD_FAST      1 (fullmodule, path)
+              LOAD_FAST_LOAD_FAST     36 (fname, tree)
+              LOAD_FAST                5 (inpackage)
+              CALL                     5
+              STORE_FAST               6 (mbrowser)
+
+271           LOAD_FAST                6 (mbrowser)
+              LOAD_ATTR                3 (visit + NULL|self)
+              LOAD_GLOBAL              4 (ast)
+              LOAD_ATTR                6 (parse)
+              PUSH_NULL
+              LOAD_FAST                3 (source)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+
+272           LOAD_FAST                6 (mbrowser)
+              LOAD_ATTR                8 (tree)
+              RETURN_VALUE
+
+Disassembly of <code object _main at 0x000002DCD3AE6500, file "pyclbr.py", line 275>:
+ 275            RESUME                   0
+
+ 277            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              0 (os)
+                STORE_FAST               0 (os)
+
+ 278            NOP
+
+ 279    L1:     LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR                4 (argv)
+                LOAD_CONST               3 (1)
+                BINARY_SUBSCR
+                STORE_FAST               1 (mod)
+
+ 282    L2:     LOAD_FAST                0 (os)
+                LOAD_ATTR                8 (path)
+                LOAD_ATTR               11 (exists + NULL|self)
+                LOAD_FAST                1 (mod)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       97 (to L4)
+
+ 283            LOAD_FAST                0 (os)
+                LOAD_ATTR                8 (path)
+                LOAD_ATTR               13 (dirname + NULL|self)
+                LOAD_FAST                1 (mod)
+                CALL                     1
+                BUILD_LIST               1
+                STORE_FAST               2 (path)
+
+ 284            LOAD_FAST                0 (os)
+                LOAD_ATTR                8 (path)
+                LOAD_ATTR               15 (basename + NULL|self)
+                LOAD_FAST                1 (mod)
+                CALL                     1
+                STORE_FAST               1 (mod)
+
+ 285            LOAD_FAST                1 (mod)
+                LOAD_ATTR               17 (lower + NULL|self)
+                CALL                     0
+                LOAD_ATTR               19 (endswith + NULL|self)
+                LOAD_CONST               4 ('.py')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L3)
+
+ 286            LOAD_FAST                1 (mod)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               5 (-3)
+                BINARY_SLICE
+                STORE_FAST               1 (mod)
+
+  --    L3:     JUMP_FORWARD             2 (to L5)
+
+ 288    L4:     BUILD_LIST               0
+                STORE_FAST               2 (path)
+
+ 289    L5:     LOAD_GLOBAL             21 (readmodule_ex + NULL)
+                LOAD_FAST_LOAD_FAST     18 (mod, path)
+                CALL                     2
+                STORE_FAST               3 (tree)
+
+ 290            LOAD_CONST               6 (<code object <lambda> at 0x000002DCD3D504E0, file "pyclbr.py", line 290>)
+                MAKE_FUNCTION
+                STORE_FAST               4 (lineno_key)
+
+ 291            LOAD_GLOBAL             23 (sorted + NULL)
+                LOAD_FAST                3 (tree)
+                LOAD_ATTR               25 (values + NULL|self)
+                CALL                     0
+                LOAD_FAST                4 (lineno_key)
+                LOAD_CONST               7 (True)
+                LOAD_CONST               8 (('key', 'reverse'))
+                CALL_KW                  3
+                STORE_FAST               5 (objs)
+
+ 292            LOAD_CONST               9 (2)
+                STORE_FAST               6 (indent_level)
+
+ 293    L6:     LOAD_FAST                5 (objs)
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      352 (to L16)
+
+ 294    L7:     LOAD_FAST                5 (objs)
+                LOAD_ATTR               27 (pop + NULL|self)
+                CALL                     0
+                STORE_FAST               7 (obj)
+
+ 295            LOAD_GLOBAL             29 (isinstance + NULL)
+                LOAD_FAST                7 (obj)
+                LOAD_GLOBAL             30 (list)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L8)
+
+ 297            JUMP_BACKWARD           47 (to L6)
+
+ 298    L8:     LOAD_GLOBAL             33 (hasattr + NULL)
+                LOAD_FAST                7 (obj)
+                LOAD_CONST              10 ('indent')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         7 (to L9)
+
+ 299            LOAD_CONST               1 (0)
+                LOAD_FAST                7 (obj)
+                STORE_ATTR              17 (indent)
+
+ 301    L9:     LOAD_GLOBAL             29 (isinstance + NULL)
+                LOAD_FAST                7 (obj)
+                LOAD_GLOBAL             36 (_Object)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       81 (to L12)
+
+ 302            LOAD_GLOBAL             23 (sorted + NULL)
+                LOAD_FAST                7 (obj)
+                LOAD_ATTR               38 (children)
+                LOAD_ATTR               25 (values + NULL|self)
+                CALL                     0
+
+ 303            LOAD_FAST                4 (lineno_key)
+                LOAD_CONST               7 (True)
+
+ 302            LOAD_CONST               8 (('key', 'reverse'))
+                CALL_KW                  3
+                STORE_FAST               8 (new_objs)
+
+ 304            LOAD_FAST                8 (new_objs)
+                GET_ITER
+       L10:     FOR_ITER                23 (to L11)
+                STORE_FAST               9 (ob)
+
+ 305            LOAD_FAST                7 (obj)
+                LOAD_ATTR               34 (indent)
+                LOAD_FAST                6 (indent_level)
+                BINARY_OP                0 (+)
+                LOAD_FAST                9 (ob)
+                STORE_ATTR              17 (indent)
+                JUMP_BACKWARD           25 (to L10)
+
+ 304   L11:     END_FOR
+                POP_TOP
+
+ 306            LOAD_FAST                5 (objs)
+                LOAD_ATTR               41 (extend + NULL|self)
+                LOAD_FAST                8 (new_objs)
+                CALL                     1
+                POP_TOP
+
+ 307   L12:     LOAD_GLOBAL             29 (isinstance + NULL)
+                LOAD_FAST                7 (obj)
+                LOAD_GLOBAL             42 (Class)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       73 (to L13)
+
+ 308            LOAD_GLOBAL             45 (print + NULL)
+                LOAD_CONST              11 ('{}class {} {} {}')
+
+ 309            LOAD_ATTR               47 (format + NULL|self)
+                LOAD_CONST              12 (' ')
+                LOAD_FAST                7 (obj)
+                LOAD_ATTR               34 (indent)
+                BINARY_OP                5 (*)
+                LOAD_FAST                7 (obj)
+                LOAD_ATTR               48 (name)
+                LOAD_FAST                7 (obj)
+                LOAD_ATTR               50 (super)
+                LOAD_FAST                7 (obj)
+                LOAD_ATTR               52 (lineno)
+                CALL                     4
+
+ 308            CALL                     1
+                POP_TOP
+                JUMP_FORWARD            82 (to L14)
+
+ 310   L13:     LOAD_GLOBAL             29 (isinstance + NULL)
+                LOAD_FAST                7 (obj)
+                LOAD_GLOBAL             54 (Function)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       61 (to L14)
+
+ 311            LOAD_GLOBAL             45 (print + NULL)
+                LOAD_CONST              13 ('{}def {} {}')
+                LOAD_ATTR               47 (format + NULL|self)
+                LOAD_CONST              12 (' ')
+                LOAD_FAST                7 (obj)
+                LOAD_ATTR               34 (indent)
+                BINARY_OP                5 (*)
+                LOAD_FAST                7 (obj)
+                LOAD_ATTR               48 (name)
+                LOAD_FAST                7 (obj)
+                LOAD_ATTR               52 (lineno)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+
+ 293   L14:     LOAD_FAST                5 (objs)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L15)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          351 (to L7)
+       L15:     RETURN_CONST             2 (None)
+       L16:     RETURN_CONST             2 (None)
+
+  --   L17:     PUSH_EXC_INFO
+
+ 280            POP_TOP
+
+ 281            LOAD_GLOBAL              6 (__file__)
+                STORE_FAST               1 (mod)
+       L18:     POP_EXCEPT
+                EXTENDED_ARG             2
+                JUMP_BACKWARD_NO_INTERRUPT 544 (to L2)
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L17 [0]
+  L17 to L18 -> L19 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000002DCD3D504E0, file "pyclbr.py", line 290>:
+290           RESUME                   0
+              LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                0 (a)
+              LOAD_CONST               1 ('lineno')
+              LOAD_CONST               2 (0)
+              CALL                     3
+              RETURN_VALUE

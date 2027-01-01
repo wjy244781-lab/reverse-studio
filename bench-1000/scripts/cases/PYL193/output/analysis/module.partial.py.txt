@@ -1,0 +1,88 @@
+from datetime import timedelta
+import weakref
+from collections import OrderedDict
+from six.moves import _thread
+
+class _TzSingleton(type):
+    
+    def __init__(cls, *args, **kwargs):
+        cls._TzSingleton__instance = None
+        _TzSingleton().__init__(*args, **{ })
+
+    
+    def __call__(cls):
+        if cls._TzSingleton__instance is None:
+            cls._TzSingleton__instance = _TzSingleton().__call__()
+        return cls._TzSingleton__instance
+
+    __static_attributes__ = ()
+    __classcell__ = __class__
+    return __class__
+
+
+class _TzFactory(type):
+    
+    def instance(cls, *args, **kwargs):
+        '''Alternate constructor that returns a fresh instance'''
+        return type.__call__(*(cls, *args), **{ })
+
+
+
+class _TzOffsetFactory(_TzFactory):
+    
+    def __init__(cls, *args, **kwargs):
+        cls._TzOffsetFactory__instances = weakref.WeakValueDictionary()
+        cls._TzOffsetFactory__strong_cache = OrderedDict()
+        cls._TzOffsetFactory__strong_cache_size = 8
+        cls._cache_lock = _thread.allocate_lock()
+
+    
+    def __call__(cls, name, offset):
+        if isinstance(offset, timedelta):
+            key = (name, offset.total_seconds())
+        else:
+            key = (name, offset)
+        instance = cls._TzOffsetFactory__instances.get(key, None)
+        if instance is None:
+            pass
+        instance = cls._TzOffsetFactory__instances.setdefault(key, cls.instance(name, offset))
+        cls._cache_lock
+        cls._TzOffsetFactory__strong_cache[key] = cls._TzOffsetFactory__strong_cache.pop(key, instance)
+        if len(cls._TzOffsetFactory__strong_cache) > cls._TzOffsetFactory__strong_cache_size:
+            pass
+        None(last = False)
+        cls._TzOffsetFactory__strong_cache.popitem(None, None)
+        return instance
+        with None:
+            if not None:
+                pass
+        return instance
+
+
+
+class _TzStrFactory(_TzFactory):
+    
+    def __init__(cls, *args, **kwargs):
+        cls._TzStrFactory__instances = weakref.WeakValueDictionary()
+        cls._TzStrFactory__strong_cache = OrderedDict()
+        cls._TzStrFactory__strong_cache_size = 8
+        cls._TzStrFactory__cache_lock = _thread.allocate_lock()
+
+    
+    def __call__(cls, s, posix_offset = False):
+        key = (s, posix_offset)
+        instance = cls._TzStrFactory__instances.get(key, None)
+        if instance is None:
+            pass
+        instance = cls._TzStrFactory__instances.setdefault(key, cls.instance(s, posix_offset))
+        cls._TzStrFactory__cache_lock
+        cls._TzStrFactory__strong_cache[key] = cls._TzStrFactory__strong_cache.pop(key, instance)
+        if len(cls._TzStrFactory__strong_cache) > cls._TzStrFactory__strong_cache_size:
+            pass
+        None(last = False)
+        cls._TzStrFactory__strong_cache.popitem(None, None)
+        return instance
+        with None:
+            if not None:
+                pass
+        return instance

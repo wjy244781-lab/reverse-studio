@@ -1,0 +1,120 @@
+JS 价格列表最小可用折扣
+const offers=[12.5,19.4,6.1,22.7];const result=Math.min(...offers.filter(x=>x>n));
+%% JS 累计库存与超卖提示
+let qty=8;const result=[n,-4,7,3].map(order=>{qty-=order;return {qty,backorder:qty<0}});
+%% JS 多列稳定排序
+const items=[{v:2,id:4},{v:n,id:3},{v:2,id:2}];const result=items.sort((a,b)=>a.v-b.v||a.id-b.id);
+%% JS 可选链嵌套字段
+const person=n?{account:{balance:n}}:{};const result=person.account?.balance??"unset";
+%% JS 解构与默认参数
+const [head,...tail]=[n,3,8];function render([a,b,c=9]){return a*b+c}const result=render([head,...tail.slice(0,1)]);
+%% JS 区间包含与互斥检查
+const intervals=[[0,5],[2,6],[-8,2]];const result=intervals.map(([lo,hi])=>lo<=n&&n<hi);
+%% JS 平面坐标旋转
+const turn=([x,y])=>[-y,x];const result=Array.from({length:Math.abs(n)+1},(_,i)=>turn([i,n]));
+%% JS 加权移动平均
+const prices=[n,4,1,6,2];const result=prices.slice(2).map((v,i)=>(prices[i]+2*prices[i+1]+3*v)/6);
+%% JS 按季度计算年度桶
+const index=11+n;const result={year:2024+Math.floor(index/12),quarter:Math.floor(index%12/3)+1};
+%% JS BigInt精确金额合计
+const amount=BigInt(n)*9007199254740997n;const result=(amount+11n).toString();
+%% JS 数据视图浮点往返
+const v=new DataView(new ArrayBuffer(8));v.setFloat64(0,n/3,true);const result=[v.getFloat64(0,true),v.getUint8(7)];
+%% JS 带符号整数截断
+const arr=new Int8Array([127+n,-128-n,257*n]);const result=Array.from(arr);
+%% JS 代理对象默认属性
+const store=new Proxy({base:n},{get:(obj,key)=>key in obj?obj[key]:9});const result=store.base+store.extra;
+%% JS 属性描述符只读访问
+const item={base:n};Object.defineProperty(item,"total",{get(){return this.base*6}});const result=[Object.keys(item),item.total];
+%% JS 私有字段余额
+class Account{#amount=10;move(v){this.#amount+=v}get value(){return this.#amount}}const x=new Account();x.move(n);const result=x.value;
+%% JS 继承和父类委托
+class Parent{label(){return "item"}}class Child extends Parent{label(){return super.label()+"-"+n}}const result=new Child().label();
+%% JS 工厂闭包和独立状态
+function make(x){return step=>x+=step}const first=make(n),second=make(-n);const result=[first(1),second(2),first(3)];
+%% JS 记忆化求和开销
+const memo=new Map();function calc(x){if(x<=1)return 1;if(!memo.has(x))memo.set(x,calc(x-1)+calc(x-2));return memo.get(x)}const result=[calc(Math.abs(n)+2),memo.size];
+%% JS 生成器奇数序列
+function* odds(stop){for(let i=1;i<=stop;i+=2)yield i}const result=[...odds(Math.abs(n)+1)];
+%% JS 自定义迭代协议
+const range={*[Symbol.iterator](){yield n;yield n+2;yield -n}};const result=[...range].reverse();
+%% JS 迭代器委派扁平节点
+function* leaves(list){for(const v of list){if(Array.isArray(v))yield* leaves(v);else yield v}}const result=[...leaves([[n],[1,[2,3]],4])];
+%% JS 列表分组映射
+const bins=new Map();for(const v of [0,n,3,-2,n]){const key=Math.sign(v);bins.set(key,(bins.get(key)??0)+1)}const result=Array.from(bins);
+%% JS Unicode码点顺序反转
+const result=Array.from("订单🌱"+n).reverse().join("");
+%% JS 命名捕获解析文件编号
+const m=/^(?<tag>[a-z]+)_(?<id>-?\d+)\.txt$/u.exec("item_"+n+".txt");const result=m?.groups;
+%% JS 多行正则替换编号
+const result="A:11\nB:7\nC:0".replace(/:(\d+)$/gm,(_,s)=>":"+String(Number(s)+n));
+%% JS 字符串搜索重叠匹配
+const data="ab".repeat(2+Math.abs(n));const result=Array.from(data.matchAll(/(?=aba)/g),m=>m.index);
+%% JS 带区域匹配的自然编号
+const cmp=new Intl.Collator("en",{numeric:true});const result=["item10","item2","item"+n].sort(cmp.compare);
+%% JS 字符串近似匹配距离
+function edit(x,y){let row=Array.from({length:y.length+1},(_,i)=>i);for(let i=0;i<x.length;i++){let next=[i+1];for(let j=0;j<y.length;j++){next[j+1]=Math.min(row[j]+(x[i]!==y[j]),row[j+1]+1,next[j]+1)}row=next}return row.at(-1)}const result=edit("id"+n,"id7");
+%% JS 日期跨日序列化
+const d=new Date(Date.UTC(2024,1,28+n,20,30));const result=d.toISOString();
+%% JS 查询参数重复键
+const params=new URLSearchParams();params.append("q","a b");params.append("q",n+"");params.append("tag","茶");const result=[params.toString(),params.getAll("q")];
+%% JS 自定义JSON序列化
+const result=JSON.stringify({a:n,b:2,hidden:7},(k,v)=>k==="hidden"?undefined:typeof v==="number"?v*2:v);
+%% JS 栈式括号检查
+const rule="(".repeat(Math.abs(n))+")".repeat(4);let depth=0;for(const c of rule){depth+=c==="("?1:-1;if(depth<0)break}const result=depth===0;
+%% JS 滑动窗口最长无重复片段
+const seen=new Map();let left=0,best=0;for(const [i,c] of [...("abac"+n+"ca")].entries()){if(seen.has(c))left=Math.max(left,seen.get(c)+1);seen.set(c,i);best=Math.max(best,i-left+1)}const result=best;
+%% JS 有向图深度优先与回边
+const g=[[1,2],[0],[3],[1]];const visited=new Set();function visit(x){if(visited.has(x))return;visited.add(x);for(const next of g[x])visit(next)}visit(Math.abs(n)%4);const result=[...visited];
+%% JS 带权有向图最短距离
+const dist=[0,Infinity,Infinity,Infinity];for(let i=0;i<3;i++){for(const [u,v,c] of [[0,1,2],[0,2,4],[1,2,n],[2,3,1]])dist[v]=Math.min(dist[v],dist[u]+c)}const result=dist;
+%% JS 稀疏数组空槽行为
+const sparse=[];sparse.length=5;sparse[Math.abs(n)%5]=n;const result=[Object.keys(sparse),sparse.map(v=>v*2)];
+%% JS 对象键频次聚合
+const result=Object.entries(["big","small","big",String(n)].reduce((acc,k)=>{acc[k]=(acc[k]||0)+1;return acc},Object.create(null)));
+%% JS 深拷贝隔离
+const from={list:[{v:n}]};const clone=structuredClone(from);clone.list[0].v++;const result=[from,clone];
+%% JS 条件抛错和清理
+const events=[];try{if(n<0)throw new RangeError("low");events.push(n)}catch(err){events.push(err.name)}finally{events.push("closed")}const result=events;
+%% JS 标签循环查找坐标
+let pos=null;outer:for(let x=0;x<5;x++){for(let y=0;y<5;y++){if(x+y===n){pos=[x,y];break outer}}}const result=pos;
+%% JS 默认与短路赋值
+let x=n,y=n,z=n;x||=11;y&&=5;z??=4;const result=[x,y,z];
+%% JS 二维棋盘边界计数
+let count=0;const size=3+Math.abs(n);for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(r===0||r===size-1||c===0||c===size-1)count++;const result=count;
+%% JS 标签模板转义
+function quote(parts,...args){return parts.reduce((out,p,i)=>out+p+(i<args.length?"["+args[i]+"]":""),"")}const result=quote`qty:${n}, price:${n*5}`;
+%% JS 高阶函数组合
+const pipe=(...funcs)=>x=>funcs.reduce((v,f)=>f(v),x);const result=pipe(x=>x+2,Math.abs,x=>x*5)(n);
+%% JS 二进制缓冲区拼接
+const result=Buffer.concat([Buffer.from("ID"),Buffer.from(String(n))]).toString("hex");
+%% TS 可辨识联合类型渲染
+type Op={kind:"value",n:number}|{kind:"empty"};function render(x:Op):string{return x.kind==="value"?String(x.n):"-"}const result=render(n?{kind:"value",n}:{kind:"empty"});
+%% TS 泛型数组分块
+function chunk<T>(values:T[],size:number):T[][]{const out:T[][]=[];for(let i=0;i<values.length;i+=size)out.push(values.slice(i,i+size));return out}const result=chunk([1,2,n,4,5],Math.abs(n)%3+1);
+%% TS 结构化接口实现
+interface Point{x:number;y:number}const dot=(a:Point,b:Point):number=>a.x*b.x+a.y*b.y;const result=dot({x:n,y:4},{x:3,y:-1});
+%% TS 只读元组推断
+const bounds=[-2,6] as const;function clamp(x:number,[a,b]:readonly [number,number]){return Math.min(b,Math.max(a,x))}const result=clamp(n,bounds);
+%% TS 映射类型与可选配置
+type Settings={width:number;height:number};const defaults:Settings={width:3,height:4};const update:Partial<Settings>={width:n};const result={...defaults,...update};
+%% TS 自定义类型守卫
+function isNumber(x:unknown):x is number{return typeof x==="number"}const data:unknown[]=[1,n,"3",false];const result=data.filter(isNumber).reduce((x,y)=>x+y);
+%% TS 泛型键值选择
+function pick<T,K extends keyof T>(obj:T,key:K):T[K]{return obj[key]}const result=pick({id:n,name:"A"},n>0?"name":"id");
+%% TS 交叉类型标签
+type Item={name:string}&{count:number};const item:Item={name:"tape",count:n};const result=Object.values(item);
+%% TS 可选回调
+function apply(x:number,cb?:(x:number)=>number):number{return cb?.(x)??x}const result=apply(n,n<0?Math.abs:undefined);
+%% TS 多签名函数重载
+function twice(x:string):string;function twice(x:number):number;function twice(x:string|number){return typeof x==="number"?2*x:x+x}const result=[twice(n),twice("ok")];
+%% TS 递归树类型与空子节点
+type Branch={v:number,left?:Branch,right?:Branch};function total(b?:Branch):number{return b?b.v+total(b.left)+total(b.right):0}const result=total({v:n,left:{v:5}});
+%% TS 空值归并与严格检查
+const fields:Record<string,number|null>={low:-1,normal:n,none:null};const result=Object.entries(fields).map(([k,v])=>[k,v??8]);
+%% TS 模板字面量类型
+type EventName=`order-${number}`;const event:EventName=`order-${n}`;const result=event.toUpperCase();
+%% TS 类型断言与窄化
+const input:unknown=JSON.parse(JSON.stringify({count:n}));const result=typeof input==="object"&&input&&"count" in input?(input.count as number)+9:0;
+%% TS 可变元组与函数柯里化
+const bind=<T extends unknown[],R>(fn:(a:number,...xs:T)=>R,a:number)=>(...xs:T)=>fn(a,...xs);const result=bind((x:number,y:number,z:string)=>z+String(x*y),n)(6,"count:");

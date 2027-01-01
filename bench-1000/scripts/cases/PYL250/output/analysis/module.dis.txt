@@ -1,0 +1,1553 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('Callable',))
+              IMPORT_NAME              0 (collections.abc)
+              IMPORT_FROM              1 (Callable)
+              STORE_NAME               1 (Callable)
+              POP_TOP
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('Dict',))
+              IMPORT_NAME              2 (sympy.core.containers)
+              IMPORT_FROM              3 (Dict)
+              STORE_NAME               3 (Dict)
+              POP_TOP
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('sympy_deprecation_warning',))
+              IMPORT_NAME              4 (sympy.utilities.exceptions)
+              IMPORT_FROM              5 (sympy_deprecation_warning)
+              STORE_NAME               5 (sympy_deprecation_warning)
+              POP_TOP
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               4 (('is_sequence',))
+              IMPORT_NAME              6 (sympy.utilities.iterables)
+              IMPORT_FROM              7 (is_sequence)
+              STORE_NAME               7 (is_sequence)
+              POP_TOP
+
+  6           LOAD_CONST               0 (0)
+              LOAD_CONST               5 (('as_int',))
+              IMPORT_NAME              8 (sympy.utilities.misc)
+              IMPORT_FROM              9 (as_int)
+              STORE_NAME               9 (as_int)
+              POP_TOP
+
+  8           LOAD_CONST               6 (1)
+              LOAD_CONST               7 (('MatrixBase',))
+              IMPORT_NAME             10 (matrixbase)
+              IMPORT_FROM             11 (MatrixBase)
+              STORE_NAME              11 (MatrixBase)
+              POP_TOP
+
+  9           LOAD_CONST               6 (1)
+              LOAD_CONST               8 (('MutableRepMatrix', 'RepMatrix'))
+              IMPORT_NAME             12 (repmatrix)
+              IMPORT_FROM             13 (MutableRepMatrix)
+              STORE_NAME              13 (MutableRepMatrix)
+              IMPORT_FROM             14 (RepMatrix)
+              STORE_NAME              14 (RepMatrix)
+              POP_TOP
+
+ 11           LOAD_CONST               6 (1)
+              LOAD_CONST               9 (('_iszero',))
+              IMPORT_NAME             15 (utilities)
+              IMPORT_FROM             16 (_iszero)
+              STORE_NAME              16 (_iszero)
+              POP_TOP
+
+ 13           LOAD_CONST               6 (1)
+              LOAD_CONST              10 (('_liupc', '_row_structure_symbolic_cholesky', '_cholesky_sparse', '_LDLdecomposition_sparse'))
+              IMPORT_NAME             17 (decompositions)
+              IMPORT_FROM             18 (_liupc)
+              STORE_NAME              18 (_liupc)
+              IMPORT_FROM             19 (_row_structure_symbolic_cholesky)
+              STORE_NAME              19 (_row_structure_symbolic_cholesky)
+              IMPORT_FROM             20 (_cholesky_sparse)
+              STORE_NAME              20 (_cholesky_sparse)
+              IMPORT_FROM             21 (_LDLdecomposition_sparse)
+              STORE_NAME              21 (_LDLdecomposition_sparse)
+              POP_TOP
+
+ 17           LOAD_CONST               6 (1)
+              LOAD_CONST              11 (('_lower_triangular_solve_sparse', '_upper_triangular_solve_sparse'))
+              IMPORT_NAME             22 (solvers)
+              IMPORT_FROM             23 (_lower_triangular_solve_sparse)
+              STORE_NAME              23 (_lower_triangular_solve_sparse)
+              IMPORT_FROM             24 (_upper_triangular_solve_sparse)
+              STORE_NAME              24 (_upper_triangular_solve_sparse)
+              POP_TOP
+
+ 21           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              12 (<code object SparseRepMatrix at 0x000002B7D73192A0, file "sympy/matrices/sparse.py", line 21>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 ('SparseRepMatrix')
+              LOAD_NAME               14 (RepMatrix)
+              CALL                     3
+              STORE_NAME              25 (SparseRepMatrix)
+
+462           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              14 (<code object MutableSparseMatrix at 0x000002B7D75708A0, file "sympy/matrices/sparse.py", line 462>)
+              MAKE_FUNCTION
+              LOAD_CONST              15 ('MutableSparseMatrix')
+              LOAD_NAME               25 (SparseRepMatrix)
+              LOAD_NAME               13 (MutableRepMatrix)
+              CALL                     4
+              STORE_NAME              26 (MutableSparseMatrix)
+
+473           LOAD_NAME               26 (MutableSparseMatrix)
+              STORE_NAME              27 (SparseMatrix)
+              RETURN_CONST            16 (None)
+
+Disassembly of <code object SparseRepMatrix at 0x000002B7D73192A0, file "sympy/matrices/sparse.py", line 21>:
+  --           MAKE_CELL                0 (__class__)
+
+  21           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('SparseRepMatrix')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (21)
+               STORE_NAME               3 (__firstlineno__)
+
+  22           LOAD_CONST               2 ('\nA sparse matrix (a matrix with a large number of zero elements).\n\nExamples\n========\n\n>>> from sympy import SparseMatrix, ones\n>>> SparseMatrix(2, 2, range(4))\nMatrix([\n[0, 1],\n[2, 3]])\n>>> SparseMatrix(2, 2, {(1, 1): 2})\nMatrix([\n[0, 0],\n[0, 2]])\n\nA SparseMatrix can be instantiated from a ragged list of lists:\n\n>>> SparseMatrix([[1, 2, 3], [1, 2], [1]])\nMatrix([\n[1, 2, 3],\n[1, 2, 0],\n[1, 0, 0]])\n\nFor safety, one may include the expected size and then an error\nwill be raised if the indices of any element are out of range or\n(for a flat list) if the total number of elements does not match\nthe expected shape:\n\n>>> SparseMatrix(2, 2, [1, 2])\nTraceback (most recent call last):\n...\nValueError: List length (2) != rows*columns (4)\n\nHere, an error is not raised because the list is not flat and no\nelement is out of range:\n\n>>> SparseMatrix(2, 2, [[1, 2]])\nMatrix([\n[1, 2],\n[0, 0]])\n\nBut adding another element to the first (and only) row will cause\nan error to be raised:\n\n>>> SparseMatrix(2, 2, [[1, 2, 3]])\nTraceback (most recent call last):\n...\nValueError: The location (0, 2) is out of designated range: (1, 1)\n\nTo autosize the matrix, pass None for rows:\n\n>>> SparseMatrix(None, [[1, 2, 3]])\nMatrix([[1, 2, 3]])\n>>> SparseMatrix(None, {(1, 1): 1, (3, 3): 3})\nMatrix([\n[0, 0, 0, 0],\n[0, 1, 0, 0],\n[0, 0, 0, 0],\n[0, 0, 0, 3]])\n\nValues that are themselves a Matrix are automatically expanded:\n\n>>> SparseMatrix(4, 4, {(1, 1): ones(2)})\nMatrix([\n[0, 0, 0, 0],\n[0, 1, 1, 0],\n[0, 1, 1, 0],\n[0, 0, 0, 0]])\n\nA ValueError is raised if the expanding matrix tries to overwrite\na different element already present:\n\n>>> SparseMatrix(3, 3, {(0, 0): ones(2), (1, 1): 2})\nTraceback (most recent call last):\n...\nValueError: collision at (1, 1)\n\nSee Also\n========\nDenseMatrix\nMutableSparseMatrix\nImmutableSparseMatrix\n')
+               STORE_NAME               4 (__doc__)
+
+ 107           LOAD_NAME                5 (classmethod)
+
+ 108           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object _handle_creation_inputs at 0x000002B7D735A820, file "sympy/matrices/sparse.py", line 107>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 107           CALL                     0
+
+ 108           STORE_NAME               6 (_handle_creation_inputs)
+
+ 236           LOAD_NAME                7 (property)
+
+ 237           LOAD_CONST               4 (<code object _smat at 0x000002B7D7502C30, file "sympy/matrices/sparse.py", line 236>)
+               MAKE_FUNCTION
+
+ 236           CALL                     0
+
+ 237           STORE_NAME               8 (_smat)
+
+ 250           LOAD_CONST               5 (<code object _eval_inverse at 0x000002B7D75109D0, file "sympy/matrices/sparse.py", line 250>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (_eval_inverse)
+
+ 255           LOAD_CONST               6 (<code object applyfunc at 0x000002B7D74A8CE0, file "sympy/matrices/sparse.py", line 255>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (applyfunc)
+
+ 287           LOAD_CONST               7 (<code object as_immutable at 0x000002B7D75705D0, file "sympy/matrices/sparse.py", line 287>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (as_immutable)
+
+ 292           LOAD_CONST               8 (<code object as_mutable at 0x000002B7D7482790, file "sympy/matrices/sparse.py", line 292>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (as_mutable)
+
+ 309           LOAD_CONST               9 (<code object col_list at 0x000002B7D754C8D0, file "sympy/matrices/sparse.py", line 309>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (col_list)
+
+ 331           LOAD_CONST              10 (<code object nnz at 0x000002B7D7503230, file "sympy/matrices/sparse.py", line 331>)
+               MAKE_FUNCTION
+               STORE_NAME              14 (nnz)
+
+ 335           LOAD_CONST              11 (<code object row_list at 0x000002B7D754CA40, file "sympy/matrices/sparse.py", line 335>)
+               MAKE_FUNCTION
+               STORE_NAME              15 (row_list)
+
+ 358           LOAD_CONST              12 (<code object scalar_multiply at 0x000002B7D752E170, file "sympy/matrices/sparse.py", line 358>)
+               MAKE_FUNCTION
+               STORE_NAME              16 (scalar_multiply)
+
+ 362           LOAD_CONST              24 (('LDL',))
+               LOAD_CONST              13 (<code object solve_least_squares at 0x000002B7D74C07A0, file "sympy/matrices/sparse.py", line 362>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              17 (solve_least_squares)
+
+ 419           LOAD_CONST              24 (('LDL',))
+               LOAD_CONST              14 (<code object solve at 0x000002B7D74A0E30, file "sympy/matrices/sparse.py", line 419>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              18 (solve)
+
+ 433           LOAD_NAME                7 (property)
+               PUSH_NULL
+               LOAD_NAME               15 (row_list)
+               LOAD_CONST              15 (None)
+               LOAD_CONST              15 (None)
+               LOAD_CONST              16 ('Alternate faster representation')
+               CALL                     4
+               STORE_NAME              19 (RL)
+
+ 434           LOAD_NAME                7 (property)
+               PUSH_NULL
+               LOAD_NAME               13 (col_list)
+               LOAD_CONST              15 (None)
+               LOAD_CONST              15 (None)
+               LOAD_CONST              16 ('Alternate faster representation')
+               CALL                     4
+               STORE_NAME              20 (CL)
+
+ 436           LOAD_CONST              17 (<code object liupc at 0x000002B7D752E090, file "sympy/matrices/sparse.py", line 436>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (liupc)
+
+ 439           LOAD_CONST              18 (<code object row_structure_symbolic_cholesky at 0x000002B7D752DC30, file "sympy/matrices/sparse.py", line 439>)
+               MAKE_FUNCTION
+               STORE_NAME              22 (row_structure_symbolic_cholesky)
+
+ 442           LOAD_CONST              25 ((True,))
+               LOAD_CONST              19 (<code object cholesky at 0x000002B7D752EE90, file "sympy/matrices/sparse.py", line 442>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              23 (cholesky)
+
+ 445           LOAD_CONST              25 ((True,))
+               LOAD_CONST              20 (<code object LDLdecomposition at 0x000002B7D752ECD0, file "sympy/matrices/sparse.py", line 445>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              24 (LDLdecomposition)
+
+ 448           LOAD_CONST              21 (<code object lower_triangular_solve at 0x000002B7D752E950, file "sympy/matrices/sparse.py", line 448>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (lower_triangular_solve)
+
+ 451           LOAD_CONST              22 (<code object upper_triangular_solve at 0x000002B7D752EDB0, file "sympy/matrices/sparse.py", line 451>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (upper_triangular_solve)
+
+ 454           LOAD_NAME               27 (_liupc)
+               LOAD_ATTR                8 (__doc__)
+               LOAD_NAME               21 (liupc)
+               STORE_ATTR               4 (__doc__)
+
+ 455           LOAD_NAME               28 (_row_structure_symbolic_cholesky)
+               LOAD_ATTR                8 (__doc__)
+               LOAD_NAME               22 (row_structure_symbolic_cholesky)
+               STORE_ATTR               4 (__doc__)
+
+ 456           LOAD_NAME               29 (_cholesky_sparse)
+               LOAD_ATTR                8 (__doc__)
+               LOAD_NAME               23 (cholesky)
+               STORE_ATTR               4 (__doc__)
+
+ 457           LOAD_NAME               30 (_LDLdecomposition_sparse)
+               LOAD_ATTR                8 (__doc__)
+               LOAD_NAME               24 (LDLdecomposition)
+               STORE_ATTR               4 (__doc__)
+
+ 458           LOAD_NAME               25 (lower_triangular_solve)
+               LOAD_ATTR                8 (__doc__)
+               LOAD_NAME               25 (lower_triangular_solve)
+               STORE_ATTR               4 (__doc__)
+
+ 459           LOAD_NAME               26 (upper_triangular_solve)
+               LOAD_ATTR                8 (__doc__)
+               LOAD_NAME               26 (upper_triangular_solve)
+               STORE_ATTR               4 (__doc__)
+               LOAD_CONST              23 (())
+               STORE_NAME              31 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              32 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object _handle_creation_inputs at 0x000002B7D735A820, file "sympy/matrices/sparse.py", line 107>:
+  --            COPY_FREE_VARS           1
+                MAKE_CELL               22 (smat)
+
+ 107            RESUME                   0
+
+ 109            LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST                1 (args)
+                CALL                     1
+                LOAD_CONST               1 (1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       77 (to L1)
+                LOAD_GLOBAL              3 (isinstance + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                LOAD_GLOBAL              4 (MatrixBase)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       53 (to L1)
+
+ 110            LOAD_FAST                1 (args)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                LOAD_ATTR                6 (rows)
+                STORE_FAST               3 (rows)
+
+ 111            LOAD_FAST                1 (args)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                LOAD_ATTR                8 (cols)
+                STORE_FAST               4 (cols)
+
+ 112            LOAD_FAST                1 (args)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                LOAD_ATTR               11 (todok + NULL|self)
+                CALL                     0
+                STORE_DEREF             22 (smat)
+
+ 113            LOAD_FAST_LOAD_FAST     52 (rows, cols)
+                LOAD_DEREF              22 (smat)
+                BUILD_TUPLE              3
+                RETURN_VALUE
+
+ 115    L1:     BUILD_MAP                0
+                STORE_DEREF             22 (smat)
+
+ 117            LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST                1 (args)
+                CALL                     1
+                LOAD_CONST               3 (2)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       14 (to L2)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                POP_JUMP_IF_NOT_NONE     8 (to L2)
+
+ 118            LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               1 (1)
+                BINARY_SUBSCR
+                BUILD_LIST               3
+                STORE_FAST               1 (args)
+
+ 120    L2:     LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST                1 (args)
+                CALL                     1
+                LOAD_CONST               4 (3)
+                COMPARE_OP              88 (bool(==))
+                EXTENDED_ARG             3
+                POP_JUMP_IF_FALSE      943 (to L51)
+
+ 121            LOAD_FAST                1 (args)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               3 (2)
+                BINARY_SLICE
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (r, c)
+
+ 122            LOAD_FAST_LOAD_FAST     86 (r, c)
+                SWAP                     2
+                COPY                     2
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        3 (to L3)
+                POP_JUMP_IF_NOT_NONE     7 (to L5)
+                JUMP_FORWARD             2 (to L4)
+        L3:     POP_TOP
+                JUMP_FORWARD             4 (to L5)
+
+ 123    L4:     LOAD_CONST               0 (None)
+                COPY                     1
+                STORE_FAST_STORE_FAST   52 (rows, cols)
+                JUMP_FORWARD            45 (to L7)
+
+ 124    L5:     LOAD_CONST               0 (None)
+                LOAD_FAST_LOAD_FAST     86 (r, c)
+                BUILD_TUPLE              2
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       11 (to L6)
+
+ 125            LOAD_GLOBAL             13 (ValueError + NULL)
+
+ 126            LOAD_CONST               5 ('Pass rows=None and no cols for autosizing.')
+
+ 125            CALL                     1
+                RAISE_VARARGS            1
+
+ 128    L6:     LOAD_GLOBAL             15 (as_int + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                CALL                     1
+                LOAD_GLOBAL             15 (as_int + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               1 (1)
+                BINARY_SUBSCR
+                CALL                     1
+                STORE_FAST_STORE_FAST   67 (cols, rows)
+
+ 130    L7:     LOAD_GLOBAL              3 (isinstance + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               3 (2)
+                BINARY_SUBSCR
+                LOAD_GLOBAL             16 (Callable)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE      188 (to L22)
+
+ 131            LOAD_FAST                1 (args)
+                LOAD_CONST               3 (2)
+                BINARY_SUBSCR
+                STORE_FAST               7 (op)
+
+ 133            LOAD_CONST               0 (None)
+                LOAD_FAST_LOAD_FAST     52 (rows, cols)
+                BUILD_TUPLE              2
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       26 (to L8)
+
+ 134            LOAD_GLOBAL             13 (ValueError + NULL)
+
+ 135            LOAD_CONST               6 ('{} and {} must be integers for this specification.')
+
+ 136            LOAD_ATTR               19 (format + NULL|self)
+                LOAD_FAST_LOAD_FAST     52 (rows, cols)
+                CALL                     2
+
+ 134            CALL                     1
+                RAISE_VARARGS            1
+
+ 138    L8:     LOAD_GLOBAL             21 (range + NULL)
+                LOAD_FAST                3 (rows)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      8 (i)
+                SWAP                     2
+        L9:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L10:     FOR_ITER                19 (to L11)
+                STORE_FAST_LOAD_FAST   128 (i, cls)
+                LOAD_ATTR               23 (_sympify + NULL|self)
+                LOAD_FAST                8 (i)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           21 (to L10)
+       L11:     END_FOR
+                POP_TOP
+       L12:     STORE_FAST               9 (row_indices)
+                STORE_FAST               8 (i)
+
+ 139            LOAD_GLOBAL             21 (range + NULL)
+                LOAD_FAST                4 (cols)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     10 (j)
+                SWAP                     2
+       L13:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L14:     FOR_ITER                19 (to L15)
+                STORE_FAST_LOAD_FAST   160 (j, cls)
+                LOAD_ATTR               23 (_sympify + NULL|self)
+                LOAD_FAST               10 (j)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           21 (to L14)
+       L15:     END_FOR
+                POP_TOP
+       L16:     STORE_FAST              11 (col_indices)
+                STORE_FAST              10 (j)
+
+ 141            LOAD_FAST                9 (row_indices)
+                GET_ITER
+       L17:     FOR_ITER                58 (to L21)
+                STORE_FAST               8 (i)
+
+ 142            LOAD_FAST               11 (col_indices)
+                GET_ITER
+       L18:     FOR_ITER                49 (to L20)
+                STORE_FAST              10 (j)
+
+ 143            LOAD_FAST                0 (cls)
+                LOAD_ATTR               23 (_sympify + NULL|self)
+                LOAD_FAST                7 (op)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    138 (i, j)
+                CALL                     2
+                CALL                     1
+                STORE_FAST              12 (value)
+
+ 144            LOAD_FAST_LOAD_FAST    192 (value, cls)
+                LOAD_ATTR               24 (zero)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_TRUE         2 (to L19)
+                JUMP_BACKWARD           43 (to L18)
+
+ 145   L19:     LOAD_FAST               12 (value)
+                LOAD_DEREF              22 (smat)
+                LOAD_FAST_LOAD_FAST    138 (i, j)
+                BUILD_TUPLE              2
+                STORE_SUBSCR
+                JUMP_BACKWARD           51 (to L18)
+
+ 142   L20:     END_FOR
+                POP_TOP
+                JUMP_BACKWARD           60 (to L17)
+
+ 141   L21:     END_FOR
+                POP_TOP
+
+ 147            LOAD_FAST_LOAD_FAST     52 (rows, cols)
+                LOAD_DEREF              22 (smat)
+                BUILD_TUPLE              3
+                RETURN_VALUE
+
+ 149   L22:     LOAD_GLOBAL              3 (isinstance + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               3 (2)
+                BINARY_SUBSCR
+                LOAD_GLOBAL             26 (dict)
+                LOAD_GLOBAL             28 (Dict)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE      239 (to L31)
+
+ 150            LOAD_FAST               22 (smat)
+                BUILD_TUPLE              1
+                LOAD_CONST               7 (<code object update at 0x000002B7D74D74B0, file "sympy/matrices/sparse.py", line 150>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST              13 (update)
+
+ 161            LOAD_FAST                1 (args)
+                LOAD_CONST               3 (2)
+                BINARY_SUBSCR
+                LOAD_ATTR               31 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+       L23:     FOR_ITER               209 (to L30)
+                UNPACK_SEQUENCE          2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (r, c)
+                STORE_FAST              14 (v)
+
+ 162            LOAD_GLOBAL              3 (isinstance + NULL)
+                LOAD_FAST               14 (v)
+                LOAD_GLOBAL              4 (MatrixBase)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       58 (to L26)
+
+ 163            LOAD_FAST               14 (v)
+                LOAD_ATTR               11 (todok + NULL|self)
+                CALL                     0
+                LOAD_ATTR               31 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+       L24:     FOR_ITER                22 (to L25)
+                UNPACK_SEQUENCE          2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  138 (i, j)
+                STORE_FAST              15 (vv)
+
+ 164            LOAD_FAST               13 (update)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     88 (r, i)
+                BINARY_OP                0 (+)
+                LOAD_FAST_LOAD_FAST    106 (c, j)
+                BINARY_OP                0 (+)
+                LOAD_FAST               15 (vv)
+                CALL                     3
+                POP_TOP
+                JUMP_BACKWARD           24 (to L24)
+
+ 163   L25:     END_FOR
+                POP_TOP
+                JUMP_BACKWARD           87 (to L23)
+
+ 165   L26:     LOAD_GLOBAL              3 (isinstance + NULL)
+                LOAD_FAST               14 (v)
+                LOAD_GLOBAL             32 (list)
+                LOAD_GLOBAL             34 (tuple)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       54 (to L29)
+
+ 166            LOAD_FAST                0 (cls)
+                LOAD_ATTR               36 (_handle_creation_inputs)
+                PUSH_NULL
+                LOAD_FAST               14 (v)
+                BUILD_TUPLE              1
+                BUILD_MAP                0
+                LOAD_FAST                2 (kwargs)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX         1
+                UNPACK_SEQUENCE          3
+                POP_TOP
+                STORE_FAST              16 (_)
+                STORE_DEREF             22 (smat)
+
+ 167            LOAD_DEREF              22 (smat)
+                GET_ITER
+       L27:     FOR_ITER                23 (to L28)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  138 (i, j)
+
+ 168            LOAD_FAST               13 (update)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     88 (r, i)
+                BINARY_OP                0 (+)
+                LOAD_FAST_LOAD_FAST    106 (c, j)
+                BINARY_OP                0 (+)
+                LOAD_DEREF              22 (smat)
+                LOAD_FAST_LOAD_FAST    138 (i, j)
+                BUILD_TUPLE              2
+                BINARY_SUBSCR
+                CALL                     3
+                POP_TOP
+                JUMP_BACKWARD           25 (to L27)
+
+ 167   L28:     END_FOR
+                POP_TOP
+                JUMP_BACKWARD          168 (to L23)
+
+ 170   L29:     LOAD_FAST                0 (cls)
+                LOAD_ATTR               23 (_sympify + NULL|self)
+                LOAD_FAST               14 (v)
+                CALL                     1
+                STORE_FAST              14 (v)
+
+ 171            LOAD_FAST               13 (update)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     86 (r, c)
+                LOAD_FAST                0 (cls)
+                LOAD_ATTR               23 (_sympify + NULL|self)
+                LOAD_FAST               14 (v)
+                CALL                     1
+                CALL                     3
+                POP_TOP
+                JUMP_BACKWARD          211 (to L23)
+
+ 161   L30:     END_FOR
+                POP_TOP
+                JUMP_FORWARD           223 (to L39)
+
+ 173   L31:     LOAD_GLOBAL             39 (is_sequence + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               3 (2)
+                BINARY_SUBSCR
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE      204 (to L39)
+
+ 174            LOAD_GLOBAL             41 (any + NULL)
+                LOAD_CONST               8 (<code object <genexpr> at 0x000002B7D7502630, file "sympy/matrices/sparse.py", line 174>)
+                MAKE_FUNCTION
+                LOAD_FAST                1 (args)
+                LOAD_CONST               3 (2)
+                BINARY_SUBSCR
+                GET_ITER
+                CALL                     0
+                CALL                     1
+                TO_BOOL
+                UNARY_NOT
+                STORE_FAST              17 (flat)
+
+ 175            LOAD_FAST               17 (flat)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        27 (to L32)
+
+ 177            LOAD_FAST                0 (cls)
+                LOAD_ATTR               36 (_handle_creation_inputs)
+                PUSH_NULL
+                LOAD_FAST                1 (args)
+                LOAD_CONST               3 (2)
+                BINARY_SUBSCR
+                BUILD_TUPLE              1
+                BUILD_MAP                0
+                LOAD_FAST                2 (kwargs)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX         1
+
+ 176            UNPACK_SEQUENCE          3
+                POP_TOP
+                STORE_FAST              16 (_)
+                STORE_DEREF             22 (smat)
+                JUMP_FORWARD           144 (to L39)
+
+ 179   L32:     LOAD_FAST                1 (args)
+                LOAD_CONST               3 (2)
+                BINARY_SUBSCR
+                STORE_FAST              18 (flat_list)
+
+ 180            LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST               18 (flat_list)
+                CALL                     1
+                LOAD_FAST_LOAD_FAST     52 (rows, cols)
+                BINARY_OP                5 (*)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       36 (to L33)
+
+ 181            LOAD_GLOBAL             13 (ValueError + NULL)
+
+ 182            LOAD_CONST               9 ('The length of the flat list ({}) does not match the specified size ({} * {}).')
+
+ 184            LOAD_ATTR               19 (format + NULL|self)
+                LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST               18 (flat_list)
+                CALL                     1
+                LOAD_FAST_LOAD_FAST     52 (rows, cols)
+                CALL                     3
+
+ 181            CALL                     1
+                RAISE_VARARGS            1
+
+ 187   L33:     LOAD_GLOBAL             21 (range + NULL)
+                LOAD_FAST                3 (rows)
+                CALL                     1
+                GET_ITER
+       L34:     FOR_ITER                71 (to L38)
+                STORE_FAST               8 (i)
+
+ 188            LOAD_GLOBAL             21 (range + NULL)
+                LOAD_FAST                4 (cols)
+                CALL                     1
+                GET_ITER
+       L35:     FOR_ITER                53 (to L37)
+                STORE_FAST              10 (j)
+
+ 189            LOAD_FAST               18 (flat_list)
+                LOAD_FAST_LOAD_FAST    132 (i, cols)
+                BINARY_OP                5 (*)
+                LOAD_FAST               10 (j)
+                BINARY_OP                0 (+)
+                BINARY_SUBSCR
+                STORE_FAST              12 (value)
+
+ 190            LOAD_FAST                0 (cls)
+                LOAD_ATTR               23 (_sympify + NULL|self)
+                LOAD_FAST               12 (value)
+                CALL                     1
+                STORE_FAST              12 (value)
+
+ 191            LOAD_FAST_LOAD_FAST    192 (value, cls)
+                LOAD_ATTR               24 (zero)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_TRUE         2 (to L36)
+                JUMP_BACKWARD           47 (to L35)
+
+ 192   L36:     LOAD_FAST               12 (value)
+                LOAD_DEREF              22 (smat)
+                LOAD_FAST_LOAD_FAST    138 (i, j)
+                BUILD_TUPLE              2
+                STORE_SUBSCR
+                JUMP_BACKWARD           55 (to L35)
+
+ 188   L37:     END_FOR
+                POP_TOP
+                JUMP_BACKWARD           73 (to L34)
+
+ 187   L38:     END_FOR
+                POP_TOP
+
+ 194   L39:     LOAD_FAST                3 (rows)
+                POP_JUMP_IF_NOT_NONE    77 (to L44)
+
+ 195            LOAD_DEREF              22 (smat)
+                LOAD_ATTR               43 (keys + NULL|self)
+                CALL                     0
+                STORE_FAST              19 (keys)
+
+ 196            LOAD_FAST               19 (keys)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       21 (to L40)
+                LOAD_GLOBAL             45 (max + NULL)
+                LOAD_CONST              10 (<code object <genexpr> at 0x000002B7D7502730, file "sympy/matrices/sparse.py", line 196>)
+                MAKE_FUNCTION
+                LOAD_FAST               19 (keys)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+                LOAD_CONST               1 (1)
+                BINARY_OP                0 (+)
+                JUMP_FORWARD             1 (to L41)
+       L40:     LOAD_CONST               2 (0)
+       L41:     STORE_FAST               3 (rows)
+
+ 197            LOAD_FAST               19 (keys)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       21 (to L42)
+                LOAD_GLOBAL             45 (max + NULL)
+                LOAD_CONST              11 (<code object <genexpr> at 0x000002B7D7502830, file "sympy/matrices/sparse.py", line 197>)
+                MAKE_FUNCTION
+                LOAD_FAST               19 (keys)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+                LOAD_CONST               1 (1)
+                BINARY_OP                0 (+)
+                JUMP_FORWARD             1 (to L43)
+       L42:     LOAD_CONST               2 (0)
+       L43:     STORE_FAST               4 (cols)
+                JUMP_FORWARD            88 (to L50)
+
+ 200   L44:     LOAD_DEREF              22 (smat)
+                LOAD_ATTR               43 (keys + NULL|self)
+                CALL                     0
+                GET_ITER
+       L45:     FOR_ITER                68 (to L49)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  138 (i, j)
+
+ 201            LOAD_FAST                8 (i)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L46)
+                LOAD_FAST_LOAD_FAST    131 (i, rows)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_TRUE        16 (to L48)
+       L46:     LOAD_FAST               10 (j)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L47)
+                JUMP_BACKWARD           26 (to L45)
+       L47:     LOAD_FAST_LOAD_FAST    164 (j, cols)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_TRUE         2 (to L48)
+                JUMP_BACKWARD           33 (to L45)
+
+ 202   L48:     LOAD_GLOBAL             13 (ValueError + NULL)
+
+ 203            LOAD_CONST              12 ('The location {} is out of the designated range[{}, {}]x[{}, {}]')
+
+ 205            LOAD_ATTR               19 (format + NULL|self)
+                LOAD_FAST_LOAD_FAST    138 (i, j)
+                BUILD_TUPLE              2
+                LOAD_CONST               2 (0)
+                LOAD_FAST                3 (rows)
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                LOAD_CONST               2 (0)
+                LOAD_FAST                4 (cols)
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                CALL                     5
+
+ 202            CALL                     1
+                RAISE_VARARGS            1
+
+ 200   L49:     END_FOR
+                POP_TOP
+
+ 208   L50:     LOAD_FAST_LOAD_FAST     52 (rows, cols)
+                LOAD_DEREF              22 (smat)
+                BUILD_TUPLE              3
+                RETURN_VALUE
+
+ 210   L51:     LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST                1 (args)
+                CALL                     1
+                LOAD_CONST               1 (1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      193 (to L60)
+                LOAD_GLOBAL              3 (isinstance + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                LOAD_GLOBAL             32 (list)
+                LOAD_GLOBAL             34 (tuple)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE      163 (to L60)
+
+ 212            LOAD_FAST                1 (args)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                STORE_FAST              14 (v)
+
+ 213            LOAD_CONST               2 (0)
+                STORE_FAST               6 (c)
+
+ 214            LOAD_GLOBAL             47 (enumerate + NULL)
+                LOAD_FAST               14 (v)
+                CALL                     1
+                GET_ITER
+       L52:     FOR_ITER               115 (to L57)
+                UNPACK_SEQUENCE          2
+                STORE_FAST               8 (i)
+                STORE_FAST              20 (row)
+
+ 215            LOAD_GLOBAL              3 (isinstance + NULL)
+                LOAD_FAST               20 (row)
+                LOAD_GLOBAL             32 (list)
+                LOAD_GLOBAL             34 (tuple)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L53)
+
+ 216            LOAD_FAST               20 (row)
+                BUILD_LIST               1
+                STORE_FAST              20 (row)
+
+ 217   L53:     LOAD_GLOBAL             47 (enumerate + NULL)
+                LOAD_FAST               20 (row)
+                CALL                     1
+                GET_ITER
+       L54:     FOR_ITER                43 (to L56)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  175 (j, vv)
+
+ 218            LOAD_FAST_LOAD_FAST    240 (vv, cls)
+                LOAD_ATTR               24 (zero)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_TRUE         2 (to L55)
+                JUMP_BACKWARD           22 (to L54)
+
+ 219   L55:     LOAD_FAST                0 (cls)
+                LOAD_ATTR               23 (_sympify + NULL|self)
+                LOAD_FAST               15 (vv)
+                CALL                     1
+                LOAD_DEREF              22 (smat)
+                LOAD_FAST_LOAD_FAST    138 (i, j)
+                BUILD_TUPLE              2
+                STORE_SUBSCR
+                JUMP_BACKWARD           45 (to L54)
+
+ 217   L56:     END_FOR
+                POP_TOP
+
+ 220            LOAD_GLOBAL             45 (max + NULL)
+                LOAD_FAST                6 (c)
+                LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST               20 (row)
+                CALL                     1
+                CALL                     2
+                STORE_FAST               6 (c)
+                JUMP_BACKWARD          117 (to L52)
+
+ 214   L57:     END_FOR
+                POP_TOP
+
+ 221            LOAD_FAST                6 (c)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L58)
+                LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST               14 (v)
+                CALL                     1
+                JUMP_FORWARD             1 (to L59)
+       L58:     LOAD_CONST               2 (0)
+       L59:     STORE_FAST               3 (rows)
+
+ 222            LOAD_FAST                6 (c)
+                STORE_FAST               4 (cols)
+
+ 223            LOAD_FAST_LOAD_FAST     52 (rows, cols)
+                LOAD_DEREF              22 (smat)
+                BUILD_TUPLE              3
+                RETURN_VALUE
+
+ 227   L60:     LOAD_GLOBAL             48 (super)
+                LOAD_DEREF              23 (__class__)
+                LOAD_FAST                0 (cls)
+                LOAD_SUPER_ATTR         72 (_handle_creation_inputs)
+                PUSH_NULL
+                LOAD_FAST                1 (args)
+                CALL_FUNCTION_EX         0
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST   52 (rows, cols)
+                STORE_FAST              21 (mat)
+
+ 228            LOAD_GLOBAL             21 (range + NULL)
+                LOAD_FAST                3 (rows)
+                CALL                     1
+                GET_ITER
+       L61:     FOR_ITER                54 (to L65)
+                STORE_FAST               8 (i)
+
+ 229            LOAD_GLOBAL             21 (range + NULL)
+                LOAD_FAST                4 (cols)
+                CALL                     1
+                GET_ITER
+       L62:     FOR_ITER                36 (to L64)
+                STORE_FAST              10 (j)
+
+ 230            LOAD_FAST               21 (mat)
+                LOAD_FAST_LOAD_FAST     72 (cols, i)
+                BINARY_OP                5 (*)
+                LOAD_FAST               10 (j)
+                BINARY_OP                0 (+)
+                BINARY_SUBSCR
+                STORE_FAST              12 (value)
+
+ 231            LOAD_FAST_LOAD_FAST    192 (value, cls)
+                LOAD_ATTR               24 (zero)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_TRUE         2 (to L63)
+                JUMP_BACKWARD           30 (to L62)
+
+ 232   L63:     LOAD_FAST               12 (value)
+                LOAD_DEREF              22 (smat)
+                LOAD_FAST_LOAD_FAST    138 (i, j)
+                BUILD_TUPLE              2
+                STORE_SUBSCR
+                JUMP_BACKWARD           38 (to L62)
+
+ 229   L64:     END_FOR
+                POP_TOP
+                JUMP_BACKWARD           56 (to L61)
+
+ 228   L65:     END_FOR
+                POP_TOP
+
+ 234            LOAD_FAST_LOAD_FAST     52 (rows, cols)
+                LOAD_DEREF              22 (smat)
+                BUILD_TUPLE              3
+                RETURN_VALUE
+
+  --   L66:     SWAP                     2
+                POP_TOP
+
+ 138            SWAP                     2
+                STORE_FAST               8 (i)
+                RERAISE                  0
+
+  --   L67:     SWAP                     2
+                POP_TOP
+
+ 139            SWAP                     2
+                STORE_FAST              10 (j)
+                RERAISE                  0
+ExceptionTable:
+  L9 to L12 -> L66 [2]
+  L13 to L16 -> L67 [2]
+
+Disassembly of <code object update at 0x000002B7D74D74B0, file "sympy/matrices/sparse.py", line 150>:
+  --           COPY_FREE_VARS           1
+
+ 150           RESUME                   0
+
+ 152           LOAD_FAST                2 (v)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       57 (to L2)
+
+ 153           LOAD_FAST_LOAD_FAST      1 (i, j)
+               BUILD_TUPLE              2
+               LOAD_DEREF               3 (smat)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       43 (to L1)
+               LOAD_FAST                2 (v)
+               LOAD_DEREF               3 (smat)
+               LOAD_FAST_LOAD_FAST      1 (i, j)
+               BUILD_TUPLE              2
+               BINARY_SUBSCR
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       33 (to L1)
+
+ 154           LOAD_GLOBAL              1 (ValueError + NULL)
+
+ 155           LOAD_CONST               1 ('There is a collision at {} for {} and {}.')
+
+ 156           LOAD_ATTR                3 (format + NULL|self)
+               LOAD_FAST_LOAD_FAST      1 (i, j)
+               BUILD_TUPLE              2
+               LOAD_FAST                2 (v)
+               LOAD_DEREF               3 (smat)
+               LOAD_FAST_LOAD_FAST      1 (i, j)
+               BUILD_TUPLE              2
+               BINARY_SUBSCR
+               CALL                     3
+
+ 154           CALL                     1
+               RAISE_VARARGS            1
+
+ 158   L1:     LOAD_FAST                2 (v)
+               LOAD_DEREF               3 (smat)
+               LOAD_FAST_LOAD_FAST      1 (i, j)
+               BUILD_TUPLE              2
+               STORE_SUBSCR
+               RETURN_CONST             0 (None)
+
+ 152   L2:     RETURN_CONST             0 (None)
+
+Disassembly of <code object <genexpr> at 0x000002B7D7502630, file "sympy/matrices/sparse.py", line 174>:
+ 174           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (i)
+               LOAD_GLOBAL              1 (is_sequence + NULL)
+               LOAD_FAST                1 (i)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000002B7D7502730, file "sympy/matrices/sparse.py", line 196>:
+ 196           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (r, _)
+               LOAD_FAST                1 (r)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000002B7D7502830, file "sympy/matrices/sparse.py", line 197>:
+ 197           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (_, c)
+               LOAD_FAST                2 (c)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _smat at 0x000002B7D7502C30, file "sympy/matrices/sparse.py", line 236>:
+236           RESUME                   0
+
+239           LOAD_GLOBAL              1 (sympy_deprecation_warning + NULL)
+
+240           LOAD_CONST               1 ('\n            The private _smat attribute of SparseMatrix is deprecated. Use the\n            .todok() method instead.\n            ')
+
+244           LOAD_CONST               2 ('1.9')
+
+245           LOAD_CONST               3 ('deprecated-private-matrix-attributes')
+
+239           LOAD_CONST               4 (('deprecated_since_version', 'active_deprecations_target'))
+              CALL_KW                  3
+              POP_TOP
+
+248           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (todok + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object _eval_inverse at 0x000002B7D75109D0, file "sympy/matrices/sparse.py", line 250>:
+250           RESUME                   0
+
+251           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (inv + NULL|self)
+              LOAD_FAST                1 (kwargs)
+              LOAD_ATTR                3 (get + NULL|self)
+              LOAD_CONST               1 ('method')
+              LOAD_CONST               2 ('LDL')
+              CALL                     2
+
+252           LOAD_FAST                1 (kwargs)
+              LOAD_ATTR                3 (get + NULL|self)
+              LOAD_CONST               3 ('iszerofunc')
+              LOAD_GLOBAL              4 (_iszero)
+              CALL                     2
+
+253           LOAD_FAST                1 (kwargs)
+              LOAD_ATTR                3 (get + NULL|self)
+              LOAD_CONST               4 ('try_block_diag')
+              LOAD_CONST               5 (False)
+              CALL                     2
+
+251           LOAD_CONST               6 (('method', 'iszerofunc', 'try_block_diag'))
+              CALL_KW                  3
+              RETURN_VALUE
+
+Disassembly of <code object applyfunc at 0x000002B7D74A8CE0, file "sympy/matrices/sparse.py", line 255>:
+255           RESUME                   0
+
+273           LOAD_GLOBAL              1 (callable + NULL)
+              LOAD_FAST                1 (f)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+274           LOAD_GLOBAL              3 (TypeError + NULL)
+              LOAD_CONST               1 ('`f` must be callable.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+279   L1:     BUILD_MAP                0
+              STORE_FAST               2 (dok)
+
+280           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (todok + NULL|self)
+              CALL                     0
+              LOAD_ATTR                7 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L2:     FOR_ITER                25 (to L4)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (k, v)
+
+281           LOAD_FAST                1 (f)
+              PUSH_NULL
+              LOAD_FAST                4 (v)
+              CALL                     1
+              STORE_FAST               5 (fv)
+
+282           LOAD_FAST                5 (fv)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           21 (to L2)
+
+283   L3:     LOAD_FAST_LOAD_FAST     82 (fv, dok)
+              LOAD_FAST                3 (k)
+              STORE_SUBSCR
+              JUMP_BACKWARD           27 (to L2)
+
+280   L4:     END_FOR
+              POP_TOP
+
+285           LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (_new + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (rows)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (cols)
+              LOAD_FAST                2 (dok)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object as_immutable at 0x000002B7D75705D0, file "sympy/matrices/sparse.py", line 287>:
+287           RESUME                   0
+
+289           LOAD_CONST               1 (1)
+              LOAD_CONST               2 (('ImmutableSparseMatrix',))
+              IMPORT_NAME              0 (immutable)
+              IMPORT_FROM              1 (ImmutableSparseMatrix)
+              STORE_FAST               1 (ImmutableSparseMatrix)
+              POP_TOP
+
+290           LOAD_FAST                1 (ImmutableSparseMatrix)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object as_mutable at 0x000002B7D7482790, file "sympy/matrices/sparse.py", line 292>:
+292           RESUME                   0
+
+307           LOAD_GLOBAL              1 (MutableSparseMatrix + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object col_list at 0x000002B7D754C8D0, file "sympy/matrices/sparse.py", line 309>:
+ 309           RESUME                   0
+
+ 329           LOAD_GLOBAL              1 (sorted + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (todok + NULL|self)
+               CALL                     0
+               LOAD_ATTR                5 (keys + NULL|self)
+               CALL                     0
+               LOAD_CONST               1 (<code object <lambda> at 0x000002B7D7503130, file "sympy/matrices/sparse.py", line 329>)
+               MAKE_FUNCTION
+               LOAD_CONST               2 (('key',))
+               CALL_KW                  2
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (k)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                20 (to L3)
+               STORE_FAST               1 (k)
+               LOAD_GLOBAL              7 (tuple + NULL)
+               LOAD_FAST_LOAD_FAST     16 (k, self)
+               LOAD_FAST                1 (k)
+               BINARY_SUBSCR
+               BUILD_TUPLE              1
+               BINARY_OP                0 (+)
+               CALL                     1
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     2
+               STORE_FAST               1 (k)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 329           SWAP                     2
+               STORE_FAST               1 (k)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [2]
+
+Disassembly of <code object <lambda> at 0x000002B7D7503130, file "sympy/matrices/sparse.py", line 329>:
+329           RESUME                   0
+              LOAD_GLOBAL              1 (list + NULL)
+              LOAD_GLOBAL              3 (reversed + NULL)
+              LOAD_FAST                0 (k)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object nnz at 0x000002B7D7503230, file "sympy/matrices/sparse.py", line 331>:
+331           RESUME                   0
+
+333           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (todok + NULL|self)
+              CALL                     0
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object row_list at 0x000002B7D754CA40, file "sympy/matrices/sparse.py", line 335>:
+ 335           RESUME                   0
+
+ 356           LOAD_GLOBAL              1 (sorted + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (todok + NULL|self)
+               CALL                     0
+               LOAD_ATTR                5 (keys + NULL|self)
+               CALL                     0
+               LOAD_GLOBAL              6 (list)
+               LOAD_CONST               1 (('key',))
+               CALL_KW                  2
+               GET_ITER
+
+ 355           LOAD_FAST_AND_CLEAR      1 (k)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+
+ 356           GET_ITER
+       L2:     FOR_ITER                20 (to L3)
+
+ 355           STORE_FAST               1 (k)
+               LOAD_GLOBAL              9 (tuple + NULL)
+               LOAD_FAST_LOAD_FAST     16 (k, self)
+               LOAD_FAST                1 (k)
+               BINARY_SUBSCR
+               BUILD_TUPLE              1
+               BINARY_OP                0 (+)
+               CALL                     1
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L2)
+
+ 356   L3:     END_FOR
+               POP_TOP
+
+ 355   L4:     SWAP                     2
+               STORE_FAST               1 (k)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 355           SWAP                     2
+               STORE_FAST               1 (k)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [2]
+
+Disassembly of <code object scalar_multiply at 0x000002B7D752E170, file "sympy/matrices/sparse.py", line 358>:
+358           RESUME                   0
+
+360           LOAD_FAST_LOAD_FAST     16 (scalar, self)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+Disassembly of <code object solve_least_squares at 0x000002B7D74C07A0, file "sympy/matrices/sparse.py", line 362>:
+362           RESUME                   0
+
+416           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (T)
+              STORE_FAST               3 (t)
+
+417           LOAD_FAST_LOAD_FAST     48 (t, self)
+              BINARY_OP                5 (*)
+              LOAD_ATTR                3 (inv + NULL|self)
+              LOAD_FAST                2 (method)
+              LOAD_CONST               1 (('method',))
+              CALL_KW                  1
+              LOAD_FAST                3 (t)
+              BINARY_OP                5 (*)
+              LOAD_FAST                1 (rhs)
+              BINARY_OP                5 (*)
+              RETURN_VALUE
+
+Disassembly of <code object solve at 0x000002B7D74A0E30, file "sympy/matrices/sparse.py", line 419>:
+419           RESUME                   0
+
+424           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (is_square)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        75 (to L3)
+
+425           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (rows)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (cols)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+426           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               1 ('Under-determined system.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+427   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (rows)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (cols)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+428           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               2 ('For over-determined system, M, having more rows than columns, try M.solve_least_squares(rhs).')
+              CALL                     1
+              RAISE_VARARGS            1
+
+427   L2:     RETURN_CONST             4 (None)
+
+431   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (inv + NULL|self)
+              LOAD_FAST                2 (method)
+              LOAD_CONST               3 (('method',))
+              CALL_KW                  1
+              LOAD_ATTR               11 (multiply + NULL|self)
+              LOAD_FAST                1 (rhs)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object liupc at 0x000002B7D752E090, file "sympy/matrices/sparse.py", line 436>:
+436           RESUME                   0
+
+437           LOAD_GLOBAL              1 (_liupc + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object row_structure_symbolic_cholesky at 0x000002B7D752DC30, file "sympy/matrices/sparse.py", line 439>:
+439           RESUME                   0
+
+440           LOAD_GLOBAL              1 (_row_structure_symbolic_cholesky + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object cholesky at 0x000002B7D752EE90, file "sympy/matrices/sparse.py", line 442>:
+442           RESUME                   0
+
+443           LOAD_GLOBAL              1 (_cholesky_sparse + NULL)
+              LOAD_FAST_LOAD_FAST      1 (self, hermitian)
+              LOAD_CONST               1 (('hermitian',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object LDLdecomposition at 0x000002B7D752ECD0, file "sympy/matrices/sparse.py", line 445>:
+445           RESUME                   0
+
+446           LOAD_GLOBAL              1 (_LDLdecomposition_sparse + NULL)
+              LOAD_FAST_LOAD_FAST      1 (self, hermitian)
+              LOAD_CONST               1 (('hermitian',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object lower_triangular_solve at 0x000002B7D752E950, file "sympy/matrices/sparse.py", line 448>:
+448           RESUME                   0
+
+449           LOAD_GLOBAL              1 (_lower_triangular_solve_sparse + NULL)
+              LOAD_FAST_LOAD_FAST      1 (self, rhs)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object upper_triangular_solve at 0x000002B7D752EDB0, file "sympy/matrices/sparse.py", line 451>:
+451           RESUME                   0
+
+452           LOAD_GLOBAL              1 (_upper_triangular_solve_sparse + NULL)
+              LOAD_FAST_LOAD_FAST      1 (self, rhs)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object MutableSparseMatrix at 0x000002B7D75708A0, file "sympy/matrices/sparse.py", line 462>:
+462           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('MutableSparseMatrix')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (462)
+              STORE_NAME               3 (__firstlineno__)
+
+464           LOAD_NAME                4 (classmethod)
+
+465           LOAD_CONST               2 (<code object _new at 0x000002B7D748F370, file "sympy/matrices/sparse.py", line 464>)
+              MAKE_FUNCTION
+
+464           CALL                     0
+
+465           STORE_NAME               5 (_new)
+              LOAD_CONST               3 (())
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object _new at 0x000002B7D748F370, file "sympy/matrices/sparse.py", line 464>:
+464           RESUME                   0
+
+466           LOAD_FAST                0 (cls)
+              LOAD_ATTR                0 (_handle_creation_inputs)
+              PUSH_NULL
+              LOAD_FAST                1 (args)
+              BUILD_MAP                0
+              LOAD_FAST                2 (kwargs)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   52 (rows, cols)
+              STORE_FAST               5 (smat)
+
+468           LOAD_FAST                0 (cls)
+              LOAD_ATTR                3 (_smat_to_DomainMatrix + NULL|self)
+              LOAD_FAST_LOAD_FAST     52 (rows, cols)
+              LOAD_FAST                5 (smat)
+              CALL                     3
+              STORE_FAST               6 (rep)
+
+470           LOAD_FAST                0 (cls)
+              LOAD_ATTR                5 (_fromrep + NULL|self)
+              LOAD_FAST                6 (rep)
+              CALL                     1
+              RETURN_VALUE

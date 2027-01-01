@@ -1,0 +1,158 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_NAME                3 (n)
+              LOAD_CONST               3 (3)
+              LOAD_CONST               4 (-2)
+              LOAD_CONST               0 (0)
+              LOAD_CONST               5 (7)
+              LOAD_NAME                3 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              LOAD_CONST               3 (3)
+              BUILD_LIST               7
+              STORE_NAME               4 (a)
+
+  4           LOAD_CONST               6 (<code object quick at 0x000001A2C0DC5E30, file "main.py", line 4>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (quick)
+
+  9           LOAD_NAME                5 (quick)
+              PUSH_NULL
+              LOAD_NAME                4 (a)
+              CALL                     1
+              STORE_NAME               6 (result)
+
+ 10           LOAD_NAME                7 (print)
+              PUSH_NULL
+              LOAD_NAME                6 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object quick at 0x000001A2C0DC5E30, file "main.py", line 4>:
+   4            RESUME                   0
+
+   5            LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST                0 (values)
+                CALL                     1
+                LOAD_CONST               1 (2)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        2 (to L1)
+
+   6            LOAD_FAST                0 (values)
+                RETURN_VALUE
+
+   7    L1:     LOAD_FAST                0 (values)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                STORE_FAST               1 (mid)
+
+   8            LOAD_GLOBAL              3 (quick + NULL)
+                LOAD_FAST                0 (values)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      2 (x)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L3:     FOR_ITER                12 (to L6)
+                STORE_FAST_LOAD_FAST    34 (x, x)
+                LOAD_FAST                1 (mid)
+                COMPARE_OP              18 (bool(<))
+        L4:     POP_JUMP_IF_TRUE         2 (to L5)
+                JUMP_BACKWARD           10 (to L3)
+        L5:     LOAD_FAST                2 (x)
+                LIST_APPEND              2
+                JUMP_BACKWARD           14 (to L3)
+        L6:     END_FOR
+                POP_TOP
+        L7:     SWAP                     2
+                STORE_FAST               2 (x)
+                CALL                     1
+                LOAD_FAST                0 (values)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      2 (x)
+                SWAP                     2
+        L8:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L9:     FOR_ITER                12 (to L12)
+                STORE_FAST_LOAD_FAST    34 (x, x)
+                LOAD_FAST                1 (mid)
+                COMPARE_OP              88 (bool(==))
+       L10:     POP_JUMP_IF_TRUE         2 (to L11)
+                JUMP_BACKWARD           10 (to L9)
+       L11:     LOAD_FAST                2 (x)
+                LIST_APPEND              2
+                JUMP_BACKWARD           14 (to L9)
+       L12:     END_FOR
+                POP_TOP
+       L13:     SWAP                     2
+                STORE_FAST               2 (x)
+                BINARY_OP                0 (+)
+                LOAD_GLOBAL              3 (quick + NULL)
+                LOAD_FAST                0 (values)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      2 (x)
+                SWAP                     2
+       L14:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L15:     FOR_ITER                12 (to L18)
+                STORE_FAST_LOAD_FAST    34 (x, x)
+                LOAD_FAST                1 (mid)
+                COMPARE_OP             148 (bool(>))
+       L16:     POP_JUMP_IF_TRUE         2 (to L17)
+                JUMP_BACKWARD           10 (to L15)
+       L17:     LOAD_FAST                2 (x)
+                LIST_APPEND              2
+                JUMP_BACKWARD           14 (to L15)
+       L18:     END_FOR
+                POP_TOP
+       L19:     SWAP                     2
+                STORE_FAST               2 (x)
+                CALL                     1
+                BINARY_OP                0 (+)
+                RETURN_VALUE
+
+  --   L20:     SWAP                     2
+                POP_TOP
+
+   8            SWAP                     2
+                STORE_FAST               2 (x)
+                RERAISE                  0
+
+  --   L21:     SWAP                     2
+                POP_TOP
+
+   8            SWAP                     2
+                STORE_FAST               2 (x)
+                RERAISE                  0
+
+  --   L22:     SWAP                     2
+                POP_TOP
+
+   8            SWAP                     2
+                STORE_FAST               2 (x)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L4 -> L20 [4]
+  L5 to L7 -> L20 [4]
+  L8 to L10 -> L21 [3]
+  L11 to L13 -> L21 [3]
+  L14 to L16 -> L22 [5]
+  L17 to L19 -> L22 [5]

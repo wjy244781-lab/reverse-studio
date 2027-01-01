@@ -1,0 +1,687 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nPath operations common to more than one OS\nDo not use directly.  The OS specific modules import the appropriate\nfunctions from this module themselves.\n')
+              STORE_NAME               0 (__doc__)
+
+  6           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (os)
+              STORE_NAME               1 (os)
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (stat)
+              STORE_NAME               2 (stat)
+
+  9           BUILD_LIST               0
+              LOAD_CONST               3 (('commonprefix', 'exists', 'getatime', 'getctime', 'getmtime', 'getsize', 'isdevdrive', 'isdir', 'isfile', 'isjunction', 'islink', 'lexists', 'samefile', 'sameopenfile', 'samestat', 'ALLOW_MISSING'))
+              LIST_EXTEND              1
+              STORE_NAME               3 (__all__)
+
+ 16           LOAD_CONST               4 (<code object exists at 0x00000215757C5920, file "genericpath.py", line 16>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (exists)
+
+ 26           LOAD_CONST               5 (<code object lexists at 0x00000215757C5A50, file "genericpath.py", line 26>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (lexists)
+
+ 36           LOAD_CONST               6 (<code object isfile at 0x0000021575339B80, file "genericpath.py", line 36>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (isfile)
+
+ 48           LOAD_CONST               7 (<code object isdir at 0x000002157533A2B0, file "genericpath.py", line 48>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (isdir)
+
+ 60           LOAD_CONST               8 (<code object islink at 0x000002157533A420, file "genericpath.py", line 60>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (islink)
+
+ 70           LOAD_CONST               9 (<code object isjunction at 0x00000215757D0130, file "genericpath.py", line 70>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (isjunction)
+
+ 77           LOAD_CONST              10 (<code object isdevdrive at 0x00000215757D1F30, file "genericpath.py", line 77>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (isdevdrive)
+
+ 84           LOAD_CONST              11 (<code object getsize at 0x000002157536C030, file "genericpath.py", line 84>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (getsize)
+
+ 89           LOAD_CONST              12 (<code object getmtime at 0x000002157536D460, file "genericpath.py", line 89>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (getmtime)
+
+ 94           LOAD_CONST              13 (<code object getatime at 0x000002157536D680, file "genericpath.py", line 94>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (getatime)
+
+ 99           LOAD_CONST              14 (<code object getctime at 0x000002157536F880, file "genericpath.py", line 99>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (getctime)
+
+105           LOAD_CONST              15 (<code object commonprefix at 0x00000215752830F0, file "genericpath.py", line 105>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (commonprefix)
+
+123           LOAD_CONST              16 (<code object samestat at 0x00000215757CD6B0, file "genericpath.py", line 123>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (samestat)
+
+130           LOAD_CONST              17 (<code object samefile at 0x00000215757CDA70, file "genericpath.py", line 130>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (samefile)
+
+143           LOAD_CONST              18 (<code object sameopenfile at 0x00000215757CDCF0, file "genericpath.py", line 143>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (sameopenfile)
+
+157           LOAD_CONST              19 (<code object _splitext at 0x00000215752AA330, file "genericpath.py", line 157>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (_splitext)
+
+180           LOAD_CONST              20 (<code object _check_arg_types at 0x00000215752B1420, file "genericpath.py", line 180>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (_check_arg_types)
+
+194           LOAD_NAME               21 (object)
+              LOAD_ATTR               44 (__new__)
+
+195           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              21 (<code object ALLOW_MISSING at 0x00000215752C4F30, file "genericpath.py", line 194>)
+              MAKE_FUNCTION
+              LOAD_CONST              22 ('ALLOW_MISSING')
+              CALL                     2
+
+194           CALL                     0
+
+195           STORE_NAME              23 (ALLOW_MISSING)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object exists at 0x00000215757C5920, file "genericpath.py", line 16>:
+  16           RESUME                   0
+
+  18           NOP
+
+  19   L1:     LOAD_GLOBAL              0 (os)
+               LOAD_ATTR                2 (stat)
+               PUSH_NULL
+               LOAD_FAST                0 (path)
+               CALL                     1
+               POP_TOP
+
+  22   L2:     RETURN_CONST             2 (True)
+
+  --   L3:     PUSH_EXC_INFO
+
+  20           LOAD_GLOBAL              4 (OSError)
+               LOAD_GLOBAL              6 (ValueError)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+  21   L4:     POP_EXCEPT
+               RETURN_CONST             1 (False)
+
+  20   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object lexists at 0x00000215757C5A50, file "genericpath.py", line 26>:
+  26           RESUME                   0
+
+  28           NOP
+
+  29   L1:     LOAD_GLOBAL              0 (os)
+               LOAD_ATTR                2 (lstat)
+               PUSH_NULL
+               LOAD_FAST                0 (path)
+               CALL                     1
+               POP_TOP
+
+  32   L2:     RETURN_CONST             2 (True)
+
+  --   L3:     PUSH_EXC_INFO
+
+  30           LOAD_GLOBAL              4 (OSError)
+               LOAD_GLOBAL              6 (ValueError)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+  31   L4:     POP_EXCEPT
+               RETURN_CONST             1 (False)
+
+  30   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object isfile at 0x0000021575339B80, file "genericpath.py", line 36>:
+  36           RESUME                   0
+
+  38           NOP
+
+  39   L1:     LOAD_GLOBAL              0 (os)
+               LOAD_ATTR                2 (stat)
+               PUSH_NULL
+               LOAD_FAST                0 (path)
+               CALL                     1
+               STORE_FAST               1 (st)
+
+  42   L2:     LOAD_GLOBAL              2 (stat)
+               LOAD_ATTR                8 (S_ISREG)
+               PUSH_NULL
+               LOAD_FAST                1 (st)
+               LOAD_ATTR               10 (st_mode)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  40           LOAD_GLOBAL              4 (OSError)
+               LOAD_GLOBAL              6 (ValueError)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+  41   L4:     POP_EXCEPT
+               RETURN_CONST             1 (False)
+
+  40   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object isdir at 0x000002157533A2B0, file "genericpath.py", line 48>:
+  48           RESUME                   0
+
+  50           NOP
+
+  51   L1:     LOAD_GLOBAL              0 (os)
+               LOAD_ATTR                2 (stat)
+               PUSH_NULL
+               LOAD_FAST                0 (s)
+               CALL                     1
+               STORE_FAST               1 (st)
+
+  54   L2:     LOAD_GLOBAL              2 (stat)
+               LOAD_ATTR                8 (S_ISDIR)
+               PUSH_NULL
+               LOAD_FAST                1 (st)
+               LOAD_ATTR               10 (st_mode)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  52           LOAD_GLOBAL              4 (OSError)
+               LOAD_GLOBAL              6 (ValueError)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+  53   L4:     POP_EXCEPT
+               RETURN_CONST             1 (False)
+
+  52   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object islink at 0x000002157533A420, file "genericpath.py", line 60>:
+  60           RESUME                   0
+
+  62           NOP
+
+  63   L1:     LOAD_GLOBAL              0 (os)
+               LOAD_ATTR                2 (lstat)
+               PUSH_NULL
+               LOAD_FAST                0 (path)
+               CALL                     1
+               STORE_FAST               1 (st)
+
+  66   L2:     LOAD_GLOBAL             10 (stat)
+               LOAD_ATTR               12 (S_ISLNK)
+               PUSH_NULL
+               LOAD_FAST                1 (st)
+               LOAD_ATTR               14 (st_mode)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  64           LOAD_GLOBAL              4 (OSError)
+               LOAD_GLOBAL              6 (ValueError)
+               LOAD_GLOBAL              8 (AttributeError)
+               BUILD_TUPLE              3
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+  65   L4:     POP_EXCEPT
+               RETURN_CONST             1 (False)
+
+  64   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object isjunction at 0x00000215757D0130, file "genericpath.py", line 70>:
+ 70           RESUME                   0
+
+ 73           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (fspath)
+              PUSH_NULL
+              LOAD_FAST                0 (path)
+              CALL                     1
+              POP_TOP
+
+ 74           RETURN_CONST             1 (False)
+
+Disassembly of <code object isdevdrive at 0x00000215757D1F30, file "genericpath.py", line 77>:
+ 77           RESUME                   0
+
+ 80           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (fspath)
+              PUSH_NULL
+              LOAD_FAST                0 (path)
+              CALL                     1
+              POP_TOP
+
+ 81           RETURN_CONST             1 (False)
+
+Disassembly of <code object getsize at 0x000002157536C030, file "genericpath.py", line 84>:
+ 84           RESUME                   0
+
+ 86           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (stat)
+              PUSH_NULL
+              LOAD_FAST                0 (filename)
+              CALL                     1
+              LOAD_ATTR                4 (st_size)
+              RETURN_VALUE
+
+Disassembly of <code object getmtime at 0x000002157536D460, file "genericpath.py", line 89>:
+ 89           RESUME                   0
+
+ 91           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (stat)
+              PUSH_NULL
+              LOAD_FAST                0 (filename)
+              CALL                     1
+              LOAD_ATTR                4 (st_mtime)
+              RETURN_VALUE
+
+Disassembly of <code object getatime at 0x000002157536D680, file "genericpath.py", line 94>:
+ 94           RESUME                   0
+
+ 96           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (stat)
+              PUSH_NULL
+              LOAD_FAST                0 (filename)
+              CALL                     1
+              LOAD_ATTR                4 (st_atime)
+              RETURN_VALUE
+
+Disassembly of <code object getctime at 0x000002157536F880, file "genericpath.py", line 99>:
+ 99           RESUME                   0
+
+101           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (stat)
+              PUSH_NULL
+              LOAD_FAST                0 (filename)
+              CALL                     1
+              LOAD_ATTR                4 (st_ctime)
+              RETURN_VALUE
+
+Disassembly of <code object commonprefix at 0x00000215752830F0, file "genericpath.py", line 105>:
+105           RESUME                   0
+
+107           LOAD_FAST                0 (m)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L1)
+              RETURN_CONST             1 ('')
+
+112   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (m)
+              LOAD_CONST               2 (0)
+              BINARY_SUBSCR
+              LOAD_GLOBAL              2 (list)
+              LOAD_GLOBAL              4 (tuple)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        35 (to L2)
+
+113           LOAD_GLOBAL              5 (tuple + NULL)
+              LOAD_GLOBAL              7 (map + NULL)
+              LOAD_GLOBAL              8 (os)
+              LOAD_ATTR               10 (fspath)
+              LOAD_FAST                0 (m)
+              CALL                     2
+              CALL                     1
+              STORE_FAST               0 (m)
+
+114   L2:     LOAD_GLOBAL             13 (min + NULL)
+              LOAD_FAST                0 (m)
+              CALL                     1
+              STORE_FAST               1 (s1)
+
+115           LOAD_GLOBAL             15 (max + NULL)
+              LOAD_FAST                0 (m)
+              CALL                     1
+              STORE_FAST               2 (s2)
+
+116           LOAD_GLOBAL             17 (enumerate + NULL)
+              LOAD_FAST                1 (s1)
+              CALL                     1
+              GET_ITER
+      L3:     FOR_ITER                20 (to L5)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (i, c)
+
+117           LOAD_FAST_LOAD_FAST     66 (c, s2)
+              LOAD_FAST                3 (i)
+              BINARY_SUBSCR
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE         2 (to L4)
+              JUMP_BACKWARD           15 (to L3)
+
+118   L4:     LOAD_FAST                1 (s1)
+              LOAD_CONST               3 (None)
+              LOAD_FAST                3 (i)
+              BINARY_SLICE
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+116   L5:     END_FOR
+              POP_TOP
+
+119           LOAD_FAST                1 (s1)
+              RETURN_VALUE
+
+Disassembly of <code object samestat at 0x00000215757CD6B0, file "genericpath.py", line 123>:
+123           RESUME                   0
+
+125           LOAD_FAST                0 (s1)
+              LOAD_ATTR                0 (st_ino)
+              LOAD_FAST                1 (s2)
+              LOAD_ATTR                0 (st_ino)
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L1)
+              POP_TOP
+
+126           LOAD_FAST                0 (s1)
+              LOAD_ATTR                2 (st_dev)
+              LOAD_FAST                1 (s2)
+              LOAD_ATTR                2 (st_dev)
+              COMPARE_OP              72 (==)
+
+125   L1:     RETURN_VALUE
+
+Disassembly of <code object samefile at 0x00000215757CDA70, file "genericpath.py", line 130>:
+130           RESUME                   0
+
+136           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (stat)
+              PUSH_NULL
+              LOAD_FAST                0 (f1)
+              CALL                     1
+              STORE_FAST               2 (s1)
+
+137           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (stat)
+              PUSH_NULL
+              LOAD_FAST                1 (f2)
+              CALL                     1
+              STORE_FAST               3 (s2)
+
+138           LOAD_GLOBAL              5 (samestat + NULL)
+              LOAD_FAST_LOAD_FAST     35 (s1, s2)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object sameopenfile at 0x00000215757CDCF0, file "genericpath.py", line 143>:
+143           RESUME                   0
+
+145           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (fstat)
+              PUSH_NULL
+              LOAD_FAST                0 (fp1)
+              CALL                     1
+              STORE_FAST               2 (s1)
+
+146           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (fstat)
+              PUSH_NULL
+              LOAD_FAST                1 (fp2)
+              CALL                     1
+              STORE_FAST               3 (s2)
+
+147           LOAD_GLOBAL              5 (samestat + NULL)
+              LOAD_FAST_LOAD_FAST     35 (s1, s2)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _splitext at 0x00000215752AA330, file "genericpath.py", line 157>:
+157           RESUME                   0
+
+164           LOAD_FAST                0 (p)
+              LOAD_ATTR                1 (rfind + NULL|self)
+              LOAD_FAST                1 (sep)
+              CALL                     1
+              STORE_FAST               4 (sepIndex)
+
+165           LOAD_FAST                2 (altsep)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       28 (to L1)
+
+166           LOAD_FAST                0 (p)
+              LOAD_ATTR                1 (rfind + NULL|self)
+              LOAD_FAST                2 (altsep)
+              CALL                     1
+              STORE_FAST               5 (altsepIndex)
+
+167           LOAD_GLOBAL              3 (max + NULL)
+              LOAD_FAST_LOAD_FAST     69 (sepIndex, altsepIndex)
+              CALL                     2
+              STORE_FAST               4 (sepIndex)
+
+169   L1:     LOAD_FAST                0 (p)
+              LOAD_ATTR                1 (rfind + NULL|self)
+              LOAD_FAST                3 (extsep)
+              CALL                     1
+              STORE_FAST               6 (dotIndex)
+
+170           LOAD_FAST_LOAD_FAST    100 (dotIndex, sepIndex)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       42 (to L4)
+
+172           LOAD_FAST                4 (sepIndex)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               7 (filenameIndex)
+
+173           LOAD_FAST_LOAD_FAST    118 (filenameIndex, dotIndex)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       32 (to L4)
+
+174   L2:     LOAD_FAST_LOAD_FAST      7 (p, filenameIndex)
+              LOAD_FAST                7 (filenameIndex)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              LOAD_FAST                3 (extsep)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        9 (to L3)
+
+175           LOAD_FAST                0 (p)
+              LOAD_CONST               2 (None)
+              LOAD_FAST                6 (dotIndex)
+              BINARY_SLICE
+              LOAD_FAST_LOAD_FAST      6 (p, dotIndex)
+              LOAD_CONST               2 (None)
+              BINARY_SLICE
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+176   L3:     LOAD_FAST                7 (filenameIndex)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (filenameIndex)
+
+173           LOAD_FAST_LOAD_FAST    118 (filenameIndex, dotIndex)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L4)
+              JUMP_BACKWARD           32 (to L2)
+
+178   L4:     LOAD_FAST_LOAD_FAST      0 (p, p)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               3 (0)
+              BINARY_SLICE
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _check_arg_types at 0x00000215752B1420, file "genericpath.py", line 180>:
+180           RESUME                   0
+
+181           LOAD_CONST               1 (False)
+              COPY                     1
+              STORE_FAST_STORE_FAST   35 (hasstr, hasbytes)
+
+182           LOAD_FAST                1 (args)
+              GET_ITER
+      L1:     FOR_ITER                89 (to L4)
+              STORE_FAST               4 (s)
+
+183           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                4 (s)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        4 (to L2)
+
+184           LOAD_CONST               2 (True)
+              STORE_FAST               2 (hasstr)
+              JUMP_BACKWARD           28 (to L1)
+
+185   L2:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                4 (s)
+              LOAD_GLOBAL              4 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        4 (to L3)
+
+186           LOAD_CONST               2 (True)
+              STORE_FAST               3 (hasbytes)
+              JUMP_BACKWARD           53 (to L1)
+
+188   L3:     LOAD_GLOBAL              7 (TypeError + NULL)
+              LOAD_FAST                0 (funcname)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('() argument must be str, bytes, or os.PathLike object, not ')
+
+189           LOAD_FAST                4 (s)
+              LOAD_ATTR                8 (__class__)
+              LOAD_ATTR               10 (__name__)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+
+188           BUILD_STRING             3
+              CALL                     1
+
+189           LOAD_CONST               0 (None)
+
+188           RAISE_VARARGS            2
+
+182   L4:     END_FOR
+              POP_TOP
+
+190           LOAD_FAST                2 (hasstr)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L6)
+              LOAD_FAST                3 (hasbytes)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L5)
+
+191           LOAD_GLOBAL              7 (TypeError + NULL)
+              LOAD_CONST               4 ("Can't mix strings and bytes in path components")
+              CALL                     1
+              LOAD_CONST               0 (None)
+              RAISE_VARARGS            2
+
+190   L5:     RETURN_CONST             0 (None)
+      L6:     RETURN_CONST             0 (None)
+
+Disassembly of <code object ALLOW_MISSING at 0x00000215752C4F30, file "genericpath.py", line 194>:
+194           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ALLOW_MISSING')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (194)
+              STORE_NAME               3 (__firstlineno__)
+
+196           LOAD_CONST               2 ('Special value for use in realpath().')
+              STORE_NAME               4 (__doc__)
+
+197           LOAD_CONST               3 (<code object __repr__ at 0x000002157582CB90, file "genericpath.py", line 197>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__repr__)
+
+199           LOAD_CONST               4 (<code object __reduce__ at 0x00000215757D2130, file "genericpath.py", line 199>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__reduce__)
+              LOAD_CONST               5 (())
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __repr__ at 0x000002157582CB90, file "genericpath.py", line 197>:
+197           RESUME                   0
+
+198           RETURN_CONST             1 ('os.path.ALLOW_MISSING')
+
+Disassembly of <code object __reduce__ at 0x00000215757D2130, file "genericpath.py", line 199>:
+199           RESUME                   0
+
+200           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              RETURN_VALUE

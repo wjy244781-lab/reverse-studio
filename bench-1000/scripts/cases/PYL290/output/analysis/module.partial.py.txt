@@ -1,0 +1,906 @@
+"""
+The rcsetup module contains the validation code for customization using
+Matplotlib's rc settings.
+
+Each rc setting is assigned a function used to validate any attempted changes
+to that setting.  The validation functions are defined in the rcsetup module,
+and are used to construct the rcParams global object which stores the settings
+and is referenced throughout Matplotlib.
+
+The default values of the rc settings are set in the default matplotlibrc file.
+Any additions or deletions to the parameter set listed here should also be
+propagated to the :file:`lib/matplotlib/mpl-data/matplotlibrc` in Matplotlib's
+root source directory.
+"""
+import ast
+from functools import lru_cache, reduce
+from numbers import Real
+import operator
+import os
+import re
+import numpy as np
+from matplotlib import _api, cbook
+from matplotlib.backends import BackendFilter, backend_registry
+from matplotlib.cbook import ls_mapper
+from matplotlib.colors import Colormap, is_color_like
+from matplotlib._fontconfig_pattern import parse_fontconfig_pattern
+from matplotlib._enums import JoinStyle, CapStyle
+from cycler import Cycler, cycler as ccycler
+__getattr__ = _api.caching_module_getattr()
+
+class ValidateInStrings:
+    
+    def __init__(self, key, valid, ignorecase = False, *, _deprecated_since = None):
+        '''*valid* is a list of legal strings.'''
+        self.key = key
+        self.ignorecase = ignorecase
+        self._deprecated_since = _deprecated_since
+        
+        def func(s):
+            if ignorecase:
+                pass
+            return s.lower()
+            return s
+
+        self.valid = { func(k): k for k in valid }
+
+    
+    def __call__(self, s):
+        if self._deprecated_since:
+            
+            def (name,)(.0):
+                (k for k, v in .0 if v is self)
+
+        self._deprecated_since(name = name, obj_type = 'function')
+        if self.ignorecase and isinstance(s, str):
+            pass
+        s = s.lower()
+        if s in self.valid:
+            pass
+        return self.valid[s]
+        msg = f'''{s!r} is not a valid value for {self.key}; supported values are {[
+            *self.valid.values()]}'''
+        if isinstance(s, str):
+            if (s.startswith('"') or s.endswith('"') or s.startswith("'")) and s.endswith("'") and s[1:-1] in self.valid:
+                pass
+        msg += '; remove quotes surrounding your string'
+        raise ValueError(msg)
+
+
+_listify_validator = lru_cache()
+
+def validate_any(s):
+    return s
+
+validate_anylist = _listify_validator(validate_any)
+
+def _validate_date(s):
+    
+    try:
+        np.datetime64(s)
+        return s
+    except ValueError:
+        raise ValueError(f'''{s!r} should be a string that can be parsed by numpy.datetime64''')
+
+
+
+def validate_bool(b):
+    '''Convert b to ``bool`` or raise.'''
+    if isinstance(b, str):
+        pass
+    b = b.lower()
+    if b in ('t', 'y', 'yes', 'on', 'true', '1', 1, True):
+        pass
+    return True
+    if b in ('f', 'n', 'no', 'off', 'false', '0', 0, False):
+        pass
+    return False
+    raise ValueError(f'''Cannot convert {b!r} to bool''')
+
+
+def validate_axisbelow(s):
+    
+    try:
+        return validate_bool(s)
+    except ValueError:
+        if isinstance(s, str) and s == 'line':
+            pass
+        return 'line'
+
+    raise ValueError(f'''{s!r} cannot be interpreted as True, False, or "line"''')
+
+
+def validate_dpi(s):
+    """Confirm s is string 'figure' or convert s to float or raise."""
+    if s == 'figure':
+        pass
+    return s
+    
+    try:
+        return float(s)
+    except ValueError as e:
+        raise ValueError(f'''{s!r} is not string "figure" and could not convert {s!r} to float''') from e
+        e = None
+
+
+
+def _make_type_validator(cls, *, allow_none = False):
+    '''
+Return a validator that converts inputs to *cls* or raises (and possibly
+allows ``None`` as well).
+'''
+    
+    def validator(s):
+        if allow_none:
+            if s is not None and cbook._str_lower_equal(s, 'none'):
+                pass
+        return None
+        if not cls is str and isinstance(s, str):
+            pass
+        raise ValueError(f'''Could not convert {s!r} to str''')
+        
+        try:
+            return cls(s)
+        except (TypeError, ValueError) as e:
+            raise ValueError(f'''Could not convert {s!r} to {cls.__name__}''') from e
+            e = None
+
+
+    validator.__name__ = f'''validate_{cls.__name__}'''
+    if allow_none:
+        validator.__name__ += '_or_None'
+    validator.__qualname__ = validator.__qualname__.rsplit('.', 1)[0] + '.' + validator.__name__
+    return validator
+
+validate_string = _make_type_validator(str)
+validate_string_or_None = str(allow_none = True)
+validate_stringlist = validate_string(doc = 'return a list of strings')
+validate_int = _make_type_validator(int)
+validate_int_or_None = int(allow_none = True)
+validate_float = _make_type_validator(float)
+validate_float_or_None = float(allow_none = True)
+validate_floatlist = validate_float(doc = 'return a list of floats')
+
+def _validate_marker(s):
+    
+    try:
+        return validate_int(s)
+    except ValueError as e:
+        
+        try:
+            e = None
+            del e
+            return validate_string(s)
+        except ValueError as e:
+            raise ValueError('Supported markers are [string, int]') from e
+            e = None
+            e = None
+
+
+
+_validate_markerlist = _validate_marker(doc = 'return a list of markers')
+
+def _validate_pathlike(s):
+    if isinstance(s, (str, os.PathLike)):
+        pass
+    return os.fsdecode(s)
+    return validate_string(s)
+
+
+def validate_fonttype(s):
+    '''
+Confirm that this is a Postscript or PDF font type that we know how to
+convert to.
+'''
+    fonttypes = {
+        'type3': 3,
+        'truetype': 42 }
+    
+    try:
+        fonttype = validate_int(s)
+        if fonttype not in fonttypes.values():
+            pass
+        raise ValueError('Supported Postscript/PDF font types are %s' % list(fonttypes.values()))
+        return fonttype
+    except ValueError:
+        
+        try:
+            return fonttypes[s.lower()]
+        except KeyError as e:
+            raise ValueError('Supported Postscript/PDF font types are %s' % list(fonttypes)) from e
+            e = None
+
+
+
+_auto_backend_sentinel = object()
+
+def validate_backend(s):
+    if s is _auto_backend_sentinel or backend_registry.is_valid_backend(s):
+        pass
+    return s
+    msg = f'''\'{s}\' is not a valid value for backend; supported values are {backend_registry.list_all()}'''
+    raise ValueError(msg)
+
+
+def _validate_toolbar(s):
+    s = 'toolbar'([
+        'None',
+        'toolbar2',
+        'toolmanager'], ignorecase = True)(s)
+    if s == 'toolmanager':
+        pass
+    _api.warn_external('Treat the new Tool classes introduced in v1.5 as experimental for now; the API and rcParam may change in future versions.')
+    return s
+
+
+def validate_color_or_inherit(s):
+    '''Return a valid color arg.'''
+    if cbook._str_equal(s, 'inherit'):
+        pass
+    return s
+    return validate_color(s)
+
+
+def validate_color_or_auto(s):
+    if cbook._str_equal(s, 'auto'):
+        pass
+    return s
+    return validate_color(s)
+
+
+def validate_color_for_prop_cycle(s):
+    if isinstance(s, str) and re.match('^C[0-9]$', s):
+        pass
+    raise ValueError(f'''Cannot put cycle reference ({s!r}) in prop_cycler''')
+    return validate_color(s)
+
+
+def _validate_color_or_linecolor(s):
+    if cbook._str_equal(s, 'linecolor'):
+        pass
+    return s
+    if cbook._str_equal(s, 'mfc') or cbook._str_equal(s, 'markerfacecolor'):
+        pass
+    return 'markerfacecolor'
+    if cbook._str_equal(s, 'mec') or cbook._str_equal(s, 'markeredgecolor'):
+        pass
+    return 'markeredgecolor'
+    if s is None:
+        pass
+    return None
+    if isinstance(s, str) or len(s) == 6 or len(s) == 8:
+        stmp = '#' + s
+        if is_color_like(stmp):
+            pass
+        return stmp
+    if s.lower() == 'none':
+        pass
+
+
+def validate_color(s):
+    '''Return a valid color arg.'''
+    if isinstance(s, str):
+        if s.lower() == 'none':
+            pass
+        return 'none'
+    if None(s) == 6 or len(s) == 8:
+        stmp = '#' + s
+        if is_color_like(stmp):
+            pass
+    return stmp
+    if is_color_like(s):
+        pass
+    return s
+    
+    try:
+        color = ast.literal_eval(s)
+        if is_color_like(color):
+            pass
+        return color
+        raise ValueError(f'''{s!r} does not look like a color arg''')
+    except (SyntaxError, ValueError):
+        continue
+
+
+validate_colorlist = validate_color(allow_stringlist = True, doc = 'return a list of colorspecs')
+
+def _validate_cmap(s):
+    (str, Colormap)(cmap = s)
+    return s
+
+
+def validate_aspect(s):
+    if s in ('auto', 'equal'):
+        pass
+    return s
+    
+    try:
+        return float(s)
+    except ValueError as e:
+        raise ValueError('not a valid aspect specification') from e
+        e = None
+
+
+
+def validate_fontsize_None(s):
+    if s is not None and s == 'None':
+        pass
+    return None
+    return validate_fontsize(s)
+
+
+def validate_fontsize(s):
+    fontsizes = [
+        'xx-small',
+        'x-small',
+        'small',
+        'medium',
+        'large',
+        'x-large',
+        'xx-large',
+        'smaller',
+        'larger']
+    if isinstance(s, str):
+        pass
+    s = s.lower()
+    if s in fontsizes:
+        pass
+    return s
+    
+    try:
+        return float(s)
+    except ValueError as e:
+        raise ValueError(f'''{s!s} is not a valid font size. Valid font sizes are {', '.join(fontsizes)!s}.''') from e
+        e = None
+
+
+validate_fontsizelist = _listify_validator(validate_fontsize)
+
+def validate_fontweight(s):
+    weights = [
+        'ultralight',
+        'light',
+        'normal',
+        'regular',
+        'book',
+        'medium',
+        'roman',
+        'semibold',
+        'demibold',
+        'demi',
+        'bold',
+        'heavy',
+        'extra bold',
+        'black']
+    if s in weights:
+        pass
+    return s
+    
+    try:
+        return int(s)
+    except (ValueError, TypeError) as e:
+        raise ValueError(f'''{s} is not a valid font weight.''') from e
+        e = None
+
+
+
+def validate_fontstretch(s):
+    stretchvalues = [
+        'ultra-condensed',
+        'extra-condensed',
+        'condensed',
+        'semi-condensed',
+        'normal',
+        'semi-expanded',
+        'expanded',
+        'extra-expanded',
+        'ultra-expanded']
+    if s in stretchvalues:
+        pass
+    return s
+    
+    try:
+        return int(s)
+    except (ValueError, TypeError) as e:
+        raise ValueError(f'''{s} is not a valid font stretch.''') from e
+        e = None
+
+
+
+def validate_font_properties(s):
+    parse_fontconfig_pattern(s)
+    return s
+
+
+def _validate_mathtext_fallback(s):
+    _fallback_fonts = [
+        'cm',
+        'stix',
+        'stixsans']
+    if isinstance(s, str):
+        pass
+    s = s.lower()
+    if s is not None and s == 'none':
+        pass
+    return None
+    if s.lower() in _fallback_fonts:
+        pass
+    return s
+    raise ValueError(f'''{s} is not a valid fallback font name. Valid fallback font names are {','.join(_fallback_fonts)}. Passing \'None\' will turn fallback off.''')
+
+
+def validate_whiskers(s):
+    
+    try:
+        return validate_float(n = 2)(s)
+    except (TypeError, ValueError):
+        
+        try:
+            return float(s)
+        except ValueError as e:
+            raise ValueError('Not a valid whisker value [float, (float, float)]') from e
+            e = None
+
+
+
+
+def validate_ps_distiller(s):
+    if isinstance(s, str):
+        pass
+    s = s.lower()
+    if s in ('none', None, 'false', False):
+        pass
+    return None
+    return ValidateInStrings('ps.usedistiller', [
+        'ghostscript',
+        'xpdf'])(s)
+
+_validate_named_linestyle = [
+    *ls_mapper.keys(),
+    *ls_mapper.values()]['None']['none'][' ']([
+    *ls_mapper.keys(),
+    *ls_mapper.values()]['None']['none'][' '][''], ignorecase = True)
+
+def _validate_linestyle(ls):
+    '''
+A validator for all possible line styles, the named ones *and*
+the on-off ink sequences.
+'''
+    if isinstance(ls, str):
+        
+        try:
+            return _validate_named_linestyle(ls)
+            
+            def _is_iterable_not_string_like(x):
+                if np.iterable(x):
+                    np.iterable(x)
+                return not isinstance(x, (str, bytes, bytearray))
+
+            if _is_iterable_not_string_like(ls):
+                if len(ls) == 2 and _is_iterable_not_string_like(ls[1]):
+                    (offset, onoff) = ls
+                else:
+                    offset = 0
+                    onoff = ls
+                if isinstance(offset, Real) and len(onoff) % 2 == 0 and all(                    (isinstance(elem, Real) for elem in .0)
+):
+                    pass
+            return (offset, onoff)
+            raise ValueError(f'''linestyle {ls!r} is not a valid on-off ink sequence.''')
+        except ValueError:
+            pass
+
+        
+        try:
+            ls = ast.literal_eval(ls)
+            continue
+        except (SyntaxError, ValueError):
+            continue
+
+
+validate_fillstyle = ValidateInStrings('markers.fillstyle', [
+    'full',
+    'left',
+    'right',
+    'bottom',
+    'top',
+    'none'])
+validate_fillstylelist = _listify_validator(validate_fillstyle)
+
+def validate_markevery(s):
+    '''
+Validate the markevery property of a Line2D object.
+
+Parameters
+----------
+s : None, int, (int, int), slice, float, (float, float), or list[int]
+
+Returns
+-------
+None, int, (int, int), slice, float, (float, float), or list[int]
+'''
+    if isinstance(s, (slice, float, int, type(None))):
+        pass
+    return s
+    if isinstance(s, tuple):
+        if len(s) == 2:
+            if all(                (isinstance(e, int) for e in .0)
+) or all(                (isinstance(e, float) for e in .0)
+):
+                pass
+        return s
+    raise TypeError("'markevery' tuple must be pair of ints or of floats")
+    if isinstance(s, list):
+        if all(            (isinstance(e, int) for e in .0)
+):
+            pass
+        return s
+    raise TypeError("'markevery' list must have all elements of type int")
+    raise TypeError("'markevery' is of an invalid type")
+
+validate_markeverylist = _listify_validator(validate_markevery)
+
+def validate_bbox(s):
+    if isinstance(s, str):
+        s = s.lower()
+        if s == 'tight':
+            pass
+        return s
+    if s == 'standard':
+        pass
+    return None
+    raise ValueError("bbox should be 'tight' or 'standard'")
+    if s is not None:
+        pass
+    raise ValueError("bbox should be 'tight' or 'standard'")
+    return s
+
+
+def validate_sketch(s):
+    if isinstance(s, str):
+        s = s.lower().strip()
+        if s.startswith('(') and s.endswith(')'):
+            pass
+    s = s[1:-1]
+    if s == 'none' or s is None:
+        pass
+    return None
+    
+    try:
+        return None(validate_float(n = 3)(s))
+    except ValueError as exc:
+        raise ValueError('Expected a (scale, length, randomness) tuple') from exc
+        exc = None
+
+
+
+def _validate_greaterthan_minushalf(s):
+    s = validate_float(s)
+    if s > -0.5:
+        pass
+    return s
+    raise RuntimeError(f'''Value must be >-0.5; got {s}''')
+
+
+def _validate_greaterequal0_lessequal1(s):
+    s = validate_float(s)
+    if 0 <= s and s <= 1:
+        return s
+    raise RuntimeError(f'''Value must be >=0 and <=1; got {s}''')
+
+
+def _validate_int_greaterequal0(s):
+    s = validate_int(s)
+    if s >= 0:
+        pass
+    return s
+    raise RuntimeError(f'''Value must be >=0; got {s}''')
+
+
+def validate_hatch(s):
+    '''
+Validate a hatch pattern.
+A hatch pattern string can have any sequence of the following
+characters: ``\\ / | - + * . x o O``.
+'''
+    if not isinstance(s, str):
+        pass
+    raise ValueError('Hatch pattern must be a string')
+    str(hatch_pattern = s)
+    unknown = set(s) - {
+        '*',
+        '+',
+        '-',
+        '.',
+        '/',
+        'O',
+        '\\',
+        'o',
+        'x',
+        '|'}
+    if unknown:
+        pass
+    raise ValueError('Unknown hatch symbol(s): %s' % list(unknown))
+    return s
+
+validate_hatchlist = _listify_validator(validate_hatch)
+validate_dashlist = _listify_validator(validate_floatlist)
+
+def _validate_minor_tick_ndivs(n):
+    '''
+Validate ndiv parameter related to the minor ticks.
+It controls the number of minor ticks to be placed between
+two major ticks.
+'''
+    if cbook._str_lower_equal(n, 'auto'):
+        pass
+    return n
+    
+    try:
+        n = _validate_int_greaterequal0(n)
+        return n
+    except (RuntimeError, ValueError):
+        pass
+
+    raise ValueError("'tick.minor.ndivs' must be 'auto' or non-negative int")
+
+_prop_validators = 'color'
+_prop_aliases = {
+    'c': 'color',
+    'lw': 'linewidth',
+    'ls': 'linestyle',
+    'fc': 'facecolor',
+    'ec': 'edgecolor',
+    'mfc': 'markerfacecolor',
+    'mec': 'markeredgecolor',
+    'mew': 'markeredgewidth',
+    'ms': 'markersize' }
+
+def cycler(*args, **kwargs):
+    """
+Create a `~cycler.Cycler` object much like :func:`cycler.cycler`,
+but includes input validation.
+
+Call signatures::
+
+  cycler(cycler)
+  cycler(label=values, label2=values2, ...)
+  cycler(label, values)
+
+Form 1 copies a given `~cycler.Cycler` object.
+
+Form 2 creates a `~cycler.Cycler` which cycles over one or more
+properties simultaneously. If multiple properties are given, their
+value lists must have the same length.
+
+Form 3 creates a `~cycler.Cycler` for a single property. This form
+exists for compatibility with the original cycler. Its use is
+discouraged in favor of the kwarg form, i.e. ``cycler(label=values)``.
+
+Parameters
+----------
+cycler : Cycler
+    Copy constructor for Cycler.
+
+label : str
+    The property key. Must be a valid `.Artist` property.
+    For example, 'color' or 'linestyle'. Aliases are allowed,
+    such as 'c' for 'color' and 'lw' for 'linewidth'.
+
+values : iterable
+    Finite-length iterable of the property values. These values
+    are validated and will raise a ValueError if invalid.
+
+Returns
+-------
+Cycler
+    A new :class:`~cycler.Cycler` for the given properties.
+
+Examples
+--------
+Creating a cycler for a single property:
+
+>>> c = cycler(color=['red', 'green', 'blue'])
+
+Creating a cycler for simultaneously cycling over multiple properties
+(e.g. red circle, green plus, blue cross):
+
+>>> c = cycler(color=['red', 'green', 'blue'],
+...            marker=['o', '+', 'x'])
+
+"""
+    if args and kwargs:
+        pass
+    raise TypeError('cycler() can only accept positional OR keyword arguments -- not both.')
+    if not args and kwargs:
+        pass
+    raise TypeError('cycler() must have positional OR keyword arguments')
+    if len(args) == 1:
+        if not isinstance(args[0], Cycler):
+            pass
+        raise TypeError('If only one positional argument given, it must be a Cycler instance.')
+    return validate_cycler(args[0])
+    if len(args) == 2:
+        pairs = [
+            (args[0], args[1])]
+    elif len(args) > 2:
+        pass
+    raise _api.nargs_error('cycler', '0-2', len(args))
+    pairs = kwargs.items()
+    validated = []
+    for prop, vals in pairs:
+        norm_prop = _prop_aliases.get(prop, prop)
+        validator = _prop_validators.get(norm_prop, None)
+        if validator is None:
+            pass
+        raise TypeError('Unknown artist property: %s' % prop)
+        vals = validator(vals)
+        validated.append((norm_prop, vals))
+    return reduce(operator.add,         (ccycler(k, v) for k, v in .0)
+)
+
+
+class _DunderChecker(ast.NodeVisitor):
+    
+    def visit_Attribute(self, node):
+        if node.attr.startswith('__') and node.attr.endswith('__'):
+            pass
+        raise ValueError('cycler strings with dunders are forbidden')
+        self.generic_visit(node)
+
+
+_validate_named_legend_loc = 'legend.loc'([
+    'best',
+    'upper right',
+    'upper left',
+    'lower left',
+    'lower right',
+    'right',
+    'center left',
+    'center right',
+    'lower center',
+    'upper center',
+    'center'], ignorecase = True)
+
+def _validate_legend_loc(loc):
+    '''
+Confirm that loc is a type which rc.Params["legend.loc"] supports.
+
+.. versionadded:: 3.8
+
+Parameters
+----------
+loc : str | int | (float, float) | str((float, float))
+    The location of the legend.
+
+Returns
+-------
+loc : str | int | (float, float) or raise ValueError exception
+    The location of the legend.
+'''
+    if isinstance(loc, str):
+        
+        try:
+            return _validate_named_legend_loc(loc)
+            if isinstance(loc, int):
+                if 0 <= loc and loc <= 10:
+                    return loc
+            if isinstance(loc, tuple) and len(loc) == 2 and all(                (isinstance(e, Real) for e in .0)
+):
+                pass
+            return loc
+            raise ValueError(f'''{loc} is not a valid legend location.''')
+        except ValueError:
+            pass
+
+        
+        try:
+            loc = ast.literal_eval(loc)
+            continue
+        except (SyntaxError, ValueError):
+            continue
+
+
+
+def validate_cycler(s):
+    '''Return a Cycler object from a string repr or the object itself.'''
+    if isinstance(s, str):
+        
+        try:
+            _DunderChecker().visit(ast.parse(s))
+            s = eval(s, {
+                'cycler': cycler,
+                '__builtins__': { } })
+            if isinstance(s, Cycler):
+                cycler_inst = s
+            else:
+                raise ValueError(f'''Object is not a string or Cycler instance: {s!r}''')
+            unknowns = cycler_inst.keys - (set(_prop_validators) | set(_prop_aliases))
+            if unknowns:
+                pass
+            raise ValueError('Unknown artist properties: %s' % unknowns)
+            checker = set()
+            for prop in cycler_inst.keys:
+                norm_prop = _prop_aliases.get(prop, prop)
+                if norm_prop != prop and norm_prop in cycler_inst.keys:
+                    pass
+                raise ValueError(f'''Cannot specify both {norm_prop!r} and alias {prop!r} in the same prop_cycle''')
+                if norm_prop in checker:
+                    pass
+                raise ValueError(f'''Another property was already aliased to {norm_prop!r}. Collision normalizing {prop!r}.''')
+                checker.update([
+                    norm_prop])
+            if not len(checker) == len(cycler_inst.keys):
+                pass
+            raise AssertionError
+            for prop in cycler_inst.keys:
+                norm_prop = _prop_aliases.get(prop, prop)
+                cycler_inst.change_key(prop, norm_prop)
+            for key, vals in cycler_inst.by_key().items():
+                _prop_validators[key](vals)
+            return cycler_inst
+        except BaseException as e:
+            raise ValueError(f'''{s!r} is not a valid cycler construction: {e}''') from e
+            e = None
+
+
+
+def validate_hist_bins(s):
+    valid_strs = [
+        'auto',
+        'sturges',
+        'fd',
+        'doane',
+        'scott',
+        'rice',
+        'sqrt']
+    if isinstance(s, str) and s in valid_strs:
+        pass
+    return s
+    
+    try:
+        return int(s)
+    except (TypeError, ValueError):
+        pass
+
+    
+    try:
+        return validate_floatlist(s)
+    except ValueError:
+        pass
+
+    raise ValueError(f'''\'hist.bins\' must be one of {valid_strs}, an int or a sequence of floats''')
+
+
+class _ignorecase(list):
+    '''A marker class indicating that a list-of-str is case-insensitive.'''
+    pass
+
+
+def _convert_validator_spec(key, conv):
+    if isinstance(conv, list):
+        ignorecase = isinstance(conv, _ignorecase)
+    return key(conv, ignorecase = ignorecase)
+    return conv
+
+_validators = {
+    **'figure.figsize',
+    **{ },
+    **{ },
+    **{ },
+    **{ } }
+_hardcoded_defaults = {
+    '_internal.classic_mode': False }
+_validators = { k: _convert_validator_spec(k, conv) for k, conv in _validators.items() }
+return None
+{
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ } }
+[
+    *ls_mapper.keys(),
+    *ls_mapper.values()]['None']['none']

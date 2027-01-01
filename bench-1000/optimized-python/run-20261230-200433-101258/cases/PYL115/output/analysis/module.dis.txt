@@ -1,0 +1,225 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 (0)
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (sys)
+               STORE_NAME               0 (sys)
+
+   2           NOP
+
+   3   L1:     LOAD_CONST               0 (0)
+               LOAD_CONST               2 (('cdll', 'c_void_p', 'c_char_p', 'util'))
+               IMPORT_NAME              1 (ctypes)
+               IMPORT_FROM              2 (cdll)
+               STORE_NAME               2 (cdll)
+               IMPORT_FROM              3 (c_void_p)
+               STORE_NAME               3 (c_void_p)
+               IMPORT_FROM              4 (c_char_p)
+               STORE_NAME               4 (c_char_p)
+               IMPORT_FROM              5 (util)
+               STORE_NAME               5 (util)
+               POP_TOP
+
+  13   L2:     LOAD_NAME                5 (util)
+               LOAD_ATTR               12 (find_library)
+               PUSH_NULL
+               LOAD_CONST               3 ('objc')
+               CALL                     1
+               STORE_NAME               7 (lib)
+
+  14           LOAD_NAME                7 (lib)
+               POP_JUMP_IF_NOT_NONE     8 (to L3)
+
+  16           LOAD_NAME                8 (ImportError)
+               PUSH_NULL
+               LOAD_CONST               4 ("ObjC runtime library couldn't be loaded")
+               CALL                     1
+               RAISE_VARARGS            1
+
+  18   L3:     LOAD_NAME                2 (cdll)
+               LOAD_ATTR               18 (LoadLibrary)
+               PUSH_NULL
+               LOAD_NAME                7 (lib)
+               CALL                     1
+               STORE_NAME              10 (objc)
+
+  19           LOAD_NAME                3 (c_void_p)
+               LOAD_NAME               10 (objc)
+               LOAD_ATTR               22 (objc_getClass)
+               STORE_ATTR              12 (restype)
+
+  20           LOAD_NAME                4 (c_char_p)
+               BUILD_LIST               1
+               LOAD_NAME               10 (objc)
+               LOAD_ATTR               22 (objc_getClass)
+               STORE_ATTR              13 (argtypes)
+
+  21           LOAD_NAME                3 (c_void_p)
+               LOAD_NAME               10 (objc)
+               LOAD_ATTR               28 (sel_registerName)
+               STORE_ATTR              12 (restype)
+
+  22           LOAD_NAME                4 (c_char_p)
+               BUILD_LIST               1
+               LOAD_NAME               10 (objc)
+               LOAD_ATTR               28 (sel_registerName)
+               STORE_ATTR              13 (argtypes)
+
+  25   L4:     LOAD_CONST               7 (<code object get_platform_ios at 0x000002319FE9CC20, file "_ios_support.py", line 25>)
+               MAKE_FUNCTION
+               STORE_NAME              17 (get_platform_ios)
+               RETURN_CONST             1 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+   4           LOAD_NAME                8 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       22 (to L7)
+               POP_TOP
+
+   8           LOAD_NAME               15 (print)
+               PUSH_NULL
+               LOAD_CONST               5 ("ctypes isn't available; iOS system calls will not be available")
+               LOAD_NAME                0 (sys)
+               LOAD_ATTR               32 (stderr)
+               LOAD_CONST               6 (('file',))
+               CALL_KW                  2
+               POP_TOP
+
+   9           LOAD_CONST               1 (None)
+               STORE_NAME              10 (objc)
+       L6:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 31 (to L4)
+
+   4   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object get_platform_ios at 0x000002319FE9CC20, file "_ios_support.py", line 25>:
+ 25           RESUME                   0
+
+ 27           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (implementation)
+              LOAD_ATTR                4 (_multiarch)
+              LOAD_ATTR                7 (endswith + NULL|self)
+              LOAD_CONST               1 ('simulator')
+              CALL                     1
+              STORE_FAST               0 (is_simulator)
+
+ 30           LOAD_GLOBAL              8 (objc)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L1)
+
+ 31           RETURN_CONST             0 (None)
+
+ 34   L1:     LOAD_GLOBAL             10 (c_void_p)
+              LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               12 (objc_msgSend)
+              STORE_ATTR               7 (restype)
+
+ 36           LOAD_GLOBAL             10 (c_void_p)
+              LOAD_GLOBAL             10 (c_void_p)
+              BUILD_LIST               2
+              LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               12 (objc_msgSend)
+              STORE_ATTR               8 (argtypes)
+
+ 40           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               19 (objc_getClass + NULL|self)
+              LOAD_CONST               2 (b'UIDevice')
+              CALL                     1
+              STORE_FAST               1 (UIDevice)
+
+ 41           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               21 (sel_registerName + NULL|self)
+              LOAD_CONST               3 (b'currentDevice')
+              CALL                     1
+              STORE_FAST               2 (SEL_currentDevice)
+
+ 42           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               13 (objc_msgSend + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (UIDevice, SEL_currentDevice)
+              CALL                     2
+              STORE_FAST               3 (device)
+
+ 46           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               21 (sel_registerName + NULL|self)
+              LOAD_CONST               4 (b'systemVersion')
+              CALL                     1
+              STORE_FAST               4 (SEL_systemVersion)
+
+ 47           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               13 (objc_msgSend + NULL|self)
+              LOAD_FAST_LOAD_FAST     52 (device, SEL_systemVersion)
+              CALL                     2
+              STORE_FAST               5 (device_systemVersion)
+
+ 51           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               21 (sel_registerName + NULL|self)
+              LOAD_CONST               5 (b'systemName')
+              CALL                     1
+              STORE_FAST               6 (SEL_systemName)
+
+ 52           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               13 (objc_msgSend + NULL|self)
+              LOAD_FAST_LOAD_FAST     54 (device, SEL_systemName)
+              CALL                     2
+              STORE_FAST               7 (device_systemName)
+
+ 56           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               21 (sel_registerName + NULL|self)
+              LOAD_CONST               6 (b'model')
+              CALL                     1
+              STORE_FAST               8 (SEL_model)
+
+ 57           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               13 (objc_msgSend + NULL|self)
+              LOAD_FAST_LOAD_FAST     56 (device, SEL_model)
+              CALL                     2
+              STORE_FAST               9 (device_model)
+
+ 60           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               21 (sel_registerName + NULL|self)
+              LOAD_CONST               7 (b'UTF8String')
+              CALL                     1
+              STORE_FAST              10 (SEL_UTF8String)
+
+ 61           LOAD_GLOBAL             22 (c_char_p)
+              LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               12 (objc_msgSend)
+              STORE_ATTR               7 (restype)
+
+ 67           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               13 (objc_msgSend + NULL|self)
+              LOAD_FAST_LOAD_FAST    122 (device_systemName, SEL_UTF8String)
+              CALL                     2
+              LOAD_ATTR               25 (decode + NULL|self)
+              CALL                     0
+              STORE_FAST              11 (system)
+
+ 68           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               13 (objc_msgSend + NULL|self)
+              LOAD_FAST_LOAD_FAST     90 (device_systemVersion, SEL_UTF8String)
+              CALL                     2
+              LOAD_ATTR               25 (decode + NULL|self)
+              CALL                     0
+              STORE_FAST              12 (release)
+
+ 69           LOAD_GLOBAL              8 (objc)
+              LOAD_ATTR               13 (objc_msgSend + NULL|self)
+              LOAD_FAST_LOAD_FAST    154 (device_model, SEL_UTF8String)
+              CALL                     2
+              LOAD_ATTR               25 (decode + NULL|self)
+              CALL                     0
+              STORE_FAST              13 (model)
+
+ 71           LOAD_FAST_LOAD_FAST    188 (system, release)
+              LOAD_FAST_LOAD_FAST    208 (model, is_simulator)
+              BUILD_TUPLE              4
+              RETURN_VALUE

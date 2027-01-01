@@ -1,0 +1,233 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (numpy)
+              STORE_NAME               1 (np)
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('_get_nan',))
+              IMPORT_NAME              2 (scipy._lib._util)
+              IMPORT_FROM              3 (_get_nan)
+              STORE_NAME               3 (_get_nan)
+              POP_TOP
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('array_namespace',))
+              IMPORT_NAME              4 (scipy._lib._array_api)
+              IMPORT_FROM              5 (array_namespace)
+              STORE_NAME               5 (array_namespace)
+              POP_TOP
+
+  6           LOAD_CONST               4 (1)
+              LOAD_CONST               5 (('_axis_nan_policy_factory',))
+              IMPORT_NAME              6 (_axis_nan_policy)
+              IMPORT_FROM              7 (_axis_nan_policy_factory)
+              STORE_NAME               7 (_axis_nan_policy_factory)
+              POP_TOP
+
+  9           LOAD_NAME                7 (_axis_nan_policy_factory)
+              PUSH_NULL
+
+ 10           LOAD_CONST               6 (<code object <lambda> at 0x000001BF58BFC850, file "scipy/stats/_variation.py", line 10>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 (1)
+              LOAD_CONST               7 (<code object <lambda> at 0x000001BF58BFC9F0, file "scipy/stats/_variation.py", line 10>)
+              MAKE_FUNCTION
+
+  9           LOAD_CONST               8 (('n_outputs', 'result_to_tuple'))
+              CALL_KW                  3
+
+ 12           LOAD_CONST              12 ((0, 'propagate', 0))
+              LOAD_CONST               9 (False)
+              LOAD_CONST              10 (('keepdims',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST              11 (<code object variation at 0x000001BF58524D40, file "scipy/stats/_variation.py", line 9>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+  9           CALL                     0
+
+ 12           STORE_NAME               8 (variation)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object <lambda> at 0x000001BF58BFC850, file "scipy/stats/_variation.py", line 10>:
+ 10           RESUME                   0
+              LOAD_FAST                0 (x)
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001BF58BFC9F0, file "scipy/stats/_variation.py", line 10>:
+ 10           RESUME                   0
+              LOAD_FAST                0 (x)
+              BUILD_TUPLE              1
+              RETURN_VALUE
+
+Disassembly of <code object variation at 0x000001BF58524D40, file "scipy/stats/_variation.py", line 9>:
+   9            RESUME                   0
+
+  97            LOAD_GLOBAL              1 (array_namespace + NULL)
+                LOAD_FAST                0 (a)
+                CALL                     1
+                STORE_FAST               5 (xp)
+
+  98            LOAD_FAST                5 (xp)
+                LOAD_ATTR                3 (asarray + NULL|self)
+                LOAD_FAST                0 (a)
+                CALL                     1
+                STORE_FAST               0 (a)
+
+ 101            LOAD_FAST                1 (axis)
+                POP_JUMP_IF_NOT_NONE    20 (to L1)
+
+ 102            LOAD_FAST                5 (xp)
+                LOAD_ATTR                5 (reshape + NULL|self)
+                LOAD_FAST                0 (a)
+                LOAD_CONST               2 ((-1,))
+                CALL                     2
+                STORE_FAST               0 (a)
+
+ 103            LOAD_CONST               3 (0)
+                STORE_FAST               1 (axis)
+
+ 105    L1:     LOAD_FAST                0 (a)
+                LOAD_ATTR                6 (shape)
+                LOAD_FAST                1 (axis)
+                BINARY_SUBSCR
+                STORE_FAST               6 (n)
+
+ 107            LOAD_FAST                0 (a)
+                LOAD_ATTR                8 (size)
+                LOAD_CONST               3 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         5 (to L2)
+                LOAD_FAST_LOAD_FAST     54 (ddof, n)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       58 (to L3)
+
+ 110    L2:     LOAD_GLOBAL             11 (list + NULL)
+                LOAD_FAST                0 (a)
+                LOAD_ATTR                6 (shape)
+                CALL                     1
+                STORE_FAST               7 (shape)
+
+ 111            LOAD_FAST                7 (shape)
+                LOAD_ATTR               13 (pop + NULL|self)
+                LOAD_FAST                1 (axis)
+                CALL                     1
+                POP_TOP
+
+ 112            LOAD_GLOBAL             15 (_get_nan + NULL)
+                LOAD_FAST                0 (a)
+                LOAD_GLOBAL             17 (tuple + NULL)
+                LOAD_FAST                7 (shape)
+                CALL                     1
+                LOAD_FAST                5 (xp)
+                LOAD_CONST               4 (('shape', 'xp'))
+                CALL_KW                  3
+                RETURN_VALUE
+
+ 114    L3:     LOAD_FAST                5 (xp)
+                LOAD_ATTR               19 (mean + NULL|self)
+                LOAD_FAST_LOAD_FAST      1 (a, axis)
+                LOAD_CONST               5 (('axis',))
+                CALL_KW                  2
+                STORE_FAST               8 (mean_a)
+
+ 116            LOAD_FAST_LOAD_FAST     54 (ddof, n)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       97 (to L5)
+
+ 118            LOAD_FAST                5 (xp)
+                LOAD_ATTR               21 (std + NULL|self)
+                LOAD_FAST_LOAD_FAST      1 (a, axis)
+                LOAD_CONST               3 (0)
+                LOAD_CONST               6 (('axis', 'correction'))
+                CALL_KW                  3
+                STORE_FAST               9 (std_a)
+
+ 119            LOAD_FAST                5 (xp)
+                LOAD_ATTR               23 (where + NULL|self)
+                LOAD_FAST                9 (std_a)
+                LOAD_CONST               3 (0)
+                COMPARE_OP             132 (>)
+                LOAD_FAST                5 (xp)
+                LOAD_ATTR               25 (copysign + NULL|self)
+                LOAD_FAST                5 (xp)
+                LOAD_ATTR               26 (inf)
+                LOAD_FAST                8 (mean_a)
+                CALL                     2
+                LOAD_FAST                5 (xp)
+                LOAD_ATTR               28 (nan)
+                CALL                     3
+                STORE_FAST              10 (result)
+
+ 120            LOAD_FAST               10 (result)
+                LOAD_ATTR               30 (ndim)
+                LOAD_CONST               3 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L4)
+                LOAD_FAST               10 (result)
+                LOAD_CONST               7 (())
+                BINARY_SUBSCR
+                RETURN_VALUE
+        L4:     LOAD_FAST               10 (result)
+                RETURN_VALUE
+
+ 122    L5:     LOAD_GLOBAL             32 (np)
+                LOAD_ATTR               34 (errstate)
+                PUSH_NULL
+                LOAD_CONST               8 ('ignore')
+                LOAD_CONST               8 ('ignore')
+                LOAD_CONST               9 (('divide', 'invalid'))
+                CALL_KW                  2
+                BEFORE_WITH
+        L6:     POP_TOP
+
+ 123            LOAD_FAST                5 (xp)
+                LOAD_ATTR               21 (std + NULL|self)
+                LOAD_FAST_LOAD_FAST      1 (a, axis)
+                LOAD_FAST                3 (ddof)
+                LOAD_CONST               6 (('axis', 'correction'))
+                CALL_KW                  3
+                STORE_FAST               9 (std_a)
+
+ 124            LOAD_FAST_LOAD_FAST    152 (std_a, mean_a)
+                BINARY_OP               11 (/)
+                STORE_FAST              10 (result)
+
+ 122    L7:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+
+ 126    L8:     LOAD_FAST_CHECK         10 (result)
+                LOAD_ATTR               30 (ndim)
+                LOAD_CONST               3 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L9)
+                LOAD_FAST               10 (result)
+                LOAD_CONST               7 (())
+                BINARY_SUBSCR
+                RETURN_VALUE
+        L9:     LOAD_FAST               10 (result)
+                RETURN_VALUE
+
+ 122   L10:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L11)
+                RERAISE                  2
+       L11:     POP_TOP
+       L12:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 37 (to L8)
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L6 to L7 -> L10 [1] lasti
+  L10 to L12 -> L13 [3] lasti

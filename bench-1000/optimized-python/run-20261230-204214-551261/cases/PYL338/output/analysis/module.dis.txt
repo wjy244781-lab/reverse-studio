@@ -1,0 +1,301 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ("\nHandlers for IPythonDirective's @doctest pseudo-decorator.\n\nThe Sphinx extension that provides support for embedded IPython code provides\na pseudo-decorator @doctest, which treats the input/output block as a\ndoctest, raising a RuntimeError during doc generation if the actual output\n(after running the input) does not match the expected output.\n\nAn example usage is:\n\n.. code-block:: rst\n\n   .. ipython::\n\n        In [1]: x = 1\n\n        @doctest\n        In [2]: x + 2\n        Out[3]: 3\n\nOne can also provide arguments to the decorator. The first argument should be\nthe name of a custom handler. The specification of any other arguments is\ndetermined by the handler. For example,\n\n.. code-block:: rst\n\n      .. ipython::\n\n         @doctest float\n         In [154]: 0.1 + 0.2\n         Out[154]: 0.3\n\nallows the actual output ``0.30000000000000004`` to match the expected output\ndue to a comparison with `np.allclose`.\n\nThis module contains handlers for the @doctest pseudo-decorator. Handlers\nshould have the following function signature::\n\n    handler(sphinx_shell, args, input_lines, found, submitted)\n\nwhere `sphinx_shell` is the embedded Sphinx shell, `args` contains the list\nof arguments that follow: '@doctest handler_name', `input_lines` contains\na list of the lines relevant to the current doctest, `found` is a string\ncontaining the output from the IPython shell, and `submitted` is a string\ncontaining the expected output from the IPython shell.\n\nHandlers must be registered in the `doctests` dict at the end of this module.\n\n")
+              STORE_NAME               0 (__doc__)
+
+ 51           LOAD_CONST               1 (<code object str_to_array at 0x00000277E853A330, file "IPython/sphinxext/custom_doctests.py", line 51>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (str_to_array)
+
+ 85           LOAD_CONST               2 (<code object float_doctest at 0x00000277E87295D0, file "IPython/sphinxext/custom_doctests.py", line 85>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (float_doctest)
+
+154           LOAD_CONST               3 ('float')
+              LOAD_NAME                2 (float_doctest)
+
+153           BUILD_MAP                1
+              STORE_NAME               3 (doctests)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object str_to_array at 0x00000277E853A330, file "IPython/sphinxext/custom_doctests.py", line 51>:
+ 51           RESUME                   0
+
+ 68           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (numpy)
+              STORE_FAST               1 (np)
+
+ 72           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('inf', 'nan'))
+              IMPORT_NAME              0 (numpy)
+              IMPORT_FROM              1 (inf)
+              STORE_FAST               2 (inf)
+              IMPORT_FROM              2 (nan)
+              STORE_FAST               3 (nan)
+              POP_TOP
+
+ 74           LOAD_FAST                0 (s)
+              LOAD_ATTR                7 (startswith + NULL|self)
+              LOAD_CONST               4 ('array')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L1)
+
+ 76           LOAD_FAST                0 (s)
+              LOAD_CONST               5 (6)
+              LOAD_CONST               6 (-1)
+              BINARY_SLICE
+              STORE_FAST               0 (s)
+
+ 78   L1:     LOAD_FAST                0 (s)
+              LOAD_ATTR                7 (startswith + NULL|self)
+              LOAD_CONST               7 ('[')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L2)
+
+ 79           LOAD_FAST                1 (np)
+              LOAD_ATTR                9 (array + NULL|self)
+              LOAD_GLOBAL             11 (eval + NULL)
+              LOAD_FAST                0 (s)
+              CALL                     1
+              LOAD_GLOBAL             12 (float)
+              LOAD_CONST               8 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               4 (a)
+
+ 83           LOAD_FAST                4 (a)
+              RETURN_VALUE
+
+ 82   L2:     LOAD_FAST                1 (np)
+              LOAD_ATTR               15 (atleast_1d + NULL|self)
+              LOAD_GLOBAL             13 (float + NULL)
+              LOAD_FAST                0 (s)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               4 (a)
+
+ 83           LOAD_FAST                4 (a)
+              RETURN_VALUE
+
+Disassembly of <code object float_doctest at 0x00000277E87295D0, file "IPython/sphinxext/custom_doctests.py", line 85>:
+  85            RESUME                   0
+
+ 100            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              0 (numpy)
+                STORE_FAST               5 (np)
+
+ 102            LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST                1 (args)
+                CALL                     1
+                LOAD_CONST               3 (2)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L1)
+
+ 103            LOAD_CONST               4 (1e-05)
+                STORE_FAST               6 (rtol)
+
+ 104            LOAD_CONST               5 (1e-08)
+                STORE_FAST               7 (atol)
+                JUMP_FORWARD            29 (to L3)
+
+ 107    L1:     NOP
+
+ 108    L2:     LOAD_GLOBAL              5 (float + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               3 (2)
+                BINARY_SUBSCR
+                CALL                     1
+                STORE_FAST               6 (rtol)
+
+ 109            LOAD_GLOBAL              5 (float + NULL)
+                LOAD_FAST                1 (args)
+                LOAD_CONST               6 (3)
+                BINARY_SUBSCR
+                CALL                     1
+                STORE_FAST               7 (atol)
+
+ 115    L3:     NOP
+
+ 116    L4:     LOAD_GLOBAL             11 (str_to_array + NULL)
+                LOAD_FAST                4 (submitted)
+                CALL                     1
+                STORE_FAST               4 (submitted)
+
+ 117            LOAD_GLOBAL             11 (str_to_array + NULL)
+                LOAD_FAST                3 (found)
+                CALL                     1
+                STORE_FAST               3 (found)
+
+ 122    L5:     LOAD_FAST                5 (np)
+                LOAD_ATTR               13 (isnan + NULL|self)
+                LOAD_FAST                3 (found)
+                CALL                     1
+                STORE_FAST               9 (found_isnan)
+
+ 123            LOAD_FAST                5 (np)
+                LOAD_ATTR               13 (isnan + NULL|self)
+                LOAD_FAST                4 (submitted)
+                CALL                     1
+                STORE_FAST              10 (submitted_isnan)
+
+ 124            LOAD_FAST                5 (np)
+                LOAD_ATTR               15 (allclose + NULL|self)
+                LOAD_FAST_LOAD_FAST    154 (found_isnan, submitted_isnan)
+                CALL                     2
+                TO_BOOL
+                UNARY_NOT
+                STORE_FAST              11 (error)
+
+ 125            LOAD_FAST_LOAD_FAST    181 (error, np)
+                LOAD_ATTR               15 (allclose + NULL|self)
+                LOAD_FAST_LOAD_FAST     57 (found, found_isnan)
+                UNARY_INVERT
+                BINARY_SUBSCR
+
+ 126            LOAD_FAST_LOAD_FAST     74 (submitted, submitted_isnan)
+                UNARY_INVERT
+                BINARY_SUBSCR
+
+ 127            LOAD_FAST_LOAD_FAST    103 (rtol, atol)
+
+ 125            LOAD_CONST               8 (('rtol', 'atol'))
+                CALL_KW                  4
+                TO_BOOL
+                UNARY_NOT
+                BINARY_OP               20 (|=)
+                STORE_FAST              11 (error)
+
+ 129    L6:     LOAD_CONST              10 ('    ')
+                STORE_FAST              12 (TAB)
+
+ 130            LOAD_FAST                0 (sphinx_shell)
+                LOAD_ATTR               16 (directive)
+                STORE_FAST              13 (directive)
+
+ 131            LOAD_FAST               13 (directive)
+                POP_JUMP_IF_NOT_NONE     5 (to L7)
+
+ 132            LOAD_CONST              11 ('Unavailable')
+                STORE_FAST              14 (source)
+
+ 133            LOAD_CONST              11 ('Unavailable')
+                STORE_FAST              15 (content)
+                JUMP_FORWARD            79 (to L12)
+
+ 135    L7:     LOAD_FAST               13 (directive)
+                LOAD_ATTR               18 (state)
+                LOAD_ATTR               20 (document)
+                LOAD_ATTR               22 (current_source)
+                STORE_FAST              14 (source)
+
+ 137            LOAD_CONST              12 ('\n')
+                LOAD_ATTR               25 (join + NULL|self)
+                LOAD_FAST               13 (directive)
+                LOAD_ATTR               26 (content)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     16 (line)
+                SWAP                     2
+        L8:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L9:     FOR_ITER                 8 (to L10)
+                STORE_FAST              16 (line)
+                LOAD_FAST               12 (TAB)
+                LOAD_FAST               16 (line)
+                BINARY_OP                0 (+)
+                LIST_APPEND              2
+                JUMP_BACKWARD           10 (to L9)
+       L10:     END_FOR
+                POP_TOP
+       L11:     SWAP                     2
+                STORE_FAST              16 (line)
+                CALL                     1
+                STORE_FAST              15 (content)
+
+ 139   L12:     LOAD_FAST               11 (error)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       65 (to L13)
+
+ 141            LOAD_CONST              13 ('doctest float comparison failure\n\nDocument source: {0}\n\nRaw content: \n{1}\n\nOn input line(s):\n{TAB}{2}\n\nwe found output:\n{TAB}{3}\n\ninstead of the expected:\n{TAB}{4}\n\n')
+                STORE_FAST               8 (e)
+
+ 147            LOAD_FAST                8 (e)
+                LOAD_ATTR                9 (format + NULL|self)
+                LOAD_FAST_LOAD_FAST    239 (source, content)
+                LOAD_CONST              12 ('\n')
+                LOAD_ATTR               25 (join + NULL|self)
+                LOAD_FAST                2 (input_lines)
+                CALL                     1
+                LOAD_GLOBAL             29 (repr + NULL)
+                LOAD_FAST                3 (found)
+                CALL                     1
+
+ 148            LOAD_GLOBAL             29 (repr + NULL)
+                LOAD_FAST                4 (submitted)
+                CALL                     1
+                LOAD_FAST               12 (TAB)
+
+ 147            LOAD_CONST              14 (('TAB',))
+                CALL_KW                  6
+                STORE_FAST               8 (e)
+
+ 149            LOAD_GLOBAL             31 (RuntimeError + NULL)
+                LOAD_FAST                8 (e)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 139   L13:     RETURN_CONST             2 (None)
+
+  --   L14:     PUSH_EXC_INFO
+
+ 110            LOAD_GLOBAL              6 (IndexError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       30 (to L15)
+                POP_TOP
+
+ 111            LOAD_CONST               7 ('Both `rtol` and `atol` must be specified if either are specified: {0}')
+
+ 112            LOAD_ATTR                9 (format + NULL|self)
+                LOAD_FAST                1 (args)
+                CALL                     1
+
+ 111            STORE_FAST               8 (e)
+
+ 113            LOAD_GLOBAL              7 (IndexError + NULL)
+                LOAD_FAST                8 (e)
+                CALL                     1
+                LOAD_FAST                8 (e)
+                RAISE_VARARGS            2
+
+ 110   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L17:     PUSH_EXC_INFO
+
+ 118            POP_TOP
+
+ 120            LOAD_CONST               9 (True)
+                STORE_FAST              11 (error)
+       L18:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 223 (to L6)
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L20:     SWAP                     2
+                POP_TOP
+
+ 137            SWAP                     2
+                STORE_FAST              16 (line)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L3 -> L14 [0]
+  L4 to L5 -> L17 [0]
+  L8 to L11 -> L20 [4]
+  L14 to L16 -> L16 [1] lasti
+  L17 to L18 -> L19 [1] lasti

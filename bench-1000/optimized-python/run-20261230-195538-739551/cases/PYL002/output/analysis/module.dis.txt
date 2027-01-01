@@ -1,0 +1,817 @@
+  0           RESUME                   0
+
+ 21           LOAD_CONST               0 ("\nKeymap contains functions for parsing keyspecs and turning keyspecs into\nappropriate sequences.\n\nA keyspec is a string representing a sequence of key presses that can\nbe bound to a command. All characters other than the backslash represent\nthemselves. In the traditional manner, a backslash introduces an escape\nsequence.\n\npyrepl uses its own keyspec format that is meant to be a strict superset of\nreadline's KEYSEQ format. This means that if a spec is found that readline\naccepts that this doesn't, it should be logged as a bug. Note that this means\nwe're using the `\\C-o' style of readline's keyspec, not the `Control-o' sort.\n\nThe extension to readline is that the sequence \\<KEY> denotes the\nsequence of characters produced by hitting KEY.\n\nExamples:\n`a'      - what you get when you hit the `a' key\n`\\EOA'  - Escape - O - A (up, on my terminal)\n`\\<UP>' - the up arrow key\n`\\<up>' - ditto (keynames are case-insensitive)\n`\\C-o', `\\c-o'  - control-o\n`\\M-.'  - meta-period\n`\\E.'   - ditto (that's how meta works for pyrepl)\n`\\<tab>', `\\<TAB>', `\\t', `\\011', '\\x09', '\\X09', '\\C-i', '\\C-I'\n   - all of these are the tab character.\n")
+              STORE_NAME               0 (__doc__)
+
+ 51           LOAD_CONST               1 ('\\')
+
+ 52           LOAD_CONST               2 ("'")
+
+ 53           LOAD_CONST               3 ('"')
+
+ 54           LOAD_CONST               4 ('\x07')
+
+ 55           LOAD_CONST               5 ('\x08')
+
+ 56           LOAD_CONST               6 ('\x1b')
+
+ 57           LOAD_CONST               7 ('\x0c')
+
+ 58           LOAD_CONST               8 ('\n')
+
+ 59           LOAD_CONST               9 ('\r')
+
+ 60           LOAD_CONST              10 ('\t')
+
+ 61           LOAD_CONST              11 ('\x0b')
+
+ 50           LOAD_CONST              12 (('\\', "'", '"', 'a', 'b', 'e', 'f', 'n', 'r', 't', 'v'))
+              BUILD_CONST_KEY_MAP     11
+              STORE_NAME               1 (_escapes)
+
+ 64           BUILD_MAP                0
+
+ 65           LOAD_CONST              13 ('backspace')
+              LOAD_CONST              13 ('backspace')
+
+ 64           MAP_ADD                  1
+
+ 66           LOAD_CONST              14 ('delete')
+              LOAD_CONST              14 ('delete')
+
+ 64           MAP_ADD                  1
+
+ 67           LOAD_CONST              15 ('down')
+              LOAD_CONST              15 ('down')
+
+ 64           MAP_ADD                  1
+
+ 68           LOAD_CONST              16 ('end')
+              LOAD_CONST              16 ('end')
+
+ 64           MAP_ADD                  1
+
+ 69           LOAD_CONST              17 ('enter')
+              LOAD_CONST               9 ('\r')
+
+ 64           MAP_ADD                  1
+
+ 70           LOAD_CONST              18 ('escape')
+              LOAD_CONST               6 ('\x1b')
+
+ 64           MAP_ADD                  1
+
+ 71           LOAD_CONST              19 ('f1')
+              LOAD_CONST              19 ('f1')
+
+ 64           MAP_ADD                  1
+
+ 72           LOAD_CONST              20 ('f2')
+              LOAD_CONST              20 ('f2')
+
+ 64           MAP_ADD                  1
+
+ 73           LOAD_CONST              21 ('f3')
+              LOAD_CONST              21 ('f3')
+
+ 64           MAP_ADD                  1
+
+ 74           LOAD_CONST              22 ('f4')
+              LOAD_CONST              22 ('f4')
+
+ 64           MAP_ADD                  1
+
+ 75           LOAD_CONST              23 ('f5')
+              LOAD_CONST              23 ('f5')
+
+ 64           MAP_ADD                  1
+
+ 76           LOAD_CONST              24 ('f6')
+              LOAD_CONST              24 ('f6')
+
+ 64           MAP_ADD                  1
+
+ 77           LOAD_CONST              25 ('f7')
+              LOAD_CONST              25 ('f7')
+
+ 64           MAP_ADD                  1
+
+ 78           LOAD_CONST              26 ('f8')
+              LOAD_CONST              26 ('f8')
+
+ 64           MAP_ADD                  1
+
+ 79           LOAD_CONST              27 ('f9')
+              LOAD_CONST              27 ('f9')
+
+ 64           MAP_ADD                  1
+
+ 80           LOAD_CONST              28 ('f10')
+              LOAD_CONST              28 ('f10')
+
+ 64           MAP_ADD                  1
+
+ 81           LOAD_CONST              29 ('f11')
+              LOAD_CONST              29 ('f11')
+
+ 64           MAP_ADD                  1
+              BUILD_MAP                0
+
+ 82           LOAD_CONST              30 ('f12')
+              LOAD_CONST              30 ('f12')
+
+ 64           MAP_ADD                  1
+
+ 83           LOAD_CONST              31 ('f13')
+              LOAD_CONST              31 ('f13')
+
+ 64           MAP_ADD                  1
+
+ 84           LOAD_CONST              32 ('f14')
+              LOAD_CONST              32 ('f14')
+
+ 64           MAP_ADD                  1
+
+ 85           LOAD_CONST              33 ('f15')
+              LOAD_CONST              33 ('f15')
+
+ 64           MAP_ADD                  1
+
+ 86           LOAD_CONST              34 ('f16')
+              LOAD_CONST              34 ('f16')
+
+ 64           MAP_ADD                  1
+
+ 87           LOAD_CONST              35 ('f17')
+              LOAD_CONST              35 ('f17')
+
+ 64           MAP_ADD                  1
+
+ 88           LOAD_CONST              36 ('f18')
+              LOAD_CONST              36 ('f18')
+
+ 64           MAP_ADD                  1
+
+ 89           LOAD_CONST              37 ('f19')
+              LOAD_CONST              37 ('f19')
+
+ 64           MAP_ADD                  1
+
+ 90           LOAD_CONST              38 ('f20')
+              LOAD_CONST              38 ('f20')
+
+ 64           MAP_ADD                  1
+
+ 91           LOAD_CONST              39 ('home')
+              LOAD_CONST              39 ('home')
+
+ 64           MAP_ADD                  1
+
+ 92           LOAD_CONST              40 ('insert')
+              LOAD_CONST              40 ('insert')
+
+ 64           MAP_ADD                  1
+
+ 93           LOAD_CONST              41 ('left')
+              LOAD_CONST              41 ('left')
+
+ 64           MAP_ADD                  1
+
+ 94           LOAD_CONST              42 ('page down')
+              LOAD_CONST              42 ('page down')
+
+ 64           MAP_ADD                  1
+
+ 95           LOAD_CONST              43 ('page up')
+              LOAD_CONST              43 ('page up')
+
+ 64           MAP_ADD                  1
+
+ 96           LOAD_CONST              44 ('return')
+              LOAD_CONST               9 ('\r')
+
+ 64           MAP_ADD                  1
+
+ 97           LOAD_CONST              45 ('right')
+              LOAD_CONST              45 ('right')
+
+ 64           MAP_ADD                  1
+
+ 98           LOAD_CONST              46 ('space')
+              LOAD_CONST              47 (' ')
+
+ 64           MAP_ADD                  1
+              DICT_UPDATE              1
+
+ 99           LOAD_CONST              10 ('\t')
+
+100           LOAD_CONST              48 ('up')
+
+ 64           LOAD_CONST              49 (('tab', 'up'))
+              BUILD_CONST_KEY_MAP      2
+              DICT_UPDATE              1
+              STORE_NAME               2 (_keynames)
+
+104           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              50 (<code object KeySpecError at 0x000001D611266090, file "_pyrepl/keymap.py", line 104>)
+              MAKE_FUNCTION
+              LOAD_CONST              51 ('KeySpecError')
+              LOAD_NAME                3 (Exception)
+              CALL                     3
+              STORE_NAME               4 (KeySpecError)
+
+108           LOAD_CONST              52 ('keys')
+              LOAD_NAME                5 (str)
+              LOAD_CONST              44 ('return')
+              LOAD_NAME                6 (list)
+              LOAD_NAME                5 (str)
+              BINARY_SUBSCR
+              BUILD_TUPLE              4
+              LOAD_CONST              53 (<code object parse_keys at 0x000001D6112FCB30, file "_pyrepl/keymap.py", line 108>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               7 (parse_keys)
+
+118           LOAD_CONST              54 ('key')
+              LOAD_NAME                5 (str)
+              LOAD_CONST              55 ('s')
+              LOAD_NAME                8 (int)
+              LOAD_CONST              44 ('return')
+              LOAD_NAME                9 (tuple)
+              LOAD_NAME                6 (list)
+              LOAD_NAME                5 (str)
+              BINARY_SUBSCR
+              LOAD_NAME                8 (int)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              BUILD_TUPLE              6
+              LOAD_CONST              56 (<code object _parse_single_key_sequence at 0x000001D611000E70, file "_pyrepl/keymap.py", line 118>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              10 (_parse_single_key_sequence)
+
+197           LOAD_CONST              59 ((b'',))
+              LOAD_CONST              57 (<code object compile_keymap at 0x000001D611107990, file "_pyrepl/keymap.py", line 197>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              11 (compile_keymap)
+              RETURN_CONST            58 (None)
+
+Disassembly of <code object KeySpecError at 0x000001D611266090, file "_pyrepl/keymap.py", line 104>:
+104           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('KeySpecError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (104)
+              STORE_NAME               3 (__firstlineno__)
+
+105           LOAD_CONST               2 (())
+              STORE_NAME               4 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object parse_keys at 0x000001D6112FCB30, file "_pyrepl/keymap.py", line 108>:
+108           RESUME                   0
+
+110           LOAD_CONST               1 (0)
+              STORE_FAST               1 (s)
+
+111           BUILD_LIST               0
+              STORE_FAST               2 (r)
+
+112           LOAD_FAST                1 (s)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (keys)
+              CALL                     1
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       47 (to L2)
+
+113   L1:     LOAD_GLOBAL              3 (_parse_single_key_sequence + NULL)
+              LOAD_FAST_LOAD_FAST      1 (keys, s)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   49 (k, s)
+
+114           LOAD_FAST                2 (r)
+              LOAD_ATTR                5 (extend + NULL|self)
+              LOAD_FAST                3 (k)
+              CALL                     1
+              POP_TOP
+
+112           LOAD_FAST                1 (s)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (keys)
+              CALL                     1
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L2)
+              JUMP_BACKWARD           47 (to L1)
+
+115   L2:     LOAD_FAST                2 (r)
+              RETURN_VALUE
+
+Disassembly of <code object _parse_single_key_sequence at 0x000001D611000E70, file "_pyrepl/keymap.py", line 118>:
+118            RESUME                   0
+
+119            LOAD_CONST               1 (0)
+               STORE_FAST               2 (ctrl)
+
+120            LOAD_CONST               1 (0)
+               STORE_FAST               3 (meta)
+
+121            LOAD_CONST               2 ('')
+               STORE_FAST               4 (ret)
+
+122            LOAD_FAST                4 (ret)
+               TO_BOOL
+               EXTENDED_ARG             2
+               POP_JUMP_IF_TRUE       555 (to L16)
+               LOAD_FAST                1 (s)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                0 (key)
+               CALL                     1
+               COMPARE_OP              18 (bool(<))
+               EXTENDED_ARG             2
+               POP_JUMP_IF_FALSE      539 (to L16)
+
+123    L1:     LOAD_FAST_LOAD_FAST      1 (key, s)
+               BINARY_SUBSCR
+               LOAD_CONST               3 ('\\')
+               COMPARE_OP              88 (bool(==))
+               EXTENDED_ARG             1
+               POP_JUMP_IF_FALSE      496 (to L14)
+
+124            LOAD_FAST_LOAD_FAST      1 (key, s)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               BINARY_SUBSCR
+               LOAD_ATTR                3 (lower + NULL|self)
+               CALL                     0
+               STORE_FAST               5 (c)
+
+125            LOAD_FAST                5 (c)
+               LOAD_GLOBAL              4 (_escapes)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       16 (to L2)
+
+126            LOAD_GLOBAL              4 (_escapes)
+               LOAD_FAST                5 (c)
+               BINARY_SUBSCR
+               STORE_FAST               4 (ret)
+
+127            LOAD_FAST                1 (s)
+               LOAD_CONST               5 (2)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (s)
+               EXTENDED_ARG             1
+               JUMP_FORWARD           458 (to L15)
+
+128    L2:     LOAD_FAST                5 (c)
+               LOAD_CONST               6 ('c')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       83 (to L5)
+
+129            LOAD_FAST_LOAD_FAST      1 (key, s)
+               LOAD_CONST               5 (2)
+               BINARY_OP                0 (+)
+               BINARY_SUBSCR
+               LOAD_CONST               7 ('-')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       28 (to L3)
+
+130            LOAD_GLOBAL              7 (KeySpecError + NULL)
+
+131            LOAD_CONST               8 ("\\C must be followed by `-' (char %d of %s)")
+
+132            LOAD_FAST                1 (s)
+               LOAD_CONST               5 (2)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL              9 (repr + NULL)
+               LOAD_FAST                0 (key)
+               CALL                     1
+               BUILD_TUPLE              2
+
+131            BINARY_OP                6 (%)
+
+130            CALL                     1
+               RAISE_VARARGS            1
+
+134    L3:     LOAD_FAST                2 (ctrl)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       28 (to L4)
+
+135            LOAD_GLOBAL              7 (KeySpecError + NULL)
+
+136            LOAD_CONST               9 ('doubled \\C- (char %d of %s)')
+               LOAD_FAST                1 (s)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL              9 (repr + NULL)
+               LOAD_FAST                0 (key)
+               CALL                     1
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+
+135            CALL                     1
+               RAISE_VARARGS            1
+
+138    L4:     LOAD_CONST               4 (1)
+               STORE_FAST               2 (ctrl)
+
+139            LOAD_FAST                1 (s)
+               LOAD_CONST              10 (3)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (s)
+               EXTENDED_ARG             1
+               JUMP_FORWARD           369 (to L15)
+
+140    L5:     LOAD_FAST                5 (c)
+               LOAD_CONST              11 ('m')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       83 (to L8)
+
+141            LOAD_FAST_LOAD_FAST      1 (key, s)
+               LOAD_CONST               5 (2)
+               BINARY_OP                0 (+)
+               BINARY_SUBSCR
+               LOAD_CONST               7 ('-')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       28 (to L6)
+
+142            LOAD_GLOBAL              7 (KeySpecError + NULL)
+
+143            LOAD_CONST              12 ("\\M must be followed by `-' (char %d of %s)")
+
+144            LOAD_FAST                1 (s)
+               LOAD_CONST               5 (2)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL              9 (repr + NULL)
+               LOAD_FAST                0 (key)
+               CALL                     1
+               BUILD_TUPLE              2
+
+143            BINARY_OP                6 (%)
+
+142            CALL                     1
+               RAISE_VARARGS            1
+
+146    L6:     LOAD_FAST                3 (meta)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       28 (to L7)
+
+147            LOAD_GLOBAL              7 (KeySpecError + NULL)
+
+148            LOAD_CONST              13 ('doubled \\M- (char %d of %s)')
+               LOAD_FAST                1 (s)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL              9 (repr + NULL)
+               LOAD_FAST                0 (key)
+               CALL                     1
+               BUILD_TUPLE              2
+               BINARY_OP                6 (%)
+
+147            CALL                     1
+               RAISE_VARARGS            1
+
+150    L7:     LOAD_CONST               4 (1)
+               STORE_FAST               3 (meta)
+
+151            LOAD_FAST                1 (s)
+               LOAD_CONST              10 (3)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (s)
+               EXTENDED_ARG             1
+               JUMP_FORWARD           280 (to L15)
+
+152    L8:     LOAD_FAST                5 (c)
+               LOAD_ATTR               11 (isdigit + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_FALSE       37 (to L9)
+
+153            LOAD_FAST_LOAD_FAST      1 (key, s)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                1 (s)
+               LOAD_CONST              14 (4)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST               6 (n)
+
+154            LOAD_GLOBAL             13 (chr + NULL)
+               LOAD_GLOBAL             15 (int + NULL)
+               LOAD_FAST                6 (n)
+               LOAD_CONST              15 (8)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               4 (ret)
+
+155            LOAD_FAST                1 (s)
+               LOAD_CONST              14 (4)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (s)
+               JUMP_FORWARD           222 (to L15)
+
+156    L9:     LOAD_FAST                5 (c)
+               LOAD_CONST              16 ('x')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       37 (to L10)
+
+157            LOAD_FAST_LOAD_FAST      1 (key, s)
+               LOAD_CONST               5 (2)
+               BINARY_OP                0 (+)
+               LOAD_FAST                1 (s)
+               LOAD_CONST              14 (4)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               STORE_FAST               6 (n)
+
+158            LOAD_GLOBAL             13 (chr + NULL)
+               LOAD_GLOBAL             15 (int + NULL)
+               LOAD_FAST                6 (n)
+               LOAD_CONST              17 (16)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               4 (ret)
+
+159            LOAD_FAST                1 (s)
+               LOAD_CONST              14 (4)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (s)
+               JUMP_FORWARD           179 (to L15)
+
+160   L10:     LOAD_FAST                5 (c)
+               LOAD_CONST              18 ('<')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      126 (to L13)
+
+161            LOAD_FAST                0 (key)
+               LOAD_ATTR               17 (find + NULL|self)
+               LOAD_CONST              19 ('>')
+               LOAD_FAST                1 (s)
+               CALL                     2
+               STORE_FAST               7 (t)
+
+162            LOAD_FAST                7 (t)
+               LOAD_CONST              20 (-1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       28 (to L11)
+
+163            LOAD_GLOBAL              7 (KeySpecError + NULL)
+
+164            LOAD_CONST              21 ('unterminated \\< starting at char %d of %s')
+
+165            LOAD_FAST                1 (s)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL              9 (repr + NULL)
+               LOAD_FAST                0 (key)
+               CALL                     1
+               BUILD_TUPLE              2
+
+164            BINARY_OP                6 (%)
+
+163            CALL                     1
+               RAISE_VARARGS            1
+
+167   L11:     LOAD_FAST_LOAD_FAST      1 (key, s)
+               LOAD_CONST               5 (2)
+               BINARY_OP                0 (+)
+               LOAD_FAST                7 (t)
+               BINARY_SLICE
+               LOAD_ATTR                3 (lower + NULL|self)
+               CALL                     0
+               STORE_FAST               4 (ret)
+
+168            LOAD_FAST                4 (ret)
+               LOAD_GLOBAL             18 (_keynames)
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       28 (to L12)
+
+169            LOAD_GLOBAL              7 (KeySpecError + NULL)
+
+170            LOAD_CONST              22 ("unrecognised keyname `%s' at char %d of %s")
+
+171            LOAD_FAST_LOAD_FAST     65 (ret, s)
+               LOAD_CONST               5 (2)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL              9 (repr + NULL)
+               LOAD_FAST                0 (key)
+               CALL                     1
+               BUILD_TUPLE              3
+
+170            BINARY_OP                6 (%)
+
+169            CALL                     1
+               RAISE_VARARGS            1
+
+173   L12:     LOAD_GLOBAL             18 (_keynames)
+               LOAD_FAST                4 (ret)
+               BINARY_SUBSCR
+               STORE_FAST               4 (ret)
+
+174            LOAD_FAST                7 (t)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               1 (s)
+               JUMP_FORWARD            47 (to L15)
+
+176   L13:     LOAD_GLOBAL              7 (KeySpecError + NULL)
+
+177            LOAD_CONST              23 ('unknown backslash escape %s at char %d of %s')
+
+178            LOAD_GLOBAL              9 (repr + NULL)
+               LOAD_FAST                5 (c)
+               CALL                     1
+               LOAD_FAST                1 (s)
+               LOAD_CONST               5 (2)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL              9 (repr + NULL)
+               LOAD_FAST                0 (key)
+               CALL                     1
+               BUILD_TUPLE              3
+
+177            BINARY_OP                6 (%)
+
+176            CALL                     1
+               RAISE_VARARGS            1
+
+181   L14:     LOAD_FAST_LOAD_FAST      1 (key, s)
+               BINARY_SUBSCR
+               STORE_FAST               4 (ret)
+
+182            LOAD_FAST                1 (s)
+               LOAD_CONST               4 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (s)
+
+122   L15:     LOAD_FAST                4 (ret)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        18 (to L16)
+               LOAD_FAST                1 (s)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                0 (key)
+               CALL                     1
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        3 (to L16)
+               EXTENDED_ARG             2
+               JUMP_BACKWARD          539 (to L1)
+
+183   L16:     LOAD_FAST                2 (ctrl)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       62 (to L19)
+
+184            LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                4 (ret)
+               CALL                     1
+               LOAD_CONST               4 (1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       24 (to L17)
+
+185            LOAD_GLOBAL             13 (chr + NULL)
+               LOAD_GLOBAL             21 (ord + NULL)
+               LOAD_FAST                4 (ret)
+               CALL                     1
+               LOAD_CONST              24 (31)
+               BINARY_OP                1 (&)
+               CALL                     1
+               STORE_FAST               4 (ret)
+               JUMP_FORWARD            23 (to L19)
+
+186   L17:     LOAD_FAST                4 (ret)
+               LOAD_CONST              25 (frozenset({'right', 'left'}))
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        6 (to L18)
+
+187            LOAD_CONST              26 ('ctrl ')
+               LOAD_FAST                4 (ret)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               STORE_FAST               4 (ret)
+               JUMP_FORWARD            11 (to L19)
+
+189   L18:     LOAD_GLOBAL              7 (KeySpecError + NULL)
+               LOAD_CONST              27 ('\\C- followed by invalid key')
+               CALL                     1
+               RAISE_VARARGS            1
+
+191   L19:     LOAD_FAST                4 (ret)
+               BUILD_LIST               1
+               LOAD_FAST                1 (s)
+               BUILD_TUPLE              2
+               STORE_FAST               8 (result)
+
+192            LOAD_FAST                3 (meta)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       21 (to L20)
+
+193            LOAD_FAST                8 (result)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               LOAD_ATTR               23 (insert + NULL|self)
+               LOAD_CONST               1 (0)
+               LOAD_CONST              28 ('\x1b')
+               CALL                     2
+               POP_TOP
+
+194   L20:     LOAD_FAST                8 (result)
+               RETURN_VALUE
+
+Disassembly of <code object compile_keymap at 0x000001D611107990, file "_pyrepl/keymap.py", line 197>:
+197           RESUME                   0
+
+198           BUILD_MAP                0
+              STORE_FAST               2 (r)
+
+199           LOAD_FAST                0 (keymap)
+              LOAD_ATTR                1 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                60 (to L4)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (key, value)
+
+200           LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST                3 (key)
+              LOAD_GLOBAL              4 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L2)
+
+201           LOAD_FAST                3 (key)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               1 (1)
+              BINARY_SLICE
+              STORE_FAST               5 (first)
+              JUMP_FORWARD             5 (to L3)
+
+203   L2:     LOAD_FAST                3 (key)
+              LOAD_CONST               2 (0)
+              BINARY_SUBSCR
+              STORE_FAST               5 (first)
+
+204   L3:     LOAD_FAST_LOAD_FAST     66 (value, r)
+              LOAD_ATTR                7 (setdefault + NULL|self)
+              LOAD_FAST                5 (first)
+              BUILD_MAP                0
+              CALL                     2
+              LOAD_FAST                3 (key)
+              LOAD_CONST               1 (1)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              STORE_SUBSCR
+              JUMP_BACKWARD           62 (to L1)
+
+199   L4:     END_FOR
+              POP_TOP
+
+205           LOAD_FAST                2 (r)
+              LOAD_ATTR                1 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L5:     FOR_ITER                76 (to L8)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (key, value)
+
+206           LOAD_FAST_LOAD_FAST     20 (empty, value)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       53 (to L7)
+
+207           LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST                4 (value)
+              CALL                     1
+              LOAD_CONST               1 (1)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       30 (to L6)
+
+208           LOAD_GLOBAL             11 (KeySpecError + NULL)
+              LOAD_CONST               3 ('key definitions for ')
+              LOAD_FAST                4 (value)
+              LOAD_ATTR               13 (values + NULL|self)
+              CALL                     0
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' clash')
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+210   L6:     LOAD_FAST_LOAD_FAST     65 (value, empty)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     35 (r, key)
+              STORE_SUBSCR
+              JUMP_BACKWARD           63 (to L5)
+
+212   L7:     LOAD_GLOBAL             15 (compile_keymap + NULL)
+              LOAD_FAST_LOAD_FAST     65 (value, empty)
+              CALL                     2
+              LOAD_FAST_LOAD_FAST     35 (r, key)
+              STORE_SUBSCR
+              JUMP_BACKWARD           78 (to L5)
+
+205   L8:     END_FOR
+              POP_TOP
+
+213           LOAD_FAST                2 (r)
+              RETURN_VALUE

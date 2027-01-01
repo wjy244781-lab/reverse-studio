@@ -1,0 +1,209 @@
+from __future__ import annotations
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from  import commands, input
+from reader import Reader
+isearch_keymap: 'tuple[tuple[KeySpec, CommandName], ...]' = tuple([ ('\\%03o' % c, 'isearch-end') for c in map(chr, range(32, 127)) if c != '\\' for None in range(256) if chr(c) != '\\' ] + [ (c, 'isearch-add-character') ] + [ ('\\%03o' % c, 'isearch-add-character') for None in range(256) if chr(c) != '\\' ] + [
+    ('\\\\', 'self-insert'),
+    ('\\C-r', 'isearch-backwards'),
+    ('\\C-s', 'isearch-forwards'),
+    ('\\C-c', 'isearch-cancel'),
+    ('\\C-g', 'isearch-cancel'),
+    ('\\<backspace>', 'isearch-backspace')])
+ISEARCH_DIRECTION_NONE = ''
+ISEARCH_DIRECTION_BACKWARDS = 'r'
+ISEARCH_DIRECTION_FORWARDS = 'f'
+
+class next_history(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        if r.historyi == len(r.history):
+            r.error('end of history list')
+        return None
+        r.select_item(r.historyi + 1)
+
+
+
+class previous_history(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        if r.historyi == 0:
+            r.error('start of history list')
+        return None
+        r.select_item(r.historyi - 1)
+
+
+
+class history_search_backward(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        None(forwards = False)
+
+
+
+class history_search_forward(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        None(forwards = True)
+
+
+
+class restore_history(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        if r.historyi != len(r.history):
+            if r.get_unicode() != r.history[r.historyi]:
+                r.buffer = list(r.history[r.historyi])
+                r.pos = len(r.buffer)
+                r.dirty = True
+            return None
+
+
+
+class first_history(commands.Command):
+    
+    def do(self):
+        self.reader.select_item(0)
+
+
+
+class last_history(commands.Command):
+    
+    def do(self):
+        self.reader.select_item(len(self.reader.history))
+
+
+
+class operate_and_get_next(commands.FinishCommand):
+    
+    def do(self):
+        self.reader.next_history = self.reader.historyi + 1
+
+
+
+class yank_arg(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        if r.last_command is self.__class__:
+            r.yank_arg_i += 1
+        else:
+            r.yank_arg_i = 0
+        if r.historyi < r.yank_arg_i:
+            r.error('beginning of history list')
+        return None
+        a = r.get_arg(-1)
+        words = r.get_item(r.historyi - r.yank_arg_i - 1).split()
+        if a < -len(words) or a >= len(words):
+            r.error('no such arg')
+        return None
+        w = words[a]
+        b = r.buffer
+        if r.yank_arg_i > 0:
+            o = len(r.yank_arg_yanked)
+        else:
+            o = 0
+        b[r.pos - o:r.pos] = list(w)
+        r.yank_arg_yanked = w
+        r.pos += len(w) - o
+        r.dirty = True
+
+
+
+class forward_history_isearch(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        r.isearch_direction = ISEARCH_DIRECTION_FORWARDS
+        r.isearch_start = (r.historyi, r.pos)
+        r.isearch_term = ''
+        r.dirty = True
+        r.push_input_trans(r.isearch_trans)
+
+
+
+class reverse_history_isearch(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        r.isearch_direction = ISEARCH_DIRECTION_BACKWARDS
+        r.dirty = True
+        r.isearch_term = ''
+        r.push_input_trans(r.isearch_trans)
+        r.isearch_start = (r.historyi, r.pos)
+
+
+
+class isearch_cancel(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        r.isearch_direction = ISEARCH_DIRECTION_NONE
+        r.pop_input_trans()
+        r.select_item(r.isearch_start[0])
+        r.pos = r.isearch_start[1]
+        r.dirty = True
+
+
+
+class isearch_add_character(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        b = r.buffer
+        r.isearch_term += self.event[-1]
+        r.dirty = True
+        p = r.pos + len(r.isearch_term) - 1
+        if b[p:p + 1] != [
+            r.isearch_term[-1]]:
+            r.isearch_next()
+
+
+
+class isearch_backspace(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        if len(r.isearch_term) > 0:
+            r.isearch_term = r.isearch_term[:-1]
+            r.dirty = True
+        return None
+        r.error('nothing to rubout')
+
+
+
+class isearch_forwards(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        r.isearch_direction = ISEARCH_DIRECTION_FORWARDS
+        r.isearch_next()
+
+
+
+class isearch_backwards(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        r.isearch_direction = ISEARCH_DIRECTION_BACKWARDS
+        r.isearch_next()
+
+
+
+class isearch_end(commands.Command):
+    
+    def do(self):
+        r = self.reader
+        r.isearch_direction = ISEARCH_DIRECTION_NONE
+        r.console.forgetinput()
+        r.pop_input_trans()
+        r.dirty = True
+
+
+HistoricalReader = dataclass()
+should_auto_add_history = True

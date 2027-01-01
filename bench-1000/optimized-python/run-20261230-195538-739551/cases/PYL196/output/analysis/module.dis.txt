@@ -1,0 +1,416 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 (0)
+               LOAD_CONST               1 (('otTables',))
+               IMPORT_NAME              0 (fontTools.ttLib.tables)
+               IMPORT_FROM              1 (otTables)
+               STORE_NAME               2 (ot)
+               POP_TOP
+
+   2           LOAD_CONST               2 (1)
+               LOAD_CONST               3 (('TableUnbuilder',))
+               IMPORT_NAME              3 (table_builder)
+               IMPORT_FROM              4 (TableUnbuilder)
+               STORE_NAME               4 (TableUnbuilder)
+               POP_TOP
+
+   5           LOAD_CONST               4 (<code object unbuildColrV1 at 0x000002B7FACA3430, file "fontTools/colorLib/unbuilder.py", line 5>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (unbuildColrV1)
+
+  16           LOAD_CONST               5 (<code object _flatten_layers at 0x000002B7FADCC8D0, file "fontTools/colorLib/unbuilder.py", line 16>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (_flatten_layers)
+
+  24           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST               6 (<code object LayerListUnbuilder at 0x000002B7FAD29200, file "fontTools/colorLib/unbuilder.py", line 24>)
+               MAKE_FUNCTION
+               LOAD_CONST               7 ('LayerListUnbuilder')
+               CALL                     2
+               STORE_NAME               7 (LayerListUnbuilder)
+
+  61           LOAD_NAME                8 (__name__)
+               LOAD_CONST               8 ('__main__')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      140 (to L4)
+
+  62           LOAD_CONST               0 (0)
+               LOAD_CONST               9 (('pprint',))
+               IMPORT_NAME              9 (pprint)
+               IMPORT_FROM              9 (pprint)
+               STORE_NAME               9 (pprint)
+               POP_TOP
+
+  63           LOAD_CONST               0 (0)
+               LOAD_CONST              10 (None)
+               IMPORT_NAME             10 (sys)
+               STORE_NAME              10 (sys)
+
+  64           LOAD_CONST               0 (0)
+               LOAD_CONST              11 (('TTFont',))
+               IMPORT_NAME             11 (fontTools.ttLib)
+               IMPORT_FROM             12 (TTFont)
+               STORE_NAME              12 (TTFont)
+               POP_TOP
+
+  66           NOP
+
+  67   L1:     LOAD_NAME               10 (sys)
+               LOAD_ATTR               26 (argv)
+               LOAD_CONST               2 (1)
+               BINARY_SUBSCR
+               STORE_NAME              14 (fontfile)
+
+  71   L2:     LOAD_NAME               12 (TTFont)
+               PUSH_NULL
+               LOAD_NAME               14 (fontfile)
+               CALL                     1
+               STORE_NAME              17 (font)
+
+  72           LOAD_NAME               17 (font)
+               LOAD_CONST              13 ('COLR')
+               BINARY_SUBSCR
+               STORE_NAME              18 (colr)
+
+  73           LOAD_NAME               18 (colr)
+               LOAD_ATTR               38 (version)
+               LOAD_CONST               2 (1)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       21 (to L3)
+
+  74           LOAD_NAME               10 (sys)
+               LOAD_ATTR               32 (exit)
+               PUSH_NULL
+               LOAD_CONST              14 ('error: No COLR table version=1 found in ')
+               LOAD_NAME               14 (fontfile)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               CALL                     1
+               POP_TOP
+
+  76   L3:     LOAD_NAME                5 (unbuildColrV1)
+               PUSH_NULL
+
+  77           LOAD_NAME               18 (colr)
+               LOAD_ATTR               40 (table)
+               LOAD_ATTR               42 (LayerList)
+
+  78           LOAD_NAME               18 (colr)
+               LOAD_ATTR               40 (table)
+               LOAD_ATTR               44 (BaseGlyphList)
+
+  76           CALL                     2
+               STORE_NAME              23 (colorGlyphs)
+
+  81           LOAD_NAME                9 (pprint)
+               PUSH_NULL
+               LOAD_NAME               23 (colorGlyphs)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST            10 (None)
+
+  61   L4:     RETURN_CONST            10 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+  68           LOAD_NAME               15 (IndexError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       21 (to L7)
+               POP_TOP
+
+  69           LOAD_NAME               10 (sys)
+               LOAD_ATTR               32 (exit)
+               PUSH_NULL
+               LOAD_CONST              12 ('usage: fonttools colorLib.unbuilder FONTFILE')
+               CALL                     1
+               POP_TOP
+       L6:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 135 (to L2)
+
+  68   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object unbuildColrV1 at 0x000002B7FACA3430, file "fontTools/colorLib/unbuilder.py", line 5>:
+   5           RESUME                   0
+
+   6           BUILD_LIST               0
+               STORE_FAST               2 (layers)
+
+   7           LOAD_FAST                0 (layerList)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L1)
+
+   8           LOAD_FAST                0 (layerList)
+               LOAD_ATTR                0 (Paint)
+               STORE_FAST               2 (layers)
+
+   9   L1:     LOAD_GLOBAL              3 (LayerListUnbuilder + NULL)
+               LOAD_FAST                2 (layers)
+               CALL                     1
+               STORE_FAST               3 (unbuilder)
+
+  12           LOAD_FAST                1 (baseGlyphList)
+               LOAD_ATTR                4 (BaseGlyphPaintRecord)
+               GET_ITER
+
+  10           LOAD_FAST_AND_CLEAR      4 (rec)
+               SWAP                     2
+       L2:     BUILD_MAP                0
+               SWAP                     2
+
+  12           GET_ITER
+       L3:     FOR_ITER                41 (to L4)
+               STORE_FAST               4 (rec)
+
+  11           LOAD_FAST                4 (rec)
+               LOAD_ATTR                6 (BaseGlyph)
+               LOAD_FAST                3 (unbuilder)
+               LOAD_ATTR                9 (unbuildPaint + NULL|self)
+               LOAD_FAST                4 (rec)
+               LOAD_ATTR                0 (Paint)
+               CALL                     1
+               MAP_ADD                  2
+               JUMP_BACKWARD           43 (to L3)
+
+  12   L4:     END_FOR
+               POP_TOP
+
+  10   L5:     SWAP                     2
+               STORE_FAST               4 (rec)
+               RETURN_VALUE
+
+  --   L6:     SWAP                     2
+               POP_TOP
+
+  10           SWAP                     2
+               STORE_FAST               4 (rec)
+               RERAISE                  0
+ExceptionTable:
+  L2 to L5 -> L6 [2]
+
+Disassembly of <code object _flatten_layers at 0x000002B7FADCC8D0, file "fontTools/colorLib/unbuilder.py", line 16>:
+  16            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  17            LOAD_FAST                0 (lst)
+                GET_ITER
+        L2:     FOR_ITER                64 (to L8)
+                STORE_FAST               1 (paint)
+
+  18            LOAD_FAST                1 (paint)
+                LOAD_CONST               1 ('Format')
+                BINARY_SUBSCR
+                LOAD_GLOBAL              0 (ot)
+                LOAD_ATTR                2 (PaintFormat)
+                LOAD_ATTR                4 (PaintColrLayers)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       24 (to L7)
+
+  19            LOAD_GLOBAL              7 (_flatten_layers + NULL)
+                LOAD_FAST                1 (paint)
+                LOAD_CONST               2 ('Layers')
+                BINARY_SUBSCR
+                CALL                     1
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               0 (None)
+        L3:     SEND                     3 (to L6)
+        L4:     YIELD_VALUE              1
+        L5:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L3)
+        L6:     END_SEND
+                POP_TOP
+                JUMP_BACKWARD           60 (to L2)
+
+  21    L7:     LOAD_FAST                1 (paint)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_BACKWARD           66 (to L2)
+
+  17    L8:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  19    L9:     CLEANUP_THROW
+       L10:     JUMP_BACKWARD_NO_INTERRUPT 15 (to L6)
+
+  --   L11:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L11 [0] lasti
+  L4 to L5 -> L9 [3]
+  L5 to L10 -> L11 [0] lasti
+
+Disassembly of <code object LayerListUnbuilder at 0x000002B7FAD29200, file "fontTools/colorLib/unbuilder.py", line 24>:
+ 24           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('LayerListUnbuilder')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (24)
+              STORE_NAME               3 (__firstlineno__)
+
+ 25           LOAD_CONST               2 (<code object __init__ at 0x000002B7FADCCA40, file "fontTools/colorLib/unbuilder.py", line 25>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+ 36           LOAD_CONST               3 (<code object unbuildPaint at 0x000002B7FAD4B8A0, file "fontTools/colorLib/unbuilder.py", line 36>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (unbuildPaint)
+
+ 40           LOAD_CONST               4 (<code object _unbuildPaintColrLayers at 0x000002B7FAD091A0, file "fontTools/colorLib/unbuilder.py", line 40>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_unbuildPaintColrLayers)
+              LOAD_CONST               5 (('layers', 'tableUnbuilder'))
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000002B7FADCCA40, file "fontTools/colorLib/unbuilder.py", line 25>:
+ 25           RESUME                   0
+
+ 26           LOAD_FAST_LOAD_FAST     16 (layers, self)
+              STORE_ATTR               0 (layers)
+
+ 30           LOAD_GLOBAL              2 (ot)
+              LOAD_ATTR                4 (Paint)
+
+ 31           LOAD_GLOBAL              2 (ot)
+              LOAD_ATTR                6 (PaintFormat)
+              LOAD_ATTR                8 (PaintColrLayers)
+
+ 29           BUILD_TUPLE              2
+
+ 32           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (_unbuildPaintColrLayers)
+
+ 28           BUILD_MAP                1
+              STORE_FAST               2 (callbacks)
+
+ 34           LOAD_GLOBAL             13 (TableUnbuilder + NULL)
+              LOAD_FAST                2 (callbacks)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (tableUnbuilder)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object unbuildPaint at 0x000002B7FAD4B8A0, file "fontTools/colorLib/unbuilder.py", line 36>:
+ 36           RESUME                   0
+
+ 37           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (paint)
+              LOAD_GLOBAL              2 (ot)
+              LOAD_ATTR                4 (Paint)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 38   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (tableUnbuilder)
+              LOAD_ATTR                9 (unbuild + NULL|self)
+              LOAD_FAST                1 (paint)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _unbuildPaintColrLayers at 0x000002B7FAD091A0, file "fontTools/colorLib/unbuilder.py", line 40>:
+  40           RESUME                   0
+
+  41           LOAD_FAST                1 (source)
+               LOAD_CONST               1 ('Format')
+               BINARY_SUBSCR
+               LOAD_GLOBAL              0 (ot)
+               LOAD_ATTR                2 (PaintFormat)
+               LOAD_ATTR                4 (PaintColrLayers)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L1)
+               LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+
+  43   L1:     LOAD_GLOBAL              7 (list + NULL)
+
+  44           LOAD_GLOBAL              9 (_flatten_layers + NULL)
+
+  47           LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (layers)
+
+  48           LOAD_FAST                1 (source)
+               LOAD_CONST               2 ('FirstLayerIndex')
+               BINARY_SUBSCR
+               LOAD_FAST                1 (source)
+               LOAD_CONST               2 ('FirstLayerIndex')
+               BINARY_SUBSCR
+
+  49           LOAD_FAST                1 (source)
+               LOAD_CONST               3 ('NumLayers')
+               BINARY_SUBSCR
+
+  48           BINARY_OP                0 (+)
+
+  47           BINARY_SLICE
+               GET_ITER
+
+  45           LOAD_FAST_AND_CLEAR      2 (childPaint)
+               SWAP                     2
+       L2:     BUILD_LIST               0
+               SWAP                     2
+
+  47           GET_ITER
+       L3:     FOR_ITER                20 (to L4)
+               STORE_FAST               2 (childPaint)
+
+  46           LOAD_FAST                0 (self)
+               LOAD_ATTR               13 (unbuildPaint + NULL|self)
+               LOAD_FAST                2 (childPaint)
+               CALL                     1
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L3)
+
+  47   L4:     END_FOR
+               POP_TOP
+
+  45   L5:     SWAP                     2
+               STORE_FAST               2 (childPaint)
+
+  44           CALL                     1
+
+  43           CALL                     1
+               STORE_FAST               3 (layers)
+
+  55           LOAD_GLOBAL             15 (len + NULL)
+               LOAD_FAST                3 (layers)
+               CALL                     1
+               LOAD_CONST               4 (1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        5 (to L6)
+
+  56           LOAD_FAST                3 (layers)
+               LOAD_CONST               5 (0)
+               BINARY_SUBSCR
+               RETURN_VALUE
+
+  58   L6:     LOAD_FAST                1 (source)
+               LOAD_CONST               1 ('Format')
+               BINARY_SUBSCR
+               LOAD_FAST                3 (layers)
+               LOAD_CONST               6 (('Format', 'Layers'))
+               BUILD_CONST_KEY_MAP      2
+               RETURN_VALUE
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+  45           SWAP                     2
+               STORE_FAST               2 (childPaint)
+               RERAISE                  0
+ExceptionTable:
+  L2 to L5 -> L7 [6]

@@ -1,0 +1,587 @@
+  0           RESUME                   0
+
+  1           SETUP_ANNOTATIONS
+              LOAD_CONST               0 ('\nbabel.messages.checkers\n~~~~~~~~~~~~~~~~~~~~~~~\n\nVarious routines that help with validation of translations.\n\n:since: version 0.9\n\n:copyright: (c) 2013-2025 by the Babel Team.\n:license: BSD, see LICENSE for more details.\n')
+              STORE_NAME               0 (__doc__)
+
+ 12           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('annotations',))
+              IMPORT_NAME              1 (__future__)
+              IMPORT_FROM              2 (annotations)
+              STORE_NAME               2 (annotations)
+              POP_TOP
+
+ 14           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('Callable',))
+              IMPORT_NAME              3 (collections.abc)
+              IMPORT_FROM              4 (Callable)
+              STORE_NAME               4 (Callable)
+              POP_TOP
+
+ 16           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('PYTHON_FORMAT', 'Catalog', 'Message', 'TranslationError'))
+              IMPORT_NAME              5 (babel.messages.catalog)
+              IMPORT_FROM              6 (PYTHON_FORMAT)
+              STORE_NAME               6 (PYTHON_FORMAT)
+              IMPORT_FROM              7 (Catalog)
+              STORE_NAME               7 (Catalog)
+              IMPORT_FROM              8 (Message)
+              STORE_NAME               8 (Message)
+              IMPORT_FROM              9 (TranslationError)
+              STORE_NAME               9 (TranslationError)
+              POP_TOP
+
+ 20           BUILD_SET                0
+              LOAD_CONST               5 (frozenset({'d', 'u', 'i'}))
+              SET_UPDATE               1
+
+ 21           LOAD_CONST               6 ('x')
+              LOAD_CONST               7 ('X')
+              BUILD_SET                2
+
+ 22           BUILD_SET                0
+              LOAD_CONST               8 (frozenset({'g', 'F', 'f', 'G'}))
+              SET_UPDATE               1
+
+ 19           BUILD_LIST               3
+              STORE_NAME              10 (_string_format_compatibilities)
+
+ 26           LOAD_CONST              16 (('catalog', 'Catalog | None', 'message', 'Message', 'return', 'None'))
+              LOAD_CONST               9 (<code object num_plurals at 0x000001D09A5D0570, file "babel/messages/checkers.py", line 26>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              11 (num_plurals)
+
+ 46           LOAD_CONST              16 (('catalog', 'Catalog | None', 'message', 'Message', 'return', 'None'))
+              LOAD_CONST              10 (<code object python_format at 0x000001D09A451D40, file "babel/messages/checkers.py", line 46>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              12 (python_format)
+
+ 62           LOAD_CONST              17 (('format', 'str', 'alternative', 'str', 'return', 'None'))
+              LOAD_CONST              11 (<code object _validate_format at 0x000001D09A33DE40, file "babel/messages/checkers.py", line 62>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              13 (_validate_format)
+
+157           LOAD_CONST              18 (('return', 'list[Callable[[Catalog | None, Message], object]]'))
+              LOAD_CONST              13 (<code object _find_checkers at 0x000001D09A9AD920, file "babel/messages/checkers.py", line 157>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              14 (_find_checkers)
+
+168           LOAD_NAME               14 (_find_checkers)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              15 (checkers)
+              LOAD_CONST              12 ('list[Callable[[Catalog | None, Message], object]]')
+              LOAD_NAME               16 (__annotations__)
+              LOAD_CONST              14 ('checkers')
+              STORE_SUBSCR
+              RETURN_CONST            15 (None)
+
+Disassembly of <code object num_plurals at 0x000001D09A5D0570, file "babel/messages/checkers.py", line 26>:
+ 26           RESUME                   0
+
+ 28           LOAD_FAST                1 (message)
+              LOAD_ATTR                0 (pluralizable)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        43 (to L2)
+
+ 29           LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST                1 (message)
+              LOAD_ATTR                4 (string)
+              LOAD_GLOBAL              6 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+ 30           LOAD_GLOBAL              9 (TranslationError + NULL)
+              LOAD_CONST               1 ('Found plural forms for non-pluralizable message')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 32   L1:     RETURN_CONST             2 (None)
+
+ 35   L2:     LOAD_FAST                0 (catalog)
+              POP_JUMP_IF_NOT_NONE     1 (to L3)
+
+ 36           RETURN_CONST             2 (None)
+
+ 38   L3:     LOAD_FAST                1 (message)
+              LOAD_ATTR                4 (string)
+              STORE_FAST               2 (msgstrs)
+
+ 39           LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST                2 (msgstrs)
+              LOAD_GLOBAL             10 (list)
+              LOAD_GLOBAL             12 (tuple)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L4)
+
+ 40           LOAD_FAST                2 (msgstrs)
+              BUILD_TUPLE              1
+              STORE_FAST               2 (msgstrs)
+
+ 41   L4:     LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST                2 (msgstrs)
+              CALL                     1
+              LOAD_FAST                0 (catalog)
+              LOAD_ATTR               16 (num_plurals)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       24 (to L5)
+
+ 42           LOAD_GLOBAL              9 (TranslationError + NULL)
+              LOAD_CONST               3 ('Wrong number of plural forms (expected %d)')
+
+ 43           LOAD_FAST                0 (catalog)
+              LOAD_ATTR               16 (num_plurals)
+
+ 42           BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 41   L5:     RETURN_CONST             2 (None)
+
+Disassembly of <code object python_format at 0x000001D09A451D40, file "babel/messages/checkers.py", line 46>:
+ 46           RESUME                   0
+
+ 48           LOAD_CONST               1 ('python-format')
+              LOAD_FAST                1 (message)
+              LOAD_ATTR                0 (flags)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+ 49           RETURN_CONST             2 (None)
+
+ 50   L1:     LOAD_FAST                1 (message)
+              LOAD_ATTR                2 (id)
+              STORE_FAST               2 (msgids)
+
+ 51           LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                2 (msgids)
+              LOAD_GLOBAL              6 (list)
+              LOAD_GLOBAL              8 (tuple)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L2)
+
+ 52           LOAD_FAST                2 (msgids)
+              BUILD_TUPLE              1
+              STORE_FAST               2 (msgids)
+
+ 53   L2:     LOAD_FAST                1 (message)
+              LOAD_ATTR               10 (string)
+              STORE_FAST               3 (msgstrs)
+
+ 54           LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                3 (msgstrs)
+              LOAD_GLOBAL              6 (list)
+              LOAD_GLOBAL              8 (tuple)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L3)
+
+ 55           LOAD_FAST                3 (msgstrs)
+              BUILD_TUPLE              1
+              STORE_FAST               3 (msgstrs)
+
+ 57   L3:     LOAD_GLOBAL             13 (zip + NULL)
+              LOAD_FAST_LOAD_FAST     35 (msgids, msgstrs)
+              CALL                     2
+              GET_ITER
+      L4:     FOR_ITER                25 (to L6)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (msgid, msgstr)
+
+ 58           LOAD_FAST                5 (msgstr)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L5)
+              JUMP_BACKWARD           14 (to L4)
+
+ 59   L5:     LOAD_GLOBAL             15 (_validate_format + NULL)
+              LOAD_FAST_LOAD_FAST     69 (msgid, msgstr)
+              CALL                     2
+              POP_TOP
+              JUMP_BACKWARD           27 (to L4)
+
+ 57   L6:     END_FOR
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object _validate_format at 0x000001D09A33DE40, file "babel/messages/checkers.py", line 62>:
+ 62            RESUME                   0
+
+ 91            LOAD_CONST              15 (('string', 'str', 'return', 'list[tuple[str, str]]'))
+               LOAD_CONST               1 (<code object _parse at 0x000001D09A4DD230, file "babel/messages/checkers.py", line 91>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_FAST               2 (_parse)
+
+100            LOAD_CONST              16 (('a', 'str', 'b', 'str', 'return', 'bool'))
+               LOAD_CONST               2 (<code object _compatible at 0x000001D09A51D460, file "babel/messages/checkers.py", line 100>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_FAST               3 (_compatible)
+
+108            LOAD_CONST              17 (('results', 'list[tuple[str, str]]', 'return', 'bool'))
+               LOAD_CONST               3 (<code object _check_positional at 0x000001D09A97DA70, file "babel/messages/checkers.py", line 108>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_FAST               4 (_check_positional)
+
+119            LOAD_GLOBAL              1 (map + NULL)
+               LOAD_FAST_LOAD_FAST     32 (_parse, format)
+               LOAD_FAST                1 (alternative)
+               BUILD_TUPLE              2
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   86 (a, b)
+
+121            LOAD_FAST                5 (a)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L1)
+
+122            RETURN_CONST             4 (None)
+
+125    L1:     LOAD_GLOBAL              1 (map + NULL)
+               LOAD_FAST_LOAD_FAST     69 (_check_positional, a)
+               LOAD_FAST                6 (b)
+               BUILD_TUPLE              2
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  120 (a_positional, b_positional)
+
+126            LOAD_FAST                7 (a_positional)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       25 (to L2)
+               LOAD_FAST                8 (b_positional)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        18 (to L2)
+               LOAD_FAST                6 (b)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        11 (to L2)
+
+127            LOAD_GLOBAL              3 (TranslationError + NULL)
+               LOAD_CONST               5 ('placeholders are incompatible')
+               CALL                     1
+               RAISE_VARARGS            1
+
+128    L2:     LOAD_FAST_LOAD_FAST    120 (a_positional, b_positional)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       11 (to L3)
+
+129            LOAD_GLOBAL              3 (TranslationError + NULL)
+               LOAD_CONST               6 ('the format strings are of different kinds')
+               CALL                     1
+               RAISE_VARARGS            1
+
+133    L3:     LOAD_FAST                7 (a_positional)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      105 (to L8)
+
+134            LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST                5 (a)
+               CALL                     1
+               LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST                6 (b)
+               CALL                     1
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       11 (to L4)
+
+135            LOAD_GLOBAL              3 (TranslationError + NULL)
+               LOAD_CONST               7 ('positional format placeholders are unbalanced')
+               CALL                     1
+               RAISE_VARARGS            1
+
+137    L4:     LOAD_GLOBAL              7 (enumerate + NULL)
+               LOAD_GLOBAL              9 (zip + NULL)
+               LOAD_FAST_LOAD_FAST     86 (a, b)
+               CALL                     2
+               CALL                     1
+               GET_ITER
+       L5:     FOR_ITER                45 (to L7)
+               UNPACK_SEQUENCE          2
+               STORE_FAST               9 (idx)
+               UNPACK_SEQUENCE          2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  171 (_, first)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  172 (_, second)
+
+138            LOAD_FAST                3 (_compatible)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    188 (first, second)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L6)
+               JUMP_BACKWARD           28 (to L5)
+
+139    L6:     LOAD_GLOBAL              3 (TranslationError + NULL)
+               LOAD_CONST               8 ('incompatible format for placeholder %d: %r and %r are not compatible')
+
+141            LOAD_FAST                9 (idx)
+               LOAD_CONST               9 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST_LOAD_FAST    188 (first, second)
+               BUILD_TUPLE              3
+
+139            BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+137    L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             4 (None)
+
+146    L8:     LOAD_GLOBAL             11 (dict + NULL)
+               LOAD_FAST                5 (a)
+               CALL                     1
+               STORE_FAST              13 (type_map)
+
+147            LOAD_FAST                6 (b)
+               GET_ITER
+       L9:     FOR_ITER                67 (to L12)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  239 (name, typechar)
+
+148            LOAD_FAST_LOAD_FAST    237 (name, type_map)
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       15 (to L10)
+
+149            LOAD_GLOBAL              3 (TranslationError + NULL)
+               LOAD_CONST              10 ('unknown named placeholder ')
+               LOAD_FAST               14 (name)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               CALL                     1
+               RAISE_VARARGS            1
+
+150   L10:     LOAD_FAST                3 (_compatible)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    253 (typechar, type_map)
+               LOAD_FAST               14 (name)
+               BINARY_SUBSCR
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L11)
+               JUMP_BACKWARD           43 (to L9)
+
+151   L11:     LOAD_GLOBAL              3 (TranslationError + NULL)
+
+152            LOAD_CONST              11 ('incompatible format for placeholder ')
+               LOAD_FAST               14 (name)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST              12 (': ')
+
+153            LOAD_FAST               15 (typechar)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST              13 (' and ')
+               LOAD_FAST_LOAD_FAST    222 (type_map, name)
+               BINARY_SUBSCR
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST              14 (' are not compatible')
+
+152            BUILD_STRING             7
+
+151            CALL                     1
+               RAISE_VARARGS            1
+
+147   L12:     END_FOR
+               POP_TOP
+               RETURN_CONST             4 (None)
+
+Disassembly of <code object _parse at 0x000001D09A4DD230, file "babel/messages/checkers.py", line 91>:
+ 91           RESUME                   0
+
+ 92           BUILD_LIST               0
+              STORE_FAST               1 (result)
+
+ 93           LOAD_GLOBAL              0 (PYTHON_FORMAT)
+              LOAD_ATTR                2 (finditer)
+              PUSH_NULL
+              LOAD_FAST                0 (string)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                61 (to L3)
+              STORE_FAST               2 (match)
+
+ 94           LOAD_FAST                2 (match)
+              LOAD_ATTR                5 (groups + NULL|self)
+              CALL                     0
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   52 (name, format)
+              STORE_FAST               5 (typechar)
+
+ 95           LOAD_FAST                5 (typechar)
+              LOAD_CONST               1 ('%')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L2)
+              LOAD_FAST                3 (name)
+              POP_JUMP_IF_NOT_NONE     2 (to L2)
+
+ 96           JUMP_BACKWARD           33 (to L1)
+
+ 97   L2:     LOAD_FAST                1 (result)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST                3 (name)
+              LOAD_GLOBAL              9 (str + NULL)
+              LOAD_FAST                5 (typechar)
+              CALL                     1
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           63 (to L1)
+
+ 93   L3:     END_FOR
+              POP_TOP
+
+ 98           LOAD_FAST                1 (result)
+              RETURN_VALUE
+
+Disassembly of <code object _compatible at 0x000001D09A51D460, file "babel/messages/checkers.py", line 100>:
+100           RESUME                   0
+
+101           LOAD_FAST_LOAD_FAST      1 (a, b)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+102           RETURN_CONST             1 (True)
+
+103   L1:     LOAD_GLOBAL              0 (_string_format_compatibilities)
+              GET_ITER
+      L2:     FOR_ITER                17 (to L5)
+              STORE_FAST               2 (set)
+
+104           LOAD_FAST_LOAD_FAST      2 (a, set)
+              CONTAINS_OP              0
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           10 (to L2)
+      L3:     LOAD_FAST_LOAD_FAST     18 (b, set)
+              CONTAINS_OP              0
+              POP_JUMP_IF_TRUE         2 (to L4)
+              JUMP_BACKWARD           17 (to L2)
+
+105   L4:     POP_TOP
+              RETURN_CONST             1 (True)
+
+103   L5:     END_FOR
+              POP_TOP
+
+106           RETURN_CONST             2 (False)
+
+Disassembly of <code object _check_positional at 0x000001D09A97DA70, file "babel/messages/checkers.py", line 108>:
+108           RESUME                   0
+
+109           LOAD_CONST               0 (None)
+              STORE_FAST               1 (positional)
+
+110           LOAD_FAST                0 (results)
+              GET_ITER
+      L1:     FOR_ITER                33 (to L4)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (name, _char)
+
+111           LOAD_FAST                1 (positional)
+              POP_JUMP_IF_NOT_NONE     6 (to L2)
+
+112           LOAD_FAST                2 (name)
+              LOAD_CONST               0 (None)
+              IS_OP                    0
+              STORE_FAST               1 (positional)
+              JUMP_BACKWARD           14 (to L1)
+
+114   L2:     LOAD_FAST                2 (name)
+              LOAD_CONST               0 (None)
+              IS_OP                    0
+              LOAD_FAST                1 (positional)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           24 (to L1)
+
+115   L3:     LOAD_GLOBAL              1 (TranslationError + NULL)
+              LOAD_CONST               1 ('format string mixes positional and named placeholders')
+              CALL                     1
+              RAISE_VARARGS            1
+
+110   L4:     END_FOR
+              POP_TOP
+
+117           LOAD_GLOBAL              3 (bool + NULL)
+              LOAD_FAST                1 (positional)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _find_checkers at 0x000001D09A9AD920, file "babel/messages/checkers.py", line 157>:
+157           RESUME                   0
+
+158           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('find_entrypoints',))
+              IMPORT_NAME              0 (babel.messages._compat)
+              IMPORT_FROM              1 (find_entrypoints)
+              STORE_FAST               0 (find_entrypoints)
+              POP_TOP
+
+159           BUILD_LIST               0
+              STORE_FAST               1 (checkers)
+
+160           LOAD_FAST                1 (checkers)
+              LOAD_ATTR                5 (extend + NULL|self)
+              LOAD_CONST               3 (<code object <genexpr> at 0x000001D09A980130, file "babel/messages/checkers.py", line 160>)
+              MAKE_FUNCTION
+              LOAD_FAST                0 (find_entrypoints)
+              PUSH_NULL
+              LOAD_CONST               4 ('babel.checkers')
+              CALL                     1
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              POP_TOP
+
+161           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                1 (checkers)
+              CALL                     1
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       12 (to L1)
+
+164           LOAD_GLOBAL              8 (num_plurals)
+              LOAD_GLOBAL             10 (python_format)
+              BUILD_LIST               2
+              RETURN_VALUE
+
+165   L1:     LOAD_FAST                1 (checkers)
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001D09A980130, file "babel/messages/checkers.py", line 160>:
+ 160           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                14 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (name, load)
+               LOAD_FAST                2 (load)
+               PUSH_NULL
+               CALL                     0
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           16 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti

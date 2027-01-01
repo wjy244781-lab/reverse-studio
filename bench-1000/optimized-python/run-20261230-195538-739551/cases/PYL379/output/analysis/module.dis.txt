@@ -1,0 +1,236 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Alias generators for converting between different capitalization conventions.')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (re)
+              STORE_NAME               1 (re)
+
+  5           LOAD_CONST               3 (('to_pascal', 'to_camel', 'to_snake'))
+              STORE_NAME               2 (__all__)
+
+ 12           LOAD_CONST               4 ('snake')
+              LOAD_NAME                3 (str)
+              LOAD_CONST               5 ('return')
+              LOAD_NAME                3 (str)
+              BUILD_TUPLE              4
+              LOAD_CONST               6 (<code object to_pascal at 0x000002A4AC8E6550, file "pydantic/alias_generators.py", line 12>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               4 (to_pascal)
+
+ 25           LOAD_CONST               4 ('snake')
+              LOAD_NAME                3 (str)
+              LOAD_CONST               5 ('return')
+              LOAD_NAME                3 (str)
+              BUILD_TUPLE              4
+              LOAD_CONST               7 (<code object to_camel at 0x000002A4AC77ED80, file "pydantic/alias_generators.py", line 25>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               5 (to_camel)
+
+ 43           LOAD_CONST               8 ('camel')
+              LOAD_NAME                3 (str)
+              LOAD_CONST               5 ('return')
+              LOAD_NAME                3 (str)
+              BUILD_TUPLE              4
+              LOAD_CONST               9 (<code object to_snake at 0x000002A4AC7D9E30, file "pydantic/alias_generators.py", line 43>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               6 (to_snake)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object to_pascal at 0x000002A4AC8E6550, file "pydantic/alias_generators.py", line 12>:
+ 12           RESUME                   0
+
+ 21           LOAD_FAST                0 (snake)
+              LOAD_ATTR                1 (title + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (camel)
+
+ 22           LOAD_GLOBAL              2 (re)
+              LOAD_ATTR                4 (sub)
+              PUSH_NULL
+              LOAD_CONST               1 ('([0-9A-Za-z])_(?=[0-9A-Z])')
+              LOAD_CONST               2 (<code object <lambda> at 0x000002A4AC8185D0, file "pydantic/alias_generators.py", line 22>)
+              MAKE_FUNCTION
+              LOAD_FAST                1 (camel)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000002A4AC8185D0, file "pydantic/alias_generators.py", line 22>:
+ 22           RESUME                   0
+              LOAD_FAST                0 (m)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               1 (1)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object to_camel at 0x000002A4AC77ED80, file "pydantic/alias_generators.py", line 25>:
+ 25           RESUME                   0
+
+ 36           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (match)
+              PUSH_NULL
+              LOAD_CONST               1 ('^[a-z]+[A-Za-z0-9]*$')
+              LOAD_FAST                0 (snake)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       30 (to L1)
+              LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                4 (search)
+              PUSH_NULL
+              LOAD_CONST               2 ('\\d[a-z]')
+              LOAD_FAST                0 (snake)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+
+ 37           LOAD_FAST                0 (snake)
+              RETURN_VALUE
+
+ 39   L1:     LOAD_GLOBAL              7 (to_pascal + NULL)
+              LOAD_FAST                0 (snake)
+              CALL                     1
+              STORE_FAST               1 (camel)
+
+ 40           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                8 (sub)
+              PUSH_NULL
+              LOAD_CONST               3 ('(^_*[A-Z])')
+              LOAD_CONST               4 (<code object <lambda> at 0x000002A4AC820E00, file "pydantic/alias_generators.py", line 40>)
+              MAKE_FUNCTION
+              LOAD_FAST                1 (camel)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000002A4AC820E00, file "pydantic/alias_generators.py", line 40>:
+ 40           RESUME                   0
+              LOAD_FAST                0 (m)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               1 (1)
+              CALL                     1
+              LOAD_ATTR                3 (lower + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object to_snake at 0x000002A4AC7D9E30, file "pydantic/alias_generators.py", line 43>:
+ 43           RESUME                   0
+
+ 53           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (sub)
+              PUSH_NULL
+              LOAD_CONST               1 ('([A-Z]+)([A-Z][a-z])')
+              LOAD_CONST               2 (<code object <lambda> at 0x000002A4AC8E6670, file "pydantic/alias_generators.py", line 53>)
+              MAKE_FUNCTION
+              LOAD_FAST                0 (camel)
+              CALL                     3
+              STORE_FAST               1 (snake)
+
+ 55           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (sub)
+              PUSH_NULL
+              LOAD_CONST               3 ('([a-z])([A-Z])')
+              LOAD_CONST               4 (<code object <lambda> at 0x000002A4AC8E6790, file "pydantic/alias_generators.py", line 55>)
+              MAKE_FUNCTION
+              LOAD_FAST                1 (snake)
+              CALL                     3
+              STORE_FAST               1 (snake)
+
+ 57           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (sub)
+              PUSH_NULL
+              LOAD_CONST               5 ('([0-9])([A-Z])')
+              LOAD_CONST               6 (<code object <lambda> at 0x000002A4AC8E68B0, file "pydantic/alias_generators.py", line 57>)
+              MAKE_FUNCTION
+              LOAD_FAST                1 (snake)
+              CALL                     3
+              STORE_FAST               1 (snake)
+
+ 59           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (sub)
+              PUSH_NULL
+              LOAD_CONST               7 ('([a-z])([0-9])')
+              LOAD_CONST               8 (<code object <lambda> at 0x000002A4AC8E69D0, file "pydantic/alias_generators.py", line 59>)
+              MAKE_FUNCTION
+              LOAD_FAST                1 (snake)
+              CALL                     3
+              STORE_FAST               1 (snake)
+
+ 61           LOAD_FAST                1 (snake)
+              LOAD_ATTR                5 (replace + NULL|self)
+              LOAD_CONST               9 ('-')
+              LOAD_CONST              10 ('_')
+              CALL                     2
+              STORE_FAST               1 (snake)
+
+ 62           LOAD_FAST                1 (snake)
+              LOAD_ATTR                7 (lower + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000002A4AC8E6670, file "pydantic/alias_generators.py", line 53>:
+ 53           RESUME                   0
+              LOAD_FAST                0 (m)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               1 (1)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('_')
+              LOAD_FAST                0 (m)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               3 (2)
+              CALL                     1
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000002A4AC8E6790, file "pydantic/alias_generators.py", line 55>:
+ 55           RESUME                   0
+              LOAD_FAST                0 (m)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               1 (1)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('_')
+              LOAD_FAST                0 (m)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               3 (2)
+              CALL                     1
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000002A4AC8E68B0, file "pydantic/alias_generators.py", line 57>:
+ 57           RESUME                   0
+              LOAD_FAST                0 (m)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               1 (1)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('_')
+              LOAD_FAST                0 (m)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               3 (2)
+              CALL                     1
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000002A4AC8E69D0, file "pydantic/alias_generators.py", line 59>:
+ 59           RESUME                   0
+              LOAD_FAST                0 (m)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               1 (1)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('_')
+              LOAD_FAST                0 (m)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               3 (2)
+              CALL                     1
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE

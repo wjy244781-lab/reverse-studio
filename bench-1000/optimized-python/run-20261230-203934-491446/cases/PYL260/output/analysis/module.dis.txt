@@ -1,0 +1,624 @@
+  0           RESUME                   0
+
+  2           LOAD_CONST               0 ('Composer')
+              LOAD_CONST               1 ('ComposerError')
+              BUILD_LIST               2
+              STORE_NAME               0 (__all__)
+
+  4           LOAD_CONST               2 (1)
+              LOAD_CONST               3 (('MarkedYAMLError',))
+              IMPORT_NAME              1 (error)
+              IMPORT_FROM              2 (MarkedYAMLError)
+              STORE_NAME               2 (MarkedYAMLError)
+              POP_TOP
+
+  5           LOAD_CONST               2 (1)
+              LOAD_CONST               4 (('*',))
+              IMPORT_NAME              3 (events)
+              CALL_INTRINSIC_1         2 (INTRINSIC_IMPORT_STAR)
+              POP_TOP
+
+  6           LOAD_CONST               2 (1)
+              LOAD_CONST               4 (('*',))
+              IMPORT_NAME              4 (nodes)
+              CALL_INTRINSIC_1         2 (INTRINSIC_IMPORT_STAR)
+              POP_TOP
+
+  8           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object ComposerError at 0x000002443489C650, file "yaml/composer.py", line 8>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('ComposerError')
+              LOAD_NAME                2 (MarkedYAMLError)
+              CALL                     3
+              STORE_NAME               5 (ComposerError)
+
+ 11           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object Composer at 0x0000024434D16310, file "yaml/composer.py", line 11>)
+              MAKE_FUNCTION
+              LOAD_CONST               0 ('Composer')
+              CALL                     2
+              STORE_NAME               6 (Composer)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object ComposerError at 0x000002443489C650, file "yaml/composer.py", line 8>:
+  8           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ComposerError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (8)
+              STORE_NAME               3 (__firstlineno__)
+
+  9           LOAD_CONST               2 (())
+              STORE_NAME               4 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object Composer at 0x0000024434D16310, file "yaml/composer.py", line 11>:
+ 11           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Composer')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (11)
+              STORE_NAME               3 (__firstlineno__)
+
+ 13           LOAD_CONST               2 (<code object __init__ at 0x0000024434CB6950, file "yaml/composer.py", line 13>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+ 16           LOAD_CONST               3 (<code object check_node at 0x0000024434807470, file "yaml/composer.py", line 16>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (check_node)
+
+ 24           LOAD_CONST               4 (<code object get_node at 0x0000024434D161F0, file "yaml/composer.py", line 24>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (get_node)
+
+ 29           LOAD_CONST               5 (<code object get_single_node at 0x0000024434892030, file "yaml/composer.py", line 29>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (get_single_node)
+
+ 50           LOAD_CONST               6 (<code object compose_document at 0x0000024434CCD6B0, file "yaml/composer.py", line 50>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (compose_document)
+
+ 63           LOAD_CONST               7 (<code object compose_node at 0x0000024434A0F4A0, file "yaml/composer.py", line 63>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (compose_node)
+
+ 88           LOAD_CONST               8 (<code object compose_scalar_node at 0x0000024434891C30, file "yaml/composer.py", line 88>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (compose_scalar_node)
+
+ 99           LOAD_CONST               9 (<code object compose_sequence_node at 0x00000244349533B0, file "yaml/composer.py", line 99>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (compose_sequence_node)
+
+117           LOAD_CONST              10 (<code object compose_mapping_node at 0x00000244349513B0, file "yaml/composer.py", line 117>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (compose_mapping_node)
+              LOAD_CONST              11 (('anchors',))
+              STORE_NAME              13 (__static_attributes__)
+              RETURN_CONST            12 (None)
+
+Disassembly of <code object __init__ at 0x0000024434CB6950, file "yaml/composer.py", line 13>:
+ 13           RESUME                   0
+
+ 14           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (anchors)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object check_node at 0x0000024434807470, file "yaml/composer.py", line 16>:
+ 16           RESUME                   0
+
+ 18           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (check_event + NULL|self)
+              LOAD_GLOBAL              2 (StreamStartEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L1)
+
+ 19           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (get_event + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 22   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (check_event + NULL|self)
+              LOAD_GLOBAL              6 (StreamEndEvent)
+              CALL                     1
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+Disassembly of <code object get_node at 0x0000024434D161F0, file "yaml/composer.py", line 24>:
+ 24           RESUME                   0
+
+ 26           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (check_event + NULL|self)
+              LOAD_GLOBAL              2 (StreamEndEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        16 (to L1)
+
+ 27           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (compose_document + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+ 26   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object get_single_node at 0x0000024434892030, file "yaml/composer.py", line 29>:
+ 29           RESUME                   0
+
+ 31           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_event + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 34           LOAD_CONST               0 (None)
+              STORE_FAST               1 (document)
+
+ 35           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (check_event + NULL|self)
+              LOAD_GLOBAL              4 (StreamEndEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        16 (to L1)
+
+ 36           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (compose_document + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (document)
+
+ 39   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (check_event + NULL|self)
+              LOAD_GLOBAL              4 (StreamEndEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        50 (to L2)
+
+ 40           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_event + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (event)
+
+ 41           LOAD_GLOBAL              9 (ComposerError + NULL)
+              LOAD_CONST               1 ('expected a single document in the stream')
+
+ 42           LOAD_FAST                1 (document)
+              LOAD_ATTR               10 (start_mark)
+              LOAD_CONST               2 ('but found another document')
+
+ 43           LOAD_FAST                2 (event)
+              LOAD_ATTR               10 (start_mark)
+
+ 41           CALL                     4
+              RAISE_VARARGS            1
+
+ 46   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_event + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 48           LOAD_FAST                1 (document)
+              RETURN_VALUE
+
+Disassembly of <code object compose_document at 0x0000024434CCD6B0, file "yaml/composer.py", line 50>:
+ 50           RESUME                   0
+
+ 52           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_event + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 55           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (compose_node + NULL|self)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              CALL                     2
+              STORE_FAST               1 (node)
+
+ 58           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_event + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 60           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (anchors)
+
+ 61           LOAD_FAST                1 (node)
+              RETURN_VALUE
+
+Disassembly of <code object compose_node at 0x0000024434A0F4A0, file "yaml/composer.py", line 63>:
+ 63           RESUME                   0
+
+ 64           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (check_event + NULL|self)
+              LOAD_GLOBAL              2 (AliasEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       85 (to L2)
+
+ 65           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (get_event + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (event)
+
+ 66           LOAD_FAST                3 (event)
+              LOAD_ATTR                6 (anchor)
+              STORE_FAST               4 (anchor)
+
+ 67           LOAD_FAST_LOAD_FAST     64 (anchor, self)
+              LOAD_ATTR                8 (anchors)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       27 (to L1)
+
+ 68           LOAD_GLOBAL             11 (ComposerError + NULL)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               1 ('found undefined alias %r')
+
+ 69           LOAD_FAST                4 (anchor)
+
+ 68           BINARY_OP                6 (%)
+
+ 69           LOAD_FAST                3 (event)
+              LOAD_ATTR               12 (start_mark)
+
+ 68           CALL                     4
+              RAISE_VARARGS            1
+
+ 70   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (anchors)
+              LOAD_FAST                4 (anchor)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+ 71   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (peek_event + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (event)
+
+ 72           LOAD_FAST                3 (event)
+              LOAD_ATTR                6 (anchor)
+              STORE_FAST               4 (anchor)
+
+ 73           LOAD_FAST                4 (anchor)
+              POP_JUMP_IF_NONE        65 (to L3)
+
+ 74           LOAD_FAST_LOAD_FAST     64 (anchor, self)
+              LOAD_ATTR                8 (anchors)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       50 (to L3)
+
+ 75           LOAD_GLOBAL             11 (ComposerError + NULL)
+              LOAD_CONST               2 ('found duplicate anchor %r; first occurrence')
+
+ 76           LOAD_FAST                4 (anchor)
+
+ 75           BINARY_OP                6 (%)
+
+ 76           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (anchors)
+              LOAD_FAST                4 (anchor)
+              BINARY_SUBSCR
+              LOAD_ATTR               12 (start_mark)
+
+ 77           LOAD_CONST               3 ('second occurrence')
+              LOAD_FAST                3 (event)
+              LOAD_ATTR               12 (start_mark)
+
+ 75           CALL                     4
+              RAISE_VARARGS            1
+
+ 78   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (descend_resolver + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (parent, index)
+              CALL                     2
+              POP_TOP
+
+ 79           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (check_event + NULL|self)
+              LOAD_GLOBAL             18 (ScalarEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L4)
+
+ 80           LOAD_FAST                0 (self)
+              LOAD_ATTR               21 (compose_scalar_node + NULL|self)
+              LOAD_FAST                4 (anchor)
+              CALL                     1
+              STORE_FAST               5 (node)
+              JUMP_FORWARD            87 (to L6)
+
+ 81   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (check_event + NULL|self)
+              LOAD_GLOBAL             22 (SequenceStartEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L5)
+
+ 82           LOAD_FAST                0 (self)
+              LOAD_ATTR               25 (compose_sequence_node + NULL|self)
+              LOAD_FAST                4 (anchor)
+              CALL                     1
+              STORE_FAST               5 (node)
+              JUMP_FORWARD            43 (to L6)
+
+ 83   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (check_event + NULL|self)
+              LOAD_GLOBAL             26 (MappingStartEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L6)
+
+ 84           LOAD_FAST                0 (self)
+              LOAD_ATTR               29 (compose_mapping_node + NULL|self)
+              LOAD_FAST                4 (anchor)
+              CALL                     1
+              STORE_FAST               5 (node)
+
+ 85   L6:     LOAD_FAST                0 (self)
+              LOAD_ATTR               31 (ascend_resolver + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 86           LOAD_FAST_CHECK          5 (node)
+              RETURN_VALUE
+
+Disassembly of <code object compose_scalar_node at 0x0000024434891C30, file "yaml/composer.py", line 88>:
+ 88           RESUME                   0
+
+ 89           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_event + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (event)
+
+ 90           LOAD_FAST                2 (event)
+              LOAD_ATTR                2 (tag)
+              STORE_FAST               3 (tag)
+
+ 91           LOAD_FAST                3 (tag)
+              POP_JUMP_IF_NONE         6 (to L1)
+              LOAD_FAST                3 (tag)
+              LOAD_CONST               1 ('!')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       43 (to L2)
+
+ 92   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (resolve + NULL|self)
+              LOAD_GLOBAL              6 (ScalarNode)
+              LOAD_FAST                2 (event)
+              LOAD_ATTR                8 (value)
+              LOAD_FAST                2 (event)
+              LOAD_ATTR               10 (implicit)
+              CALL                     3
+              STORE_FAST               3 (tag)
+
+ 93   L2:     LOAD_GLOBAL              7 (ScalarNode + NULL)
+              LOAD_FAST_LOAD_FAST     50 (tag, event)
+              LOAD_ATTR                8 (value)
+
+ 94           LOAD_FAST                2 (event)
+              LOAD_ATTR               12 (start_mark)
+              LOAD_FAST                2 (event)
+              LOAD_ATTR               14 (end_mark)
+              LOAD_FAST                2 (event)
+              LOAD_ATTR               16 (style)
+
+ 93           LOAD_CONST               2 (('style',))
+              CALL_KW                  5
+              STORE_FAST               4 (node)
+
+ 95           LOAD_FAST                1 (anchor)
+              POP_JUMP_IF_NONE        14 (to L3)
+
+ 96           LOAD_FAST_LOAD_FAST     64 (node, self)
+              LOAD_ATTR               18 (anchors)
+              LOAD_FAST                1 (anchor)
+              STORE_SUBSCR
+
+ 97   L3:     LOAD_FAST                4 (node)
+              RETURN_VALUE
+
+Disassembly of <code object compose_sequence_node at 0x00000244349533B0, file "yaml/composer.py", line 99>:
+ 99           RESUME                   0
+
+100           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_event + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (start_event)
+
+101           LOAD_FAST                2 (start_event)
+              LOAD_ATTR                2 (tag)
+              STORE_FAST               3 (tag)
+
+102           LOAD_FAST                3 (tag)
+              POP_JUMP_IF_NONE         6 (to L1)
+              LOAD_FAST                3 (tag)
+              LOAD_CONST               1 ('!')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       33 (to L2)
+
+103   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (resolve + NULL|self)
+              LOAD_GLOBAL              6 (SequenceNode)
+              LOAD_CONST               0 (None)
+              LOAD_FAST                2 (start_event)
+              LOAD_ATTR                8 (implicit)
+              CALL                     3
+              STORE_FAST               3 (tag)
+
+104   L2:     LOAD_GLOBAL              7 (SequenceNode + NULL)
+              LOAD_FAST                3 (tag)
+              BUILD_LIST               0
+
+105           LOAD_FAST                2 (start_event)
+              LOAD_ATTR               10 (start_mark)
+              LOAD_CONST               0 (None)
+
+106           LOAD_FAST                2 (start_event)
+              LOAD_ATTR               12 (flow_style)
+
+104           LOAD_CONST               2 (('flow_style',))
+              CALL_KW                  5
+              STORE_FAST               4 (node)
+
+107           LOAD_FAST                1 (anchor)
+              POP_JUMP_IF_NONE        14 (to L3)
+
+108           LOAD_FAST_LOAD_FAST     64 (node, self)
+              LOAD_ATTR               14 (anchors)
+              LOAD_FAST                1 (anchor)
+              STORE_SUBSCR
+
+109   L3:     LOAD_CONST               3 (0)
+              STORE_FAST               5 (index)
+
+110           LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (check_event + NULL|self)
+              LOAD_GLOBAL             18 (SequenceEndEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        75 (to L5)
+
+111   L4:     LOAD_FAST                4 (node)
+              LOAD_ATTR               20 (value)
+              LOAD_ATTR               23 (append + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               25 (compose_node + NULL|self)
+              LOAD_FAST_LOAD_FAST     69 (node, index)
+              CALL                     2
+              CALL                     1
+              POP_TOP
+
+112           LOAD_FAST                5 (index)
+              LOAD_CONST               4 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (index)
+
+110           LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (check_event + NULL|self)
+              LOAD_GLOBAL             18 (SequenceEndEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L5)
+              JUMP_BACKWARD           75 (to L4)
+
+113   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_event + NULL|self)
+              CALL                     0
+              STORE_FAST               6 (end_event)
+
+114           LOAD_FAST                6 (end_event)
+              LOAD_ATTR               26 (end_mark)
+              LOAD_FAST                4 (node)
+              STORE_ATTR              13 (end_mark)
+
+115           LOAD_FAST                4 (node)
+              RETURN_VALUE
+
+Disassembly of <code object compose_mapping_node at 0x00000244349513B0, file "yaml/composer.py", line 117>:
+117           RESUME                   0
+
+118           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_event + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (start_event)
+
+119           LOAD_FAST                2 (start_event)
+              LOAD_ATTR                2 (tag)
+              STORE_FAST               3 (tag)
+
+120           LOAD_FAST                3 (tag)
+              POP_JUMP_IF_NONE         6 (to L1)
+              LOAD_FAST                3 (tag)
+              LOAD_CONST               1 ('!')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       33 (to L2)
+
+121   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (resolve + NULL|self)
+              LOAD_GLOBAL              6 (MappingNode)
+              LOAD_CONST               0 (None)
+              LOAD_FAST                2 (start_event)
+              LOAD_ATTR                8 (implicit)
+              CALL                     3
+              STORE_FAST               3 (tag)
+
+122   L2:     LOAD_GLOBAL              7 (MappingNode + NULL)
+              LOAD_FAST                3 (tag)
+              BUILD_LIST               0
+
+123           LOAD_FAST                2 (start_event)
+              LOAD_ATTR               10 (start_mark)
+              LOAD_CONST               0 (None)
+
+124           LOAD_FAST                2 (start_event)
+              LOAD_ATTR               12 (flow_style)
+
+122           LOAD_CONST               2 (('flow_style',))
+              CALL_KW                  5
+              STORE_FAST               4 (node)
+
+125           LOAD_FAST                1 (anchor)
+              POP_JUMP_IF_NONE        14 (to L3)
+
+126           LOAD_FAST_LOAD_FAST     64 (node, self)
+              LOAD_ATTR               14 (anchors)
+              LOAD_FAST                1 (anchor)
+              STORE_SUBSCR
+
+127   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (check_event + NULL|self)
+              LOAD_GLOBAL             18 (MappingEndEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        91 (to L5)
+
+129   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR               21 (compose_node + NULL|self)
+              LOAD_FAST                4 (node)
+              LOAD_CONST               0 (None)
+              CALL                     2
+              STORE_FAST               5 (item_key)
+
+133           LOAD_FAST                0 (self)
+              LOAD_ATTR               21 (compose_node + NULL|self)
+              LOAD_FAST_LOAD_FAST     69 (node, item_key)
+              CALL                     2
+              STORE_FAST               6 (item_value)
+
+135           LOAD_FAST                4 (node)
+              LOAD_ATTR               22 (value)
+              LOAD_ATTR               25 (append + NULL|self)
+              LOAD_FAST_LOAD_FAST     86 (item_key, item_value)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+127           LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (check_event + NULL|self)
+              LOAD_GLOBAL             18 (MappingEndEvent)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L5)
+              JUMP_BACKWARD           91 (to L4)
+
+136   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_event + NULL|self)
+              CALL                     0
+              STORE_FAST               7 (end_event)
+
+137           LOAD_FAST                7 (end_event)
+              LOAD_ATTR               26 (end_mark)
+              LOAD_FAST                4 (node)
+              STORE_ATTR              13 (end_mark)
+
+138           LOAD_FAST                4 (node)
+              RETURN_VALUE

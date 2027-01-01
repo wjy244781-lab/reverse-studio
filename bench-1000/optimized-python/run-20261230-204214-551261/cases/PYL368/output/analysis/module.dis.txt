@@ -1,0 +1,167 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ("\nBuilding the required library in this example requires a source distribution\nof NumPy or clone of the NumPy git repository since distributions.c is not\nincluded in binary distributions.\n\nOn *nix, execute in numpy/random/src/distributions\n\nexport ${PYTHON_VERSION}=3.8 # Python version\nexport PYTHON_INCLUDE=#path to Python's include folder, usually \\\n    ${PYTHON_HOME}/include/python${PYTHON_VERSION}m\nexport NUMPY_INCLUDE=#path to numpy's include folder, usually \\\n    ${PYTHON_HOME}/lib/python${PYTHON_VERSION}/site-packages/numpy/_core/include\ngcc -shared -o libdistributions.so -fPIC distributions.c \\\n    -I${NUMPY_INCLUDE} -I${PYTHON_INCLUDE}\nmv libdistributions.so ../../_examples/numba/\n\nOn Windows\n\nrem PYTHON_HOME and PYTHON_VERSION are setup dependent, this is an example\nset PYTHON_HOME=c:\\Anaconda\nset PYTHON_VERSION=38\ncl.exe /LD .\\distributions.c -DDLL_EXPORT \\\n    -I%PYTHON_HOME%\\lib\\site-packages\\numpy\\_core\\include \\\n    -I%PYTHON_HOME%\\include %PYTHON_HOME%\\libs\\python%PYTHON_VERSION%.lib\nmove distributions.dll ../../_examples/numba/\n")
+              STORE_NAME               0 (__doc__)
+
+ 27           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (os)
+              STORE_NAME               1 (os)
+
+ 29           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (numba)
+              STORE_NAME               3 (nb)
+
+ 30           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('FFI',))
+              IMPORT_NAME              4 (cffi)
+              IMPORT_FROM              5 (FFI)
+              STORE_NAME               5 (FFI)
+              POP_TOP
+
+ 32           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              6 (numpy)
+              STORE_NAME               7 (np)
+
+ 33           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('PCG64',))
+              IMPORT_NAME              8 (numpy.random)
+              IMPORT_FROM              9 (PCG64)
+              STORE_NAME               9 (PCG64)
+              POP_TOP
+
+ 35           LOAD_NAME                5 (FFI)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              10 (ffi)
+
+ 36           LOAD_NAME                1 (os)
+              LOAD_ATTR               22 (path)
+              LOAD_ATTR               25 (exists + NULL|self)
+              LOAD_CONST               5 ('./distributions.dll')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+ 37           LOAD_NAME               10 (ffi)
+              LOAD_ATTR               27 (dlopen + NULL|self)
+              LOAD_CONST               5 ('./distributions.dll')
+              CALL                     1
+              STORE_NAME              14 (lib)
+              JUMP_FORWARD            58 (to L3)
+
+ 38   L1:     LOAD_NAME                1 (os)
+              LOAD_ATTR               22 (path)
+              LOAD_ATTR               25 (exists + NULL|self)
+              LOAD_CONST               6 ('./libdistributions.so')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L2)
+
+ 39           LOAD_NAME               10 (ffi)
+              LOAD_ATTR               27 (dlopen + NULL|self)
+              LOAD_CONST               6 ('./libdistributions.so')
+              CALL                     1
+              STORE_NAME              14 (lib)
+              JUMP_FORWARD             8 (to L3)
+
+ 41   L2:     LOAD_NAME               15 (RuntimeError)
+              PUSH_NULL
+              LOAD_CONST               7 ('Required DLL/so file was not found.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 43   L3:     LOAD_NAME               10 (ffi)
+              LOAD_ATTR               33 (cdef + NULL|self)
+              LOAD_CONST               8 ('\ndouble random_standard_normal(void *bitgen_state);\n')
+              CALL                     1
+              POP_TOP
+
+ 46           LOAD_NAME                9 (PCG64)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              17 (x)
+
+ 47           LOAD_NAME               17 (x)
+              LOAD_ATTR                8 (cffi)
+              STORE_NAME              18 (xffi)
+
+ 48           LOAD_NAME               18 (xffi)
+              LOAD_ATTR               38 (bit_generator)
+              STORE_NAME              19 (bit_generator)
+
+ 50           LOAD_NAME               14 (lib)
+              LOAD_ATTR               40 (random_standard_normal)
+              STORE_NAME              20 (random_standard_normal)
+
+ 53           LOAD_CONST               9 (<code object normals at 0x000002C5B2E496B0, file "numpy/random/_examples/numba/extending_distributions.py", line 53>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (normals)
+
+ 60           LOAD_NAME                3 (nb)
+              LOAD_ATTR               44 (jit)
+              PUSH_NULL
+              LOAD_NAME               21 (normals)
+              LOAD_CONST              10 (True)
+              LOAD_CONST              11 (('nopython',))
+              CALL_KW                  2
+              STORE_NAME              23 (normalsj)
+
+ 64           LOAD_NAME               24 (int)
+              PUSH_NULL
+              LOAD_NAME               10 (ffi)
+              LOAD_ATTR               51 (cast + NULL|self)
+              LOAD_CONST              12 ('uintptr_t')
+              LOAD_NAME               19 (bit_generator)
+              CALL                     2
+              CALL                     1
+              STORE_NAME              26 (bit_generator_address)
+
+ 66           LOAD_NAME               23 (normalsj)
+              PUSH_NULL
+              LOAD_CONST              13 (1000)
+              LOAD_NAME               26 (bit_generator_address)
+              CALL                     2
+              STORE_NAME              27 (norm)
+
+ 67           LOAD_NAME               28 (print)
+              PUSH_NULL
+              LOAD_NAME               27 (norm)
+              LOAD_CONST               2 (None)
+              LOAD_CONST              14 (12)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object normals at 0x000002C5B2E496B0, file "numpy/random/_examples/numba/extending_distributions.py", line 53>:
+ 53           RESUME                   0
+
+ 54           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (empty)
+              PUSH_NULL
+              LOAD_FAST                0 (n)
+              CALL                     1
+              STORE_FAST               2 (out)
+
+ 55           LOAD_GLOBAL              5 (range + NULL)
+              LOAD_FAST                0 (n)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                16 (to L2)
+              STORE_FAST               3 (i)
+
+ 56           LOAD_GLOBAL              7 (random_standard_normal + NULL)
+              LOAD_FAST                1 (bit_generator)
+              CALL                     1
+              LOAD_FAST_LOAD_FAST     35 (out, i)
+              STORE_SUBSCR
+              JUMP_BACKWARD           18 (to L1)
+
+ 55   L2:     END_FOR
+              POP_TOP
+
+ 57           LOAD_FAST                2 (out)
+              RETURN_VALUE

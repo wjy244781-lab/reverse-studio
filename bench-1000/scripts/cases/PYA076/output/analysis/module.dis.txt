@@ -1,0 +1,81 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_NAME                3 (n)
+              LOAD_CONST               2 (1)
+              LOAD_CONST               3 (2)
+              BUILD_LIST               3
+
+  4           COPY                     1
+              MATCH_SEQUENCE
+              POP_JUMP_IF_FALSE       19 (to L1)
+              GET_LEN
+              LOAD_CONST               2 (1)
+              COMPARE_OP             172 (>=)
+              POP_JUMP_IF_FALSE       13 (to L1)
+              UNPACK_EX                1
+              LOAD_CONST               0 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        7 (to L1)
+              STORE_NAME               4 (rest)
+              POP_TOP
+
+  5           LOAD_CONST               4 ('zero')
+              LOAD_NAME                4 (rest)
+              BUILD_TUPLE              2
+              STORE_NAME               5 (result)
+              JUMP_FORWARD            37 (to L4)
+
+  4   L1:     POP_TOP
+
+  6           MATCH_SEQUENCE
+              POP_JUMP_IF_FALSE       26 (to L2)
+              GET_LEN
+              LOAD_CONST               5 (3)
+              COMPARE_OP              72 (==)
+              POP_JUMP_IF_FALSE       20 (to L2)
+              UNPACK_SEQUENCE          3
+              STORE_NAME               6 (x)
+              STORE_NAME               7 (y)
+              STORE_NAME               8 (z)
+              LOAD_NAME                6 (x)
+              LOAD_CONST               0 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       10 (to L3)
+
+  7           LOAD_NAME                6 (x)
+              LOAD_NAME                7 (y)
+              BINARY_OP               10 (-)
+              LOAD_NAME                8 (z)
+              BINARY_OP               10 (-)
+              STORE_NAME               5 (result)
+              JUMP_FORWARD             7 (to L4)
+
+  6   L2:     POP_TOP
+
+  8   L3:     NOP
+
+  9           LOAD_NAME                3 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_NAME               5 (result)
+
+ 10   L4:     LOAD_NAME                9 (print)
+              PUSH_NULL
+              LOAD_NAME                5 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

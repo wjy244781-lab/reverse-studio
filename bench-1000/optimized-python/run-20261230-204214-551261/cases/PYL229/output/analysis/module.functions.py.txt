@@ -1,0 +1,19 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 76 行
+def ircformat(color, text):
+    if len(color) < 1:
+        return text
+    add = sub = ''
+    if '_' in color:
+        add += '\x1d'
+        sub = '\x1d' + sub
+        color = color.strip('_')
+    if '*' in color:
+        add += '\x02'
+        sub = '\x02' + sub
+        color = color.strip('*')
+    if len(color) > 0:
+        add += '\x03' + str(IRC_COLOR_MAP[color]).zfill(2)
+        sub = '\x03' + sub
+    return add + text + sub

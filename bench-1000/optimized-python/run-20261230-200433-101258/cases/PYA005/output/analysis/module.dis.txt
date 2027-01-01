@@ -1,0 +1,64 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_NAME                4 (abs)
+              PUSH_NULL
+              LOAD_NAME                3 (n)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_NAME               5 (k)
+
+  4           LOAD_NAME                6 (divmod)
+              PUSH_NULL
+              LOAD_NAME                5 (k)
+              LOAD_CONST               3 (3677)
+              BINARY_OP                5 (*)
+              LOAD_CONST               4 (3600)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_NAME               7 (hour)
+              STORE_NAME               8 (rest)
+
+  5           LOAD_NAME                6 (divmod)
+              PUSH_NULL
+              LOAD_NAME                8 (rest)
+              LOAD_CONST               5 (60)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_NAME               9 (minute)
+              STORE_NAME              10 (second)
+
+  6           LOAD_NAME                7 (hour)
+              LOAD_CONST               6 ('02d')
+              FORMAT_WITH_SPEC
+              LOAD_CONST               7 (':')
+              LOAD_NAME                9 (minute)
+              LOAD_CONST               6 ('02d')
+              FORMAT_WITH_SPEC
+              LOAD_CONST               7 (':')
+              LOAD_NAME               10 (second)
+              LOAD_CONST               6 ('02d')
+              FORMAT_WITH_SPEC
+              BUILD_STRING             5
+              STORE_NAME              11 (result)
+
+  7           LOAD_NAME               12 (print)
+              PUSH_NULL
+              LOAD_NAME               11 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

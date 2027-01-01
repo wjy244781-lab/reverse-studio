@@ -1,0 +1,1741 @@
+  0           RESUME                   0
+
+  5           LOAD_CONST               0 ("\nMiddleware to check for obedience to the WSGI specification.\n\nSome of the things this checks:\n\n* Signature of the application and start_response (including that\n  keyword arguments are not used).\n\n* Environment checks:\n\n  - Environment is a dictionary (and not a subclass).\n\n  - That all the required keys are in the environment: REQUEST_METHOD,\n    SERVER_NAME, SERVER_PORT, wsgi.version, wsgi.input, wsgi.errors,\n    wsgi.multithread, wsgi.multiprocess, wsgi.run_once\n\n  - That HTTP_CONTENT_TYPE and HTTP_CONTENT_LENGTH are not in the\n    environment (these headers should appear as CONTENT_LENGTH and\n    CONTENT_TYPE).\n\n  - Warns if QUERY_STRING is missing, as the cgi module acts\n    unpredictably in that case.\n\n  - That CGI-style variables (that don't contain a .) have\n    (non-unicode) string values\n\n  - That wsgi.version is a tuple\n\n  - That wsgi.url_scheme is 'http' or 'https' (@@: is this too\n    restrictive?)\n\n  - Warns if the REQUEST_METHOD is not known (@@: probably too\n    restrictive).\n\n  - That SCRIPT_NAME and PATH_INFO are empty or start with /\n\n  - That at least one of SCRIPT_NAME or PATH_INFO are set.\n\n  - That CONTENT_LENGTH is a positive integer.\n\n  - That SCRIPT_NAME is not '/' (it should be '', and PATH_INFO should\n    be '/').\n\n  - That wsgi.input has the methods read, readline, readlines, and\n    __iter__\n\n  - That wsgi.errors has the methods flush, write, writelines\n\n* The status is a string, contains a space, starts with an integer,\n  and that integer is in range (> 100).\n\n* That the headers is a list (not a subclass, not another kind of\n  sequence).\n\n* That the items of the headers are tuples of strings.\n\n* That there is no 'status' header (that is used in CGI, but not in\n  WSGI).\n\n* That the headers don't contain newlines or colons, end in _ or -, or\n  contain characters codes below 037.\n\n* That Content-Type is given if there is content (CGI often has a\n  default content type, but WSGI does not).\n\n* That no Content-Type is given when there is no content (@@: is this\n  too restrictive?)\n\n* That the exc_info argument to start_response is a tuple or None.\n\n* That all calls to the writer are with strings, and no other methods\n  on the writer are accessed.\n\n* That wsgi.input is used properly:\n\n  - .read() is called with exactly one argument\n\n  - That it returns a string\n\n  - That readline, readlines, and __iter__ return strings\n\n  - That .close() is not called\n\n  - No other methods are provided\n\n* That wsgi.errors is used properly:\n\n  - .write() and .writelines() is called with a string\n\n  - That .close() is not called, and no other methods are provided.\n\n* The response iterator:\n\n  - That it is not a string (it should be a list of a single string; a\n    string will work, but perform horribly).\n\n  - That .__next__() returns a string\n\n  - That the iterator is not iterated over until start_response has\n    been called (that can signal either a server or application\n    error).\n\n  - That .close() is called (doesn't raise exception, only prints to\n    sys.stderr, because we only know it isn't called when the object\n    is garbage collected).\n")
+              STORE_NAME               0 (__doc__)
+
+111           LOAD_CONST               1 ('validator')
+              BUILD_LIST               1
+              STORE_NAME               1 (__all__)
+
+114           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              2 (re)
+              STORE_NAME               2 (re)
+
+115           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (sys)
+              STORE_NAME               3 (sys)
+
+116           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              4 (warnings)
+              STORE_NAME               4 (warnings)
+
+118           LOAD_NAME                2 (re)
+              LOAD_ATTR               10 (compile)
+              PUSH_NULL
+              LOAD_CONST               4 ('^[a-zA-Z][a-zA-Z0-9\\-_]*$')
+              CALL                     1
+              STORE_NAME               6 (header_re)
+
+119           LOAD_NAME                2 (re)
+              LOAD_ATTR               10 (compile)
+              PUSH_NULL
+              LOAD_CONST               5 ('[\\000-\\037]')
+              CALL                     1
+              STORE_NAME               7 (bad_header_value_re)
+
+121           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object WSGIWarning at 0x000002941F152790, file "wsgiref/validate.py", line 121>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 ('WSGIWarning')
+              LOAD_NAME                8 (Warning)
+              CALL                     3
+              STORE_NAME               9 (WSGIWarning)
+
+126           LOAD_CONST               8 (<code object assert_ at 0x000002941F18C120, file "wsgiref/validate.py", line 126>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (assert_)
+
+130           LOAD_CONST               9 (<code object check_string_type at 0x000002941F15F370, file "wsgiref/validate.py", line 130>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (check_string_type)
+
+136           LOAD_CONST              10 (<code object validator at 0x000002941F1FE170, file "wsgiref/validate.py", line 136>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (validator)
+
+191           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              11 (<code object InputWrapper at 0x000002941F1D0F30, file "wsgiref/validate.py", line 191>)
+              MAKE_FUNCTION
+              LOAD_CONST              12 ('InputWrapper')
+              CALL                     2
+              STORE_NAME              13 (InputWrapper)
+
+223           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              13 (<code object ErrorWrapper at 0x000002941F1D2830, file "wsgiref/validate.py", line 223>)
+              MAKE_FUNCTION
+              LOAD_CONST              14 ('ErrorWrapper')
+              CALL                     2
+              STORE_NAME              14 (ErrorWrapper)
+
+242           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              15 (<code object WriteWrapper at 0x000002941F2405D0, file "wsgiref/validate.py", line 242>)
+              MAKE_FUNCTION
+              LOAD_CONST              16 ('WriteWrapper')
+              CALL                     2
+              STORE_NAME              15 (WriteWrapper)
+
+251           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              17 (<code object PartialIteratorWrapper at 0x000002941F2408A0, file "wsgiref/validate.py", line 251>)
+              MAKE_FUNCTION
+              LOAD_CONST              18 ('PartialIteratorWrapper')
+              CALL                     2
+              STORE_NAME              16 (PartialIteratorWrapper)
+
+260           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              19 (<code object IteratorWrapper at 0x000002941F1D3130, file "wsgiref/validate.py", line 260>)
+              MAKE_FUNCTION
+              LOAD_CONST              20 ('IteratorWrapper')
+              CALL                     2
+              STORE_NAME              17 (IteratorWrapper)
+
+295           LOAD_CONST              21 (<code object check_environ at 0x000002941EFC14B0, file "wsgiref/validate.py", line 295>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (check_environ)
+
+360           LOAD_CONST              22 (<code object check_input at 0x000002941F246310, file "wsgiref/validate.py", line 360>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (check_input)
+
+366           LOAD_CONST              23 (<code object check_errors at 0x000002941F246430, file "wsgiref/validate.py", line 366>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (check_errors)
+
+372           LOAD_CONST              24 (<code object check_status at 0x000002941F168FB0, file "wsgiref/validate.py", line 372>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (check_status)
+
+386           LOAD_CONST              25 (<code object check_headers at 0x000002941F00BF00, file "wsgiref/validate.py", line 386>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (check_headers)
+
+411           LOAD_CONST              26 (<code object check_content_type at 0x000002941F145E30, file "wsgiref/validate.py", line 411>)
+              MAKE_FUNCTION
+              STORE_NAME              23 (check_content_type)
+
+427           LOAD_CONST              27 (<code object check_exc_info at 0x000002941F15FEB0, file "wsgiref/validate.py", line 427>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (check_exc_info)
+
+432           LOAD_CONST              28 (<code object check_iterator at 0x000002941F246550, file "wsgiref/validate.py", line 432>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (check_iterator)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object WSGIWarning at 0x000002941F152790, file "wsgiref/validate.py", line 121>:
+121           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('WSGIWarning')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (121)
+              STORE_NAME               3 (__firstlineno__)
+
+122           LOAD_CONST               2 ('\nRaised in response to WSGI-spec-related warnings\n')
+              STORE_NAME               4 (__doc__)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object assert_ at 0x000002941F18C120, file "wsgiref/validate.py", line 126>:
+126           RESUME                   0
+
+127           LOAD_FAST                0 (cond)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         8 (to L1)
+
+128           LOAD_GLOBAL              1 (AssertionError + NULL)
+              LOAD_FAST                1 (args)
+              CALL_FUNCTION_EX         0
+              RAISE_VARARGS            1
+
+127   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object check_string_type at 0x000002941F15F370, file "wsgiref/validate.py", line 130>:
+130           RESUME                   0
+
+131           LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST                0 (value)
+              CALL                     1
+              LOAD_GLOBAL              2 (str)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+132           LOAD_FAST                0 (value)
+              RETURN_VALUE
+
+133   L1:     LOAD_GLOBAL              5 (AssertionError + NULL)
+
+134           LOAD_CONST               1 ('{0} must be of type str (got {1})')
+              LOAD_ATTR                7 (format + NULL|self)
+              LOAD_FAST                1 (title)
+              LOAD_GLOBAL              9 (repr + NULL)
+              LOAD_FAST                0 (value)
+              CALL                     1
+              CALL                     2
+
+133           CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object validator at 0x000002941F1FE170, file "wsgiref/validate.py", line 136>:
+  --           MAKE_CELL                0 (application)
+
+ 136           RESUME                   0
+
+ 148           LOAD_FAST                0 (application)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object lint_app at 0x000002941EEBF070, file "wsgiref/validate.py", line 148>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (lint_app)
+
+ 189           LOAD_FAST                1 (lint_app)
+               RETURN_VALUE
+
+Disassembly of <code object lint_app at 0x000002941EEBF070, file "wsgiref/validate.py", line 148>:
+  --           COPY_FREE_VARS           1
+               MAKE_CELL                5 (start_response)
+               MAKE_CELL                6 (start_response_started)
+
+ 148           RESUME                   0
+
+ 149           LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                0 (args)
+               CALL                     1
+               LOAD_CONST               1 (2)
+               COMPARE_OP              72 (==)
+               LOAD_CONST               2 ('Two arguments required')
+               CALL                     2
+               POP_TOP
+
+ 150           LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_FAST                1 (kw)
+               TO_BOOL
+               UNARY_NOT
+               LOAD_CONST               3 ('No keyword arguments allowed')
+               CALL                     2
+               POP_TOP
+
+ 151           LOAD_FAST                0 (args)
+               UNPACK_SEQUENCE          2
+               STORE_FAST               2 (environ)
+               STORE_DEREF              5 (start_response)
+
+ 153           LOAD_GLOBAL              5 (check_environ + NULL)
+               LOAD_FAST                2 (environ)
+               CALL                     1
+               POP_TOP
+
+ 157           BUILD_LIST               0
+               STORE_DEREF              6 (start_response_started)
+
+ 159           LOAD_FAST                5 (start_response)
+               LOAD_FAST                6 (start_response_started)
+               BUILD_TUPLE              2
+               LOAD_CONST               4 (<code object start_response_wrapper at 0x000002941EFB8EE0, file "wsgiref/validate.py", line 159>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               3 (start_response_wrapper)
+
+ 178           LOAD_GLOBAL              7 (InputWrapper + NULL)
+               LOAD_FAST                2 (environ)
+               LOAD_CONST               5 ('wsgi.input')
+               BINARY_SUBSCR
+               CALL                     1
+               LOAD_FAST                2 (environ)
+               LOAD_CONST               5 ('wsgi.input')
+               STORE_SUBSCR
+
+ 179           LOAD_GLOBAL              9 (ErrorWrapper + NULL)
+               LOAD_FAST                2 (environ)
+               LOAD_CONST               6 ('wsgi.errors')
+               BINARY_SUBSCR
+               CALL                     1
+               LOAD_FAST                2 (environ)
+               LOAD_CONST               6 ('wsgi.errors')
+               STORE_SUBSCR
+
+ 181           LOAD_DEREF               7 (application)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     35 (environ, start_response_wrapper)
+               CALL                     2
+               STORE_FAST               4 (iterator)
+
+ 182           LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_FAST                4 (iterator)
+               LOAD_CONST               0 (None)
+               IS_OP                    1
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        5 (to L1)
+               POP_TOP
+               LOAD_FAST                4 (iterator)
+               LOAD_CONST               7 (False)
+               COMPARE_OP             103 (!=)
+
+ 183   L1:     LOAD_CONST               8 ('The application must return an iterator, if only an empty list')
+
+ 182           CALL                     2
+               POP_TOP
+
+ 185           LOAD_GLOBAL             11 (check_iterator + NULL)
+               LOAD_FAST                4 (iterator)
+               CALL                     1
+               POP_TOP
+
+ 187           LOAD_GLOBAL             13 (IteratorWrapper + NULL)
+               LOAD_FAST                4 (iterator)
+               LOAD_DEREF               6 (start_response_started)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object start_response_wrapper at 0x000002941EFB8EE0, file "wsgiref/validate.py", line 159>:
+  --           COPY_FREE_VARS           2
+
+ 159           RESUME                   0
+
+ 160           LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                0 (args)
+               CALL                     1
+               LOAD_CONST               1 (2)
+               COMPARE_OP              72 (==)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        14 (to L1)
+               POP_TOP
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                0 (args)
+               CALL                     1
+               LOAD_CONST               2 (3)
+               COMPARE_OP              72 (==)
+
+  --   L1:     LOAD_CONST               3 ('Invalid number of arguments: ')
+
+ 161           LOAD_FAST                0 (args)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+
+ 160           CALL                     2
+               POP_TOP
+
+ 162           LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_FAST                1 (kw)
+               TO_BOOL
+               UNARY_NOT
+               LOAD_CONST               4 ('No keyword arguments allowed')
+               CALL                     2
+               POP_TOP
+
+ 163           LOAD_FAST                0 (args)
+               LOAD_CONST               5 (0)
+               BINARY_SUBSCR
+               STORE_FAST               2 (status)
+
+ 164           LOAD_FAST                0 (args)
+               LOAD_CONST               6 (1)
+               BINARY_SUBSCR
+               STORE_FAST               3 (headers)
+
+ 165           LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                0 (args)
+               CALL                     1
+               LOAD_CONST               2 (3)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L2)
+
+ 166           LOAD_FAST                0 (args)
+               LOAD_CONST               1 (2)
+               BINARY_SUBSCR
+               STORE_FAST               4 (exc_info)
+               JUMP_FORWARD             2 (to L3)
+
+ 168   L2:     LOAD_CONST               0 (None)
+               STORE_FAST               4 (exc_info)
+
+ 170   L3:     LOAD_GLOBAL              5 (check_status + NULL)
+               LOAD_FAST                2 (status)
+               CALL                     1
+               POP_TOP
+
+ 171           LOAD_GLOBAL              7 (check_headers + NULL)
+               LOAD_FAST                3 (headers)
+               CALL                     1
+               POP_TOP
+
+ 172           LOAD_GLOBAL              9 (check_content_type + NULL)
+               LOAD_FAST_LOAD_FAST     35 (status, headers)
+               CALL                     2
+               POP_TOP
+
+ 173           LOAD_GLOBAL             11 (check_exc_info + NULL)
+               LOAD_FAST                4 (exc_info)
+               CALL                     1
+               POP_TOP
+
+ 175           LOAD_DEREF               6 (start_response_started)
+               LOAD_ATTR               13 (append + NULL|self)
+               LOAD_CONST               0 (None)
+               CALL                     1
+               POP_TOP
+
+ 176           LOAD_GLOBAL             15 (WriteWrapper + NULL)
+               LOAD_DEREF               5 (start_response)
+               PUSH_NULL
+               LOAD_FAST                0 (args)
+               CALL_FUNCTION_EX         0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object InputWrapper at 0x000002941F1D0F30, file "wsgiref/validate.py", line 191>:
+191           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('InputWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (191)
+              STORE_NAME               3 (__firstlineno__)
+
+193           LOAD_CONST               2 (<code object __init__ at 0x000002941F1FE090, file "wsgiref/validate.py", line 193>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+196           LOAD_CONST               3 (<code object read at 0x000002941F21CA40, file "wsgiref/validate.py", line 196>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (read)
+
+202           LOAD_CONST               4 (<code object readline at 0x000002941F21CBB0, file "wsgiref/validate.py", line 202>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (readline)
+
+208           LOAD_CONST               5 (<code object readlines at 0x000002941F158DB0, file "wsgiref/validate.py", line 208>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (readlines)
+
+216           LOAD_CONST               6 (<code object __iter__ at 0x000002941F15F730, file "wsgiref/validate.py", line 216>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__iter__)
+
+220           LOAD_CONST               7 (<code object close at 0x000002941F18CE40, file "wsgiref/validate.py", line 220>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (close)
+              LOAD_CONST               8 (('input',))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST             9 (None)
+
+Disassembly of <code object __init__ at 0x000002941F1FE090, file "wsgiref/validate.py", line 193>:
+193           RESUME                   0
+
+194           LOAD_FAST_LOAD_FAST     16 (wsgi_input, self)
+              STORE_ATTR               0 (input)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object read at 0x000002941F21CA40, file "wsgiref/validate.py", line 196>:
+196           RESUME                   0
+
+197           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (args)
+              CALL                     1
+              LOAD_CONST               1 (1)
+              COMPARE_OP              72 (==)
+              CALL                     1
+              POP_TOP
+
+198           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (input)
+              LOAD_ATTR                6 (read)
+              PUSH_NULL
+              LOAD_FAST                1 (args)
+              CALL_FUNCTION_EX         0
+              STORE_FAST               2 (v)
+
+199           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              9 (type + NULL)
+              LOAD_FAST                2 (v)
+              CALL                     1
+              LOAD_GLOBAL             10 (bytes)
+              IS_OP                    0
+              CALL                     1
+              POP_TOP
+
+200           LOAD_FAST                2 (v)
+              RETURN_VALUE
+
+Disassembly of <code object readline at 0x000002941F21CBB0, file "wsgiref/validate.py", line 202>:
+202           RESUME                   0
+
+203           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (args)
+              CALL                     1
+              LOAD_CONST               1 (1)
+              COMPARE_OP              42 (<=)
+              CALL                     1
+              POP_TOP
+
+204           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (input)
+              LOAD_ATTR                6 (readline)
+              PUSH_NULL
+              LOAD_FAST                1 (args)
+              CALL_FUNCTION_EX         0
+              STORE_FAST               2 (v)
+
+205           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              9 (type + NULL)
+              LOAD_FAST                2 (v)
+              CALL                     1
+              LOAD_GLOBAL             10 (bytes)
+              IS_OP                    0
+              CALL                     1
+              POP_TOP
+
+206           LOAD_FAST                2 (v)
+              RETURN_VALUE
+
+Disassembly of <code object readlines at 0x000002941F158DB0, file "wsgiref/validate.py", line 208>:
+208           RESUME                   0
+
+209           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (args)
+              CALL                     1
+              LOAD_CONST               1 (1)
+              COMPARE_OP              42 (<=)
+              CALL                     1
+              POP_TOP
+
+210           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (input)
+              LOAD_ATTR                6 (readlines)
+              PUSH_NULL
+              LOAD_FAST                1 (args)
+              CALL_FUNCTION_EX         0
+              STORE_FAST               2 (lines)
+
+211           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              9 (type + NULL)
+              LOAD_FAST                2 (lines)
+              CALL                     1
+              LOAD_GLOBAL             10 (list)
+              IS_OP                    0
+              CALL                     1
+              POP_TOP
+
+212           LOAD_FAST                2 (lines)
+              GET_ITER
+      L1:     FOR_ITER                29 (to L2)
+              STORE_FAST               3 (line)
+
+213           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              9 (type + NULL)
+              LOAD_FAST                3 (line)
+              CALL                     1
+              LOAD_GLOBAL             12 (bytes)
+              IS_OP                    0
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           31 (to L1)
+
+212   L2:     END_FOR
+              POP_TOP
+
+214           LOAD_FAST                2 (lines)
+              RETURN_VALUE
+
+Disassembly of <code object __iter__ at 0x000002941F15F730, file "wsgiref/validate.py", line 216>:
+ 216           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 217           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (readline + NULL|self)
+               CALL                     0
+               COPY                     1
+               STORE_FAST               1 (line)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       30 (to L5)
+
+ 218   L2:     LOAD_FAST                1 (line)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+ 217           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (readline + NULL|self)
+               CALL                     0
+               COPY                     1
+               STORE_FAST               1 (line)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L4)
+       L3:     JUMP_BACKWARD           29 (to L2)
+       L4:     RETURN_CONST             0 (None)
+       L5:     RETURN_CONST             0 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti
+
+Disassembly of <code object close at 0x000002941F18CE40, file "wsgiref/validate.py", line 220>:
+220           RESUME                   0
+
+221           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               2 ('input.close() must not be called')
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object ErrorWrapper at 0x000002941F1D2830, file "wsgiref/validate.py", line 223>:
+223           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ErrorWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (223)
+              STORE_NAME               3 (__firstlineno__)
+
+225           LOAD_CONST               2 (<code object __init__ at 0x000002941F1FDC30, file "wsgiref/validate.py", line 225>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+228           LOAD_CONST               3 (<code object write at 0x000002941F15F9B0, file "wsgiref/validate.py", line 228>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (write)
+
+232           LOAD_CONST               4 (<code object flush at 0x000002941F1D2630, file "wsgiref/validate.py", line 232>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (flush)
+
+235           LOAD_CONST               5 (<code object writelines at 0x000002941F1D2730, file "wsgiref/validate.py", line 235>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (writelines)
+
+239           LOAD_CONST               6 (<code object close at 0x000002941F2404E0, file "wsgiref/validate.py", line 239>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (close)
+              LOAD_CONST               7 (('errors',))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             8 (None)
+
+Disassembly of <code object __init__ at 0x000002941F1FDC30, file "wsgiref/validate.py", line 225>:
+225           RESUME                   0
+
+226           LOAD_FAST_LOAD_FAST     16 (wsgi_errors, self)
+              STORE_ATTR               0 (errors)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object write at 0x000002941F15F9B0, file "wsgiref/validate.py", line 228>:
+228           RESUME                   0
+
+229           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              3 (type + NULL)
+              LOAD_FAST                1 (s)
+              CALL                     1
+              LOAD_GLOBAL              4 (str)
+              IS_OP                    0
+              CALL                     1
+              POP_TOP
+
+230           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (errors)
+              LOAD_ATTR                9 (write + NULL|self)
+              LOAD_FAST                1 (s)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object flush at 0x000002941F1D2630, file "wsgiref/validate.py", line 232>:
+232           RESUME                   0
+
+233           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (errors)
+              LOAD_ATTR                3 (flush + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object writelines at 0x000002941F1D2730, file "wsgiref/validate.py", line 235>:
+235           RESUME                   0
+
+236           LOAD_FAST                1 (seq)
+              GET_ITER
+      L1:     FOR_ITER                20 (to L2)
+              STORE_FAST               2 (line)
+
+237           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (write + NULL|self)
+              LOAD_FAST                2 (line)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           22 (to L1)
+
+236   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object close at 0x000002941F2404E0, file "wsgiref/validate.py", line 239>:
+239           RESUME                   0
+
+240           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               2 ('errors.close() must not be called')
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object WriteWrapper at 0x000002941F2405D0, file "wsgiref/validate.py", line 242>:
+242           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('WriteWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (242)
+              STORE_NAME               3 (__firstlineno__)
+
+244           LOAD_CONST               2 (<code object __init__ at 0x000002941F1FEE90, file "wsgiref/validate.py", line 244>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+247           LOAD_CONST               3 (<code object __call__ at 0x000002941F1970E0, file "wsgiref/validate.py", line 247>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__call__)
+              LOAD_CONST               4 (('writer',))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000002941F1FEE90, file "wsgiref/validate.py", line 244>:
+244           RESUME                   0
+
+245           LOAD_FAST_LOAD_FAST     16 (wsgi_writer, self)
+              STORE_ATTR               0 (writer)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __call__ at 0x000002941F1970E0, file "wsgiref/validate.py", line 247>:
+247           RESUME                   0
+
+248           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              3 (type + NULL)
+              LOAD_FAST                1 (s)
+              CALL                     1
+              LOAD_GLOBAL              4 (bytes)
+              IS_OP                    0
+              CALL                     1
+              POP_TOP
+
+249           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (writer + NULL|self)
+              LOAD_FAST                1 (s)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object PartialIteratorWrapper at 0x000002941F2408A0, file "wsgiref/validate.py", line 251>:
+251           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('PartialIteratorWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (251)
+              STORE_NAME               3 (__firstlineno__)
+
+253           LOAD_CONST               2 (<code object __init__ at 0x000002941F1FECD0, file "wsgiref/validate.py", line 253>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+256           LOAD_CONST               3 (<code object __iter__ at 0x000002941F1D2C30, file "wsgiref/validate.py", line 256>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__iter__)
+              LOAD_CONST               4 (('iterator',))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000002941F1FECD0, file "wsgiref/validate.py", line 253>:
+253           RESUME                   0
+
+254           LOAD_FAST_LOAD_FAST     16 (wsgi_iterator, self)
+              STORE_ATTR               0 (iterator)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __iter__ at 0x000002941F1D2C30, file "wsgiref/validate.py", line 256>:
+256           RESUME                   0
+
+258           LOAD_GLOBAL              1 (IteratorWrapper + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (iterator)
+              LOAD_CONST               0 (None)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object IteratorWrapper at 0x000002941F1D3130, file "wsgiref/validate.py", line 260>:
+260           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('IteratorWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (260)
+              STORE_NAME               3 (__firstlineno__)
+
+262           LOAD_CONST               2 (<code object __init__ at 0x000002941F2461F0, file "wsgiref/validate.py", line 262>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+268           LOAD_CONST               3 (<code object __iter__ at 0x000002941F239B00, file "wsgiref/validate.py", line 268>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__iter__)
+
+271           LOAD_CONST               4 (<code object __next__ at 0x000002941F178B10, file "wsgiref/validate.py", line 271>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__next__)
+
+283           LOAD_CONST               5 (<code object close at 0x000002941F1A7600, file "wsgiref/validate.py", line 283>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (close)
+
+288           LOAD_CONST               6 (<code object __del__ at 0x000002941F1E09D0, file "wsgiref/validate.py", line 288>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__del__)
+              LOAD_CONST               7 (('check_start_response', 'closed', 'iterator', 'original_iterator'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             8 (None)
+
+Disassembly of <code object __init__ at 0x000002941F2461F0, file "wsgiref/validate.py", line 262>:
+262           RESUME                   0
+
+263           LOAD_FAST_LOAD_FAST     16 (wsgi_iterator, self)
+              STORE_ATTR               0 (original_iterator)
+
+264           LOAD_GLOBAL              3 (iter + NULL)
+              LOAD_FAST                1 (wsgi_iterator)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (iterator)
+
+265           LOAD_CONST               1 (False)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (closed)
+
+266           LOAD_FAST_LOAD_FAST     32 (check_start_response, self)
+              STORE_ATTR               4 (check_start_response)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __iter__ at 0x000002941F239B00, file "wsgiref/validate.py", line 268>:
+268           RESUME                   0
+
+269           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __next__ at 0x000002941F178B10, file "wsgiref/validate.py", line 271>:
+271           RESUME                   0
+
+272           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (closed)
+              TO_BOOL
+              UNARY_NOT
+
+273           LOAD_CONST               1 ('Iterator read after closed')
+
+272           CALL                     2
+              POP_TOP
+
+274           LOAD_GLOBAL              5 (next + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (iterator)
+              CALL                     1
+              STORE_FAST               1 (v)
+
+275           LOAD_GLOBAL              9 (type + NULL)
+              LOAD_FAST                1 (v)
+              CALL                     1
+              LOAD_GLOBAL             10 (bytes)
+              IS_OP                    1
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+276           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_CONST               2 (False)
+              LOAD_CONST               3 ('Iterator yielded non-bytestring (')
+              LOAD_FAST                1 (v)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (')')
+              BUILD_STRING             3
+              CALL                     2
+              POP_TOP
+
+277   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (check_start_response)
+              POP_JUMP_IF_NONE        29 (to L2)
+
+278           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (check_start_response)
+
+279           LOAD_CONST               5 ('The application returns and we started iterating over its body, but start_response has not yet been called')
+
+278           CALL                     2
+              POP_TOP
+
+280           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (check_start_response)
+
+281   L2:     LOAD_FAST                1 (v)
+              RETURN_VALUE
+
+Disassembly of <code object close at 0x000002941F1A7600, file "wsgiref/validate.py", line 283>:
+283           RESUME                   0
+
+284           LOAD_CONST               1 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (closed)
+
+285           LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (original_iterator)
+              LOAD_CONST               2 ('close')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L1)
+
+286           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (original_iterator)
+              LOAD_ATTR                7 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+285   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object __del__ at 0x000002941F1E09D0, file "wsgiref/validate.py", line 288>:
+288           RESUME                   0
+
+289           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (closed)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        31 (to L1)
+
+290           LOAD_GLOBAL              2 (sys)
+              LOAD_ATTR                4 (stderr)
+              LOAD_ATTR                7 (write + NULL|self)
+
+291           LOAD_CONST               1 ('Iterator garbage collected without being closed')
+
+290           CALL                     1
+              POP_TOP
+
+292   L1:     LOAD_GLOBAL              9 (assert_ + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (closed)
+
+293           LOAD_CONST               1 ('Iterator garbage collected without being closed')
+
+292           CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object check_environ at 0x000002941EFC14B0, file "wsgiref/validate.py", line 295>:
+295            RESUME                   0
+
+296            LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST                0 (environ)
+               CALL                     1
+               LOAD_GLOBAL              4 (dict)
+               IS_OP                    0
+               LOAD_CONST               1 ('Environment is not of the right type: ')
+
+298            LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST                0 (environ)
+               CALL                     1
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (' (environment: ')
+               LOAD_FAST                0 (environ)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 (')')
+
+297            BUILD_STRING             5
+
+296            CALL                     2
+               POP_TOP
+
+300            LOAD_CONST               4 (('REQUEST_METHOD', 'SERVER_NAME', 'SERVER_PORT', 'wsgi.version', 'wsgi.input', 'wsgi.errors', 'wsgi.multithread', 'wsgi.multiprocess', 'wsgi.run_once'))
+               GET_ITER
+       L1:     FOR_ITER                21 (to L2)
+               STORE_FAST               1 (key)
+
+304            LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_FAST_LOAD_FAST     16 (key, environ)
+               CONTAINS_OP              0
+               LOAD_CONST               5 ('Environment missing required key: ')
+
+305            LOAD_FAST                1 (key)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+
+304            CALL                     2
+               POP_TOP
+               JUMP_BACKWARD           23 (to L1)
+
+300    L2:     END_FOR
+               POP_TOP
+
+307            LOAD_CONST               6 (('HTTP_CONTENT_TYPE', 'HTTP_CONTENT_LENGTH'))
+               GET_ITER
+       L3:     FOR_ITER                29 (to L4)
+               STORE_FAST               1 (key)
+
+308            LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_FAST_LOAD_FAST     16 (key, environ)
+               CONTAINS_OP              1
+               LOAD_CONST               7 ('Environment should not have the key: ')
+
+310            LOAD_FAST                1 (key)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 (' (use ')
+               LOAD_FAST                1 (key)
+               LOAD_CONST               9 (5)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST              10 (' instead)')
+
+309            BUILD_STRING             5
+
+308            CALL                     2
+               POP_TOP
+               JUMP_BACKWARD           31 (to L3)
+
+307    L4:     END_FOR
+               POP_TOP
+
+312            LOAD_CONST              11 ('QUERY_STRING')
+               LOAD_FAST                0 (environ)
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       27 (to L5)
+
+313            LOAD_GLOBAL              6 (warnings)
+               LOAD_ATTR                8 (warn)
+               PUSH_NULL
+
+314            LOAD_CONST              12 ('QUERY_STRING is not in the WSGI environment; the cgi module will use sys.argv when this variable is missing, so application errors are more likely')
+
+317            LOAD_GLOBAL             10 (WSGIWarning)
+
+313            CALL                     2
+               POP_TOP
+
+319    L5:     LOAD_FAST                0 (environ)
+               LOAD_ATTR               13 (keys + NULL|self)
+               CALL                     0
+               GET_ITER
+       L6:     FOR_ITER                66 (to L8)
+               STORE_FAST               1 (key)
+
+320            LOAD_CONST              13 ('.')
+               LOAD_FAST                1 (key)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        2 (to L7)
+
+322            JUMP_BACKWARD           11 (to L6)
+
+323    L7:     LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST_LOAD_FAST      1 (environ, key)
+               BINARY_SUBSCR
+               CALL                     1
+               LOAD_GLOBAL             14 (str)
+               IS_OP                    0
+               LOAD_CONST              14 ('Environmental variable ')
+
+325            LOAD_FAST                1 (key)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST              15 (' is not a string: ')
+               LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST_LOAD_FAST      1 (environ, key)
+               BINARY_SUBSCR
+               CALL                     1
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST              16 (' (value: ')
+               LOAD_FAST_LOAD_FAST      1 (environ, key)
+               BINARY_SUBSCR
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 (')')
+
+324            BUILD_STRING             7
+
+323            CALL                     2
+               POP_TOP
+               JUMP_BACKWARD           68 (to L6)
+
+319    L8:     END_FOR
+               POP_TOP
+
+327            LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST                0 (environ)
+               LOAD_CONST              17 ('wsgi.version')
+               BINARY_SUBSCR
+               CALL                     1
+               LOAD_GLOBAL             16 (tuple)
+               IS_OP                    0
+               LOAD_CONST              18 ('wsgi.version should be a tuple (')
+
+328            LOAD_FAST                0 (environ)
+               LOAD_CONST              17 ('wsgi.version')
+               BINARY_SUBSCR
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 (')')
+               BUILD_STRING             3
+
+327            CALL                     2
+               POP_TOP
+
+329            LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_FAST                0 (environ)
+               LOAD_CONST              19 ('wsgi.url_scheme')
+               BINARY_SUBSCR
+               LOAD_CONST              20 (('http', 'https'))
+               CONTAINS_OP              0
+
+330            LOAD_CONST              21 ('wsgi.url_scheme unknown: %r')
+               LOAD_FAST                0 (environ)
+               LOAD_CONST              19 ('wsgi.url_scheme')
+               BINARY_SUBSCR
+               BINARY_OP                6 (%)
+
+329            CALL                     2
+               POP_TOP
+
+332            LOAD_GLOBAL             19 (check_input + NULL)
+               LOAD_FAST                0 (environ)
+               LOAD_CONST              22 ('wsgi.input')
+               BINARY_SUBSCR
+               CALL                     1
+               POP_TOP
+
+333            LOAD_GLOBAL             21 (check_errors + NULL)
+               LOAD_FAST                0 (environ)
+               LOAD_CONST              23 ('wsgi.errors')
+               BINARY_SUBSCR
+               CALL                     1
+               POP_TOP
+
+336            LOAD_FAST                0 (environ)
+               LOAD_CONST              24 ('REQUEST_METHOD')
+               BINARY_SUBSCR
+               LOAD_CONST              25 (('GET', 'HEAD', 'POST', 'OPTIONS', 'PATCH', 'PUT', 'DELETE', 'TRACE'))
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       33 (to L9)
+
+338            LOAD_GLOBAL              6 (warnings)
+               LOAD_ATTR                8 (warn)
+               PUSH_NULL
+
+339            LOAD_CONST              26 ('Unknown REQUEST_METHOD: %r')
+               LOAD_FAST                0 (environ)
+               LOAD_CONST              24 ('REQUEST_METHOD')
+               BINARY_SUBSCR
+               BINARY_OP                6 (%)
+
+340            LOAD_GLOBAL             10 (WSGIWarning)
+
+338            CALL                     2
+               POP_TOP
+
+342    L9:     LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_FAST                0 (environ)
+               LOAD_ATTR               23 (get + NULL|self)
+               LOAD_CONST              27 ('SCRIPT_NAME')
+               CALL                     1
+               TO_BOOL
+               UNARY_NOT
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        20 (to L10)
+               POP_TOP
+
+343            LOAD_FAST                0 (environ)
+               LOAD_CONST              27 ('SCRIPT_NAME')
+               BINARY_SUBSCR
+               LOAD_ATTR               25 (startswith + NULL|self)
+               LOAD_CONST              28 ('/')
+               CALL                     1
+
+344   L10:     LOAD_CONST              29 ("SCRIPT_NAME doesn't start with /: %r")
+               LOAD_FAST                0 (environ)
+               LOAD_CONST              27 ('SCRIPT_NAME')
+               BINARY_SUBSCR
+               BINARY_OP                6 (%)
+
+342            CALL                     2
+               POP_TOP
+
+345            LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_FAST                0 (environ)
+               LOAD_ATTR               23 (get + NULL|self)
+               LOAD_CONST              30 ('PATH_INFO')
+               CALL                     1
+               TO_BOOL
+               UNARY_NOT
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        20 (to L11)
+               POP_TOP
+
+346            LOAD_FAST                0 (environ)
+               LOAD_CONST              30 ('PATH_INFO')
+               BINARY_SUBSCR
+               LOAD_ATTR               25 (startswith + NULL|self)
+               LOAD_CONST              28 ('/')
+               CALL                     1
+
+347   L11:     LOAD_CONST              31 ("PATH_INFO doesn't start with /: %r")
+               LOAD_FAST                0 (environ)
+               LOAD_CONST              30 ('PATH_INFO')
+               BINARY_SUBSCR
+               BINARY_OP                6 (%)
+
+345            CALL                     2
+               POP_TOP
+
+348            LOAD_FAST                0 (environ)
+               LOAD_ATTR               23 (get + NULL|self)
+               LOAD_CONST              32 ('CONTENT_LENGTH')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       33 (to L12)
+
+349            LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_GLOBAL             27 (int + NULL)
+               LOAD_FAST                0 (environ)
+               LOAD_CONST              32 ('CONTENT_LENGTH')
+               BINARY_SUBSCR
+               CALL                     1
+               LOAD_CONST              33 (0)
+               COMPARE_OP             172 (>=)
+
+350            LOAD_CONST              34 ('Invalid CONTENT_LENGTH: %r')
+               LOAD_FAST                0 (environ)
+               LOAD_CONST              32 ('CONTENT_LENGTH')
+               BINARY_SUBSCR
+               BINARY_OP                6 (%)
+
+349            CALL                     2
+               POP_TOP
+
+352   L12:     LOAD_FAST                0 (environ)
+               LOAD_ATTR               23 (get + NULL|self)
+               LOAD_CONST              27 ('SCRIPT_NAME')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        15 (to L13)
+
+353            LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_CONST              30 ('PATH_INFO')
+               LOAD_FAST                0 (environ)
+               CONTAINS_OP              0
+
+354            LOAD_CONST              35 ("One of SCRIPT_NAME or PATH_INFO are required (PATH_INFO should at least be '/' if SCRIPT_NAME is empty)")
+
+353            CALL                     2
+               POP_TOP
+
+356   L13:     LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_FAST                0 (environ)
+               LOAD_ATTR               23 (get + NULL|self)
+               LOAD_CONST              27 ('SCRIPT_NAME')
+               CALL                     1
+               LOAD_CONST              28 ('/')
+               COMPARE_OP             103 (!=)
+
+357            LOAD_CONST              36 ("SCRIPT_NAME cannot be '/'; it should instead be '', and PATH_INFO should be '/'")
+
+356            CALL                     2
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object check_input at 0x000002941F246310, file "wsgiref/validate.py", line 360>:
+360           RESUME                   0
+
+361           LOAD_CONST               1 (('read', 'readline', 'readlines', '__iter__'))
+              GET_ITER
+      L1:     FOR_ITER                32 (to L2)
+              STORE_FAST               1 (attr)
+
+362           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_LOAD_FAST      1 (wsgi_input, attr)
+              CALL                     2
+              LOAD_CONST               2 ('wsgi.input (')
+
+364           LOAD_FAST                0 (wsgi_input)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (") doesn't have the attribute ")
+              LOAD_FAST                1 (attr)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+
+363           BUILD_STRING             4
+
+362           CALL                     2
+              POP_TOP
+              JUMP_BACKWARD           34 (to L1)
+
+361   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object check_errors at 0x000002941F246430, file "wsgiref/validate.py", line 366>:
+366           RESUME                   0
+
+367           LOAD_CONST               1 (('flush', 'write', 'writelines'))
+              GET_ITER
+      L1:     FOR_ITER                32 (to L2)
+              STORE_FAST               1 (attr)
+
+368           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST_LOAD_FAST      1 (wsgi_errors, attr)
+              CALL                     2
+              LOAD_CONST               2 ('wsgi.errors (')
+
+370           LOAD_FAST                0 (wsgi_errors)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (") doesn't have the attribute ")
+              LOAD_FAST                1 (attr)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+
+369           BUILD_STRING             4
+
+368           CALL                     2
+              POP_TOP
+              JUMP_BACKWARD           34 (to L1)
+
+367   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object check_status at 0x000002941F168FB0, file "wsgiref/validate.py", line 372>:
+372           RESUME                   0
+
+373           LOAD_GLOBAL              1 (check_string_type + NULL)
+              LOAD_FAST                0 (status)
+              LOAD_CONST               1 ('Status')
+              CALL                     2
+              STORE_FAST               0 (status)
+
+375           LOAD_FAST                0 (status)
+              LOAD_ATTR                3 (split + NULL|self)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               2 (1)
+              CALL                     2
+              LOAD_CONST               3 (0)
+              BINARY_SUBSCR
+              STORE_FAST               1 (status_code)
+
+376           LOAD_GLOBAL              5 (assert_ + NULL)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                1 (status_code)
+              CALL                     1
+              LOAD_CONST               4 (3)
+              COMPARE_OP              72 (==)
+
+377           LOAD_CONST               5 ('Status codes must be three characters: %r')
+              LOAD_FAST                1 (status_code)
+              BINARY_OP                6 (%)
+
+376           CALL                     2
+              POP_TOP
+
+378           LOAD_GLOBAL              9 (int + NULL)
+              LOAD_FAST                1 (status_code)
+              CALL                     1
+              STORE_FAST               2 (status_int)
+
+379           LOAD_GLOBAL              5 (assert_ + NULL)
+              LOAD_FAST                2 (status_int)
+              LOAD_CONST               6 (100)
+              COMPARE_OP             172 (>=)
+              LOAD_CONST               7 ('Status code is invalid: %r')
+              LOAD_FAST                2 (status_int)
+              BINARY_OP                6 (%)
+              CALL                     2
+              POP_TOP
+
+380           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                0 (status)
+              CALL                     1
+              LOAD_CONST               8 (4)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE         9 (to L1)
+              LOAD_FAST                0 (status)
+              LOAD_CONST               4 (3)
+              BINARY_SUBSCR
+              LOAD_CONST               9 (' ')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       31 (to L2)
+
+381   L1:     LOAD_GLOBAL             10 (warnings)
+              LOAD_ATTR               12 (warn)
+              PUSH_NULL
+
+382           LOAD_CONST              10 ('The status string (%r) should be a three-digit integer followed by a single space and a status explanation')
+
+384           LOAD_FAST                0 (status)
+
+382           BINARY_OP                6 (%)
+
+384           LOAD_GLOBAL             14 (WSGIWarning)
+
+381           CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+380   L2:     RETURN_CONST             0 (None)
+
+Disassembly of <code object check_headers at 0x000002941F00BF00, file "wsgiref/validate.py", line 386>:
+386           RESUME                   0
+
+387           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              3 (type + NULL)
+              LOAD_FAST                0 (headers)
+              CALL                     1
+              LOAD_GLOBAL              4 (list)
+              IS_OP                    0
+              LOAD_CONST               1 ('Headers (')
+
+389           LOAD_FAST                0 (headers)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (') must be of type list: ')
+              LOAD_GLOBAL              3 (type + NULL)
+              LOAD_FAST                0 (headers)
+              CALL                     1
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+
+388           BUILD_STRING             4
+
+387           CALL                     2
+              POP_TOP
+
+390           LOAD_FAST                0 (headers)
+              GET_ITER
+      L1:     EXTENDED_ARG             1
+              FOR_ITER               343 (to L5)
+              STORE_FAST               1 (item)
+
+391           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              3 (type + NULL)
+              LOAD_FAST                1 (item)
+              CALL                     1
+              LOAD_GLOBAL              6 (tuple)
+              IS_OP                    0
+              LOAD_CONST               3 ('Individual headers (')
+
+393           LOAD_FAST                1 (item)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (') must be of type tuple: ')
+              LOAD_GLOBAL              3 (type + NULL)
+              LOAD_FAST                1 (item)
+              CALL                     1
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+
+392           BUILD_STRING             4
+
+391           CALL                     2
+              POP_TOP
+
+394           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST                1 (item)
+              CALL                     1
+              LOAD_CONST               5 (2)
+              COMPARE_OP              72 (==)
+              CALL                     1
+              POP_TOP
+
+395           LOAD_FAST                1 (item)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (name, value)
+
+396           LOAD_GLOBAL             11 (check_string_type + NULL)
+              LOAD_FAST                2 (name)
+              LOAD_CONST               6 ('Header name')
+              CALL                     2
+              STORE_FAST               2 (name)
+
+397           LOAD_GLOBAL             11 (check_string_type + NULL)
+              LOAD_FAST                3 (value)
+              LOAD_CONST               7 ('Header value')
+              CALL                     2
+              STORE_FAST               3 (value)
+
+398           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_FAST                2 (name)
+              LOAD_ATTR               13 (lower + NULL|self)
+              CALL                     0
+              LOAD_CONST               8 ('status')
+              COMPARE_OP             103 (!=)
+
+399           LOAD_CONST               9 ('The Status header cannot be used; it conflicts with CGI script, and HTTP status is not given through headers (value: %r).')
+
+401           LOAD_FAST                3 (value)
+
+399           BINARY_OP                6 (%)
+
+398           CALL                     2
+              POP_TOP
+
+402           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_CONST              10 ('\n')
+              LOAD_FAST                2 (name)
+              CONTAINS_OP              1
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L2)
+              POP_TOP
+              LOAD_CONST              11 (':')
+              LOAD_FAST                2 (name)
+              CONTAINS_OP              1
+
+403   L2:     LOAD_CONST              12 ("Header names may not contain ':' or '\\n': %r")
+              LOAD_FAST                2 (name)
+              BINARY_OP                6 (%)
+
+402           CALL                     2
+              POP_TOP
+
+404           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL             14 (header_re)
+              LOAD_ATTR               17 (search + NULL|self)
+              LOAD_FAST                2 (name)
+              CALL                     1
+              LOAD_CONST              13 ('Bad header name: %r')
+              LOAD_FAST                2 (name)
+              BINARY_OP                6 (%)
+              CALL                     2
+              POP_TOP
+
+405           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_FAST                2 (name)
+              LOAD_ATTR               19 (endswith + NULL|self)
+              LOAD_CONST              14 ('-')
+              CALL                     1
+              TO_BOOL
+              UNARY_NOT
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       22 (to L3)
+              POP_TOP
+              LOAD_FAST                2 (name)
+              LOAD_ATTR               19 (endswith + NULL|self)
+              LOAD_CONST              15 ('_')
+              CALL                     1
+              TO_BOOL
+              UNARY_NOT
+
+406   L3:     LOAD_CONST              16 ("Names may not end in '-' or '_': %r")
+              LOAD_FAST                2 (name)
+              BINARY_OP                6 (%)
+
+405           CALL                     2
+              POP_TOP
+
+407           LOAD_GLOBAL             20 (bad_header_value_re)
+              LOAD_ATTR               17 (search + NULL|self)
+              LOAD_FAST                3 (value)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L4)
+              EXTENDED_ARG             1
+              JUMP_BACKWARD          288 (to L1)
+
+408   L4:     LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_CONST              17 (0)
+              LOAD_CONST              18 ('Bad header value: ')
+
+409           LOAD_FAST                3 (value)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST              19 (' (bad char: ')
+              LOAD_GLOBAL             20 (bad_header_value_re)
+              LOAD_ATTR               17 (search + NULL|self)
+              LOAD_FAST                3 (value)
+              CALL                     1
+              LOAD_ATTR               23 (group + NULL|self)
+              LOAD_CONST              17 (0)
+              CALL                     1
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST              20 (')')
+
+408           BUILD_STRING             5
+              CALL                     2
+              POP_TOP
+              EXTENDED_ARG             1
+              JUMP_BACKWARD          346 (to L1)
+
+390   L5:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object check_content_type at 0x000002941F145E30, file "wsgiref/validate.py", line 411>:
+411           RESUME                   0
+
+412           LOAD_GLOBAL              1 (check_string_type + NULL)
+              LOAD_FAST                0 (status)
+              LOAD_CONST               1 ('Status')
+              CALL                     2
+              STORE_FAST               0 (status)
+
+413           LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                0 (status)
+              LOAD_ATTR                5 (split + NULL|self)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               2 (1)
+              CALL                     2
+              LOAD_CONST               3 (0)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_FAST               2 (code)
+
+416           LOAD_CONST               4 ((204, 304))
+              STORE_FAST               3 (NO_MESSAGE_BODY)
+
+417           LOAD_FAST                1 (headers)
+              GET_ITER
+      L1:     FOR_ITER                61 (to L4)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (name, value)
+
+418           LOAD_GLOBAL              1 (check_string_type + NULL)
+              LOAD_FAST                4 (name)
+              LOAD_CONST               5 ('Header name')
+              CALL                     2
+              STORE_FAST               4 (name)
+
+419           LOAD_FAST                4 (name)
+              LOAD_ATTR                7 (lower + NULL|self)
+              CALL                     0
+              LOAD_CONST               6 ('content-type')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           39 (to L1)
+
+420   L2:     LOAD_FAST_LOAD_FAST     35 (code, NO_MESSAGE_BODY)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        2 (to L3)
+
+421           POP_TOP
+              RETURN_CONST             0 (None)
+
+422   L3:     LOAD_GLOBAL              9 (assert_ + NULL)
+              LOAD_CONST               3 (0)
+              LOAD_CONST               7 ('Content-Type header found in a %s response, which must not return content.')
+
+423           LOAD_FAST                2 (code)
+
+422           BINARY_OP                6 (%)
+              CALL                     2
+              POP_TOP
+              JUMP_BACKWARD           63 (to L1)
+
+417   L4:     END_FOR
+              POP_TOP
+
+424           LOAD_FAST_LOAD_FAST     35 (code, NO_MESSAGE_BODY)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       16 (to L5)
+
+425           LOAD_GLOBAL              9 (assert_ + NULL)
+              LOAD_CONST               3 (0)
+              LOAD_CONST               8 ('No Content-Type header found in headers (%s)')
+              LOAD_FAST                1 (headers)
+              BINARY_OP                6 (%)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+424   L5:     RETURN_CONST             0 (None)
+
+Disassembly of <code object check_exc_info at 0x000002941F15FEB0, file "wsgiref/validate.py", line 427>:
+ 427           RESUME                   0
+
+ 428           LOAD_GLOBAL              1 (assert_ + NULL)
+               LOAD_FAST                0 (exc_info)
+               LOAD_CONST               0 (None)
+               IS_OP                    0
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        17 (to L1)
+               POP_TOP
+               LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST                0 (exc_info)
+               CALL                     1
+               LOAD_GLOBAL              4 (tuple)
+               IS_OP                    0
+
+  --   L1:     LOAD_CONST               1 ('exc_info (')
+
+ 429           LOAD_FAST                0 (exc_info)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               2 (') is not a tuple: ')
+               LOAD_GLOBAL              3 (type + NULL)
+               LOAD_FAST                0 (exc_info)
+               CALL                     1
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             4
+
+ 428           CALL                     2
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object check_iterator at 0x000002941F246550, file "wsgiref/validate.py", line 432>:
+432           RESUME                   0
+
+436           LOAD_GLOBAL              1 (assert_ + NULL)
+              LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST                0 (iterator)
+              LOAD_GLOBAL              4 (str)
+              LOAD_GLOBAL              6 (bytes)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              UNARY_NOT
+
+437           LOAD_CONST               1 ('You should not return a string as your application iterator, instead return a single-item list containing a bytestring.')
+
+436           CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)

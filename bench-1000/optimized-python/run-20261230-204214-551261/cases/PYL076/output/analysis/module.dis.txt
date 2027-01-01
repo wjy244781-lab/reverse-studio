@@ -1,0 +1,251 @@
+  0           RESUME                   0
+
+ 21           LOAD_CONST               0 (1)
+              LOAD_CONST               1 (('curses',))
+              IMPORT_NAME              0
+              IMPORT_FROM              1 (curses)
+              STORE_NAME               1 (curses)
+              POP_TOP
+
+ 22           LOAD_CONST               0 (1)
+              LOAD_CONST               2 (('trace',))
+              IMPORT_NAME              2 (trace)
+              IMPORT_FROM              2 (trace)
+              STORE_NAME               2 (trace)
+              POP_TOP
+
+ 23           LOAD_CONST               0 (1)
+              LOAD_CONST               3 (('BaseEventQueue',))
+              IMPORT_NAME              3 (base_eventqueue)
+              IMPORT_FROM              4 (BaseEventQueue)
+              STORE_NAME               4 (BaseEventQueue)
+              POP_TOP
+
+ 24           LOAD_CONST               4 (0)
+              LOAD_CONST               5 (('tcgetattr', 'VERASE'))
+              IMPORT_NAME              5 (termios)
+              IMPORT_FROM              6 (tcgetattr)
+              STORE_NAME               6 (tcgetattr)
+              IMPORT_FROM              7 (VERASE)
+              STORE_NAME               7 (VERASE)
+              POP_TOP
+
+ 25           LOAD_CONST               4 (0)
+              LOAD_CONST               6 (None)
+              IMPORT_NAME              8 (os)
+              STORE_NAME               8 (os)
+
+ 30           LOAD_CONST               7 ('kdch1')
+
+ 31           LOAD_CONST               8 ('kcud1')
+
+ 32           LOAD_CONST               9 ('kend')
+
+ 33           LOAD_CONST              10 ('kent')
+
+ 34           LOAD_CONST              11 ('khome')
+
+ 35           LOAD_CONST              12 ('kich1')
+
+ 36           LOAD_CONST              13 ('kcub1')
+
+ 37           LOAD_CONST              14 ('knp')
+
+ 38           LOAD_CONST              15 ('kpp')
+
+ 39           LOAD_CONST              16 ('kcuf1')
+
+ 40           LOAD_CONST              17 ('kcuu1')
+
+ 29           LOAD_CONST              18 (('delete', 'down', 'end', 'enter', 'home', 'insert', 'left', 'page down', 'page up', 'right', 'up'))
+              BUILD_CONST_KEY_MAP     11
+              STORE_NAME               9 (TERMINAL_KEYNAMES)
+
+ 45           LOAD_NAME                9 (TERMINAL_KEYNAMES)
+              LOAD_ATTR               21 (update + NULL|self)
+              LOAD_CONST              19 (<code object <genexpr> at 0x000002C2C83E1F30, file "_pyrepl/unix_eventqueue.py", line 45>)
+              MAKE_FUNCTION
+              LOAD_NAME               11 (range)
+              PUSH_NULL
+              LOAD_CONST               0 (1)
+              LOAD_CONST              20 (21)
+              CALL                     2
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              POP_TOP
+
+ 50           LOAD_CONST              21 ('ctrl left')
+
+ 51           LOAD_CONST              22 ('ctrl right')
+
+ 53           LOAD_CONST              21 ('ctrl left')
+
+ 54           LOAD_CONST              22 ('ctrl right')
+
+ 48           LOAD_CONST              23 ((b'\x1b[1;5D', b'\x1b[1;5C', b'\x1bOd', b'\x1bOc'))
+              BUILD_CONST_KEY_MAP      4
+              STORE_NAME              12 (CTRL_ARROW_KEYCODES)
+
+ 57           LOAD_CONST              24 ('return')
+              LOAD_NAME               13 (dict)
+              LOAD_NAME               14 (bytes)
+              LOAD_NAME               15 (str)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              BUILD_TUPLE              2
+              LOAD_CONST              25 (<code object get_terminal_keycodes at 0x000002C2C7EA1E90, file "_pyrepl/unix_eventqueue.py", line 57>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              16 (get_terminal_keycodes)
+
+ 70           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              26 (<code object EventQueue at 0x000002C2C83E2130, file "_pyrepl/unix_eventqueue.py", line 70>)
+              MAKE_FUNCTION
+              LOAD_CONST              27 ('EventQueue')
+              LOAD_NAME                4 (BaseEventQueue)
+              CALL                     3
+              STORE_NAME              17 (EventQueue)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object <genexpr> at 0x000002C2C83E1F30, file "_pyrepl/unix_eventqueue.py", line 45>:
+  45           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                15 (to L3)
+               STORE_FAST               1 (i)
+               LOAD_CONST               0 ('f%d')
+               LOAD_FAST                1 (i)
+               BINARY_OP                6 (%)
+               LOAD_CONST               1 ('kf%d')
+               LOAD_FAST                1 (i)
+               BINARY_OP                6 (%)
+               BUILD_TUPLE              2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           17 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             2 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object get_terminal_keycodes at 0x000002C2C7EA1E90, file "_pyrepl/unix_eventqueue.py", line 57>:
+ 57           RESUME                   0
+
+ 61           BUILD_MAP                0
+              STORE_FAST               0 (keycodes)
+
+ 62           LOAD_GLOBAL              0 (TERMINAL_KEYNAMES)
+              LOAD_ATTR                3 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                59 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (key, terminal_code)
+
+ 63           LOAD_GLOBAL              4 (curses)
+              LOAD_ATTR                6 (tigetstr)
+              PUSH_NULL
+              LOAD_FAST                2 (terminal_code)
+              CALL                     1
+              STORE_FAST               3 (keycode)
+
+ 64           LOAD_GLOBAL              9 (trace + NULL)
+              LOAD_CONST               1 (('key {key} tiname {terminal_code} keycode {keycode!r}',))
+              BUILD_MAP                0
+              LOAD_GLOBAL             11 (locals + NULL)
+              CALL                     0
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              POP_TOP
+
+ 65           LOAD_FAST                3 (keycode)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           55 (to L1)
+
+ 66   L2:     LOAD_FAST_LOAD_FAST     16 (key, keycodes)
+              LOAD_FAST                3 (keycode)
+              STORE_SUBSCR
+              JUMP_BACKWARD           61 (to L1)
+
+ 62   L3:     END_FOR
+              POP_TOP
+
+ 67           LOAD_FAST                0 (keycodes)
+              LOAD_ATTR               13 (update + NULL|self)
+              LOAD_GLOBAL             14 (CTRL_ARROW_KEYCODES)
+              CALL                     1
+              POP_TOP
+
+ 68           LOAD_FAST                0 (keycodes)
+              RETURN_VALUE
+
+Disassembly of <code object EventQueue at 0x000002C2C83E2130, file "_pyrepl/unix_eventqueue.py", line 70>:
+ 70           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('EventQueue')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (70)
+              STORE_NAME               3 (__firstlineno__)
+
+ 71           LOAD_CONST               2 ('fd')
+              LOAD_NAME                4 (int)
+              LOAD_CONST               3 ('encoding')
+              LOAD_NAME                5 (str)
+              LOAD_CONST               4 ('return')
+              LOAD_CONST               5 (None)
+              BUILD_TUPLE              6
+              LOAD_CONST               6 (<code object __init__ at 0x000002C2C7F3D230, file "_pyrepl/unix_eventqueue.py", line 71>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               6 (__init__)
+              LOAD_CONST               7 (())
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000002C2C7F3D230, file "_pyrepl/unix_eventqueue.py", line 71>:
+ 71           RESUME                   0
+
+ 72           LOAD_GLOBAL              1 (get_terminal_keycodes + NULL)
+              CALL                     0
+              STORE_FAST               3 (keycodes)
+
+ 73           LOAD_GLOBAL              2 (os)
+              LOAD_ATTR                4 (isatty)
+              PUSH_NULL
+              LOAD_FAST                1 (fd)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L1)
+
+ 74           LOAD_GLOBAL              7 (tcgetattr + NULL)
+              LOAD_FAST                1 (fd)
+              CALL                     1
+              LOAD_CONST               1 (6)
+              BINARY_SUBSCR
+              LOAD_GLOBAL              8 (VERASE)
+              BINARY_SUBSCR
+              STORE_FAST               4 (backspace)
+
+ 75           LOAD_CONST               2 ('backspace')
+              LOAD_FAST_LOAD_FAST     52 (keycodes, backspace)
+              STORE_SUBSCR
+
+ 76   L1:     LOAD_GLOBAL             10 (BaseEventQueue)
+              LOAD_ATTR               12 (__init__)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      2 (self, encoding)
+              LOAD_FAST                3 (keycodes)
+              CALL                     3
+              POP_TOP
+              RETURN_CONST             0 (None)

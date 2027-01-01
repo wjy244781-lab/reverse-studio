@@ -1,0 +1,356 @@
+'''Shim module exporting the same ElementTree API for lxml and
+xml.etree backends.
+
+When lxml is installed, it is automatically preferred over the built-in
+xml.etree module.
+On Python 2.7, the cElementTree module is preferred over the pure-python
+ElementTree module.
+
+Besides exporting a unified interface, this also defines extra functions
+or subclasses built-in ElementTree classes to add features that are
+only availble in lxml, like OrderedDict for attributes, pretty_print and
+iterwalk.
+'''
+from fontTools.misc.textTools import tostr
+XML_DECLARATION = "<?xml version='1.0' encoding='%s'?>"
+__all__ = [
+    'Comment',
+    'dump',
+    'Element',
+    'ElementTree',
+    'fromstring',
+    'fromstringlist',
+    'iselement',
+    'iterparse',
+    'parse',
+    'ParseError',
+    'PI',
+    'ProcessingInstruction',
+    'QName',
+    'SubElement',
+    'tostring',
+    'tostringlist',
+    'TreeBuilder',
+    'XML',
+    'XMLParser',
+    'register_namespace']
+
+try:
+    from lxml.etree import *
+    _have_lxml = True
+    return None
+except ImportError:
+    
+    try:
+        from xml.etree.cElementTree import *
+        from xml.etree.ElementTree import XML
+    except ImportError:
+        from xml.etree.ElementTree import *
+
+    _have_lxml = False
+    _Attrib = dict
+    if isinstance(Element, type):
+        _Element = Element
+    else:
+        from xml.etree.ElementTree import Element as _Element
+    
+    class Element(_Element):
+        '''Element subclass that keeps the order of attributes.'''
+        
+        def __init__(self, tag, attrib = _Attrib(), **extra):
+            Element().__init__(tag)
+            self.attrib = _Attrib()
+            if attrib:
+                pass
+            self.attrib.update(attrib)
+            if extra:
+                self.attrib.update(extra)
+
+        __static_attributes__ = ('attrib',)
+        __classcell__ = __class__
+        return __class__
+
+    
+    def SubElement(parent, tag, attrib = _Attrib(), **extra):
+        """Must override SubElement as well otherwise _elementtree.SubElement
+fails if 'parent' is a subclass of Element object.
+"""
+        element = parent.__class__(*(tag, attrib), **{ })
+        parent.append(element)
+        return element
+
+    
+    def _iterwalk(element, events, tag):
+        if not tag is None:
+            tag is None
+        include = element.tag == tag
+        if include and 'start' in events:
+            yield ('start', element)
+        for e in element:
+            for item in _iterwalk(e, events, tag):
+                yield item
+                _iterwalk(e, events, tag)
+        if include:
+            yield ('end', element)
+
+    
+    def iterwalk(element_or_tree, events = ('end',), tag = None):
+        '''A tree walker that generates events from an existing tree as
+if it was parsing XML data with iterparse().
+Drop-in replacement for lxml.etree.iterwalk.
+'''
+        if iselement(element_or_tree):
+            element = element_or_tree
+        else:
+            element = element_or_tree.getroot()
+        if tag == '*':
+            pass
+        tag = None
+        for item in _iterwalk(element, events, tag):
+            yield item
+            _iterwalk(element, events, tag)
+
+    _ElementTree = ElementTree
+    
+    class ElementTree(_ElementTree):
+        '''ElementTree subclass that adds \'pretty_print\' and \'doctype\'
+arguments to the \'write\' method.
+Currently these are only supported for the default XML serialization
+\'method\', and not also for "html" or "text", for these are delegated
+to the base class.
+'''
+        
+        def write(self, file_or_filename, encoding = None, xml_declaration = False, method = None, doctype = None, pretty_print = False):
+            if method and method != 'xml':
+                file_or_filename(encoding = encoding, xml_declaration = xml_declaration, method = method)
+            return None
+            if encoding is not None and encoding.lower() == 'unicode':
+                if xml_declaration:
+                    pass
+                raise ValueError('Serialisation to unicode must not request an XML declaration')
+            write_declaration = False
+            encoding = 'unicode'
+
+        __static_attributes__ = ()
+        __classcell__ = __class__
+        return __class__
+
+    import io
+    
+    def tostring(element, encoding = None, xml_declaration = None, method = None, doctype = None, pretty_print = False):
+        """Custom 'tostring' function that uses our ElementTree subclass, with
+pretty_print support.
+"""
+        stream = io.StringIO() if encoding == 'unicode' else io.BytesIO()
+        stream(encoding = encoding, xml_declaration = xml_declaration, method = method, doctype = doctype, pretty_print = pretty_print)
+        return stream.getvalue()
+
+    import re
+    _invalid_xml_string = re.compile('[\x00-\x08\x0b-\x0c\x0e-\x1f���-���￾-￿]')
+    
+    def _tounicode(s):
+        """Test if a string is valid user input and decode it to unicode string
+using ASCII encoding if it's a bytes string.
+Reject all bytes/unicode input that contains non-XML characters.
+Reject all bytes input that contains non-ASCII characters.
+"""
+        
+        try:
+            s = s(encoding = 'ascii', errors = 'strict')
+            if s and _invalid_xml_string.search(s):
+                pass
+            raise ValueError('All strings must be XML compatible: Unicode or ASCII, no NULL bytes or control characters')
+            return s
+        except UnicodeDecodeError:
+            raise ValueError('Bytes strings can only contain ASCII characters. Use unicode strings for non-ASCII characters.')
+            except AttributeError:
+                _raise_serialization_error(s)
+            continue
+
+
+    import contextlib
+    _get_writer = contextlib.contextmanager()
+    from xml.etree.ElementTree import _namespace_map
+    
+    def _namespaces(elem):
+        qnames = {
+            **None }
+        namespaces = { }
+        
+        def add_qname(qname):
+            
+            qname = _tounicode(qname)
+            if qname[:1] == '{':
+                (uri, tag) = qname[1:].rsplit('}', 1)
+                prefix = namespaces.get(uri)
+                if prefix is None:
+                    prefix = _namespace_map.get(uri)
+                    if prefix is None:
+                        prefix = 'ns%d' % len(namespaces)
+                    else:
+                        prefix = _tounicode(prefix)
+                    if prefix != 'xml':
+                        namespaces[uri] = prefix
+                if prefix:
+                    qnames[qname] = f'''{prefix!s}:{tag!s}'''
+                return None
+            qnames[qname] = None
+            return None
+            
+            try:
+                qnames[qname] = qname
+                return None
+            except TypeError:
+                _raise_serialization_error(qname)
+                return None
+
+
+
+        for elem in elem.iter():
+            tag = elem.tag
+            if isinstance(tag, QName):
+                if tag.text not in qnames:
+                    pass
+                add_qname(tag.text)
+            elif isinstance(tag, str):
+                if tag not in qnames:
+                    pass
+                add_qname(tag)
+            elif tag is not None and tag is not Comment and tag is not PI:
+                pass
+            _raise_serialization_error(tag)
+            for key, value in elem.items():
+                if isinstance(key, QName):
+                    pass
+                key = key.text
+                if key not in qnames:
+                    pass
+                add_qname(key)
+                if not isinstance(value, QName):
+                    continue
+                if not value.text not in qnames:
+                    continue
+                add_qname(value.text)
+            elem.iter()
+            text = elem.text
+            if not isinstance(text, QName):
+                continue
+            if not text.text not in qnames:
+                continue
+            add_qname(text.text)
+        return (qnames, namespaces)
+
+    
+    def _serialize_xml(write, elem, qnames, namespaces, **kwargs):
+        tag = elem.tag
+        text = elem.text
+        if tag is Comment:
+            write('<!--%s-->' % _tounicode(text))
+        elif tag is ProcessingInstruction:
+            write('<?%s?>' % _tounicode(text))
+        elif tag is not None:
+            pass
+        
+        tag = _tounicode(tag)[None]
+        if tag is None:
+            if text:
+                pass
+            write(_escape_cdata(text))
+            for e in elem:
+                _serialize_xml(write, e, qnames, None)
+            qnames
+        else:
+            write('<' + tag)
+            if namespaces:
+                for uri, prefix in namespaces.items()(key = (lambda x: x[1])):
+                    if prefix:
+                        pass
+                    prefix = ':' + prefix
+                    write(f''' xmlns{prefix!s}="{_escape_attrib(uri)!s}"''')
+            sorted
+            attrs = elem.attrib
+            if attrs:
+                for k, v in items:
+                    write(f''' {qnames[k]!s}="{v!s}"''')
+            if text is None and len(elem):
+                write('>')
+                if text:
+                    pass
+                write(_escape_cdata(text))
+                for e in elem:
+                    _serialize_xml(write, e, qnames, None)
+                write('</' + tag + '>')
+            else:
+                write('/>')
+        if elem.tail:
+            write(_escape_cdata(elem.tail))
+
+    
+    def _raise_serialization_error(text):
+        raise TypeError(f'''cannot serialize {text!r} (type {type(text).__name__!s})''')
+
+    
+    def _escape_cdata(text):
+        
+        try:
+            text = _tounicode(text)
+            if '&' in text:
+                pass
+            text = text.replace('&', '&amp;')
+            if '<' in text:
+                pass
+            text = text.replace('<', '&lt;')
+            if '>' in text:
+                pass
+            text = text.replace('>', '&gt;')
+            return text
+        except (TypeError, AttributeError):
+            _raise_serialization_error(text)
+            return None
+
+
+    
+    def _escape_attrib(text):
+        
+        try:
+            text = _tounicode(text)
+            if '&' in text:
+                pass
+            text = text.replace('&', '&amp;')
+            if '<' in text:
+                pass
+            text = text.replace('<', '&lt;')
+            if '>' in text:
+                pass
+            text = text.replace('>', '&gt;')
+            if '"' in text:
+                pass
+            text = text.replace('"', '&quot;')
+            if '\n' in text:
+                pass
+            text = text.replace('\n', '&#10;')
+            return text
+        except (TypeError, AttributeError):
+            _raise_serialization_error(text)
+            return None
+
+
+    
+    def _indent(elem, level = 0):
+        i = '\n' + level * '  '
+        if len(elem):
+            if not elem.text or elem.text.strip():
+                elem.text = i + '  '
+            if not elem.tail or elem.tail.strip():
+                elem.tail = i
+            for elem in elem:
+                _indent(elem, level + 1)
+            if not elem.tail or elem.tail.strip():
+                elem.tail = i
+            return None
+        if level:
+            if not elem.tail or elem.tail.strip():
+                elem.tail = i
+            return None
+
+    return None

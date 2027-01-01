@@ -1,0 +1,4235 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Calendar printing functions\n\nNote when comparing these calendars to the ones printed by cal(1): By\ndefault, these calendars have Monday as the first day of the week, and\nSunday as the last (the European convention). Use setfirstweekday() to\nset the first day of the week (0=Monday, 6=Sunday).')
+              STORE_NAME               0 (__doc__)
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (sys)
+              STORE_NAME               1 (sys)
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (datetime)
+              STORE_NAME               2 (datetime)
+
+ 10           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('IntEnum', 'global_enum'))
+              IMPORT_NAME              3 (enum)
+              IMPORT_FROM              4 (IntEnum)
+              STORE_NAME               4 (IntEnum)
+              IMPORT_FROM              5 (global_enum)
+              STORE_NAME               5 (global_enum)
+              POP_TOP
+
+ 11           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              6 (locale)
+              STORE_NAME               7 (_locale)
+
+ 12           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('repeat',))
+              IMPORT_NAME              8 (itertools)
+              IMPORT_FROM              9 (repeat)
+              STORE_NAME               9 (repeat)
+              POP_TOP
+
+ 14           BUILD_LIST               0
+              LOAD_CONST               5 (('IllegalMonthError', 'IllegalWeekdayError', 'setfirstweekday', 'firstweekday', 'isleap', 'leapdays', 'weekday', 'monthrange', 'monthcalendar', 'prmonth', 'month', 'prcal', 'calendar', 'timegm', 'month_name', 'month_abbr', 'day_name', 'day_abbr', 'Calendar', 'TextCalendar', 'HTMLCalendar', 'LocaleTextCalendar', 'LocaleHTMLCalendar', 'weekheader', 'Day', 'Month', 'JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'))
+              LIST_EXTEND              1
+              STORE_NAME              10 (__all__)
+
+ 27           LOAD_NAME               11 (ValueError)
+              STORE_NAME              12 (error)
+
+ 32           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object IllegalMonthError at 0x0000027348FECE40, file "calendar.py", line 32>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 ('IllegalMonthError')
+              LOAD_NAME               11 (ValueError)
+              LOAD_NAME               13 (IndexError)
+              CALL                     4
+              STORE_NAME              14 (IllegalMonthError)
+
+ 39           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object IllegalWeekdayError at 0x00000273490A05D0, file "calendar.py", line 39>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('IllegalWeekdayError')
+              LOAD_NAME               11 (ValueError)
+              CALL                     3
+              STORE_NAME              15 (IllegalWeekdayError)
+
+ 46           LOAD_CONST              10 (<code object __getattr__ at 0x000002734907C8D0, file "calendar.py", line 46>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (__getattr__)
+
+ 60           LOAD_NAME                5 (global_enum)
+
+ 61           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              11 (<code object Month at 0x0000027348FF07A0, file "calendar.py", line 60>)
+              MAKE_FUNCTION
+              LOAD_CONST              12 ('Month')
+              LOAD_NAME                4 (IntEnum)
+              CALL                     3
+
+ 60           CALL                     0
+
+ 61           STORE_NAME              17 (Month)
+
+ 77           LOAD_NAME                5 (global_enum)
+
+ 78           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              13 (<code object Day at 0x0000027349030F30, file "calendar.py", line 77>)
+              MAKE_FUNCTION
+              LOAD_CONST              14 ('Day')
+              LOAD_NAME                4 (IntEnum)
+              CALL                     3
+
+ 77           CALL                     0
+
+ 78           STORE_NAME              18 (Day)
+
+ 89           BUILD_LIST               0
+              LOAD_CONST              15 ((0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31))
+              LIST_EXTEND              1
+              STORE_NAME              19 (mdays)
+
+ 96           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              16 (<code object _localized_month at 0x0000027348FB8DB0, file "calendar.py", line 96>)
+              MAKE_FUNCTION
+              LOAD_CONST              17 ('_localized_month')
+              CALL                     2
+              STORE_NAME              20 (_localized_month)
+
+115           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              18 (<code object _localized_day at 0x0000027348EDED30, file "calendar.py", line 115>)
+              MAKE_FUNCTION
+              LOAD_CONST              19 ('_localized_day')
+              CALL                     2
+              STORE_NAME              21 (_localized_day)
+
+135           LOAD_NAME               21 (_localized_day)
+              PUSH_NULL
+              LOAD_CONST              20 ('%A')
+              CALL                     1
+              STORE_NAME              22 (day_name)
+
+136           LOAD_NAME               21 (_localized_day)
+              PUSH_NULL
+              LOAD_CONST              21 ('%a')
+              CALL                     1
+              STORE_NAME              23 (day_abbr)
+
+139           LOAD_NAME               20 (_localized_month)
+              PUSH_NULL
+              LOAD_CONST              22 ('%B')
+              CALL                     1
+              STORE_NAME              24 (month_name)
+
+140           LOAD_NAME               20 (_localized_month)
+              PUSH_NULL
+              LOAD_CONST              23 ('%b')
+              CALL                     1
+              STORE_NAME              25 (month_abbr)
+
+143           LOAD_CONST              24 (<code object isleap at 0x00000273490A61F0, file "calendar.py", line 143>)
+              MAKE_FUNCTION
+              STORE_NAME              26 (isleap)
+
+148           LOAD_CONST              25 (<code object leapdays at 0x0000027348FF70E0, file "calendar.py", line 148>)
+              MAKE_FUNCTION
+              STORE_NAME              27 (leapdays)
+
+156           LOAD_CONST              26 (<code object weekday at 0x0000027349061480, file "calendar.py", line 156>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (weekday)
+
+163           LOAD_CONST              27 (<code object _validate_month at 0x0000027349032730, file "calendar.py", line 163>)
+              MAKE_FUNCTION
+              STORE_NAME              29 (_validate_month)
+
+167           LOAD_CONST              28 (<code object monthrange at 0x0000027349007600, file "calendar.py", line 167>)
+              MAKE_FUNCTION
+              STORE_NAME              30 (monthrange)
+
+176           LOAD_CONST              29 (<code object _monthlen at 0x00000273490A6310, file "calendar.py", line 176>)
+              MAKE_FUNCTION
+              STORE_NAME              31 (_monthlen)
+
+180           LOAD_CONST              30 (<code object _prevmonth at 0x00000273490A0990, file "calendar.py", line 180>)
+              MAKE_FUNCTION
+              STORE_NAME              32 (_prevmonth)
+
+187           LOAD_CONST              31 (<code object _nextmonth at 0x00000273490A0A80, file "calendar.py", line 187>)
+              MAKE_FUNCTION
+              STORE_NAME              33 (_nextmonth)
+
+194           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              32 (<code object Calendar at 0x0000027349041A50, file "calendar.py", line 194>)
+              MAKE_FUNCTION
+              LOAD_CONST              33 ('Calendar')
+              LOAD_NAME               34 (object)
+              CALL                     3
+              STORE_NAME              35 (Calendar)
+
+330           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              34 (<code object TextCalendar at 0x0000027348FF7470, file "calendar.py", line 330>)
+              MAKE_FUNCTION
+              LOAD_CONST              35 ('TextCalendar')
+              LOAD_NAME               35 (Calendar)
+              CALL                     3
+              STORE_NAME              36 (TextCalendar)
+
+449           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              36 (<code object HTMLCalendar at 0x00000273490CC030, file "calendar.py", line 449>)
+              MAKE_FUNCTION
+              LOAD_CONST              37 ('HTMLCalendar')
+              LOAD_NAME               35 (Calendar)
+              CALL                     3
+              STORE_NAME              37 (HTMLCalendar)
+
+586           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              38 (<code object different_locale at 0x00000273490A0F30, file "calendar.py", line 586>)
+              MAKE_FUNCTION
+              LOAD_CONST              39 ('different_locale')
+              CALL                     2
+              STORE_NAME              38 (different_locale)
+
+599           LOAD_CONST              40 (<code object _get_default_locale at 0x0000027348FD0E30, file "calendar.py", line 599>)
+              MAKE_FUNCTION
+              STORE_NAME              39 (_get_default_locale)
+
+609           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              41 (<code object LocaleTextCalendar at 0x00000273490A9130, file "calendar.py", line 609>)
+              MAKE_FUNCTION
+              LOAD_CONST              42 ('LocaleTextCalendar')
+              LOAD_NAME               36 (TextCalendar)
+              CALL                     3
+              STORE_NAME              40 (LocaleTextCalendar)
+
+630           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              43 (<code object LocaleHTMLCalendar at 0x00000273490A9240, file "calendar.py", line 630>)
+              MAKE_FUNCTION
+              LOAD_CONST              44 ('LocaleHTMLCalendar')
+              LOAD_NAME               37 (HTMLCalendar)
+              CALL                     3
+              STORE_NAME              41 (LocaleHTMLCalendar)
+
+650           LOAD_NAME               36 (TextCalendar)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              42 (c)
+
+652           LOAD_NAME               42 (c)
+              LOAD_ATTR               86 (getfirstweekday)
+              STORE_NAME              44 (firstweekday)
+
+654           LOAD_CONST              45 (<code object setfirstweekday at 0x0000027348FF7800, file "calendar.py", line 654>)
+              MAKE_FUNCTION
+              STORE_NAME              45 (setfirstweekday)
+
+659           LOAD_NAME               42 (c)
+              LOAD_ATTR               92 (monthdayscalendar)
+              STORE_NAME              47 (monthcalendar)
+
+660           LOAD_NAME               42 (c)
+              LOAD_ATTR               96 (prweek)
+              STORE_NAME              48 (prweek)
+
+661           LOAD_NAME               42 (c)
+              LOAD_ATTR               98 (formatweek)
+              STORE_NAME              50 (week)
+
+662           LOAD_NAME               42 (c)
+              LOAD_ATTR              102 (formatweekheader)
+              STORE_NAME              52 (weekheader)
+
+663           LOAD_NAME               42 (c)
+              LOAD_ATTR              106 (prmonth)
+              STORE_NAME              53 (prmonth)
+
+664           LOAD_NAME               42 (c)
+              LOAD_ATTR              108 (formatmonth)
+              STORE_NAME              55 (month)
+
+665           LOAD_NAME               42 (c)
+              LOAD_ATTR              112 (formatyear)
+              STORE_NAME              57 (calendar)
+
+666           LOAD_NAME               42 (c)
+              LOAD_ATTR              116 (pryear)
+              STORE_NAME              59 (prcal)
+
+670           LOAD_CONST              46 (20)
+              STORE_NAME              60 (_colwidth)
+
+671           LOAD_CONST              47 (6)
+              STORE_NAME              61 (_spacing)
+
+674           LOAD_NAME               60 (_colwidth)
+              LOAD_NAME               61 (_spacing)
+              BUILD_TUPLE              2
+              LOAD_CONST              48 (<code object format at 0x0000027349033330, file "calendar.py", line 674>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              62 (format)
+
+679           LOAD_NAME               60 (_colwidth)
+              LOAD_NAME               61 (_spacing)
+              BUILD_TUPLE              2
+              LOAD_CONST              49 (<code object formatstring at 0x00000273490A9460, file "calendar.py", line 679>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              63 (formatstring)
+
+685           LOAD_CONST              50 (1970)
+              STORE_NAME              64 (EPOCH)
+
+686           LOAD_NAME                2 (datetime)
+              LOAD_ATTR              130 (date)
+              PUSH_NULL
+              LOAD_NAME               64 (EPOCH)
+              LOAD_CONST              51 (1)
+              LOAD_CONST              51 (1)
+              CALL                     3
+              LOAD_ATTR              133 (toordinal + NULL|self)
+              CALL                     0
+              STORE_NAME              67 (_EPOCH_ORD)
+
+689           LOAD_CONST              52 (<code object timegm at 0x000002734903CF30, file "calendar.py", line 689>)
+              MAKE_FUNCTION
+              STORE_NAME              68 (timegm)
+
+699           LOAD_CONST              55 ((None,))
+              LOAD_CONST              53 (<code object main at 0x0000027348E79E60, file "calendar.py", line 699>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              69 (main)
+
+812           LOAD_NAME               70 (__name__)
+              LOAD_CONST              54 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+813           LOAD_NAME               69 (main)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+812   L1:     RETURN_CONST             2 (None)
+
+Disassembly of <code object IllegalMonthError at 0x0000027348FECE40, file "calendar.py", line 32>:
+ 32           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('IllegalMonthError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (32)
+              STORE_NAME               3 (__firstlineno__)
+
+ 33           LOAD_CONST               2 (<code object __init__ at 0x0000027348FB2790, file "calendar.py", line 33>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+ 35           LOAD_CONST               3 (<code object __str__ at 0x0000027348FEC120, file "calendar.py", line 35>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__str__)
+              LOAD_CONST               4 (('month',))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x0000027348FB2790, file "calendar.py", line 33>:
+ 33           RESUME                   0
+
+ 34           LOAD_FAST_LOAD_FAST     16 (month, self)
+              STORE_ATTR               0 (month)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __str__ at 0x0000027348FEC120, file "calendar.py", line 35>:
+ 35           RESUME                   0
+
+ 36           LOAD_CONST               1 ('bad month number %r; must be 1-12')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (month)
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object IllegalWeekdayError at 0x00000273490A05D0, file "calendar.py", line 39>:
+ 39           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('IllegalWeekdayError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (39)
+              STORE_NAME               3 (__firstlineno__)
+
+ 40           LOAD_CONST               2 (<code object __init__ at 0x000002734905E170, file "calendar.py", line 40>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+ 42           LOAD_CONST               3 (<code object __str__ at 0x00000273490A04E0, file "calendar.py", line 42>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__str__)
+              LOAD_CONST               4 (('weekday',))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000002734905E170, file "calendar.py", line 40>:
+ 40           RESUME                   0
+
+ 41           LOAD_FAST_LOAD_FAST     16 (weekday, self)
+              STORE_ATTR               0 (weekday)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __str__ at 0x00000273490A04E0, file "calendar.py", line 42>:
+ 42           RESUME                   0
+
+ 43           LOAD_CONST               1 ('bad weekday number %r; must be 0 (Monday) to 6 (Sunday)')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (weekday)
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object __getattr__ at 0x000002734907C8D0, file "calendar.py", line 46>:
+ 46           RESUME                   0
+
+ 47           LOAD_FAST                0 (name)
+              LOAD_CONST               1 (('January', 'February'))
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       54 (to L2)
+
+ 48           LOAD_CONST               2 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              0 (warnings)
+              STORE_FAST               1 (warnings)
+
+ 49           LOAD_FAST                1 (warnings)
+              LOAD_ATTR                3 (warn + NULL|self)
+              LOAD_CONST               3 ("The '")
+              LOAD_FAST                0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ("' attribute is deprecated, use '")
+              LOAD_FAST                0 (name)
+              LOAD_ATTR                5 (upper + NULL|self)
+              CALL                     0
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ("' instead")
+              BUILD_STRING             5
+
+ 50           LOAD_GLOBAL              6 (DeprecationWarning)
+              LOAD_CONST               6 (2)
+
+ 49           LOAD_CONST               7 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+ 51           LOAD_FAST                0 (name)
+              LOAD_CONST               8 ('January')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+ 52           RETURN_CONST             9 (1)
+
+ 54   L1:     RETURN_CONST             6 (2)
+
+ 56   L2:     LOAD_GLOBAL              9 (AttributeError + NULL)
+              LOAD_CONST              10 ("module '")
+              LOAD_GLOBAL             10 (__name__)
+              FORMAT_SIMPLE
+              LOAD_CONST              11 ("' has no attribute '")
+              LOAD_FAST                0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST              12 ("'")
+              BUILD_STRING             5
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object Month at 0x0000027348FF07A0, file "calendar.py", line 60>:
+ 60           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Month')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (60)
+              STORE_NAME               3 (__firstlineno__)
+
+ 62           LOAD_CONST               2 (1)
+              STORE_NAME               4 (JANUARY)
+
+ 63           LOAD_CONST               3 (2)
+              STORE_NAME               5 (FEBRUARY)
+
+ 64           LOAD_CONST               4 (3)
+              STORE_NAME               6 (MARCH)
+
+ 65           LOAD_CONST               5 (4)
+              STORE_NAME               7 (APRIL)
+
+ 66           LOAD_CONST               6 (5)
+              STORE_NAME               8 (MAY)
+
+ 67           LOAD_CONST               7 (6)
+              STORE_NAME               9 (JUNE)
+
+ 68           LOAD_CONST               8 (7)
+              STORE_NAME              10 (JULY)
+
+ 69           LOAD_CONST               9 (8)
+              STORE_NAME              11 (AUGUST)
+
+ 70           LOAD_CONST              10 (9)
+              STORE_NAME              12 (SEPTEMBER)
+
+ 71           LOAD_CONST              11 (10)
+              STORE_NAME              13 (OCTOBER)
+
+ 72           LOAD_CONST              12 (11)
+              STORE_NAME              14 (NOVEMBER)
+
+ 73           LOAD_CONST              13 (12)
+              STORE_NAME              15 (DECEMBER)
+              LOAD_CONST              14 (())
+              STORE_NAME              16 (__static_attributes__)
+              RETURN_CONST            15 (None)
+
+Disassembly of <code object Day at 0x0000027349030F30, file "calendar.py", line 77>:
+ 77           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Day')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (77)
+              STORE_NAME               3 (__firstlineno__)
+
+ 79           LOAD_CONST               2 (0)
+              STORE_NAME               4 (MONDAY)
+
+ 80           LOAD_CONST               3 (1)
+              STORE_NAME               5 (TUESDAY)
+
+ 81           LOAD_CONST               4 (2)
+              STORE_NAME               6 (WEDNESDAY)
+
+ 82           LOAD_CONST               5 (3)
+              STORE_NAME               7 (THURSDAY)
+
+ 83           LOAD_CONST               6 (4)
+              STORE_NAME               8 (FRIDAY)
+
+ 84           LOAD_CONST               7 (5)
+              STORE_NAME               9 (SATURDAY)
+
+ 85           LOAD_CONST               8 (6)
+              STORE_NAME              10 (SUNDAY)
+              LOAD_CONST               9 (())
+              STORE_NAME              11 (__static_attributes__)
+              RETURN_CONST            10 (None)
+
+Disassembly of <code object _localized_month at 0x0000027348FB8DB0, file "calendar.py", line 96>:
+  96           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_localized_month')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (96)
+               STORE_NAME               3 (__firstlineno__)
+
+  98           LOAD_NAME                4 (range)
+               PUSH_NULL
+               LOAD_CONST               2 (12)
+               CALL                     1
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      0 (.0)
+               LOAD_FAST_AND_CLEAR      1 (i)
+               LOAD_FAST_AND_CLEAR      2 (datetime)
+               SWAP                     4
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                40 (to L3)
+               STORE_FAST               1 (i)
+               LOAD_GLOBAL             10 (datetime)
+               LOAD_ATTR               12 (date)
+               PUSH_NULL
+               LOAD_CONST               3 (2001)
+               LOAD_FAST                1 (i)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               LOAD_CONST               4 (1)
+               CALL                     3
+               LOAD_ATTR               14 (strftime)
+               LIST_APPEND              2
+               JUMP_BACKWARD           42 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     4
+               STORE_FAST               2 (datetime)
+               STORE_FAST               1 (i)
+               STORE_FAST               0 (.0)
+               STORE_NAME               8 (_months)
+
+  99           LOAD_NAME                8 (_months)
+               LOAD_ATTR               19 (insert + NULL|self)
+               LOAD_CONST               5 (0)
+               LOAD_CONST               6 (<code object <lambda> at 0x0000027349099B00, file "calendar.py", line 99>)
+               MAKE_FUNCTION
+               CALL                     2
+               POP_TOP
+
+ 101           LOAD_CONST               7 (<code object __init__ at 0x000002734905E090, file "calendar.py", line 101>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__init__)
+
+ 104           LOAD_CONST               8 (<code object __getitem__ at 0x0000027348FAD7A0, file "calendar.py", line 104>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (__getitem__)
+
+ 111           LOAD_CONST               9 (<code object __len__ at 0x0000027349099BD0, file "calendar.py", line 111>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (__len__)
+               LOAD_CONST              10 (('format',))
+               STORE_NAME              13 (__static_attributes__)
+               RETURN_CONST            11 (None)
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+  98           SWAP                     4
+               STORE_FAST               2 (datetime)
+               STORE_FAST               1 (i)
+               STORE_FAST               0 (.0)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [4]
+
+Disassembly of <code object <lambda> at 0x0000027349099B00, file "calendar.py", line 99>:
+ 99           RESUME                   0
+              RETURN_CONST             1 ('')
+
+Disassembly of <code object __init__ at 0x000002734905E090, file "calendar.py", line 101>:
+101           RESUME                   0
+
+102           LOAD_FAST_LOAD_FAST     16 (format, self)
+              STORE_ATTR               0 (format)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __getitem__ at 0x0000027348FAD7A0, file "calendar.py", line 104>:
+ 104           RESUME                   0
+
+ 105           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_months)
+               LOAD_FAST                1 (i)
+               BINARY_SUBSCR
+               STORE_FAST               2 (funcs)
+
+ 106           LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_FAST                1 (i)
+               LOAD_GLOBAL              4 (slice)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       34 (to L5)
+
+ 107           LOAD_FAST                2 (funcs)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      3 (f)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                20 (to L3)
+               STORE_FAST_LOAD_FAST    51 (f, f)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (format)
+               CALL                     1
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     2
+               STORE_FAST               3 (f)
+               RETURN_VALUE
+
+ 109   L5:     LOAD_FAST                2 (funcs)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (format)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L6:     SWAP                     2
+               POP_TOP
+
+ 107           SWAP                     2
+               STORE_FAST               3 (f)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L6 [2]
+
+Disassembly of <code object __len__ at 0x0000027349099BD0, file "calendar.py", line 111>:
+111           RESUME                   0
+
+112           RETURN_CONST             1 (13)
+
+Disassembly of <code object _localized_day at 0x0000027348EDED30, file "calendar.py", line 115>:
+ 115           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_localized_day')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (115)
+               STORE_NAME               3 (__firstlineno__)
+
+ 118           LOAD_NAME                4 (range)
+               PUSH_NULL
+               LOAD_CONST               2 (7)
+               CALL                     1
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      0 (.0)
+               LOAD_FAST_AND_CLEAR      1 (i)
+               LOAD_FAST_AND_CLEAR      2 (datetime)
+               SWAP                     4
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                40 (to L3)
+               STORE_FAST               1 (i)
+               LOAD_GLOBAL             10 (datetime)
+               LOAD_ATTR               12 (date)
+               PUSH_NULL
+               LOAD_CONST               3 (2001)
+               LOAD_CONST               4 (1)
+               LOAD_FAST                1 (i)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               CALL                     3
+               LOAD_ATTR               14 (strftime)
+               LIST_APPEND              2
+               JUMP_BACKWARD           42 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     4
+               STORE_FAST               2 (datetime)
+               STORE_FAST               1 (i)
+               STORE_FAST               0 (.0)
+               STORE_NAME               8 (_days)
+
+ 120           LOAD_CONST               5 (<code object __init__ at 0x000002734905ECD0, file "calendar.py", line 120>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (__init__)
+
+ 123           LOAD_CONST               6 (<code object __getitem__ at 0x0000027348FADAC0, file "calendar.py", line 123>)
+               MAKE_FUNCTION
+               STORE_NAME              10 (__getitem__)
+
+ 130           LOAD_CONST               7 (<code object __len__ at 0x0000027349099CA0, file "calendar.py", line 130>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (__len__)
+               LOAD_CONST               8 (('format',))
+               STORE_NAME              12 (__static_attributes__)
+               RETURN_CONST             9 (None)
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 118           SWAP                     4
+               STORE_FAST               2 (datetime)
+               STORE_FAST               1 (i)
+               STORE_FAST               0 (.0)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [4]
+
+Disassembly of <code object __init__ at 0x000002734905ECD0, file "calendar.py", line 120>:
+120           RESUME                   0
+
+121           LOAD_FAST_LOAD_FAST     16 (format, self)
+              STORE_ATTR               0 (format)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __getitem__ at 0x0000027348FADAC0, file "calendar.py", line 123>:
+ 123           RESUME                   0
+
+ 124           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_days)
+               LOAD_FAST                1 (i)
+               BINARY_SUBSCR
+               STORE_FAST               2 (funcs)
+
+ 125           LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_FAST                1 (i)
+               LOAD_GLOBAL              4 (slice)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       34 (to L5)
+
+ 126           LOAD_FAST                2 (funcs)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      3 (f)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                20 (to L3)
+               STORE_FAST_LOAD_FAST    51 (f, f)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (format)
+               CALL                     1
+               LIST_APPEND              2
+               JUMP_BACKWARD           22 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     2
+               STORE_FAST               3 (f)
+               RETURN_VALUE
+
+ 128   L5:     LOAD_FAST                2 (funcs)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (format)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L6:     SWAP                     2
+               POP_TOP
+
+ 126           SWAP                     2
+               STORE_FAST               3 (f)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L6 [2]
+
+Disassembly of <code object __len__ at 0x0000027349099CA0, file "calendar.py", line 130>:
+130           RESUME                   0
+
+131           RETURN_CONST             1 (7)
+
+Disassembly of <code object isleap at 0x00000273490A61F0, file "calendar.py", line 143>:
+143           RESUME                   0
+
+145           LOAD_FAST                0 (year)
+              LOAD_CONST               1 (4)
+              BINARY_OP                6 (%)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L1)
+              POP_TOP
+              LOAD_FAST                0 (year)
+              LOAD_CONST               3 (100)
+              BINARY_OP                6 (%)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             103 (!=)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         8 (to L1)
+              POP_TOP
+              LOAD_FAST                0 (year)
+              LOAD_CONST               4 (400)
+              BINARY_OP                6 (%)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              72 (==)
+      L1:     RETURN_VALUE
+
+Disassembly of <code object leapdays at 0x0000027348FF70E0, file "calendar.py", line 148>:
+148           RESUME                   0
+
+151           LOAD_FAST                0 (y1)
+              LOAD_CONST               1 (1)
+              BINARY_OP               23 (-=)
+              STORE_FAST               0 (y1)
+
+152           LOAD_FAST                1 (y2)
+              LOAD_CONST               1 (1)
+              BINARY_OP               23 (-=)
+              STORE_FAST               1 (y2)
+
+153           LOAD_FAST                1 (y2)
+              LOAD_CONST               2 (4)
+              BINARY_OP                2 (//)
+              LOAD_FAST                0 (y1)
+              LOAD_CONST               2 (4)
+              BINARY_OP                2 (//)
+              BINARY_OP               10 (-)
+              LOAD_FAST                1 (y2)
+              LOAD_CONST               3 (100)
+              BINARY_OP                2 (//)
+              LOAD_FAST                0 (y1)
+              LOAD_CONST               3 (100)
+              BINARY_OP                2 (//)
+              BINARY_OP               10 (-)
+              BINARY_OP               10 (-)
+              LOAD_FAST                1 (y2)
+              LOAD_CONST               4 (400)
+              BINARY_OP                2 (//)
+              LOAD_FAST                0 (y1)
+              LOAD_CONST               4 (400)
+              BINARY_OP                2 (//)
+              BINARY_OP               10 (-)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object weekday at 0x0000027349061480, file "calendar.py", line 156>:
+156           RESUME                   0
+
+158           LOAD_GLOBAL              0 (datetime)
+              LOAD_ATTR                2 (MINYEAR)
+              LOAD_FAST                0 (year)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       20 (to L1)
+              LOAD_GLOBAL              0 (datetime)
+              LOAD_ATTR                4 (MAXYEAR)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_TRUE        10 (to L3)
+              JUMP_FORWARD             1 (to L2)
+      L1:     POP_TOP
+
+159   L2:     LOAD_CONST               1 (2000)
+              LOAD_FAST                0 (year)
+              LOAD_CONST               2 (400)
+              BINARY_OP                6 (%)
+              BINARY_OP                0 (+)
+              STORE_FAST               0 (year)
+
+160   L3:     LOAD_GLOBAL              7 (Day + NULL)
+              LOAD_GLOBAL              0 (datetime)
+              LOAD_ATTR                8 (date)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (year, month)
+              LOAD_FAST                2 (day)
+              CALL                     3
+              LOAD_ATTR               11 (weekday + NULL|self)
+              CALL                     0
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _validate_month at 0x0000027349032730, file "calendar.py", line 163>:
+163           RESUME                   0
+
+164           LOAD_CONST               1 (1)
+              LOAD_FAST                0 (month)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        6 (to L1)
+              LOAD_CONST               2 (12)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_TRUE        13 (to L3)
+              JUMP_FORWARD             1 (to L2)
+      L1:     POP_TOP
+
+165   L2:     LOAD_GLOBAL              1 (IllegalMonthError + NULL)
+              LOAD_FAST                0 (month)
+              CALL                     1
+              RAISE_VARARGS            1
+
+164   L3:     RETURN_CONST             0 (None)
+
+Disassembly of <code object monthrange at 0x0000027349007600, file "calendar.py", line 167>:
+167           RESUME                   0
+
+170           LOAD_GLOBAL              1 (_validate_month + NULL)
+              LOAD_FAST                1 (month)
+              CALL                     1
+              POP_TOP
+
+171           LOAD_GLOBAL              3 (weekday + NULL)
+              LOAD_FAST_LOAD_FAST      1 (year, month)
+              LOAD_CONST               1 (1)
+              CALL                     3
+              STORE_FAST               2 (day1)
+
+172           LOAD_GLOBAL              4 (mdays)
+              LOAD_FAST                1 (month)
+              BINARY_SUBSCR
+              LOAD_FAST                1 (month)
+              LOAD_GLOBAL              6 (FEBRUARY)
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+              POP_TOP
+              LOAD_GLOBAL              9 (isleap + NULL)
+              LOAD_FAST                0 (year)
+              CALL                     1
+      L1:     BINARY_OP                0 (+)
+              STORE_FAST               3 (ndays)
+
+173           LOAD_FAST_LOAD_FAST     35 (day1, ndays)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _monthlen at 0x00000273490A6310, file "calendar.py", line 176>:
+176           RESUME                   0
+
+177           LOAD_GLOBAL              0 (mdays)
+              LOAD_FAST                1 (month)
+              BINARY_SUBSCR
+              LOAD_FAST                1 (month)
+              LOAD_GLOBAL              2 (FEBRUARY)
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+              POP_TOP
+              LOAD_GLOBAL              5 (isleap + NULL)
+              LOAD_FAST                0 (year)
+              CALL                     1
+      L1:     BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object _prevmonth at 0x00000273490A0990, file "calendar.py", line 180>:
+180           RESUME                   0
+
+181           LOAD_FAST                1 (month)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        7 (to L1)
+
+182           LOAD_FAST                0 (year)
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              LOAD_CONST               2 (12)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+184   L1:     LOAD_FAST_LOAD_FAST      1 (year, month)
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _nextmonth at 0x00000273490A0A80, file "calendar.py", line 187>:
+187           RESUME                   0
+
+188           LOAD_FAST                1 (month)
+              LOAD_CONST               1 (12)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        7 (to L1)
+
+189           LOAD_FAST                0 (year)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              LOAD_CONST               2 (1)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+191   L1:     LOAD_FAST_LOAD_FAST      1 (year, month)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object Calendar at 0x0000027349041A50, file "calendar.py", line 194>:
+194           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Calendar')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (194)
+              STORE_NAME               3 (__firstlineno__)
+
+195           LOAD_CONST               2 ("\nBase calendar class. This class doesn't do any formatting. It simply\nprovides data to subclasses.\n")
+              STORE_NAME               4 (__doc__)
+
+200           LOAD_CONST              20 ((0,))
+              LOAD_CONST               3 (<code object __init__ at 0x000002734905DFB0, file "calendar.py", line 200>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+203           LOAD_CONST               4 (<code object getfirstweekday at 0x00000273490A0B70, file "calendar.py", line 203>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (getfirstweekday)
+
+206           LOAD_CONST               5 (<code object setfirstweekday at 0x000002734905EF70, file "calendar.py", line 206>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (setfirstweekday)
+
+209           LOAD_NAME                8 (property)
+              PUSH_NULL
+              LOAD_NAME                6 (getfirstweekday)
+              LOAD_NAME                7 (setfirstweekday)
+              CALL                     2
+              STORE_NAME               9 (firstweekday)
+
+211           LOAD_CONST               6 (<code object iterweekdays at 0x0000027348FBF370, file "calendar.py", line 211>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (iterweekdays)
+
+219           LOAD_CONST               7 (<code object itermonthdates at 0x0000027348FBF730, file "calendar.py", line 219>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (itermonthdates)
+
+228           LOAD_CONST               8 (<code object itermonthdays at 0x0000027348FD8B10, file "calendar.py", line 228>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (itermonthdays)
+
+240           LOAD_CONST               9 (<code object itermonthdays2 at 0x0000027348FBF9B0, file "calendar.py", line 240>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (itermonthdays2)
+
+248           LOAD_CONST              10 (<code object itermonthdays3 at 0x0000027348E65CB0, file "calendar.py", line 248>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (itermonthdays3)
+
+266           LOAD_CONST              11 (<code object itermonthdays4 at 0x0000027349007750, file "calendar.py", line 266>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (itermonthdays4)
+
+274           LOAD_CONST              12 (<code object monthdatescalendar at 0x00000273490409D0, file "calendar.py", line 274>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (monthdatescalendar)
+
+282           LOAD_CONST              13 (<code object monthdays2calendar at 0x0000027349041790, file "calendar.py", line 282>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (monthdays2calendar)
+
+292           LOAD_CONST              14 (<code object monthdayscalendar at 0x00000273490418F0, file "calendar.py", line 292>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (monthdayscalendar)
+
+300           LOAD_CONST              21 ((3,))
+              LOAD_CONST              15 (<code object yeardatescalendar at 0x000002734903C930, file "calendar.py", line 300>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              19 (yeardatescalendar)
+
+310           LOAD_CONST              21 ((3,))
+              LOAD_CONST              16 (<code object yeardays2calendar at 0x000002734903CAB0, file "calendar.py", line 310>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              20 (yeardays2calendar)
+
+320           LOAD_CONST              21 ((3,))
+              LOAD_CONST              17 (<code object yeardayscalendar at 0x000002734903CC30, file "calendar.py", line 320>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              21 (yeardayscalendar)
+              LOAD_CONST              18 (('_firstweekday', 'firstweekday'))
+              STORE_NAME              22 (__static_attributes__)
+              RETURN_CONST            19 (None)
+
+Disassembly of <code object __init__ at 0x000002734905DFB0, file "calendar.py", line 200>:
+200           RESUME                   0
+
+201           LOAD_FAST_LOAD_FAST     16 (firstweekday, self)
+              STORE_ATTR               0 (firstweekday)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object getfirstweekday at 0x00000273490A0B70, file "calendar.py", line 203>:
+203           RESUME                   0
+
+204           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_firstweekday)
+              LOAD_CONST               1 (7)
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object setfirstweekday at 0x000002734905EF70, file "calendar.py", line 206>:
+206           RESUME                   0
+
+207           LOAD_FAST_LOAD_FAST     16 (firstweekday, self)
+              STORE_ATTR               0 (_firstweekday)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object iterweekdays at 0x0000027348FBF370, file "calendar.py", line 211>:
+ 211           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 216           LOAD_GLOBAL              1 (range + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (firstweekday)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (firstweekday)
+               LOAD_CONST               1 (7)
+               BINARY_OP                0 (+)
+               CALL                     2
+               GET_ITER
+       L2:     FOR_ITER                10 (to L3)
+               STORE_FAST               1 (i)
+
+ 217           LOAD_FAST                1 (i)
+               LOAD_CONST               1 (7)
+               BINARY_OP                6 (%)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           12 (to L2)
+
+ 216   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             2 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object itermonthdates at 0x0000027348FBF730, file "calendar.py", line 219>:
+ 219           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 225           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (itermonthdays3 + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (year, month)
+               CALL                     2
+               GET_ITER
+       L2:     FOR_ITER                31 (to L3)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   52 (y, m)
+               STORE_FAST               5 (d)
+
+ 226           LOAD_GLOBAL              2 (datetime)
+               LOAD_ATTR                4 (date)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     52 (y, m)
+               LOAD_FAST                5 (d)
+               CALL                     3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           33 (to L2)
+
+ 225   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object itermonthdays at 0x0000027348FD8B10, file "calendar.py", line 228>:
+ 228            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 233            LOAD_GLOBAL              1 (monthrange + NULL)
+                LOAD_FAST_LOAD_FAST     18 (year, month)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   52 (day1, ndays)
+
+ 234            LOAD_FAST_LOAD_FAST     48 (day1, self)
+                LOAD_ATTR                2 (firstweekday)
+                BINARY_OP               10 (-)
+                LOAD_CONST               1 (7)
+                BINARY_OP                6 (%)
+                STORE_FAST               5 (days_before)
+
+ 235            LOAD_GLOBAL              5 (repeat + NULL)
+                LOAD_CONST               2 (0)
+                LOAD_FAST                5 (days_before)
+                CALL                     2
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               3 (None)
+        L2:     SEND                     3 (to L5)
+        L3:     YIELD_VALUE              1
+        L4:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L2)
+        L5:     END_SEND
+                POP_TOP
+
+ 236            LOAD_GLOBAL              7 (range + NULL)
+                LOAD_CONST               4 (1)
+                LOAD_FAST                4 (ndays)
+                LOAD_CONST               4 (1)
+                BINARY_OP                0 (+)
+                CALL                     2
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               3 (None)
+        L6:     SEND                     3 (to L9)
+        L7:     YIELD_VALUE              1
+        L8:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L6)
+        L9:     END_SEND
+                POP_TOP
+
+ 237            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (firstweekday)
+                LOAD_FAST                3 (day1)
+                BINARY_OP               10 (-)
+                LOAD_FAST                4 (ndays)
+                BINARY_OP               10 (-)
+                LOAD_CONST               1 (7)
+                BINARY_OP                6 (%)
+                STORE_FAST               6 (days_after)
+
+ 238            LOAD_GLOBAL              5 (repeat + NULL)
+                LOAD_CONST               2 (0)
+                LOAD_FAST                6 (days_after)
+                CALL                     2
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               3 (None)
+       L10:     SEND                     3 (to L13)
+       L11:     YIELD_VALUE              1
+       L12:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L10)
+       L13:     END_SEND
+                POP_TOP
+                RETURN_CONST             3 (None)
+
+ 235   L14:     CLEANUP_THROW
+       L15:     JUMP_BACKWARD_NO_INTERRUPT 69 (to L5)
+
+ 236   L16:     CLEANUP_THROW
+       L17:     JUMP_BACKWARD_NO_INTERRUPT 48 (to L9)
+
+ 238   L18:     CLEANUP_THROW
+       L19:     JUMP_BACKWARD_NO_INTERRUPT 9 (to L13)
+
+  --   L20:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L20 [0] lasti
+  L3 to L4 -> L14 [2]
+  L4 to L7 -> L20 [0] lasti
+  L7 to L8 -> L16 [2]
+  L8 to L11 -> L20 [0] lasti
+  L11 to L12 -> L18 [2]
+  L12 to L15 -> L20 [0] lasti
+  L16 to L17 -> L20 [0] lasti
+  L18 to L19 -> L20 [0] lasti
+
+Disassembly of <code object itermonthdays2 at 0x0000027348FBF9B0, file "calendar.py", line 240>:
+ 240           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 245           LOAD_GLOBAL              1 (enumerate + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (itermonthdays + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (year, month)
+               CALL                     2
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (firstweekday)
+               CALL                     2
+               GET_ITER
+       L2:     FOR_ITER                13 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   52 (i, d)
+
+ 246           LOAD_FAST_LOAD_FAST     67 (d, i)
+               LOAD_CONST               1 (7)
+               BINARY_OP                6 (%)
+               BUILD_TUPLE              2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           15 (to L2)
+
+ 245   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             2 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object itermonthdays3 at 0x0000027348E65CB0, file "calendar.py", line 248>:
+ 248           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 253           LOAD_GLOBAL              1 (monthrange + NULL)
+               LOAD_FAST_LOAD_FAST     18 (year, month)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   52 (day1, ndays)
+
+ 254           LOAD_FAST_LOAD_FAST     48 (day1, self)
+               LOAD_ATTR                2 (firstweekday)
+               BINARY_OP               10 (-)
+               LOAD_CONST               1 (7)
+               BINARY_OP                6 (%)
+               STORE_FAST               5 (days_before)
+
+ 255           LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (firstweekday)
+               LOAD_FAST                3 (day1)
+               BINARY_OP               10 (-)
+               LOAD_FAST                4 (ndays)
+               BINARY_OP               10 (-)
+               LOAD_CONST               1 (7)
+               BINARY_OP                6 (%)
+               STORE_FAST               6 (days_after)
+
+ 256           LOAD_GLOBAL              5 (_prevmonth + NULL)
+               LOAD_FAST_LOAD_FAST     18 (year, month)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  120 (y, m)
+
+ 257           LOAD_GLOBAL              7 (_monthlen + NULL)
+               LOAD_FAST_LOAD_FAST    120 (y, m)
+               CALL                     2
+               LOAD_CONST               2 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               9 (end)
+
+ 258           LOAD_GLOBAL              9 (range + NULL)
+               LOAD_FAST_LOAD_FAST    149 (end, days_before)
+               BINARY_OP               10 (-)
+               LOAD_FAST                9 (end)
+               CALL                     2
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               STORE_FAST              10 (d)
+
+ 259           LOAD_FAST_LOAD_FAST    120 (y, m)
+               LOAD_FAST               10 (d)
+               BUILD_TUPLE              3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L2)
+
+ 258   L3:     END_FOR
+               POP_TOP
+
+ 260           LOAD_GLOBAL              9 (range + NULL)
+               LOAD_CONST               2 (1)
+               LOAD_FAST                4 (ndays)
+               LOAD_CONST               2 (1)
+               BINARY_OP                0 (+)
+               CALL                     2
+               GET_ITER
+       L4:     FOR_ITER                 9 (to L5)
+               STORE_FAST              10 (d)
+
+ 261           LOAD_FAST_LOAD_FAST     18 (year, month)
+               LOAD_FAST               10 (d)
+               BUILD_TUPLE              3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L4)
+
+ 260   L5:     END_FOR
+               POP_TOP
+
+ 262           LOAD_GLOBAL             11 (_nextmonth + NULL)
+               LOAD_FAST_LOAD_FAST     18 (year, month)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  120 (y, m)
+
+ 263           LOAD_GLOBAL              9 (range + NULL)
+               LOAD_CONST               2 (1)
+               LOAD_FAST                6 (days_after)
+               LOAD_CONST               2 (1)
+               BINARY_OP                0 (+)
+               CALL                     2
+               GET_ITER
+       L6:     FOR_ITER                 9 (to L7)
+               STORE_FAST              10 (d)
+
+ 264           LOAD_FAST_LOAD_FAST    120 (y, m)
+               LOAD_FAST               10 (d)
+               BUILD_TUPLE              3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           11 (to L6)
+
+ 263   L7:     END_FOR
+               POP_TOP
+               RETURN_CONST             3 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L8 -> L8 [0] lasti
+
+Disassembly of <code object itermonthdays4 at 0x0000027349007750, file "calendar.py", line 266>:
+ 266           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 271           LOAD_GLOBAL              1 (enumerate + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (itermonthdays3 + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (year, month)
+               CALL                     2
+               CALL                     1
+               GET_ITER
+       L2:     FOR_ITER                31 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST               3 (i)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   69 (y, m)
+               STORE_FAST               6 (d)
+
+ 272           LOAD_FAST_LOAD_FAST     69 (y, m)
+               LOAD_FAST_LOAD_FAST     96 (d, self)
+               LOAD_ATTR                4 (firstweekday)
+               LOAD_FAST                3 (i)
+               BINARY_OP                0 (+)
+               LOAD_CONST               1 (7)
+               BINARY_OP                6 (%)
+               BUILD_TUPLE              4
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           33 (to L2)
+
+ 271   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             2 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object monthdatescalendar at 0x00000273490409D0, file "calendar.py", line 274>:
+ 274           RESUME                   0
+
+ 279           LOAD_GLOBAL              1 (list + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (itermonthdates + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (year, month)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               3 (dates)
+
+ 280           LOAD_GLOBAL              5 (range + NULL)
+               LOAD_CONST               1 (0)
+               LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST                3 (dates)
+               CALL                     1
+               LOAD_CONST               2 (7)
+               CALL                     3
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      4 (i)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               STORE_FAST_LOAD_FAST    67 (i, dates)
+               LOAD_FAST_LOAD_FAST     68 (i, i)
+               LOAD_CONST               2 (7)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LIST_APPEND              2
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     2
+               STORE_FAST               4 (i)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 280           SWAP                     2
+               STORE_FAST               4 (i)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [2]
+
+Disassembly of <code object monthdays2calendar at 0x0000027349041790, file "calendar.py", line 282>:
+ 282           RESUME                   0
+
+ 289           LOAD_GLOBAL              1 (list + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (itermonthdays2 + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (year, month)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               3 (days)
+
+ 290           LOAD_GLOBAL              5 (range + NULL)
+               LOAD_CONST               1 (0)
+               LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST                3 (days)
+               CALL                     1
+               LOAD_CONST               2 (7)
+               CALL                     3
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      4 (i)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               STORE_FAST_LOAD_FAST    67 (i, days)
+               LOAD_FAST_LOAD_FAST     68 (i, i)
+               LOAD_CONST               2 (7)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LIST_APPEND              2
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     2
+               STORE_FAST               4 (i)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 290           SWAP                     2
+               STORE_FAST               4 (i)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [2]
+
+Disassembly of <code object monthdayscalendar at 0x00000273490418F0, file "calendar.py", line 292>:
+ 292           RESUME                   0
+
+ 297           LOAD_GLOBAL              1 (list + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (itermonthdays + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (year, month)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               3 (days)
+
+ 298           LOAD_GLOBAL              5 (range + NULL)
+               LOAD_CONST               1 (0)
+               LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST                3 (days)
+               CALL                     1
+               LOAD_CONST               2 (7)
+               CALL                     3
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      4 (i)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                 9 (to L3)
+               STORE_FAST_LOAD_FAST    67 (i, days)
+               LOAD_FAST_LOAD_FAST     68 (i, i)
+               LOAD_CONST               2 (7)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               LIST_APPEND              2
+               JUMP_BACKWARD           11 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     2
+               STORE_FAST               4 (i)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+ 298           SWAP                     2
+               STORE_FAST               4 (i)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [2]
+
+Disassembly of <code object yeardatescalendar at 0x000002734903C930, file "calendar.py", line 300>:
+ 300            RESUME                   0
+
+ 307            LOAD_GLOBAL              0 (Month)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (m)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                19 (to L3)
+                STORE_FAST_LOAD_FAST    48 (m, self)
+                LOAD_ATTR                3 (monthdatescalendar + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (year, m)
+                CALL                     2
+                LIST_APPEND              2
+                JUMP_BACKWARD           21 (to L2)
+        L3:     END_FOR
+                POP_TOP
+        L4:     STORE_FAST               4 (months)
+                STORE_FAST               3 (m)
+
+ 308            LOAD_GLOBAL              5 (range + NULL)
+                LOAD_CONST               1 (0)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                4 (months)
+                CALL                     1
+                LOAD_FAST                2 (width)
+                CALL                     3
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      5 (i)
+                SWAP                     2
+        L5:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L6:     FOR_ITER                 9 (to L7)
+                STORE_FAST_LOAD_FAST    84 (i, months)
+                LOAD_FAST_LOAD_FAST     85 (i, i)
+                LOAD_FAST                2 (width)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LIST_APPEND              2
+                JUMP_BACKWARD           11 (to L6)
+        L7:     END_FOR
+                POP_TOP
+        L8:     SWAP                     2
+                STORE_FAST               5 (i)
+                RETURN_VALUE
+
+  --    L9:     SWAP                     2
+                POP_TOP
+
+ 307            SWAP                     2
+                STORE_FAST               3 (m)
+                RERAISE                  0
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+ 308            SWAP                     2
+                STORE_FAST               5 (i)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L9 [2]
+  L5 to L8 -> L10 [2]
+
+Disassembly of <code object yeardays2calendar at 0x000002734903CAB0, file "calendar.py", line 310>:
+ 310            RESUME                   0
+
+ 317            LOAD_GLOBAL              0 (Month)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (m)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                19 (to L3)
+                STORE_FAST_LOAD_FAST    48 (m, self)
+                LOAD_ATTR                3 (monthdays2calendar + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (year, m)
+                CALL                     2
+                LIST_APPEND              2
+                JUMP_BACKWARD           21 (to L2)
+        L3:     END_FOR
+                POP_TOP
+        L4:     STORE_FAST               4 (months)
+                STORE_FAST               3 (m)
+
+ 318            LOAD_GLOBAL              5 (range + NULL)
+                LOAD_CONST               1 (0)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                4 (months)
+                CALL                     1
+                LOAD_FAST                2 (width)
+                CALL                     3
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      5 (i)
+                SWAP                     2
+        L5:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L6:     FOR_ITER                 9 (to L7)
+                STORE_FAST_LOAD_FAST    84 (i, months)
+                LOAD_FAST_LOAD_FAST     85 (i, i)
+                LOAD_FAST                2 (width)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LIST_APPEND              2
+                JUMP_BACKWARD           11 (to L6)
+        L7:     END_FOR
+                POP_TOP
+        L8:     SWAP                     2
+                STORE_FAST               5 (i)
+                RETURN_VALUE
+
+  --    L9:     SWAP                     2
+                POP_TOP
+
+ 317            SWAP                     2
+                STORE_FAST               3 (m)
+                RERAISE                  0
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+ 318            SWAP                     2
+                STORE_FAST               5 (i)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L9 [2]
+  L5 to L8 -> L10 [2]
+
+Disassembly of <code object yeardayscalendar at 0x000002734903CC30, file "calendar.py", line 320>:
+ 320            RESUME                   0
+
+ 326            LOAD_GLOBAL              0 (Month)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (m)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                19 (to L3)
+                STORE_FAST_LOAD_FAST    48 (m, self)
+                LOAD_ATTR                3 (monthdayscalendar + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (year, m)
+                CALL                     2
+                LIST_APPEND              2
+                JUMP_BACKWARD           21 (to L2)
+        L3:     END_FOR
+                POP_TOP
+        L4:     STORE_FAST               4 (months)
+                STORE_FAST               3 (m)
+
+ 327            LOAD_GLOBAL              5 (range + NULL)
+                LOAD_CONST               1 (0)
+                LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                4 (months)
+                CALL                     1
+                LOAD_FAST                2 (width)
+                CALL                     3
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      5 (i)
+                SWAP                     2
+        L5:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L6:     FOR_ITER                 9 (to L7)
+                STORE_FAST_LOAD_FAST    84 (i, months)
+                LOAD_FAST_LOAD_FAST     85 (i, i)
+                LOAD_FAST                2 (width)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LIST_APPEND              2
+                JUMP_BACKWARD           11 (to L6)
+        L7:     END_FOR
+                POP_TOP
+        L8:     SWAP                     2
+                STORE_FAST               5 (i)
+                RETURN_VALUE
+
+  --    L9:     SWAP                     2
+                POP_TOP
+
+ 326            SWAP                     2
+                STORE_FAST               3 (m)
+                RERAISE                  0
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+ 327            SWAP                     2
+                STORE_FAST               5 (i)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L9 [2]
+  L5 to L8 -> L10 [2]
+
+Disassembly of <code object TextCalendar at 0x0000027348FF7470, file "calendar.py", line 330>:
+330           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('TextCalendar')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (330)
+              STORE_NAME               3 (__firstlineno__)
+
+331           LOAD_CONST               2 ('\nSubclass of Calendar that outputs a calendar as a simple plain text\nsimilar to the UNIX program cal.\n')
+              STORE_NAME               4 (__doc__)
+
+336           LOAD_CONST               3 (<code object prweek at 0x0000027349032C30, file "calendar.py", line 336>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (prweek)
+
+342           LOAD_CONST               4 (<code object formatday at 0x0000027348FF2010, file "calendar.py", line 342>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (formatday)
+
+352           LOAD_CONST               5 (<code object formatweek at 0x0000027348FF2230, file "calendar.py", line 352>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (formatweek)
+
+358           LOAD_CONST               6 (<code object formatweekday at 0x00000273490A6670, file "calendar.py", line 358>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (formatweekday)
+
+368           LOAD_CONST               7 (<code object formatweekheader at 0x0000027348FF7340, file "calendar.py", line 368>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (formatweekheader)
+
+374           LOAD_CONST              15 ((True,))
+              LOAD_CONST               8 (<code object formatmonthname at 0x0000027348FBFEB0, file "calendar.py", line 374>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (formatmonthname)
+
+385           LOAD_CONST              16 ((0, 0))
+              LOAD_CONST               9 (<code object prmonth at 0x0000027349033130, file "calendar.py", line 385>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              11 (prmonth)
+
+391           LOAD_CONST              16 ((0, 0))
+              LOAD_CONST              10 (<code object formatmonth at 0x0000027348E63430, file "calendar.py", line 391>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              12 (formatmonth)
+
+407           LOAD_CONST              17 ((2, 1, 6, 3))
+              LOAD_CONST              11 (<code object formatyear at 0x0000027348E58BB0, file "calendar.py", line 407>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (formatyear)
+
+444           LOAD_CONST              18 ((0, 0, 6, 3))
+              LOAD_CONST              12 (<code object pryear at 0x00000273490A8BE0, file "calendar.py", line 444>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              14 (pryear)
+              LOAD_CONST              13 (())
+              STORE_NAME              15 (__static_attributes__)
+              RETURN_CONST            14 (None)
+
+Disassembly of <code object prweek at 0x0000027349032C30, file "calendar.py", line 336>:
+336           RESUME                   0
+
+340           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (formatweek + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (theweek, width)
+              CALL                     2
+              LOAD_CONST               1 ('')
+              LOAD_CONST               2 (('end',))
+              CALL_KW                  2
+              POP_TOP
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object formatday at 0x0000027348FF2010, file "calendar.py", line 342>:
+342           RESUME                   0
+
+346           LOAD_FAST                1 (day)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L1)
+
+347           LOAD_CONST               2 ('')
+              STORE_FAST               4 (s)
+              JUMP_FORWARD             5 (to L2)
+
+349   L1:     LOAD_CONST               3 ('%2i')
+              LOAD_FAST                1 (day)
+              BINARY_OP                6 (%)
+              STORE_FAST               4 (s)
+
+350   L2:     LOAD_FAST                4 (s)
+              LOAD_ATTR                1 (center + NULL|self)
+              LOAD_FAST                3 (width)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object formatweek at 0x0000027348FF2230, file "calendar.py", line 352>:
+  --           MAKE_CELL                0 (self)
+               MAKE_CELL                2 (width)
+
+ 352           RESUME                   0
+
+ 356           LOAD_CONST               1 (' ')
+               LOAD_ATTR                1 (join + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_FAST                2 (width)
+               BUILD_TUPLE              2
+               LOAD_CONST               2 (<code object <genexpr> at 0x00000273490A6550, file "calendar.py", line 356>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST                1 (theweek)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000273490A6550, file "calendar.py", line 356>:
+  --           COPY_FREE_VARS           2
+
+ 356           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                25 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (d, wd)
+               LOAD_DEREF               3 (self)
+               LOAD_ATTR                1 (formatday + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (d, wd)
+               LOAD_DEREF               4 (width)
+               CALL                     3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           27 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object formatweekday at 0x00000273490A6670, file "calendar.py", line 358>:
+358           RESUME                   0
+
+362           LOAD_FAST                2 (width)
+              LOAD_CONST               1 (9)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE        7 (to L1)
+
+363           LOAD_GLOBAL              0 (day_name)
+              STORE_FAST               3 (names)
+              JUMP_FORWARD             6 (to L2)
+
+365   L1:     LOAD_GLOBAL              2 (day_abbr)
+              STORE_FAST               3 (names)
+
+366   L2:     LOAD_FAST_LOAD_FAST     49 (names, day)
+              BINARY_SUBSCR
+              LOAD_CONST               2 (None)
+              LOAD_FAST                2 (width)
+              BINARY_SLICE
+              LOAD_ATTR                5 (center + NULL|self)
+              LOAD_FAST                2 (width)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object formatweekheader at 0x0000027348FF7340, file "calendar.py", line 368>:
+  --           MAKE_CELL                0 (self)
+               MAKE_CELL                1 (width)
+
+ 368           RESUME                   0
+
+ 372           LOAD_CONST               1 (' ')
+               LOAD_ATTR                1 (join + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_FAST                1 (width)
+               BUILD_TUPLE              2
+               LOAD_CONST               2 (<code object <genexpr> at 0x00000273490A8AD0, file "calendar.py", line 372>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_DEREF               0 (self)
+               LOAD_ATTR                3 (iterweekdays + NULL|self)
+               CALL                     0
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000273490A8AD0, file "calendar.py", line 372>:
+  --           COPY_FREE_VARS           2
+
+ 372           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                23 (to L3)
+               STORE_FAST               1 (i)
+               LOAD_DEREF               2 (self)
+               LOAD_ATTR                1 (formatweekday + NULL|self)
+               LOAD_FAST                1 (i)
+               LOAD_DEREF               3 (width)
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           25 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object formatmonthname at 0x0000027348FBFEB0, file "calendar.py", line 374>:
+374           RESUME                   0
+
+378           LOAD_GLOBAL              1 (_validate_month + NULL)
+              LOAD_FAST                2 (themonth)
+              CALL                     1
+              POP_TOP
+
+380           LOAD_GLOBAL              2 (month_name)
+              LOAD_FAST                2 (themonth)
+              BINARY_SUBSCR
+              STORE_FAST               5 (s)
+
+381           LOAD_FAST                4 (withyear)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        9 (to L1)
+
+382           LOAD_FAST                5 (s)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' ')
+              LOAD_FAST                1 (theyear)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              STORE_FAST               5 (s)
+
+383   L1:     LOAD_FAST                5 (s)
+              LOAD_ATTR                5 (center + NULL|self)
+              LOAD_FAST                3 (width)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object prmonth at 0x0000027349033130, file "calendar.py", line 385>:
+385           RESUME                   0
+
+389           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (formatmonth + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (theyear, themonth)
+              LOAD_FAST_LOAD_FAST     52 (w, l)
+              CALL                     4
+              LOAD_CONST               1 ('')
+              LOAD_CONST               2 (('end',))
+              CALL_KW                  2
+              POP_TOP
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object formatmonth at 0x0000027348E63430, file "calendar.py", line 391>:
+391           RESUME                   0
+
+395           LOAD_GLOBAL              1 (max + NULL)
+              LOAD_CONST               1 (2)
+              LOAD_FAST                3 (w)
+              CALL                     2
+              STORE_FAST               3 (w)
+
+396           LOAD_GLOBAL              1 (max + NULL)
+              LOAD_CONST               2 (1)
+              LOAD_FAST                4 (l)
+              CALL                     2
+              STORE_FAST               4 (l)
+
+397           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (formatmonthname + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (theyear, themonth)
+              LOAD_CONST               3 (7)
+              LOAD_FAST                3 (w)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_OP                5 (*)
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              CALL                     3
+              STORE_FAST               5 (s)
+
+398           LOAD_FAST                5 (s)
+              LOAD_ATTR                5 (rstrip + NULL|self)
+              CALL                     0
+              STORE_FAST               5 (s)
+
+399           LOAD_FAST                5 (s)
+              LOAD_CONST               4 ('\n')
+              LOAD_FAST                4 (l)
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (s)
+
+400           LOAD_FAST_LOAD_FAST     80 (s, self)
+              LOAD_ATTR                7 (formatweekheader + NULL|self)
+              LOAD_FAST                3 (w)
+              CALL                     1
+              LOAD_ATTR                5 (rstrip + NULL|self)
+              CALL                     0
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (s)
+
+401           LOAD_FAST                5 (s)
+              LOAD_CONST               4 ('\n')
+              LOAD_FAST                4 (l)
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (s)
+
+402           LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (monthdays2calendar + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (theyear, themonth)
+              CALL                     2
+              GET_ITER
+      L1:     FOR_ITER                44 (to L2)
+              STORE_FAST               6 (week)
+
+403           LOAD_FAST_LOAD_FAST     80 (s, self)
+              LOAD_ATTR               11 (formatweek + NULL|self)
+              LOAD_FAST_LOAD_FAST     99 (week, w)
+              CALL                     2
+              LOAD_ATTR                5 (rstrip + NULL|self)
+              CALL                     0
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (s)
+
+404           LOAD_FAST                5 (s)
+              LOAD_CONST               4 ('\n')
+              LOAD_FAST                4 (l)
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (s)
+              JUMP_BACKWARD           46 (to L1)
+
+402   L2:     END_FOR
+              POP_TOP
+
+405           LOAD_FAST                5 (s)
+              RETURN_VALUE
+
+Disassembly of <code object formatyear at 0x0000027348E58BB0, file "calendar.py", line 407>:
+  --           MAKE_CELL                0 (self)
+               MAKE_CELL                1 (theyear)
+               MAKE_CELL               17 (colwidth)
+               MAKE_CELL               18 (header)
+
+ 407           RESUME                   0
+
+ 411           LOAD_GLOBAL              1 (max + NULL)
+               LOAD_CONST               1 (2)
+               LOAD_FAST                2 (w)
+               CALL                     2
+               STORE_FAST               2 (w)
+
+ 412           LOAD_GLOBAL              1 (max + NULL)
+               LOAD_CONST               2 (1)
+               LOAD_FAST                3 (l)
+               CALL                     2
+               STORE_FAST               3 (l)
+
+ 413           LOAD_GLOBAL              1 (max + NULL)
+               LOAD_CONST               1 (2)
+               LOAD_FAST                4 (c)
+               CALL                     2
+               STORE_FAST               4 (c)
+
+ 414           LOAD_FAST                2 (w)
+               LOAD_CONST               2 (1)
+               BINARY_OP                0 (+)
+               LOAD_CONST               3 (7)
+               BINARY_OP                5 (*)
+               LOAD_CONST               2 (1)
+               BINARY_OP               10 (-)
+               STORE_DEREF             17 (colwidth)
+
+ 415           BUILD_LIST               0
+               STORE_FAST               6 (v)
+
+ 416           LOAD_FAST                6 (v)
+               LOAD_ATTR                2 (append)
+               STORE_FAST               7 (a)
+
+ 417           LOAD_FAST                7 (a)
+               PUSH_NULL
+               LOAD_GLOBAL              5 (repr + NULL)
+               LOAD_DEREF               1 (theyear)
+               CALL                     1
+               LOAD_ATTR                7 (center + NULL|self)
+               LOAD_DEREF              17 (colwidth)
+               LOAD_FAST                5 (m)
+               BINARY_OP                5 (*)
+               LOAD_FAST_LOAD_FAST     69 (c, m)
+               LOAD_CONST               2 (1)
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               CALL                     1
+               LOAD_ATTR                9 (rstrip + NULL|self)
+               CALL                     0
+               CALL                     1
+               POP_TOP
+
+ 418           LOAD_FAST                7 (a)
+               PUSH_NULL
+               LOAD_CONST               4 ('\n')
+               LOAD_FAST                3 (l)
+               BINARY_OP                5 (*)
+               CALL                     1
+               POP_TOP
+
+ 419           LOAD_DEREF               0 (self)
+               LOAD_ATTR               11 (formatweekheader + NULL|self)
+               LOAD_FAST                2 (w)
+               CALL                     1
+               STORE_DEREF             18 (header)
+
+ 420           LOAD_GLOBAL             13 (enumerate + NULL)
+               LOAD_DEREF               0 (self)
+               LOAD_ATTR               15 (yeardays2calendar + NULL|self)
+               LOAD_DEREF               1 (theyear)
+               LOAD_FAST                5 (m)
+               CALL                     2
+               CALL                     1
+               GET_ITER
+       L1:     EXTENDED_ARG             1
+               FOR_ITER               327 (to L7)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  137 (i, row)
+
+ 422           LOAD_GLOBAL             17 (range + NULL)
+               LOAD_FAST_LOAD_FAST     88 (m, i)
+               BINARY_OP                5 (*)
+               LOAD_CONST               2 (1)
+               BINARY_OP                0 (+)
+               LOAD_GLOBAL             19 (min + NULL)
+               LOAD_FAST_LOAD_FAST     88 (m, i)
+               LOAD_CONST               2 (1)
+               BINARY_OP                0 (+)
+               BINARY_OP                5 (*)
+               LOAD_CONST               2 (1)
+               BINARY_OP                0 (+)
+               LOAD_CONST               5 (13)
+               CALL                     2
+               CALL                     2
+               STORE_FAST              10 (months)
+
+ 423           LOAD_FAST                7 (a)
+               PUSH_NULL
+               LOAD_CONST               4 ('\n')
+               LOAD_FAST                3 (l)
+               BINARY_OP                5 (*)
+               CALL                     1
+               POP_TOP
+
+ 424           LOAD_FAST               17 (colwidth)
+               LOAD_FAST                0 (self)
+               LOAD_FAST                1 (theyear)
+               BUILD_TUPLE              3
+               LOAD_CONST               6 (<code object <genexpr> at 0x00000273490A6790, file "calendar.py", line 424>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 425           LOAD_FAST               10 (months)
+               GET_ITER
+
+ 424           CALL                     0
+               STORE_FAST              11 (names)
+
+ 426           LOAD_FAST                7 (a)
+               PUSH_NULL
+               LOAD_GLOBAL             21 (formatstring + NULL)
+               LOAD_FAST               11 (names)
+               LOAD_DEREF              17 (colwidth)
+               LOAD_FAST                4 (c)
+               CALL                     3
+               LOAD_ATTR                9 (rstrip + NULL|self)
+               CALL                     0
+               CALL                     1
+               POP_TOP
+
+ 427           LOAD_FAST                7 (a)
+               PUSH_NULL
+               LOAD_CONST               4 ('\n')
+               LOAD_FAST                3 (l)
+               BINARY_OP                5 (*)
+               CALL                     1
+               POP_TOP
+
+ 428           LOAD_FAST               18 (header)
+               BUILD_TUPLE              1
+               LOAD_CONST               7 (<code object <genexpr> at 0x00000273490A0C60, file "calendar.py", line 428>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST               10 (months)
+               GET_ITER
+               CALL                     0
+               STORE_FAST              12 (headers)
+
+ 429           LOAD_FAST                7 (a)
+               PUSH_NULL
+               LOAD_GLOBAL             21 (formatstring + NULL)
+               LOAD_FAST               12 (headers)
+               LOAD_DEREF              17 (colwidth)
+               LOAD_FAST                4 (c)
+               CALL                     3
+               LOAD_ATTR                9 (rstrip + NULL|self)
+               CALL                     0
+               CALL                     1
+               POP_TOP
+
+ 430           LOAD_FAST                7 (a)
+               PUSH_NULL
+               LOAD_CONST               4 ('\n')
+               LOAD_FAST                3 (l)
+               BINARY_OP                5 (*)
+               CALL                     1
+               POP_TOP
+
+ 432           LOAD_GLOBAL              1 (max + NULL)
+               LOAD_CONST               8 (<code object <genexpr> at 0x0000027349033230, file "calendar.py", line 432>)
+               MAKE_FUNCTION
+               LOAD_FAST                9 (row)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               STORE_FAST              13 (height)
+
+ 433           LOAD_GLOBAL             17 (range + NULL)
+               LOAD_FAST               13 (height)
+               CALL                     1
+               GET_ITER
+       L2:     FOR_ITER               128 (to L6)
+               STORE_FAST              14 (j)
+
+ 434           BUILD_LIST               0
+               STORE_FAST              15 (weeks)
+
+ 435           LOAD_FAST                9 (row)
+               GET_ITER
+       L3:     FOR_ITER                73 (to L5)
+               STORE_FAST              16 (cal)
+
+ 436           LOAD_FAST               14 (j)
+               LOAD_GLOBAL             23 (len + NULL)
+               LOAD_FAST               16 (cal)
+               CALL                     1
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE       19 (to L4)
+
+ 437           LOAD_FAST               15 (weeks)
+               LOAD_ATTR                3 (append + NULL|self)
+               LOAD_CONST               9 ('')
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           37 (to L3)
+
+ 439   L4:     LOAD_FAST               15 (weeks)
+               LOAD_ATTR                3 (append + NULL|self)
+               LOAD_DEREF               0 (self)
+               LOAD_ATTR               25 (formatweek + NULL|self)
+               LOAD_FAST               16 (cal)
+               LOAD_FAST               14 (j)
+               BINARY_SUBSCR
+               LOAD_FAST                2 (w)
+               CALL                     2
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           75 (to L3)
+
+ 435   L5:     END_FOR
+               POP_TOP
+
+ 440           LOAD_FAST                7 (a)
+               PUSH_NULL
+               LOAD_GLOBAL             21 (formatstring + NULL)
+               LOAD_FAST               15 (weeks)
+               LOAD_DEREF              17 (colwidth)
+               LOAD_FAST                4 (c)
+               CALL                     3
+               LOAD_ATTR                9 (rstrip + NULL|self)
+               CALL                     0
+               CALL                     1
+               POP_TOP
+
+ 441           LOAD_FAST                7 (a)
+               PUSH_NULL
+               LOAD_CONST               4 ('\n')
+               LOAD_FAST                3 (l)
+               BINARY_OP                5 (*)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD          130 (to L2)
+
+ 433   L6:     END_FOR
+               POP_TOP
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          330 (to L1)
+
+ 420   L7:     END_FOR
+               POP_TOP
+
+ 442           LOAD_CONST               9 ('')
+               LOAD_ATTR               27 (join + NULL|self)
+               LOAD_FAST                6 (v)
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000273490A6790, file "calendar.py", line 424>:
+  --           COPY_FREE_VARS           3
+
+ 424           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 425           GET_ITER
+       L2:     FOR_ITER                25 (to L3)
+               STORE_FAST               1 (k)
+
+ 424           LOAD_DEREF               3 (self)
+               LOAD_ATTR                1 (formatmonthname + NULL|self)
+               LOAD_DEREF               4 (theyear)
+               LOAD_FAST                1 (k)
+               LOAD_DEREF               2 (colwidth)
+               LOAD_CONST               0 (False)
+               CALL                     4
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           27 (to L2)
+
+ 425   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x00000273490A0C60, file "calendar.py", line 428>:
+  --           COPY_FREE_VARS           1
+
+ 428           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                 7 (to L3)
+               STORE_FAST               1 (k)
+               LOAD_DEREF               2 (header)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD            9 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x0000027349033230, file "calendar.py", line 432>:
+ 432           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (cal)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                1 (cal)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object pryear at 0x00000273490A8BE0, file "calendar.py", line 444>:
+444           RESUME                   0
+
+446           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (formatyear + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (theyear, w)
+              LOAD_FAST_LOAD_FAST     52 (l, c)
+              LOAD_FAST                5 (m)
+              CALL                     5
+              LOAD_CONST               1 ('')
+              LOAD_CONST               2 (('end',))
+              CALL_KW                  2
+              POP_TOP
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object HTMLCalendar at 0x00000273490CC030, file "calendar.py", line 449>:
+449           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('HTMLCalendar')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (449)
+              STORE_NAME               3 (__firstlineno__)
+
+450           LOAD_CONST               2 ('\nThis calendar returns complete HTML pages.\n')
+              STORE_NAME               4 (__doc__)
+
+455           BUILD_LIST               0
+              LOAD_CONST               3 (('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'))
+              LIST_EXTEND              1
+              STORE_NAME               5 (cssclasses)
+
+458           LOAD_NAME                5 (cssclasses)
+              STORE_NAME               6 (cssclasses_weekday_head)
+
+461           LOAD_CONST               4 ('noday')
+              STORE_NAME               7 (cssclass_noday)
+
+464           LOAD_CONST               5 ('month')
+              STORE_NAME               8 (cssclass_month_head)
+
+467           LOAD_CONST               5 ('month')
+              STORE_NAME               9 (cssclass_month)
+
+470           LOAD_CONST               6 ('year')
+              STORE_NAME              10 (cssclass_year_head)
+
+473           LOAD_CONST               6 ('year')
+              STORE_NAME              11 (cssclass_year)
+
+475           LOAD_CONST               7 (<code object formatday at 0x00000273490A68B0, file "calendar.py", line 475>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (formatday)
+
+485           LOAD_CONST               8 (<code object formatweek at 0x00000273490A8CF0, file "calendar.py", line 485>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (formatweek)
+
+492           LOAD_CONST               9 (<code object formatweekday at 0x00000273490A8E00, file "calendar.py", line 492>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (formatweekday)
+
+499           LOAD_CONST              10 (<code object formatweekheader at 0x0000027348FF75A0, file "calendar.py", line 499>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (formatweekheader)
+
+506           LOAD_CONST              17 ((True,))
+              LOAD_CONST              11 (<code object formatmonthname at 0x0000027349041BB0, file "calendar.py", line 506>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (formatmonthname)
+
+518           LOAD_CONST              17 ((True,))
+              LOAD_CONST              12 (<code object formatmonth at 0x0000027348D0E2D0, file "calendar.py", line 518>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              17 (formatmonth)
+
+538           LOAD_CONST              18 ((3,))
+              LOAD_CONST              13 (<code object formatyear at 0x0000027348C5BA20, file "calendar.py", line 538>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              18 (formatyear)
+
+562           LOAD_CONST              19 ((3, 'calendar.css', None))
+              LOAD_CONST              15 (<code object formatyearpage at 0x0000027348E713F0, file "calendar.py", line 562>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              19 (formatyearpage)
+              LOAD_CONST              16 (())
+              STORE_NAME              20 (__static_attributes__)
+              RETURN_CONST            14 (None)
+
+Disassembly of <code object formatday at 0x00000273490A68B0, file "calendar.py", line 475>:
+475           RESUME                   0
+
+479           LOAD_FAST                1 (day)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       15 (to L1)
+
+481           LOAD_CONST               2 ('<td class="%s">&nbsp;</td>')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cssclass_noday)
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+483   L1:     LOAD_CONST               3 ('<td class="%s">%d</td>')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (cssclasses)
+              LOAD_FAST                2 (weekday)
+              BINARY_SUBSCR
+              LOAD_FAST                1 (day)
+              BUILD_TUPLE              2
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object formatweek at 0x00000273490A8CF0, file "calendar.py", line 485>:
+  --           MAKE_CELL                0 (self)
+
+ 485           RESUME                   0
+
+ 489           LOAD_CONST               1 ('')
+               LOAD_ATTR                1 (join + NULL|self)
+               LOAD_FAST                0 (self)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object <genexpr> at 0x00000273490A69D0, file "calendar.py", line 489>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST                1 (theweek)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               STORE_FAST               2 (s)
+
+ 490           LOAD_CONST               3 ('<tr>%s</tr>')
+               LOAD_FAST                2 (s)
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000273490A69D0, file "calendar.py", line 489>:
+  --           COPY_FREE_VARS           1
+
+ 489           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                24 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (d, wd)
+               LOAD_DEREF               3 (self)
+               LOAD_ATTR                1 (formatday + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (d, wd)
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           26 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object formatweekday at 0x00000273490A8E00, file "calendar.py", line 492>:
+492           RESUME                   0
+              LOAD_CONST               1 ('<th class="')
+
+497           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (cssclasses_weekday_head)
+              LOAD_FAST                1 (day)
+              BINARY_SUBSCR
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('">')
+              LOAD_GLOBAL              2 (day_abbr)
+              LOAD_FAST                1 (day)
+              BINARY_SUBSCR
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('</th>')
+
+496           BUILD_STRING             5
+              RETURN_VALUE
+
+Disassembly of <code object formatweekheader at 0x0000027348FF75A0, file "calendar.py", line 499>:
+  --           MAKE_CELL                0 (self)
+
+ 499           RESUME                   0
+
+ 503           LOAD_CONST               1 ('')
+               LOAD_ATTR                1 (join + NULL|self)
+               LOAD_FAST                0 (self)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object <genexpr> at 0x00000273490A8F10, file "calendar.py", line 503>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_DEREF               0 (self)
+               LOAD_ATTR                3 (iterweekdays + NULL|self)
+               CALL                     0
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               STORE_FAST               1 (s)
+
+ 504           LOAD_CONST               3 ('<tr>%s</tr>')
+               LOAD_FAST                1 (s)
+               BINARY_OP                6 (%)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000273490A8F10, file "calendar.py", line 503>:
+  --           COPY_FREE_VARS           1
+
+ 503           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                22 (to L3)
+               STORE_FAST               1 (i)
+               LOAD_DEREF               2 (self)
+               LOAD_ATTR                1 (formatweekday + NULL|self)
+               LOAD_FAST                1 (i)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           24 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object formatmonthname at 0x0000027349041BB0, file "calendar.py", line 506>:
+ 506           RESUME                   0
+
+ 510           LOAD_GLOBAL              1 (_validate_month + NULL)
+               LOAD_FAST                2 (themonth)
+               CALL                     1
+               POP_TOP
+
+ 511           LOAD_FAST                3 (withyear)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L1)
+
+ 512           LOAD_GLOBAL              2 (month_name)
+               LOAD_FAST                2 (themonth)
+               BINARY_SUBSCR
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               1 (' ')
+               LOAD_FAST                1 (theyear)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               BUILD_STRING             3
+               STORE_FAST               4 (s)
+               JUMP_FORWARD            12 (to L2)
+
+ 514   L1:     LOAD_CONST               2 ('%s')
+               LOAD_GLOBAL              2 (month_name)
+               LOAD_FAST                2 (themonth)
+               BINARY_SUBSCR
+               BINARY_OP                6 (%)
+               STORE_FAST               4 (s)
+
+  --   L2:     LOAD_CONST               3 ('<tr><th colspan="7" class="')
+
+ 516           LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (cssclass_month_head)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 ('">')
+               LOAD_FAST                4 (s)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ('</th></tr>')
+
+ 515           BUILD_STRING             5
+               RETURN_VALUE
+
+Disassembly of <code object formatmonth at 0x0000027348D0E2D0, file "calendar.py", line 518>:
+518           RESUME                   0
+
+522           BUILD_LIST               0
+              STORE_FAST               4 (v)
+
+523           LOAD_FAST                4 (v)
+              LOAD_ATTR                0 (append)
+              STORE_FAST               5 (a)
+
+524           LOAD_FAST                5 (a)
+              PUSH_NULL
+              LOAD_CONST               1 ('<table border="0" cellpadding="0" cellspacing="0" class="%s">')
+
+525           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (cssclass_month)
+
+524           BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+526           LOAD_FAST                5 (a)
+              PUSH_NULL
+              LOAD_CONST               2 ('\n')
+              CALL                     1
+              POP_TOP
+
+527           LOAD_FAST                5 (a)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (formatmonthname + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (theyear, themonth)
+              LOAD_FAST                3 (withyear)
+              LOAD_CONST               3 (('withyear',))
+              CALL_KW                  3
+              CALL                     1
+              POP_TOP
+
+528           LOAD_FAST                5 (a)
+              PUSH_NULL
+              LOAD_CONST               2 ('\n')
+              CALL                     1
+              POP_TOP
+
+529           LOAD_FAST                5 (a)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (formatweekheader + NULL|self)
+              CALL                     0
+              CALL                     1
+              POP_TOP
+
+530           LOAD_FAST                5 (a)
+              PUSH_NULL
+              LOAD_CONST               2 ('\n')
+              CALL                     1
+              POP_TOP
+
+531           LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (monthdays2calendar + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (theyear, themonth)
+              CALL                     2
+              GET_ITER
+      L1:     FOR_ITER                34 (to L2)
+              STORE_FAST               6 (week)
+
+532           LOAD_FAST                5 (a)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (formatweek + NULL|self)
+              LOAD_FAST                6 (week)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+
+533           LOAD_FAST                5 (a)
+              PUSH_NULL
+              LOAD_CONST               2 ('\n')
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           36 (to L1)
+
+531   L2:     END_FOR
+              POP_TOP
+
+534           LOAD_FAST                5 (a)
+              PUSH_NULL
+              LOAD_CONST               4 ('</table>')
+              CALL                     1
+              POP_TOP
+
+535           LOAD_FAST                5 (a)
+              PUSH_NULL
+              LOAD_CONST               2 ('\n')
+              CALL                     1
+              POP_TOP
+
+536           LOAD_CONST               5 ('')
+              LOAD_ATTR               13 (join + NULL|self)
+              LOAD_FAST                4 (v)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object formatyear at 0x0000027348C5BA20, file "calendar.py", line 538>:
+538           RESUME                   0
+
+542           BUILD_LIST               0
+              STORE_FAST               3 (v)
+
+543           LOAD_FAST                3 (v)
+              LOAD_ATTR                0 (append)
+              STORE_FAST               4 (a)
+
+544           LOAD_GLOBAL              3 (max + NULL)
+              LOAD_FAST                2 (width)
+              LOAD_CONST               1 (1)
+              CALL                     2
+              STORE_FAST               2 (width)
+
+545           LOAD_FAST                4 (a)
+              PUSH_NULL
+              LOAD_CONST               2 ('<table border="0" cellpadding="0" cellspacing="0" class="%s">')
+
+546           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (cssclass_year)
+
+545           BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+547           LOAD_FAST                4 (a)
+              PUSH_NULL
+              LOAD_CONST               3 ('\n')
+              CALL                     1
+              POP_TOP
+
+548           LOAD_FAST                4 (a)
+              PUSH_NULL
+              LOAD_CONST               4 ('<tr><th colspan="%d" class="%s">%s</th></tr>')
+
+549           LOAD_FAST_LOAD_FAST     32 (width, self)
+              LOAD_ATTR                6 (cssclass_year_head)
+              LOAD_FAST                1 (theyear)
+
+548           BUILD_TUPLE              3
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+550           LOAD_GLOBAL              9 (range + NULL)
+              LOAD_GLOBAL             10 (JANUARY)
+              LOAD_GLOBAL             10 (JANUARY)
+              LOAD_CONST               5 (12)
+              BINARY_OP                0 (+)
+              LOAD_FAST                2 (width)
+              CALL                     3
+              GET_ITER
+      L1:     FOR_ITER                90 (to L4)
+              STORE_FAST               5 (i)
+
+552           LOAD_GLOBAL              9 (range + NULL)
+              LOAD_FAST                5 (i)
+              LOAD_GLOBAL             13 (min + NULL)
+              LOAD_FAST_LOAD_FAST     82 (i, width)
+              BINARY_OP                0 (+)
+              LOAD_CONST               6 (13)
+              CALL                     2
+              CALL                     2
+              STORE_FAST               6 (months)
+
+553           LOAD_FAST                4 (a)
+              PUSH_NULL
+              LOAD_CONST               7 ('<tr>')
+              CALL                     1
+              POP_TOP
+
+554           LOAD_FAST                6 (months)
+              GET_ITER
+      L2:     FOR_ITER                41 (to L3)
+              STORE_FAST               7 (m)
+
+555           LOAD_FAST                4 (a)
+              PUSH_NULL
+              LOAD_CONST               8 ('<td>')
+              CALL                     1
+              POP_TOP
+
+556           LOAD_FAST                4 (a)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (formatmonth + NULL|self)
+              LOAD_FAST_LOAD_FAST     23 (theyear, m)
+              LOAD_CONST               9 (False)
+              LOAD_CONST              10 (('withyear',))
+              CALL_KW                  3
+              CALL                     1
+              POP_TOP
+
+557           LOAD_FAST                4 (a)
+              PUSH_NULL
+              LOAD_CONST              11 ('</td>')
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           43 (to L2)
+
+554   L3:     END_FOR
+              POP_TOP
+
+558           LOAD_FAST                4 (a)
+              PUSH_NULL
+              LOAD_CONST              12 ('</tr>')
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           92 (to L1)
+
+550   L4:     END_FOR
+              POP_TOP
+
+559           LOAD_FAST                4 (a)
+              PUSH_NULL
+              LOAD_CONST              13 ('</table>')
+              CALL                     1
+              POP_TOP
+
+560           LOAD_CONST              14 ('')
+              LOAD_ATTR               17 (join + NULL|self)
+              LOAD_FAST                3 (v)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object formatyearpage at 0x0000027348E713F0, file "calendar.py", line 562>:
+562           RESUME                   0
+
+566           LOAD_FAST                4 (encoding)
+              POP_JUMP_IF_NOT_NONE    21 (to L1)
+
+567           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (getdefaultencoding)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               4 (encoding)
+
+568   L1:     BUILD_LIST               0
+              STORE_FAST               5 (v)
+
+569           LOAD_FAST                5 (v)
+              LOAD_ATTR                4 (append)
+              STORE_FAST               6 (a)
+
+570           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST               1 ('<?xml version="1.0" encoding="%s"?>\n')
+              LOAD_FAST                4 (encoding)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+571           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST               2 ('<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">\n')
+              CALL                     1
+              POP_TOP
+
+572           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST               3 ('<html>\n')
+              CALL                     1
+              POP_TOP
+
+573           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST               4 ('<head>\n')
+              CALL                     1
+              POP_TOP
+
+574           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST               5 ('<meta http-equiv="Content-Type" content="text/html; charset=%s" />\n')
+              LOAD_FAST                4 (encoding)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+575           LOAD_FAST                3 (css)
+              POP_JUMP_IF_NONE        11 (to L2)
+
+576           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST               6 ('<link rel="stylesheet" type="text/css" href="%s" />\n')
+              LOAD_FAST                3 (css)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+577   L2:     LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST               7 ('<title>Calendar for %d</title>\n')
+              LOAD_FAST                1 (theyear)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+
+578           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST               8 ('</head>\n')
+              CALL                     1
+              POP_TOP
+
+579           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST               9 ('<body>\n')
+              CALL                     1
+              POP_TOP
+
+580           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (formatyear + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (theyear, width)
+              CALL                     2
+              CALL                     1
+              POP_TOP
+
+581           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST              10 ('</body>\n')
+              CALL                     1
+              POP_TOP
+
+582           LOAD_FAST                6 (a)
+              PUSH_NULL
+              LOAD_CONST              11 ('</html>\n')
+              CALL                     1
+              POP_TOP
+
+583           LOAD_CONST              12 ('')
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_FAST                5 (v)
+              CALL                     1
+              LOAD_ATTR               11 (encode + NULL|self)
+              LOAD_FAST                4 (encoding)
+              LOAD_CONST              13 ('xmlcharrefreplace')
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object different_locale at 0x00000273490A0F30, file "calendar.py", line 586>:
+586           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('different_locale')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (586)
+              STORE_NAME               3 (__firstlineno__)
+
+587           LOAD_CONST               2 (<code object __init__ at 0x00000273490A0E40, file "calendar.py", line 587>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+591           LOAD_CONST               3 (<code object __enter__ at 0x000002734903CDB0, file "calendar.py", line 591>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__enter__)
+
+595           LOAD_CONST               4 (<code object __exit__ at 0x0000027348FF76D0, file "calendar.py", line 595>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__exit__)
+              LOAD_CONST               5 (('locale', 'oldlocale'))
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x00000273490A0E40, file "calendar.py", line 587>:
+587           RESUME                   0
+
+588           LOAD_FAST_LOAD_FAST     16 (locale, self)
+              STORE_ATTR               0 (locale)
+
+589           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (oldlocale)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __enter__ at 0x000002734903CDB0, file "calendar.py", line 591>:
+591           RESUME                   0
+
+592           LOAD_GLOBAL              0 (_locale)
+              LOAD_ATTR                2 (setlocale)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (_locale)
+              LOAD_ATTR                4 (LC_TIME)
+              LOAD_CONST               0 (None)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (oldlocale)
+
+593           LOAD_GLOBAL              0 (_locale)
+              LOAD_ATTR                2 (setlocale)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (_locale)
+              LOAD_ATTR                4 (LC_TIME)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (locale)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __exit__ at 0x0000027348FF76D0, file "calendar.py", line 595>:
+595           RESUME                   0
+
+596           LOAD_GLOBAL              0 (_locale)
+              LOAD_ATTR                2 (setlocale)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (_locale)
+              LOAD_ATTR                4 (LC_TIME)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (oldlocale)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _get_default_locale at 0x0000027348FD0E30, file "calendar.py", line 599>:
+ 599           RESUME                   0
+
+ 600           LOAD_GLOBAL              0 (_locale)
+               LOAD_ATTR                2 (setlocale)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (_locale)
+               LOAD_ATTR                4 (LC_TIME)
+               LOAD_CONST               0 (None)
+               CALL                     2
+               STORE_FAST               0 (locale)
+
+ 601           LOAD_FAST                0 (locale)
+               LOAD_CONST               1 ('C')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       59 (to L3)
+
+ 602           LOAD_GLOBAL              7 (different_locale + NULL)
+               LOAD_CONST               2 ('')
+               CALL                     1
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 605           LOAD_GLOBAL              0 (_locale)
+               LOAD_ATTR                2 (setlocale)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (_locale)
+               LOAD_ATTR                4 (LC_TIME)
+               LOAD_CONST               0 (None)
+               CALL                     2
+               STORE_FAST               0 (locale)
+
+ 602   L2:     LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               CALL                     2
+               POP_TOP
+
+ 606           LOAD_FAST                0 (locale)
+               RETURN_VALUE
+       L3:     LOAD_FAST                0 (locale)
+               RETURN_VALUE
+
+ 602   L4:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L5)
+               RERAISE                  2
+       L5:     POP_TOP
+       L6:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+
+ 606           LOAD_FAST                0 (locale)
+               RETURN_VALUE
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [1] lasti
+  L4 to L6 -> L7 [3] lasti
+
+Disassembly of <code object LocaleTextCalendar at 0x00000273490A9130, file "calendar.py", line 609>:
+  --           MAKE_CELL                0 (__class__)
+
+ 609           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('LocaleTextCalendar')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (609)
+               STORE_NAME               3 (__firstlineno__)
+
+ 610           LOAD_CONST               2 ('\nThis class can be passed a locale name in the constructor and will return\nmonth and weekday names in the specified locale.\n')
+               STORE_NAME               4 (__doc__)
+
+ 615           LOAD_CONST               7 ((0, None))
+               LOAD_CONST               3 (<code object __init__ at 0x00000273490A6C10, file "calendar.py", line 615>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+
+ 621           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object formatweekday at 0x00000273490078A0, file "calendar.py", line 621>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               6 (formatweekday)
+
+ 625           LOAD_CONST               8 ((True,))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               5 (<code object formatmonthname at 0x00000273490079F0, file "calendar.py", line 625>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (formatmonthname)
+               LOAD_CONST               6 (('locale',))
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x00000273490A6C10, file "calendar.py", line 615>:
+615           RESUME                   0
+
+616           LOAD_GLOBAL              0 (TextCalendar)
+              LOAD_ATTR                3 (__init__ + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (self, firstweekday)
+              CALL                     2
+              POP_TOP
+
+617           LOAD_FAST                2 (locale)
+              POP_JUMP_IF_NOT_NONE    10 (to L1)
+
+618           LOAD_GLOBAL              5 (_get_default_locale + NULL)
+              CALL                     0
+              STORE_FAST               2 (locale)
+
+619   L1:     LOAD_FAST_LOAD_FAST     32 (locale, self)
+              STORE_ATTR               3 (locale)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object formatweekday at 0x00000273490078A0, file "calendar.py", line 621>:
+  --           COPY_FREE_VARS           1
+
+ 621           RESUME                   0
+
+ 622           LOAD_GLOBAL              1 (different_locale + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (locale)
+               CALL                     1
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 623           LOAD_GLOBAL              4 (super)
+               LOAD_DEREF               3 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         13 (formatweekday + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (day, width)
+               CALL                     2
+
+ 622   L2:     SWAP                     2
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L4)
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [1] lasti
+  L3 to L5 -> L6 [3] lasti
+
+Disassembly of <code object formatmonthname at 0x00000273490079F0, file "calendar.py", line 625>:
+  --           COPY_FREE_VARS           1
+
+ 625           RESUME                   0
+
+ 626           LOAD_GLOBAL              1 (different_locale + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (locale)
+               CALL                     1
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 627           LOAD_GLOBAL              4 (super)
+               LOAD_DEREF               5 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         13 (formatmonthname + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (theyear, themonth)
+               LOAD_FAST_LOAD_FAST     52 (width, withyear)
+               CALL                     4
+
+ 626   L2:     SWAP                     2
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L4)
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [1] lasti
+  L3 to L5 -> L6 [3] lasti
+
+Disassembly of <code object LocaleHTMLCalendar at 0x00000273490A9240, file "calendar.py", line 630>:
+  --           MAKE_CELL                0 (__class__)
+
+ 630           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('LocaleHTMLCalendar')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (630)
+               STORE_NAME               3 (__firstlineno__)
+
+ 631           LOAD_CONST               2 ('\nThis class can be passed a locale name in the constructor and will return\nmonth and weekday names in the specified locale.\n')
+               STORE_NAME               4 (__doc__)
+
+ 635           LOAD_CONST               7 ((0, None))
+               LOAD_CONST               3 (<code object __init__ at 0x00000273490A6D30, file "calendar.py", line 635>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+
+ 641           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object formatweekday at 0x0000027349007B40, file "calendar.py", line 641>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               6 (formatweekday)
+
+ 645           LOAD_CONST               8 ((True,))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               5 (<code object formatmonthname at 0x0000027349007C90, file "calendar.py", line 645>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (formatmonthname)
+               LOAD_CONST               6 (('locale',))
+               STORE_NAME               8 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               9 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x00000273490A6D30, file "calendar.py", line 635>:
+635           RESUME                   0
+
+636           LOAD_GLOBAL              0 (HTMLCalendar)
+              LOAD_ATTR                3 (__init__ + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (self, firstweekday)
+              CALL                     2
+              POP_TOP
+
+637           LOAD_FAST                2 (locale)
+              POP_JUMP_IF_NOT_NONE    10 (to L1)
+
+638           LOAD_GLOBAL              5 (_get_default_locale + NULL)
+              CALL                     0
+              STORE_FAST               2 (locale)
+
+639   L1:     LOAD_FAST_LOAD_FAST     32 (locale, self)
+              STORE_ATTR               3 (locale)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object formatweekday at 0x0000027349007B40, file "calendar.py", line 641>:
+  --           COPY_FREE_VARS           1
+
+ 641           RESUME                   0
+
+ 642           LOAD_GLOBAL              1 (different_locale + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (locale)
+               CALL                     1
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 643           LOAD_GLOBAL              4 (super)
+               LOAD_DEREF               2 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         13 (formatweekday + NULL|self)
+               LOAD_FAST                1 (day)
+               CALL                     1
+
+ 642   L2:     SWAP                     2
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L4)
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [1] lasti
+  L3 to L5 -> L6 [3] lasti
+
+Disassembly of <code object formatmonthname at 0x0000027349007C90, file "calendar.py", line 645>:
+  --           COPY_FREE_VARS           1
+
+ 645           RESUME                   0
+
+ 646           LOAD_GLOBAL              1 (different_locale + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (locale)
+               CALL                     1
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 647           LOAD_GLOBAL              4 (super)
+               LOAD_DEREF               4 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         13 (formatmonthname + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (theyear, themonth)
+               LOAD_FAST                3 (withyear)
+               CALL                     3
+
+ 646   L2:     SWAP                     2
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L4)
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [1] lasti
+  L3 to L5 -> L6 [3] lasti
+
+Disassembly of <code object setfirstweekday at 0x0000027348FF7800, file "calendar.py", line 654>:
+654           RESUME                   0
+
+655           LOAD_GLOBAL              0 (MONDAY)
+              LOAD_FAST                0 (firstweekday)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       10 (to L1)
+              LOAD_GLOBAL              2 (SUNDAY)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_TRUE        13 (to L3)
+              JUMP_FORWARD             1 (to L2)
+      L1:     POP_TOP
+
+656   L2:     LOAD_GLOBAL              5 (IllegalWeekdayError + NULL)
+              LOAD_FAST                0 (firstweekday)
+              CALL                     1
+              RAISE_VARARGS            1
+
+657   L3:     LOAD_FAST                0 (firstweekday)
+              LOAD_GLOBAL              6 (c)
+              STORE_ATTR               4 (firstweekday)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object format at 0x0000027349033330, file "calendar.py", line 674>:
+674           RESUME                   0
+
+676           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_GLOBAL              3 (formatstring + NULL)
+              LOAD_FAST_LOAD_FAST      1 (cols, colwidth)
+              LOAD_FAST                2 (spacing)
+              CALL                     3
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object formatstring at 0x00000273490A9460, file "calendar.py", line 679>:
+  --           MAKE_CELL                1 (colwidth)
+
+ 679           RESUME                   0
+
+ 681           LOAD_FAST                2 (spacing)
+               LOAD_CONST               1 (' ')
+               BINARY_OP               18 (*=)
+               STORE_FAST               2 (spacing)
+
+ 682           LOAD_FAST                2 (spacing)
+               LOAD_ATTR                1 (join + NULL|self)
+               LOAD_FAST                1 (colwidth)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object <genexpr> at 0x00000273490A9350, file "calendar.py", line 682>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST                0 (cols)
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000273490A9350, file "calendar.py", line 682>:
+  --           COPY_FREE_VARS           1
+
+ 682           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                21 (to L3)
+               STORE_FAST_LOAD_FAST    17 (c, c)
+               LOAD_ATTR                1 (center + NULL|self)
+               LOAD_DEREF               2 (colwidth)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           23 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object timegm at 0x000002734903CF30, file "calendar.py", line 689>:
+689           RESUME                   0
+
+691           LOAD_FAST                0 (tuple)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (6)
+              BINARY_SLICE
+              UNPACK_SEQUENCE          6
+              STORE_FAST_STORE_FAST   18 (year, month)
+              STORE_FAST_STORE_FAST   52 (day, hour)
+              STORE_FAST_STORE_FAST   86 (minute, second)
+
+692           LOAD_GLOBAL              0 (datetime)
+              LOAD_ATTR                2 (date)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     18 (year, month)
+              LOAD_CONST               3 (1)
+              CALL                     3
+              LOAD_ATTR                5 (toordinal + NULL|self)
+              CALL                     0
+              LOAD_GLOBAL              6 (_EPOCH_ORD)
+              BINARY_OP               10 (-)
+              LOAD_FAST                3 (day)
+              BINARY_OP                0 (+)
+              LOAD_CONST               3 (1)
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (days)
+
+693           LOAD_FAST                7 (days)
+              LOAD_CONST               4 (24)
+              BINARY_OP                5 (*)
+              LOAD_FAST                4 (hour)
+              BINARY_OP                0 (+)
+              STORE_FAST               8 (hours)
+
+694           LOAD_FAST                8 (hours)
+              LOAD_CONST               5 (60)
+              BINARY_OP                5 (*)
+              LOAD_FAST                5 (minute)
+              BINARY_OP                0 (+)
+              STORE_FAST               9 (minutes)
+
+695           LOAD_FAST                9 (minutes)
+              LOAD_CONST               5 (60)
+              BINARY_OP                5 (*)
+              LOAD_FAST                6 (second)
+              BINARY_OP                0 (+)
+              STORE_FAST              10 (seconds)
+
+696           LOAD_FAST               10 (seconds)
+              RETURN_VALUE
+
+Disassembly of <code object main at 0x0000027348E79E60, file "calendar.py", line 699>:
+699            RESUME                   0
+
+700            LOAD_CONST               1 (0)
+               LOAD_CONST               0 (None)
+               IMPORT_NAME              0 (argparse)
+               STORE_FAST               1 (argparse)
+
+701            LOAD_FAST                1 (argparse)
+               LOAD_ATTR                3 (ArgumentParser + NULL|self)
+               CALL                     0
+               STORE_FAST               2 (parser)
+
+702            LOAD_FAST                2 (parser)
+               LOAD_ATTR                5 (add_argument_group + NULL|self)
+               LOAD_CONST               2 ('text only arguments')
+               CALL                     1
+               STORE_FAST               3 (textgroup)
+
+703            LOAD_FAST                2 (parser)
+               LOAD_ATTR                5 (add_argument_group + NULL|self)
+               LOAD_CONST               3 ('html only arguments')
+               CALL                     1
+               STORE_FAST               4 (htmlgroup)
+
+704            LOAD_FAST                3 (textgroup)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+705            LOAD_CONST               4 ('-w')
+               LOAD_CONST               5 ('--width')
+
+706            LOAD_GLOBAL              8 (int)
+               LOAD_CONST               6 (2)
+
+707            LOAD_CONST               7 ('width of date column (default 2)')
+
+704            LOAD_CONST               8 (('type', 'default', 'help'))
+               CALL_KW                  5
+               POP_TOP
+
+709            LOAD_FAST                3 (textgroup)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+710            LOAD_CONST               9 ('-l')
+               LOAD_CONST              10 ('--lines')
+
+711            LOAD_GLOBAL              8 (int)
+               LOAD_CONST              11 (1)
+
+712            LOAD_CONST              12 ('number of lines for each week (default 1)')
+
+709            LOAD_CONST               8 (('type', 'default', 'help'))
+               CALL_KW                  5
+               POP_TOP
+
+714            LOAD_FAST                3 (textgroup)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+715            LOAD_CONST              13 ('-s')
+               LOAD_CONST              14 ('--spacing')
+
+716            LOAD_GLOBAL              8 (int)
+               LOAD_CONST              15 (6)
+
+717            LOAD_CONST              16 ('spacing between months (default 6)')
+
+714            LOAD_CONST               8 (('type', 'default', 'help'))
+               CALL_KW                  5
+               POP_TOP
+
+719            LOAD_FAST                3 (textgroup)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+720            LOAD_CONST              17 ('-m')
+               LOAD_CONST              18 ('--months')
+
+721            LOAD_GLOBAL              8 (int)
+               LOAD_CONST              19 (3)
+
+722            LOAD_CONST              20 ('months per row (default 3)')
+
+719            LOAD_CONST               8 (('type', 'default', 'help'))
+               CALL_KW                  5
+               POP_TOP
+
+724            LOAD_FAST                4 (htmlgroup)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+725            LOAD_CONST              21 ('-c')
+               LOAD_CONST              22 ('--css')
+
+726            LOAD_CONST              23 ('calendar.css')
+
+727            LOAD_CONST              24 ('CSS to use for page')
+
+724            LOAD_CONST              25 (('default', 'help'))
+               CALL_KW                  4
+               POP_TOP
+
+729            LOAD_FAST                2 (parser)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+730            LOAD_CONST              26 ('-L')
+               LOAD_CONST              27 ('--locale')
+
+731            LOAD_CONST               0 (None)
+
+732            LOAD_CONST              28 ('locale to use for month and weekday names')
+
+729            LOAD_CONST              25 (('default', 'help'))
+               CALL_KW                  4
+               POP_TOP
+
+734            LOAD_FAST                2 (parser)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+735            LOAD_CONST              29 ('-e')
+               LOAD_CONST              30 ('--encoding')
+
+736            LOAD_CONST               0 (None)
+
+737            LOAD_CONST              31 ('encoding to use for output')
+
+734            LOAD_CONST              25 (('default', 'help'))
+               CALL_KW                  4
+               POP_TOP
+
+739            LOAD_FAST                2 (parser)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+740            LOAD_CONST              32 ('-t')
+               LOAD_CONST              33 ('--type')
+
+741            LOAD_CONST              34 ('text')
+
+742            LOAD_CONST              35 (('text', 'html'))
+
+743            LOAD_CONST              36 ('output type (text or html)')
+
+739            LOAD_CONST              37 (('default', 'choices', 'help'))
+               CALL_KW                  5
+               POP_TOP
+
+745            LOAD_FAST                2 (parser)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+746            LOAD_CONST              38 ('-f')
+               LOAD_CONST              39 ('--first-weekday')
+
+747            LOAD_GLOBAL              8 (int)
+               LOAD_CONST               1 (0)
+
+748            LOAD_CONST              40 ('weekday (0 is Monday, 6 is Sunday) to start each week (default 0)')
+
+745            LOAD_CONST               8 (('type', 'default', 'help'))
+               CALL_KW                  5
+               POP_TOP
+
+750            LOAD_FAST                2 (parser)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+751            LOAD_CONST              41 ('year')
+
+752            LOAD_CONST              42 ('?')
+               LOAD_GLOBAL              8 (int)
+
+753            LOAD_CONST              43 ('year number')
+
+750            LOAD_CONST              44 (('nargs', 'type', 'help'))
+               CALL_KW                  4
+               POP_TOP
+
+755            LOAD_FAST                2 (parser)
+               LOAD_ATTR                7 (add_argument + NULL|self)
+
+756            LOAD_CONST              45 ('month')
+
+757            LOAD_CONST              42 ('?')
+               LOAD_GLOBAL              8 (int)
+
+758            LOAD_CONST              46 ('month number (1-12, text only)')
+
+755            LOAD_CONST              44 (('nargs', 'type', 'help'))
+               CALL_KW                  4
+               POP_TOP
+
+761            LOAD_FAST                2 (parser)
+               LOAD_ATTR               11 (parse_args + NULL|self)
+               LOAD_FAST                0 (args)
+               CALL                     1
+               STORE_FAST               5 (options)
+
+763            LOAD_FAST                5 (options)
+               LOAD_ATTR               12 (locale)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       56 (to L1)
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               14 (encoding)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        39 (to L1)
+
+764            LOAD_FAST                2 (parser)
+               LOAD_ATTR               17 (error + NULL|self)
+               LOAD_CONST              47 ('if --locale is specified --encoding is required')
+               CALL                     1
+               POP_TOP
+
+765            LOAD_GLOBAL             18 (sys)
+               LOAD_ATTR               20 (exit)
+               PUSH_NULL
+               LOAD_CONST              11 (1)
+               CALL                     1
+               POP_TOP
+
+767    L1:     LOAD_FAST                5 (options)
+               LOAD_ATTR               12 (locale)
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               14 (encoding)
+               BUILD_TUPLE              2
+               STORE_FAST               6 (locale)
+
+769            LOAD_FAST                5 (options)
+               LOAD_ATTR               22 (type)
+               LOAD_CONST              48 ('html')
+               COMPARE_OP              88 (bool(==))
+               EXTENDED_ARG             1
+               POP_JUMP_IF_FALSE      324 (to L7)
+
+770            LOAD_FAST                5 (options)
+               LOAD_ATTR               24 (month)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       39 (to L2)
+
+771            LOAD_FAST                2 (parser)
+               LOAD_ATTR               17 (error + NULL|self)
+               LOAD_CONST              49 ('incorrect number of arguments')
+               CALL                     1
+               POP_TOP
+
+772            LOAD_GLOBAL             18 (sys)
+               LOAD_ATTR               20 (exit)
+               PUSH_NULL
+               LOAD_CONST              11 (1)
+               CALL                     1
+               POP_TOP
+
+773    L2:     LOAD_FAST                5 (options)
+               LOAD_ATTR               12 (locale)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       10 (to L3)
+
+774            LOAD_GLOBAL             27 (LocaleHTMLCalendar + NULL)
+               LOAD_FAST                6 (locale)
+               LOAD_CONST              50 (('locale',))
+               CALL_KW                  1
+               STORE_FAST               7 (cal)
+               JUMP_FORWARD            10 (to L4)
+
+776    L3:     LOAD_GLOBAL             29 (HTMLCalendar + NULL)
+               CALL                     0
+               STORE_FAST               7 (cal)
+
+777    L4:     LOAD_FAST                7 (cal)
+               LOAD_ATTR               31 (setfirstweekday + NULL|self)
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               32 (first_weekday)
+               CALL                     1
+               POP_TOP
+
+778            LOAD_FAST                5 (options)
+               LOAD_ATTR               14 (encoding)
+               STORE_FAST               8 (encoding)
+
+779            LOAD_FAST                8 (encoding)
+               POP_JUMP_IF_NOT_NONE    21 (to L5)
+
+780            LOAD_GLOBAL             18 (sys)
+               LOAD_ATTR               34 (getdefaultencoding)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               8 (encoding)
+
+781    L5:     LOAD_GLOBAL             37 (dict + NULL)
+               LOAD_FAST_LOAD_FAST    133 (encoding, options)
+               LOAD_ATTR               38 (css)
+               LOAD_CONST              51 (('encoding', 'css'))
+               CALL_KW                  2
+               STORE_FAST               9 (optdict)
+
+782            LOAD_GLOBAL             18 (sys)
+               LOAD_ATTR               40 (stdout)
+               LOAD_ATTR               42 (buffer)
+               LOAD_ATTR               44 (write)
+               STORE_FAST              10 (write)
+
+783            LOAD_FAST                5 (options)
+               LOAD_ATTR               46 (year)
+               POP_JUMP_IF_NOT_NONE    64 (to L6)
+
+784            LOAD_FAST               10 (write)
+               PUSH_NULL
+               LOAD_FAST                7 (cal)
+               LOAD_ATTR               48 (formatyearpage)
+               PUSH_NULL
+               LOAD_GLOBAL             50 (datetime)
+               LOAD_ATTR               52 (date)
+               LOAD_ATTR               55 (today + NULL|self)
+               CALL                     0
+               LOAD_ATTR               46 (year)
+               BUILD_TUPLE              1
+               BUILD_MAP                0
+               LOAD_FAST                9 (optdict)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+786    L6:     LOAD_FAST               10 (write)
+               PUSH_NULL
+               LOAD_FAST                7 (cal)
+               LOAD_ATTR               48 (formatyearpage)
+               PUSH_NULL
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               46 (year)
+               BUILD_TUPLE              1
+               BUILD_MAP                0
+               LOAD_FAST                9 (optdict)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+788    L7:     LOAD_FAST                5 (options)
+               LOAD_ATTR               12 (locale)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       10 (to L8)
+
+789            LOAD_GLOBAL             57 (LocaleTextCalendar + NULL)
+               LOAD_FAST                6 (locale)
+               LOAD_CONST              50 (('locale',))
+               CALL_KW                  1
+               STORE_FAST               7 (cal)
+               JUMP_FORWARD            10 (to L9)
+
+791    L8:     LOAD_GLOBAL             59 (TextCalendar + NULL)
+               CALL                     0
+               STORE_FAST               7 (cal)
+
+792    L9:     LOAD_FAST                7 (cal)
+               LOAD_ATTR               31 (setfirstweekday + NULL|self)
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               32 (first_weekday)
+               CALL                     1
+               POP_TOP
+
+793            LOAD_GLOBAL             37 (dict + NULL)
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               60 (width)
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               62 (lines)
+               LOAD_CONST              52 (('w', 'l'))
+               CALL_KW                  2
+               STORE_FAST               9 (optdict)
+
+794            LOAD_FAST                5 (options)
+               LOAD_ATTR               24 (month)
+               POP_JUMP_IF_NOT_NONE    30 (to L10)
+
+795            LOAD_FAST                5 (options)
+               LOAD_ATTR               64 (spacing)
+               LOAD_FAST                9 (optdict)
+               LOAD_CONST              53 ('c')
+               STORE_SUBSCR
+
+796            LOAD_FAST                5 (options)
+               LOAD_ATTR               66 (months)
+               LOAD_FAST                9 (optdict)
+               LOAD_CONST              54 ('m')
+               STORE_SUBSCR
+
+797   L10:     LOAD_FAST                5 (options)
+               LOAD_ATTR               24 (month)
+               POP_JUMP_IF_NONE        21 (to L11)
+
+798            LOAD_GLOBAL             69 (_validate_month + NULL)
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               24 (month)
+               CALL                     1
+               POP_TOP
+
+799   L11:     LOAD_FAST                5 (options)
+               LOAD_ATTR               46 (year)
+               POP_JUMP_IF_NOT_NONE    58 (to L12)
+
+800            LOAD_FAST                7 (cal)
+               LOAD_ATTR               70 (formatyear)
+               PUSH_NULL
+               LOAD_GLOBAL             50 (datetime)
+               LOAD_ATTR               52 (date)
+               LOAD_ATTR               55 (today + NULL|self)
+               CALL                     0
+               LOAD_ATTR               46 (year)
+               BUILD_TUPLE              1
+               BUILD_MAP                0
+               LOAD_FAST                9 (optdict)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               STORE_FAST              11 (result)
+               JUMP_FORWARD            83 (to L14)
+
+801   L12:     LOAD_FAST                5 (options)
+               LOAD_ATTR               24 (month)
+               POP_JUMP_IF_NOT_NONE    30 (to L13)
+
+802            LOAD_FAST                7 (cal)
+               LOAD_ATTR               70 (formatyear)
+               PUSH_NULL
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               46 (year)
+               BUILD_TUPLE              1
+               BUILD_MAP                0
+               LOAD_FAST                9 (optdict)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               STORE_FAST              11 (result)
+               JUMP_FORWARD            40 (to L14)
+
+804   L13:     LOAD_FAST                7 (cal)
+               LOAD_ATTR               72 (formatmonth)
+               PUSH_NULL
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               46 (year)
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               24 (month)
+               BUILD_TUPLE              2
+               BUILD_MAP                0
+               LOAD_FAST                9 (optdict)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               STORE_FAST              11 (result)
+
+805   L14:     LOAD_GLOBAL             18 (sys)
+               LOAD_ATTR               40 (stdout)
+               LOAD_ATTR               44 (write)
+               STORE_FAST              10 (write)
+
+806            LOAD_FAST                5 (options)
+               LOAD_ATTR               14 (encoding)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       63 (to L15)
+
+807            LOAD_FAST               11 (result)
+               LOAD_ATTR               75 (encode + NULL|self)
+               LOAD_FAST                5 (options)
+               LOAD_ATTR               14 (encoding)
+               CALL                     1
+               STORE_FAST              11 (result)
+
+808            LOAD_GLOBAL             18 (sys)
+               LOAD_ATTR               40 (stdout)
+               LOAD_ATTR               42 (buffer)
+               LOAD_ATTR               44 (write)
+               STORE_FAST              10 (write)
+
+809   L15:     LOAD_FAST               10 (write)
+               PUSH_NULL
+               LOAD_FAST               11 (result)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)

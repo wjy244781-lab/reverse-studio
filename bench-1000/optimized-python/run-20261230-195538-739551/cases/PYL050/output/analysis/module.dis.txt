@@ -1,0 +1,624 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Miscellaneous WSGI-related Utilities')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (posixpath)
+              STORE_NAME               1 (posixpath)
+
+  5           BUILD_LIST               0
+              LOAD_CONST               3 (('FileWrapper', 'guess_scheme', 'application_uri', 'request_uri', 'shift_path_info', 'setup_testing_defaults', 'is_hop_by_hop'))
+              LIST_EXTEND              1
+              STORE_NAME               2 (__all__)
+
+ 11           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               4 (<code object FileWrapper at 0x00000271E3509030, file "wsgiref/util.py", line 11>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 ('FileWrapper')
+              CALL                     2
+              STORE_NAME               3 (FileWrapper)
+
+ 29           LOAD_CONST               6 (<code object guess_scheme at 0x00000271E350A730, file "wsgiref/util.py", line 29>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (guess_scheme)
+
+ 37           LOAD_CONST               7 (<code object application_uri at 0x00000271E3459E30, file "wsgiref/util.py", line 37>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (application_uri)
+
+ 57           LOAD_CONST              13 ((True,))
+              LOAD_CONST               8 (<code object request_uri at 0x00000271E3484FF0, file "wsgiref/util.py", line 57>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (request_uri)
+
+ 70           LOAD_CONST               9 (<code object shift_path_info at 0x00000271E362A360, file "wsgiref/util.py", line 70>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (shift_path_info)
+
+111           LOAD_CONST              10 (<code object setup_testing_defaults at 0x00000271E32C7390, file "wsgiref/util.py", line 111>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (setup_testing_defaults)
+
+151           BUILD_SET                0
+              LOAD_CONST              11 (frozenset({'transfer-encoding', 'proxy-authenticate', 'connection', 'proxy-authorization', 'upgrade', 'trailers', 'keep-alive', 'te'}))
+              SET_UPDATE               1
+
+155           LOAD_ATTR               18 (__contains__)
+
+151           STORE_NAME              10 (_hoppish)
+
+157           LOAD_CONST              12 (<code object is_hop_by_hop at 0x00000271E350A830, file "wsgiref/util.py", line 157>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (is_hop_by_hop)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object FileWrapper at 0x00000271E3509030, file "wsgiref/util.py", line 11>:
+ 11           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('FileWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (11)
+              STORE_NAME               3 (__firstlineno__)
+
+ 12           LOAD_CONST               2 ('Wrapper to convert file-like objects to iterables')
+              STORE_NAME               4 (__doc__)
+
+ 14           LOAD_CONST               8 ((8192,))
+              LOAD_CONST               3 (<code object __init__ at 0x00000271E34AB340, file "wsgiref/util.py", line 14>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+ 20           LOAD_CONST               4 (<code object __iter__ at 0x00000271E3559960, file "wsgiref/util.py", line 20>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__iter__)
+
+ 23           LOAD_CONST               5 (<code object __next__ at 0x00000271E34739B0, file "wsgiref/util.py", line 23>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__next__)
+              LOAD_CONST               6 (('blksize', 'close', 'filelike'))
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object __init__ at 0x00000271E34AB340, file "wsgiref/util.py", line 14>:
+ 14           RESUME                   0
+
+ 15           LOAD_FAST_LOAD_FAST     16 (filelike, self)
+              STORE_ATTR               0 (filelike)
+
+ 16           LOAD_FAST_LOAD_FAST     32 (blksize, self)
+              STORE_ATTR               1 (blksize)
+
+ 17           LOAD_GLOBAL              5 (hasattr + NULL)
+              LOAD_FAST                1 (filelike)
+              LOAD_CONST               1 ('close')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+ 18           LOAD_FAST                1 (filelike)
+              LOAD_ATTR                6 (close)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (close)
+              RETURN_CONST             0 (None)
+
+ 17   L1:     RETURN_CONST             0 (None)
+
+Disassembly of <code object __iter__ at 0x00000271E3559960, file "wsgiref/util.py", line 20>:
+ 20           RESUME                   0
+
+ 21           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __next__ at 0x00000271E34739B0, file "wsgiref/util.py", line 23>:
+ 23           RESUME                   0
+
+ 24           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (filelike)
+              LOAD_ATTR                3 (read + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (blksize)
+              CALL                     1
+              STORE_FAST               1 (data)
+
+ 25           LOAD_FAST                1 (data)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+ 26           LOAD_FAST                1 (data)
+              RETURN_VALUE
+
+ 27   L1:     LOAD_GLOBAL              6 (StopIteration)
+              RAISE_VARARGS            1
+
+Disassembly of <code object guess_scheme at 0x00000271E350A730, file "wsgiref/util.py", line 29>:
+ 29           RESUME                   0
+
+ 32           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (get + NULL|self)
+              LOAD_CONST               1 ('HTTPS')
+              CALL                     1
+              LOAD_CONST               2 (('yes', 'on', '1'))
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+ 33           RETURN_CONST             3 ('https')
+
+ 35   L1:     RETURN_CONST             4 ('http')
+
+Disassembly of <code object application_uri at 0x00000271E3459E30, file "wsgiref/util.py", line 37>:
+  37           RESUME                   0
+
+  39           LOAD_FAST                0 (environ)
+               LOAD_CONST               1 ('wsgi.url_scheme')
+               BINARY_SUBSCR
+               LOAD_CONST               2 ('://')
+               BINARY_OP                0 (+)
+               STORE_FAST               1 (url)
+
+  40           LOAD_CONST               3 (0)
+               LOAD_CONST               4 (('quote',))
+               IMPORT_NAME              0 (urllib.parse)
+               IMPORT_FROM              1 (quote)
+               STORE_FAST               2 (quote)
+               POP_TOP
+
+  42           LOAD_FAST                0 (environ)
+               LOAD_ATTR                5 (get + NULL|self)
+               LOAD_CONST               5 ('HTTP_HOST')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        8 (to L1)
+
+  43           LOAD_FAST_LOAD_FAST     16 (url, environ)
+               LOAD_CONST               5 ('HTTP_HOST')
+               BINARY_SUBSCR
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (url)
+               JUMP_FORWARD            57 (to L4)
+
+  45   L1:     LOAD_FAST_LOAD_FAST     16 (url, environ)
+               LOAD_CONST               6 ('SERVER_NAME')
+               BINARY_SUBSCR
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (url)
+
+  47           LOAD_FAST                0 (environ)
+               LOAD_CONST               1 ('wsgi.url_scheme')
+               BINARY_SUBSCR
+               LOAD_CONST               7 ('https')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       21 (to L3)
+
+  48           LOAD_FAST                0 (environ)
+               LOAD_CONST               8 ('SERVER_PORT')
+               BINARY_SUBSCR
+               LOAD_CONST               9 ('443')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       11 (to L2)
+
+  49           LOAD_FAST                1 (url)
+               LOAD_CONST              10 (':')
+               LOAD_FAST                0 (environ)
+               LOAD_CONST               8 ('SERVER_PORT')
+               BINARY_SUBSCR
+               BINARY_OP                0 (+)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (url)
+
+  --   L2:     JUMP_FORWARD            20 (to L4)
+
+  51   L3:     LOAD_FAST                0 (environ)
+               LOAD_CONST               8 ('SERVER_PORT')
+               BINARY_SUBSCR
+               LOAD_CONST              11 ('80')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       11 (to L4)
+
+  52           LOAD_FAST                1 (url)
+               LOAD_CONST              10 (':')
+               LOAD_FAST                0 (environ)
+               LOAD_CONST               8 ('SERVER_PORT')
+               BINARY_SUBSCR
+               BINARY_OP                0 (+)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (url)
+
+  54   L4:     LOAD_FAST_LOAD_FAST     18 (url, quote)
+               PUSH_NULL
+               LOAD_FAST                0 (environ)
+               LOAD_ATTR                5 (get + NULL|self)
+               LOAD_CONST              12 ('SCRIPT_NAME')
+               CALL                     1
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L5)
+               POP_TOP
+               LOAD_CONST              13 ('/')
+       L5:     LOAD_CONST              14 ('latin1')
+               LOAD_CONST              15 (('encoding',))
+               CALL_KW                  2
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (url)
+
+  55           LOAD_FAST                1 (url)
+               RETURN_VALUE
+
+Disassembly of <code object request_uri at 0x00000271E3484FF0, file "wsgiref/util.py", line 57>:
+ 57           RESUME                   0
+
+ 59           LOAD_GLOBAL              1 (application_uri + NULL)
+              LOAD_FAST                0 (environ)
+              CALL                     1
+              STORE_FAST               2 (url)
+
+ 60           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('quote',))
+              IMPORT_NAME              1 (urllib.parse)
+              IMPORT_FROM              2 (quote)
+              STORE_FAST               3 (quote)
+              POP_TOP
+
+ 61           LOAD_FAST                3 (quote)
+              PUSH_NULL
+              LOAD_FAST                0 (environ)
+              LOAD_ATTR                7 (get + NULL|self)
+              LOAD_CONST               3 ('PATH_INFO')
+              LOAD_CONST               4 ('')
+              CALL                     2
+              LOAD_CONST               5 ('/;=,')
+              LOAD_CONST               6 ('latin1')
+              LOAD_CONST               7 (('safe', 'encoding'))
+              CALL_KW                  3
+              STORE_FAST               4 (path_info)
+
+ 62           LOAD_FAST                0 (environ)
+              LOAD_ATTR                7 (get + NULL|self)
+              LOAD_CONST               8 ('SCRIPT_NAME')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         8 (to L1)
+
+ 63           LOAD_FAST_LOAD_FAST     36 (url, path_info)
+              LOAD_CONST               9 (1)
+              LOAD_CONST              10 (None)
+              BINARY_SLICE
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (url)
+              JUMP_FORWARD             4 (to L2)
+
+ 65   L1:     LOAD_FAST_LOAD_FAST     36 (url, path_info)
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (url)
+
+ 66   L2:     LOAD_FAST                1 (include_query)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       33 (to L3)
+              LOAD_FAST                0 (environ)
+              LOAD_ATTR                7 (get + NULL|self)
+              LOAD_CONST              11 ('QUERY_STRING')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L3)
+
+ 67           LOAD_FAST                2 (url)
+              LOAD_CONST              12 ('?')
+              LOAD_FAST                0 (environ)
+              LOAD_CONST              11 ('QUERY_STRING')
+              BINARY_SUBSCR
+              BINARY_OP                0 (+)
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (url)
+
+ 68   L3:     LOAD_FAST                2 (url)
+              RETURN_VALUE
+
+Disassembly of <code object shift_path_info at 0x00000271E362A360, file "wsgiref/util.py", line 70>:
+  70            RESUME                   0
+
+  83            LOAD_FAST                0 (environ)
+                LOAD_ATTR                1 (get + NULL|self)
+                LOAD_CONST               1 ('PATH_INFO')
+                LOAD_CONST               2 ('')
+                CALL                     2
+                STORE_FAST               1 (path_info)
+
+  84            LOAD_FAST                1 (path_info)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L1)
+
+  85            RETURN_CONST             3 (None)
+
+  87    L1:     LOAD_FAST                1 (path_info)
+                LOAD_ATTR                3 (split + NULL|self)
+                LOAD_CONST               4 ('/')
+                CALL                     1
+                STORE_FAST               2 (path_parts)
+
+  88            LOAD_FAST                2 (path_parts)
+                LOAD_CONST               5 (1)
+                LOAD_CONST               6 (-1)
+                BINARY_SLICE
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      3 (p)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L3:     FOR_ITER                21 (to L8)
+                STORE_FAST_LOAD_FAST    51 (p, p)
+                TO_BOOL
+        L4:     POP_JUMP_IF_TRUE         2 (to L5)
+                JUMP_BACKWARD           11 (to L3)
+        L5:     LOAD_FAST                3 (p)
+                LOAD_CONST               7 ('.')
+                COMPARE_OP             119 (bool(!=))
+        L6:     POP_JUMP_IF_TRUE         2 (to L7)
+                JUMP_BACKWARD           19 (to L3)
+        L7:     LOAD_FAST                3 (p)
+                LIST_APPEND              2
+                JUMP_BACKWARD           23 (to L3)
+        L8:     END_FOR
+                POP_TOP
+        L9:     SWAP                     2
+                STORE_FAST               3 (p)
+                LOAD_FAST                2 (path_parts)
+                LOAD_CONST               5 (1)
+                LOAD_CONST               6 (-1)
+                STORE_SLICE
+
+  89            LOAD_FAST                2 (path_parts)
+                LOAD_CONST               5 (1)
+                BINARY_SUBSCR
+                STORE_FAST               4 (name)
+
+  90            LOAD_FAST                2 (path_parts)
+                LOAD_CONST               5 (1)
+                DELETE_SUBSCR
+
+  92            LOAD_FAST                0 (environ)
+                LOAD_ATTR                1 (get + NULL|self)
+                LOAD_CONST               8 ('SCRIPT_NAME')
+                LOAD_CONST               2 ('')
+                CALL                     2
+                STORE_FAST               5 (script_name)
+
+  93            LOAD_GLOBAL              4 (posixpath)
+                LOAD_ATTR                6 (normpath)
+                PUSH_NULL
+                LOAD_FAST                5 (script_name)
+                LOAD_CONST               4 ('/')
+                BINARY_OP                0 (+)
+                LOAD_FAST                4 (name)
+                BINARY_OP                0 (+)
+                CALL                     1
+                STORE_FAST               5 (script_name)
+
+  94            LOAD_FAST                5 (script_name)
+                LOAD_ATTR                9 (endswith + NULL|self)
+                LOAD_CONST               4 ('/')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L10)
+
+  95            LOAD_FAST                5 (script_name)
+                LOAD_CONST               3 (None)
+                LOAD_CONST               6 (-1)
+                BINARY_SLICE
+                STORE_FAST               5 (script_name)
+
+  96   L10:     LOAD_FAST                4 (name)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        27 (to L11)
+                LOAD_FAST                5 (script_name)
+                LOAD_ATTR                9 (endswith + NULL|self)
+                LOAD_CONST               4 ('/')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         5 (to L11)
+
+  97            LOAD_FAST                5 (script_name)
+                LOAD_CONST               4 ('/')
+                BINARY_OP               13 (+=)
+                STORE_FAST               5 (script_name)
+
+  99   L11:     LOAD_FAST_LOAD_FAST     80 (script_name, environ)
+                LOAD_CONST               8 ('SCRIPT_NAME')
+                STORE_SUBSCR
+
+ 100            LOAD_CONST               4 ('/')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST                2 (path_parts)
+                CALL                     1
+                LOAD_FAST                0 (environ)
+                LOAD_CONST               1 ('PATH_INFO')
+                STORE_SUBSCR
+
+ 107            LOAD_FAST                4 (name)
+                LOAD_CONST               7 ('.')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L12)
+
+ 108            LOAD_CONST               3 (None)
+                STORE_FAST               4 (name)
+
+ 109   L12:     LOAD_FAST                4 (name)
+                RETURN_VALUE
+
+  --   L13:     SWAP                     2
+                POP_TOP
+
+  88            SWAP                     2
+                STORE_FAST               3 (p)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L4 -> L13 [2]
+  L5 to L6 -> L13 [2]
+  L7 to L9 -> L13 [2]
+
+Disassembly of <code object setup_testing_defaults at 0x00000271E32C7390, file "wsgiref/util.py", line 111>:
+111           RESUME                   0
+
+124           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST               1 ('SERVER_NAME')
+              LOAD_CONST               2 ('127.0.0.1')
+              CALL                     2
+              POP_TOP
+
+125           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST               3 ('SERVER_PROTOCOL')
+              LOAD_CONST               4 ('HTTP/1.0')
+              CALL                     2
+              POP_TOP
+
+127           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST               5 ('HTTP_HOST')
+              LOAD_FAST                0 (environ)
+              LOAD_CONST               1 ('SERVER_NAME')
+              BINARY_SUBSCR
+              CALL                     2
+              POP_TOP
+
+128           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST               6 ('REQUEST_METHOD')
+              LOAD_CONST               7 ('GET')
+              CALL                     2
+              POP_TOP
+
+130           LOAD_CONST               8 ('SCRIPT_NAME')
+              LOAD_FAST                0 (environ)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       42 (to L1)
+              LOAD_CONST               9 ('PATH_INFO')
+              LOAD_FAST                0 (environ)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       36 (to L1)
+
+131           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST               8 ('SCRIPT_NAME')
+              LOAD_CONST              10 ('')
+              CALL                     2
+              POP_TOP
+
+132           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST               9 ('PATH_INFO')
+              LOAD_CONST              11 ('/')
+              CALL                     2
+              POP_TOP
+
+134   L1:     LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST              12 ('wsgi.version')
+              LOAD_CONST              13 ((1, 0))
+              CALL                     2
+              POP_TOP
+
+135           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST              14 ('wsgi.run_once')
+              LOAD_CONST              15 (0)
+              CALL                     2
+              POP_TOP
+
+136           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST              16 ('wsgi.multithread')
+              LOAD_CONST              15 (0)
+              CALL                     2
+              POP_TOP
+
+137           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST              17 ('wsgi.multiprocess')
+              LOAD_CONST              15 (0)
+              CALL                     2
+              POP_TOP
+
+139           LOAD_CONST              15 (0)
+              LOAD_CONST              18 (('StringIO', 'BytesIO'))
+              IMPORT_NAME              1 (io)
+              IMPORT_FROM              2 (StringIO)
+              STORE_FAST               1 (StringIO)
+              IMPORT_FROM              3 (BytesIO)
+              STORE_FAST               2 (BytesIO)
+              POP_TOP
+
+140           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST              19 ('wsgi.input')
+              LOAD_FAST                2 (BytesIO)
+              PUSH_NULL
+              CALL                     0
+              CALL                     2
+              POP_TOP
+
+141           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST              20 ('wsgi.errors')
+              LOAD_FAST                1 (StringIO)
+              PUSH_NULL
+              CALL                     0
+              CALL                     2
+              POP_TOP
+
+142           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST              21 ('wsgi.url_scheme')
+              LOAD_GLOBAL              9 (guess_scheme + NULL)
+              LOAD_FAST                0 (environ)
+              CALL                     1
+              CALL                     2
+              POP_TOP
+
+144           LOAD_FAST                0 (environ)
+              LOAD_CONST              21 ('wsgi.url_scheme')
+              BINARY_SUBSCR
+              LOAD_CONST              22 ('http')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       19 (to L2)
+
+145           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST              23 ('SERVER_PORT')
+              LOAD_CONST              24 ('80')
+              CALL                     2
+              POP_TOP
+              RETURN_CONST            27 (None)
+
+146   L2:     LOAD_FAST                0 (environ)
+              LOAD_CONST              21 ('wsgi.url_scheme')
+              BINARY_SUBSCR
+              LOAD_CONST              25 ('https')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       19 (to L3)
+
+147           LOAD_FAST                0 (environ)
+              LOAD_ATTR                1 (setdefault + NULL|self)
+              LOAD_CONST              23 ('SERVER_PORT')
+              LOAD_CONST              26 ('443')
+              CALL                     2
+              POP_TOP
+              RETURN_CONST            27 (None)
+
+146   L3:     RETURN_CONST            27 (None)
+
+Disassembly of <code object is_hop_by_hop at 0x00000271E350A830, file "wsgiref/util.py", line 157>:
+157           RESUME                   0
+
+159           LOAD_GLOBAL              1 (_hoppish + NULL)
+              LOAD_FAST                0 (header_name)
+              LOAD_ATTR                3 (lower + NULL|self)
+              CALL                     0
+              CALL                     1
+              RETURN_VALUE

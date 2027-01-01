@@ -1,0 +1,414 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (logging)
+              STORE_NAME               0 (logging)
+
+  2           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (os)
+              STORE_NAME               1 (os)
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (tempfile)
+              STORE_NAME               2 (tempfile)
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              3 (shutil)
+              STORE_NAME               3 (shutil)
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              4 (json)
+              STORE_NAME               4 (json)
+
+  6           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('check_call', 'check_output'))
+              IMPORT_NAME              5 (subprocess)
+              IMPORT_FROM              6 (check_call)
+              STORE_NAME               6 (check_call)
+              IMPORT_FROM              7 (check_output)
+              STORE_NAME               7 (check_output)
+              POP_TOP
+
+  7           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('TarFile',))
+              IMPORT_NAME              8 (tarfile)
+              IMPORT_FROM              9 (TarFile)
+              STORE_NAME               9 (TarFile)
+              POP_TOP
+
+  9           LOAD_CONST               0 (0)
+              LOAD_CONST               4 (('METADATA_FN', 'ZONEFILENAME'))
+              IMPORT_NAME             10 (dateutil.zoneinfo)
+              IMPORT_FROM             11 (METADATA_FN)
+              STORE_NAME              11 (METADATA_FN)
+              IMPORT_FROM             12 (ZONEFILENAME)
+              STORE_NAME              12 (ZONEFILENAME)
+              POP_TOP
+
+ 12           LOAD_CONST               1 (None)
+              LOAD_CONST               5 ('gz')
+              BUILD_LIST               0
+              LOAD_CONST               1 (None)
+              BUILD_TUPLE              4
+              LOAD_CONST               6 (<code object rebuild at 0x0000020DB93B5650, file "dateutil/zoneinfo/rebuild.py", line 12>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (rebuild)
+
+ 41           LOAD_CONST               7 (<code object _run_zic at 0x0000020DB9815730, file "dateutil/zoneinfo/rebuild.py", line 41>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_run_zic)
+
+ 65           LOAD_CONST               8 (<code object _print_on_nosuchfile at 0x0000020DB9CE0B70, file "dateutil/zoneinfo/rebuild.py", line 65>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (_print_on_nosuchfile)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object rebuild at 0x0000020DB93B5650, file "dateutil/zoneinfo/rebuild.py", line 12>:
+  12            RESUME                   0
+
+  18            LOAD_GLOBAL              0 (tempfile)
+                LOAD_ATTR                2 (mkdtemp)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               5 (tmpdir)
+
+  19            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST                5 (tmpdir)
+                LOAD_CONST               1 ('zoneinfo')
+                CALL                     2
+                STORE_FAST               6 (zonedir)
+
+  20            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR               11 (dirname + NULL|self)
+                LOAD_GLOBAL             12 (__file__)
+                CALL                     1
+                STORE_FAST               7 (moduledir)
+
+  21            NOP
+
+  22    L1:     LOAD_GLOBAL             14 (TarFile)
+                LOAD_ATTR               16 (open)
+                PUSH_NULL
+                LOAD_FAST                0 (filename)
+                CALL                     1
+                BEFORE_WITH
+        L2:     STORE_FAST               8 (tf)
+
+  23            LOAD_FAST                3 (zonegroups)
+                GET_ITER
+        L3:     FOR_ITER                20 (to L4)
+                STORE_FAST               9 (name)
+
+  24            LOAD_FAST                8 (tf)
+                LOAD_ATTR               19 (extract + NULL|self)
+                LOAD_FAST_LOAD_FAST    149 (name, tmpdir)
+                CALL                     2
+                POP_TOP
+                JUMP_BACKWARD           22 (to L3)
+
+  23    L4:     END_FOR
+                POP_TOP
+
+  25            LOAD_FAST                3 (zonegroups)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     10 (n)
+                SWAP                     2
+        L5:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L6:     FOR_ITER                34 (to L7)
+                STORE_FAST              10 (n)
+                LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST_LOAD_FAST     90 (tmpdir, n)
+                CALL                     2
+                LIST_APPEND              2
+                JUMP_BACKWARD           36 (to L6)
+        L7:     END_FOR
+                POP_TOP
+        L8:     STORE_FAST              11 (filepaths)
+                STORE_FAST              10 (n)
+
+  27            LOAD_GLOBAL             21 (_run_zic + NULL)
+                LOAD_FAST_LOAD_FAST    107 (zonedir, filepaths)
+                CALL                     2
+                POP_TOP
+
+  22    L9:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+
+  30   L10:     LOAD_GLOBAL             17 (open + NULL)
+                LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST                6 (zonedir)
+                LOAD_GLOBAL             22 (METADATA_FN)
+                CALL                     2
+                LOAD_CONST               3 ('w')
+                CALL                     2
+                BEFORE_WITH
+       L11:     STORE_FAST              12 (f)
+
+  31            LOAD_GLOBAL             24 (json)
+                LOAD_ATTR               26 (dump)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     76 (metadata, f)
+                LOAD_CONST               4 (4)
+                LOAD_CONST               5 (True)
+                LOAD_CONST               6 (('indent', 'sort_keys'))
+                CALL_KW                  4
+                POP_TOP
+
+  30   L12:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+
+  32   L13:     LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST                7 (moduledir)
+                LOAD_GLOBAL             28 (ZONEFILENAME)
+                CALL                     2
+                STORE_FAST              13 (target)
+
+  33            LOAD_GLOBAL             14 (TarFile)
+                LOAD_ATTR               16 (open)
+                PUSH_NULL
+                LOAD_FAST               13 (target)
+                LOAD_CONST               7 ('w:%s')
+                LOAD_FAST                2 (format)
+                BINARY_OP                6 (%)
+                CALL                     2
+                BEFORE_WITH
+       L14:     STORE_FAST               8 (tf)
+
+  34            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR               30 (listdir)
+                PUSH_NULL
+                LOAD_FAST                6 (zonedir)
+                CALL                     1
+                GET_ITER
+       L15:     FOR_ITER                51 (to L16)
+                STORE_FAST              14 (entry)
+
+  35            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST_LOAD_FAST    110 (zonedir, entry)
+                CALL                     2
+                STORE_FAST              15 (entrypath)
+
+  36            LOAD_FAST                8 (tf)
+                LOAD_ATTR               33 (add + NULL|self)
+                LOAD_FAST_LOAD_FAST    254 (entrypath, entry)
+                CALL                     2
+                POP_TOP
+                JUMP_BACKWARD           53 (to L15)
+
+  34   L16:     END_FOR
+                POP_TOP
+
+  33   L17:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+
+  38   L18:     LOAD_GLOBAL             34 (shutil)
+                LOAD_ATTR               36 (rmtree)
+                PUSH_NULL
+                LOAD_FAST                5 (tmpdir)
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             2 (None)
+
+  --   L19:     SWAP                     2
+                POP_TOP
+
+  25            SWAP                     2
+                STORE_FAST              10 (n)
+                RERAISE                  0
+
+  22   L20:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L21)
+                RERAISE                  2
+       L21:     POP_TOP
+       L22:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 268 (to L10)
+
+  --   L23:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+  30   L24:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L25)
+                RERAISE                  2
+       L25:     POP_TOP
+       L26:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 208 (to L13)
+
+  --   L27:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+  33   L28:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L29)
+                RERAISE                  2
+       L29:     POP_TOP
+       L30:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 77 (to L18)
+
+  --   L31:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L32:     PUSH_EXC_INFO
+
+  38            LOAD_GLOBAL             34 (shutil)
+                LOAD_ATTR               36 (rmtree)
+                PUSH_NULL
+                LOAD_FAST                5 (tmpdir)
+                CALL                     1
+                POP_TOP
+                RERAISE                  0
+
+  --   L33:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L32 [0]
+  L2 to L5 -> L20 [1] lasti
+  L5 to L8 -> L19 [3]
+  L8 to L9 -> L20 [1] lasti
+  L9 to L11 -> L32 [0]
+  L11 to L12 -> L24 [1] lasti
+  L12 to L14 -> L32 [0]
+  L14 to L17 -> L28 [1] lasti
+  L17 to L18 -> L32 [0]
+  L19 to L20 -> L20 [1] lasti
+  L20 to L22 -> L23 [3] lasti
+  L22 to L24 -> L32 [0]
+  L24 to L26 -> L27 [3] lasti
+  L26 to L28 -> L32 [0]
+  L28 to L30 -> L31 [3] lasti
+  L30 to L32 -> L32 [0]
+  L32 to L33 -> L33 [1] lasti
+
+Disassembly of <code object _run_zic at 0x0000020DB9815730, file "dateutil/zoneinfo/rebuild.py", line 41>:
+  41           RESUME                   0
+
+  51           NOP
+
+  52   L1:     LOAD_GLOBAL              1 (check_output + NULL)
+               LOAD_CONST               1 ('zic')
+               LOAD_CONST               2 ('--help')
+               BUILD_LIST               2
+               CALL                     1
+               STORE_FAST               2 (help_text)
+
+  57   L2:     LOAD_CONST               4 (b'-b ')
+               LOAD_FAST                2 (help_text)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        5 (to L3)
+
+  58           LOAD_CONST               5 ('-b')
+               LOAD_CONST               6 ('fat')
+               BUILD_LIST               2
+               STORE_FAST               4 (bloat_args)
+               JUMP_FORWARD             2 (to L4)
+
+  60   L3:     BUILD_LIST               0
+               STORE_FAST               4 (bloat_args)
+
+  62   L4:     LOAD_GLOBAL              7 (check_call + NULL)
+               LOAD_CONST               1 ('zic')
+               BUILD_LIST               1
+               LOAD_FAST                4 (bloat_args)
+               BINARY_OP                0 (+)
+               LOAD_CONST               7 ('-d')
+               LOAD_FAST                0 (zonedir)
+               BUILD_LIST               2
+               BINARY_OP                0 (+)
+               LOAD_FAST                1 (filepaths)
+               BINARY_OP                0 (+)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             3 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+  53           LOAD_GLOBAL              2 (OSError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       17 (to L8)
+               STORE_FAST               3 (e)
+
+  54   L6:     LOAD_GLOBAL              5 (_print_on_nosuchfile + NULL)
+               LOAD_FAST                3 (e)
+               CALL                     1
+               POP_TOP
+
+  55           RAISE_VARARGS            0
+
+  --   L7:     LOAD_CONST               3 (None)
+               STORE_FAST               3 (e)
+               DELETE_FAST              3 (e)
+               RERAISE                  1
+
+  53   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L5 to L6 -> L9 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+  L7 to L9 -> L9 [1] lasti
+
+Disassembly of <code object _print_on_nosuchfile at 0x0000020DB9CE0B70, file "dateutil/zoneinfo/rebuild.py", line 65>:
+ 65           RESUME                   0
+
+ 71           LOAD_FAST                0 (e)
+              LOAD_ATTR                0 (errno)
+              LOAD_CONST               1 (2)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       23 (to L1)
+
+ 72           LOAD_GLOBAL              2 (logging)
+              LOAD_ATTR                4 (error)
+              PUSH_NULL
+
+ 73           LOAD_CONST               2 ("Could not find zic. Perhaps you need to install libc-bin or some other package that provides it, or it's not in your PATH?")
+
+ 72           CALL                     1
+              POP_TOP
+              RETURN_CONST             3 (None)
+
+ 71   L1:     RETURN_CONST             3 (None)

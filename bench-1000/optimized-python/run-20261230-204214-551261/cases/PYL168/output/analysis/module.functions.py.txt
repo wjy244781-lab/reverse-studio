@@ -1,0 +1,20 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 192 行
+def do_shorts(opts, optstring, shortopts, args):
+    while optstring != '':
+        opt, optstring = (optstring[0], optstring[1:None])
+        if short_has_arg(opt, shortopts):
+            if optstring == '':
+                if not args:
+                    raise GetoptError(_('option -%s requires argument') % opt, opt)
+                optstring, args = (args[0], args[1:None])
+            optarg, optstring = (optstring, '')
+        else:
+            optarg = ''
+        opts.append(('-' + opt, optarg))
+    return (opts, args)
+
+# 原文件第 41 行
+def _(s):
+    return s

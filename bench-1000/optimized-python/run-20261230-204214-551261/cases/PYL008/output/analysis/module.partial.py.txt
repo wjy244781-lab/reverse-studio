@@ -1,0 +1,196 @@
+import os
+import sqlite3
+from pathlib import Path
+from contextlib import suppress, closing
+from collections.abc import MutableMapping
+BUILD_TABLE = '\n  CREATE TABLE IF NOT EXISTS Dict (\n    key BLOB UNIQUE NOT NULL,\n    value BLOB NOT NULL\n  )\n'
+GET_SIZE = 'SELECT COUNT (key) FROM Dict'
+LOOKUP_KEY = 'SELECT value FROM Dict WHERE key = CAST(? AS BLOB)'
+STORE_KV = 'REPLACE INTO Dict (key, value) VALUES (CAST(? AS BLOB), CAST(? AS BLOB))'
+DELETE_KEY = 'DELETE FROM Dict WHERE key = CAST(? AS BLOB)'
+ITER_KEYS = 'SELECT key FROM Dict'
+
+class error(OSError):
+    pass
+
+_ERR_CLOSED = 'DBM object has already been closed'
+_ERR_REINIT = 'DBM object does not support reinitialization'
+
+def _normalize_uri(path):
+    path = Path(path)
+    uri = path.absolute().as_uri()
+    if '//' in uri:
+        uri = uri.replace('//', '/')
+        if '//' in uri:
+            continue
+    return uri
+
+
+class _Database(MutableMapping):
+    
+    def __init__(self, path, *, flag, mode):
+        if hasattr(self, '_cx'):
+            pass
+        raise error(_ERR_REINIT)
+        path = os.fsdecode(path)
+        if flag == 'r':
+            flag
+            flag = 'ro'
+        elif flag == 'w':
+            flag
+            flag = 'rw'
+        elif flag == 'c':
+            flag
+            flag = 'rwc'
+            None(mode = mode, exist_ok = True)
+        elif Path(path).touch == 'n':
+            flag = 'rwc'
+            None(missing_ok = True)
+            None(mode = mode)
+        else:
+            raise ValueError(f'''Flag must be one of \'r\', \'w\', \'c\', or \'n\', not {flag!r}''')
+        uri = _normalize_uri(path)
+        uri = f'''{uri}?mode={flag}'''
+        if flag == 'ro':
+            pass
+        uri += '&immutable=1'
+        
+        try:
+            self._cx = uri(autocommit = True, uri = True)
+            if flag != 'ro':
+                suppress(sqlite3.OperationalError)
+                self._cx.execute('PRAGMA journal_mode = wal')
+                sqlite3.connect(None, None)
+                if flag == 'rwc':
+                    self._execute(BUILD_TABLE)
+                return None
+            return None
+        except sqlite3.Error:
+            exc = Path(path).unlink
+            raise error(str(exc))
+            exc = None
+            del exc
+            with None:
+                if not None:
+                    pass
+            continue
+
+
+    
+    def _execute(self, *args, **kwargs):
+        if not self._cx:
+            pass
+        raise error(_ERR_CLOSED)
+        
+        try:
+            return closing(self._cx.execute(*args, **{ }))
+        except sqlite3.Error as exc:
+            raise error(str(exc))
+            exc = None
+
+
+    
+    def __len__(self):
+        cu = self._execute(GET_SIZE)
+        row = cu.fetchone()
+        None(None, None)
+        return row[0]
+        with None:
+            if not None:
+                pass
+        return row[0]
+
+    
+    def __getitem__(self, key):
+        cu = self._execute(LOOKUP_KEY, (key,))
+        row = cu.fetchone()
+        None(None, None)
+        if not row:
+            pass
+        raise KeyError(key)
+        return row[0]
+        with None:
+            if not None:
+                pass
+        continue
+
+    
+    def __setitem__(self, key, value):
+        self._execute(STORE_KV, (key, value))
+
+    
+    def __delitem__(self, key):
+        cu = self._execute(DELETE_KEY, (key,))
+        if not cu.rowcount:
+            pass
+        raise KeyError(key)
+        None(None, None)
+        return None
+        with None:
+            if not None:
+                pass
+
+    
+    def __iter__(self):
+        
+        cu = self._execute(ITER_KEYS)
+        for row in cu:
+            yield row[0]
+            cu
+        
+        None(None, None)
+        return None
+        with None:
+            if not None:
+                pass
+        
+        return None
+        
+        try:
+            pass
+        except sqlite3.Error as exc:
+            raise error(str(exc))
+            exc = None
+
+
+
+
+
+    
+    def close(self):
+        if self._cx:
+            self._cx.close()
+            self._cx = None
+
+    
+    def keys(self):
+        return list(__class__().keys())
+
+    
+    def __enter__(self):
+        return self
+
+    
+    def __exit__(self, *args):
+        self.close()
+
+    __static_attributes__ = ('_cx',)
+    __classcell__ = __class__
+    return __class__
+
+
+def open(filename, flag = 'r', mode = 438):
+    """Open a dbm.sqlite3 database and return the dbm object.
+
+The 'filename' parameter is the name of the database file.
+
+The optional 'flag' parameter can be one of ...:
+    'r' (default): open an existing database for read only access
+    'w': open an existing database for read/write access
+    'c': create a database if it does not exist; open for read/write access
+    'n': always create a new, empty database; open for read/write access
+
+The optional 'mode' parameter is the Unix file access mode of the database;
+only used when creating a new database. Default: 0o666.
+"""
+    return filename(flag = flag, mode = mode)

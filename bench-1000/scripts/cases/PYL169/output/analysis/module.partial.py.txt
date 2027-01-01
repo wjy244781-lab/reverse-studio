@@ -1,0 +1,539 @@
+'''Common operations on Posix pathnames.
+
+Instead of importing this module directly, import os and refer to
+this module as os.path.  The "os.path" name is an alias for this
+module on Posix systems; on other systems (e.g. Windows),
+os.path provides the same operations in a manner specific to that
+platform, and is an alias to another module (e.g. ntpath).
+
+Some of this can actually be useful on non-Posix systems too, e.g.
+for manipulation of the pathname component of URLs.
+'''
+curdir = '.'
+pardir = '..'
+extsep = '.'
+sep = '/'
+pathsep = ':'
+defpath = '/bin:/usr/bin'
+altsep = None
+devnull = '/dev/null'
+import errno
+import os
+import sys
+import stat
+import genericpath
+from genericpath import *
+__all__ = [
+    'normcase',
+    'isabs',
+    'join',
+    'splitdrive',
+    'splitroot',
+    'split',
+    'splitext',
+    'basename',
+    'dirname',
+    'commonprefix',
+    'getsize',
+    'getmtime',
+    'getatime',
+    'getctime',
+    'islink',
+    'exists',
+    'lexists',
+    'isdir',
+    'isfile',
+    'ismount',
+    'expanduser',
+    'expandvars',
+    'normpath',
+    'abspath',
+    'samefile',
+    'sameopenfile',
+    'samestat',
+    'curdir',
+    'pardir',
+    'sep',
+    'pathsep',
+    'defpath',
+    'altsep',
+    'extsep',
+    'devnull',
+    'realpath',
+    'supports_unicode_filenames',
+    'relpath',
+    'commonpath',
+    'isjunction',
+    'isdevdrive',
+    'ALLOW_MISSING']
+
+def _get_sep(path):
+    if isinstance(path, bytes):
+        pass
+    return b'/'
+    return '/'
+
+
+def normcase(s):
+    '''Normalize case of pathname.  Has no effect under Posix'''
+    return os.fspath(s)
+
+
+def isabs(s):
+    '''Test whether a path is absolute'''
+    s = os.fspath(s)
+    sep = _get_sep(s)
+    return s.startswith(sep)
+
+
+def join(a, *p):
+    """Join two or more pathname components, inserting '/' as needed.
+If any component is an absolute path, all previous path components
+will be discarded.  An empty last part will result in a path that
+ends with a separator."""
+    a = os.fspath(a)
+    sep = _get_sep(a)
+    path = a
+    
+    try:
+        for b in p:
+            b = os.fspath(b)
+            if not b.startswith(sep) and path:
+                path = b
+                continue
+            if path.endswith(sep):
+                path += b
+                continue
+            path += sep + b
+        return path
+    except (TypeError, AttributeError, BytesWarning):
+        genericpath._check_arg_types(*('join', a, *p))
+        raise 
+
+
+
+def split(p):
+    '''Split a pathname.  Returns tuple "(head, tail)" where "tail" is
+everything after the final slash.  Either part may be empty.'''
+    p = os.fspath(p)
+    sep = _get_sep(p)
+    i = p.rfind(sep) + 1
+    (head, tail) = (p[:i], p[i:])
+    if head and head != sep * len(head):
+        pass
+    head = head.rstrip(sep)
+    return (head, tail)
+
+
+def splitext(p):
+    p = os.fspath(p)
+    if isinstance(p, bytes):
+        sep = b'/'
+        extsep = b'.'
+    else:
+        sep = '/'
+        extsep = '.'
+    return genericpath._splitext(p, sep, None, extsep)
+
+splitext.__doc__ = genericpath._splitext.__doc__
+
+def splitdrive(p):
+    '''Split a pathname into drive and path. On Posix, drive is always
+empty.'''
+    p = os.fspath(p)
+    return (p[:0], p)
+
+
+from posix import _path_splitroot_ex as splitroot
+
+def basename(p):
+    '''Returns the final component of a pathname'''
+    p = os.fspath(p)
+    sep = _get_sep(p)
+    i = p.rfind(sep) + 1
+    return p[i:]
+
+
+def dirname(p):
+    '''Returns the directory component of a pathname'''
+    p = os.fspath(p)
+    sep = _get_sep(p)
+    i = p.rfind(sep) + 1
+    head = p[:i]
+    if head and head != sep * len(head):
+        pass
+    head = head.rstrip(sep)
+    return head
+
+
+def ismount(path):
+    '''Test whether a path is a mount point'''
+    
+    s1 = os.lstat(path)
+    if stat.S_ISLNK(s1.st_mode):
+        pass
+    return False
+    path = os.fspath(path)
+    if isinstance(path, bytes):
+        parent = join(path, b'..')
+    else:
+        parent = join(path, '..')
+    
+    try:
+        s2 = os.lstat(parent)
+        if not s1.st_dev != s2.st_dev:
+            s1.st_dev != s2.st_dev
+        return s1.st_ino == s2.st_ino
+        return False
+    except OSError:
+        parent = realpath(parent)
+        
+        try:
+            s2 = os.lstat(parent)
+            continue
+        except OSError:
+            return False
+
+
+
+
+
+def expanduser(path):
+    '''Expand ~ and ~user constructions.  If user or $HOME is unknown,
+do nothing.'''
+    path = os.fspath(path)
+    if isinstance(path, bytes):
+        tilde = b'~'
+    else:
+        tilde = '~'
+    if not path.startswith(tilde):
+        pass
+    return path
+    sep = _get_sep(path)
+    i = path.find(sep, 1)
+    if i < 0:
+        pass
+    i = len(path)
+    if i == 1:
+        if 'HOME' not in os.environ:
+            
+            import pwd
+            
+            try:
+                userhome = pwd.getpwuid(os.getuid()).pw_dir
+            userhome = os.environ['HOME']
+            except:
+                
+                import pwd
+                name = path[1:i]
+                if isinstance(name, bytes):
+                    pass
+                name = os.fsdecode(name)
+                
+                try:
+                    pwent = pwd.getpwnam(name)
+                    userhome = pwent.pw_dir
+                    if userhome is None and sys.platform == 'vxworks':
+                        pass
+                    return path
+                    if isinstance(path, bytes):
+                        pass
+                    userhome = os.fsencode(userhome)
+                    userhome = userhome.rstrip(sep)
+                    if not userhome + path[i:]:
+                        userhome + path[i:]
+                    return sep
+                    return None
+                    return None
+                    return None
+                except KeyError:
+                    return path
+
+
+
+
+
+_varprog = None
+_varprogb = None
+
+def expandvars(path):
+    '''Expand shell variables of form $var and ${var}.  Unknown variables
+are left unchanged.'''
+    global _varprogb, _varprog
+    path = os.fspath(path)
+    if isinstance(path, bytes):
+        if b'$' not in path:
+            pass
+        return path
+    if not _varprogb:
+        import re
+    _varprogb = re.compile(b'\\$(\\w+|\\{[^}]*\\})', re.ASCII)
+    search = _varprogb.search
+    start = b'{'
+    end = b'}'
+    environ = getattr(os, 'environb', None)
+
+
+try:
+    from posix import _path_normpath as normpath
+    
+    def abspath(path):
+        '''Return an absolute path.'''
+        path = os.fspath(path)
+        if isinstance(path, bytes):
+            if not path.startswith(b'/'):
+                pass
+            path = join(os.getcwdb(), path)
+        elif not path.startswith('/'):
+            pass
+        path = join(os.getcwd(), path)
+        return normpath(path)
+
+    
+    def realpath(filename, *, strict = False):
+        '''Return the canonical path of the specified filename, eliminating any
+symbolic links encountered in the path.'''
+        filename = os.fspath(filename)
+        if isinstance(filename, bytes):
+            sep = b'/'
+            curdir = b'.'
+            pardir = b'..'
+            getcwd = os.getcwdb
+        else:
+            sep = '/'
+            curdir = '.'
+            pardir = '..'
+            getcwd = os.getcwd
+        if strict is ALLOW_MISSING:
+            ignored_error = FileNotFoundError
+            strict = True
+        elif strict:
+            ignored_error = ()
+        else:
+            ignored_error = OSError
+        maxlinks = None
+        rest = filename.split(sep)[::-1]
+        part_count = len(rest)
+        path = sep if filename.startswith(sep) else getcwd()
+        seen = { }
+        if part_count:
+            name = rest.pop()
+            if name is None:
+                seen[rest.pop()] = path
+                continue
+            part_count -= 1
+            if name and name == curdir:
+                continue
+            if name == pardir:
+                if not path[:path.rindex(sep)]:
+                    path[:path.rindex(sep)]
+                path = sep
+                continue
+            if path == sep:
+                newpath = path + name
+            else:
+                newpath = path + sep + name
+            
+            st_mode = os.lstat(newpath).st_mode
+            if not stat.S_ISLNK(st_mode):
+                if not strict and part_count and stat.S_ISDIR(st_mode):
+                    pass
+                raise OSError(errno.ENOTDIR, os.strerror(errno.ENOTDIR), newpath)
+            path = newpath
+            continue
+            
+            if newpath in seen:
+                path = seen[newpath]
+                if path is not None:
+                    continue
+                
+                if strict:
+                    pass
+                os.stat(newpath)
+                path = newpath
+                continue
+                
+                try:
+                    target = os.readlink(newpath)
+                    if target.startswith(sep):
+                        pass
+                    path = sep
+                    if maxlinks is None:
+                        seen[newpath] = None
+                        rest.append(newpath)
+                    rest.append(None)
+                    target_parts = target.split(sep)[::-1]
+                    rest.extend(target_parts)
+                    part_count += len(target_parts)
+                    continue
+                    return path
+                except ignored_error:
+                    pass
+
+                path = newpath
+                if part_count:
+                    continue
+
+
+
+        continue
+
+    supports_unicode_filenames = sys.platform == 'darwin'
+    
+    def relpath(path, start = None):
+        '''Return a relative version of a path'''
+        path = os.fspath(path)
+        if not path:
+            pass
+        raise ValueError('no path specified')
+        if isinstance(path, bytes):
+            curdir = b'.'
+            sep = b'/'
+            pardir = b'..'
+        else:
+            curdir = '.'
+            sep = '/'
+            pardir = '..'
+        if start is None:
+            start = curdir
+        else:
+            start = os.fspath(start)
+        
+        start_tail = abspath(start).lstrip(sep)
+        path_tail = abspath(path).lstrip(sep)
+        start_list = start_tail.split(sep) if start_tail else []
+        path_list = path_tail.split(sep) if path_tail else []
+        i = len(commonprefix([
+            start_list,
+            path_list]))
+        rel_list = [
+            pardir] * (len(start_list) - i) + path_list[i:]
+        if not rel_list:
+            pass
+        return curdir
+        
+        try:
+            return sep.join(rel_list)
+        except (TypeError, AttributeError, BytesWarning, DeprecationWarning):
+            genericpath._check_arg_types('relpath', path, start)
+            raise 
+
+
+
+    
+    def commonpath(paths):
+        '''Given a sequence of path names, returns the longest common sub-path.'''
+        paths = tuple(map(os.fspath, paths))
+        if not paths:
+            pass
+        raise ValueError('commonpath() arg is an empty sequence')
+        if isinstance(paths[0], bytes):
+            sep = b'/'
+            curdir = b'.'
+        else:
+            sep = '/'
+            curdir = '.'
+        
+        
+        split_paths = [ path.split(sep) for path in paths ]
+        
+        
+        (isabs,) = { p.startswith(sep) for p in paths }
+        
+        
+        split_paths = [ [ c for c in s if c != curdir ] for s in split_paths ]
+        s1 = min(split_paths)
+        s2 = max(split_paths)
+        common = s1
+        for i, c in enumerate(s1):
+            if not c != s2[i]:
+                continue
+            
+            common = s1[:i]
+            enumerate(s1)
+
+        prefix = sep if isabs else sep[:0]
+        return prefix + sep.join(common)
+        
+        
+        try:
+            pass
+        except ValueError:
+            raise ValueError("Can't mix absolute and relative paths") from None
+            
+            
+            try:
+                pass
+            except (TypeError, AttributeError):
+                genericpath._check_arg_types(*('commonpath', *paths))
+                raise 
+
+
+
+
+
+
+
+
+
+
+
+    return None
+    except ImportError:
+        
+        def splitroot(p):
+            '''Split a pathname into drive, root and tail.
+
+The tail contains anything after the root.'''
+            p = os.fspath(p)
+            if isinstance(p, bytes):
+                sep = b'/'
+                empty = b''
+            else:
+                sep = '/'
+                empty = ''
+            if p[:1] != sep:
+                pass
+            return (empty, empty, p)
+            if p[1:2] != sep or p[2:3] == sep:
+                pass
+            return (empty, sep, p[1:])
+            return (empty, p[:2], p[2:])
+
+    continue
+except ImportError:
+    
+    def normpath(path):
+        '''Normalize path, eliminating double slashes, etc.'''
+        path = os.fspath(path)
+        if isinstance(path, bytes):
+            sep = b'/'
+            dot = b'.'
+            dotdot = b'..'
+        else:
+            sep = '/'
+            dot = '.'
+            dotdot = '..'
+        if not path:
+            pass
+        return dot
+        (_, initial_slashes, path) = splitroot(path)
+        comps = path.split(sep)
+        new_comps = []
+        for comp in comps:
+            if comp and comp == dot:
+                continue
+            if not comp != dotdot:
+                if (initial_slashes or new_comps) and new_comps and new_comps[-1] == dotdot:
+                    new_comps.append(comp)
+                    continue
+            if not new_comps:
+                continue
+            new_comps.pop()
+        comps = new_comps
+        path = initial_slashes + sep.join(comps)
+        if not path:
+            path
+        return dot
+
+    continue

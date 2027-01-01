@@ -1,0 +1,106 @@
+from __future__ import annotations
+import contextlib
+import re
+from dataclasses import dataclass
+from typing import Iterator, NoReturn
+from specifiers import Specifier
+Token = dataclass()
+
+class ParserSyntaxError(Exception):
+    '''The provided source text could not be parsed correctly.'''
+    
+    def __init__(self, message, *, source, span):
+        self.span = span
+        self.message = message
+        self.source = source
+        __class__().__init__()
+
+    
+    def __str__(self):
+        marker = ' ' * self.span[0] + '~' * (self.span[1] - self.span[0]) + '^'
+        return '\n    '.join([
+            self.message,
+            self.source,
+            marker])
+
+    __static_attributes__ = ('message', 'source', 'span')
+    __classcell__ = __class__
+    return __class__
+
+DEFAULT_RULES: 'dict[str, str | re.Pattern[str]]' = {
+    **{
+        'VERSION_LOCAL_LABEL_TRAIL': '\\+[a-z0-9]+(?:[-_\\.][a-z0-9]+)*',
+        'WS': '[ \\t]+',
+        'END': '$' } }
+
+class Tokenizer:
+    '''Context-sensitive token parsing.
+
+Provides methods to examine the input stream to check whether the next token
+matches.
+'''
+    
+    def __init__(self, source, *, rules):
+        self.source = source
+        self.rules = { name: re.compile(pattern) for name, pattern in rules.items() }
+        self.next_token = None
+        self.position = 0
+
+    
+    def consume(self, name):
+        '''Move beyond provided token name, if at current position.'''
+        if self.check(name):
+            self.read()
+
+    
+    def check(self, name, *, peek = False):
+        '''Check whether the next token has the provided name.
+
+By default, if the check succeeds, the token *must* be read before
+another check. If `peek` is set to `True`, the token is not loaded and
+would need to be checked again.
+'''
+        if self.next_token is not None:
+            pass
+        raise AssertionError()
+        if not name in self.rules:
+            pass
+        raise AssertionError()
+        expression = self.rules[name]
+        match = expression.match(self.source, self.position)
+        if match is None:
+            pass
+        return False
+        if not peek:
+            self.next_token = Token(name, match[0], self.position)
+        return True
+
+    
+    def expect(self, name, *, expected):
+        '''Expect a certain token name next, failing with a syntax error otherwise.
+
+The token is *not* read.
+'''
+        if not self.check(name):
+            pass
+        raise self.raise_syntax_error(f'''Expected {expected}''')
+        return self.read()
+
+    
+    def read(self):
+        '''Consume the next token and return it.'''
+        token = self.next_token
+        if token is None:
+            pass
+        raise AssertionError
+        self.position += len(token.text)
+        self.next_token = None
+        return token
+
+    
+    def raise_syntax_error(self, message, *, span_start = None, span_end = None):
+        '''Raise ParserSyntaxError at the given position.'''
+        span = (self.position if span_start is None else span_start, self.position if span_end is None else span_end)
+        raise message(source = self.source, span = span)
+
+    enclosing_tokens = contextlib.contextmanager()

@@ -1,0 +1,126 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 (0)
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (sys)
+               STORE_NAME               0 (sys)
+
+   2           LOAD_NAME                1 (int)
+               PUSH_NULL
+               LOAD_NAME                0 (sys)
+               LOAD_ATTR                4 (argv)
+               LOAD_CONST               2 (1)
+               BINARY_SUBSCR
+               CALL                     1
+               STORE_NAME               3 (n)
+
+   3           LOAD_CONST               0 (0)
+               LOAD_CONST               3 (('contextmanager',))
+               IMPORT_NAME              4 (contextlib)
+               IMPORT_FROM              5 (contextmanager)
+               STORE_NAME               5 (contextmanager)
+               POP_TOP
+
+   4           BUILD_LIST               0
+               STORE_NAME               6 (log)
+
+   5           LOAD_NAME                5 (contextmanager)
+
+   6           LOAD_CONST               4 (<code object session at 0x00000191E24D9B80, file "main.py", line 5>)
+               MAKE_FUNCTION
+
+   5           CALL                     0
+
+   6           STORE_NAME               7 (session)
+
+  12           LOAD_NAME                7 (session)
+               PUSH_NULL
+               CALL                     0
+               BEFORE_WITH
+       L1:     STORE_NAME               8 (v)
+
+  13           LOAD_NAME                6 (log)
+               LOAD_ATTR               19 (append + NULL|self)
+               LOAD_NAME                8 (v)
+               CALL                     1
+               POP_TOP
+
+  12   L2:     LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     2
+               POP_TOP
+
+  14   L3:     LOAD_NAME                6 (log)
+               STORE_NAME              10 (result)
+
+  15           LOAD_NAME               11 (print)
+               PUSH_NULL
+               LOAD_NAME               10 (result)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  12   L4:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L5)
+               RERAISE                  2
+       L5:     POP_TOP
+       L6:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               JUMP_BACKWARD_NO_INTERRUPT 25 (to L3)
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [1] lasti
+  L4 to L6 -> L7 [3] lasti
+
+Disassembly of <code object session at 0x00000191E24D9B80, file "main.py", line 5>:
+   5           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+   7           LOAD_GLOBAL              0 (log)
+               LOAD_ATTR                3 (append + NULL|self)
+               LOAD_CONST               1 ('start')
+               CALL                     1
+               POP_TOP
+
+   8   L2:     NOP
+
+   9   L3:     LOAD_GLOBAL              4 (n)
+               YIELD_VALUE              0
+               RESUME                   1
+               POP_TOP
+
+  11   L4:     LOAD_GLOBAL              0 (log)
+               LOAD_ATTR                3 (append + NULL|self)
+               LOAD_CONST               2 ('end')
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+  11           LOAD_GLOBAL              0 (log)
+               LOAD_ATTR                3 (append + NULL|self)
+               LOAD_CONST               2 ('end')
+               CALL                     1
+               POP_TOP
+               RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+       L7:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0] lasti
+  L3 to L4 -> L5 [0]
+  L4 to L5 -> L7 [0] lasti
+  L5 to L6 -> L6 [1] lasti
+  L6 to L7 -> L7 [0] lasti

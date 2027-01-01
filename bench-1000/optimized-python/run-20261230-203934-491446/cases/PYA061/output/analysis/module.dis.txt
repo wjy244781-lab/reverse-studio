@@ -1,0 +1,81 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_NAME                4 (abs)
+              PUSH_NULL
+              LOAD_NAME                3 (n)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_NAME               5 (k)
+
+  4           LOAD_CONST               2 (1)
+              BUILD_LIST               1
+              LOAD_NAME                5 (k)
+              BINARY_OP                5 (*)
+              STORE_NAME               6 (dp)
+
+  5           LOAD_NAME                7 (range)
+              PUSH_NULL
+              LOAD_CONST               3 (3)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                38 (to L4)
+              STORE_NAME               8 (i)
+
+  6           LOAD_NAME                7 (range)
+              PUSH_NULL
+              LOAD_CONST               2 (1)
+              LOAD_NAME                5 (k)
+              CALL                     2
+              GET_ITER
+      L2:     FOR_ITER                22 (to L3)
+              STORE_NAME               9 (j)
+
+  7           LOAD_NAME                6 (dp)
+              LOAD_NAME                9 (j)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_NAME                6 (dp)
+              LOAD_NAME                9 (j)
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              BINARY_SUBSCR
+              BINARY_OP               13 (+=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+              JUMP_BACKWARD           24 (to L2)
+
+  6   L3:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           40 (to L1)
+
+  5   L4:     END_FOR
+              POP_TOP
+
+  8           LOAD_NAME                6 (dp)
+              LOAD_CONST               4 (-1)
+              BINARY_SUBSCR
+              STORE_NAME              10 (result)
+
+  9           LOAD_NAME               11 (print)
+              PUSH_NULL
+              LOAD_NAME               10 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

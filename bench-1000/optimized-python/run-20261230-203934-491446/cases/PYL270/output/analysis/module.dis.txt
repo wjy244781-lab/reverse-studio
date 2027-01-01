@@ -1,0 +1,211 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (typing)
+              STORE_NAME               3 (t)
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('local',))
+              IMPORT_NAME              4 (threading)
+              IMPORT_FROM              5 (local)
+              STORE_NAME               5 (local)
+              POP_TOP
+
+  6           LOAD_NAME                3 (t)
+              LOAD_ATTR               12 (TYPE_CHECKING)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L1)
+
+  7           LOAD_CONST               4 (1)
+              LOAD_CONST               5 (('Context',))
+              IMPORT_NAME              7 (core)
+              IMPORT_FROM              8 (Context)
+              STORE_NAME               8 (Context)
+              POP_TOP
+
+  9   L1:     LOAD_NAME                5 (local)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME               9 (_local)
+
+ 12           LOAD_NAME                3 (t)
+              LOAD_ATTR               20 (overload)
+
+ 13           LOAD_CONST              12 ((False,))
+              LOAD_CONST              13 (('silent', 't.Literal[False]', 'return', 'Context'))
+              LOAD_CONST               6 (<code object get_current_context at 0x0000015A1E09C850, file "click/globals.py", line 12>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 12           CALL                     0
+
+ 13           STORE_NAME              11 (get_current_context)
+
+ 16           LOAD_NAME                3 (t)
+              LOAD_ATTR               20 (overload)
+
+ 17           LOAD_CONST              14 ((Ellipsis,))
+              LOAD_CONST              15 (('silent', 'bool', 'return', 'Context | None'))
+              LOAD_CONST               7 (<code object get_current_context at 0x0000015A1E09C9F0, file "click/globals.py", line 16>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 16           CALL                     0
+
+ 17           STORE_NAME              11 (get_current_context)
+
+ 20           LOAD_CONST              12 ((False,))
+              LOAD_CONST              15 (('silent', 'bool', 'return', 'Context | None'))
+              LOAD_CONST               8 (<code object get_current_context at 0x0000015A1DB9D230, file "click/globals.py", line 20>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              11 (get_current_context)
+
+ 44           LOAD_CONST              16 (('ctx', 'Context', 'return', 'None'))
+              LOAD_CONST               9 (<code object push_context at 0x0000015A1E035920, file "click/globals.py", line 44>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              12 (push_context)
+
+ 49           LOAD_CONST              17 (('return', 'None'))
+              LOAD_CONST              10 (<code object pop_context at 0x0000015A1DBDD460, file "click/globals.py", line 49>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              13 (pop_context)
+
+ 54           LOAD_CONST              18 ((None,))
+              LOAD_CONST              19 (('color', 'bool | None', 'return', 'bool | None'))
+              LOAD_CONST              11 (<code object resolve_color_default at 0x0000015A1DBDD680, file "click/globals.py", line 54>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              14 (resolve_color_default)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object get_current_context at 0x0000015A1E09C850, file "click/globals.py", line 12>:
+ 12           RESUME                   0
+
+ 13           RETURN_CONST             0 (None)
+
+Disassembly of <code object get_current_context at 0x0000015A1E09C9F0, file "click/globals.py", line 16>:
+ 16           RESUME                   0
+
+ 17           RETURN_CONST             0 (None)
+
+Disassembly of <code object get_current_context at 0x0000015A1DB9D230, file "click/globals.py", line 20>:
+  20           RESUME                   0
+
+  35           NOP
+
+  36   L1:     LOAD_GLOBAL              0 (t)
+               LOAD_ATTR                2 (cast)
+               PUSH_NULL
+               LOAD_CONST               1 ('Context')
+               LOAD_GLOBAL              4 (_local)
+               LOAD_ATTR                6 (stack)
+               LOAD_CONST               2 (-1)
+               BINARY_SUBSCR
+               CALL                     2
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  37           LOAD_GLOBAL              8 (AttributeError)
+               LOAD_GLOBAL             10 (IndexError)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       29 (to L7)
+               STORE_FAST               1 (e)
+
+  38   L4:     LOAD_FAST                0 (silent)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L5)
+
+  39           LOAD_GLOBAL             13 (RuntimeError + NULL)
+               LOAD_CONST               3 ('There is no active click context.')
+               CALL                     1
+               LOAD_FAST                1 (e)
+               RAISE_VARARGS            2
+
+  38   L5:     POP_EXCEPT
+               LOAD_CONST               4 (None)
+               STORE_FAST               1 (e)
+               DELETE_FAST              1 (e)
+
+  41           RETURN_CONST             4 (None)
+
+  --   L6:     LOAD_CONST               4 (None)
+               STORE_FAST               1 (e)
+               DELETE_FAST              1 (e)
+               RERAISE                  1
+
+  37   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L8 [1] lasti
+  L4 to L5 -> L6 [1] lasti
+  L6 to L8 -> L8 [1] lasti
+
+Disassembly of <code object push_context at 0x0000015A1E035920, file "click/globals.py", line 44>:
+ 44           RESUME                   0
+
+ 46           LOAD_GLOBAL              0 (_local)
+              LOAD_ATTR                2 (__dict__)
+              LOAD_ATTR                5 (setdefault + NULL|self)
+              LOAD_CONST               1 ('stack')
+              BUILD_LIST               0
+              CALL                     2
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST                0 (ctx)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object pop_context at 0x0000015A1DBDD460, file "click/globals.py", line 49>:
+ 49           RESUME                   0
+
+ 51           LOAD_GLOBAL              0 (_local)
+              LOAD_ATTR                2 (stack)
+              LOAD_ATTR                5 (pop + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object resolve_color_default at 0x0000015A1DBDD680, file "click/globals.py", line 54>:
+ 54           RESUME                   0
+
+ 59           LOAD_FAST                0 (color)
+              POP_JUMP_IF_NONE         2 (to L1)
+
+ 60           LOAD_FAST                0 (color)
+              RETURN_VALUE
+
+ 62   L1:     LOAD_GLOBAL              1 (get_current_context + NULL)
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('silent',))
+              CALL_KW                  1
+              STORE_FAST               1 (ctx)
+
+ 64           LOAD_FAST                1 (ctx)
+              POP_JUMP_IF_NONE        12 (to L2)
+
+ 65           LOAD_FAST                1 (ctx)
+              LOAD_ATTR                2 (color)
+              RETURN_VALUE
+
+ 67   L2:     RETURN_CONST             1 (None)

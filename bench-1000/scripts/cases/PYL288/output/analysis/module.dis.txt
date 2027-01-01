@@ -1,0 +1,244 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (wx)
+              STORE_NAME               0 (wx)
+
+  3           LOAD_CONST               2 (1)
+              LOAD_CONST               3 (('FigureCanvasAgg',))
+              IMPORT_NAME              1 (backend_agg)
+              IMPORT_FROM              2 (FigureCanvasAgg)
+              STORE_NAME               2 (FigureCanvasAgg)
+              POP_TOP
+
+  4           LOAD_CONST               2 (1)
+              LOAD_CONST               4 (('_BackendWx', '_FigureCanvasWxBase'))
+              IMPORT_NAME              3 (backend_wx)
+              IMPORT_FROM              4 (_BackendWx)
+              STORE_NAME               4 (_BackendWx)
+              IMPORT_FROM              5 (_FigureCanvasWxBase)
+              STORE_NAME               5 (_FigureCanvasWxBase)
+              POP_TOP
+
+  5           LOAD_CONST               2 (1)
+              LOAD_CONST               5 (('NavigationToolbar2Wx',))
+              IMPORT_NAME              3 (backend_wx)
+              IMPORT_FROM              6 (NavigationToolbar2Wx)
+              STORE_NAME               7 (NavigationToolbar2WxAgg)
+              POP_TOP
+
+  9           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object FigureCanvasWxAgg at 0x000001696B8D2630, file "matplotlib/backends/backend_wxagg.py", line 9>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 ('FigureCanvasWxAgg')
+              LOAD_NAME                2 (FigureCanvasAgg)
+              LOAD_NAME                5 (_FigureCanvasWxBase)
+              CALL                     4
+              STORE_NAME               8 (FigureCanvasWxAgg)
+
+ 43           LOAD_NAME                4 (_BackendWx)
+              LOAD_ATTR               18 (export)
+
+ 44           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object _BackendWxAgg at 0x000001696B8FE170, file "matplotlib/backends/backend_wxagg.py", line 43>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('_BackendWxAgg')
+              LOAD_NAME                4 (_BackendWx)
+              CALL                     3
+
+ 43           CALL                     0
+
+ 44           STORE_NAME              10 (_BackendWxAgg)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object FigureCanvasWxAgg at 0x000001696B8D2630, file "matplotlib/backends/backend_wxagg.py", line 9>:
+  9           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('FigureCanvasWxAgg')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (9)
+              STORE_NAME               3 (__firstlineno__)
+
+ 10           LOAD_CONST               7 ((None,))
+              LOAD_CONST               3 (<code object draw at 0x000001696B8A74B0, file "matplotlib/backends/backend_wxagg.py", line 10>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (draw)
+
+ 19           LOAD_CONST               7 ((None,))
+              LOAD_CONST               4 (<code object blit at 0x000001696B71B9A0, file "matplotlib/backends/backend_wxagg.py", line 19>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (blit)
+
+ 34           LOAD_CONST               5 (<code object _create_bitmap at 0x000001696B858DB0, file "matplotlib/backends/backend_wxagg.py", line 34>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_create_bitmap)
+              LOAD_CONST               6 (('_isDrawn', 'bitmap'))
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object draw at 0x000001696B8A74B0, file "matplotlib/backends/backend_wxagg.py", line 10>:
+ 10           RESUME                   0
+
+ 14           LOAD_GLOBAL              0 (FigureCanvasAgg)
+              LOAD_ATTR                2 (draw)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+
+ 15           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (_create_bitmap + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (bitmap)
+
+ 16           LOAD_CONST               1 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (_isDrawn)
+
+ 17           LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (gui_repaint + NULL|self)
+              LOAD_FAST                1 (drawDC)
+              LOAD_CONST               2 (('drawDC',))
+              CALL_KW                  1
+              POP_TOP
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object blit at 0x000001696B71B9A0, file "matplotlib/backends/backend_wxagg.py", line 19>:
+ 19           RESUME                   0
+
+ 21           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_create_bitmap + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (bitmap)
+
+ 22           LOAD_FAST                1 (bbox)
+              POP_JUMP_IF_NOT_NONE     7 (to L1)
+
+ 23           LOAD_FAST_LOAD_FAST     32 (bitmap, self)
+              STORE_ATTR               1 (bitmap)
+              JUMP_FORWARD           244 (to L2)
+
+ 25   L1:     LOAD_GLOBAL              4 (wx)
+              LOAD_ATTR                6 (MemoryDC)
+              PUSH_NULL
+              LOAD_FAST                2 (bitmap)
+              CALL                     1
+              STORE_FAST               3 (srcDC)
+
+ 26           LOAD_GLOBAL              4 (wx)
+              LOAD_ATTR                6 (MemoryDC)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (bitmap)
+              CALL                     1
+              STORE_FAST               4 (destDC)
+
+ 27           LOAD_GLOBAL              9 (int + NULL)
+              LOAD_FAST                1 (bbox)
+              LOAD_ATTR               10 (x0)
+              CALL                     1
+              STORE_FAST               5 (x)
+
+ 28           LOAD_GLOBAL              9 (int + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (bitmap)
+              LOAD_ATTR               13 (GetHeight + NULL|self)
+              CALL                     0
+              LOAD_FAST                1 (bbox)
+              LOAD_ATTR               14 (y1)
+              BINARY_OP               10 (-)
+              CALL                     1
+              STORE_FAST               6 (y)
+
+ 29           LOAD_FAST                4 (destDC)
+              LOAD_ATTR               17 (Blit + NULL|self)
+              LOAD_FAST_LOAD_FAST     86 (x, y)
+              LOAD_GLOBAL              9 (int + NULL)
+              LOAD_FAST                1 (bbox)
+              LOAD_ATTR               18 (width)
+              CALL                     1
+              LOAD_GLOBAL              9 (int + NULL)
+              LOAD_FAST                1 (bbox)
+              LOAD_ATTR               20 (height)
+              CALL                     1
+              LOAD_FAST_LOAD_FAST     53 (srcDC, x)
+              LOAD_FAST                6 (y)
+              CALL                     7
+              POP_TOP
+
+ 30           LOAD_FAST                4 (destDC)
+              LOAD_ATTR               23 (SelectObject + NULL|self)
+              LOAD_GLOBAL              4 (wx)
+              LOAD_ATTR               24 (NullBitmap)
+              CALL                     1
+              POP_TOP
+
+ 31           LOAD_FAST                3 (srcDC)
+              LOAD_ATTR               23 (SelectObject + NULL|self)
+              LOAD_GLOBAL              4 (wx)
+              LOAD_ATTR               24 (NullBitmap)
+              CALL                     1
+              POP_TOP
+
+ 32   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               27 (gui_repaint + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _create_bitmap at 0x000001696B858DB0, file "matplotlib/backends/backend_wxagg.py", line 34>:
+ 34           RESUME                   0
+
+ 36           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (get_renderer + NULL|self)
+              CALL                     0
+              LOAD_ATTR                3 (buffer_rgba + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (rgba)
+
+ 37           LOAD_FAST                1 (rgba)
+              LOAD_ATTR                4 (shape)
+              UNPACK_SEQUENCE          3
+              STORE_FAST_STORE_FAST   35 (h, w)
+              STORE_FAST               4 (_)
+
+ 38           LOAD_GLOBAL              6 (wx)
+              LOAD_ATTR                8 (Bitmap)
+              LOAD_ATTR               11 (FromBufferRGBA + NULL|self)
+              LOAD_FAST_LOAD_FAST     50 (w, h)
+              LOAD_FAST                1 (rgba)
+              CALL                     3
+              STORE_FAST               5 (bitmap)
+
+ 39           LOAD_FAST                5 (bitmap)
+              LOAD_ATTR               13 (SetScaleFactor + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (GetDPIScaleFactor + NULL|self)
+              CALL                     0
+              CALL                     1
+              POP_TOP
+
+ 40           LOAD_FAST                5 (bitmap)
+              RETURN_VALUE
+
+Disassembly of <code object _BackendWxAgg at 0x000001696B8FE170, file "matplotlib/backends/backend_wxagg.py", line 43>:
+ 43           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_BackendWxAgg')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (43)
+              STORE_NAME               3 (__firstlineno__)
+
+ 45           LOAD_NAME                4 (FigureCanvasWxAgg)
+              STORE_NAME               5 (FigureCanvas)
+              LOAD_CONST               2 (())
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             3 (None)

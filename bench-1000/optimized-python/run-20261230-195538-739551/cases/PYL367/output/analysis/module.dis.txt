@@ -1,0 +1,914 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\n*****\nLaTeX\n*****\n\nExport NetworkX graphs in LaTeX format using the TikZ library within TeX/LaTeX.\nUsually, you will want the drawing to appear in a figure environment so\nyou use ``to_latex(G, caption="A caption")``. If you want the raw\ndrawing commands without a figure environment use :func:`to_latex_raw`.\nAnd if you want to write to a file instead of just returning the latex\ncode as a string, use ``write_latex(G, "filename.tex", caption="A caption")``.\n\nTo construct a figure with subfigures for each graph to be shown, provide\n``to_latex`` or ``write_latex`` a list of graphs, a list of subcaptions,\nand a number of rows of subfigures inside the figure.\n\nTo be able to refer to the figures or subfigures in latex using ``\\\\ref``,\nthe keyword ``latex_label`` is available for figures and `sub_labels` for\na list of labels, one for each subfigure.\n\nWe intend to eventually provide an interface to the TikZ Graph\nfeatures which include e.g. layout algorithms.\n\nLet us know via github what you\'d like to see available, or better yet\ngive us some code to do it, or even better make a github pull request\nto add the feature.\n\nThe TikZ approach\n=================\nDrawing options can be stored on the graph as node/edge attributes, or\ncan be provided as dicts keyed by node/edge to a string of the options\nfor that node/edge. Similarly a label can be shown for each node/edge\nby specifying the labels as graph node/edge attributes or by providing\na dict keyed by node/edge to the text to be written for that node/edge.\n\nOptions for the tikzpicture environment (e.g. "[scale=2]") can be provided\nvia a keyword argument. Similarly default node and edge options can be\nprovided through keywords arguments. The default node options are applied\nto the single TikZ "path" that draws all nodes (and no edges). The default edge\noptions are applied to a TikZ "scope" which contains a path for each edge.\n\nExamples\n========\n>>> G = nx.path_graph(3)\n>>> nx.write_latex(G, "just_my_figure.tex", as_document=True)\n>>> nx.write_latex(G, "my_figure.tex", caption="A path graph", latex_label="fig1")\n>>> latex_code = nx.to_latex(G)  # a string rather than a file\n\nYou can change many features of the nodes and edges.\n\n>>> G = nx.path_graph(4, create_using=nx.DiGraph)\n>>> pos = {n: (n, n) for n in G}  # nodes set on a line\n\n>>> G.nodes[0]["style"] = "blue"\n>>> G.nodes[2]["style"] = "line width=3,draw"\n>>> G.nodes[3]["label"] = "Stop"\n>>> G.edges[(0, 1)]["label"] = "1st Step"\n>>> G.edges[(0, 1)]["label_opts"] = "near start"\n>>> G.edges[(1, 2)]["style"] = "line width=3"\n>>> G.edges[(1, 2)]["label"] = "2nd Step"\n>>> G.edges[(2, 3)]["style"] = "green"\n>>> G.edges[(2, 3)]["label"] = "3rd Step"\n>>> G.edges[(2, 3)]["label_opts"] = "near end"\n\n>>> nx.write_latex(G, "latex_graph.tex", pos=pos, as_document=True)\n\nThen compile the LaTeX using something like ``pdflatex latex_graph.tex``\nand view the pdf file created: ``latex_graph.pdf``.\n\nIf you want **subfigures** each containing one graph, you can input a list of graphs.\n\n>>> H1 = nx.path_graph(4)\n>>> H2 = nx.complete_graph(4)\n>>> H3 = nx.path_graph(8)\n>>> H4 = nx.complete_graph(8)\n>>> graphs = [H1, H2, H3, H4]\n>>> caps = ["Path 4", "Complete graph 4", "Path 8", "Complete graph 8"]\n>>> lbls = ["fig2a", "fig2b", "fig2c", "fig2d"]\n>>> nx.write_latex(graphs, "subfigs.tex", n_rows=2, sub_captions=caps, sub_labels=lbls)\n>>> latex_code = nx.to_latex(graphs, n_rows=2, sub_captions=caps, sub_labels=lbls)\n\n>>> node_color = {0: "red", 1: "orange", 2: "blue", 3: "gray!90"}\n>>> edge_width = {e: "line width=1.5" for e in H3.edges}\n>>> pos = nx.circular_layout(H3)\n>>> latex_code = nx.to_latex(H3, pos, node_options=node_color, edge_options=edge_width)\n>>> print(latex_code)\n\\documentclass{report}\n\\usepackage{tikz}\n\\usepackage{subcaption}\n<BLANKLINE>\n\\begin{document}\n\\begin{figure}\n  \\begin{tikzpicture}\n      \\draw\n        (1.0, 0.0) node[red] (0){0}\n        (0.707, 0.707) node[orange] (1){1}\n        (-0.0, 1.0) node[blue] (2){2}\n        (-0.707, 0.707) node[gray!90] (3){3}\n        (-1.0, -0.0) node (4){4}\n        (-0.707, -0.707) node (5){5}\n        (0.0, -1.0) node (6){6}\n        (0.707, -0.707) node (7){7};\n      \\begin{scope}[-]\n        \\draw[line width=1.5] (0) to (1);\n        \\draw[line width=1.5] (1) to (2);\n        \\draw[line width=1.5] (2) to (3);\n        \\draw[line width=1.5] (3) to (4);\n        \\draw[line width=1.5] (4) to (5);\n        \\draw[line width=1.5] (5) to (6);\n        \\draw[line width=1.5] (6) to (7);\n      \\end{scope}\n    \\end{tikzpicture}\n\\end{figure}\n\\end{document}\n\nNotes\n-----\nIf you want to change the preamble/postamble of the figure/document/subfigure\nenvironment, use the keyword arguments: `figure_wrapper`, `document_wrapper`,\n`subfigure_wrapper`. The default values are stored in private variables\ne.g. ``nx.nx_layout._DOCUMENT_WRAPPER``\n\nReferences\n----------\nTikZ:          https://tikz.dev/\n\nTikZ options details:   https://tikz.dev/tikz-actions\n')
+              STORE_NAME               0 (__doc__)
+
+130           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (networkx)
+              STORE_NAME               2 (nx)
+
+132           BUILD_LIST               0
+              LOAD_CONST               3 (('to_latex_raw', 'to_latex', 'write_latex'))
+              LIST_EXTEND              1
+              STORE_NAME               3 (__all__)
+
+139           LOAD_NAME                2 (nx)
+              LOAD_ATTR                8 (utils)
+              LOAD_ATTR               11 (not_implemented_for + NULL|self)
+              LOAD_CONST               4 ('multigraph')
+              CALL                     1
+
+142           NOP
+
+143           NOP
+
+144           NOP
+
+145           NOP
+
+146           NOP
+
+147           NOP
+
+148           NOP
+
+149           NOP
+
+150           NOP
+
+140           LOAD_CONST              22 (('pos', '', '', 'node_options', 'label', '', 'edge_options', 'label', 'edge_label_options'))
+              LOAD_CONST              10 (<code object to_latex_raw at 0x00000147280A6770, file "networkx/drawing/nx_latex.py", line 139>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+139           CALL                     0
+
+140           STORE_NAME               6 (to_latex_raw)
+
+291           LOAD_CONST              11 ('\\documentclass{{report}}\n\\usepackage{{tikz}}\n\\usepackage{{subcaption}}\n\n\\begin{{document}}\n{content}\n\\end{{document}}')
+              STORE_NAME               7 (_DOC_WRAPPER_TIKZ)
+
+300           LOAD_CONST              12 ('\\begin{{figure}}\n{content}{caption}{label}\n\\end{{figure}}')
+              STORE_NAME               8 (_FIG_WRAPPER)
+
+305           LOAD_CONST              13 ('  \\begin{{subfigure}}{{{size}\\textwidth}}\n{content}{caption}{label}\n  \\end{{subfigure}}')
+              STORE_NAME               9 (_SUBFIG_WRAPPER)
+
+312           LOAD_CONST               5 ('pos')
+
+313           LOAD_CONST               6 ('')
+
+314           LOAD_CONST               6 ('')
+
+315           LOAD_CONST               7 ('node_options')
+
+316           LOAD_CONST              14 ('node_label')
+
+317           LOAD_CONST               6 ('')
+
+318           LOAD_CONST               8 ('edge_options')
+
+319           LOAD_CONST              15 ('edge_label')
+
+320           LOAD_CONST               9 ('edge_label_options')
+
+321           LOAD_CONST               6 ('')
+
+322           LOAD_CONST               6 ('')
+
+323           LOAD_CONST               2 (None)
+
+324           LOAD_CONST               2 (None)
+
+325           LOAD_CONST              16 (1)
+
+326           LOAD_CONST              17 (True)
+
+327           LOAD_NAME                7 (_DOC_WRAPPER_TIKZ)
+
+328           LOAD_NAME                8 (_FIG_WRAPPER)
+
+329           LOAD_NAME                9 (_SUBFIG_WRAPPER)
+
+310           BUILD_TUPLE             18
+              LOAD_CONST              18 (<code object to_latex at 0x000001472808AEC0, file "networkx/drawing/nx_latex.py", line 310>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (to_latex)
+
+480           LOAD_NAME                2 (nx)
+              LOAD_ATTR                8 (utils)
+              LOAD_ATTR               23 (open_file + NULL|self)
+              LOAD_CONST              16 (1)
+              LOAD_CONST              19 ('w')
+              LOAD_CONST              20 (('mode',))
+              CALL_KW                  2
+
+481           LOAD_CONST              21 (<code object write_latex at 0x0000014727F22230, file "networkx/drawing/nx_latex.py", line 480>)
+              MAKE_FUNCTION
+
+480           CALL                     0
+
+481           STORE_NAME              12 (write_latex)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object to_latex_raw at 0x00000147280A6770, file "networkx/drawing/nx_latex.py", line 139>:
+ 139            RESUME                   0
+
+ 210            LOAD_CONST               1 ('\n    ')
+                STORE_FAST              10 (i4)
+
+ 211            LOAD_CONST               2 ('\n        ')
+                STORE_FAST              11 (i8)
+
+ 215            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                1 (pos)
+                LOAD_GLOBAL              2 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        22 (to L1)
+
+ 216            LOAD_GLOBAL              4 (nx)
+                LOAD_ATTR                6 (get_node_attributes)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (G, pos)
+                CALL                     2
+                STORE_FAST               1 (pos)
+
+ 217    L1:     LOAD_FAST                1 (pos)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        61 (to L6)
+
+ 219            LOAD_GLOBAL              9 (enumerate + NULL)
+                LOAD_FAST                0 (G)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     12 (i)
+                LOAD_FAST_AND_CLEAR     13 (n)
+                SWAP                     3
+        L2:     BUILD_MAP                0
+                SWAP                     2
+                GET_ITER
+        L3:     FOR_ITER                37 (to L4)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  205 (i, n)
+                LOAD_FAST               13 (n)
+                LOAD_CONST               3 ('(')
+                LOAD_GLOBAL             11 (round + NULL)
+                LOAD_CONST               4 (360.0)
+                LOAD_FAST               12 (i)
+                BINARY_OP                5 (*)
+                LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST                0 (G)
+                CALL                     1
+                BINARY_OP               11 (/)
+                LOAD_CONST               5 (3)
+                CALL                     2
+                FORMAT_SIMPLE
+                LOAD_CONST               6 (':2)')
+                BUILD_STRING             3
+                MAP_ADD                  2
+                JUMP_BACKWARD           39 (to L3)
+        L4:     END_FOR
+                POP_TOP
+        L5:     STORE_FAST               1 (pos)
+                STORE_FAST              12 (i)
+                STORE_FAST              13 (n)
+
+ 220    L6:     LOAD_FAST                0 (G)
+                GET_ITER
+        L7:     FOR_ITER               100 (to L12)
+                STORE_FAST              14 (node)
+
+ 221            LOAD_FAST_LOAD_FAST    225 (node, pos)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE       28 (to L8)
+
+ 222            LOAD_GLOBAL              4 (nx)
+                LOAD_ATTR               14 (NetworkXError)
+                PUSH_NULL
+                LOAD_CONST               7 ('node ')
+                LOAD_FAST               14 (node)
+                FORMAT_SIMPLE
+                LOAD_CONST               8 (' has no specified pos ')
+                LOAD_FAST                1 (pos)
+                FORMAT_SIMPLE
+                BUILD_STRING             4
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 223    L8:     LOAD_FAST_LOAD_FAST     30 (pos, node)
+                BINARY_SUBSCR
+                STORE_FAST              15 (posnode)
+
+ 224            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST               15 (posnode)
+                LOAD_GLOBAL             16 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L9)
+                JUMP_BACKWARD           63 (to L7)
+
+ 225    L9:     NOP
+
+ 226   L10:     LOAD_FAST               15 (posnode)
+                UNPACK_SEQUENCE          2
+                STORE_FAST              16 (posx)
+                STORE_FAST              17 (posy)
+
+ 227            LOAD_CONST               3 ('(')
+                LOAD_GLOBAL             11 (round + NULL)
+                LOAD_FAST               16 (posx)
+                LOAD_CONST               5 (3)
+                CALL                     2
+                FORMAT_SIMPLE
+                LOAD_CONST               9 (', ')
+                LOAD_GLOBAL             11 (round + NULL)
+                LOAD_FAST               17 (posy)
+                LOAD_CONST               5 (3)
+                CALL                     2
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (')')
+                BUILD_STRING             5
+                LOAD_FAST_LOAD_FAST     30 (pos, node)
+                STORE_SUBSCR
+       L11:     JUMP_BACKWARD          102 (to L7)
+
+ 220   L12:     END_FOR
+                POP_TOP
+
+ 233            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                4 (node_options)
+                LOAD_GLOBAL              2 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        22 (to L13)
+
+ 234            LOAD_GLOBAL              4 (nx)
+                LOAD_ATTR                6 (get_node_attributes)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      4 (G, node_options)
+                CALL                     2
+                STORE_FAST               4 (node_options)
+
+ 235   L13:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                5 (node_label)
+                LOAD_GLOBAL              2 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        22 (to L14)
+
+ 236            LOAD_GLOBAL              4 (nx)
+                LOAD_ATTR                6 (get_node_attributes)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      5 (G, node_label)
+                CALL                     2
+                STORE_FAST               5 (node_label)
+
+ 237   L14:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                7 (edge_options)
+                LOAD_GLOBAL              2 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        22 (to L15)
+
+ 238            LOAD_GLOBAL              4 (nx)
+                LOAD_ATTR               22 (get_edge_attributes)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      7 (G, edge_options)
+                CALL                     2
+                STORE_FAST               7 (edge_options)
+
+ 239   L15:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                8 (edge_label)
+                LOAD_GLOBAL              2 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        22 (to L16)
+
+ 240            LOAD_GLOBAL              4 (nx)
+                LOAD_ATTR               22 (get_edge_attributes)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      8 (G, edge_label)
+                CALL                     2
+                STORE_FAST               8 (edge_label)
+
+ 241   L16:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                9 (edge_label_options)
+                LOAD_GLOBAL              2 (dict)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        22 (to L17)
+
+ 242            LOAD_GLOBAL              4 (nx)
+                LOAD_ATTR               22 (get_edge_attributes)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      9 (G, edge_label_options)
+                CALL                     2
+                STORE_FAST               9 (edge_label_options)
+
+ 245   L17:     LOAD_FAST                2 (tikz_options)
+                LOAD_CONST              13 ('')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L18)
+                LOAD_CONST              13 ('')
+                JUMP_FORWARD            20 (to L19)
+       L18:     LOAD_CONST              14 ('[')
+                LOAD_FAST                2 (tikz_options)
+                LOAD_ATTR               25 (strip + NULL|self)
+                LOAD_CONST              15 ('[]')
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              16 (']')
+                BUILD_STRING             3
+       L19:     STORE_FAST              19 (topts)
+
+ 246            LOAD_FAST                3 (default_node_options)
+                LOAD_CONST              13 ('')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L20)
+                LOAD_CONST              13 ('')
+                JUMP_FORWARD            20 (to L21)
+       L20:     LOAD_CONST              14 ('[')
+                LOAD_FAST                3 (default_node_options)
+                LOAD_ATTR               25 (strip + NULL|self)
+                LOAD_CONST              15 ('[]')
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              16 (']')
+                BUILD_STRING             3
+       L21:     STORE_FAST              20 (defn)
+
+ 247            LOAD_FAST                0 (G)
+                LOAD_ATTR               27 (is_directed + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L22)
+                LOAD_CONST              17 ('->')
+                JUMP_FORWARD             1 (to L23)
+       L22:     LOAD_CONST              18 ('-')
+       L23:     FORMAT_SIMPLE
+                STORE_FAST              21 (linestyle)
+
+ 248            LOAD_FAST                6 (default_edge_options)
+                LOAD_CONST              13 ('')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        9 (to L24)
+
+ 249            LOAD_CONST              14 ('[')
+                LOAD_FAST               21 (linestyle)
+                BINARY_OP                0 (+)
+                LOAD_CONST              16 (']')
+                BINARY_OP                0 (+)
+                STORE_FAST              22 (defe)
+                JUMP_FORWARD            33 (to L26)
+
+ 250   L24:     LOAD_CONST              18 ('-')
+                LOAD_FAST                6 (default_edge_options)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        3 (to L25)
+
+ 251            LOAD_FAST                6 (default_edge_options)
+                STORE_FAST              22 (defe)
+                JUMP_FORWARD            24 (to L26)
+
+ 253   L25:     LOAD_CONST              14 ('[')
+                LOAD_FAST               21 (linestyle)
+                FORMAT_SIMPLE
+                LOAD_CONST              19 (',')
+                LOAD_FAST                6 (default_edge_options)
+                LOAD_ATTR               25 (strip + NULL|self)
+                LOAD_CONST              15 ('[]')
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              16 (']')
+                BUILD_STRING             5
+                STORE_FAST              22 (defe)
+
+ 256   L26:     LOAD_CONST              20 ('  \\begin{tikzpicture}')
+                LOAD_FAST               19 (topts)
+                BINARY_OP                0 (+)
+                STORE_FAST              23 (result)
+
+ 257            LOAD_FAST               23 (result)
+                LOAD_FAST               10 (i4)
+                LOAD_CONST              21 ('  \\draw')
+                BINARY_OP                0 (+)
+                LOAD_FAST               20 (defn)
+                BINARY_OP                0 (+)
+                BINARY_OP               13 (+=)
+                STORE_FAST              23 (result)
+
+ 259            LOAD_FAST                0 (G)
+                GET_ITER
+       L27:     FOR_ITER                73 (to L32)
+                STORE_FAST              13 (n)
+
+ 261            LOAD_FAST_LOAD_FAST    212 (n, node_options)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       23 (to L28)
+                LOAD_CONST              14 ('[')
+                LOAD_FAST_LOAD_FAST     77 (node_options, n)
+                BINARY_SUBSCR
+                LOAD_ATTR               25 (strip + NULL|self)
+                LOAD_CONST              15 ('[]')
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              16 (']')
+                BUILD_STRING             3
+                JUMP_FORWARD             1 (to L29)
+       L28:     LOAD_CONST              13 ('')
+       L29:     STORE_FAST              24 (nopts)
+
+ 263            LOAD_FAST_LOAD_FAST    213 (n, node_label)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        8 (to L30)
+                LOAD_CONST              22 ('{')
+                LOAD_FAST_LOAD_FAST     93 (node_label, n)
+                BINARY_SUBSCR
+                FORMAT_SIMPLE
+                LOAD_CONST              23 ('}')
+                BUILD_STRING             3
+                JUMP_FORWARD             5 (to L31)
+       L30:     LOAD_CONST              22 ('{')
+                LOAD_FAST               13 (n)
+                FORMAT_SIMPLE
+                LOAD_CONST              23 ('}')
+                BUILD_STRING             3
+       L31:     STORE_FAST              25 (ntext)
+
+ 265            LOAD_FAST               23 (result)
+                LOAD_FAST_LOAD_FAST    177 (i8, pos)
+                LOAD_FAST               13 (n)
+                BINARY_SUBSCR
+                FORMAT_SIMPLE
+                LOAD_CONST              24 (' node')
+                LOAD_FAST               24 (nopts)
+                FORMAT_SIMPLE
+                LOAD_CONST              25 (' (')
+                LOAD_FAST               13 (n)
+                FORMAT_SIMPLE
+                LOAD_CONST              10 (')')
+                LOAD_FAST               25 (ntext)
+                FORMAT_SIMPLE
+                BUILD_STRING             7
+                BINARY_OP                0 (+)
+                BINARY_OP               13 (+=)
+                STORE_FAST              23 (result)
+                JUMP_BACKWARD           75 (to L27)
+
+ 259   L32:     END_FOR
+                POP_TOP
+
+ 266            LOAD_FAST               23 (result)
+                LOAD_CONST              26 (';\n')
+                BINARY_OP               13 (+=)
+                STORE_FAST              23 (result)
+
+ 269            LOAD_FAST               23 (result)
+                LOAD_CONST              27 ('      \\begin{scope}')
+                LOAD_FAST               22 (defe)
+                BINARY_OP                0 (+)
+                BINARY_OP               13 (+=)
+                STORE_FAST              23 (result)
+
+ 270            LOAD_FAST                0 (G)
+                LOAD_ATTR               28 (edges)
+                GET_ITER
+       L33:     FOR_ITER               146 (to L43)
+                STORE_FAST              26 (edge)
+
+ 271            LOAD_FAST               26 (edge)
+                LOAD_CONST              28 (None)
+                LOAD_CONST              29 (2)
+                BINARY_SLICE
+                UNPACK_SEQUENCE          2
+                STORE_FAST              27 (u)
+                STORE_FAST              28 (v)
+
+ 272            LOAD_FAST               26 (edge)
+                LOAD_FAST                7 (edge_options)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       21 (to L34)
+                LOAD_FAST                7 (edge_options)
+                LOAD_FAST               26 (edge)
+                BINARY_SUBSCR
+                FORMAT_SIMPLE
+                LOAD_ATTR               25 (strip + NULL|self)
+                LOAD_CONST              15 ('[]')
+                CALL                     1
+                JUMP_FORWARD             1 (to L35)
+       L34:     LOAD_CONST              13 ('')
+       L35:     STORE_FAST              29 (e_opts)
+
+ 274            LOAD_FAST               27 (u)
+                LOAD_FAST               28 (v)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       11 (to L36)
+                LOAD_CONST              30 ('loop')
+                LOAD_FAST               29 (e_opts)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE        5 (to L36)
+
+ 275            LOAD_CONST              31 ('loop,')
+                LOAD_FAST               29 (e_opts)
+                BINARY_OP                0 (+)
+                STORE_FAST              29 (e_opts)
+
+ 276   L36:     LOAD_FAST               29 (e_opts)
+                LOAD_CONST              13 ('')
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE        6 (to L37)
+                LOAD_CONST              14 ('[')
+                LOAD_FAST               29 (e_opts)
+                FORMAT_SIMPLE
+                LOAD_CONST              16 (']')
+                BUILD_STRING             3
+                JUMP_FORWARD             1 (to L38)
+       L37:     LOAD_CONST              13 ('')
+       L38:     STORE_FAST              29 (e_opts)
+
+ 279            LOAD_FAST               26 (edge)
+                LOAD_FAST                9 (edge_label_options)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        5 (to L39)
+                LOAD_FAST                9 (edge_label_options)
+                LOAD_FAST               26 (edge)
+                BINARY_SUBSCR
+                JUMP_FORWARD             1 (to L40)
+       L39:     LOAD_CONST              13 ('')
+       L40:     STORE_FAST              30 (els)
+
+ 281            LOAD_CONST              14 ('[')
+                LOAD_FAST               30 (els)
+                LOAD_ATTR               25 (strip + NULL|self)
+                LOAD_CONST              15 ('[]')
+                CALL                     1
+                FORMAT_SIMPLE
+                LOAD_CONST              16 (']')
+                BUILD_STRING             3
+                STORE_FAST              30 (els)
+
+ 283            LOAD_FAST               26 (edge)
+                LOAD_FAST                8 (edge_label)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       12 (to L41)
+                LOAD_CONST              24 (' node')
+                LOAD_FAST               30 (els)
+                FORMAT_SIMPLE
+                LOAD_CONST              32 (' {')
+                LOAD_FAST                8 (edge_label)
+                LOAD_FAST               26 (edge)
+                BINARY_SUBSCR
+                FORMAT_SIMPLE
+                LOAD_CONST              23 ('}')
+                BUILD_STRING             5
+                JUMP_FORWARD             1 (to L42)
+       L41:     LOAD_CONST              13 ('')
+       L42:     STORE_FAST              31 (e_label)
+
+ 285            LOAD_FAST               23 (result)
+                LOAD_FAST               11 (i8)
+                LOAD_CONST              33 ('\\draw')
+                LOAD_FAST               29 (e_opts)
+                FORMAT_SIMPLE
+                LOAD_CONST              25 (' (')
+                LOAD_FAST               27 (u)
+                FORMAT_SIMPLE
+                LOAD_CONST              34 (') to')
+                LOAD_FAST               31 (e_label)
+                FORMAT_SIMPLE
+                LOAD_CONST              25 (' (')
+                LOAD_FAST               28 (v)
+                FORMAT_SIMPLE
+                LOAD_CONST              35 (');')
+                BUILD_STRING             9
+                BINARY_OP                0 (+)
+                BINARY_OP               13 (+=)
+                STORE_FAST              23 (result)
+                JUMP_BACKWARD          148 (to L33)
+
+ 270   L43:     END_FOR
+                POP_TOP
+
+ 287            LOAD_FAST               23 (result)
+                LOAD_CONST              36 ('\n      \\end{scope}\n    \\end{tikzpicture}\n')
+                BINARY_OP               13 (+=)
+                STORE_FAST              23 (result)
+
+ 288            LOAD_FAST               23 (result)
+                RETURN_VALUE
+
+  --   L44:     SWAP                     2
+                POP_TOP
+
+ 219            SWAP                     3
+                STORE_FAST              13 (n)
+                STORE_FAST              12 (i)
+                RERAISE                  0
+
+  --   L45:     PUSH_EXC_INFO
+
+ 228            LOAD_GLOBAL             18 (TypeError)
+                LOAD_GLOBAL             20 (ValueError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       31 (to L46)
+                POP_TOP
+
+ 229            LOAD_CONST              11 ('position pos[')
+                LOAD_FAST               14 (node)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 ('] is not 2-tuple or a string: ')
+                LOAD_FAST               15 (posnode)
+                FORMAT_SIMPLE
+                BUILD_STRING             4
+                STORE_FAST              18 (msg)
+
+ 230            LOAD_GLOBAL              4 (nx)
+                LOAD_ATTR               14 (NetworkXError)
+                PUSH_NULL
+                LOAD_FAST               18 (msg)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 228   L46:     RERAISE                  0
+
+  --   L47:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L5 -> L44 [3]
+  L10 to L11 -> L45 [1]
+  L45 to L47 -> L47 [2] lasti
+
+Disassembly of <code object to_latex at 0x000001472808AEC0, file "networkx/drawing/nx_latex.py", line 310>:
+310            RESUME                   0
+
+422            LOAD_GLOBAL              1 (hasattr + NULL)
+               LOAD_FAST                0 (Gbunch)
+               LOAD_CONST               1 ('adj')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       21 (to L1)
+
+423            LOAD_GLOBAL              3 (to_latex_raw + NULL)
+
+424            LOAD_FAST                0 (Gbunch)
+
+425            LOAD_FAST                1 (pos)
+
+426            LOAD_FAST                2 (tikz_options)
+
+427            LOAD_FAST                3 (default_node_options)
+
+428            LOAD_FAST                4 (node_options)
+
+429            LOAD_FAST                5 (node_label)
+
+430            LOAD_FAST                6 (default_edge_options)
+
+431            LOAD_FAST                7 (edge_options)
+
+432            LOAD_FAST                8 (edge_label)
+
+433            LOAD_FAST                9 (edge_label_options)
+
+423            CALL                    10
+               STORE_FAST              19 (raw)
+               JUMP_FORWARD           252 (to L14)
+
+436    L1:     LOAD_FAST               18 (subfigure_wrapper)
+               STORE_FAST              20 (sbf)
+
+437            LOAD_CONST               2 (1)
+               LOAD_FAST               14 (n_rows)
+               BINARY_OP               11 (/)
+               STORE_FAST              21 (size)
+
+439            LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST                0 (Gbunch)
+               CALL                     1
+               STORE_FAST              22 (N)
+
+440            LOAD_GLOBAL              7 (isinstance + NULL)
+               LOAD_FAST                1 (pos)
+               LOAD_GLOBAL              8 (str)
+               LOAD_GLOBAL             10 (dict)
+               BINARY_OP                7 (|)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L2)
+
+441            LOAD_FAST                1 (pos)
+               BUILD_LIST               1
+               LOAD_FAST               22 (N)
+               BINARY_OP                5 (*)
+               STORE_FAST               1 (pos)
+
+442    L2:     LOAD_FAST               12 (sub_captions)
+               POP_JUMP_IF_NOT_NONE     6 (to L3)
+
+443            LOAD_CONST               4 ('')
+               BUILD_LIST               1
+               LOAD_FAST               22 (N)
+               BINARY_OP                5 (*)
+               STORE_FAST              12 (sub_captions)
+
+444    L3:     LOAD_FAST               13 (sub_labels)
+               POP_JUMP_IF_NOT_NONE     6 (to L4)
+
+445            LOAD_CONST               4 ('')
+               BUILD_LIST               1
+               LOAD_FAST               22 (N)
+               BINARY_OP                5 (*)
+               STORE_FAST              13 (sub_labels)
+
+446    L4:     LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST                0 (Gbunch)
+               CALL                     1
+               LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST                1 (pos)
+               CALL                     1
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       31 (to L5)
+               LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST               12 (sub_captions)
+               CALL                     1
+               SWAP                     2
+               COPY                     2
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       15 (to L5)
+               LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST               13 (sub_labels)
+               CALL                     1
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE        24 (to L7)
+               JUMP_FORWARD             1 (to L6)
+       L5:     POP_TOP
+
+447    L6:     LOAD_GLOBAL             12 (nx)
+               LOAD_ATTR               14 (NetworkXError)
+               PUSH_NULL
+
+448            LOAD_CONST               5 ('length of Gbunch, sub_captions and sub_figures must agree')
+
+447            CALL                     1
+               RAISE_VARARGS            1
+
+451    L7:     LOAD_CONST               4 ('')
+               STORE_FAST              19 (raw)
+
+452            LOAD_GLOBAL             17 (zip + NULL)
+               LOAD_FAST_LOAD_FAST      1 (Gbunch, pos)
+               LOAD_FAST_LOAD_FAST    205 (sub_captions, sub_labels)
+               CALL                     4
+               GET_ITER
+       L8:     FOR_ITER                84 (to L13)
+               UNPACK_SEQUENCE          4
+               STORE_FAST              23 (G)
+               STORE_FAST               1 (pos)
+               STORE_FAST              24 (subcap)
+               STORE_FAST              25 (sublbl)
+
+453            LOAD_GLOBAL              3 (to_latex_raw + NULL)
+
+454            LOAD_FAST               23 (G)
+
+455            LOAD_FAST                1 (pos)
+
+456            LOAD_FAST                2 (tikz_options)
+
+457            LOAD_FAST                3 (default_node_options)
+
+458            LOAD_FAST                4 (node_options)
+
+459            LOAD_FAST                5 (node_label)
+
+460            LOAD_FAST                6 (default_edge_options)
+
+461            LOAD_FAST                7 (edge_options)
+
+462            LOAD_FAST                8 (edge_label)
+
+463            LOAD_FAST                9 (edge_label_options)
+
+453            CALL                    10
+               STORE_FAST              26 (subraw)
+
+465            LOAD_FAST               24 (subcap)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L9)
+               LOAD_CONST               6 ('    \\caption{')
+               LOAD_FAST               24 (subcap)
+               FORMAT_SIMPLE
+               LOAD_CONST               7 ('}')
+               BUILD_STRING             3
+               JUMP_FORWARD             1 (to L10)
+       L9:     LOAD_CONST               4 ('')
+      L10:     STORE_FAST              27 (cap)
+
+466            LOAD_FAST               25 (sublbl)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L11)
+               LOAD_CONST               8 ('\\label{')
+               LOAD_FAST               25 (sublbl)
+               FORMAT_SIMPLE
+               LOAD_CONST               7 ('}')
+               BUILD_STRING             3
+               JUMP_FORWARD             1 (to L12)
+      L11:     LOAD_CONST               4 ('')
+      L12:     STORE_FAST              28 (lbl)
+
+467            LOAD_FAST               19 (raw)
+               LOAD_FAST               20 (sbf)
+               LOAD_ATTR               19 (format + NULL|self)
+               LOAD_FAST               21 (size)
+               LOAD_FAST               26 (subraw)
+               LOAD_FAST               27 (cap)
+               LOAD_FAST               28 (lbl)
+               LOAD_CONST               9 (('size', 'content', 'caption', 'label'))
+               CALL_KW                  4
+               BINARY_OP               13 (+=)
+               STORE_FAST              19 (raw)
+
+468            LOAD_FAST               19 (raw)
+               LOAD_CONST              10 ('\n')
+               BINARY_OP               13 (+=)
+               STORE_FAST              19 (raw)
+               JUMP_BACKWARD           86 (to L8)
+
+452   L13:     END_FOR
+               POP_TOP
+
+471   L14:     LOAD_FAST               19 (raw)
+               LOAD_CONST               3 (None)
+               LOAD_CONST              11 (-1)
+               BINARY_SLICE
+               STORE_FAST              19 (raw)
+
+472            LOAD_FAST               10 (caption)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L15)
+               LOAD_CONST              12 ('\n  \\caption{')
+               LOAD_FAST               10 (caption)
+               FORMAT_SIMPLE
+               LOAD_CONST               7 ('}')
+               BUILD_STRING             3
+               JUMP_FORWARD             1 (to L16)
+      L15:     LOAD_CONST               4 ('')
+      L16:     STORE_FAST              27 (cap)
+
+473            LOAD_FAST               11 (latex_label)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L17)
+               LOAD_CONST               8 ('\\label{')
+               LOAD_FAST               11 (latex_label)
+               FORMAT_SIMPLE
+               LOAD_CONST               7 ('}')
+               BUILD_STRING             3
+               JUMP_FORWARD             1 (to L18)
+      L17:     LOAD_CONST               4 ('')
+      L18:     STORE_FAST              28 (lbl)
+
+474            LOAD_FAST               17 (figure_wrapper)
+               LOAD_ATTR               19 (format + NULL|self)
+               LOAD_FAST               19 (raw)
+               LOAD_FAST               27 (cap)
+               LOAD_FAST               28 (lbl)
+               LOAD_CONST              13 (('content', 'caption', 'label'))
+               CALL_KW                  3
+               STORE_FAST              29 (fig)
+
+475            LOAD_FAST               15 (as_document)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       15 (to L19)
+
+476            LOAD_FAST               16 (document_wrapper)
+               LOAD_ATTR               19 (format + NULL|self)
+               LOAD_FAST               29 (fig)
+               LOAD_CONST              14 (('content',))
+               CALL_KW                  1
+               RETURN_VALUE
+
+477   L19:     LOAD_FAST               29 (fig)
+               RETURN_VALUE
+
+Disassembly of <code object write_latex at 0x0000014727F22230, file "networkx/drawing/nx_latex.py", line 480>:
+480           RESUME                   0
+
+570           LOAD_FAST                1 (path)
+              LOAD_ATTR                1 (write + NULL|self)
+              LOAD_GLOBAL              3 (to_latex + NULL)
+              LOAD_FAST                0 (Gbunch)
+              BUILD_TUPLE              1
+              BUILD_MAP                0
+              LOAD_FAST                2 (options)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

@@ -1,0 +1,393 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nThin wrappers around `concurrent.futures`.\n')
+              STORE_NAME               0 (__doc__)
+
+  4           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('contextmanager',))
+              IMPORT_NAME              1 (contextlib)
+              IMPORT_FROM              2 (contextmanager)
+              STORE_NAME               2 (contextmanager)
+              POP_TOP
+
+  5           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('length_hint',))
+              IMPORT_NAME              3 (operator)
+              IMPORT_FROM              4 (length_hint)
+              STORE_NAME               4 (length_hint)
+              POP_TOP
+
+  6           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('cpu_count',))
+              IMPORT_NAME              5 (os)
+              IMPORT_FROM              6 (cpu_count)
+              STORE_NAME               6 (cpu_count)
+              POP_TOP
+
+  8           LOAD_CONST               5 (2)
+              LOAD_CONST               6 (('tqdm',))
+              IMPORT_NAME              7 (auto)
+              IMPORT_FROM              8 (tqdm)
+              STORE_NAME               9 (tqdm_auto)
+              POP_TOP
+
+  9           LOAD_CONST               5 (2)
+              LOAD_CONST               7 (('TqdmWarning',))
+              IMPORT_NAME             10 (std)
+              IMPORT_FROM             11 (TqdmWarning)
+              STORE_NAME              11 (TqdmWarning)
+              POP_TOP
+
+ 11           LOAD_CONST               8 ('github.com/')
+              LOAD_CONST               9 ('casperdcl')
+              BUILD_LIST               1
+              BUILD_MAP                1
+              STORE_NAME              12 (__author__)
+
+ 12           LOAD_CONST              10 ('thread_map')
+              LOAD_CONST              11 ('process_map')
+              BUILD_LIST               2
+              STORE_NAME              13 (__all__)
+
+ 15           LOAD_NAME                2 (contextmanager)
+
+ 16           LOAD_CONST              17 (('',))
+              LOAD_CONST              12 (<code object ensure_lock at 0x0000028CF2C1EF10, file "tqdm/contrib/concurrent.py", line 15>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 15           CALL                     0
+
+ 16           STORE_NAME              14 (ensure_lock)
+
+ 29           LOAD_CONST              13 (<code object _executor_map at 0x0000028CF28A61F0, file "tqdm/contrib/concurrent.py", line 29>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (_executor_map)
+
+ 54           LOAD_CONST              14 (<code object thread_map at 0x0000028CF2D00F30, file "tqdm/contrib/concurrent.py", line 54>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (thread_map)
+
+ 72           LOAD_CONST              15 (<code object process_map at 0x0000028CF2C88DB0, file "tqdm/contrib/concurrent.py", line 72>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (process_map)
+              RETURN_CONST            16 (None)
+
+Disassembly of <code object ensure_lock at 0x0000028CF2C1EF10, file "tqdm/contrib/concurrent.py", line 15>:
+  15           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  18           LOAD_GLOBAL              1 (getattr + NULL)
+               LOAD_FAST                0 (tqdm_class)
+               LOAD_CONST               1 ('_lock')
+               LOAD_CONST               2 (None)
+               CALL                     3
+               STORE_FAST               2 (old_lock)
+
+  19           LOAD_FAST                2 (old_lock)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        16 (to L2)
+               POP_TOP
+               LOAD_FAST                0 (tqdm_class)
+               LOAD_ATTR                3 (get_lock + NULL|self)
+               CALL                     0
+       L2:     STORE_FAST               3 (lock)
+
+  20           LOAD_GLOBAL              1 (getattr + NULL)
+               LOAD_FAST_LOAD_FAST     49 (lock, lock_name)
+               LOAD_FAST                3 (lock)
+               CALL                     3
+               STORE_FAST               3 (lock)
+
+  21           LOAD_FAST                0 (tqdm_class)
+               LOAD_ATTR                5 (set_lock + NULL|self)
+               LOAD_FAST                3 (lock)
+               CALL                     1
+               POP_TOP
+
+  22           LOAD_FAST                3 (lock)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+  23           LOAD_FAST                2 (old_lock)
+               POP_JUMP_IF_NOT_NONE     3 (to L3)
+
+  24           LOAD_FAST                0 (tqdm_class)
+               DELETE_ATTR              3 (_lock)
+               RETURN_CONST             2 (None)
+
+  26   L3:     LOAD_FAST                0 (tqdm_class)
+               LOAD_ATTR                5 (set_lock + NULL|self)
+               LOAD_FAST                2 (old_lock)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             2 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _executor_map at 0x0000028CF28A61F0, file "tqdm/contrib/concurrent.py", line 29>:
+  29            RESUME                   0
+
+  40            LOAD_FAST                3 (tqdm_kwargs)
+                LOAD_ATTR                1 (copy + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (kwargs)
+
+  41            LOAD_CONST               1 ('total')
+                LOAD_FAST                4 (kwargs)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE       17 (to L1)
+
+  42            LOAD_GLOBAL              3 (length_hint + NULL)
+                LOAD_FAST                2 (iterables)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                CALL                     1
+                LOAD_FAST                4 (kwargs)
+                LOAD_CONST               1 ('total')
+                STORE_SUBSCR
+
+  43    L1:     LOAD_FAST                4 (kwargs)
+                LOAD_ATTR                5 (pop + NULL|self)
+                LOAD_CONST               3 ('tqdm_class')
+                LOAD_GLOBAL              6 (tqdm_auto)
+                CALL                     2
+                STORE_FAST               5 (tqdm_class)
+
+  44            LOAD_FAST                4 (kwargs)
+                LOAD_ATTR                5 (pop + NULL|self)
+                LOAD_CONST               4 ('max_workers')
+                LOAD_GLOBAL              9 (min + NULL)
+                LOAD_CONST               5 (32)
+                LOAD_GLOBAL             11 (cpu_count + NULL)
+                CALL                     0
+                LOAD_CONST               6 (4)
+                BINARY_OP                0 (+)
+                CALL                     2
+                CALL                     2
+                STORE_FAST               6 (max_workers)
+
+  45            LOAD_FAST                4 (kwargs)
+                LOAD_ATTR                5 (pop + NULL|self)
+                LOAD_CONST               7 ('chunksize')
+                LOAD_CONST               8 (1)
+                CALL                     2
+                STORE_FAST               7 (chunksize)
+
+  46            LOAD_FAST                4 (kwargs)
+                LOAD_ATTR                5 (pop + NULL|self)
+                LOAD_CONST               9 ('lock_name')
+                LOAD_CONST              10 ('')
+                CALL                     2
+                STORE_FAST               8 (lock_name)
+
+  47            LOAD_GLOBAL             13 (ensure_lock + NULL)
+                LOAD_FAST_LOAD_FAST     88 (tqdm_class, lock_name)
+                LOAD_CONST              11 (('lock_name',))
+                CALL_KW                  2
+                BEFORE_WITH
+        L2:     STORE_FAST               9 (lk)
+
+  49            LOAD_FAST                0 (PoolExecutor)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    101 (max_workers, tqdm_class)
+                LOAD_ATTR               14 (set_lock)
+
+  50            LOAD_FAST                9 (lk)
+                BUILD_TUPLE              1
+
+  49            LOAD_CONST              12 (('max_workers', 'initializer', 'initargs'))
+                CALL_KW                  3
+                BEFORE_WITH
+
+  50    L3:     STORE_FAST              10 (ex)
+
+  51            LOAD_GLOBAL             17 (list + NULL)
+                LOAD_FAST                5 (tqdm_class)
+                PUSH_NULL
+                LOAD_FAST               10 (ex)
+                LOAD_ATTR               18 (map)
+                PUSH_NULL
+                LOAD_FAST                1 (fn)
+                BUILD_LIST               1
+                LOAD_FAST                2 (iterables)
+                LIST_EXTEND              1
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                LOAD_CONST               7 ('chunksize')
+                LOAD_FAST                7 (chunksize)
+                BUILD_MAP                1
+                CALL_FUNCTION_EX         1
+                BUILD_TUPLE              1
+                BUILD_MAP                0
+                LOAD_FAST                4 (kwargs)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX         1
+                CALL                     1
+
+  49    L4:     SWAP                     2
+                LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                CALL                     2
+                POP_TOP
+
+  47    L5:     SWAP                     2
+                LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+  49    L6:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L7)
+                RERAISE                  2
+        L7:     POP_TOP
+        L8:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_FORWARD             3 (to L10)
+
+  --    L9:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+  49   L10:     NOP
+
+  47            LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                LOAD_CONST              13 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST            13 (None)
+       L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L12)
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST            13 (None)
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L11 [1] lasti
+  L3 to L4 -> L6 [2] lasti
+  L4 to L5 -> L11 [1] lasti
+  L6 to L8 -> L9 [4] lasti
+  L8 to L10 -> L11 [1] lasti
+  L11 to L13 -> L14 [3] lasti
+
+Disassembly of <code object thread_map at 0x0000028CF2D00F30, file "tqdm/contrib/concurrent.py", line 54>:
+ 54           RESUME                   0
+
+ 68           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('ThreadPoolExecutor',))
+              IMPORT_NAME              0 (concurrent.futures)
+              IMPORT_FROM              1 (ThreadPoolExecutor)
+              STORE_FAST               3 (ThreadPoolExecutor)
+              POP_TOP
+
+ 69           LOAD_GLOBAL              5 (_executor_map + NULL)
+              LOAD_FAST_LOAD_FAST     48 (ThreadPoolExecutor, fn)
+              BUILD_LIST               2
+              LOAD_FAST                1 (iterables)
+              LIST_EXTEND              1
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              BUILD_MAP                0
+              LOAD_FAST                2 (tqdm_kwargs)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              RETURN_VALUE
+
+Disassembly of <code object process_map at 0x0000028CF2C88DB0, file "tqdm/contrib/concurrent.py", line 72>:
+ 72           RESUME                   0
+
+ 91           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('ProcessPoolExecutor',))
+              IMPORT_NAME              0 (concurrent.futures)
+              IMPORT_FROM              1 (ProcessPoolExecutor)
+              STORE_FAST               3 (ProcessPoolExecutor)
+              POP_TOP
+
+ 92           LOAD_FAST                1 (iterables)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       58 (to L1)
+              LOAD_CONST               3 ('chunksize')
+              LOAD_FAST                2 (tqdm_kwargs)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       52 (to L1)
+
+ 95           LOAD_GLOBAL              5 (max + NULL)
+              LOAD_GLOBAL              7 (map + NULL)
+              LOAD_GLOBAL              8 (length_hint)
+              LOAD_FAST                1 (iterables)
+              CALL                     2
+              CALL                     1
+              STORE_FAST               4 (longest_iterable_len)
+
+ 96           LOAD_FAST                4 (longest_iterable_len)
+              LOAD_CONST               4 (1000)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       21 (to L1)
+
+ 97           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('warn',))
+              IMPORT_NAME              5 (warnings)
+              IMPORT_FROM              6 (warn)
+              STORE_FAST               5 (warn)
+              POP_TOP
+
+ 98           LOAD_FAST                5 (warn)
+              PUSH_NULL
+              LOAD_CONST               6 ('Iterable length %d > 1000 but `chunksize` is not set. This may seriously degrade multiprocess performance. Set `chunksize=1` or more.')
+
+100           LOAD_FAST                4 (longest_iterable_len)
+
+ 98           BINARY_OP                6 (%)
+
+101           LOAD_GLOBAL             14 (TqdmWarning)
+              LOAD_CONST               7 (2)
+
+ 98           LOAD_CONST               8 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+102   L1:     LOAD_CONST               9 ('lock_name')
+              LOAD_FAST                2 (tqdm_kwargs)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       21 (to L2)
+
+103           LOAD_FAST                2 (tqdm_kwargs)
+              LOAD_ATTR               17 (copy + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (tqdm_kwargs)
+
+104           LOAD_CONST              10 ('mp_lock')
+              LOAD_FAST                2 (tqdm_kwargs)
+              LOAD_CONST               9 ('lock_name')
+              STORE_SUBSCR
+
+105   L2:     LOAD_GLOBAL             19 (_executor_map + NULL)
+              LOAD_FAST_LOAD_FAST     48 (ProcessPoolExecutor, fn)
+              BUILD_LIST               2
+              LOAD_FAST                1 (iterables)
+              LIST_EXTEND              1
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              BUILD_MAP                0
+              LOAD_FAST                2 (tqdm_kwargs)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              RETURN_VALUE

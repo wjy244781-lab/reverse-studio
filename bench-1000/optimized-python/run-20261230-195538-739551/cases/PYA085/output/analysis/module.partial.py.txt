@@ -1,0 +1,21 @@
+import sys
+n = int(sys.argv[1])
+
+class Base:
+    
+    def cost(self):
+        return 10
+
+
+
+class Extra(Base):
+    
+    def cost(self):
+        return __class__().cost() + n
+
+    __static_attributes__ = ()
+    __classcell__ = __class__
+    return __class__
+
+result = Extra().cost()
+print(result)

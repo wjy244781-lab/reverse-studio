@@ -1,0 +1,56 @@
+'''
+Helper functionality for interoperability with stdlib `logging`.
+'''
+import logging
+import sys
+from contextlib import contextmanager
+
+try:
+    from typing import Iterator, List, Optional, Type
+    from std import tqdm as std_tqdm
+    
+    class _TqdmLoggingHandler(logging.StreamHandler):
+        
+        def __init__(self, tqdm_class = std_tqdm):
+            __class__().__init__()
+            self.tqdm_class = tqdm_class
+
+        
+        def emit(self, record):
+            
+            try:
+                msg = self.format(record)
+                msg(file = self.stream)
+                self.flush()
+                return None
+            except (KeyboardInterrupt, SystemExit):
+                raise 
+                self.handleError(record)
+                return None
+
+
+        __static_attributes__ = ('tqdm_class',)
+        __classcell__ = __class__
+        return __class__
+
+    
+    def _is_console_logging_handler(handler):
+        if isinstance(handler, logging.StreamHandler):
+            isinstance(handler, logging.StreamHandler)
+        return handler.stream in {
+            sys.stdout,
+            sys.stderr}
+
+    
+    def _get_first_found_console_logging_handler(handlers):
+        for handler in handlers:
+            if not _is_console_logging_handler(handler):
+                continue
+            handlers
+            return handler
+
+    logging_redirect_tqdm = contextmanager()
+    tqdm_logging_redirect = contextmanager()
+    return None
+except ImportError:
+    continue

@@ -1,0 +1,857 @@
+   0            RESUME                   0
+
+   1            LOAD_CONST               0 ('Utilities for fast persistence of big data, with optional compression.')
+                STORE_NAME               0 (__doc__)
+
+   7            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              1 (contextlib)
+                STORE_NAME               1 (contextlib)
+
+   8            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              2 (io)
+                STORE_NAME               2 (io)
+
+   9            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              3 (pickle)
+                STORE_NAME               3 (pickle)
+
+  10            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              4 (sys)
+                STORE_NAME               4 (sys)
+
+  11            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              5 (warnings)
+                STORE_NAME               5 (warnings)
+
+  13            LOAD_CONST               3 (1)
+                LOAD_CONST               4 (('_COMPRESSORS', '_ZFILE_PREFIX'))
+                IMPORT_NAME              6 (compressor)
+                IMPORT_FROM              7 (_COMPRESSORS)
+                STORE_NAME               7 (_COMPRESSORS)
+                IMPORT_FROM              8 (_ZFILE_PREFIX)
+                STORE_NAME               8 (_ZFILE_PREFIX)
+                POP_TOP
+
+  15            NOP
+
+  16    L1:     LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              9 (numpy)
+                STORE_NAME              10 (np)
+
+  20    L2:     LOAD_NAME                3 (pickle)
+                LOAD_ATTR               24 (_Unpickler)
+                STORE_NAME              13 (Unpickler)
+
+  21            LOAD_NAME                3 (pickle)
+                LOAD_ATTR               28 (_Pickler)
+                STORE_NAME              15 (Pickler)
+
+  22            LOAD_NAME               16 (range)
+                STORE_NAME              17 (xrange)
+
+  25            NOP
+
+  30    L3:     LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME             18 (bz2)
+                STORE_NAME              18 (bz2)
+
+  35    L4:     LOAD_CONST               5 (1048576)
+                STORE_NAME              19 (_IO_BUFFER_SIZE)
+
+  38            LOAD_CONST               6 (<code object _is_raw_file at 0x0000013D35B261F0, file "joblib/numpy_pickle_utils.py", line 38>)
+                MAKE_FUNCTION
+                STORE_NAME              20 (_is_raw_file)
+
+  44            LOAD_CONST               7 (<code object _get_prefixes_max_len at 0x0000013D3595ED30, file "joblib/numpy_pickle_utils.py", line 44>)
+                MAKE_FUNCTION
+                STORE_NAME              21 (_get_prefixes_max_len)
+
+  51            LOAD_CONST               8 (<code object _is_numpy_array_byte_order_mismatch at 0x0000013D358AD7A0, file "joblib/numpy_pickle_utils.py", line 51>)
+                MAKE_FUNCTION
+                STORE_NAME              22 (_is_numpy_array_byte_order_mismatch)
+
+  76            LOAD_CONST               9 (<code object _ensure_native_byte_order at 0x0000013D35AC1790, file "joblib/numpy_pickle_utils.py", line 76>)
+                MAKE_FUNCTION
+                STORE_NAME              23 (_ensure_native_byte_order)
+
+  88            LOAD_CONST              10 (<code object _detect_compressor at 0x0000013D358F7010, file "joblib/numpy_pickle_utils.py", line 88>)
+                MAKE_FUNCTION
+                STORE_NAME              24 (_detect_compressor)
+
+ 120            LOAD_CONST              11 (<code object _buffered_read_file at 0x0000013D35AB0F30, file "joblib/numpy_pickle_utils.py", line 120>)
+                MAKE_FUNCTION
+                STORE_NAME              25 (_buffered_read_file)
+
+ 125            LOAD_CONST              12 (<code object _buffered_write_file at 0x0000013D35AB2630, file "joblib/numpy_pickle_utils.py", line 125>)
+                MAKE_FUNCTION
+                STORE_NAME              26 (_buffered_write_file)
+
+ 130            LOAD_NAME                1 (contextlib)
+                LOAD_ATTR               54 (contextmanager)
+
+ 131            LOAD_CONST              18 ((None,))
+                LOAD_CONST              13 (<code object _validate_fileobject_and_memmap at 0x0000013D35655580, file "joblib/numpy_pickle_utils.py", line 130>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 130            CALL                     0
+
+ 131            STORE_NAME              28 (_validate_fileobject_and_memmap)
+
+ 211            LOAD_CONST              19 ((('zlib', 3),))
+                LOAD_CONST              14 (<code object _write_fileobject at 0x0000013D35A0B290, file "joblib/numpy_pickle_utils.py", line 211>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              29 (_write_fileobject)
+
+ 231            LOAD_CONST              15 (262144)
+                STORE_NAME              30 (BUFFER_SIZE)
+
+ 234            LOAD_CONST              20 (('ran out of data',))
+                LOAD_CONST              16 (<code object _read_bytes at 0x0000013D3598FC30, file "joblib/numpy_pickle_utils.py", line 234>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              31 (_read_bytes)
+
+ 279            LOAD_CONST              17 (<code object _reconstruct at 0x0000013D35A3F370, file "joblib/numpy_pickle_utils.py", line 279>)
+                MAKE_FUNCTION
+                STORE_NAME              32 (_reconstruct)
+                RETURN_CONST             2 (None)
+
+  --    L5:     PUSH_EXC_INFO
+
+  17            LOAD_NAME               11 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L7)
+                POP_TOP
+
+  18            LOAD_CONST               2 (None)
+                STORE_NAME              10 (np)
+        L6:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 100 (to L2)
+
+  17    L7:     RERAISE                  0
+
+  --    L8:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+        L9:     PUSH_EXC_INFO
+
+  31            LOAD_NAME               11 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L11)
+                POP_TOP
+
+  32            LOAD_CONST               2 (None)
+                STORE_NAME              18 (bz2)
+       L10:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 83 (to L4)
+
+  31   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L3 to L4 -> L9 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+  L9 to L10 -> L12 [1] lasti
+  L11 to L12 -> L12 [1] lasti
+
+Disassembly of <code object _is_raw_file at 0x0000013D35B261F0, file "joblib/numpy_pickle_utils.py", line 38>:
+ 38           RESUME                   0
+
+ 40           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                0 (fileobj)
+              LOAD_CONST               1 ('raw')
+              LOAD_FAST                0 (fileobj)
+              CALL                     3
+              STORE_FAST               0 (fileobj)
+
+ 41           LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST                0 (fileobj)
+              LOAD_GLOBAL              4 (io)
+              LOAD_ATTR                6 (FileIO)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _get_prefixes_max_len at 0x0000013D3595ED30, file "joblib/numpy_pickle_utils.py", line 44>:
+  44           RESUME                   0
+
+  46           LOAD_GLOBAL              0 (_COMPRESSORS)
+               LOAD_ATTR                2 (values)
+               PUSH_NULL
+               CALL                     0
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      0 (compressor)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                24 (to L3)
+               STORE_FAST               0 (compressor)
+               LOAD_GLOBAL              5 (len + NULL)
+               LOAD_FAST                0 (compressor)
+               LOAD_ATTR                6 (prefix)
+               CALL                     1
+               LIST_APPEND              2
+               JUMP_BACKWARD           26 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     STORE_FAST               1 (prefixes)
+               STORE_FAST               0 (compressor)
+
+  47           LOAD_FAST                1 (prefixes)
+               LOAD_GLOBAL              5 (len + NULL)
+               LOAD_GLOBAL              8 (_ZFILE_PREFIX)
+               CALL                     1
+               BUILD_LIST               1
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (prefixes)
+
+  48           LOAD_GLOBAL             11 (max + NULL)
+               LOAD_FAST                1 (prefixes)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+  46           SWAP                     2
+               STORE_FAST               0 (compressor)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [2]
+
+Disassembly of <code object _is_numpy_array_byte_order_mismatch at 0x0000013D358AD7A0, file "joblib/numpy_pickle_utils.py", line 51>:
+ 51           RESUME                   0
+
+ 54           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (byteorder)
+              LOAD_CONST               1 ('big')
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      145 (to L1)
+              POP_TOP
+
+ 56           LOAD_FAST                0 (array)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                2 (byteorder)
+              LOAD_CONST               2 ('<')
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE       113 (to L1)
+              POP_TOP
+
+ 58           LOAD_FAST                0 (array)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                2 (byteorder)
+              LOAD_CONST               3 ('|')
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       81 (to L1)
+              POP_TOP
+
+ 59           LOAD_FAST                0 (array)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (fields)
+
+ 58           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       52 (to L1)
+              POP_TOP
+
+ 60           LOAD_GLOBAL              9 (all + NULL)
+              LOAD_CONST               4 (<code object <genexpr> at 0x0000013D35A707A0, file "joblib/numpy_pickle_utils.py", line 60>)
+              MAKE_FUNCTION
+              LOAD_FAST                0 (array)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (fields)
+              LOAD_ATTR               11 (values + NULL|self)
+              CALL                     0
+              GET_ITER
+              CALL                     0
+              CALL                     1
+
+ 53   L1:     COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE       171 (to L2)
+              POP_TOP
+
+ 64           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (byteorder)
+              LOAD_CONST               5 ('little')
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      145 (to L2)
+              POP_TOP
+
+ 66           LOAD_FAST                0 (array)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                2 (byteorder)
+              LOAD_CONST               6 ('>')
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE       113 (to L2)
+              POP_TOP
+
+ 68           LOAD_FAST                0 (array)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                2 (byteorder)
+              LOAD_CONST               3 ('|')
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       81 (to L2)
+              POP_TOP
+
+ 69           LOAD_FAST                0 (array)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (fields)
+
+ 68           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       52 (to L2)
+              POP_TOP
+
+ 70           LOAD_GLOBAL              9 (all + NULL)
+              LOAD_CONST               7 (<code object <genexpr> at 0x0000013D35A72010, file "joblib/numpy_pickle_utils.py", line 70>)
+              MAKE_FUNCTION
+              LOAD_FAST                0 (array)
+              LOAD_ATTR                4 (dtype)
+              LOAD_ATTR                6 (fields)
+              LOAD_ATTR               11 (values + NULL|self)
+              CALL                     0
+              GET_ITER
+              CALL                     0
+              CALL                     1
+
+ 53   L2:     RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x0000013D35A707A0, file "joblib/numpy_pickle_utils.py", line 60>:
+  60           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                22 (to L3)
+               STORE_FAST_LOAD_FAST    17 (e, e)
+               LOAD_CONST               0 (0)
+               BINARY_SUBSCR
+               LOAD_ATTR                0 (byteorder)
+               LOAD_CONST               1 ('<')
+               COMPARE_OP              72 (==)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           24 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             2 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x0000013D35A72010, file "joblib/numpy_pickle_utils.py", line 70>:
+  70           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                22 (to L3)
+               STORE_FAST_LOAD_FAST    17 (e, e)
+               LOAD_CONST               0 (0)
+               BINARY_SUBSCR
+               LOAD_ATTR                0 (byteorder)
+               LOAD_CONST               1 ('>')
+               COMPARE_OP              72 (==)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           24 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             2 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _ensure_native_byte_order at 0x0000013D35AC1790, file "joblib/numpy_pickle_utils.py", line 76>:
+ 76           RESUME                   0
+
+ 81           LOAD_GLOBAL              1 (_is_numpy_array_byte_order_mismatch + NULL)
+              LOAD_FAST                0 (array)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       56 (to L1)
+
+ 82           LOAD_FAST                0 (array)
+              LOAD_ATTR                3 (byteswap + NULL|self)
+              CALL                     0
+              LOAD_ATTR                5 (view + NULL|self)
+              LOAD_FAST                0 (array)
+              LOAD_ATTR                6 (dtype)
+              LOAD_ATTR                9 (newbyteorder + NULL|self)
+              LOAD_CONST               1 ('=')
+              CALL                     1
+              CALL                     1
+              STORE_FAST               0 (array)
+
+ 83   L1:     LOAD_FAST                0 (array)
+              RETURN_VALUE
+
+Disassembly of <code object _detect_compressor at 0x0000013D358F7010, file "joblib/numpy_pickle_utils.py", line 88>:
+ 88           RESUME                   0
+
+100           LOAD_GLOBAL              1 (_get_prefixes_max_len + NULL)
+              CALL                     0
+              STORE_FAST               1 (max_prefix_len)
+
+101           LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST                0 (fileobj)
+              LOAD_CONST               1 ('peek')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+104           LOAD_FAST                0 (fileobj)
+              LOAD_ATTR                5 (peek + NULL|self)
+              LOAD_FAST                1 (max_prefix_len)
+              CALL                     1
+              STORE_FAST               2 (first_bytes)
+              JUMP_FORWARD            34 (to L2)
+
+107   L1:     LOAD_FAST                0 (fileobj)
+              LOAD_ATTR                7 (read + NULL|self)
+              LOAD_FAST                1 (max_prefix_len)
+              CALL                     1
+              STORE_FAST               2 (first_bytes)
+
+108           LOAD_FAST                0 (fileobj)
+              LOAD_ATTR                9 (seek + NULL|self)
+              LOAD_CONST               2 (0)
+              CALL                     1
+              POP_TOP
+
+110   L2:     LOAD_FAST                2 (first_bytes)
+              LOAD_ATTR               11 (startswith + NULL|self)
+              LOAD_GLOBAL             12 (_ZFILE_PREFIX)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        1 (to L3)
+
+111           RETURN_CONST             3 ('compat')
+
+113   L3:     LOAD_GLOBAL             14 (_COMPRESSORS)
+              LOAD_ATTR               16 (items)
+              PUSH_NULL
+              CALL                     0
+              GET_ITER
+      L4:     FOR_ITER                41 (to L6)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (name, compressor)
+
+114           LOAD_FAST                2 (first_bytes)
+              LOAD_ATTR               11 (startswith + NULL|self)
+              LOAD_FAST                4 (compressor)
+              LOAD_ATTR               18 (prefix)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L5)
+              JUMP_BACKWARD           39 (to L4)
+
+115   L5:     LOAD_FAST                3 (name)
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+113   L6:     END_FOR
+              POP_TOP
+
+117           RETURN_CONST             4 ('not-compressed')
+
+Disassembly of <code object _buffered_read_file at 0x0000013D35AB0F30, file "joblib/numpy_pickle_utils.py", line 120>:
+120           RESUME                   0
+
+122           LOAD_GLOBAL              0 (io)
+              LOAD_ATTR                2 (BufferedReader)
+              PUSH_NULL
+              LOAD_FAST                0 (fobj)
+              LOAD_GLOBAL              4 (_IO_BUFFER_SIZE)
+              LOAD_CONST               1 (('buffer_size',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object _buffered_write_file at 0x0000013D35AB2630, file "joblib/numpy_pickle_utils.py", line 125>:
+125           RESUME                   0
+
+127           LOAD_GLOBAL              0 (io)
+              LOAD_ATTR                2 (BufferedWriter)
+              PUSH_NULL
+              LOAD_FAST                0 (fobj)
+              LOAD_GLOBAL              4 (_IO_BUFFER_SIZE)
+              LOAD_CONST               1 (('buffer_size',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object _validate_fileobject_and_memmap at 0x0000013D35655580, file "joblib/numpy_pickle_utils.py", line 130>:
+ 130           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 157           LOAD_GLOBAL              1 (_detect_compressor + NULL)
+               LOAD_FAST                0 (fileobj)
+               CALL                     1
+               STORE_FAST               3 (compressor)
+
+ 158           LOAD_FAST                2 (mmap_mode)
+               STORE_FAST               4 (validated_mmap_mode)
+
+ 160           LOAD_FAST                3 (compressor)
+               LOAD_CONST               1 ('compat')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       35 (to L2)
+
+ 164           LOAD_GLOBAL              2 (warnings)
+               LOAD_ATTR                4 (warn)
+               PUSH_NULL
+
+ 165           LOAD_CONST               2 ("The file '%s' has been generated with a joblib version less than 0.10. Please regenerate this pickle file.")
+
+ 167           LOAD_FAST                1 (filename)
+
+ 165           BINARY_OP                6 (%)
+
+ 168           LOAD_GLOBAL              6 (DeprecationWarning)
+
+ 169           LOAD_CONST               3 (2)
+
+ 164           LOAD_CONST               4 (('stacklevel',))
+               CALL_KW                  3
+               POP_TOP
+
+ 171           LOAD_FAST_LOAD_FAST     20 (filename, validated_mmap_mode)
+               BUILD_TUPLE              2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               RETURN_CONST             5 (None)
+
+ 173   L2:     LOAD_FAST                3 (compressor)
+               LOAD_GLOBAL              8 (_COMPRESSORS)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       37 (to L3)
+
+ 176           LOAD_GLOBAL              8 (_COMPRESSORS)
+               LOAD_FAST                3 (compressor)
+               BINARY_SUBSCR
+               STORE_FAST               5 (compressor_wrapper)
+
+ 177           LOAD_FAST                5 (compressor_wrapper)
+               LOAD_ATTR               11 (decompressor_file + NULL|self)
+               LOAD_FAST                0 (fileobj)
+               CALL                     1
+               STORE_FAST               6 (inst)
+
+ 178           LOAD_GLOBAL             13 (_buffered_read_file + NULL)
+               LOAD_FAST                6 (inst)
+               CALL                     1
+               STORE_FAST               0 (fileobj)
+
+ 183   L3:     LOAD_FAST                2 (mmap_mode)
+               POP_JUMP_IF_NONE       156 (to L7)
+
+ 184           LOAD_CONST               5 (None)
+               STORE_FAST               4 (validated_mmap_mode)
+
+ 185           LOAD_GLOBAL             15 (isinstance + NULL)
+               LOAD_FAST                0 (fileobj)
+               LOAD_GLOBAL             16 (io)
+               LOAD_ATTR               18 (BytesIO)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       33 (to L4)
+
+ 186           LOAD_GLOBAL              2 (warnings)
+               LOAD_ATTR                4 (warn)
+               PUSH_NULL
+
+ 187           LOAD_CONST               6 ('In memory persistence is not compatible with mmap_mode "%(mmap_mode)s" flag passed. mmap_mode option will be ignored.')
+
+ 189           LOAD_GLOBAL             21 (locals + NULL)
+               CALL                     0
+
+ 187           BINARY_OP                6 (%)
+
+ 190           LOAD_CONST               3 (2)
+
+ 186           LOAD_CONST               4 (('stacklevel',))
+               CALL_KW                  2
+               POP_TOP
+               JUMP_FORWARD            90 (to L7)
+
+ 192   L4:     LOAD_FAST                3 (compressor)
+               LOAD_CONST               7 ('not-compressed')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       33 (to L5)
+
+ 193           LOAD_GLOBAL              2 (warnings)
+               LOAD_ATTR                4 (warn)
+               PUSH_NULL
+
+ 194           LOAD_CONST               8 ('mmap_mode "%(mmap_mode)s" is not compatible with compressed file %(filename)s. "%(mmap_mode)s" flag will be ignored.')
+
+ 196           LOAD_GLOBAL             21 (locals + NULL)
+               CALL                     0
+
+ 194           BINARY_OP                6 (%)
+
+ 197           LOAD_CONST               3 (2)
+
+ 193           LOAD_CONST               4 (('stacklevel',))
+               CALL_KW                  2
+               POP_TOP
+               JUMP_FORWARD            51 (to L7)
+
+ 199   L5:     LOAD_GLOBAL             23 (_is_raw_file + NULL)
+               LOAD_FAST                0 (fileobj)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        33 (to L6)
+
+ 200           LOAD_GLOBAL              2 (warnings)
+               LOAD_ATTR                4 (warn)
+               PUSH_NULL
+
+ 201           LOAD_CONST               9 ('"%(fileobj)r" is not a raw file, mmap_mode "%(mmap_mode)s" flag will be ignored.')
+
+ 202           LOAD_GLOBAL             21 (locals + NULL)
+               CALL                     0
+
+ 201           BINARY_OP                6 (%)
+
+ 203           LOAD_CONST               3 (2)
+
+ 200           LOAD_CONST               4 (('stacklevel',))
+               CALL_KW                  2
+               POP_TOP
+               JUMP_FORWARD             2 (to L7)
+
+ 206   L6:     LOAD_FAST                2 (mmap_mode)
+               STORE_FAST               4 (validated_mmap_mode)
+
+ 208   L7:     LOAD_FAST_LOAD_FAST      4 (fileobj, validated_mmap_mode)
+               BUILD_TUPLE              2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               RETURN_CONST             5 (None)
+
+  --   L8:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L8 -> L8 [0] lasti
+
+Disassembly of <code object _write_fileobject at 0x0000013D35A0B290, file "joblib/numpy_pickle_utils.py", line 211>:
+211           RESUME                   0
+
+213           LOAD_FAST                1 (compress)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              STORE_FAST               2 (compressmethod)
+
+214           LOAD_FAST                1 (compress)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              STORE_FAST               3 (compresslevel)
+
+216           LOAD_FAST                2 (compressmethod)
+              LOAD_GLOBAL              0 (_COMPRESSORS)
+              LOAD_ATTR                2 (keys)
+              PUSH_NULL
+              CALL                     0
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       33 (to L1)
+
+217           LOAD_GLOBAL              0 (_COMPRESSORS)
+              LOAD_FAST                2 (compressmethod)
+              BINARY_SUBSCR
+              LOAD_ATTR                5 (compressor_file + NULL|self)
+
+218           LOAD_FAST_LOAD_FAST      3 (filename, compresslevel)
+
+217           LOAD_CONST               3 (('compresslevel',))
+              CALL_KW                  2
+              STORE_FAST               4 (file_instance)
+
+220           LOAD_GLOBAL              7 (_buffered_write_file + NULL)
+              LOAD_FAST                4 (file_instance)
+              CALL                     1
+              RETURN_VALUE
+
+222   L1:     LOAD_GLOBAL              0 (_COMPRESSORS)
+              LOAD_CONST               4 ('zlib')
+              BINARY_SUBSCR
+              LOAD_ATTR                5 (compressor_file + NULL|self)
+
+223           LOAD_FAST_LOAD_FAST      3 (filename, compresslevel)
+
+222           LOAD_CONST               3 (('compresslevel',))
+              CALL_KW                  2
+              STORE_FAST               4 (file_instance)
+
+225           LOAD_GLOBAL              7 (_buffered_write_file + NULL)
+              LOAD_FAST                4 (file_instance)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _read_bytes at 0x0000013D3598FC30, file "joblib/numpy_pickle_utils.py", line 234>:
+ 234            RESUME                   0
+
+ 260            LOAD_GLOBAL              1 (bytes + NULL)
+                CALL                     0
+                STORE_FAST               3 (data)
+
+ 261            NOP
+
+ 265    L1:     NOP
+
+ 266    L2:     LOAD_FAST                0 (fp)
+                LOAD_ATTR                3 (read + NULL|self)
+                LOAD_FAST                1 (size)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                3 (data)
+                CALL                     1
+                BINARY_OP               10 (-)
+                CALL                     1
+                STORE_FAST               4 (r)
+
+ 267            LOAD_FAST_LOAD_FAST     52 (data, r)
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (data)
+
+ 268            LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                4 (r)
+                CALL                     1
+                LOAD_CONST               1 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE        15 (to L3)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                3 (data)
+                CALL                     1
+                LOAD_FAST                1 (size)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        1 (to L4)
+
+ 269    L3:     JUMP_FORWARD             3 (to L6)
+
+ 268    L4:     NOP
+
+ 261    L5:     JUMP_BACKWARD           68 (to L1)
+
+ 272    L6:     LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                3 (data)
+                CALL                     1
+                LOAD_FAST                1 (size)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       27 (to L7)
+
+ 273            LOAD_CONST               2 ('EOF: reading %s, expected %d bytes got %d')
+                STORE_FAST               5 (msg)
+
+ 274            LOAD_GLOBAL             11 (ValueError + NULL)
+                LOAD_FAST_LOAD_FAST     82 (msg, error_template)
+                LOAD_FAST                1 (size)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                3 (data)
+                CALL                     1
+                BUILD_TUPLE              3
+                BINARY_OP                6 (%)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 276    L7:     LOAD_FAST                3 (data)
+                RETURN_VALUE
+
+  --    L8:     PUSH_EXC_INFO
+
+ 270            LOAD_GLOBAL              6 (io)
+                LOAD_ATTR                8 (BlockingIOError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L10)
+                POP_TOP
+
+ 271    L9:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 68 (to L5)
+
+ 270   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L8 [0]
+  L8 to L9 -> L11 [1] lasti
+  L10 to L11 -> L11 [1] lasti
+
+Disassembly of <code object _reconstruct at 0x0000013D35A3F370, file "joblib/numpy_pickle_utils.py", line 279>:
+279           RESUME                   0
+
+285           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (__version__)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               1 (2)
+              BINARY_SLICE
+              STORE_FAST               2 (np_major_version)
+
+286           LOAD_FAST                2 (np_major_version)
+              LOAD_CONST               2 ('1.')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        7 (to L1)
+
+287           LOAD_CONST               3 (0)
+              LOAD_CONST               4 (('_reconstruct',))
+              IMPORT_NAME              2 (numpy.core.multiarray)
+              IMPORT_FROM              3 (_reconstruct)
+              STORE_FAST               3 (np_reconstruct)
+              POP_TOP
+              JUMP_FORWARD            12 (to L2)
+
+288   L1:     LOAD_FAST                2 (np_major_version)
+              LOAD_CONST               5 ('2.')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        6 (to L2)
+
+289           LOAD_CONST               3 (0)
+              LOAD_CONST               4 (('_reconstruct',))
+              IMPORT_NAME              4 (numpy._core.multiarray)
+              IMPORT_FROM              3 (_reconstruct)
+              STORE_FAST               3 (np_reconstruct)
+              POP_TOP
+
+291   L2:     LOAD_FAST_CHECK          3 (np_reconstruct)
+              PUSH_NULL
+              LOAD_FAST                0 (args)
+              BUILD_MAP                0
+              LOAD_FAST                1 (kwargs)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              RETURN_VALUE

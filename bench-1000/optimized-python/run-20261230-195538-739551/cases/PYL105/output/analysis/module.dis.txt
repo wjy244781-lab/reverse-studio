@@ -1,0 +1,2781 @@
+   0            RESUME                   0
+
+   1            LOAD_CONST               0 ('codecs -- Python Codec Registry, API and helpers.\n\n\nWritten by Marc-Andre Lemburg (mal@lemburg.com).\n\n(c) Copyright CNRI, All Rights Reserved. NO WARRANTY.\n\n')
+                STORE_NAME               0 (__doc__)
+
+  10            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              1 (builtins)
+                STORE_NAME               1 (builtins)
+
+  11            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              2 (sys)
+                STORE_NAME               2 (sys)
+
+  15            NOP
+
+  16    L1:     LOAD_CONST               1 (0)
+                LOAD_CONST               3 (('*',))
+                IMPORT_NAME              3 (_codecs)
+                CALL_INTRINSIC_1         2 (INTRINSIC_IMPORT_STAR)
+                POP_TOP
+
+  20    L2:     BUILD_LIST               0
+                LOAD_CONST               5 (('register', 'lookup', 'open', 'EncodedFile', 'BOM', 'BOM_BE', 'BOM_LE', 'BOM32_BE', 'BOM32_LE', 'BOM64_BE', 'BOM64_LE', 'BOM_UTF8', 'BOM_UTF16', 'BOM_UTF16_LE', 'BOM_UTF16_BE', 'BOM_UTF32', 'BOM_UTF32_LE', 'BOM_UTF32_BE', 'CodecInfo', 'Codec', 'IncrementalEncoder', 'IncrementalDecoder', 'StreamReader', 'StreamWriter', 'StreamReaderWriter', 'StreamRecoder', 'getencoder', 'getdecoder', 'getincrementalencoder', 'getincrementaldecoder', 'getreader', 'getwriter', 'encode', 'decode', 'iterencode', 'iterdecode', 'strict_errors', 'ignore_errors', 'replace_errors', 'xmlcharrefreplace_errors', 'backslashreplace_errors', 'namereplace_errors', 'register_error', 'lookup_error'))
+                LIST_EXTEND              1
+                STORE_NAME               7 (__all__)
+
+  44            LOAD_CONST               6 (b'\xef\xbb\xbf')
+                STORE_NAME               8 (BOM_UTF8)
+
+  47            LOAD_CONST               7 (b'\xff\xfe')
+                COPY                     1
+                STORE_NAME               9 (BOM_LE)
+                STORE_NAME              10 (BOM_UTF16_LE)
+
+  50            LOAD_CONST               8 (b'\xfe\xff')
+                COPY                     1
+                STORE_NAME              11 (BOM_BE)
+                STORE_NAME              12 (BOM_UTF16_BE)
+
+  53            LOAD_CONST               9 (b'\xff\xfe\x00\x00')
+                STORE_NAME              13 (BOM_UTF32_LE)
+
+  56            LOAD_CONST              10 (b'\x00\x00\xfe\xff')
+                STORE_NAME              14 (BOM_UTF32_BE)
+
+  58            LOAD_NAME                2 (sys)
+                LOAD_ATTR               30 (byteorder)
+                LOAD_CONST              11 ('little')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        7 (to L3)
+
+  61            LOAD_NAME               10 (BOM_UTF16_LE)
+                COPY                     1
+                STORE_NAME              16 (BOM)
+                STORE_NAME              17 (BOM_UTF16)
+
+  64            LOAD_NAME               13 (BOM_UTF32_LE)
+                STORE_NAME              18 (BOM_UTF32)
+                JUMP_FORWARD             6 (to L4)
+
+  69    L3:     LOAD_NAME               12 (BOM_UTF16_BE)
+                COPY                     1
+                STORE_NAME              16 (BOM)
+                STORE_NAME              17 (BOM_UTF16)
+
+  72            LOAD_NAME               14 (BOM_UTF32_BE)
+                STORE_NAME              18 (BOM_UTF32)
+
+  75    L4:     LOAD_NAME               10 (BOM_UTF16_LE)
+                STORE_NAME              19 (BOM32_LE)
+
+  76            LOAD_NAME               12 (BOM_UTF16_BE)
+                STORE_NAME              20 (BOM32_BE)
+
+  77            LOAD_NAME               13 (BOM_UTF32_LE)
+                STORE_NAME              21 (BOM64_LE)
+
+  78            LOAD_NAME               14 (BOM_UTF32_BE)
+                STORE_NAME              22 (BOM64_BE)
+
+  83            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              12 (<code object CodecInfo at 0x0000018643B60E00, file "codecs.py", line 83>)
+                MAKE_FUNCTION
+                LOAD_CONST              13 ('CodecInfo')
+                LOAD_NAME               23 (tuple)
+                CALL                     3
+                STORE_NAME              24 (CodecInfo)
+
+ 117            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              14 (<code object Codec at 0x0000018643BC9030, file "codecs.py", line 117>)
+                MAKE_FUNCTION
+                LOAD_CONST              15 ('Codec')
+                CALL                     2
+                STORE_NAME              25 (Codec)
+
+ 183            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              16 (<code object IncrementalEncoder at 0x0000018643B62450, file "codecs.py", line 183>)
+                MAKE_FUNCTION
+                LOAD_CONST              17 ('IncrementalEncoder')
+                LOAD_NAME               26 (object)
+                CALL                     3
+                STORE_NAME              27 (IncrementalEncoder)
+
+ 223            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              18 (<code object BufferedIncrementalEncoder at 0x0000018643C1CF10, file "codecs.py", line 223>)
+                MAKE_FUNCTION
+                LOAD_CONST              19 ('BufferedIncrementalEncoder')
+                LOAD_NAME               27 (IncrementalEncoder)
+                CALL                     3
+                STORE_NAME              28 (BufferedIncrementalEncoder)
+
+ 257            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              20 (<code object IncrementalDecoder at 0x0000018643C1D130, file "codecs.py", line 257>)
+                MAKE_FUNCTION
+                LOAD_CONST              21 ('IncrementalDecoder')
+                LOAD_NAME               26 (object)
+                CALL                     3
+                STORE_NAME              29 (IncrementalDecoder)
+
+ 306            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              22 (<code object BufferedIncrementalDecoder at 0x0000018643C1D460, file "codecs.py", line 306>)
+                MAKE_FUNCTION
+                LOAD_CONST              23 ('BufferedIncrementalDecoder')
+                LOAD_NAME               29 (IncrementalDecoder)
+                CALL                     3
+                STORE_NAME              30 (BufferedIncrementalDecoder)
+
+ 349            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              24 (<code object StreamWriter at 0x0000018643C26550, file "codecs.py", line 349>)
+                MAKE_FUNCTION
+                LOAD_CONST              25 ('StreamWriter')
+                LOAD_NAME               25 (Codec)
+                CALL                     3
+                STORE_NAME              31 (StreamWriter)
+
+ 425            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              26 (<code object StreamReader at 0x0000018643B7B9F0, file "codecs.py", line 425>)
+                MAKE_FUNCTION
+                LOAD_CONST              27 ('StreamReader')
+                LOAD_NAME               25 (Codec)
+                CALL                     3
+                STORE_NAME              32 (StreamReader)
+
+ 677            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              28 (<code object StreamReaderWriter at 0x0000018643BBD8F0, file "codecs.py", line 677>)
+                MAKE_FUNCTION
+                LOAD_CONST              29 ('StreamReaderWriter')
+                CALL                     2
+                STORE_NAME              33 (StreamReaderWriter)
+
+ 767            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              30 (<code object StreamRecoder at 0x0000018643BBDD10, file "codecs.py", line 767>)
+                MAKE_FUNCTION
+                LOAD_CONST              31 ('StreamRecoder')
+                CALL                     2
+                STORE_NAME              34 (StreamRecoder)
+
+ 886            LOAD_CONST              50 (('r', None, 'strict', -1))
+                LOAD_CONST              33 (<code object open at 0x0000018643B451B0, file "codecs.py", line 886>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              35 (open)
+
+ 935            LOAD_CONST              51 ((None, 'strict'))
+                LOAD_CONST              34 (<code object EncodedFile at 0x0000018643B21DE0, file "codecs.py", line 935>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              36 (EncodedFile)
+
+ 973            LOAD_CONST              35 (<code object getencoder at 0x0000018643BCBB30, file "codecs.py", line 973>)
+                MAKE_FUNCTION
+                STORE_NAME              37 (getencoder)
+
+ 983            LOAD_CONST              36 (<code object getdecoder at 0x0000018643BCBC30, file "codecs.py", line 983>)
+                MAKE_FUNCTION
+                STORE_NAME              38 (getdecoder)
+
+ 993            LOAD_CONST              37 (<code object getincrementalencoder at 0x0000018643C26790, file "codecs.py", line 993>)
+                MAKE_FUNCTION
+                STORE_NAME              39 (getincrementalencoder)
+
+1007            LOAD_CONST              38 (<code object getincrementaldecoder at 0x0000018643C268B0, file "codecs.py", line 1007>)
+                MAKE_FUNCTION
+                STORE_NAME              40 (getincrementaldecoder)
+
+1021            LOAD_CONST              39 (<code object getreader at 0x0000018643BCBD30, file "codecs.py", line 1021>)
+                MAKE_FUNCTION
+                STORE_NAME              41 (getreader)
+
+1031            LOAD_CONST              40 (<code object getwriter at 0x0000018643BCBE30, file "codecs.py", line 1031>)
+                MAKE_FUNCTION
+                STORE_NAME              42 (getwriter)
+
+1041            LOAD_CONST              52 (('strict',))
+                LOAD_CONST              41 (<code object iterencode at 0x0000018643BED610, file "codecs.py", line 1041>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              43 (iterencode)
+
+1059            LOAD_CONST              52 (('strict',))
+                LOAD_CONST              42 (<code object iterdecode at 0x0000018643BEEF10, file "codecs.py", line 1059>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              44 (iterdecode)
+
+1079            LOAD_CONST              43 (<code object make_identity_dict at 0x000001864588C030, file "codecs.py", line 1079>)
+                MAKE_FUNCTION
+                STORE_NAME              45 (make_identity_dict)
+
+1089            LOAD_CONST              44 (<code object make_encoding_map at 0x0000018643B6B6D0, file "codecs.py", line 1089>)
+                MAKE_FUNCTION
+                STORE_NAME              46 (make_encoding_map)
+
+1112            NOP
+
+1113    L5:     LOAD_NAME               47 (lookup_error)
+                PUSH_NULL
+                LOAD_CONST              32 ('strict')
+                CALL                     1
+                STORE_NAME              48 (strict_errors)
+
+1114            LOAD_NAME               47 (lookup_error)
+                PUSH_NULL
+                LOAD_CONST              45 ('ignore')
+                CALL                     1
+                STORE_NAME              49 (ignore_errors)
+
+1115            LOAD_NAME               47 (lookup_error)
+                PUSH_NULL
+                LOAD_CONST              46 ('replace')
+                CALL                     1
+                STORE_NAME              50 (replace_errors)
+
+1116            LOAD_NAME               47 (lookup_error)
+                PUSH_NULL
+                LOAD_CONST              47 ('xmlcharrefreplace')
+                CALL                     1
+                STORE_NAME              51 (xmlcharrefreplace_errors)
+
+1117            LOAD_NAME               47 (lookup_error)
+                PUSH_NULL
+                LOAD_CONST              48 ('backslashreplace')
+                CALL                     1
+                STORE_NAME              52 (backslashreplace_errors)
+
+1118            LOAD_NAME               47 (lookup_error)
+                PUSH_NULL
+                LOAD_CONST              49 ('namereplace')
+                CALL                     1
+                STORE_NAME              53 (namereplace_errors)
+
+1130    L6:     LOAD_CONST               1 (0)
+                STORE_NAME              55 (_false)
+
+1131            LOAD_NAME               55 (_false)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L7)
+
+1132            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME             56 (encodings)
+                STORE_NAME              56 (encodings)
+                RETURN_CONST             2 (None)
+
+1131    L7:     RETURN_CONST             2 (None)
+
+  --    L8:     PUSH_EXC_INFO
+
+  17            LOAD_NAME                4 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       16 (to L11)
+                STORE_NAME               5 (why)
+
+  18    L9:     LOAD_NAME                6 (SystemError)
+                PUSH_NULL
+                LOAD_CONST               4 ('Failed to load the builtin codecs: %s')
+                LOAD_NAME                5 (why)
+                BINARY_OP                6 (%)
+                CALL                     1
+                RAISE_VARARGS            1
+
+  --   L10:     LOAD_CONST               2 (None)
+                STORE_NAME               5 (why)
+                DELETE_NAME              5 (why)
+                RERAISE                  1
+
+  17   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L13:     PUSH_EXC_INFO
+
+1119            LOAD_NAME               54 (LookupError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       15 (to L15)
+                POP_TOP
+
+1121            LOAD_CONST               2 (None)
+                STORE_NAME              48 (strict_errors)
+
+1122            LOAD_CONST               2 (None)
+                STORE_NAME              49 (ignore_errors)
+
+1123            LOAD_CONST               2 (None)
+                STORE_NAME              50 (replace_errors)
+
+1124            LOAD_CONST               2 (None)
+                STORE_NAME              51 (xmlcharrefreplace_errors)
+
+1125            LOAD_CONST               2 (None)
+                STORE_NAME              52 (backslashreplace_errors)
+
+1126            LOAD_CONST               2 (None)
+                STORE_NAME              53 (namereplace_errors)
+       L14:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 60 (to L6)
+
+1119   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L8 [0]
+  L5 to L6 -> L13 [0]
+  L8 to L9 -> L12 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+  L10 to L12 -> L12 [1] lasti
+  L13 to L14 -> L16 [1] lasti
+  L15 to L16 -> L16 [1] lasti
+
+Disassembly of <code object CodecInfo at 0x0000018643B60E00, file "codecs.py", line 83>:
+ 83           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('CodecInfo')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (83)
+              STORE_NAME               3 (__firstlineno__)
+
+ 84           LOAD_CONST               2 ('Codec details when looking up the codec registry')
+              STORE_NAME               4 (__doc__)
+
+ 92           LOAD_CONST               3 (True)
+              STORE_NAME               5 (_is_text_encoding)
+
+ 94           NOP
+
+ 95           NOP
+
+ 94           LOAD_CONST              10 ((None, None, None, None, None))
+
+ 96           LOAD_CONST               4 (None)
+
+ 94           LOAD_CONST               5 (('_is_text_encoding',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST               6 (<code object __new__ at 0x0000018643BFC8D0, file "codecs.py", line 94>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (__new__)
+
+109           LOAD_CONST               7 (<code object __repr__ at 0x0000018643BBCB30, file "codecs.py", line 109>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__repr__)
+
+114           LOAD_CONST               8 (<code object __getnewargs__ at 0x0000018643B26090, file "codecs.py", line 114>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__getnewargs__)
+              LOAD_CONST               9 (('_is_text_encoding', 'decode', 'encode', 'incrementaldecoder', 'incrementalencoder', 'name', 'streamreader', 'streamwriter'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __new__ at 0x0000018643BFC8D0, file "codecs.py", line 94>:
+ 94           RESUME                   0
+
+ 97           LOAD_GLOBAL              0 (tuple)
+              LOAD_ATTR                3 (__new__ + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (cls, encode)
+              LOAD_FAST_LOAD_FAST     35 (decode, streamreader)
+              LOAD_FAST                4 (streamwriter)
+              BUILD_TUPLE              4
+              CALL                     2
+              STORE_FAST               9 (self)
+
+ 98           LOAD_FAST_LOAD_FAST    121 (name, self)
+              STORE_ATTR               2 (name)
+
+ 99           LOAD_FAST_LOAD_FAST     25 (encode, self)
+              STORE_ATTR               3 (encode)
+
+100           LOAD_FAST_LOAD_FAST     41 (decode, self)
+              STORE_ATTR               4 (decode)
+
+101           LOAD_FAST_LOAD_FAST     89 (incrementalencoder, self)
+              STORE_ATTR               5 (incrementalencoder)
+
+102           LOAD_FAST_LOAD_FAST    105 (incrementaldecoder, self)
+              STORE_ATTR               6 (incrementaldecoder)
+
+103           LOAD_FAST_LOAD_FAST     73 (streamwriter, self)
+              STORE_ATTR               7 (streamwriter)
+
+104           LOAD_FAST_LOAD_FAST     57 (streamreader, self)
+              STORE_ATTR               8 (streamreader)
+
+105           LOAD_FAST                8 (_is_text_encoding)
+              POP_JUMP_IF_NONE         6 (to L1)
+
+106           LOAD_FAST_LOAD_FAST    137 (_is_text_encoding, self)
+              STORE_ATTR               9 (_is_text_encoding)
+
+107   L1:     LOAD_FAST                9 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x0000018643BBCB30, file "codecs.py", line 109>:
+109           RESUME                   0
+
+110           LOAD_CONST               1 ('<%s.%s object for encoding %s at %#x>')
+
+111           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__module__)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                4 (__qualname__)
+
+112           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (name)
+              LOAD_GLOBAL              9 (id + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+
+111           BUILD_TUPLE              4
+
+110           BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object __getnewargs__ at 0x0000018643B26090, file "codecs.py", line 114>:
+114           RESUME                   0
+
+115           LOAD_GLOBAL              1 (tuple + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object Codec at 0x0000018643BC9030, file "codecs.py", line 117>:
+117           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Codec')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (117)
+              STORE_NAME               3 (__firstlineno__)
+
+119           LOAD_CONST               2 ("Defines the interface for stateless encoders/decoders.\n\nThe .encode()/.decode() methods may use different error\nhandling schemes by providing the errors argument. These\nstring values are predefined:\n\n 'strict' - raise a ValueError error (or a subclass)\n 'ignore' - ignore the character and continue with the next\n 'replace' - replace with a suitable replacement character;\n            Python will use the official U+FFFD REPLACEMENT\n            CHARACTER for the builtin Unicode codecs on\n            decoding and '?' on encoding.\n 'surrogateescape' - replace with private code points U+DCnn.\n 'xmlcharrefreplace' - Replace with the appropriate XML\n                       character reference (only for encoding).\n 'backslashreplace'  - Replace with backslashed escape sequences.\n 'namereplace'       - Replace with \\N{...} escape sequences\n                       (only for encoding).\n\nThe set of allowed values can be extended via register_error.\n\n")
+              STORE_NAME               4 (__doc__)
+
+141           LOAD_CONST               7 (('strict',))
+              LOAD_CONST               3 (<code object encode at 0x0000018643BCEF70, file "codecs.py", line 141>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (encode)
+
+160           LOAD_CONST               7 (('strict',))
+              LOAD_CONST               4 (<code object decode at 0x0000018643BCEE90, file "codecs.py", line 160>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (decode)
+              LOAD_CONST               5 (())
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object encode at 0x0000018643BCEF70, file "codecs.py", line 141>:
+141           RESUME                   0
+
+158           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object decode at 0x0000018643BCEE90, file "codecs.py", line 160>:
+160           RESUME                   0
+
+181           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object IncrementalEncoder at 0x0000018643B62450, file "codecs.py", line 183>:
+183           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('IncrementalEncoder')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (183)
+              STORE_NAME               3 (__firstlineno__)
+
+184           LOAD_CONST               2 ('\nAn IncrementalEncoder encodes an input in multiple steps. The input can\nbe passed piece by piece to the encode() method. The IncrementalEncoder\nremembers the state of the encoding process between calls to encode().\n')
+              STORE_NAME               4 (__doc__)
+
+189           LOAD_CONST              10 (('strict',))
+              LOAD_CONST               3 (<code object __init__ at 0x0000018643B585D0, file "codecs.py", line 189>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+200           LOAD_CONST              11 ((False,))
+              LOAD_CONST               4 (<code object encode at 0x0000018643BCEA30, file "codecs.py", line 200>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (encode)
+
+206           LOAD_CONST               5 (<code object reset at 0x0000018643C19B00, file "codecs.py", line 206>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (reset)
+
+211           LOAD_CONST               6 (<code object getstate at 0x0000018643C19BD0, file "codecs.py", line 211>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (getstate)
+
+217           LOAD_CONST               7 (<code object setstate at 0x0000018643C19CA0, file "codecs.py", line 217>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (setstate)
+              LOAD_CONST               8 (('buffer', 'errors'))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST             9 (None)
+
+Disassembly of <code object __init__ at 0x0000018643B585D0, file "codecs.py", line 189>:
+189           RESUME                   0
+
+197           LOAD_FAST_LOAD_FAST     16 (errors, self)
+              STORE_ATTR               0 (errors)
+
+198           LOAD_CONST               1 ('')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (buffer)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object encode at 0x0000018643BCEA30, file "codecs.py", line 200>:
+200           RESUME                   0
+
+204           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object reset at 0x0000018643C19B00, file "codecs.py", line 206>:
+206           RESUME                   0
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object getstate at 0x0000018643C19BD0, file "codecs.py", line 211>:
+211           RESUME                   0
+
+215           RETURN_CONST             1 (0)
+
+Disassembly of <code object setstate at 0x0000018643C19CA0, file "codecs.py", line 217>:
+217           RESUME                   0
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object BufferedIncrementalEncoder at 0x0000018643C1CF10, file "codecs.py", line 223>:
+223           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('BufferedIncrementalEncoder')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (223)
+              STORE_NAME               3 (__firstlineno__)
+
+224           LOAD_CONST               2 ('\nThis subclass of IncrementalEncoder can be used as the baseclass for an\nincremental encoder if the encoder must keep some of the output in a\nbuffer between calls to encode().\n')
+              STORE_NAME               4 (__doc__)
+
+229           LOAD_CONST              11 (('strict',))
+              LOAD_CONST               3 (<code object __init__ at 0x0000018643C1CCF0, file "codecs.py", line 229>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+234           LOAD_CONST               4 (<code object _buffer_encode at 0x0000018643BCFAD0, file "codecs.py", line 234>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_buffer_encode)
+
+239           LOAD_CONST              12 ((False,))
+              LOAD_CONST               5 (<code object encode at 0x0000018643B335F0, file "codecs.py", line 239>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (encode)
+
+247           LOAD_CONST               6 (<code object reset at 0x0000018643C1CE00, file "codecs.py", line 247>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (reset)
+
+251           LOAD_CONST               7 (<code object getstate at 0x0000018643BCA830, file "codecs.py", line 251>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (getstate)
+
+254           LOAD_CONST               8 (<code object setstate at 0x0000018643B59200, file "codecs.py", line 254>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (setstate)
+              LOAD_CONST               9 (('buffer',))
+              STORE_NAME              11 (__static_attributes__)
+              RETURN_CONST            10 (None)
+
+Disassembly of <code object __init__ at 0x0000018643C1CCF0, file "codecs.py", line 229>:
+229           RESUME                   0
+
+230           LOAD_GLOBAL              0 (IncrementalEncoder)
+              LOAD_ATTR                3 (__init__ + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (self, errors)
+              CALL                     2
+              POP_TOP
+
+232           LOAD_CONST               1 ('')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (buffer)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _buffer_encode at 0x0000018643BCFAD0, file "codecs.py", line 234>:
+234           RESUME                   0
+
+237           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object encode at 0x0000018643B335F0, file "codecs.py", line 239>:
+239           RESUME                   0
+
+241           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (buffer)
+              LOAD_FAST                1 (input)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (data)
+
+242           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_buffer_encode + NULL|self)
+              LOAD_FAST_LOAD_FAST     48 (data, self)
+              LOAD_ATTR                4 (errors)
+              LOAD_FAST                2 (final)
+              CALL                     3
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (result, consumed)
+
+244           LOAD_FAST_LOAD_FAST     53 (data, consumed)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (buffer)
+
+245           LOAD_FAST                4 (result)
+              RETURN_VALUE
+
+Disassembly of <code object reset at 0x0000018643C1CE00, file "codecs.py", line 247>:
+247           RESUME                   0
+
+248           LOAD_GLOBAL              0 (IncrementalEncoder)
+              LOAD_ATTR                3 (reset + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+
+249           LOAD_CONST               1 ('')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (buffer)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object getstate at 0x0000018643BCA830, file "codecs.py", line 251>:
+251           RESUME                   0
+
+252           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (buffer)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              POP_TOP
+              LOAD_CONST               1 (0)
+      L1:     RETURN_VALUE
+
+Disassembly of <code object setstate at 0x0000018643B59200, file "codecs.py", line 254>:
+254           RESUME                   0
+
+255           LOAD_FAST                1 (state)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              POP_TOP
+              LOAD_CONST               1 ('')
+      L1:     LOAD_FAST                0 (self)
+              STORE_ATTR               0 (buffer)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object IncrementalDecoder at 0x0000018643C1D130, file "codecs.py", line 257>:
+257           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('IncrementalDecoder')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (257)
+              STORE_NAME               3 (__firstlineno__)
+
+258           LOAD_CONST               2 ('\nAn IncrementalDecoder decodes an input in multiple steps. The input can\nbe passed piece by piece to the decode() method. The IncrementalDecoder\nremembers the state of the decoding process between calls to decode().\n')
+              STORE_NAME               4 (__doc__)
+
+263           LOAD_CONST              10 (('strict',))
+              LOAD_CONST               3 (<code object __init__ at 0x0000018643BCF750, file "codecs.py", line 263>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+273           LOAD_CONST              11 ((False,))
+              LOAD_CONST               4 (<code object decode at 0x0000018643BCFBB0, file "codecs.py", line 273>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (decode)
+
+279           LOAD_CONST               5 (<code object reset at 0x0000018643C19D70, file "codecs.py", line 279>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (reset)
+
+284           LOAD_CONST               6 (<code object getstate at 0x0000018643C19E40, file "codecs.py", line 284>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (getstate)
+
+298           LOAD_CONST               7 (<code object setstate at 0x0000018643C19F10, file "codecs.py", line 298>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (setstate)
+              LOAD_CONST               8 (('errors',))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST             9 (None)
+
+Disassembly of <code object __init__ at 0x0000018643BCF750, file "codecs.py", line 263>:
+263           RESUME                   0
+
+271           LOAD_FAST_LOAD_FAST     16 (errors, self)
+              STORE_ATTR               0 (errors)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object decode at 0x0000018643BCFBB0, file "codecs.py", line 273>:
+273           RESUME                   0
+
+277           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object reset at 0x0000018643C19D70, file "codecs.py", line 279>:
+279           RESUME                   0
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object getstate at 0x0000018643C19E40, file "codecs.py", line 284>:
+284           RESUME                   0
+
+296           RETURN_CONST             1 ((b'', 0))
+
+Disassembly of <code object setstate at 0x0000018643C19F10, file "codecs.py", line 298>:
+298           RESUME                   0
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object BufferedIncrementalDecoder at 0x0000018643C1D460, file "codecs.py", line 306>:
+306           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('BufferedIncrementalDecoder')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (306)
+              STORE_NAME               3 (__firstlineno__)
+
+307           LOAD_CONST               2 ('\nThis subclass of IncrementalDecoder can be used as the baseclass for an\nincremental decoder if the decoder must be able to handle incomplete\nbyte sequences.\n')
+              STORE_NAME               4 (__doc__)
+
+312           LOAD_CONST              11 (('strict',))
+              LOAD_CONST               3 (<code object __init__ at 0x0000018643C1D240, file "codecs.py", line 312>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+317           LOAD_CONST               4 (<code object _buffer_decode at 0x0000018643BCEDB0, file "codecs.py", line 317>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_buffer_decode)
+
+322           LOAD_CONST              12 ((False,))
+              LOAD_CONST               5 (<code object decode at 0x0000018643B339B0, file "codecs.py", line 322>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (decode)
+
+330           LOAD_CONST               6 (<code object reset at 0x0000018643C1D350, file "codecs.py", line 330>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (reset)
+
+334           LOAD_CONST               7 (<code object getstate at 0x0000018643C148A0, file "codecs.py", line 334>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (getstate)
+
+338           LOAD_CONST               8 (<code object setstate at 0x0000018643BCFD70, file "codecs.py", line 338>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (setstate)
+              LOAD_CONST               9 (('buffer',))
+              STORE_NAME              11 (__static_attributes__)
+              RETURN_CONST            10 (None)
+
+Disassembly of <code object __init__ at 0x0000018643C1D240, file "codecs.py", line 312>:
+312           RESUME                   0
+
+313           LOAD_GLOBAL              0 (IncrementalDecoder)
+              LOAD_ATTR                3 (__init__ + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (self, errors)
+              CALL                     2
+              POP_TOP
+
+315           LOAD_CONST               1 (b'')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (buffer)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _buffer_decode at 0x0000018643BCEDB0, file "codecs.py", line 317>:
+317           RESUME                   0
+
+320           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object decode at 0x0000018643B339B0, file "codecs.py", line 322>:
+322           RESUME                   0
+
+324           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (buffer)
+              LOAD_FAST                1 (input)
+              BINARY_OP                0 (+)
+              STORE_FAST               3 (data)
+
+325           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_buffer_decode + NULL|self)
+              LOAD_FAST_LOAD_FAST     48 (data, self)
+              LOAD_ATTR                4 (errors)
+              LOAD_FAST                2 (final)
+              CALL                     3
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (result, consumed)
+
+327           LOAD_FAST_LOAD_FAST     53 (data, consumed)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (buffer)
+
+328           LOAD_FAST                4 (result)
+              RETURN_VALUE
+
+Disassembly of <code object reset at 0x0000018643C1D350, file "codecs.py", line 330>:
+330           RESUME                   0
+
+331           LOAD_GLOBAL              0 (IncrementalDecoder)
+              LOAD_ATTR                3 (reset + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+
+332           LOAD_CONST               1 (b'')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (buffer)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object getstate at 0x0000018643C148A0, file "codecs.py", line 334>:
+334           RESUME                   0
+
+336           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (buffer)
+              LOAD_CONST               1 (0)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object setstate at 0x0000018643BCFD70, file "codecs.py", line 338>:
+338           RESUME                   0
+
+340           LOAD_FAST                1 (state)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (buffer)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object StreamWriter at 0x0000018643C26550, file "codecs.py", line 349>:
+349           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('StreamWriter')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (349)
+              STORE_NAME               3 (__firstlineno__)
+
+351           LOAD_CONST              13 (('strict',))
+              LOAD_CONST               2 (<code object __init__ at 0x0000018643C14990, file "codecs.py", line 351>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+376           LOAD_CONST               3 (<code object write at 0x0000018643B33C30, file "codecs.py", line 376>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (write)
+
+383           LOAD_CONST               4 (<code object writelines at 0x0000018643C1D570, file "codecs.py", line 383>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (writelines)
+
+390           LOAD_CONST               5 (<code object reset at 0x0000018643C1A0B0, file "codecs.py", line 390>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (reset)
+
+402           LOAD_CONST              14 ((0,))
+              LOAD_CONST               6 (<code object seek at 0x0000018643C28170, file "codecs.py", line 402>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (seek)
+
+408           LOAD_NAME                9 (getattr)
+
+407           BUILD_TUPLE              1
+              LOAD_CONST               7 (<code object __getattr__ at 0x0000018643C14C60, file "codecs.py", line 407>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (__getattr__)
+
+414           LOAD_CONST               8 (<code object __enter__ at 0x0000018643C1A180, file "codecs.py", line 414>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (__enter__)
+
+417           LOAD_CONST               9 (<code object __exit__ at 0x0000018643BCAD30, file "codecs.py", line 417>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (__exit__)
+
+420           LOAD_CONST              10 (<code object __reduce_ex__ at 0x0000018643C1D680, file "codecs.py", line 420>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (__reduce_ex__)
+              LOAD_CONST              11 (('errors', 'stream'))
+              STORE_NAME              14 (__static_attributes__)
+              RETURN_CONST            12 (None)
+
+Disassembly of <code object __init__ at 0x0000018643C14990, file "codecs.py", line 351>:
+351           RESUME                   0
+
+373           LOAD_FAST_LOAD_FAST     16 (stream, self)
+              STORE_ATTR               0 (stream)
+
+374           LOAD_FAST_LOAD_FAST     32 (errors, self)
+              STORE_ATTR               1 (errors)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object write at 0x0000018643B33C30, file "codecs.py", line 376>:
+376           RESUME                   0
+
+380           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (encode + NULL|self)
+              LOAD_FAST_LOAD_FAST     16 (object, self)
+              LOAD_ATTR                2 (errors)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (data, consumed)
+
+381           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stream)
+              LOAD_ATTR                7 (write + NULL|self)
+              LOAD_FAST                2 (data)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object writelines at 0x0000018643C1D570, file "codecs.py", line 383>:
+383           RESUME                   0
+
+388           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (write + NULL|self)
+              LOAD_CONST               1 ('')
+              LOAD_ATTR                3 (join + NULL|self)
+              LOAD_FAST                1 (list)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object reset at 0x0000018643C1A0B0, file "codecs.py", line 390>:
+390           RESUME                   0
+
+400           RETURN_CONST             1 (None)
+
+Disassembly of <code object seek at 0x0000018643C28170, file "codecs.py", line 402>:
+402           RESUME                   0
+
+403           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_ATTR                3 (seek + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (offset, whence)
+              CALL                     2
+              POP_TOP
+
+404           LOAD_FAST                2 (whence)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L2)
+              LOAD_FAST                1 (offset)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+405           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (reset + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+404   L1:     RETURN_CONST             0 (None)
+      L2:     RETURN_CONST             0 (None)
+
+Disassembly of <code object __getattr__ at 0x0000018643C14C60, file "codecs.py", line 407>:
+407           RESUME                   0
+
+412           LOAD_FAST                2 (getattr)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_FAST                1 (name)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x0000018643C1A180, file "codecs.py", line 414>:
+414           RESUME                   0
+
+415           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x0000018643BCAD30, file "codecs.py", line 417>:
+417           RESUME                   0
+
+418           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_ATTR                3 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __reduce_ex__ at 0x0000018643C1D680, file "codecs.py", line 420>:
+420           RESUME                   0
+
+421           LOAD_GLOBAL              1 (TypeError + NULL)
+              LOAD_CONST               1 ("can't serialize %s")
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (__class__)
+              LOAD_ATTR                4 (__name__)
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object StreamReader at 0x0000018643B7B9F0, file "codecs.py", line 425>:
+425           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('StreamReader')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (425)
+              STORE_NAME               3 (__firstlineno__)
+
+427           LOAD_NAME                4 (str)
+              STORE_NAME               5 (charbuffertype)
+
+429           LOAD_CONST              17 (('strict',))
+              LOAD_CONST               2 (<code object __init__ at 0x0000018643B7B8A0, file "codecs.py", line 429>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (__init__)
+
+454           LOAD_CONST              17 (('strict',))
+              LOAD_CONST               3 (<code object decode at 0x0000018643BCFE50, file "codecs.py", line 454>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (decode)
+
+457           LOAD_CONST              18 ((-1, -1, False))
+              LOAD_CONST               4 (<code object read at 0x0000018643A2DAE0, file "codecs.py", line 457>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (read)
+
+537           LOAD_CONST              19 ((None, True))
+              LOAD_CONST               6 (<code object readline at 0x0000018643A2DF20, file "codecs.py", line 537>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (readline)
+
+612           LOAD_CONST              19 ((None, True))
+              LOAD_CONST               7 (<code object readlines at 0x0000018643C1D790, file "codecs.py", line 612>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (readlines)
+
+627           LOAD_CONST               8 (<code object reset at 0x0000018643C1D8A0, file "codecs.py", line 627>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (reset)
+
+640           LOAD_CONST              20 ((0,))
+              LOAD_CONST               9 (<code object seek at 0x0000018643B6B470, file "codecs.py", line 640>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              12 (seek)
+
+648           LOAD_CONST              10 (<code object __next__ at 0x0000018643C1D9B0, file "codecs.py", line 648>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (__next__)
+
+656           LOAD_CONST              11 (<code object __iter__ at 0x0000018643C1A320, file "codecs.py", line 656>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (__iter__)
+
+660           LOAD_NAME               15 (getattr)
+
+659           BUILD_TUPLE              1
+              LOAD_CONST              12 (<code object __getattr__ at 0x0000018643C14E40, file "codecs.py", line 659>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (__getattr__)
+
+666           LOAD_CONST              13 (<code object __enter__ at 0x0000018643C1A3F0, file "codecs.py", line 666>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (__enter__)
+
+669           LOAD_CONST              14 (<code object __exit__ at 0x0000018643BCB230, file "codecs.py", line 669>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (__exit__)
+
+672           LOAD_CONST              15 (<code object __reduce_ex__ at 0x0000018643C1DAC0, file "codecs.py", line 672>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (__reduce_ex__)
+              LOAD_CONST              16 (('_empty_charbuffer', 'bytebuffer', 'charbuffer', 'errors', 'linebuffer', 'stream'))
+              STORE_NAME              20 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x0000018643B7B8A0, file "codecs.py", line 429>:
+429           RESUME                   0
+
+447           LOAD_FAST_LOAD_FAST     16 (stream, self)
+              STORE_ATTR               0 (stream)
+
+448           LOAD_FAST_LOAD_FAST     32 (errors, self)
+              STORE_ATTR               1 (errors)
+
+449           LOAD_CONST               1 (b'')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (bytebuffer)
+
+450           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (charbuffertype + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (_empty_charbuffer)
+
+451           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_empty_charbuffer)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (charbuffer)
+
+452           LOAD_CONST               2 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (linebuffer)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object decode at 0x0000018643BCFE50, file "codecs.py", line 454>:
+454           RESUME                   0
+
+455           LOAD_GLOBAL              0 (NotImplementedError)
+              RAISE_VARARGS            1
+
+Disassembly of <code object read at 0x0000018643A2DAE0, file "codecs.py", line 457>:
+ 457            RESUME                   0
+
+ 485            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (linebuffer)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       49 (to L1)
+
+ 486            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_empty_charbuffer)
+                LOAD_ATTR                5 (join + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (linebuffer)
+                CALL                     1
+                LOAD_FAST                0 (self)
+                STORE_ATTR               3 (charbuffer)
+
+ 487            LOAD_CONST               1 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               0 (linebuffer)
+
+ 489    L1:     LOAD_FAST                2 (chars)
+                LOAD_CONST               2 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        2 (to L2)
+
+ 492            LOAD_FAST                1 (size)
+                STORE_FAST               2 (chars)
+
+ 495    L2:     NOP
+
+ 497    L3:     LOAD_FAST                2 (chars)
+                LOAD_CONST               2 (0)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       26 (to L4)
+
+ 498            LOAD_GLOBAL              9 (len + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (charbuffer)
+                CALL                     1
+                LOAD_FAST                2 (chars)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE        1 (to L4)
+
+ 499            JUMP_FORWARD           153 (to L11)
+
+ 501    L4:     LOAD_FAST                1 (size)
+                LOAD_CONST               2 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       27 (to L5)
+
+ 502            LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (stream)
+                LOAD_ATTR               13 (read + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (newdata)
+                JUMP_FORWARD            27 (to L6)
+
+ 504    L5:     LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (stream)
+                LOAD_ATTR               13 (read + NULL|self)
+                LOAD_FAST                1 (size)
+                CALL                     1
+                STORE_FAST               4 (newdata)
+
+ 506    L6:     LOAD_FAST                0 (self)
+                LOAD_ATTR               14 (bytebuffer)
+                LOAD_FAST                4 (newdata)
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (data)
+
+ 507            LOAD_FAST                5 (data)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L7)
+
+ 508            JUMP_FORWARD            70 (to L11)
+
+ 509    L7:     NOP
+
+ 510    L8:     LOAD_FAST                0 (self)
+                LOAD_ATTR               17 (decode + NULL|self)
+                LOAD_FAST_LOAD_FAST     80 (data, self)
+                LOAD_ATTR               18 (errors)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (newchars, decodedbytes)
+
+ 521    L9:     LOAD_FAST_LOAD_FAST     87 (data, decodedbytes)
+                LOAD_CONST               1 (None)
+                BINARY_SLICE
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (bytebuffer)
+
+ 523            LOAD_FAST                0 (self)
+                COPY                     1
+                LOAD_ATTR                6 (charbuffer)
+                LOAD_FAST                6 (newchars)
+                BINARY_OP               13 (+=)
+                SWAP                     2
+                STORE_ATTR               3 (charbuffer)
+
+ 525            LOAD_FAST                4 (newdata)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L10)
+
+ 526            JUMP_FORWARD             2 (to L11)
+
+ 495   L10:     JUMP_BACKWARD          185 (to L3)
+
+ 527   L11:     LOAD_FAST                2 (chars)
+                LOAD_CONST               2 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       31 (to L12)
+
+ 529            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (charbuffer)
+                STORE_FAST              10 (result)
+
+ 530            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_empty_charbuffer)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               3 (charbuffer)
+
+ 535            LOAD_FAST               10 (result)
+                RETURN_VALUE
+
+ 533   L12:     LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (charbuffer)
+                LOAD_CONST               1 (None)
+                LOAD_FAST                2 (chars)
+                BINARY_SLICE
+                STORE_FAST              10 (result)
+
+ 534            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (charbuffer)
+                LOAD_FAST                2 (chars)
+                LOAD_CONST               1 (None)
+                BINARY_SLICE
+                LOAD_FAST                0 (self)
+                STORE_ATTR               3 (charbuffer)
+
+ 535            LOAD_FAST               10 (result)
+                RETURN_VALUE
+
+  --   L13:     PUSH_EXC_INFO
+
+ 511            LOAD_GLOBAL             20 (UnicodeDecodeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       92 (to L18)
+                STORE_FAST               8 (exc)
+
+ 512   L14:     LOAD_FAST                3 (firstline)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       79 (to L16)
+
+ 514            LOAD_FAST                0 (self)
+                LOAD_ATTR               17 (decode + NULL|self)
+                LOAD_FAST                5 (data)
+                LOAD_CONST               1 (None)
+                LOAD_FAST                8 (exc)
+                LOAD_ATTR               22 (start)
+                BINARY_SLICE
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (errors)
+                CALL                     2
+
+ 513            UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (newchars, decodedbytes)
+
+ 515            LOAD_FAST                6 (newchars)
+                LOAD_ATTR               25 (splitlines + NULL|self)
+                LOAD_CONST               3 (True)
+                LOAD_CONST               4 (('keepends',))
+                CALL_KW                  1
+                STORE_FAST               9 (lines)
+
+ 516            LOAD_GLOBAL              9 (len + NULL)
+                LOAD_FAST                9 (lines)
+                CALL                     1
+                LOAD_CONST               5 (1)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        1 (to L15)
+
+ 517            RAISE_VARARGS            0
+
+ 516   L15:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_FAST               8 (exc)
+                DELETE_FAST              8 (exc)
+                JUMP_BACKWARD_NO_INTERRUPT 210 (to L9)
+
+ 519   L16:     RAISE_VARARGS            0
+
+  --   L17:     LOAD_CONST               1 (None)
+                STORE_FAST               8 (exc)
+                DELETE_FAST              8 (exc)
+                RERAISE                  1
+
+ 511   L18:     RERAISE                  0
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L8 to L9 -> L13 [0]
+  L13 to L14 -> L19 [1] lasti
+  L14 to L15 -> L17 [1] lasti
+  L16 to L17 -> L17 [1] lasti
+  L17 to L19 -> L19 [1] lasti
+
+Disassembly of <code object readline at 0x0000018643A2DF20, file "codecs.py", line 537>:
+537            RESUME                   0
+
+548            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (linebuffer)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      107 (to L3)
+
+549            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (linebuffer)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               STORE_FAST               3 (line)
+
+550            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (linebuffer)
+               LOAD_CONST               1 (0)
+               DELETE_SUBSCR
+
+551            LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (linebuffer)
+               CALL                     1
+               LOAD_CONST               2 (1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       27 (to L1)
+
+554            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (linebuffer)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               LOAD_FAST                0 (self)
+               STORE_ATTR               2 (charbuffer)
+
+555            LOAD_CONST               3 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (linebuffer)
+
+556    L1:     LOAD_FAST                2 (keepends)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        18 (to L2)
+
+557            LOAD_FAST                3 (line)
+               LOAD_ATTR                7 (splitlines + NULL|self)
+               LOAD_CONST               4 (False)
+               LOAD_CONST               5 (('keepends',))
+               CALL_KW                  1
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               STORE_FAST               3 (line)
+
+558    L2:     LOAD_FAST                3 (line)
+               RETURN_VALUE
+
+560    L3:     LOAD_FAST                1 (size)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L4)
+               POP_TOP
+               LOAD_CONST               6 (72)
+       L4:     STORE_FAST               4 (readsize)
+
+561            LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (_empty_charbuffer)
+               STORE_FAST               3 (line)
+
+563            NOP
+
+564    L5:     LOAD_FAST                0 (self)
+               LOAD_ATTR               11 (read + NULL|self)
+               LOAD_FAST                4 (readsize)
+               LOAD_CONST               7 (True)
+               LOAD_CONST               8 (('firstline',))
+               CALL_KW                  2
+               STORE_FAST               5 (data)
+
+565            LOAD_FAST                5 (data)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      104 (to L8)
+
+569            LOAD_GLOBAL             13 (isinstance + NULL)
+               LOAD_FAST                5 (data)
+               LOAD_GLOBAL             14 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       22 (to L6)
+               LOAD_FAST                5 (data)
+               LOAD_ATTR               17 (endswith + NULL|self)
+               LOAD_CONST               9 ('\r')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        43 (to L7)
+
+570    L6:     LOAD_GLOBAL             13 (isinstance + NULL)
+               LOAD_FAST                5 (data)
+               LOAD_GLOBAL             18 (bytes)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       40 (to L8)
+               LOAD_FAST                5 (data)
+               LOAD_ATTR               17 (endswith + NULL|self)
+               LOAD_CONST              10 (b'\r')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L8)
+
+571    L7:     LOAD_FAST_LOAD_FAST     80 (data, self)
+               LOAD_ATTR               11 (read + NULL|self)
+               LOAD_CONST               2 (1)
+               LOAD_CONST               2 (1)
+               LOAD_CONST              11 (('size', 'chars'))
+               CALL_KW                  2
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (data)
+
+573    L8:     LOAD_FAST_LOAD_FAST     53 (line, data)
+               BINARY_OP               13 (+=)
+               STORE_FAST               3 (line)
+
+574            LOAD_FAST                3 (line)
+               LOAD_ATTR                7 (splitlines + NULL|self)
+               LOAD_CONST               7 (True)
+               LOAD_CONST               5 (('keepends',))
+               CALL_KW                  1
+               STORE_FAST               6 (lines)
+
+575            LOAD_FAST                6 (lines)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      222 (to L14)
+
+576            LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                6 (lines)
+               CALL                     1
+               LOAD_CONST               2 (1)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE      111 (to L12)
+
+579            LOAD_FAST                6 (lines)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               STORE_FAST               3 (line)
+
+580            LOAD_FAST                6 (lines)
+               LOAD_CONST               1 (0)
+               DELETE_SUBSCR
+
+581            LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                6 (lines)
+               CALL                     1
+               LOAD_CONST               2 (1)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       37 (to L9)
+
+583            LOAD_FAST                6 (lines)
+               LOAD_CONST              12 (-1)
+               COPY                     2
+               COPY                     2
+               BINARY_SUBSCR
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (charbuffer)
+               BINARY_OP               13 (+=)
+               SWAP                     3
+               SWAP                     2
+               STORE_SUBSCR
+
+584            LOAD_FAST_LOAD_FAST     96 (lines, self)
+               STORE_ATTR               0 (linebuffer)
+
+585            LOAD_CONST               3 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               2 (charbuffer)
+               JUMP_FORWARD            23 (to L10)
+
+588    L9:     LOAD_FAST                6 (lines)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (charbuffer)
+               BINARY_OP                0 (+)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               2 (charbuffer)
+
+589   L10:     LOAD_FAST                2 (keepends)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        18 (to L11)
+
+590            LOAD_FAST                3 (line)
+               LOAD_ATTR                7 (splitlines + NULL|self)
+               LOAD_CONST               4 (False)
+               LOAD_CONST               5 (('keepends',))
+               CALL_KW                  1
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               STORE_FAST               3 (line)
+
+591   L11:     NOP
+
+610            LOAD_FAST                3 (line)
+               RETURN_VALUE
+
+592   L12:     LOAD_FAST                6 (lines)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               STORE_FAST               7 (line0withend)
+
+593            LOAD_FAST                6 (lines)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               LOAD_ATTR                7 (splitlines + NULL|self)
+               LOAD_CONST               4 (False)
+               LOAD_CONST               5 (('keepends',))
+               CALL_KW                  1
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               STORE_FAST               8 (line0withoutend)
+
+594            LOAD_FAST_LOAD_FAST    120 (line0withend, line0withoutend)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       65 (to L14)
+
+596            LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (_empty_charbuffer)
+               LOAD_ATTR               21 (join + NULL|self)
+               LOAD_FAST                6 (lines)
+               LOAD_CONST               2 (1)
+               LOAD_CONST               3 (None)
+               BINARY_SLICE
+               CALL                     1
+
+597            LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (charbuffer)
+
+596            BINARY_OP                0 (+)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               2 (charbuffer)
+
+598            LOAD_FAST                2 (keepends)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        5 (to L13)
+
+599            LOAD_FAST                7 (line0withend)
+               STORE_FAST               3 (line)
+
+602            NOP
+
+610            LOAD_FAST                3 (line)
+               RETURN_VALUE
+
+601   L13:     LOAD_FAST                8 (line0withoutend)
+               STORE_FAST               3 (line)
+
+602            NOP
+
+610            LOAD_FAST                3 (line)
+               RETURN_VALUE
+
+604   L14:     LOAD_FAST                5 (data)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L15)
+               LOAD_FAST                1 (size)
+               POP_JUMP_IF_NONE        35 (to L17)
+
+605   L15:     LOAD_FAST                3 (line)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       25 (to L16)
+               LOAD_FAST                2 (keepends)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        18 (to L16)
+
+606            LOAD_FAST                3 (line)
+               LOAD_ATTR                7 (splitlines + NULL|self)
+               LOAD_CONST               4 (False)
+               LOAD_CONST               5 (('keepends',))
+               CALL_KW                  1
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               STORE_FAST               3 (line)
+
+607   L16:     NOP
+
+610            LOAD_FAST                3 (line)
+               RETURN_VALUE
+
+608   L17:     LOAD_FAST                4 (readsize)
+               LOAD_CONST              13 (8000)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        5 (to L18)
+
+609            LOAD_FAST                4 (readsize)
+               LOAD_CONST              14 (2)
+               BINARY_OP               18 (*=)
+               STORE_FAST               4 (readsize)
+
+563   L18:     EXTENDED_ARG             1
+               JUMP_BACKWARD          434 (to L5)
+
+Disassembly of <code object readlines at 0x0000018643C1D790, file "codecs.py", line 612>:
+612           RESUME                   0
+
+624           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (read + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (data)
+
+625           LOAD_FAST                3 (data)
+              LOAD_ATTR                3 (splitlines + NULL|self)
+              LOAD_FAST                2 (keepends)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object reset at 0x0000018643C1D8A0, file "codecs.py", line 627>:
+627           RESUME                   0
+
+636           LOAD_CONST               1 (b'')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (bytebuffer)
+
+637           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_empty_charbuffer)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (charbuffer)
+
+638           LOAD_CONST               2 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (linebuffer)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object seek at 0x0000018643B6B470, file "codecs.py", line 640>:
+640           RESUME                   0
+
+645           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_ATTR                3 (seek + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (offset, whence)
+              CALL                     2
+              POP_TOP
+
+646           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (reset + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object __next__ at 0x0000018643C1D9B0, file "codecs.py", line 648>:
+648           RESUME                   0
+
+651           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (readline + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (line)
+
+652           LOAD_FAST                1 (line)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+653           LOAD_FAST                1 (line)
+              RETURN_VALUE
+
+654   L1:     LOAD_GLOBAL              2 (StopIteration)
+              RAISE_VARARGS            1
+
+Disassembly of <code object __iter__ at 0x0000018643C1A320, file "codecs.py", line 656>:
+656           RESUME                   0
+
+657           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __getattr__ at 0x0000018643C14E40, file "codecs.py", line 659>:
+659           RESUME                   0
+
+664           LOAD_FAST                2 (getattr)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_FAST                1 (name)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x0000018643C1A3F0, file "codecs.py", line 666>:
+666           RESUME                   0
+
+667           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x0000018643BCB230, file "codecs.py", line 669>:
+669           RESUME                   0
+
+670           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_ATTR                3 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __reduce_ex__ at 0x0000018643C1DAC0, file "codecs.py", line 672>:
+672           RESUME                   0
+
+673           LOAD_GLOBAL              1 (TypeError + NULL)
+              LOAD_CONST               1 ("can't serialize %s")
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (__class__)
+              LOAD_ATTR                4 (__name__)
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object StreamReaderWriter at 0x0000018643BBD8F0, file "codecs.py", line 677>:
+677           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('StreamReaderWriter')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (677)
+              STORE_NAME               3 (__firstlineno__)
+
+679           LOAD_CONST               2 ('StreamReaderWriter instances allow wrapping streams which\nwork in both read and write modes.\n\nThe design is such that one can use the factory functions\nreturned by the codec.lookup() function to construct the\ninstance.\n\n')
+              STORE_NAME               4 (__doc__)
+
+688           LOAD_CONST               3 ('unknown')
+              STORE_NAME               5 (encoding)
+
+690           LOAD_CONST              20 (('strict',))
+              LOAD_CONST               4 (<code object __init__ at 0x0000018643C26670, file "codecs.py", line 690>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (__init__)
+
+708           LOAD_CONST              21 ((-1,))
+              LOAD_CONST               5 (<code object read at 0x0000018643BCB330, file "codecs.py", line 708>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (read)
+
+712           LOAD_CONST              22 ((None, True))
+              LOAD_CONST               7 (<code object readline at 0x0000018643BCB430, file "codecs.py", line 712>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (readline)
+
+716           LOAD_CONST              22 ((None, True))
+              LOAD_CONST               8 (<code object readlines at 0x0000018643BCB530, file "codecs.py", line 716>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (readlines)
+
+720           LOAD_CONST               9 (<code object __next__ at 0x0000018643BCB630, file "codecs.py", line 720>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (__next__)
+
+725           LOAD_CONST              10 (<code object __iter__ at 0x0000018643C1A590, file "codecs.py", line 725>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (__iter__)
+
+728           LOAD_CONST              11 (<code object write at 0x0000018643BCB730, file "codecs.py", line 728>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (write)
+
+732           LOAD_CONST              12 (<code object writelines at 0x0000018643BCB830, file "codecs.py", line 732>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (writelines)
+
+736           LOAD_CONST              13 (<code object reset at 0x0000018643C28530, file "codecs.py", line 736>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (reset)
+
+741           LOAD_CONST              23 ((0,))
+              LOAD_CONST              14 (<code object seek at 0x0000018643B21AC0, file "codecs.py", line 741>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              15 (seek)
+
+748           LOAD_NAME               16 (getattr)
+
+747           BUILD_TUPLE              1
+              LOAD_CONST              15 (<code object __getattr__ at 0x0000018643C15020, file "codecs.py", line 747>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              17 (__getattr__)
+
+756           LOAD_CONST              16 (<code object __enter__ at 0x0000018643C1A660, file "codecs.py", line 756>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (__enter__)
+
+759           LOAD_CONST              17 (<code object __exit__ at 0x0000018643BCB930, file "codecs.py", line 759>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (__exit__)
+
+762           LOAD_CONST              18 (<code object __reduce_ex__ at 0x0000018643C1DCE0, file "codecs.py", line 762>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (__reduce_ex__)
+              LOAD_CONST              19 (('errors', 'reader', 'stream', 'writer'))
+              STORE_NAME              21 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x0000018643C26670, file "codecs.py", line 690>:
+690           RESUME                   0
+
+703           LOAD_FAST_LOAD_FAST     16 (stream, self)
+              STORE_ATTR               0 (stream)
+
+704           LOAD_FAST                2 (Reader)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     20 (stream, errors)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (reader)
+
+705           LOAD_FAST                3 (Writer)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     20 (stream, errors)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (writer)
+
+706           LOAD_FAST_LOAD_FAST     64 (errors, self)
+              STORE_ATTR               3 (errors)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object read at 0x0000018643BCB330, file "codecs.py", line 708>:
+708           RESUME                   0
+
+710           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (read + NULL|self)
+              LOAD_FAST                1 (size)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object readline at 0x0000018643BCB430, file "codecs.py", line 712>:
+712           RESUME                   0
+
+714           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (readline + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (size, keepends)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object readlines at 0x0000018643BCB530, file "codecs.py", line 716>:
+716           RESUME                   0
+
+718           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (readlines + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (sizehint, keepends)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __next__ at 0x0000018643BCB630, file "codecs.py", line 720>:
+720           RESUME                   0
+
+723           LOAD_GLOBAL              1 (next + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (reader)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __iter__ at 0x0000018643C1A590, file "codecs.py", line 725>:
+725           RESUME                   0
+
+726           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object write at 0x0000018643BCB730, file "codecs.py", line 728>:
+728           RESUME                   0
+
+730           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (writer)
+              LOAD_ATTR                3 (write + NULL|self)
+              LOAD_FAST                1 (data)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object writelines at 0x0000018643BCB830, file "codecs.py", line 732>:
+732           RESUME                   0
+
+734           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (writer)
+              LOAD_ATTR                3 (writelines + NULL|self)
+              LOAD_FAST                1 (list)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object reset at 0x0000018643C28530, file "codecs.py", line 736>:
+736           RESUME                   0
+
+738           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (reset + NULL|self)
+              CALL                     0
+              POP_TOP
+
+739           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (writer)
+              LOAD_ATTR                3 (reset + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object seek at 0x0000018643B21AC0, file "codecs.py", line 741>:
+741           RESUME                   0
+
+742           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_ATTR                3 (seek + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (offset, whence)
+              CALL                     2
+              POP_TOP
+
+743           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (reader)
+              LOAD_ATTR                7 (reset + NULL|self)
+              CALL                     0
+              POP_TOP
+
+744           LOAD_FAST                2 (whence)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       34 (to L2)
+              LOAD_FAST                1 (offset)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       27 (to L1)
+
+745           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (writer)
+              LOAD_ATTR                7 (reset + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+744   L1:     RETURN_CONST             0 (None)
+      L2:     RETURN_CONST             0 (None)
+
+Disassembly of <code object __getattr__ at 0x0000018643C15020, file "codecs.py", line 747>:
+747           RESUME                   0
+
+752           LOAD_FAST                2 (getattr)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_FAST                1 (name)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x0000018643C1A660, file "codecs.py", line 756>:
+756           RESUME                   0
+
+757           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x0000018643BCB930, file "codecs.py", line 759>:
+759           RESUME                   0
+
+760           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_ATTR                3 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __reduce_ex__ at 0x0000018643C1DCE0, file "codecs.py", line 762>:
+762           RESUME                   0
+
+763           LOAD_GLOBAL              1 (TypeError + NULL)
+              LOAD_CONST               1 ("can't serialize %s")
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (__class__)
+              LOAD_ATTR                4 (__name__)
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object StreamRecoder at 0x0000018643BBDD10, file "codecs.py", line 767>:
+767           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('StreamRecoder')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (767)
+              STORE_NAME               3 (__firstlineno__)
+
+769           LOAD_CONST               2 ('StreamRecoder instances translate data from one encoding to another.\n\nThey use the complete set of APIs returned by the\ncodecs.lookup() function to implement their task.\n\nData written to the StreamRecoder is first decoded into an\nintermediate format (depending on the "decode" codec) and then\nwritten to the underlying stream using an instance of the provided\nWriter class.\n\nIn the other direction, data is read from the underlying stream using\na Reader instance and then encoded and returned to the caller.\n\n')
+              STORE_NAME               4 (__doc__)
+
+784           LOAD_CONST               3 ('unknown')
+              STORE_NAME               5 (data_encoding)
+
+785           LOAD_CONST               3 ('unknown')
+              STORE_NAME               6 (file_encoding)
+
+788           NOP
+
+787           LOAD_CONST              20 (('strict',))
+              LOAD_CONST               4 (<code object __init__ at 0x0000018643B6B5A0, file "codecs.py", line 787>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (__init__)
+
+815           LOAD_CONST              21 ((-1,))
+              LOAD_CONST               5 (<code object read at 0x0000018643C28670, file "codecs.py", line 815>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (read)
+
+821           LOAD_CONST              22 ((None,))
+              LOAD_CONST               7 (<code object readline at 0x0000018643A56D30, file "codecs.py", line 821>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (readline)
+
+830           LOAD_CONST              22 ((None,))
+              LOAD_CONST               8 (<code object readlines at 0x0000018643BBDA50, file "codecs.py", line 830>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (readlines)
+
+836           LOAD_CONST               9 (<code object __next__ at 0x0000018643C287B0, file "codecs.py", line 836>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (__next__)
+
+843           LOAD_CONST              10 (<code object __iter__ at 0x0000018643C1A730, file "codecs.py", line 843>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (__iter__)
+
+846           LOAD_CONST              11 (<code object write at 0x0000018643C288F0, file "codecs.py", line 846>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (write)
+
+851           LOAD_CONST              12 (<code object writelines at 0x0000018643BBDBB0, file "codecs.py", line 851>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (writelines)
+
+857           LOAD_CONST              13 (<code object reset at 0x0000018643C28A30, file "codecs.py", line 857>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (reset)
+
+862           LOAD_CONST              23 ((0,))
+              LOAD_CONST              14 (<code object seek at 0x0000018643C28B70, file "codecs.py", line 862>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (seek)
+
+869           LOAD_NAME               17 (getattr)
+
+868           BUILD_TUPLE              1
+              LOAD_CONST              15 (<code object __getattr__ at 0x0000018643C15200, file "codecs.py", line 868>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              18 (__getattr__)
+
+875           LOAD_CONST              16 (<code object __enter__ at 0x0000018643C1A800, file "codecs.py", line 875>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (__enter__)
+
+878           LOAD_CONST              17 (<code object __exit__ at 0x0000018643BCBA30, file "codecs.py", line 878>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (__exit__)
+
+881           LOAD_CONST              18 (<code object __reduce_ex__ at 0x0000018643C1DDF0, file "codecs.py", line 881>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (__reduce_ex__)
+              LOAD_CONST              19 (('decode', 'encode', 'errors', 'reader', 'stream', 'writer'))
+              STORE_NAME              22 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x0000018643B6B5A0, file "codecs.py", line 787>:
+787           RESUME                   0
+
+808           LOAD_FAST_LOAD_FAST     16 (stream, self)
+              STORE_ATTR               0 (stream)
+
+809           LOAD_FAST_LOAD_FAST     32 (encode, self)
+              STORE_ATTR               1 (encode)
+
+810           LOAD_FAST_LOAD_FAST     48 (decode, self)
+              STORE_ATTR               2 (decode)
+
+811           LOAD_FAST                4 (Reader)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     22 (stream, errors)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (reader)
+
+812           LOAD_FAST                5 (Writer)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     22 (stream, errors)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (writer)
+
+813           LOAD_FAST_LOAD_FAST     96 (errors, self)
+              STORE_ATTR               5 (errors)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object read at 0x0000018643C28670, file "codecs.py", line 815>:
+815           RESUME                   0
+
+817           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (read + NULL|self)
+              LOAD_FAST                1 (size)
+              CALL                     1
+              STORE_FAST               2 (data)
+
+818           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (encode + NULL|self)
+              LOAD_FAST_LOAD_FAST     32 (data, self)
+              LOAD_ATTR                6 (errors)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (data, bytesencoded)
+
+819           LOAD_FAST                2 (data)
+              RETURN_VALUE
+
+Disassembly of <code object readline at 0x0000018643A56D30, file "codecs.py", line 821>:
+821           RESUME                   0
+
+823           LOAD_FAST                1 (size)
+              POP_JUMP_IF_NOT_NONE    27 (to L1)
+
+824           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (readline + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (data)
+              JUMP_FORWARD            27 (to L2)
+
+826   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (readline + NULL|self)
+              LOAD_FAST                1 (size)
+              CALL                     1
+              STORE_FAST               2 (data)
+
+827   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (encode + NULL|self)
+              LOAD_FAST_LOAD_FAST     32 (data, self)
+              LOAD_ATTR                6 (errors)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (data, bytesencoded)
+
+828           LOAD_FAST                2 (data)
+              RETURN_VALUE
+
+Disassembly of <code object readlines at 0x0000018643BBDA50, file "codecs.py", line 830>:
+830           RESUME                   0
+
+832           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (read + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (data)
+
+833           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (encode + NULL|self)
+              LOAD_FAST_LOAD_FAST     32 (data, self)
+              LOAD_ATTR                6 (errors)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (data, bytesencoded)
+
+834           LOAD_FAST                2 (data)
+              LOAD_ATTR                9 (splitlines + NULL|self)
+              LOAD_CONST               1 (True)
+              LOAD_CONST               2 (('keepends',))
+              CALL_KW                  1
+              RETURN_VALUE
+
+Disassembly of <code object __next__ at 0x0000018643C287B0, file "codecs.py", line 836>:
+836           RESUME                   0
+
+839           LOAD_GLOBAL              1 (next + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (reader)
+              CALL                     1
+              STORE_FAST               1 (data)
+
+840           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (encode + NULL|self)
+              LOAD_FAST_LOAD_FAST     16 (data, self)
+              LOAD_ATTR                6 (errors)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (data, bytesencoded)
+
+841           LOAD_FAST                1 (data)
+              RETURN_VALUE
+
+Disassembly of <code object __iter__ at 0x0000018643C1A730, file "codecs.py", line 843>:
+843           RESUME                   0
+
+844           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object write at 0x0000018643C288F0, file "codecs.py", line 846>:
+846           RESUME                   0
+
+848           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (decode + NULL|self)
+              LOAD_FAST_LOAD_FAST     16 (data, self)
+              LOAD_ATTR                2 (errors)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (data, bytesdecoded)
+
+849           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (writer)
+              LOAD_ATTR                7 (write + NULL|self)
+              LOAD_FAST                1 (data)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object writelines at 0x0000018643BBDBB0, file "codecs.py", line 851>:
+851           RESUME                   0
+
+853           LOAD_CONST               1 (b'')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_FAST                1 (list)
+              CALL                     1
+              STORE_FAST               2 (data)
+
+854           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (decode + NULL|self)
+              LOAD_FAST_LOAD_FAST     32 (data, self)
+              LOAD_ATTR                4 (errors)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (data, bytesdecoded)
+
+855           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (writer)
+              LOAD_ATTR                9 (write + NULL|self)
+              LOAD_FAST                2 (data)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object reset at 0x0000018643C28A30, file "codecs.py", line 857>:
+857           RESUME                   0
+
+859           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (reset + NULL|self)
+              CALL                     0
+              POP_TOP
+
+860           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (writer)
+              LOAD_ATTR                3 (reset + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object seek at 0x0000018643C28B70, file "codecs.py", line 862>:
+862           RESUME                   0
+
+865           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (reader)
+              LOAD_ATTR                3 (seek + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (offset, whence)
+              CALL                     2
+              POP_TOP
+
+866           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (writer)
+              LOAD_ATTR                3 (seek + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (offset, whence)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __getattr__ at 0x0000018643C15200, file "codecs.py", line 868>:
+868           RESUME                   0
+
+873           LOAD_FAST                2 (getattr)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_FAST                1 (name)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x0000018643C1A800, file "codecs.py", line 875>:
+875           RESUME                   0
+
+876           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x0000018643BCBA30, file "codecs.py", line 878>:
+878           RESUME                   0
+
+879           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (stream)
+              LOAD_ATTR                3 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __reduce_ex__ at 0x0000018643C1DDF0, file "codecs.py", line 881>:
+881           RESUME                   0
+
+882           LOAD_GLOBAL              1 (TypeError + NULL)
+              LOAD_CONST               1 ("can't serialize %s")
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (__class__)
+              LOAD_ATTR                4 (__name__)
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object open at 0x0000018643B451B0, file "codecs.py", line 886>:
+ 886           RESUME                   0
+
+ 917           LOAD_FAST                2 (encoding)
+               POP_JUMP_IF_NONE        11 (to L1)
+
+ 918           LOAD_CONST               1 ('b')
+               LOAD_FAST                1 (mode)
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE        5 (to L1)
+
+ 920           LOAD_FAST                1 (mode)
+               LOAD_CONST               1 ('b')
+               BINARY_OP                0 (+)
+               STORE_FAST               1 (mode)
+
+ 921   L1:     LOAD_GLOBAL              0 (builtins)
+               LOAD_ATTR                2 (open)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (filename, mode)
+               LOAD_FAST                4 (buffering)
+               CALL                     3
+               STORE_FAST               5 (file)
+
+ 922           LOAD_FAST                2 (encoding)
+               POP_JUMP_IF_NOT_NONE     2 (to L2)
+
+ 923           LOAD_FAST                5 (file)
+               RETURN_VALUE
+
+ 925   L2:     NOP
+
+ 926   L3:     LOAD_GLOBAL              5 (lookup + NULL)
+               LOAD_FAST                2 (encoding)
+               CALL                     1
+               STORE_FAST               6 (info)
+
+ 927           LOAD_GLOBAL              7 (StreamReaderWriter + NULL)
+               LOAD_FAST_LOAD_FAST     86 (file, info)
+               LOAD_ATTR                8 (streamreader)
+               LOAD_FAST                6 (info)
+               LOAD_ATTR               10 (streamwriter)
+               LOAD_FAST                3 (errors)
+               CALL                     4
+               STORE_FAST               7 (srw)
+
+ 929           LOAD_FAST_LOAD_FAST     39 (encoding, srw)
+               STORE_ATTR               6 (encoding)
+
+ 930           LOAD_FAST                7 (srw)
+       L4:     RETURN_VALUE
+
+  --   L5:     PUSH_EXC_INFO
+
+ 931           POP_TOP
+
+ 932           LOAD_FAST                5 (file)
+               LOAD_ATTR               15 (close + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 933           RAISE_VARARGS            0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L5 [0]
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object EncodedFile at 0x0000018643B21DE0, file "codecs.py", line 935>:
+935           RESUME                   0
+
+960           LOAD_FAST                2 (file_encoding)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+
+961           LOAD_FAST                1 (data_encoding)
+              STORE_FAST               2 (file_encoding)
+
+962   L1:     LOAD_GLOBAL              1 (lookup + NULL)
+              LOAD_FAST                1 (data_encoding)
+              CALL                     1
+              STORE_FAST               4 (data_info)
+
+963           LOAD_GLOBAL              1 (lookup + NULL)
+              LOAD_FAST                2 (file_encoding)
+              CALL                     1
+              STORE_FAST               5 (file_info)
+
+964           LOAD_GLOBAL              3 (StreamRecoder + NULL)
+              LOAD_FAST_LOAD_FAST      4 (file, data_info)
+              LOAD_ATTR                4 (encode)
+              LOAD_FAST                4 (data_info)
+              LOAD_ATTR                6 (decode)
+
+965           LOAD_FAST                5 (file_info)
+              LOAD_ATTR                8 (streamreader)
+              LOAD_FAST                5 (file_info)
+              LOAD_ATTR               10 (streamwriter)
+              LOAD_FAST                3 (errors)
+
+964           CALL                     6
+              STORE_FAST               6 (sr)
+
+967           LOAD_FAST_LOAD_FAST     22 (data_encoding, sr)
+              STORE_ATTR               6 (data_encoding)
+
+968           LOAD_FAST_LOAD_FAST     38 (file_encoding, sr)
+              STORE_ATTR               7 (file_encoding)
+
+969           LOAD_FAST                6 (sr)
+              RETURN_VALUE
+
+Disassembly of <code object getencoder at 0x0000018643BCBB30, file "codecs.py", line 973>:
+973           RESUME                   0
+
+981           LOAD_GLOBAL              1 (lookup + NULL)
+              LOAD_FAST                0 (encoding)
+              CALL                     1
+              LOAD_ATTR                2 (encode)
+              RETURN_VALUE
+
+Disassembly of <code object getdecoder at 0x0000018643BCBC30, file "codecs.py", line 983>:
+983           RESUME                   0
+
+991           LOAD_GLOBAL              1 (lookup + NULL)
+              LOAD_FAST                0 (encoding)
+              CALL                     1
+              LOAD_ATTR                2 (decode)
+              RETURN_VALUE
+
+Disassembly of <code object getincrementalencoder at 0x0000018643C26790, file "codecs.py", line 993>:
+ 993           RESUME                   0
+
+1002           LOAD_GLOBAL              1 (lookup + NULL)
+               LOAD_FAST                0 (encoding)
+               CALL                     1
+               LOAD_ATTR                2 (incrementalencoder)
+               STORE_FAST               1 (encoder)
+
+1003           LOAD_FAST                1 (encoder)
+               POP_JUMP_IF_NOT_NONE    11 (to L1)
+
+1004           LOAD_GLOBAL              5 (LookupError + NULL)
+               LOAD_FAST                0 (encoding)
+               CALL                     1
+               RAISE_VARARGS            1
+
+1005   L1:     LOAD_FAST                1 (encoder)
+               RETURN_VALUE
+
+Disassembly of <code object getincrementaldecoder at 0x0000018643C268B0, file "codecs.py", line 1007>:
+1007           RESUME                   0
+
+1016           LOAD_GLOBAL              1 (lookup + NULL)
+               LOAD_FAST                0 (encoding)
+               CALL                     1
+               LOAD_ATTR                2 (incrementaldecoder)
+               STORE_FAST               1 (decoder)
+
+1017           LOAD_FAST                1 (decoder)
+               POP_JUMP_IF_NOT_NONE    11 (to L1)
+
+1018           LOAD_GLOBAL              5 (LookupError + NULL)
+               LOAD_FAST                0 (encoding)
+               CALL                     1
+               RAISE_VARARGS            1
+
+1019   L1:     LOAD_FAST                1 (decoder)
+               RETURN_VALUE
+
+Disassembly of <code object getreader at 0x0000018643BCBD30, file "codecs.py", line 1021>:
+1021           RESUME                   0
+
+1029           LOAD_GLOBAL              1 (lookup + NULL)
+               LOAD_FAST                0 (encoding)
+               CALL                     1
+               LOAD_ATTR                2 (streamreader)
+               RETURN_VALUE
+
+Disassembly of <code object getwriter at 0x0000018643BCBE30, file "codecs.py", line 1031>:
+1031           RESUME                   0
+
+1039           LOAD_GLOBAL              1 (lookup + NULL)
+               LOAD_FAST                0 (encoding)
+               CALL                     1
+               LOAD_ATTR                2 (streamwriter)
+               RETURN_VALUE
+
+Disassembly of <code object iterencode at 0x0000018643BED610, file "codecs.py", line 1041>:
+1041           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+1050           LOAD_GLOBAL              1 (getincrementalencoder + NULL)
+               LOAD_FAST                1 (encoding)
+               CALL                     1
+               PUSH_NULL
+               LOAD_FAST                2 (errors)
+               BUILD_TUPLE              1
+               BUILD_MAP                0
+               LOAD_FAST                3 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               STORE_FAST               4 (encoder)
+
+1051           LOAD_FAST                0 (iterator)
+               GET_ITER
+       L2:     FOR_ITER                33 (to L5)
+               STORE_FAST               5 (input)
+
+1052           LOAD_FAST                4 (encoder)
+               LOAD_ATTR                3 (encode + NULL|self)
+               LOAD_FAST                5 (input)
+               CALL                     1
+               STORE_FAST               6 (output)
+
+1053           LOAD_FAST                6 (output)
+               TO_BOOL
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           29 (to L2)
+
+1054   L4:     LOAD_FAST                6 (output)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           35 (to L2)
+
+1051   L5:     END_FOR
+               POP_TOP
+
+1055           LOAD_FAST                4 (encoder)
+               LOAD_ATTR                3 (encode + NULL|self)
+               LOAD_CONST               1 ('')
+               LOAD_CONST               2 (True)
+               CALL                     2
+               STORE_FAST               6 (output)
+
+1056           LOAD_FAST                6 (output)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        5 (to L6)
+
+1057           LOAD_FAST                6 (output)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               RETURN_CONST             3 (None)
+
+1056   L6:     RETURN_CONST             3 (None)
+
+  --   L7:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L7 [0] lasti
+  L4 to L7 -> L7 [0] lasti
+
+Disassembly of <code object iterdecode at 0x0000018643BEEF10, file "codecs.py", line 1059>:
+1059           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+1068           LOAD_GLOBAL              1 (getincrementaldecoder + NULL)
+               LOAD_FAST                1 (encoding)
+               CALL                     1
+               PUSH_NULL
+               LOAD_FAST                2 (errors)
+               BUILD_TUPLE              1
+               BUILD_MAP                0
+               LOAD_FAST                3 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               STORE_FAST               4 (decoder)
+
+1069           LOAD_FAST                0 (iterator)
+               GET_ITER
+       L2:     FOR_ITER                33 (to L5)
+               STORE_FAST               5 (input)
+
+1070           LOAD_FAST                4 (decoder)
+               LOAD_ATTR                3 (decode + NULL|self)
+               LOAD_FAST                5 (input)
+               CALL                     1
+               STORE_FAST               6 (output)
+
+1071           LOAD_FAST                6 (output)
+               TO_BOOL
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           29 (to L2)
+
+1072   L4:     LOAD_FAST                6 (output)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           35 (to L2)
+
+1069   L5:     END_FOR
+               POP_TOP
+
+1073           LOAD_FAST                4 (decoder)
+               LOAD_ATTR                3 (decode + NULL|self)
+               LOAD_CONST               1 (b'')
+               LOAD_CONST               2 (True)
+               CALL                     2
+               STORE_FAST               6 (output)
+
+1074           LOAD_FAST                6 (output)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        5 (to L6)
+
+1075           LOAD_FAST                6 (output)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               RETURN_CONST             3 (None)
+
+1074   L6:     RETURN_CONST             3 (None)
+
+  --   L7:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L7 [0] lasti
+  L4 to L7 -> L7 [0] lasti
+
+Disassembly of <code object make_identity_dict at 0x000001864588C030, file "codecs.py", line 1079>:
+1079           RESUME                   0
+
+1087           LOAD_FAST                0 (rng)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      1 (i)
+               SWAP                     2
+       L1:     BUILD_MAP                0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                 5 (to L3)
+               STORE_FAST_LOAD_FAST    17 (i, i)
+               LOAD_FAST                1 (i)
+               MAP_ADD                  2
+               JUMP_BACKWARD            7 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     2
+               STORE_FAST               1 (i)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+1087           SWAP                     2
+               STORE_FAST               1 (i)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [2]
+
+Disassembly of <code object make_encoding_map at 0x0000018643B6B6D0, file "codecs.py", line 1089>:
+1089           RESUME                   0
+
+1102           BUILD_MAP                0
+               STORE_FAST               1 (m)
+
+1103           LOAD_FAST                0 (decoding_map)
+               LOAD_ATTR                1 (items + NULL|self)
+               CALL                     0
+               GET_ITER
+       L1:     FOR_ITER                20 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (k, v)
+
+1104           LOAD_FAST_LOAD_FAST     49 (v, m)
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE        6 (to L2)
+
+1105           LOAD_FAST_LOAD_FAST     33 (k, m)
+               LOAD_FAST                3 (v)
+               STORE_SUBSCR
+               JUMP_BACKWARD           16 (to L1)
+
+1107   L2:     LOAD_CONST               1 (None)
+               LOAD_FAST_LOAD_FAST     19 (m, v)
+               STORE_SUBSCR
+               JUMP_BACKWARD           22 (to L1)
+
+1103   L3:     END_FOR
+               POP_TOP
+
+1108           LOAD_FAST                1 (m)
+               RETURN_VALUE

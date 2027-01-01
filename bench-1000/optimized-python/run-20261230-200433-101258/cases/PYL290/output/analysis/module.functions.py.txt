@@ -1,0 +1,25 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 137 行
+def validate_any(s):
+    return s
+
+# 原文件第 426 行
+def validate_font_properties(s):
+    parse_fontconfig_pattern(s)
+    return s
+
+# 原文件第 457 行
+def validate_ps_distiller(s):
+    if isinstance(s, str):
+        s = s.lower()
+    if s in ('none', None, 'false', False):
+        return None
+    return ValidateInStrings('ps.usedistiller', ['ghostscript', 'xpdf'])(s)
+
+# 原文件第 893 行
+def _convert_validator_spec(key, conv):
+    if isinstance(conv, list):
+        ignorecase = isinstance(conv, _ignorecase)
+        return ValidateInStrings(key, conv, ignorecase=ignorecase)
+    return conv

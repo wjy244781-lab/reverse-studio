@@ -1,0 +1,829 @@
+   0           RESUME                   0
+
+  21           SETUP_ANNOTATIONS
+               LOAD_CONST               0 ('This is an alternative to python_reader which tries to emulate\nthe CPython prompt as closely as possible, with the exception of\nallowing multiline input and multiline history entries.\n')
+               STORE_NAME               0 (__doc__)
+
+  26           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (('annotations',))
+               IMPORT_NAME              1 (__future__)
+               IMPORT_FROM              2 (annotations)
+               STORE_NAME               2 (annotations)
+               POP_TOP
+
+  28           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (None)
+               IMPORT_NAME              3 (_sitebuiltins)
+               STORE_NAME               3 (_sitebuiltins)
+
+  29           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (None)
+               IMPORT_NAME              4 (functools)
+               STORE_NAME               4 (functools)
+
+  30           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (None)
+               IMPORT_NAME              5 (os)
+               STORE_NAME               5 (os)
+
+  31           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (None)
+               IMPORT_NAME              6 (sys)
+               STORE_NAME               6 (sys)
+
+  32           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (None)
+               IMPORT_NAME              7 (code)
+               STORE_NAME               7 (code)
+
+  34           LOAD_CONST               4 (1)
+               LOAD_CONST               5 (('_get_reader', 'multiline_input'))
+               IMPORT_NAME              8 (readline)
+               IMPORT_FROM              9 (_get_reader)
+               STORE_NAME               9 (_get_reader)
+               IMPORT_FROM             10 (multiline_input)
+               STORE_NAME              10 (multiline_input)
+               POP_TOP
+
+  36           LOAD_CONST               6 (False)
+               STORE_NAME              11 (TYPE_CHECKING)
+
+  38           LOAD_NAME               11 (TYPE_CHECKING)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L1)
+
+  39           LOAD_CONST               1 (0)
+               LOAD_CONST               7 (('Any',))
+               IMPORT_NAME             12 (typing)
+               IMPORT_FROM             13 (Any)
+               STORE_NAME              13 (Any)
+               POP_TOP
+
+  42   L1:     LOAD_CONST               8 ('tuple[type[Exception], ...] | type[Exception]')
+               LOAD_NAME               14 (__annotations__)
+               LOAD_CONST               9 ('_error')
+               STORE_SUBSCR
+
+  43           NOP
+
+  44   L2:     LOAD_CONST               4 (1)
+               LOAD_CONST              10 (('_error',))
+               IMPORT_NAME             15 (unix_console)
+               IMPORT_FROM             16 (_error)
+               STORE_NAME              16 (_error)
+               POP_TOP
+
+  48   L3:     LOAD_CONST              23 (('return', 'str'))
+               LOAD_CONST              11 (<code object check at 0x0000024214111420, file "_pyrepl/simple_interact.py", line 48>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              19 (check)
+
+  59           LOAD_CONST              24 (('text', 'str', 'return', 'str'))
+               LOAD_CONST              12 (<code object _strip_final_indent at 0x0000024214625A50, file "_pyrepl/simple_interact.py", line 59>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              20 (_strip_final_indent)
+
+  70           LOAD_CONST              13 (<code object _clear_screen at 0x00000242146761F0, file "_pyrepl/simple_interact.py", line 70>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (_clear_screen)
+
+  76           LOAD_NAME                3 (_sitebuiltins)
+               LOAD_ATTR               44 (Quitter)
+               PUSH_NULL
+               LOAD_CONST              14 ('exit')
+               LOAD_CONST              15 ('')
+               CALL                     2
+
+  77           LOAD_NAME                3 (_sitebuiltins)
+               LOAD_ATTR               44 (Quitter)
+               PUSH_NULL
+               LOAD_CONST              16 ('quit')
+               LOAD_CONST              15 ('')
+               CALL                     2
+
+  78           LOAD_NAME                3 (_sitebuiltins)
+               LOAD_ATTR               46 (_Printer)
+               PUSH_NULL
+               LOAD_CONST              17 ('copyright')
+               LOAD_NAME                6 (sys)
+               LOAD_ATTR               48 (copyright)
+               CALL                     2
+
+  79           LOAD_NAME                3 (_sitebuiltins)
+               LOAD_ATTR               50 (_Helper)
+               PUSH_NULL
+               CALL                     0
+
+  80           LOAD_NAME               21 (_clear_screen)
+
+  81           LOAD_NAME                3 (_sitebuiltins)
+               LOAD_ATTR               44 (Quitter)
+               PUSH_NULL
+               LOAD_CONST              18 ('\x1a')
+               LOAD_CONST              15 ('')
+               CALL                     2
+
+  75           LOAD_CONST              19 (('exit', 'quit', 'copyright', 'help', 'clear', '\x1a'))
+               BUILD_CONST_KEY_MAP      6
+               STORE_NAME              26 (REPL_COMMANDS)
+
+  85           LOAD_CONST              25 (('console', 'code.InteractiveConsole', 'unicodetext', 'str', 'return', 'bool'))
+               LOAD_CONST              20 (<code object _more_lines at 0x0000024213FF2940, file "_pyrepl/simple_interact.py", line 85>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_NAME              27 (_more_lines)
+
+ 107           LOAD_CONST               1 (0)
+
+ 104           LOAD_CONST              21 (('future_flags',))
+               BUILD_CONST_KEY_MAP      1
+
+ 105           NOP
+
+ 104           NOP
+
+ 107           NOP
+
+ 104           NOP
+
+ 108           NOP
+
+ 104           LOAD_CONST              26 (('console', 'code.InteractiveConsole', 'future_flags', 'int', 'return', 'None'))
+               LOAD_CONST              22 (<code object run_multiline_interactive_console at 0x000002421425C030, file "_pyrepl/simple_interact.py", line 104>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+               STORE_NAME              28 (run_multiline_interactive_console)
+               RETURN_CONST             3 (None)
+
+  --   L4:     PUSH_EXC_INFO
+
+  45           LOAD_NAME               17 (ModuleNotFoundError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        9 (to L6)
+               POP_TOP
+
+  46           LOAD_CONST               4 (1)
+               LOAD_CONST              10 (('_error',))
+               IMPORT_NAME             18 (windows_console)
+               IMPORT_FROM             16 (_error)
+               STORE_NAME              16 (_error)
+               POP_TOP
+       L5:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 149 (to L3)
+
+  45   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+Disassembly of <code object check at 0x0000024214111420, file "_pyrepl/simple_interact.py", line 48>:
+  48            RESUME                   0
+
+  50            NOP
+
+  51    L1:     LOAD_GLOBAL              1 (_get_reader + NULL)
+                CALL                     0
+                POP_TOP
+
+  56    L2:     RETURN_CONST             2 ('')
+
+  --    L3:     PUSH_EXC_INFO
+
+  52            LOAD_GLOBAL              2 (_error)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      104 (to L10)
+                STORE_FAST               0 (e)
+
+  53    L4:     LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (environ)
+                LOAD_ATTR                9 (get + NULL|self)
+                LOAD_CONST               1 ('TERM')
+                LOAD_CONST               2 ('')
+                CALL                     2
+                COPY                     1
+                STORE_FAST               1 (term)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L5)
+
+  54            LOAD_CONST               3 ('; TERM=')
+                LOAD_FAST                1 (term)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                STORE_FAST               1 (term)
+
+  55    L5:     LOAD_GLOBAL             11 (str + NULL)
+                LOAD_GLOBAL             11 (str + NULL)
+                LOAD_FAST                0 (e)
+                CALL                     1
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        20 (to L6)
+                POP_TOP
+                LOAD_GLOBAL             13 (repr + NULL)
+                LOAD_FAST                0 (e)
+                CALL                     1
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L6)
+                POP_TOP
+                LOAD_CONST               4 ('unknown error')
+        L6:     CALL                     1
+                LOAD_FAST                1 (term)
+                BINARY_OP                0 (+)
+        L7:     SWAP                     2
+        L8:     POP_EXCEPT
+                LOAD_CONST               5 (None)
+                STORE_FAST               0 (e)
+                DELETE_FAST              0 (e)
+                RETURN_VALUE
+
+  --    L9:     LOAD_CONST               5 (None)
+                STORE_FAST               0 (e)
+                DELETE_FAST              0 (e)
+                RERAISE                  1
+
+  52   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L11 [1] lasti
+  L4 to L7 -> L9 [1] lasti
+  L7 to L8 -> L11 [1] lasti
+  L9 to L11 -> L11 [1] lasti
+
+Disassembly of <code object _strip_final_indent at 0x0000024214625A50, file "_pyrepl/simple_interact.py", line 59>:
+ 59           RESUME                   0
+
+ 63           LOAD_FAST                0 (text)
+              LOAD_ATTR                1 (rstrip + NULL|self)
+              LOAD_CONST               1 (' \t')
+              CALL                     1
+              STORE_FAST               1 (short)
+
+ 64           LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (short)
+              CALL                     1
+              STORE_FAST               2 (n)
+
+ 65           LOAD_FAST                2 (n)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       13 (to L1)
+              LOAD_FAST_LOAD_FAST      2 (text, n)
+              LOAD_CONST               3 (1)
+              BINARY_OP               10 (-)
+              BINARY_SUBSCR
+              LOAD_CONST               4 ('\n')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+ 66           LOAD_FAST                1 (short)
+              RETURN_VALUE
+
+ 67   L1:     LOAD_FAST                0 (text)
+              RETURN_VALUE
+
+Disassembly of <code object _clear_screen at 0x00000242146761F0, file "_pyrepl/simple_interact.py", line 70>:
+ 70           RESUME                   0
+
+ 71           LOAD_GLOBAL              1 (_get_reader + NULL)
+              CALL                     0
+              STORE_FAST               0 (reader)
+
+ 72           LOAD_FAST                0 (reader)
+              LOAD_ATTR                2 (scheduled_commands)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_CONST               1 ('clear_screen')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _more_lines at 0x0000024213FF2940, file "_pyrepl/simple_interact.py", line 85>:
+  85            RESUME                   0
+
+  87            LOAD_GLOBAL              1 (_strip_final_indent + NULL)
+                LOAD_FAST                1 (unicodetext)
+                CALL                     1
+                STORE_FAST               2 (src)
+
+  88            NOP
+
+  89    L1:     LOAD_FAST                0 (console)
+                LOAD_ATTR                3 (compile + NULL|self)
+                LOAD_FAST                2 (src)
+                LOAD_CONST               1 ('<stdin>')
+                LOAD_CONST               2 ('single')
+                CALL                     3
+                STORE_FAST               3 (code)
+
+ 101    L2:     LOAD_FAST                3 (code)
+                LOAD_CONST               0 (None)
+                IS_OP                    0
+                RETURN_VALUE
+
+  --    L3:     PUSH_EXC_INFO
+
+  90            LOAD_GLOBAL              4 (OverflowError)
+                LOAD_GLOBAL              6 (SyntaxError)
+                LOAD_GLOBAL              8 (ValueError)
+                BUILD_TUPLE              3
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      118 (to L9)
+                POP_TOP
+
+  91            LOAD_FAST                2 (src)
+                LOAD_ATTR               11 (splitlines + NULL|self)
+                LOAD_CONST               3 (True)
+                LOAD_CONST               4 (('keepends',))
+                CALL_KW                  1
+                STORE_FAST               4 (lines)
+
+  92            LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST                4 (lines)
+                CALL                     1
+                LOAD_CONST               5 (1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L5)
+
+  93    L4:     POP_EXCEPT
+                RETURN_CONST             6 (False)
+
+  95    L5:     LOAD_FAST                4 (lines)
+                LOAD_CONST               7 (-1)
+                BINARY_SUBSCR
+                STORE_FAST               5 (last_line)
+
+  96            LOAD_FAST                5 (last_line)
+                LOAD_ATTR               15 (startswith + NULL|self)
+                LOAD_CONST               8 ((' ', '\t'))
+                CALL                     1
+                STORE_FAST               6 (was_indented)
+
+  97            LOAD_FAST                5 (last_line)
+                LOAD_ATTR               17 (strip + NULL|self)
+                CALL                     0
+                LOAD_CONST               9 ('')
+                COMPARE_OP             103 (!=)
+                STORE_FAST               7 (not_empty)
+
+  98            LOAD_FAST                5 (last_line)
+                LOAD_ATTR               19 (endswith + NULL|self)
+                LOAD_CONST              10 ('\n')
+                CALL                     1
+                TO_BOOL
+                UNARY_NOT
+                STORE_FAST               8 (incomplete)
+
+  99            LOAD_FAST                6 (was_indented)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L6)
+                POP_TOP
+                LOAD_FAST                7 (not_empty)
+        L6:     COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L7)
+                POP_TOP
+                LOAD_FAST                8 (incomplete)
+        L7:     SWAP                     2
+        L8:     POP_EXCEPT
+                RETURN_VALUE
+
+  90    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L10 [1] lasti
+  L5 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+
+Disassembly of <code object run_multiline_interactive_console at 0x000002421425C030, file "_pyrepl/simple_interact.py", line 104>:
+  --            MAKE_CELL                0 (console)
+
+ 104            RESUME                   0
+
+ 109            LOAD_CONST               1 (1)
+                LOAD_CONST               2 (('_setup',))
+                IMPORT_NAME              0 (readline)
+                IMPORT_FROM              1 (_setup)
+                STORE_FAST               2 (_setup)
+                POP_TOP
+
+ 110            LOAD_FAST                2 (_setup)
+                PUSH_NULL
+                LOAD_DEREF               0 (console)
+                LOAD_ATTR                4 (locals)
+                CALL                     1
+                POP_TOP
+
+ 111            LOAD_FAST                1 (future_flags)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       41 (to L1)
+
+ 112            LOAD_DEREF               0 (console)
+                LOAD_ATTR                6 (compile)
+                LOAD_ATTR                8 (compiler)
+                COPY                     1
+                LOAD_ATTR               10 (flags)
+                LOAD_FAST                1 (future_flags)
+                BINARY_OP               20 (|=)
+                SWAP                     2
+                STORE_ATTR               5 (flags)
+
+ 114    L1:     LOAD_GLOBAL             12 (functools)
+                LOAD_ATTR               14 (partial)
+                PUSH_NULL
+                LOAD_GLOBAL             16 (_more_lines)
+                LOAD_DEREF               0 (console)
+                CALL                     2
+                STORE_FAST               3 (more_lines)
+
+ 115            LOAD_CONST               3 (0)
+                STORE_FAST               4 (input_n)
+
+ 117            LOAD_GLOBAL             18 (sys)
+                LOAD_ATTR               20 (_xoptions)
+                LOAD_ATTR               23 (get + NULL|self)
+                LOAD_CONST               4 ('showrefcount')
+                CALL                     1
+                STORE_FAST               5 (_is_x_showrefcount_set)
+
+ 118            LOAD_GLOBAL             25 (hasattr + NULL)
+                LOAD_GLOBAL             18 (sys)
+                LOAD_CONST               5 ('gettotalrefcount')
+                CALL                     2
+                STORE_FAST               6 (_is_pydebug_build)
+
+ 119            LOAD_FAST                5 (_is_x_showrefcount_set)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L2)
+                POP_TOP
+                LOAD_FAST                6 (_is_pydebug_build)
+        L2:     STORE_FAST               7 (show_ref_count)
+
+ 121            LOAD_CONST              24 (('statement', 'str', 'return', 'bool'))
+                LOAD_FAST                0 (console)
+                BUILD_TUPLE              1
+                LOAD_CONST               6 (<code object maybe_run_command at 0x0000024213FE1C30, file "_pyrepl/simple_interact.py", line 121>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                SET_FUNCTION_ATTRIBUTE   4 (annotations)
+                STORE_FAST               8 (maybe_run_command)
+
+ 136    L3:     NOP
+
+ 137    L4:     NOP
+
+ 138            NOP
+
+ 139    L5:     LOAD_GLOBAL             18 (sys)
+                LOAD_ATTR               26 (stdout)
+                LOAD_ATTR               29 (flush + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 143    L6:     LOAD_GLOBAL             33 (getattr + NULL)
+                LOAD_GLOBAL             18 (sys)
+                LOAD_CONST               7 ('ps1')
+                LOAD_CONST               8 ('>>> ')
+                CALL                     3
+                STORE_FAST               9 (ps1)
+
+ 144            LOAD_GLOBAL             33 (getattr + NULL)
+                LOAD_GLOBAL             18 (sys)
+                LOAD_CONST               9 ('ps2')
+                LOAD_CONST              10 ('... ')
+                CALL                     3
+                STORE_FAST              10 (ps2)
+
+ 145    L7:     NOP
+
+ 146    L8:     LOAD_GLOBAL             35 (multiline_input + NULL)
+                LOAD_FAST_LOAD_FAST     57 (more_lines, ps1)
+                LOAD_FAST               10 (ps2)
+                CALL                     3
+                STORE_FAST              11 (statement)
+
+ 150    L9:     LOAD_FAST                8 (maybe_run_command)
+                PUSH_NULL
+                LOAD_FAST               11 (statement)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L11)
+
+ 151   L10:     JUMP_BACKWARD           95 (to L3)
+
+ 153   L11:     LOAD_CONST              11 ('<python-input-')
+                LOAD_FAST                4 (input_n)
+                FORMAT_SIMPLE
+                LOAD_CONST              12 ('>')
+                BUILD_STRING             3
+                STORE_FAST              12 (input_name)
+
+ 154            LOAD_DEREF               0 (console)
+                LOAD_ATTR               39 (push + NULL|self)
+                LOAD_GLOBAL             41 (_strip_final_indent + NULL)
+                LOAD_FAST               11 (statement)
+                CALL                     1
+                LOAD_FAST               12 (input_name)
+                LOAD_CONST              13 ('single')
+                LOAD_CONST              14 (('filename', '_symbol'))
+                CALL_KW                  3
+                STORE_FAST              13 (more)
+
+ 155            LOAD_FAST               13 (more)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L12)
+                LOAD_ASSERTION_ERROR
+                RAISE_VARARGS            1
+
+ 156   L12:     LOAD_FAST                4 (input_n)
+                LOAD_CONST               1 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST               4 (input_n)
+
+ 176   L13:     LOAD_FAST                7 (show_ref_count)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       62 (to L14)
+
+ 177            LOAD_DEREF               0 (console)
+                LOAD_ATTR               67 (write + NULL|self)
+
+ 178            LOAD_CONST              21 ('[')
+                LOAD_GLOBAL             18 (sys)
+                LOAD_ATTR               76 (gettotalrefcount)
+                PUSH_NULL
+                CALL                     0
+                FORMAT_SIMPLE
+                LOAD_CONST              22 (' refs, ')
+
+ 179            LOAD_GLOBAL             18 (sys)
+                LOAD_ATTR               78 (getallocatedblocks)
+                PUSH_NULL
+                CALL                     0
+                FORMAT_SIMPLE
+                LOAD_CONST              23 (' blocks]\n')
+
+ 178            BUILD_STRING             5
+
+ 177            CALL                     1
+                POP_TOP
+
+ 136   L14:     JUMP_BACKWARD          211 (to L4)
+
+  --   L15:     PUSH_EXC_INFO
+
+ 140            LOAD_GLOBAL             30 (Exception)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L17)
+                POP_TOP
+
+ 141   L16:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 191 (to L6)
+
+ 140   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L19:     PUSH_EXC_INFO
+
+ 147            LOAD_GLOBAL             36 (EOFError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L22)
+                POP_TOP
+
+ 148   L20:     POP_EXCEPT
+       L21:     RETURN_CONST             0 (None)
+
+ 147   L22:     RERAISE                  0
+
+  --   L23:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L24:     PUSH_EXC_INFO
+
+ 157            LOAD_GLOBAL             42 (KeyboardInterrupt)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE      168 (to L27)
+                POP_TOP
+
+ 158            LOAD_GLOBAL             45 (_get_reader + NULL)
+                CALL                     0
+                STORE_FAST              14 (r)
+
+ 159            LOAD_FAST               14 (r)
+                LOAD_ATTR               47 (cmpltn_reset + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 160            LOAD_FAST               14 (r)
+                LOAD_ATTR               48 (input_trans)
+                LOAD_FAST               14 (r)
+                LOAD_ATTR               50 (isearch_trans)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE       20 (to L25)
+
+ 161            LOAD_FAST               14 (r)
+                LOAD_ATTR               53 (do_cmd + NULL|self)
+                LOAD_CONST              15 ('isearch-end')
+                LOAD_CONST              16 ('')
+                BUILD_LIST               1
+                BUILD_TUPLE              2
+                CALL                     1
+                POP_TOP
+
+ 162   L25:     LOAD_GLOBAL             55 (len + NULL)
+                LOAD_FAST               14 (r)
+                LOAD_ATTR               57 (get_unicode + NULL|self)
+                CALL                     0
+                CALL                     1
+                LOAD_FAST               14 (r)
+                STORE_ATTR              29 (pos)
+
+ 163            LOAD_CONST              17 (True)
+                LOAD_FAST               14 (r)
+                STORE_ATTR              30 (dirty)
+
+ 164            LOAD_FAST               14 (r)
+                LOAD_ATTR               63 (refresh + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 165            LOAD_CONST              18 (False)
+                LOAD_FAST               14 (r)
+                STORE_ATTR              32 (in_bracketed_paste)
+
+ 166            LOAD_DEREF               0 (console)
+                LOAD_ATTR               67 (write + NULL|self)
+                LOAD_CONST              19 ('\nKeyboardInterrupt\n')
+                CALL                     1
+                POP_TOP
+
+ 167            LOAD_DEREF               0 (console)
+                LOAD_ATTR               69 (resetbuffer + NULL|self)
+                CALL                     0
+                POP_TOP
+       L26:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 280 (to L13)
+
+ 168   L27:     LOAD_GLOBAL             70 (MemoryError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       37 (to L29)
+                POP_TOP
+
+ 169            LOAD_DEREF               0 (console)
+                LOAD_ATTR               67 (write + NULL|self)
+                LOAD_CONST              20 ('\nMemoryError\n')
+                CALL                     1
+                POP_TOP
+
+ 170            LOAD_DEREF               0 (console)
+                LOAD_ATTR               69 (resetbuffer + NULL|self)
+                CALL                     0
+                POP_TOP
+       L28:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 325 (to L13)
+
+ 171   L29:     LOAD_GLOBAL             72 (SystemExit)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        2 (to L30)
+                POP_TOP
+
+ 172            RAISE_VARARGS            0
+
+ 173   L30:     POP_TOP
+
+ 174            LOAD_DEREF               0 (console)
+                LOAD_ATTR               75 (showtraceback + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 175            LOAD_DEREF               0 (console)
+                LOAD_ATTR               69 (resetbuffer + NULL|self)
+                CALL                     0
+                POP_TOP
+       L31:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 371 (to L13)
+
+  --   L32:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L6 -> L15 [0]
+  L6 to L7 -> L24 [0]
+  L8 to L9 -> L19 [0]
+  L9 to L10 -> L24 [0]
+  L11 to L13 -> L24 [0]
+  L15 to L16 -> L18 [1] lasti
+  L16 to L17 -> L24 [0]
+  L17 to L18 -> L18 [1] lasti
+  L18 to L19 -> L24 [0]
+  L19 to L20 -> L23 [1] lasti
+  L20 to L21 -> L24 [0]
+  L22 to L23 -> L23 [1] lasti
+  L23 to L24 -> L24 [0]
+  L24 to L26 -> L32 [1] lasti
+  L27 to L28 -> L32 [1] lasti
+  L29 to L31 -> L32 [1] lasti
+
+Disassembly of <code object maybe_run_command at 0x0000024213FE1C30, file "_pyrepl/simple_interact.py", line 121>:
+  --           COPY_FREE_VARS           1
+
+ 121           RESUME                   0
+
+ 122           LOAD_FAST                0 (statement)
+               LOAD_ATTR                1 (strip + NULL|self)
+               CALL                     0
+               STORE_FAST               0 (statement)
+
+ 123           LOAD_FAST                0 (statement)
+               LOAD_DEREF               3 (console)
+               LOAD_ATTR                2 (locals)
+               CONTAINS_OP              0
+               POP_JUMP_IF_TRUE        10 (to L1)
+               LOAD_FAST                0 (statement)
+               LOAD_GLOBAL              4 (REPL_COMMANDS)
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE        1 (to L2)
+
+ 124   L1:     RETURN_CONST             1 (False)
+
+ 126   L2:     LOAD_GLOBAL              7 (_get_reader + NULL)
+               CALL                     0
+               STORE_FAST               1 (reader)
+
+ 127           LOAD_FAST                1 (reader)
+               LOAD_ATTR                8 (history)
+               LOAD_ATTR               11 (pop + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 128           LOAD_GLOBAL              4 (REPL_COMMANDS)
+               LOAD_FAST                0 (statement)
+               BINARY_SUBSCR
+               STORE_FAST               2 (command)
+
+ 129           LOAD_GLOBAL             13 (callable + NULL)
+               LOAD_FAST                2 (command)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       33 (to L5)
+
+ 131           LOAD_FAST                1 (reader)
+               LOAD_ATTR               15 (suspend_history + NULL|self)
+               CALL                     0
+               BEFORE_WITH
+       L3:     POP_TOP
+
+ 132           LOAD_FAST                2 (command)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+
+ 131   L4:     LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               CALL                     2
+               POP_TOP
+
+ 133           RETURN_CONST             2 (True)
+
+ 134   L5:     RETURN_CONST             1 (False)
+
+ 131   L6:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L7)
+               RERAISE                  2
+       L7:     POP_TOP
+       L8:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+
+ 133           RETURN_CONST             2 (True)
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L6 [1] lasti
+  L6 to L8 -> L9 [3] lasti

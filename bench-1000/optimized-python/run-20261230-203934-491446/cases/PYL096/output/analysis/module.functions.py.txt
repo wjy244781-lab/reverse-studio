@@ -1,0 +1,21 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 227 行
+def _islink(fn):
+    if isinstance(fn, os.DirEntry):
+        return fn.is_symlink()
+    return os.path.islink(fn)
+
+# 原文件第 345 行
+def _copyxattr(*args, **kwargs):
+    return None
+
+# 原文件第 880 行
+def _destinsrc(src, dst):
+    src = os.path.abspath(src)
+    dst = os.path.abspath(dst)
+    if not src.endswith(os.path.sep):
+        src += os.path.sep
+    if not dst.endswith(os.path.sep):
+        dst += os.path.sep
+    return dst.startswith(src)

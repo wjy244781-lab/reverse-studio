@@ -1,0 +1,340 @@
+  0           RESUME                   0
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  7           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('date', 'datetime', 'time', 'timedelta', 'timezone', 'tzinfo'))
+              IMPORT_NAME              2 (datetime)
+              IMPORT_FROM              3 (date)
+              STORE_NAME               3 (date)
+              IMPORT_FROM              2 (datetime)
+              STORE_NAME               2 (datetime)
+              IMPORT_FROM              4 (time)
+              STORE_NAME               4 (time)
+              IMPORT_FROM              5 (timedelta)
+              STORE_NAME               5 (timedelta)
+              IMPORT_FROM              6 (timezone)
+              STORE_NAME               6 (timezone)
+              IMPORT_FROM              7 (tzinfo)
+              STORE_NAME               7 (tzinfo)
+              POP_TOP
+
+  8           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('lru_cache',))
+              IMPORT_NAME              8 (functools)
+              IMPORT_FROM              9 (lru_cache)
+              STORE_NAME               9 (lru_cache)
+              POP_TOP
+
+  9           LOAD_CONST               0 (0)
+              LOAD_CONST               4 (None)
+              IMPORT_NAME             10 (re)
+              STORE_NAME              10 (re)
+
+ 10           LOAD_CONST               0 (0)
+              LOAD_CONST               5 (('Any',))
+              IMPORT_NAME             11 (typing)
+              IMPORT_FROM             12 (Any)
+              STORE_NAME              12 (Any)
+              POP_TOP
+
+ 12           LOAD_CONST               6 (1)
+              LOAD_CONST               7 (('ParseFloat',))
+              IMPORT_NAME             13 (_types)
+              IMPORT_FROM             14 (ParseFloat)
+              STORE_NAME              14 (ParseFloat)
+              POP_TOP
+
+ 17           LOAD_CONST               8 ('([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])(?:\\.([0-9]{1,6})[0-9]*)?')
+              STORE_NAME              15 (_TIME_RE_STR)
+
+ 19           LOAD_NAME               10 (re)
+              LOAD_ATTR               32 (compile)
+              PUSH_NULL
+
+ 20           LOAD_CONST               9 ('\n0\n(?:\n    x[0-9A-Fa-f](?:_?[0-9A-Fa-f])*   # hex\n    |\n    b[01](?:_?[01])*                 # bin\n    |\n    o[0-7](?:_?[0-7])*               # oct\n)\n|\n[+-]?(?:0|[1-9](?:_?[0-9])*)         # dec, integer part\n(?P<floatpart>\n    (?:\\.[0-9](?:_?[0-9])*)?         # optional fractional part\n    (?:[eE][+-]?[0-9](?:_?[0-9])*)?  # optional exponent part\n)\n')
+
+ 36           LOAD_NAME               10 (re)
+              LOAD_ATTR               34 (VERBOSE)
+
+ 19           LOAD_CONST              10 (('flags',))
+              CALL_KW                  2
+              STORE_NAME              18 (RE_NUMBER)
+
+ 38           LOAD_NAME               10 (re)
+              LOAD_ATTR               32 (compile)
+              PUSH_NULL
+              LOAD_NAME               15 (_TIME_RE_STR)
+              CALL                     1
+              STORE_NAME              19 (RE_LOCALTIME)
+
+ 39           LOAD_NAME               10 (re)
+              LOAD_ATTR               32 (compile)
+              PUSH_NULL
+
+ 40           LOAD_CONST              11 ('\n([0-9]{4})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])  # date, e.g. 1988-10-27\n(?:\n    [Tt ]\n    ')
+
+ 44           LOAD_NAME               15 (_TIME_RE_STR)
+              FORMAT_SIMPLE
+              LOAD_CONST              12 ('\n    (?:([Zz])|([+-])([01][0-9]|2[0-3]):([0-5][0-9]))?  # optional time offset\n)?\n')
+
+ 40           BUILD_STRING             3
+
+ 48           LOAD_NAME               10 (re)
+              LOAD_ATTR               34 (VERBOSE)
+
+ 39           LOAD_CONST              10 (('flags',))
+              CALL_KW                  2
+              STORE_NAME              20 (RE_DATETIME)
+
+ 52           LOAD_CONST              18 (('match', 're.Match[str]', 'return', 'datetime | date'))
+              LOAD_CONST              13 (<code object match_to_datetime at 0x000002993D3BEC60, file "tomllib/_re.py", line 52>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              21 (match_to_datetime)
+
+ 87           LOAD_NAME                9 (lru_cache)
+              PUSH_NULL
+              LOAD_CONST               4 (None)
+              LOAD_CONST              14 (('maxsize',))
+              CALL_KW                  1
+
+ 88           LOAD_CONST              19 (('hour_str', 'str', 'minute_str', 'str', 'sign_str', 'str', 'return', 'timezone'))
+              LOAD_CONST              15 (<code object cached_tz at 0x000002993DA1D6B0, file "tomllib/_re.py", line 87>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+
+ 87           CALL                     0
+
+ 88           STORE_NAME              22 (cached_tz)
+
+ 98           LOAD_CONST              20 (('match', 're.Match[str]', 'return', 'time'))
+              LOAD_CONST              16 (<code object match_to_localtime at 0x000002993D596290, file "tomllib/_re.py", line 98>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              23 (match_to_localtime)
+
+104           LOAD_CONST              21 (('match', 're.Match[str]', 'parse_float', 'ParseFloat', 'return', 'Any'))
+              LOAD_CONST              17 (<code object match_to_number at 0x000002993D5575D0, file "tomllib/_re.py", line 104>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              24 (match_to_number)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object match_to_datetime at 0x000002993D3BEC60, file "tomllib/_re.py", line 52>:
+ 52           RESUME                   0
+
+ 70           LOAD_FAST                0 (match)
+              LOAD_ATTR                1 (groups + NULL|self)
+              CALL                     0
+
+ 58           UNPACK_SEQUENCE         11
+
+ 59           STORE_FAST               1 (year_str)
+
+ 60           STORE_FAST               2 (month_str)
+
+ 61           STORE_FAST               3 (day_str)
+
+ 62           STORE_FAST               4 (hour_str)
+
+ 63           STORE_FAST               5 (minute_str)
+
+ 64           STORE_FAST               6 (sec_str)
+
+ 65           STORE_FAST               7 (micros_str)
+
+ 66           STORE_FAST               8 (zulu_time)
+
+ 67           STORE_FAST               9 (offset_sign_str)
+
+ 68           STORE_FAST              10 (offset_hour_str)
+
+ 69           STORE_FAST              11 (offset_minute_str)
+
+ 71           LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                1 (year_str)
+              CALL                     1
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                2 (month_str)
+              CALL                     1
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                3 (day_str)
+              CALL                     1
+              STORE_FAST_STORE_FAST  237 (day, month)
+              STORE_FAST              12 (year)
+
+ 72           LOAD_FAST                4 (hour_str)
+              POP_JUMP_IF_NOT_NONE    12 (to L1)
+
+ 73           LOAD_GLOBAL              5 (date + NULL)
+              LOAD_FAST_LOAD_FAST    205 (year, month)
+              LOAD_FAST               14 (day)
+              CALL                     3
+              RETURN_VALUE
+
+ 74   L1:     LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                4 (hour_str)
+              CALL                     1
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                5 (minute_str)
+              CALL                     1
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                6 (sec_str)
+              CALL                     1
+              STORE_FAST              17 (sec)
+              STORE_FAST              16 (minute)
+              STORE_FAST              15 (hour)
+
+ 75           LOAD_FAST                7 (micros_str)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L2)
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                7 (micros_str)
+              LOAD_ATTR                7 (ljust + NULL|self)
+              LOAD_CONST               2 (6)
+              LOAD_CONST               3 ('0')
+              CALL                     2
+              CALL                     1
+              JUMP_FORWARD             1 (to L3)
+      L2:     LOAD_CONST               4 (0)
+      L3:     STORE_FAST              18 (micros)
+
+ 76           LOAD_FAST                9 (offset_sign_str)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L4)
+
+ 77           LOAD_GLOBAL              9 (cached_tz + NULL)
+
+ 78           LOAD_FAST_LOAD_FAST    171 (offset_hour_str, offset_minute_str)
+              LOAD_FAST                9 (offset_sign_str)
+
+ 77           CALL                     3
+              STORE_FAST              19 (tz)
+              JUMP_FORWARD            26 (to L6)
+
+ 80   L4:     LOAD_FAST                8 (zulu_time)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L5)
+
+ 81           LOAD_GLOBAL             10 (timezone)
+              LOAD_ATTR               12 (utc)
+              STORE_FAST              19 (tz)
+              JUMP_FORWARD             2 (to L6)
+
+ 83   L5:     LOAD_CONST               1 (None)
+              STORE_FAST              19 (tz)
+
+ 84   L6:     LOAD_GLOBAL             15 (datetime + NULL)
+              LOAD_FAST_LOAD_FAST    205 (year, month)
+              LOAD_FAST_LOAD_FAST    239 (day, hour)
+              LOAD_FAST               16 (minute)
+              LOAD_FAST               17 (sec)
+              LOAD_FAST               18 (micros)
+              LOAD_FAST               19 (tz)
+              LOAD_CONST               5 (('tzinfo',))
+              CALL_KW                  8
+              RETURN_VALUE
+
+Disassembly of <code object cached_tz at 0x000002993DA1D6B0, file "tomllib/_re.py", line 87>:
+ 87           RESUME                   0
+
+ 89           LOAD_FAST                2 (sign_str)
+              LOAD_CONST               1 ('+')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L1)
+              LOAD_CONST               2 (1)
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               3 (-1)
+      L2:     STORE_FAST               3 (sign)
+
+ 90           LOAD_GLOBAL              1 (timezone + NULL)
+
+ 91           LOAD_GLOBAL              3 (timedelta + NULL)
+
+ 92           LOAD_FAST                3 (sign)
+              LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST                0 (hour_str)
+              CALL                     1
+              BINARY_OP                5 (*)
+
+ 93           LOAD_FAST                3 (sign)
+              LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST                1 (minute_str)
+              CALL                     1
+              BINARY_OP                5 (*)
+
+ 91           LOAD_CONST               4 (('hours', 'minutes'))
+              CALL_KW                  2
+
+ 90           CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object match_to_localtime at 0x000002993D596290, file "tomllib/_re.py", line 98>:
+ 98           RESUME                   0
+
+ 99           LOAD_FAST                0 (match)
+              LOAD_ATTR                1 (groups + NULL|self)
+              CALL                     0
+              UNPACK_SEQUENCE          4
+              STORE_FAST_STORE_FAST   18 (hour_str, minute_str)
+              STORE_FAST_STORE_FAST   52 (sec_str, micros_str)
+
+100           LOAD_FAST                4 (micros_str)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L1)
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                4 (micros_str)
+              LOAD_ATTR                5 (ljust + NULL|self)
+              LOAD_CONST               1 (6)
+              LOAD_CONST               2 ('0')
+              CALL                     2
+              CALL                     1
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               3 (0)
+      L2:     STORE_FAST               5 (micros)
+
+101           LOAD_GLOBAL              7 (time + NULL)
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                1 (hour_str)
+              CALL                     1
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                2 (minute_str)
+              CALL                     1
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                3 (sec_str)
+              CALL                     1
+              LOAD_FAST                5 (micros)
+              CALL                     4
+              RETURN_VALUE
+
+Disassembly of <code object match_to_number at 0x000002993D5575D0, file "tomllib/_re.py", line 104>:
+104           RESUME                   0
+
+105           LOAD_FAST                0 (match)
+              LOAD_ATTR                1 (group + NULL|self)
+              LOAD_CONST               1 ('floatpart')
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       22 (to L1)
+
+106           LOAD_FAST                1 (parse_float)
+              PUSH_NULL
+              LOAD_FAST                0 (match)
+              LOAD_ATTR                1 (group + NULL|self)
+              CALL                     0
+              CALL                     1
+              RETURN_VALUE
+
+107   L1:     LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                0 (match)
+              LOAD_ATTR                1 (group + NULL|self)
+              CALL                     0
+              LOAD_CONST               2 (0)
+              CALL                     2
+              RETURN_VALUE

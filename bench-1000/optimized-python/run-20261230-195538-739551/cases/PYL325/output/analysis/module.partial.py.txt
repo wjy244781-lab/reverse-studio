@@ -1,0 +1,221 @@
+'''Dynamic collection API.
+
+Dynamic collections act like Query() objects for read operations and support
+basic add/delete mutation.
+
+.. legacy:: the "dynamic" loader is a legacy feature, superseded by the
+ "write_only" loader.
+
+
+'''
+from __future__ import annotations
+from typing import Any
+from typing import Iterable
+from typing import Iterator
+from typing import List
+from typing import Optional
+from typing import Tuple
+from typing import Type
+from typing import TYPE_CHECKING
+from typing import TypeVar
+from typing import Union
+from  import attributes
+from  import exc as orm_exc
+from  import relationships
+from  import util as orm_util
+from base import PassiveFlag
+from query import Query
+from session import object_session
+from writeonly import AbstractCollectionWriter
+from writeonly import WriteOnlyAttributeImpl
+from writeonly import WriteOnlyHistory
+from writeonly import WriteOnlyLoader
+from  import util
+from engine import result
+if TYPE_CHECKING:
+    from  import QueryableAttribute
+    from mapper import Mapper
+    from relationships import _RelationshipOrderByArg
+    from session import Session
+    from state import InstanceState
+    from util import AliasedClass
+    from event import _Dispatch
+from sql.elements import ColumnElement
+_T = '_T'(bound = Any)
+
+def DynamicCollectionHistory():
+    '''DynamicCollectionHistory'''
+    
+    def __init__(self, attr, state, passive, apply_to = None):
+        if apply_to:
+            coll = AppenderQuery(attr, state).autoflush(False)
+            self.unchanged_items = util.OrderedIdentitySet(coll)
+            self.added_items = apply_to.added_items
+            self.deleted_items = apply_to.deleted_items
+            self._reconcile_collection = True
+        return None
+        self.deleted_items = util.OrderedIdentitySet()
+        self.added_items = util.OrderedIdentitySet()
+        self.unchanged_items = util.OrderedIdentitySet()
+        self._reconcile_collection = False
+
+
+DynamicCollectionHistory = <NODE:27>(DynamicCollectionHistory, 'DynamicCollectionHistory', WriteOnlyHistory[_T])
+
+class DynamicAttributeImpl(WriteOnlyAttributeImpl):
+    _supports_dynamic_iteration = True
+    query_class: 'Type[AppenderMixin[Any]]' = DynamicCollectionHistory[Any]
+    
+    def __init__(self, class_, key, dispatch, target_mapper, order_by, query_class = None, **kw):
+        attributes.AttributeImpl.__init__(*(self, class_, key, None, dispatch), **{ })
+        self.target_mapper = target_mapper
+        if order_by:
+            self.order_by = tuple(order_by)
+        if not query_class:
+            self.query_class = AppenderQuery
+        return None
+        if AppenderMixin in query_class.mro():
+            self.query_class = query_class
+        return None
+        self.query_class = mixin_user_query(query_class)
+
+
+DynaLoader = None(lazy = 'dynamic')()
+
+def AppenderMixin():
+    '''AppenderMixin'''
+    __doc__ = 'A mixin that expects to be mixing in a Query class with\nAbstractAppender.\n\n\n'
+    _order_by_clauses: 'Tuple[ColumnElement[Any], ...]' = None
+    
+    def __init__(self, attr, state):
+        Query.__init__(self, attr.target_mapper, None)
+        __class__().__init__(attr, state)
+
+    session = property()
+    session = session.setter()
+    
+    def _iter(self):
+        sess = self.session
+        if sess is None:
+            state = attributes.instance_state(self.instance)
+            if state.detached:
+                pass
+            util.warn('Instance %s is detached, dynamic relationship cannot return a correct result.   This warning will become a DetachedInstanceError in a future release.' % orm_util.state_str(state))
+        return result.SimpleResultMetaData([
+            self.attr.class_.__name__])(iter(self.attr._get_collection_history(attributes.instance_state(self.instance), PassiveFlag.PASSIVE_NO_INITIALIZE).added_items), _source_supports_scalars = True).scalars()
+        return self._generate(sess)._iter()
+
+    if TYPE_CHECKING:
+        pass
+    
+    def __iter__(self):
+        pass
+
+    
+    def __getitem__(self, index):
+        sess = self.session
+        if sess is None:
+            pass
+        return self.attr._get_collection_history(attributes.instance_state(self.instance), PassiveFlag.PASSIVE_NO_INITIALIZE).indexed(index)
+        return self._generate(sess).__getitem__(index)
+
+    
+    def count(self):
+        sess = self.session
+        if sess is None:
+            pass
+        return len(self.attr._get_collection_history(attributes.instance_state(self.instance), PassiveFlag.PASSIVE_NO_INITIALIZE).added_items)
+        return self._generate(sess).count()
+
+    
+    def _generate(self, sess = None):
+        instance = self.instance
+        if sess is None:
+            sess = object_session(instance)
+            if sess is None:
+                pass
+        raise orm_exc.DetachedInstanceError(f'''Parent instance {orm_util.instance_str(instance)!s} is not bound to a Session, and no contextual session is established; lazy load operation of attribute \'{self.attr.key!s}\' cannot proceed''')
+        query._where_criteria = self._where_criteria
+        query._from_obj = self._from_obj
+        query._order_by_clauses = self._order_by_clauses
+        return query
+
+    
+    def add_all(self, iterator):
+        """Add an iterable of items to this :class:`_orm.AppenderQuery`.
+
+The given items will be persisted to the database in terms of
+the parent instance's collection on the next flush.
+
+This method is provided to assist in delivering forwards-compatibility
+with the :class:`_orm.WriteOnlyCollection` collection class.
+
+.. versionadded:: 2.0
+
+"""
+        self._add_all_impl(iterator)
+
+    
+    def add(self, item):
+        """Add an item to this :class:`_orm.AppenderQuery`.
+
+The given item will be persisted to the database in terms of
+the parent instance's collection on the next flush.
+
+This method is provided to assist in delivering forwards-compatibility
+with the :class:`_orm.WriteOnlyCollection` collection class.
+
+.. versionadded:: 2.0
+
+"""
+        self._add_all_impl([
+            item])
+
+    
+    def extend(self, iterator):
+        """Add an iterable of items to this :class:`_orm.AppenderQuery`.
+
+The given items will be persisted to the database in terms of
+the parent instance's collection on the next flush.
+
+"""
+        self._add_all_impl(iterator)
+
+    
+    def append(self, item):
+        """Append an item to this :class:`_orm.AppenderQuery`.
+
+The given item will be persisted to the database in terms of
+the parent instance's collection on the next flush.
+
+"""
+        self._add_all_impl([
+            item])
+
+    
+    def remove(self, item):
+        """Remove an item from this :class:`_orm.AppenderQuery`.
+
+The given item will be removed from the parent instance's collection on
+the next flush.
+
+"""
+        self._remove_impl(item)
+
+    __static_attributes__ = ('sess',)
+    __classcell__ = __class__
+    return __class__
+
+AppenderMixin = <NODE:27>(AppenderMixin, 'AppenderMixin', AbstractCollectionWriter[_T])
+
+def AppenderQuery():
+    '''AppenderQuery'''
+    __doc__ = 'A dynamic query that supports basic collection storage operations.\n\nMethods on :class:`.AppenderQuery` include all methods of\n:class:`_orm.Query`, plus additional methods used for collection\npersistence.\n\n\n'
+
+AppenderQuery = <NODE:27>(AppenderQuery, 'AppenderQuery', AppenderMixin[_T], Query[_T])
+
+def mixin_user_query(cls):
+    '''Return a new class with AppenderQuery functionality layered over.'''
+    name = 'Appender' + cls.__name__
+    return type(name, (AppenderMixin, cls), {
+        'query_class': cls })

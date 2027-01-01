@@ -1,0 +1,1214 @@
+  0           RESUME                   0
+
+  2           LOAD_CONST               0 ('Migrating IPython < 4.0 to Jupyter\n\nThis *copies* configuration and resources to their new locations in Jupyter\n\nMigrations:\n\n- .ipython/\n  - nbextensions -> JUPYTER_DATA_DIR/nbextensions\n  - kernels ->  JUPYTER_DATA_DIR/kernels\n\n- .ipython/profile_default/\n  - static/custom -> .jupyter/custom\n  - nbconfig -> .jupyter/nbconfig\n  - security/\n\n    - notebook_secret, notebook_cookie_secret, nbsignatures.db -> JUPYTER_DATA_DIR\n\n  - ipython_{notebook,nbconvert,qtconsole}_config.py -> .jupyter/jupyter_{name}_config.py\n\n\n')
+              STORE_NAME               0 (__doc__)
+
+ 26           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('annotations',))
+              IMPORT_NAME              1 (__future__)
+              IMPORT_FROM              2 (annotations)
+              STORE_NAME               2 (annotations)
+              POP_TOP
+
+ 28           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (os)
+              STORE_NAME               3 (os)
+
+ 29           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              4 (re)
+              STORE_NAME               4 (re)
+
+ 30           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              5 (shutil)
+              STORE_NAME               5 (shutil)
+
+ 31           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('datetime', 'timezone'))
+              IMPORT_NAME              6 (datetime)
+              IMPORT_FROM              6 (datetime)
+              STORE_NAME               6 (datetime)
+              IMPORT_FROM              7 (timezone)
+              STORE_NAME               7 (timezone)
+              POP_TOP
+
+ 32           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('Path',))
+              IMPORT_NAME              8 (pathlib)
+              IMPORT_FROM              9 (Path)
+              STORE_NAME               9 (Path)
+              POP_TOP
+
+ 33           LOAD_CONST               1 (0)
+              LOAD_CONST               6 (('Any',))
+              IMPORT_NAME             10 (typing)
+              IMPORT_FROM             11 (Any)
+              STORE_NAME              11 (Any)
+              POP_TOP
+
+ 35           LOAD_CONST               1 (0)
+              LOAD_CONST               7 (('JSONFileConfigLoader', 'PyFileConfigLoader'))
+              IMPORT_NAME             12 (traitlets.config.loader)
+              IMPORT_FROM             13 (JSONFileConfigLoader)
+              STORE_NAME              13 (JSONFileConfigLoader)
+              IMPORT_FROM             14 (PyFileConfigLoader)
+              STORE_NAME              14 (PyFileConfigLoader)
+              POP_TOP
+
+ 36           LOAD_CONST               1 (0)
+              LOAD_CONST               8 (('get_logger',))
+              IMPORT_NAME             15 (traitlets.log)
+              IMPORT_FROM             16 (get_logger)
+              STORE_NAME              16 (get_logger)
+              POP_TOP
+
+ 38           LOAD_CONST               9 (1)
+              LOAD_CONST              10 (('JupyterApp',))
+              IMPORT_NAME             17 (application)
+              IMPORT_FROM             18 (JupyterApp)
+              STORE_NAME              18 (JupyterApp)
+              POP_TOP
+
+ 39           LOAD_CONST               9 (1)
+              LOAD_CONST              11 (('jupyter_config_dir', 'jupyter_data_dir'))
+              IMPORT_NAME             19 (paths)
+              IMPORT_FROM             20 (jupyter_config_dir)
+              STORE_NAME              20 (jupyter_config_dir)
+              IMPORT_FROM             21 (jupyter_data_dir)
+              STORE_NAME              21 (jupyter_data_dir)
+              POP_TOP
+
+ 40           LOAD_CONST               9 (1)
+              LOAD_CONST              12 (('ensure_dir_exists',))
+              IMPORT_NAME             22 (utils)
+              IMPORT_FROM             23 (ensure_dir_exists)
+              STORE_NAME              23 (ensure_dir_exists)
+              POP_TOP
+
+ 46           LOAD_NAME               24 (str)
+              PUSH_NULL
+              LOAD_NAME                9 (Path)
+              PUSH_NULL
+              LOAD_CONST              13 ('{ipython_dir}')
+              LOAD_CONST              14 ('nbextensions')
+              CALL                     2
+              CALL                     1
+              LOAD_NAME               24 (str)
+              PUSH_NULL
+              LOAD_NAME                9 (Path)
+              PUSH_NULL
+              LOAD_CONST              15 ('{jupyter_data}')
+              LOAD_CONST              14 ('nbextensions')
+              CALL                     2
+              CALL                     1
+
+ 47           LOAD_NAME               24 (str)
+              PUSH_NULL
+              LOAD_NAME                9 (Path)
+              PUSH_NULL
+              LOAD_CONST              13 ('{ipython_dir}')
+              LOAD_CONST              16 ('kernels')
+              CALL                     2
+              CALL                     1
+              LOAD_NAME               24 (str)
+              PUSH_NULL
+              LOAD_NAME                9 (Path)
+              PUSH_NULL
+              LOAD_CONST              15 ('{jupyter_data}')
+              LOAD_CONST              16 ('kernels')
+              CALL                     2
+              CALL                     1
+
+ 48           LOAD_NAME               24 (str)
+              PUSH_NULL
+              LOAD_NAME                9 (Path)
+              PUSH_NULL
+              LOAD_CONST              17 ('{profile}')
+              LOAD_CONST              18 ('nbconfig')
+              CALL                     2
+              CALL                     1
+              LOAD_NAME               24 (str)
+              PUSH_NULL
+              LOAD_NAME                9 (Path)
+              PUSH_NULL
+              LOAD_CONST              19 ('{jupyter_config}')
+              LOAD_CONST              18 ('nbconfig')
+              CALL                     2
+              CALL                     1
+
+ 45           BUILD_MAP                3
+              STORE_NAME              25 (migrations)
+
+ 51           LOAD_NAME               24 (str)
+              PUSH_NULL
+              LOAD_NAME                9 (Path)
+              PUSH_NULL
+              LOAD_CONST              17 ('{profile}')
+              LOAD_CONST              20 ('static')
+              LOAD_CONST              21 ('custom')
+              CALL                     3
+              CALL                     1
+              STORE_NAME              26 (custom_src_t)
+
+ 52           LOAD_NAME               24 (str)
+              PUSH_NULL
+              LOAD_NAME                9 (Path)
+              PUSH_NULL
+              LOAD_CONST              19 ('{jupyter_config}')
+              LOAD_CONST              21 ('custom')
+              CALL                     2
+              CALL                     1
+              STORE_NAME              27 (custom_dst_t)
+
+ 54           LOAD_CONST              22 (('notebook_secret', 'notebook_cookie_secret', 'nbsignatures.db'))
+              GET_ITER
+      L1:     FOR_ITER                39 (to L2)
+              STORE_NAME              28 (security_file)
+
+ 55           LOAD_NAME               24 (str)
+              PUSH_NULL
+              LOAD_NAME                9 (Path)
+              PUSH_NULL
+              LOAD_CONST              17 ('{profile}')
+              LOAD_CONST              23 ('security')
+              LOAD_NAME               28 (security_file)
+              CALL                     3
+              CALL                     1
+              STORE_NAME              29 (src)
+
+ 56           LOAD_NAME               24 (str)
+              PUSH_NULL
+              LOAD_NAME                9 (Path)
+              PUSH_NULL
+              LOAD_CONST              15 ('{jupyter_data}')
+              LOAD_NAME               28 (security_file)
+              CALL                     2
+              CALL                     1
+              STORE_NAME              30 (dst)
+
+ 57           LOAD_NAME               30 (dst)
+              LOAD_NAME               25 (migrations)
+              LOAD_NAME               29 (src)
+              STORE_SUBSCR
+              JUMP_BACKWARD           41 (to L1)
+
+ 54   L2:     END_FOR
+              POP_TOP
+
+ 59           BUILD_LIST               0
+              LOAD_CONST              24 (('notebook', 'nbconvert', 'qtconsole'))
+              LIST_EXTEND              1
+              STORE_NAME              31 (config_migrations)
+
+ 61           LOAD_NAME                4 (re)
+              LOAD_ATTR               64 (compile)
+              STORE_NAME              33 (regex)
+
+ 64           LOAD_NAME               33 (regex)
+              PUSH_NULL
+              LOAD_CONST              25 ('\\bIPythonQtConsoleApp\\b')
+              CALL                     1
+              LOAD_CONST              26 ('JupyterQtConsoleApp')
+
+ 65           LOAD_NAME               33 (regex)
+              PUSH_NULL
+              LOAD_CONST              27 ('\\bIPythonWidget\\b')
+              CALL                     1
+              LOAD_CONST              28 ('JupyterWidget')
+
+ 66           LOAD_NAME               33 (regex)
+              PUSH_NULL
+              LOAD_CONST              29 ('\\bRichIPythonWidget\\b')
+              CALL                     1
+              LOAD_CONST              30 ('RichJupyterWidget')
+
+ 67           LOAD_NAME               33 (regex)
+              PUSH_NULL
+              LOAD_CONST              31 ('\\bIPython\\.html\\b')
+              CALL                     1
+              LOAD_CONST              32 ('notebook')
+
+ 68           LOAD_NAME               33 (regex)
+              PUSH_NULL
+              LOAD_CONST              33 ('\\bIPython\\.nbconvert\\b')
+              CALL                     1
+              LOAD_CONST              34 ('nbconvert')
+
+ 63           BUILD_MAP                5
+              STORE_NAME              34 (config_substitutions)
+
+ 72           LOAD_CONST              45 (('return', 'str'))
+              LOAD_CONST              35 (<code object get_ipython_dir at 0x0000029F775974B0, file "jupyter_core/migrate.py", line 72>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              35 (get_ipython_dir)
+
+ 86           LOAD_CONST              46 (('src', 'str', 'dst', 'str', 'return', 'bool'))
+              LOAD_CONST              36 (<code object migrate_dir at 0x0000029F7729F290, file "jupyter_core/migrate.py", line 86>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              36 (migrate_dir)
+
+106           LOAD_CONST              47 ((None,))
+              LOAD_CONST              48 (('src', 'str | Path', 'dst', 'str | Path', 'substitutions', 'Any', 'return', 'bool'))
+              LOAD_CONST              37 (<code object migrate_file at 0x0000029F772B3F90, file "jupyter_core/migrate.py", line 106>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              37 (migrate_file)
+
+130           LOAD_CONST              46 (('src', 'str', 'dst', 'str', 'return', 'bool'))
+              LOAD_CONST              38 (<code object migrate_one at 0x0000029F7754A1F0, file "jupyter_core/migrate.py", line 130>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              38 (migrate_one)
+
+144           LOAD_CONST              46 (('src', 'str', 'dst', 'str', 'return', 'bool'))
+              LOAD_CONST              39 (<code object migrate_static_custom at 0x0000029F77432810, file "jupyter_core/migrate.py", line 144>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              39 (migrate_static_custom)
+
+192           LOAD_CONST              49 (('name', 'str', 'env', 'Any', 'return', 'list[Any]'))
+              LOAD_CONST              40 (<code object migrate_config at 0x0000029F77231200, file "jupyter_core/migrate.py", line 192>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              40 (migrate_config)
+
+219           LOAD_CONST              50 (('return', 'bool'))
+              LOAD_CONST              41 (<code object migrate at 0x0000029F77400B60, file "jupyter_core/migrate.py", line 219>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              41 (migrate)
+
+252           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              42 (<code object JupyterMigrate at 0x0000029F775C2730, file "jupyter_core/migrate.py", line 252>)
+              MAKE_FUNCTION
+              LOAD_CONST              43 ('JupyterMigrate')
+              LOAD_NAME               18 (JupyterApp)
+              CALL                     3
+              STORE_NAME              42 (JupyterMigrate)
+
+278           LOAD_NAME               42 (JupyterMigrate)
+              LOAD_ATTR               86 (launch_instance)
+              STORE_NAME              44 (main)
+
+281           LOAD_NAME               45 (__name__)
+              LOAD_CONST              44 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L3)
+
+282           LOAD_NAME               44 (main)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             3 (None)
+
+281   L3:     RETURN_CONST             3 (None)
+
+Disassembly of <code object get_ipython_dir at 0x0000029F775974B0, file "jupyter_core/migrate.py", line 72>:
+ 72           RESUME                   0
+
+ 83           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (environ)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_CONST               1 ('IPYTHONDIR')
+              LOAD_GLOBAL              7 (str + NULL)
+              LOAD_GLOBAL              9 (Path + NULL)
+              LOAD_CONST               2 ('~/.ipython')
+              CALL                     1
+              LOAD_ATTR               11 (expanduser + NULL|self)
+              CALL                     0
+              CALL                     1
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object migrate_dir at 0x0000029F7729F290, file "jupyter_core/migrate.py", line 86>:
+ 86           RESUME                   0
+
+ 88           LOAD_GLOBAL              1 (get_logger + NULL)
+              CALL                     0
+              STORE_FAST               2 (log)
+
+ 89           LOAD_GLOBAL              3 (Path + NULL)
+              LOAD_FAST                0 (src)
+              CALL                     1
+              STORE_FAST               3 (src_path)
+
+ 90           LOAD_GLOBAL              3 (Path + NULL)
+              LOAD_FAST                1 (dst)
+              CALL                     1
+              STORE_FAST               4 (dst_path)
+
+ 91           LOAD_GLOBAL              5 (any + NULL)
+              LOAD_FAST                3 (src_path)
+              LOAD_ATTR                7 (iterdir + NULL|self)
+              CALL                     0
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L1)
+
+ 92           LOAD_FAST                2 (log)
+              LOAD_ATTR                9 (debug + NULL|self)
+              LOAD_CONST               1 ('No files in %s')
+              LOAD_FAST                0 (src)
+              CALL                     2
+              POP_TOP
+
+ 93           RETURN_CONST             2 (False)
+
+ 94   L1:     LOAD_FAST                4 (dst_path)
+              LOAD_ATTR               11 (exists + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       65 (to L3)
+
+ 95           LOAD_GLOBAL              5 (any + NULL)
+              LOAD_FAST                4 (dst_path)
+              LOAD_ATTR                7 (iterdir + NULL|self)
+              CALL                     0
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L2)
+
+ 97           LOAD_FAST                2 (log)
+              LOAD_ATTR                9 (debug + NULL|self)
+              LOAD_CONST               3 ('%s already exists')
+              LOAD_FAST                1 (dst)
+              CALL                     2
+              POP_TOP
+
+ 98           RETURN_CONST             2 (False)
+
+ 99   L2:     LOAD_FAST                4 (dst_path)
+              LOAD_ATTR               13 (rmdir + NULL|self)
+              CALL                     0
+              POP_TOP
+
+100   L3:     LOAD_FAST                2 (log)
+              LOAD_ATTR               15 (info + NULL|self)
+              LOAD_CONST               4 ('Copying %s -> %s')
+              LOAD_FAST_LOAD_FAST      1 (src, dst)
+              CALL                     3
+              POP_TOP
+
+101           LOAD_GLOBAL             17 (ensure_dir_exists + NULL)
+              LOAD_FAST                4 (dst_path)
+              LOAD_ATTR               18 (parent)
+              CALL                     1
+              POP_TOP
+
+102           LOAD_GLOBAL             20 (shutil)
+              LOAD_ATTR               22 (copytree)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (src, dst)
+              LOAD_CONST               5 (True)
+              LOAD_CONST               6 (('symlinks',))
+              CALL_KW                  3
+              POP_TOP
+
+103           RETURN_CONST             5 (True)
+
+Disassembly of <code object migrate_file at 0x0000029F772B3F90, file "jupyter_core/migrate.py", line 106>:
+ 106            RESUME                   0
+
+ 111            LOAD_GLOBAL              1 (get_logger + NULL)
+                CALL                     0
+                STORE_FAST               3 (log)
+
+ 112            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST                1 (dst)
+                CALL                     1
+                STORE_FAST               4 (dst_path)
+
+ 113            LOAD_FAST                4 (dst_path)
+                LOAD_ATTR                5 (exists + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       19 (to L1)
+
+ 115            LOAD_FAST                3 (log)
+                LOAD_ATTR                7 (debug + NULL|self)
+                LOAD_CONST               1 ('%s already exists')
+                LOAD_FAST                1 (dst)
+                CALL                     2
+                POP_TOP
+
+ 116            RETURN_CONST             2 (False)
+
+ 117    L1:     LOAD_FAST                3 (log)
+                LOAD_ATTR                9 (info + NULL|self)
+                LOAD_CONST               3 ('Copying %s -> %s')
+                LOAD_FAST_LOAD_FAST      1 (src, dst)
+                CALL                     3
+                POP_TOP
+
+ 118            LOAD_GLOBAL             11 (ensure_dir_exists + NULL)
+                LOAD_FAST                4 (dst_path)
+                LOAD_ATTR               12 (parent)
+                CALL                     1
+                POP_TOP
+
+ 119            LOAD_GLOBAL             14 (shutil)
+                LOAD_ATTR               16 (copy)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (src, dst)
+                CALL                     2
+                POP_TOP
+
+ 120            LOAD_FAST                2 (substitutions)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      128 (to L9)
+
+ 121            LOAD_FAST                4 (dst_path)
+                LOAD_ATTR               19 (open + NULL|self)
+                CALL                     0
+                BEFORE_WITH
+        L2:     STORE_FAST               5 (f)
+
+ 122            LOAD_FAST                5 (f)
+                LOAD_ATTR               21 (read + NULL|self)
+                CALL                     0
+                STORE_FAST               6 (text)
+
+ 121    L3:     LOAD_CONST               4 (None)
+                LOAD_CONST               4 (None)
+                LOAD_CONST               4 (None)
+                CALL                     2
+                POP_TOP
+
+ 123    L4:     LOAD_FAST                2 (substitutions)
+                LOAD_ATTR               23 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+        L5:     FOR_ITER                23 (to L6)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (pat, replacement)
+
+ 124            LOAD_FAST                7 (pat)
+                LOAD_ATTR               25 (sub + NULL|self)
+                LOAD_FAST                8 (replacement)
+                LOAD_FAST_CHECK          6 (text)
+                CALL                     2
+                STORE_FAST               6 (text)
+                JUMP_BACKWARD           25 (to L5)
+
+ 123    L6:     END_FOR
+                POP_TOP
+
+ 125            LOAD_FAST                4 (dst_path)
+                LOAD_ATTR               19 (open + NULL|self)
+                LOAD_CONST               5 ('w')
+                CALL                     1
+                BEFORE_WITH
+        L7:     STORE_FAST               5 (f)
+
+ 126            LOAD_FAST                5 (f)
+                LOAD_ATTR               27 (write + NULL|self)
+                LOAD_FAST_CHECK          6 (text)
+                CALL                     1
+                POP_TOP
+
+ 125    L8:     LOAD_CONST               4 (None)
+                LOAD_CONST               4 (None)
+                LOAD_CONST               4 (None)
+                CALL                     2
+                POP_TOP
+
+ 127            RETURN_CONST             6 (True)
+        L9:     RETURN_CONST             6 (True)
+
+ 121   L10:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L11)
+                RERAISE                  2
+       L11:     POP_TOP
+       L12:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 102 (to L4)
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 125   L14:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L15)
+                RERAISE                  2
+       L15:     POP_TOP
+       L16:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+
+ 127            RETURN_CONST             6 (True)
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L10 [1] lasti
+  L7 to L8 -> L14 [1] lasti
+  L10 to L12 -> L13 [3] lasti
+  L14 to L16 -> L17 [3] lasti
+
+Disassembly of <code object migrate_one at 0x0000029F7754A1F0, file "jupyter_core/migrate.py", line 130>:
+130           RESUME                   0
+
+135           LOAD_GLOBAL              1 (get_logger + NULL)
+              CALL                     0
+              STORE_FAST               2 (log)
+
+136           LOAD_GLOBAL              3 (Path + NULL)
+              LOAD_FAST                0 (src)
+              CALL                     1
+              LOAD_ATTR                5 (is_file + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+137           LOAD_GLOBAL              7 (migrate_file + NULL)
+              LOAD_FAST_LOAD_FAST      1 (src, dst)
+              CALL                     2
+              RETURN_VALUE
+
+138   L1:     LOAD_GLOBAL              3 (Path + NULL)
+              LOAD_FAST                0 (src)
+              CALL                     1
+              LOAD_ATTR                9 (is_dir + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+139           LOAD_GLOBAL             11 (migrate_dir + NULL)
+              LOAD_FAST_LOAD_FAST      1 (src, dst)
+              CALL                     2
+              RETURN_VALUE
+
+140   L2:     LOAD_FAST                2 (log)
+              LOAD_ATTR               13 (debug + NULL|self)
+              LOAD_CONST               1 ('Nothing to migrate for %s')
+              LOAD_FAST                0 (src)
+              CALL                     2
+              POP_TOP
+
+141           RETURN_CONST             2 (False)
+
+Disassembly of <code object migrate_static_custom at 0x0000029F77432810, file "jupyter_core/migrate.py", line 144>:
+ 144            RESUME                   0
+
+ 149            LOAD_GLOBAL              1 (get_logger + NULL)
+                CALL                     0
+                STORE_FAST               2 (log)
+
+ 150            LOAD_CONST               1 (False)
+                STORE_FAST               3 (migrated)
+
+ 152            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST                0 (src)
+                LOAD_CONST               2 ('custom.js')
+                CALL                     2
+                STORE_FAST               4 (custom_js)
+
+ 153            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST                0 (src)
+                LOAD_CONST               3 ('custom.css')
+                CALL                     2
+                STORE_FAST               5 (custom_css)
+
+ 155            LOAD_CONST               4 (True)
+                STORE_FAST               6 (custom_js_empty)
+
+ 156            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST                4 (custom_js)
+                CALL                     1
+                LOAD_ATTR                5 (is_file + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE      146 (to L9)
+
+ 157            LOAD_GLOBAL              2 (Path)
+                LOAD_ATTR                6 (open)
+                PUSH_NULL
+                LOAD_FAST                4 (custom_js)
+                LOAD_CONST               5 ('utf-8')
+                LOAD_CONST               6 (('encoding',))
+                CALL_KW                  2
+                BEFORE_WITH
+        L1:     STORE_FAST               7 (f)
+
+ 158            LOAD_FAST                7 (f)
+                LOAD_ATTR                9 (read + NULL|self)
+                CALL                     0
+                LOAD_ATTR               11 (strip + NULL|self)
+                CALL                     0
+                STORE_FAST               8 (js)
+
+ 159            LOAD_FAST                8 (js)
+                LOAD_ATTR               13 (splitlines + NULL|self)
+                CALL                     0
+                GET_ITER
+        L2:     FOR_ITER                66 (to L7)
+                STORE_FAST               9 (line)
+
+ 160            LOAD_FAST                9 (line)
+                LOAD_ATTR               15 (isspace + NULL|self)
+                CALL                     0
+                TO_BOOL
+        L3:     POP_JUMP_IF_FALSE        2 (to L4)
+                JUMP_BACKWARD           26 (to L2)
+        L4:     LOAD_FAST                9 (line)
+                LOAD_ATTR               11 (strip + NULL|self)
+                CALL                     0
+                LOAD_ATTR               17 (startswith + NULL|self)
+                LOAD_CONST               7 (('/*', '*', '//'))
+                CALL                     1
+                TO_BOOL
+        L5:     POP_JUMP_IF_FALSE        2 (to L6)
+                JUMP_BACKWARD           64 (to L2)
+
+ 161    L6:     LOAD_CONST               1 (False)
+                STORE_FAST               6 (custom_js_empty)
+
+ 162            POP_TOP
+                JUMP_FORWARD             2 (to L8)
+
+ 159    L7:     END_FOR
+                POP_TOP
+
+ 157    L8:     LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                CALL                     2
+                POP_TOP
+
+ 165    L9:     LOAD_CONST               4 (True)
+                STORE_FAST              10 (custom_css_empty)
+
+ 166            LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST                5 (custom_css)
+                CALL                     1
+                LOAD_ATTR                5 (is_file + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE      101 (to L13)
+
+ 167            LOAD_GLOBAL              2 (Path)
+                LOAD_ATTR                6 (open)
+                PUSH_NULL
+                LOAD_FAST                5 (custom_css)
+                LOAD_CONST               5 ('utf-8')
+                LOAD_CONST               6 (('encoding',))
+                CALL_KW                  2
+                BEFORE_WITH
+       L10:     STORE_FAST               7 (f)
+
+ 168            LOAD_FAST                7 (f)
+                LOAD_ATTR                9 (read + NULL|self)
+                CALL                     0
+                LOAD_ATTR               11 (strip + NULL|self)
+                CALL                     0
+                STORE_FAST              11 (css)
+
+ 169            LOAD_FAST               11 (css)
+                LOAD_ATTR               17 (startswith + NULL|self)
+                LOAD_CONST               9 ('/*')
+                CALL                     1
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L11)
+                POP_TOP
+                LOAD_FAST               11 (css)
+                LOAD_ATTR               19 (endswith + NULL|self)
+                LOAD_CONST              10 ('*/')
+                CALL                     1
+       L11:     STORE_FAST              10 (custom_css_empty)
+
+ 167   L12:     LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                LOAD_CONST               8 (None)
+                CALL                     2
+                POP_TOP
+
+ 171   L13:     LOAD_FAST                6 (custom_js_empty)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L14)
+
+ 172            LOAD_FAST                2 (log)
+                LOAD_ATTR               21 (debug + NULL|self)
+                LOAD_CONST              11 ('Ignoring empty %s')
+                LOAD_FAST                4 (custom_js)
+                CALL                     2
+                POP_TOP
+
+ 173   L14:     LOAD_FAST               10 (custom_css_empty)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L15)
+
+ 174            LOAD_FAST                2 (log)
+                LOAD_ATTR               21 (debug + NULL|self)
+                LOAD_CONST              11 ('Ignoring empty %s')
+                LOAD_FAST                5 (custom_css)
+                CALL                     2
+                POP_TOP
+
+ 176   L15:     LOAD_FAST                6 (custom_js_empty)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        8 (to L16)
+                LOAD_FAST               10 (custom_css_empty)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        1 (to L16)
+
+ 178            RETURN_CONST             1 (False)
+
+ 179   L16:     LOAD_GLOBAL             23 (ensure_dir_exists + NULL)
+                LOAD_FAST                1 (dst)
+                CALL                     1
+                POP_TOP
+
+ 181            LOAD_FAST                6 (custom_js_empty)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        7 (to L17)
+                LOAD_FAST               10 (custom_css_empty)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L18)
+
+ 182   L17:     LOAD_GLOBAL             23 (ensure_dir_exists + NULL)
+                LOAD_FAST                1 (dst)
+                CALL                     1
+                POP_TOP
+
+ 184   L18:     LOAD_FAST                6 (custom_js_empty)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        29 (to L19)
+                LOAD_GLOBAL             25 (migrate_file + NULL)
+                LOAD_FAST                4 (custom_js)
+                LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST                1 (dst)
+                LOAD_CONST               2 ('custom.js')
+                CALL                     2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L19)
+
+ 185            LOAD_CONST               4 (True)
+                STORE_FAST               3 (migrated)
+
+ 186   L19:     LOAD_FAST               10 (custom_css_empty)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        29 (to L20)
+                LOAD_GLOBAL             25 (migrate_file + NULL)
+                LOAD_FAST                5 (custom_css)
+                LOAD_GLOBAL              3 (Path + NULL)
+                LOAD_FAST                1 (dst)
+                LOAD_CONST               3 ('custom.css')
+                CALL                     2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L20)
+
+ 187            LOAD_CONST               4 (True)
+                STORE_FAST               3 (migrated)
+
+ 189   L20:     LOAD_FAST                3 (migrated)
+                RETURN_VALUE
+
+ 157   L21:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L22)
+                RERAISE                  2
+       L22:     POP_TOP
+       L23:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 323 (to L9)
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 167   L25:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L26)
+                RERAISE                  2
+       L26:     POP_TOP
+       L27:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 207 (to L13)
+
+  --   L28:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L21 [1] lasti
+  L4 to L5 -> L21 [1] lasti
+  L6 to L8 -> L21 [1] lasti
+  L10 to L12 -> L25 [1] lasti
+  L21 to L23 -> L24 [3] lasti
+  L25 to L27 -> L28 [3] lasti
+
+Disassembly of <code object migrate_config at 0x0000029F77231200, file "jupyter_core/migrate.py", line 192>:
+192           RESUME                   0
+
+197           LOAD_GLOBAL              1 (get_logger + NULL)
+              CALL                     0
+              STORE_FAST               2 (log)
+
+198           LOAD_GLOBAL              3 (str + NULL)
+              LOAD_GLOBAL              5 (Path + NULL)
+              LOAD_FAST                1 (env)
+              LOAD_CONST               1 ('profile')
+              BINARY_SUBSCR
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('ipython_')
+              LOAD_FAST                0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('_config')
+              BUILD_STRING             3
+              CALL                     2
+              CALL                     1
+              STORE_FAST               3 (src_base)
+
+199           LOAD_GLOBAL              3 (str + NULL)
+              LOAD_GLOBAL              5 (Path + NULL)
+              LOAD_FAST                1 (env)
+              LOAD_CONST               4 ('jupyter_config')
+              BINARY_SUBSCR
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('jupyter_')
+              LOAD_FAST                0 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('_config')
+              BUILD_STRING             3
+              CALL                     2
+              CALL                     1
+              STORE_FAST               4 (dst_base)
+
+201           LOAD_GLOBAL              6 (PyFileConfigLoader)
+
+202           LOAD_GLOBAL              8 (JSONFileConfigLoader)
+
+200           LOAD_CONST               6 (('.py', '.json'))
+              BUILD_CONST_KEY_MAP      2
+              STORE_FAST               5 (loaders)
+
+204           BUILD_LIST               0
+              STORE_FAST               6 (migrated)
+
+205           LOAD_CONST               6 (('.py', '.json'))
+              GET_ITER
+      L1:     FOR_ITER               132 (to L5)
+              STORE_FAST               7 (ext)
+
+206           LOAD_FAST_LOAD_FAST     55 (src_base, ext)
+              BINARY_OP                0 (+)
+              STORE_FAST               8 (src)
+
+207           LOAD_FAST_LOAD_FAST     71 (dst_base, ext)
+              BINARY_OP                0 (+)
+              STORE_FAST               9 (dst)
+
+208           LOAD_GLOBAL              5 (Path + NULL)
+              LOAD_FAST                8 (src)
+              CALL                     1
+              LOAD_ATTR               11 (exists + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           43 (to L1)
+
+209   L2:     LOAD_FAST_LOAD_FAST     87 (loaders, ext)
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_FAST                8 (src)
+              CALL                     1
+              LOAD_ATTR               13 (load_config + NULL|self)
+              CALL                     0
+              STORE_FAST              10 (cfg)
+
+210           LOAD_FAST               10 (cfg)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       40 (to L4)
+
+211           LOAD_GLOBAL             15 (migrate_file + NULL)
+              LOAD_FAST_LOAD_FAST    137 (src, dst)
+              LOAD_GLOBAL             16 (config_substitutions)
+              LOAD_CONST               7 (('substitutions',))
+              CALL_KW                  3
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L3)
+
+212           LOAD_FAST                6 (migrated)
+              LOAD_ATTR               19 (append + NULL|self)
+              LOAD_FAST                8 (src)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          112 (to L1)
+
+211   L3:     JUMP_BACKWARD          114 (to L1)
+
+215   L4:     LOAD_FAST                2 (log)
+              LOAD_ATTR               21 (debug + NULL|self)
+              LOAD_CONST               8 ('Not migrating empty config file: %s')
+              LOAD_FAST                8 (src)
+              CALL                     2
+              POP_TOP
+              JUMP_BACKWARD          134 (to L1)
+
+205   L5:     END_FOR
+              POP_TOP
+
+216           LOAD_FAST                6 (migrated)
+              RETURN_VALUE
+
+Disassembly of <code object migrate at 0x0000029F77400B60, file "jupyter_core/migrate.py", line 219>:
+ 219            RESUME                   0
+
+ 222            LOAD_GLOBAL              1 (jupyter_data_dir + NULL)
+                CALL                     0
+
+ 223            LOAD_GLOBAL              3 (jupyter_config_dir + NULL)
+                CALL                     0
+
+ 224            LOAD_GLOBAL              5 (get_ipython_dir + NULL)
+                CALL                     0
+
+ 225            LOAD_GLOBAL              7 (str + NULL)
+                LOAD_GLOBAL              9 (Path + NULL)
+                LOAD_GLOBAL              5 (get_ipython_dir + NULL)
+                CALL                     0
+                LOAD_CONST               1 ('profile_default')
+                CALL                     2
+                CALL                     1
+
+ 221            LOAD_CONST               2 (('jupyter_data', 'jupyter_config', 'ipython_dir', 'profile'))
+                BUILD_CONST_KEY_MAP      4
+                STORE_FAST               0 (env)
+
+ 227            LOAD_CONST               3 (False)
+                STORE_FAST               1 (migrated)
+
+ 228            LOAD_GLOBAL             10 (migrations)
+                LOAD_ATTR               13 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+        L1:     FOR_ITER                93 (to L4)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   35 (src_t, dst_t)
+
+ 229            LOAD_FAST                2 (src_t)
+                LOAD_ATTR               14 (format)
+                PUSH_NULL
+                LOAD_CONST              12 (())
+                BUILD_MAP                0
+                LOAD_FAST                0 (env)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX         1
+                STORE_FAST               4 (src)
+
+ 230            LOAD_FAST                3 (dst_t)
+                LOAD_ATTR               14 (format)
+                PUSH_NULL
+                LOAD_CONST              12 (())
+                BUILD_MAP                0
+                LOAD_FAST                0 (env)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX         1
+                STORE_FAST               5 (dst)
+
+ 231            LOAD_GLOBAL              9 (Path + NULL)
+                LOAD_FAST                4 (src)
+                CALL                     1
+                LOAD_ATTR               17 (exists + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L2)
+                JUMP_BACKWARD           73 (to L1)
+        L2:     LOAD_GLOBAL             19 (migrate_one + NULL)
+                LOAD_FAST_LOAD_FAST     69 (src, dst)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L3)
+                JUMP_BACKWARD           91 (to L1)
+
+ 232    L3:     LOAD_CONST               4 (True)
+                STORE_FAST               1 (migrated)
+                JUMP_BACKWARD           95 (to L1)
+
+ 228    L4:     END_FOR
+                POP_TOP
+
+ 234            LOAD_GLOBAL             20 (config_migrations)
+                GET_ITER
+        L5:     FOR_ITER                23 (to L7)
+                STORE_FAST               6 (name)
+
+ 235            LOAD_GLOBAL             23 (migrate_config + NULL)
+                LOAD_FAST_LOAD_FAST     96 (name, env)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L6)
+                JUMP_BACKWARD           21 (to L5)
+
+ 236    L6:     LOAD_CONST               4 (True)
+                STORE_FAST               1 (migrated)
+                JUMP_BACKWARD           25 (to L5)
+
+ 234    L7:     END_FOR
+                POP_TOP
+
+ 238            LOAD_GLOBAL             24 (custom_src_t)
+                LOAD_ATTR               14 (format)
+                PUSH_NULL
+                LOAD_CONST              12 (())
+                BUILD_MAP                0
+                LOAD_FAST                0 (env)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX         1
+                STORE_FAST               7 (custom_src)
+
+ 239            LOAD_GLOBAL             26 (custom_dst_t)
+                LOAD_ATTR               14 (format)
+                PUSH_NULL
+                LOAD_CONST              12 (())
+                BUILD_MAP                0
+                LOAD_FAST                0 (env)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX         1
+                STORE_FAST               8 (custom_dst)
+
+ 241            LOAD_GLOBAL              9 (Path + NULL)
+                LOAD_FAST                7 (custom_src)
+                CALL                     1
+                LOAD_ATTR               17 (exists + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L8)
+                LOAD_GLOBAL             29 (migrate_static_custom + NULL)
+                LOAD_FAST_LOAD_FAST    120 (custom_src, custom_dst)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L8)
+
+ 242            LOAD_CONST               4 (True)
+                STORE_FAST               1 (migrated)
+
+ 245    L8:     LOAD_GLOBAL             31 (ensure_dir_exists + NULL)
+                LOAD_FAST                0 (env)
+                LOAD_CONST               5 ('jupyter_config')
+                BINARY_SUBSCR
+                CALL                     1
+                POP_TOP
+
+ 246            LOAD_GLOBAL              8 (Path)
+                LOAD_ATTR               32 (open)
+                PUSH_NULL
+                LOAD_GLOBAL              9 (Path + NULL)
+                LOAD_FAST                0 (env)
+                LOAD_CONST               5 ('jupyter_config')
+                BINARY_SUBSCR
+                LOAD_CONST               6 ('migrated')
+                CALL                     2
+                LOAD_CONST               7 ('w')
+                LOAD_CONST               8 ('utf-8')
+                LOAD_CONST               9 (('encoding',))
+                CALL_KW                  3
+                BEFORE_WITH
+        L9:     STORE_FAST               9 (f)
+
+ 247            LOAD_FAST                9 (f)
+                LOAD_ATTR               35 (write + NULL|self)
+                LOAD_GLOBAL             36 (datetime)
+                LOAD_ATTR               38 (now)
+                PUSH_NULL
+                LOAD_GLOBAL             40 (timezone)
+                LOAD_ATTR               42 (utc)
+                LOAD_CONST              10 (('tz',))
+                CALL_KW                  1
+                LOAD_ATTR               45 (isoformat + NULL|self)
+                CALL                     0
+                CALL                     1
+                POP_TOP
+
+ 246   L10:     LOAD_CONST              11 (None)
+                LOAD_CONST              11 (None)
+                LOAD_CONST              11 (None)
+                CALL                     2
+                POP_TOP
+
+ 249            LOAD_FAST                1 (migrated)
+                RETURN_VALUE
+
+ 246   L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L12)
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+
+ 249            LOAD_FAST                1 (migrated)
+                RETURN_VALUE
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L9 to L10 -> L11 [1] lasti
+  L11 to L13 -> L14 [3] lasti
+
+Disassembly of <code object JupyterMigrate at 0x0000029F775C2730, file "jupyter_core/migrate.py", line 252>:
+252           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('JupyterMigrate')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (252)
+              STORE_NAME               3 (__firstlineno__)
+
+253           LOAD_CONST               2 ('A Jupyter Migration App.')
+              STORE_NAME               4 (__doc__)
+
+255           LOAD_CONST               3 ('jupyter-migrate')
+              STORE_NAME               5 (name)
+
+256           LOAD_CONST               4 ('\n    Migrate configuration and data from .ipython prior to 4.0 to Jupyter locations.\n\n    This migrates:\n\n    - config files in the default profile\n    - kernels in ~/.ipython/kernels\n    - notebook javascript extensions in ~/.ipython/extensions\n    - custom.js/css to .jupyter/custom\n\n    to their new Jupyter locations.\n\n    All files are copied, not moved.\n    If the destinations already exist, nothing will be done.\n    ')
+              STORE_NAME               6 (description)
+
+272           LOAD_CONST               8 (('return', 'None'))
+              LOAD_CONST               5 (<code object start at 0x0000029F775870E0, file "jupyter_core/migrate.py", line 272>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               7 (start)
+              LOAD_CONST               6 (())
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object start at 0x0000029F775870E0, file "jupyter_core/migrate.py", line 272>:
+272           RESUME                   0
+
+274           LOAD_GLOBAL              1 (migrate + NULL)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_TRUE        28 (to L1)
+
+275           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (log)
+              LOAD_ATTR                5 (info + NULL|self)
+              LOAD_CONST               1 ('Found nothing to migrate.')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+274   L1:     RETURN_CONST             2 (None)

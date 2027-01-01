@@ -1,0 +1,93 @@
+   0            RESUME                   0
+
+   1            LOAD_CONST               0 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (sys)
+                STORE_NAME               0 (sys)
+
+   2            LOAD_NAME                1 (int)
+                PUSH_NULL
+                LOAD_NAME                0 (sys)
+                LOAD_ATTR                4 (argv)
+                LOAD_CONST               2 (1)
+                BINARY_SUBSCR
+                CALL                     1
+                STORE_NAME               3 (n)
+
+   3            LOAD_NAME                3 (n)
+                LOAD_CONST               3 (3)
+                LOAD_CONST               4 (-2)
+                LOAD_CONST               0 (0)
+                LOAD_CONST               5 (7)
+                LOAD_NAME                3 (n)
+                LOAD_CONST               2 (1)
+                BINARY_OP               10 (-)
+                LOAD_CONST               3 (3)
+                BUILD_LIST               7
+                STORE_NAME               4 (a)
+
+   4            LOAD_NAME                4 (a)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      0 (key)
+                LOAD_FAST_AND_CLEAR      1 (j)
+                SWAP                     3
+        L1:     BUILD_MAP                0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                30 (to L7)
+                STORE_FAST_LOAD_FAST     0 (key, key)
+                LOAD_NAME                5 (range)
+                PUSH_NULL
+                LOAD_CONST               3 (3)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      1 (j)
+                SWAP                     2
+        L3:     BUILD_MAP                0
+                SWAP                     2
+                GET_ITER
+        L4:     FOR_ITER                 7 (to L5)
+                STORE_FAST_LOAD_FAST    17 (j, j)
+                LOAD_FAST_LOAD_FAST      1 (key, j)
+                BINARY_OP                5 (*)
+                MAP_ADD                  2
+                JUMP_BACKWARD            9 (to L4)
+        L5:     END_FOR
+                POP_TOP
+        L6:     SWAP                     2
+                STORE_FAST               1 (j)
+                MAP_ADD                  2
+                JUMP_BACKWARD           32 (to L2)
+        L7:     END_FOR
+                POP_TOP
+        L8:     SWAP                     3
+                STORE_FAST               1 (j)
+                STORE_FAST               0 (key)
+                STORE_NAME               6 (result)
+
+   5            LOAD_NAME                7 (print)
+                PUSH_NULL
+                LOAD_NAME                6 (result)
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+  --    L9:     SWAP                     2
+                POP_TOP
+
+   4            SWAP                     2
+                STORE_FAST               1 (j)
+                RERAISE                  0
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+   4            SWAP                     3
+                STORE_FAST               1 (j)
+                STORE_FAST               0 (key)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L10 [3]
+  L3 to L6 -> L9 [7]
+  L6 to L8 -> L10 [3]
+  L9 to L10 -> L10 [3]

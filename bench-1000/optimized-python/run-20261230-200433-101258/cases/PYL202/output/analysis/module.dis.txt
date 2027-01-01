@@ -1,0 +1,501 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('\nDisk management utilities.\n')
+               STORE_NAME               0 (__doc__)
+
+  10           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              1 (errno)
+               STORE_NAME               1 (errno)
+
+  11           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              2 (os)
+               STORE_NAME               2 (os)
+
+  12           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              3 (shutil)
+               STORE_NAME               3 (shutil)
+
+  13           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              4 (sys)
+               STORE_NAME               4 (sys)
+
+  14           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              5 (time)
+               STORE_NAME               5 (time)
+
+  15           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (('util',))
+               IMPORT_NAME              6 (multiprocessing)
+               IMPORT_FROM              7 (util)
+               STORE_NAME               7 (util)
+               POP_TOP
+
+  17           NOP
+
+  18   L1:     LOAD_NAME                8 (WindowsError)
+               POP_TOP
+
+  23   L2:     LOAD_CONST               4 (<code object disk_used at 0x0000027BD9F39820, file "joblib/disk.py", line 23>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (disk_used)
+
+  39           LOAD_CONST               5 (<code object memstr_to_bytes at 0x0000027BDA6B81D0, file "joblib/disk.py", line 39>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (memstr_to_bytes)
+
+  53           LOAD_CONST               6 (<code object mkdirp at 0x0000027BDA205E60, file "joblib/disk.py", line 53>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (mkdirp)
+
+  68           LOAD_CONST               7 (0.1)
+               STORE_NAME              14 (RM_SUBDIRS_RETRY_TIME)
+
+  69           LOAD_CONST               8 (10)
+               STORE_NAME              15 (RM_SUBDIRS_N_RETRY)
+
+  72           LOAD_CONST              11 ((None,))
+               LOAD_CONST               9 (<code object rm_subdirs at 0x0000027BDA255030, file "joblib/disk.py", line 72>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              16 (rm_subdirs)
+
+ 102           LOAD_CONST              12 ((None, True))
+               LOAD_CONST              10 (<code object delete_folder at 0x0000027BDA397CB0, file "joblib/disk.py", line 102>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              17 (delete_folder)
+               RETURN_CONST             2 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  19           LOAD_NAME                9 (NameError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L5)
+               POP_TOP
+
+  20           LOAD_NAME               10 (OSError)
+               STORE_NAME               8 (WindowsError)
+       L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 34 (to L2)
+
+  19   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object disk_used at 0x0000027BD9F39820, file "joblib/disk.py", line 23>:
+ 23           RESUME                   0
+
+ 25           LOAD_CONST               1 (0)
+              STORE_FAST               1 (size)
+
+ 26           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (listdir)
+              PUSH_NULL
+              LOAD_FAST                0 (path)
+              CALL                     1
+              LOAD_CONST               2 ('.')
+              BUILD_LIST               1
+              BINARY_OP                0 (+)
+              GET_ITER
+      L1:     FOR_ITER               113 (to L3)
+              STORE_FAST               2 (file)
+
+ 27           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                4 (stat)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                6 (path)
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_FAST_LOAD_FAST      2 (path, file)
+              CALL                     2
+              CALL                     1
+              STORE_FAST               3 (stat)
+
+ 28           LOAD_GLOBAL             11 (hasattr + NULL)
+              LOAD_FAST                3 (stat)
+              LOAD_CONST               3 ('st_blocks')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L2)
+
+ 29           LOAD_FAST_LOAD_FAST     19 (size, stat)
+              LOAD_ATTR               12 (st_blocks)
+              LOAD_CONST               4 (512)
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (size)
+              JUMP_BACKWARD           90 (to L1)
+
+ 33   L2:     LOAD_FAST_LOAD_FAST     19 (size, stat)
+              LOAD_ATTR               14 (st_size)
+              LOAD_CONST               4 (512)
+              BINARY_OP                2 (//)
+              LOAD_CONST               5 (1)
+              BINARY_OP                0 (+)
+              LOAD_CONST               4 (512)
+              BINARY_OP                5 (*)
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (size)
+              JUMP_BACKWARD          115 (to L1)
+
+ 26   L3:     END_FOR
+              POP_TOP
+
+ 36           LOAD_GLOBAL             17 (int + NULL)
+              LOAD_FAST                1 (size)
+              LOAD_CONST               6 (1024.0)
+              BINARY_OP               11 (/)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object memstr_to_bytes at 0x0000027BDA6B81D0, file "joblib/disk.py", line 39>:
+  39           RESUME                   0
+
+  41           LOAD_CONST               1 (1024)
+               STORE_FAST               1 (kilo)
+
+  42           LOAD_GLOBAL              1 (dict + NULL)
+               LOAD_FAST_LOAD_FAST     17 (kilo, kilo)
+               LOAD_CONST               2 (2)
+               BINARY_OP                8 (**)
+               LOAD_FAST                1 (kilo)
+               LOAD_CONST               3 (3)
+               BINARY_OP                8 (**)
+               LOAD_CONST               4 (('K', 'M', 'G'))
+               CALL_KW                  3
+               STORE_FAST               2 (units)
+
+  43           NOP
+
+  44   L1:     LOAD_GLOBAL              3 (int + NULL)
+               LOAD_FAST_LOAD_FAST     32 (units, text)
+               LOAD_CONST               5 (-1)
+               BINARY_SUBSCR
+               BINARY_SUBSCR
+               LOAD_GLOBAL              5 (float + NULL)
+               LOAD_FAST                0 (text)
+               LOAD_CONST               6 (None)
+               LOAD_CONST               5 (-1)
+               BINARY_SLICE
+               CALL                     1
+               BINARY_OP                5 (*)
+               CALL                     1
+               STORE_FAST               3 (size)
+
+  50   L2:     LOAD_FAST                3 (size)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  45           LOAD_GLOBAL              6 (KeyError)
+               LOAD_GLOBAL              8 (ValueError)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       35 (to L6)
+               STORE_FAST               4 (e)
+
+  46   L4:     LOAD_GLOBAL              9 (ValueError + NULL)
+               LOAD_CONST               7 ('Invalid literal for size give: ')
+
+  48           LOAD_FAST                0 (text)
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 (' (type ')
+               LOAD_GLOBAL             11 (type + NULL)
+               LOAD_FAST                0 (text)
+               CALL                     1
+               CONVERT_VALUE            1 (str)
+               FORMAT_SIMPLE
+               LOAD_CONST               9 (") should be alike '10G', '500M', '50K'.")
+
+  47           BUILD_STRING             5
+
+  46           CALL                     1
+
+  49           LOAD_FAST                4 (e)
+
+  46           RAISE_VARARGS            2
+
+  --   L5:     LOAD_CONST               6 (None)
+               STORE_FAST               4 (e)
+               DELETE_FAST              4 (e)
+               RERAISE                  1
+
+  45   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti
+
+Disassembly of <code object mkdirp at 0x0000027BDA205E60, file "joblib/disk.py", line 53>:
+  53           RESUME                   0
+
+  57           NOP
+
+  58   L1:     LOAD_GLOBAL              0 (os)
+               LOAD_ATTR                2 (makedirs)
+               PUSH_NULL
+               LOAD_FAST                0 (d)
+               CALL                     1
+               POP_TOP
+       L2:     RETURN_CONST             1 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  59           LOAD_GLOBAL              4 (OSError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       41 (to L7)
+               STORE_FAST               1 (e)
+
+  60   L4:     LOAD_FAST                1 (e)
+               LOAD_ATTR                6 (errno)
+               LOAD_GLOBAL              6 (errno)
+               LOAD_ATTR                8 (EEXIST)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        1 (to L5)
+
+  61           RAISE_VARARGS            0
+
+  60   L5:     POP_EXCEPT
+               LOAD_CONST               1 (None)
+               STORE_FAST               1 (e)
+               DELETE_FAST              1 (e)
+               RETURN_CONST             1 (None)
+
+  --   L6:     LOAD_CONST               1 (None)
+               STORE_FAST               1 (e)
+               DELETE_FAST              1 (e)
+               RERAISE                  1
+
+  59   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L8 [1] lasti
+  L4 to L5 -> L6 [1] lasti
+  L6 to L8 -> L8 [1] lasti
+
+Disassembly of <code object rm_subdirs at 0x0000027BDA255030, file "joblib/disk.py", line 72>:
+  72           RESUME                   0
+
+  88           BUILD_LIST               0
+               STORE_FAST               2 (names)
+
+  89           NOP
+
+  90   L1:     LOAD_GLOBAL              0 (os)
+               LOAD_ATTR                2 (listdir)
+               PUSH_NULL
+               LOAD_FAST                0 (path)
+               CALL                     1
+               STORE_FAST               2 (names)
+
+  97   L2:     LOAD_FAST                2 (names)
+               GET_ITER
+       L3:     FOR_ITER                43 (to L4)
+               STORE_FAST               3 (name)
+
+  98           LOAD_GLOBAL              0 (os)
+               LOAD_ATTR               10 (path)
+               LOAD_ATTR               13 (join + NULL|self)
+               LOAD_FAST_LOAD_FAST      3 (path, name)
+               CALL                     2
+               STORE_FAST               4 (fullname)
+
+  99           LOAD_GLOBAL             15 (delete_folder + NULL)
+               LOAD_FAST_LOAD_FAST     65 (fullname, onerror)
+               LOAD_CONST               2 (('onerror',))
+               CALL_KW                  2
+               POP_TOP
+               JUMP_BACKWARD           45 (to L3)
+
+  97   L4:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+  91           LOAD_GLOBAL              0 (os)
+               LOAD_ATTR                4 (error)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       50 (to L8)
+               POP_TOP
+
+  92           LOAD_FAST                1 (onerror)
+               POP_JUMP_IF_NONE        45 (to L7)
+
+  93           LOAD_FAST                1 (onerror)
+               PUSH_NULL
+               LOAD_GLOBAL              0 (os)
+               LOAD_ATTR                2 (listdir)
+               LOAD_FAST                0 (path)
+               LOAD_GLOBAL              6 (sys)
+               LOAD_ATTR                8 (exc_info)
+               PUSH_NULL
+               CALL                     0
+               CALL                     3
+               POP_TOP
+       L6:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 118 (to L2)
+
+  95   L7:     RAISE_VARARGS            0
+
+  91   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L5 to L6 -> L9 [1] lasti
+  L7 to L9 -> L9 [1] lasti
+
+Disassembly of <code object delete_folder at 0x0000027BDA397CB0, file "joblib/disk.py", line 102>:
+ 102            RESUME                   0
+
+ 104            LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR                5 (isdir + NULL|self)
+                LOAD_FAST                0 (folder_path)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE      172 (to L7)
+
+ 105            LOAD_FAST                1 (onerror)
+                POP_JUMP_IF_NONE        25 (to L1)
+
+ 106            LOAD_GLOBAL              6 (shutil)
+                LOAD_ATTR                8 (rmtree)
+                PUSH_NULL
+                LOAD_FAST                0 (folder_path)
+                LOAD_CONST               2 (False)
+                LOAD_FAST                1 (onerror)
+                CALL                     3
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+ 110    L1:     LOAD_CONST               3 (0)
+                STORE_FAST               3 (err_count)
+
+ 111            NOP
+
+ 112    L2:     LOAD_GLOBAL              0 (os)
+                LOAD_ATTR               10 (listdir)
+                PUSH_NULL
+                LOAD_FAST                0 (folder_path)
+                CALL                     1
+                STORE_FAST               4 (files)
+
+ 113            NOP
+
+ 114    L3:     LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST                4 (files)
+                CALL                     1
+                LOAD_CONST               3 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         7 (to L4)
+                LOAD_FAST                2 (allow_non_empty)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       60 (to L6)
+
+ 115    L4:     LOAD_GLOBAL              6 (shutil)
+                LOAD_ATTR                8 (rmtree)
+                PUSH_NULL
+                LOAD_FAST                0 (folder_path)
+                LOAD_CONST               2 (False)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               4 (('ignore_errors', 'onerror'))
+                CALL_KW                  3
+                POP_TOP
+
+ 116            LOAD_GLOBAL             14 (util)
+                LOAD_ATTR               16 (debug)
+                PUSH_NULL
+                LOAD_CONST               5 ('Successfully deleted {}')
+                LOAD_ATTR               19 (format + NULL|self)
+                LOAD_FAST                0 (folder_path)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 117    L5:     RETURN_CONST             1 (None)
+
+ 119    L6:     LOAD_GLOBAL             21 (OSError + NULL)
+
+ 120            LOAD_CONST               6 ('Expected empty folder {} but got {} files.')
+                LOAD_ATTR               19 (format + NULL|self)
+
+ 121            LOAD_FAST                0 (folder_path)
+                LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST                4 (files)
+                CALL                     1
+
+ 120            CALL                     2
+
+ 119            CALL                     1
+                RAISE_VARARGS            1
+
+ 104    L7:     RETURN_CONST             1 (None)
+
+  --    L8:     PUSH_EXC_INFO
+
+ 124            LOAD_GLOBAL             20 (OSError)
+                LOAD_GLOBAL             22 (WindowsError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       19 (to L10)
+                POP_TOP
+
+ 125            LOAD_FAST                3 (err_count)
+                LOAD_CONST               7 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (err_count)
+
+ 126            LOAD_FAST                3 (err_count)
+                LOAD_GLOBAL             24 (RM_SUBDIRS_N_RETRY)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE        1 (to L9)
+
+ 130            RAISE_VARARGS            0
+
+ 126    L9:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L12)
+
+ 124   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 131   L12:     LOAD_GLOBAL             26 (time)
+                LOAD_ATTR               28 (sleep)
+                PUSH_NULL
+                LOAD_GLOBAL             30 (RM_SUBDIRS_RETRY_TIME)
+                CALL                     1
+                POP_TOP
+
+ 111            JUMP_BACKWARD          208 (to L2)
+ExceptionTable:
+  L3 to L5 -> L8 [0]
+  L6 to L7 -> L8 [0]
+  L8 to L9 -> L11 [1] lasti
+  L10 to L11 -> L11 [1] lasti

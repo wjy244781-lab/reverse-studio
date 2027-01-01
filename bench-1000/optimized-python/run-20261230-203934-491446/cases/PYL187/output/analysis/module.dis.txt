@@ -1,0 +1,309 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nbabel.lists\n~~~~~~~~~~~\n\nLocale dependent formatting of lists.\n\nThe default locale for the functions in this module is determined by the\nfollowing environment variables, in that order:\n\n * ``LC_ALL``, and\n * ``LANG``\n\n:copyright: (c) 2015-2025 by the Babel Team.\n:license: BSD, see LICENSE for more details.\n')
+              STORE_NAME               0 (__doc__)
+
+ 16           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('annotations',))
+              IMPORT_NAME              1 (__future__)
+              IMPORT_FROM              2 (annotations)
+              STORE_NAME               2 (annotations)
+              POP_TOP
+
+ 18           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (warnings)
+              STORE_NAME               3 (warnings)
+
+ 19           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('Sequence',))
+              IMPORT_NAME              4 (collections.abc)
+              IMPORT_FROM              5 (Sequence)
+              STORE_NAME               5 (Sequence)
+              POP_TOP
+
+ 20           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('Literal',))
+              IMPORT_NAME              6 (typing)
+              IMPORT_FROM              7 (Literal)
+              STORE_NAME               7 (Literal)
+              POP_TOP
+
+ 22           LOAD_CONST               1 (0)
+              LOAD_CONST               6 (('Locale', 'default_locale'))
+              IMPORT_NAME              8 (babel.core)
+              IMPORT_FROM              9 (Locale)
+              STORE_NAME               9 (Locale)
+              IMPORT_FROM             10 (default_locale)
+              STORE_NAME              10 (default_locale)
+              POP_TOP
+
+ 24           LOAD_NAME               10 (default_locale)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              11 (_DEFAULT_LOCALE)
+
+ 27           LOAD_CONST               7 (<code object __getattr__ at 0x000001C2E669D920, file "babel/lists.py", line 27>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (__getattr__)
+
+ 40           NOP
+
+ 41           NOP
+
+ 38           LOAD_CONST              17 (('standard', None))
+
+ 39           NOP
+
+ 38           NOP
+
+ 40           NOP
+
+ 38           NOP
+
+ 41           NOP
+
+ 38           NOP
+
+ 42           NOP
+
+ 38           LOAD_CONST              18 (('lst', 'Sequence[str]', 'style', "Literal['standard', 'standard-short', 'or', 'or-short', 'unit', 'unit-short', 'unit-narrow']", 'locale', 'Locale | str | None', 'return', 'str'))
+              LOAD_CONST               9 (<code object format_list at 0x000001C2E635EDE0, file "babel/lists.py", line 38>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (format_list)
+
+115           LOAD_CONST              10 ('or-short')
+              LOAD_CONST              11 ('or')
+              BUILD_LIST               2
+
+116           LOAD_CONST              11 ('or')
+              BUILD_LIST               1
+
+117           LOAD_CONST              12 ('standard-short')
+              LOAD_CONST               8 ('standard')
+              BUILD_LIST               2
+
+118           LOAD_CONST               8 ('standard')
+              BUILD_LIST               1
+
+119           LOAD_CONST              13 ('unit-short')
+              LOAD_CONST               8 ('standard')
+              BUILD_LIST               2
+
+120           BUILD_LIST               0
+              LOAD_CONST              14 (('unit-short', 'unit', 'standard'))
+              LIST_EXTEND              1
+
+121           LOAD_CONST               8 ('standard')
+              BUILD_LIST               1
+
+114           LOAD_CONST              15 (('or-narrow', 'or-short', 'standard-narrow', 'standard-short', 'unit', 'unit-narrow', 'unit-short'))
+              BUILD_CONST_KEY_MAP      7
+              STORE_NAME              14 (_style_fallbacks)
+
+125           LOAD_CONST              19 (('locale', 'Locale', 'style', 'str'))
+              LOAD_CONST              16 (<code object _resolve_list_style at 0x000001C2E6679070, file "babel/lists.py", line 125>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              15 (_resolve_list_style)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __getattr__ at 0x000001C2E669D920, file "babel/lists.py", line 27>:
+ 27           RESUME                   0
+
+ 28           LOAD_FAST                0 (name)
+              LOAD_CONST               1 ('DEFAULT_LOCALE')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       32 (to L1)
+
+ 29           LOAD_GLOBAL              0 (warnings)
+              LOAD_ATTR                2 (warn)
+              PUSH_NULL
+
+ 30           LOAD_CONST               2 ('The babel.lists.DEFAULT_LOCALE constant is deprecated and will be removed.')
+
+ 31           LOAD_GLOBAL              4 (DeprecationWarning)
+
+ 32           LOAD_CONST               3 (2)
+
+ 29           LOAD_CONST               4 (('stacklevel',))
+              CALL_KW                  3
+              POP_TOP
+
+ 34           LOAD_GLOBAL              6 (_DEFAULT_LOCALE)
+              RETURN_VALUE
+
+ 35   L1:     LOAD_GLOBAL              9 (AttributeError + NULL)
+              LOAD_CONST               5 ('module ')
+              LOAD_GLOBAL             10 (__name__)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (' has no attribute ')
+              LOAD_FAST                0 (name)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              BUILD_STRING             4
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object format_list at 0x000001C2E635EDE0, file "babel/lists.py", line 38>:
+ 38           RESUME                   0
+
+ 88           LOAD_GLOBAL              0 (Locale)
+              LOAD_ATTR                2 (parse)
+              PUSH_NULL
+              LOAD_FAST                2 (locale)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+              POP_TOP
+              LOAD_GLOBAL              4 (_DEFAULT_LOCALE)
+      L1:     CALL                     1
+              STORE_FAST               2 (locale)
+
+ 89           LOAD_FAST                0 (lst)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L2)
+
+ 90           RETURN_CONST             1 ('')
+
+ 91   L2:     LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                0 (lst)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L3)
+
+ 92           LOAD_FAST                0 (lst)
+              LOAD_CONST               3 (0)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+ 94   L3:     LOAD_GLOBAL              9 (_resolve_list_style + NULL)
+              LOAD_FAST_LOAD_FAST     33 (locale, style)
+              CALL                     2
+              STORE_FAST               3 (patterns)
+
+ 96           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                0 (lst)
+              CALL                     1
+              LOAD_CONST               4 (2)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L4)
+              LOAD_CONST               5 ('2')
+              LOAD_FAST                3 (patterns)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       18 (to L4)
+
+ 97           LOAD_FAST                3 (patterns)
+              LOAD_CONST               5 ('2')
+              BINARY_SUBSCR
+              LOAD_ATTR               10 (format)
+              PUSH_NULL
+              LOAD_FAST                0 (lst)
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+ 99   L4:     LOAD_FAST                3 (patterns)
+              LOAD_CONST               6 ('start')
+              BINARY_SUBSCR
+              LOAD_ATTR               11 (format + NULL|self)
+              LOAD_FAST                0 (lst)
+              LOAD_CONST               3 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (lst)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     2
+              STORE_FAST               4 (result)
+
+100           LOAD_FAST                0 (lst)
+              LOAD_CONST               4 (2)
+              LOAD_CONST               7 (-1)
+              BINARY_SLICE
+              GET_ITER
+      L5:     FOR_ITER                23 (to L6)
+              STORE_FAST               5 (elem)
+
+101           LOAD_FAST                3 (patterns)
+              LOAD_CONST               8 ('middle')
+              BINARY_SUBSCR
+              LOAD_ATTR               11 (format + NULL|self)
+              LOAD_FAST_LOAD_FAST     69 (result, elem)
+              CALL                     2
+              STORE_FAST               4 (result)
+              JUMP_BACKWARD           25 (to L5)
+
+100   L6:     END_FOR
+              POP_TOP
+
+102           LOAD_FAST                3 (patterns)
+              LOAD_CONST               9 ('end')
+              BINARY_SUBSCR
+              LOAD_ATTR               11 (format + NULL|self)
+              LOAD_FAST_LOAD_FAST     64 (result, lst)
+              LOAD_CONST               7 (-1)
+              BINARY_SUBSCR
+              CALL                     2
+              STORE_FAST               4 (result)
+
+104           LOAD_FAST                4 (result)
+              RETURN_VALUE
+
+Disassembly of <code object _resolve_list_style at 0x000001C2E6679070, file "babel/lists.py", line 125>:
+125           RESUME                   0
+
+126           LOAD_FAST                1 (style)
+              BUILD_LIST               1
+              LOAD_GLOBAL              0 (_style_fallbacks)
+              LOAD_ATTR                3 (get + NULL|self)
+              LOAD_FAST                1 (style)
+              BUILD_LIST               0
+              CALL                     2
+              LIST_EXTEND              1
+              CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+              GET_ITER
+      L1:     FOR_ITER                35 (to L3)
+              STORE_FAST               1 (style)
+
+127           LOAD_FAST_LOAD_FAST     16 (style, locale)
+              LOAD_ATTR                4 (list_patterns)
+              CONTAINS_OP              0
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           20 (to L1)
+
+128   L2:     LOAD_FAST                0 (locale)
+              LOAD_ATTR                4 (list_patterns)
+              LOAD_FAST                1 (style)
+              BINARY_SUBSCR
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+126   L3:     END_FOR
+              POP_TOP
+
+129           LOAD_GLOBAL              7 (ValueError + NULL)
+
+130           LOAD_CONST               1 ('Locale ')
+              LOAD_FAST                0 (locale)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' does not support list formatting style ')
+              LOAD_FAST                1 (style)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' (supported are ')
+
+131           LOAD_GLOBAL              9 (sorted + NULL)
+              LOAD_FAST                0 (locale)
+              LOAD_ATTR                4 (list_patterns)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (')')
+
+130           BUILD_STRING             7
+
+129           CALL                     1
+              RAISE_VARARGS            1

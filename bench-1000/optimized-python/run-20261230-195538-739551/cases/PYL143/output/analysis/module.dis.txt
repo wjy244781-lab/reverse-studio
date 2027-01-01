@@ -1,0 +1,1260 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('Python implementations of some algorithms for use by longobject.c.\nThe goal is to provide asymptotically faster algorithms that can be\nused for operations on integers with many digits.  In those cases, the\nperformance overhead of the Python implementation is not significant\nsince the asymptotic behavior is what dominates runtime. Functions\nprovided by this module should be considered private and not part of any\npublic API.\n\nNote: for ease of maintainability, please prefer clear code and avoid\n"micro-optimizations".  This module will only be imported and used for\nintegers with a huge number of digits.  Saving a few microseconds with\ntricky or non-obvious code is not worth it.  For people looking for\nmaximum performance, they should use something like gmpy2.')
+               STORE_NAME               0 (__doc__)
+
+  15           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              1 (re)
+               STORE_NAME               1 (re)
+
+  16           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              2 (decimal)
+               STORE_NAME               2 (decimal)
+
+  17           NOP
+
+  18   L1:     LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              3 (_decimal)
+               STORE_NAME               3 (_decimal)
+
+  51   L2:     LOAD_CONST              17 ((False,))
+               LOAD_CONST               3 (<code object compute_powers at 0x0000013FEA9C5E80, file "_pylong.py", line 51>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (compute_powers)
+
+  97           LOAD_NAME                2 (decimal)
+               LOAD_ATTR               12 (getcontext)
+               PUSH_NULL
+               CALL                     0
+               LOAD_ATTR               15 (copy + NULL|self)
+               CALL                     0
+               STORE_NAME               8 (_unbounded_dec_context)
+
+  98           LOAD_NAME                2 (decimal)
+               LOAD_ATTR               18 (MAX_PREC)
+               LOAD_NAME                8 (_unbounded_dec_context)
+               STORE_ATTR              10 (prec)
+
+  99           LOAD_NAME                2 (decimal)
+               LOAD_ATTR               22 (MAX_EMAX)
+               LOAD_NAME                8 (_unbounded_dec_context)
+               STORE_ATTR              12 (Emax)
+
+ 100           LOAD_NAME                2 (decimal)
+               LOAD_ATTR               26 (MIN_EMIN)
+               LOAD_NAME                8 (_unbounded_dec_context)
+               STORE_ATTR              14 (Emin)
+
+ 101           LOAD_CONST               4 (1)
+               LOAD_NAME                8 (_unbounded_dec_context)
+               LOAD_ATTR               30 (traps)
+               LOAD_NAME                2 (decimal)
+               LOAD_ATTR               32 (Inexact)
+               STORE_SUBSCR
+
+ 103           LOAD_CONST               5 (<code object int_to_decimal at 0x0000013FEB3F91A0, file "_pylong.py", line 103>)
+               MAKE_FUNCTION
+               STORE_NAME              17 (int_to_decimal)
+
+ 142           LOAD_CONST               6 (<code object int_to_decimal_string at 0x0000013FEB2012C0, file "_pylong.py", line 142>)
+               MAKE_FUNCTION
+               STORE_NAME              18 (int_to_decimal_string)
+
+ 187           LOAD_CONST               7 (<code object _str_to_int_inner at 0x0000013FEB3F35F0, file "_pylong.py", line 187>)
+               MAKE_FUNCTION
+               STORE_NAME              19 (_str_to_int_inner)
+
+ 214           LOAD_CONST               8 (<code object int_from_string at 0x0000013FEB4E6550, file "_pylong.py", line 214>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (int_from_string)
+
+ 224           LOAD_CONST               9 (<code object str_to_int at 0x0000013FEB3E1AC0, file "_pylong.py", line 224>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (str_to_int)
+
+ 241           LOAD_CONST              10 (4000)
+               STORE_NAME              22 (_DIV_LIMIT)
+
+ 244           LOAD_CONST              11 (<code object _div2n1n at 0x0000013FEB3FACC0, file "_pylong.py", line 244>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (_div2n1n)
+
+ 274           LOAD_CONST              12 (<code object _div3n2n at 0x0000013FEB4BC8D0, file "_pylong.py", line 274>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (_div3n2n)
+
+ 287           LOAD_CONST              13 (<code object _int2digits at 0x0000013FEB47DBB0, file "_pylong.py", line 287>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (_int2digits)
+
+ 318           LOAD_CONST              14 (<code object _digits2int at 0x0000013FEB4E6670, file "_pylong.py", line 318>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (_digits2int)
+
+ 333           LOAD_CONST              15 (<code object _divmod_pos at 0x0000013FEB3ECDB0, file "_pylong.py", line 333>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (_divmod_pos)
+
+ 350           LOAD_CONST              16 (<code object int_divmod at 0x0000013FEB4BCA40, file "_pylong.py", line 350>)
+               MAKE_FUNCTION
+               STORE_NAME              28 (int_divmod)
+               RETURN_CONST             2 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  19           LOAD_NAME                4 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L5)
+               POP_TOP
+
+  20           LOAD_CONST               2 (None)
+               STORE_NAME               3 (_decimal)
+       L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 158 (to L2)
+
+  19   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object compute_powers at 0x0000013FEA9C5E80, file "_pylong.py", line 51>:
+ 51            RESUME                   0
+
+ 52            LOAD_GLOBAL              1 (set + NULL)
+               CALL                     0
+               STORE_FAST               4 (seen)
+
+ 53            LOAD_GLOBAL              1 (set + NULL)
+               CALL                     0
+               STORE_FAST               5 (need)
+
+ 54            LOAD_FAST                0 (w)
+               BUILD_SET                1
+               STORE_FAST               6 (ws)
+
+ 55    L1:     LOAD_FAST                6 (ws)
+               TO_BOOL
+               POP_JUMP_IF_FALSE      123 (to L6)
+
+ 56    L2:     LOAD_FAST                6 (ws)
+               LOAD_ATTR                3 (pop + NULL|self)
+               CALL                     0
+               STORE_FAST               0 (w)
+
+ 57            LOAD_FAST_LOAD_FAST      4 (w, seen)
+               CONTAINS_OP              0
+               POP_JUMP_IF_TRUE         5 (to L3)
+               LOAD_FAST_LOAD_FAST      2 (w, more_than)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        2 (to L4)
+
+ 58    L3:     JUMP_BACKWARD           35 (to L1)
+
+ 59    L4:     LOAD_FAST                4 (seen)
+               LOAD_ATTR                5 (add + NULL|self)
+               LOAD_FAST                0 (w)
+               CALL                     1
+               POP_TOP
+
+ 60            LOAD_FAST                0 (w)
+               LOAD_CONST               1 (1)
+               BINARY_OP                9 (>>)
+               STORE_FAST               7 (lo)
+
+ 62            LOAD_FAST                5 (need)
+               LOAD_ATTR                5 (add + NULL|self)
+               LOAD_FAST                7 (lo)
+               CALL                     1
+               POP_TOP
+
+ 63            LOAD_FAST                6 (ws)
+               LOAD_ATTR                5 (add + NULL|self)
+               LOAD_FAST                7 (lo)
+               CALL                     1
+               POP_TOP
+
+ 64            LOAD_FAST                0 (w)
+               LOAD_CONST               1 (1)
+               BINARY_OP                1 (&)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       20 (to L5)
+
+ 65            LOAD_FAST                6 (ws)
+               LOAD_ATTR                5 (add + NULL|self)
+               LOAD_FAST                7 (lo)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               CALL                     1
+               POP_TOP
+
+ 55    L5:     LOAD_FAST                6 (ws)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L6)
+               JUMP_BACKWARD          123 (to L2)
+
+ 67    L6:     BUILD_MAP                0
+               STORE_FAST               8 (d)
+
+ 68            LOAD_FAST                5 (need)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L7)
+
+ 69            LOAD_FAST                8 (d)
+               RETURN_VALUE
+
+ 70    L7:     LOAD_GLOBAL              7 (iter + NULL)
+               LOAD_GLOBAL              9 (sorted + NULL)
+               LOAD_FAST                5 (need)
+               CALL                     1
+               CALL                     1
+               STORE_FAST               9 (it)
+
+ 71            LOAD_GLOBAL             11 (next + NULL)
+               LOAD_FAST                9 (it)
+               CALL                     1
+               STORE_FAST              10 (first)
+
+ 72            LOAD_FAST                3 (show)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L8)
+
+ 73            LOAD_GLOBAL             13 (print + NULL)
+               LOAD_CONST               2 ('pow at')
+               LOAD_FAST               10 (first)
+               CALL                     2
+               POP_TOP
+
+ 74    L8:     LOAD_FAST_LOAD_FAST     26 (base, first)
+               BINARY_OP                8 (**)
+               LOAD_FAST_LOAD_FAST    138 (d, first)
+               STORE_SUBSCR
+
+ 75            LOAD_FAST                9 (it)
+               GET_ITER
+       L9:     FOR_ITER               130 (to L17)
+               STORE_FAST              11 (this)
+
+ 76            LOAD_FAST               11 (this)
+               LOAD_CONST               1 (1)
+               BINARY_OP               10 (-)
+               LOAD_FAST                8 (d)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       33 (to L11)
+
+ 77            LOAD_FAST                3 (show)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L10)
+
+ 78            LOAD_GLOBAL             13 (print + NULL)
+               LOAD_CONST               3 ('* base at')
+               LOAD_FAST               11 (this)
+               CALL                     2
+               POP_TOP
+
+ 79   L10:     LOAD_FAST_LOAD_FAST    139 (d, this)
+               LOAD_CONST               1 (1)
+               BINARY_OP               10 (-)
+               BINARY_SUBSCR
+               LOAD_FAST                1 (base)
+               BINARY_OP                5 (*)
+               LOAD_FAST_LOAD_FAST    139 (d, this)
+               STORE_SUBSCR
+               JUMP_BACKWARD           45 (to L9)
+
+ 81   L11:     LOAD_FAST               11 (this)
+               LOAD_CONST               1 (1)
+               BINARY_OP                9 (>>)
+               STORE_FAST               7 (lo)
+
+ 82            LOAD_FAST_LOAD_FAST    183 (this, lo)
+               BINARY_OP               10 (-)
+               STORE_FAST              12 (hi)
+
+ 83            LOAD_FAST_LOAD_FAST    120 (lo, d)
+               CONTAINS_OP              0
+               POP_JUMP_IF_TRUE         2 (to L12)
+               LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+
+ 84   L12:     LOAD_FAST                3 (show)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L13)
+
+ 85            LOAD_GLOBAL             13 (print + NULL)
+               LOAD_CONST               4 ('square at')
+               LOAD_FAST               11 (this)
+               CALL                     2
+               POP_TOP
+
+ 88   L13:     LOAD_FAST_LOAD_FAST    135 (d, lo)
+               BINARY_SUBSCR
+               LOAD_FAST_LOAD_FAST    135 (d, lo)
+               BINARY_SUBSCR
+               BINARY_OP                5 (*)
+               STORE_FAST              13 (sq)
+
+ 89            LOAD_FAST_LOAD_FAST    199 (hi, lo)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       32 (to L16)
+
+ 90            LOAD_FAST_LOAD_FAST    199 (hi, lo)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L14)
+               LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+
+ 91   L14:     LOAD_FAST                3 (show)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       11 (to L15)
+
+ 92            LOAD_GLOBAL             13 (print + NULL)
+               LOAD_CONST               5 ('    and * base')
+               CALL                     1
+               POP_TOP
+
+ 93   L15:     LOAD_FAST_LOAD_FAST    209 (sq, base)
+               BINARY_OP               18 (*=)
+               STORE_FAST              13 (sq)
+
+ 94   L16:     LOAD_FAST_LOAD_FAST    216 (sq, d)
+               LOAD_FAST               11 (this)
+               STORE_SUBSCR
+               JUMP_BACKWARD          132 (to L9)
+
+ 75   L17:     END_FOR
+               POP_TOP
+
+ 95            LOAD_FAST                8 (d)
+               RETURN_VALUE
+
+Disassembly of <code object int_to_decimal at 0x0000013FEB3F91A0, file "_pylong.py", line 103>:
+  --           MAKE_CELL                4 (BITLIM)
+               MAKE_CELL                5 (D)
+               MAKE_CELL                6 (inner)
+               MAKE_CELL                7 (w2pow)
+
+ 103           RESUME                   0
+
+ 116           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (('Decimal',))
+               IMPORT_NAME              0 (decimal)
+               IMPORT_FROM              1 (Decimal)
+               STORE_DEREF              5 (D)
+               POP_TOP
+
+ 117           LOAD_CONST               3 (200)
+               STORE_DEREF              4 (BITLIM)
+
+ 121           LOAD_FAST                4 (BITLIM)
+               LOAD_FAST                5 (D)
+               LOAD_FAST                6 (inner)
+               LOAD_FAST                7 (w2pow)
+               BUILD_TUPLE              4
+               LOAD_CONST               4 (<code object inner at 0x0000013FEB43B9F0, file "_pylong.py", line 121>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              6 (inner)
+
+ 129           LOAD_GLOBAL              0 (decimal)
+               LOAD_ATTR                4 (localcontext)
+               PUSH_NULL
+               LOAD_GLOBAL              6 (_unbounded_dec_context)
+               CALL                     1
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 130           LOAD_FAST                0 (n)
+               LOAD_ATTR                9 (bit_length + NULL|self)
+               CALL                     0
+               STORE_FAST               1 (nbits)
+
+ 131           LOAD_GLOBAL             11 (compute_powers + NULL)
+               LOAD_FAST                1 (nbits)
+               LOAD_DEREF               5 (D)
+               PUSH_NULL
+               LOAD_CONST               5 (2)
+               CALL                     1
+               LOAD_DEREF               4 (BITLIM)
+               CALL                     3
+               STORE_DEREF              7 (w2pow)
+
+ 132           LOAD_FAST                0 (n)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        6 (to L2)
+
+ 133           LOAD_CONST               6 (True)
+               STORE_FAST               2 (negate)
+
+ 134           LOAD_FAST                0 (n)
+               UNARY_NEGATIVE
+               STORE_FAST               0 (n)
+               JUMP_FORWARD             2 (to L3)
+
+ 136   L2:     LOAD_CONST               7 (False)
+               STORE_FAST               2 (negate)
+
+ 137   L3:     LOAD_DEREF               6 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (n, nbits)
+               CALL                     2
+               STORE_FAST               3 (result)
+
+ 138           LOAD_FAST                2 (negate)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L4)
+
+ 139           LOAD_FAST                3 (result)
+               UNARY_NEGATIVE
+               STORE_FAST               3 (result)
+
+ 129   L4:     LOAD_CONST               8 (None)
+               LOAD_CONST               8 (None)
+               LOAD_CONST               8 (None)
+               CALL                     2
+               POP_TOP
+
+ 140           LOAD_FAST                3 (result)
+               RETURN_VALUE
+
+ 129   L5:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L6)
+               RERAISE                  2
+       L6:     POP_TOP
+       L7:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+
+ 140           LOAD_FAST_CHECK          3 (result)
+               RETURN_VALUE
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L5 [1] lasti
+  L5 to L7 -> L8 [3] lasti
+
+Disassembly of <code object inner at 0x0000013FEB43B9F0, file "_pylong.py", line 121>:
+  --           COPY_FREE_VARS           4
+
+ 121           RESUME                   0
+
+ 122           LOAD_FAST                1 (w)
+               LOAD_DEREF               5 (BITLIM)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE        8 (to L1)
+
+ 123           LOAD_DEREF               6 (D)
+               PUSH_NULL
+               LOAD_FAST                0 (n)
+               CALL                     1
+               RETURN_VALUE
+
+ 124   L1:     LOAD_FAST                1 (w)
+               LOAD_CONST               1 (1)
+               BINARY_OP                9 (>>)
+               STORE_FAST               2 (w2)
+
+ 125           LOAD_FAST_LOAD_FAST      2 (n, w2)
+               BINARY_OP                9 (>>)
+               STORE_FAST               3 (hi)
+
+ 126           LOAD_FAST                0 (n)
+               LOAD_CONST               1 (1)
+               LOAD_FAST                2 (w2)
+               BINARY_OP                3 (<<)
+               LOAD_CONST               1 (1)
+               BINARY_OP               10 (-)
+               BINARY_OP                1 (&)
+               STORE_FAST               4 (lo)
+
+ 127           LOAD_DEREF               7 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     66 (lo, w2)
+               CALL                     2
+               LOAD_DEREF               7 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     49 (hi, w)
+               LOAD_FAST                2 (w2)
+               BINARY_OP               10 (-)
+               CALL                     2
+               LOAD_DEREF               8 (w2pow)
+               LOAD_FAST                2 (w2)
+               BINARY_SUBSCR
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+Disassembly of <code object int_to_decimal_string at 0x0000013FEB2012C0, file "_pylong.py", line 142>:
+  --           MAKE_CELL                6 (DIGLIM)
+               MAKE_CELL                7 (inner)
+               MAKE_CELL                8 (pow10)
+
+ 142           RESUME                   0
+
+ 144           LOAD_FAST                0 (n)
+               LOAD_ATTR                1 (bit_length + NULL|self)
+               CALL                     0
+               STORE_FAST               1 (w)
+
+ 145           LOAD_FAST                1 (w)
+               LOAD_CONST               1 (450000)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       27 (to L1)
+               LOAD_GLOBAL              2 (_decimal)
+               POP_JUMP_IF_NONE        20 (to L1)
+
+ 149           LOAD_GLOBAL              5 (str + NULL)
+               LOAD_GLOBAL              7 (int_to_decimal + NULL)
+               LOAD_FAST                0 (n)
+               CALL                     1
+               CALL                     1
+               RETURN_VALUE
+
+ 156   L1:     LOAD_CONST               2 (1000)
+               STORE_DEREF              6 (DIGLIM)
+
+ 157           LOAD_FAST                6 (DIGLIM)
+               LOAD_FAST                7 (inner)
+               LOAD_FAST                8 (pow10)
+               BUILD_TUPLE              3
+               LOAD_CONST               3 (<code object inner at 0x0000013FEB47CB30, file "_pylong.py", line 157>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              7 (inner)
+
+ 171           LOAD_GLOBAL              9 (int + NULL)
+               LOAD_FAST                1 (w)
+               LOAD_CONST               4 (0.3010299956639812)
+               BINARY_OP                5 (*)
+               LOAD_CONST               5 (1)
+               BINARY_OP                0 (+)
+               CALL                     1
+               STORE_FAST               1 (w)
+
+ 172           LOAD_GLOBAL             11 (compute_powers + NULL)
+               LOAD_FAST                1 (w)
+               LOAD_CONST               6 (5)
+               LOAD_DEREF               6 (DIGLIM)
+               CALL                     3
+               STORE_DEREF              8 (pow10)
+
+ 173           LOAD_DEREF               8 (pow10)
+               LOAD_ATTR               13 (items + NULL|self)
+               CALL                     0
+               GET_ITER
+       L2:     FOR_ITER                12 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (k, v)
+
+ 174           LOAD_FAST_LOAD_FAST     50 (v, k)
+               BINARY_OP                3 (<<)
+               LOAD_DEREF               8 (pow10)
+               LOAD_FAST                2 (k)
+               STORE_SUBSCR
+               JUMP_BACKWARD           14 (to L2)
+
+ 173   L3:     END_FOR
+               POP_TOP
+
+ 175           LOAD_FAST                0 (n)
+               LOAD_CONST               7 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        6 (to L4)
+
+ 176           LOAD_FAST                0 (n)
+               UNARY_NEGATIVE
+               STORE_FAST               0 (n)
+
+ 177           LOAD_CONST               8 ('-')
+               STORE_FAST               4 (sign)
+               JUMP_FORWARD             2 (to L5)
+
+ 179   L4:     LOAD_CONST               9 ('')
+               STORE_FAST               4 (sign)
+
+ 180   L5:     LOAD_DEREF               7 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (n, w)
+               CALL                     2
+               STORE_FAST               5 (s)
+
+ 181           LOAD_FAST                5 (s)
+               LOAD_CONST               7 (0)
+               BINARY_SUBSCR
+               LOAD_CONST              10 ('0')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       24 (to L6)
+               LOAD_FAST                0 (n)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L6)
+
+ 184           LOAD_FAST                5 (s)
+               LOAD_ATTR               15 (lstrip + NULL|self)
+               LOAD_CONST              10 ('0')
+               CALL                     1
+               STORE_FAST               5 (s)
+
+ 185   L6:     LOAD_FAST_LOAD_FAST     69 (sign, s)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+Disassembly of <code object inner at 0x0000013FEB47CB30, file "_pylong.py", line 157>:
+  --           COPY_FREE_VARS           3
+
+ 157           RESUME                   0
+
+ 158           LOAD_FAST                1 (w)
+               LOAD_DEREF               5 (DIGLIM)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       11 (to L1)
+
+ 159           LOAD_GLOBAL              1 (str + NULL)
+               LOAD_FAST                0 (n)
+               CALL                     1
+               RETURN_VALUE
+
+ 160   L1:     LOAD_FAST                1 (w)
+               LOAD_CONST               1 (1)
+               BINARY_OP                9 (>>)
+               STORE_FAST               2 (w2)
+
+ 161           LOAD_GLOBAL              3 (divmod + NULL)
+               LOAD_FAST                0 (n)
+               LOAD_DEREF               7 (pow10)
+               LOAD_FAST                2 (w2)
+               BINARY_SUBSCR
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   52 (hi, lo)
+
+ 162           LOAD_DEREF               6 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     49 (hi, w)
+               LOAD_FAST                2 (w2)
+               BINARY_OP               10 (-)
+               CALL                     2
+               LOAD_DEREF               6 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     66 (lo, w2)
+               CALL                     2
+               LOAD_ATTR                5 (zfill + NULL|self)
+               LOAD_FAST                2 (w2)
+               CALL                     1
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+Disassembly of <code object _str_to_int_inner at 0x0000013FEB3F35F0, file "_pylong.py", line 187>:
+  --           MAKE_CELL                0 (s)
+               MAKE_CELL                1 (DIGLIM)
+               MAKE_CELL                2 (inner)
+               MAKE_CELL                3 (w5pow)
+
+ 187           RESUME                   0
+
+ 200           LOAD_CONST               1 (2048)
+               STORE_DEREF              1 (DIGLIM)
+
+ 202           LOAD_FAST                1 (DIGLIM)
+               LOAD_FAST                2 (inner)
+               LOAD_FAST                0 (s)
+               LOAD_FAST                3 (w5pow)
+               BUILD_TUPLE              4
+               LOAD_CONST               2 (<code object inner at 0x0000013FEB43BB40, file "_pylong.py", line 202>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              2 (inner)
+
+ 210           LOAD_GLOBAL              1 (compute_powers + NULL)
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_DEREF               0 (s)
+               CALL                     1
+               LOAD_CONST               3 (5)
+               LOAD_DEREF               1 (DIGLIM)
+               CALL                     3
+               STORE_DEREF              3 (w5pow)
+
+ 211           LOAD_DEREF               2 (inner)
+               PUSH_NULL
+               LOAD_CONST               4 (0)
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_DEREF               0 (s)
+               CALL                     1
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object inner at 0x0000013FEB43BB40, file "_pylong.py", line 202>:
+  --           COPY_FREE_VARS           4
+
+ 202           RESUME                   0
+
+ 203           LOAD_FAST_LOAD_FAST     16 (b, a)
+               BINARY_OP               10 (-)
+               LOAD_DEREF               3 (DIGLIM)
+               COMPARE_OP              58 (bool(<=))
+               POP_JUMP_IF_FALSE       13 (to L1)
+
+ 204           LOAD_GLOBAL              1 (int + NULL)
+               LOAD_DEREF               5 (s)
+               LOAD_FAST_LOAD_FAST      1 (a, b)
+               BINARY_SLICE
+               CALL                     1
+               RETURN_VALUE
+
+ 205   L1:     LOAD_FAST_LOAD_FAST      1 (a, b)
+               BINARY_OP                0 (+)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               LOAD_CONST               1 (1)
+               BINARY_OP                9 (>>)
+               STORE_FAST               2 (mid)
+
+ 206           LOAD_DEREF               4 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     33 (mid, b)
+               CALL                     2
+
+ 207           LOAD_DEREF               4 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      2 (a, mid)
+               CALL                     2
+               LOAD_DEREF               6 (w5pow)
+               LOAD_FAST_LOAD_FAST     18 (b, mid)
+               BINARY_OP               10 (-)
+               BINARY_SUBSCR
+               BINARY_OP                5 (*)
+
+ 208           LOAD_FAST_LOAD_FAST     18 (b, mid)
+               BINARY_OP               10 (-)
+
+ 207           BINARY_OP                3 (<<)
+
+ 206           BINARY_OP                0 (+)
+               RETURN_VALUE
+
+Disassembly of <code object int_from_string at 0x0000013FEB4E6550, file "_pylong.py", line 214>:
+214           RESUME                   0
+
+221           LOAD_FAST                0 (s)
+              LOAD_ATTR                1 (rstrip + NULL|self)
+              CALL                     0
+              LOAD_ATTR                3 (replace + NULL|self)
+              LOAD_CONST               1 ('_')
+              LOAD_CONST               2 ('')
+              CALL                     2
+              STORE_FAST               0 (s)
+
+222           LOAD_GLOBAL              5 (_str_to_int_inner + NULL)
+              LOAD_FAST                0 (s)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object str_to_int at 0x0000013FEB3E1AC0, file "_pylong.py", line 224>:
+224           RESUME                   0
+
+227           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (match)
+              PUSH_NULL
+              LOAD_CONST               1 ('\\s*([+-]?)([0-9_]+)\\s*')
+              LOAD_FAST                0 (s)
+              CALL                     2
+              STORE_FAST               1 (m)
+
+228           LOAD_FAST                1 (m)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+229           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               2 ('invalid literal for int() with base 10')
+              CALL                     1
+              RAISE_VARARGS            1
+
+230   L1:     LOAD_GLOBAL              7 (int_from_string + NULL)
+              LOAD_FAST                1 (m)
+              LOAD_ATTR                9 (group + NULL|self)
+              LOAD_CONST               3 (2)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               2 (v)
+
+231           LOAD_FAST                1 (m)
+              LOAD_ATTR                9 (group + NULL|self)
+              LOAD_CONST               4 (1)
+              CALL                     1
+              LOAD_CONST               5 ('-')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L2)
+
+232           LOAD_FAST                2 (v)
+              UNARY_NEGATIVE
+              STORE_FAST               2 (v)
+
+233   L2:     LOAD_FAST                2 (v)
+              RETURN_VALUE
+
+Disassembly of <code object _div2n1n at 0x0000013FEB3FACC0, file "_pylong.py", line 244>:
+244           RESUME                   0
+
+257           LOAD_FAST                0 (a)
+              LOAD_ATTR                1 (bit_length + NULL|self)
+              CALL                     0
+              LOAD_FAST                2 (n)
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL              2 (_DIV_LIMIT)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+258           LOAD_GLOBAL              5 (divmod + NULL)
+              LOAD_FAST_LOAD_FAST      1 (a, b)
+              CALL                     2
+              RETURN_VALUE
+
+259   L1:     LOAD_FAST                2 (n)
+              LOAD_CONST               1 (1)
+              BINARY_OP                1 (&)
+              STORE_FAST               3 (pad)
+
+260           LOAD_FAST                3 (pad)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L2)
+
+261           LOAD_FAST                0 (a)
+              LOAD_CONST               1 (1)
+              BINARY_OP               16 (<<=)
+              STORE_FAST               0 (a)
+
+262           LOAD_FAST                1 (b)
+              LOAD_CONST               1 (1)
+              BINARY_OP               16 (<<=)
+              STORE_FAST               1 (b)
+
+263           LOAD_FAST                2 (n)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (n)
+
+264   L2:     LOAD_FAST                2 (n)
+              LOAD_CONST               1 (1)
+              BINARY_OP                9 (>>)
+              STORE_FAST               4 (half_n)
+
+265           LOAD_CONST               1 (1)
+              LOAD_FAST                4 (half_n)
+              BINARY_OP                3 (<<)
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (mask)
+
+266           LOAD_FAST_LOAD_FAST     20 (b, half_n)
+              BINARY_OP                9 (>>)
+              LOAD_FAST_LOAD_FAST     21 (b, mask)
+              BINARY_OP                1 (&)
+              STORE_FAST_STORE_FAST  118 (b2, b1)
+
+267           LOAD_GLOBAL              7 (_div3n2n + NULL)
+              LOAD_FAST_LOAD_FAST      2 (a, n)
+              BINARY_OP                9 (>>)
+              LOAD_FAST_LOAD_FAST      4 (a, half_n)
+              BINARY_OP                9 (>>)
+              LOAD_FAST                5 (mask)
+              BINARY_OP                1 (&)
+              LOAD_FAST_LOAD_FAST     22 (b, b1)
+              LOAD_FAST_LOAD_FAST    116 (b2, half_n)
+              CALL                     6
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  137 (q1, r)
+
+268           LOAD_GLOBAL              7 (_div3n2n + NULL)
+              LOAD_FAST_LOAD_FAST    144 (r, a)
+              LOAD_FAST                5 (mask)
+              BINARY_OP                1 (&)
+              LOAD_FAST_LOAD_FAST     22 (b, b1)
+              LOAD_FAST_LOAD_FAST    116 (b2, half_n)
+              CALL                     6
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  169 (q2, r)
+
+269           LOAD_FAST                3 (pad)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L3)
+
+270           LOAD_FAST                9 (r)
+              LOAD_CONST               1 (1)
+              BINARY_OP               22 (>>=)
+              STORE_FAST               9 (r)
+
+271   L3:     LOAD_FAST_LOAD_FAST    132 (q1, half_n)
+              BINARY_OP                3 (<<)
+              LOAD_FAST               10 (q2)
+              BINARY_OP                7 (|)
+              LOAD_FAST                9 (r)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _div3n2n at 0x0000013FEB4BC8D0, file "_pylong.py", line 274>:
+274           RESUME                   0
+
+276           LOAD_FAST_LOAD_FAST      5 (a12, n)
+              BINARY_OP                9 (>>)
+              LOAD_FAST                3 (b1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+277           LOAD_CONST               1 (1)
+              LOAD_FAST                5 (n)
+              BINARY_OP                3 (<<)
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              LOAD_FAST_LOAD_FAST      3 (a12, b1)
+              LOAD_FAST                5 (n)
+              BINARY_OP                3 (<<)
+              BINARY_OP               10 (-)
+              LOAD_FAST                3 (b1)
+              BINARY_OP                0 (+)
+              STORE_FAST_STORE_FAST  118 (r, q)
+              JUMP_FORWARD            14 (to L2)
+
+279   L1:     LOAD_GLOBAL              1 (_div2n1n + NULL)
+              LOAD_FAST_LOAD_FAST      3 (a12, b1)
+              LOAD_FAST                5 (n)
+              CALL                     3
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  103 (q, r)
+
+280   L2:     LOAD_FAST_LOAD_FAST    117 (r, n)
+              BINARY_OP                3 (<<)
+              LOAD_FAST                1 (a3)
+              BINARY_OP                7 (|)
+              LOAD_FAST_LOAD_FAST    100 (q, b2)
+              BINARY_OP                5 (*)
+              BINARY_OP               10 (-)
+              STORE_FAST               7 (r)
+
+281           LOAD_FAST                7 (r)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       17 (to L4)
+
+282   L3:     LOAD_FAST                6 (q)
+              LOAD_CONST               1 (1)
+              BINARY_OP               23 (-=)
+              STORE_FAST               6 (q)
+
+283           LOAD_FAST_LOAD_FAST    114 (r, b)
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (r)
+
+281           LOAD_FAST                7 (r)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L4)
+              JUMP_BACKWARD           17 (to L3)
+
+284   L4:     LOAD_FAST_LOAD_FAST    103 (q, r)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _int2digits at 0x0000013FEB47DBB0, file "_pylong.py", line 287>:
+  --           MAKE_CELL                1 (n)
+               MAKE_CELL                2 (a_digits)
+               MAKE_CELL                3 (inner)
+
+ 287           RESUME                   0
+
+ 300           LOAD_CONST               1 (0)
+               BUILD_LIST               1
+               LOAD_FAST                0 (a)
+               LOAD_ATTR                1 (bit_length + NULL|self)
+               CALL                     0
+               LOAD_DEREF               1 (n)
+               BINARY_OP                0 (+)
+               LOAD_CONST               2 (1)
+               BINARY_OP               10 (-)
+               LOAD_DEREF               1 (n)
+               BINARY_OP                2 (//)
+               BINARY_OP                5 (*)
+               STORE_DEREF              2 (a_digits)
+
+ 302           LOAD_FAST                2 (a_digits)
+               LOAD_FAST                3 (inner)
+               LOAD_FAST                1 (n)
+               BUILD_TUPLE              3
+               LOAD_CONST               3 (<code object inner at 0x0000013FEB43BDE0, file "_pylong.py", line 302>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              3 (inner)
+
+ 313           LOAD_FAST                0 (a)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       19 (to L1)
+
+ 314           LOAD_DEREF               3 (inner)
+               PUSH_NULL
+               LOAD_FAST                0 (a)
+               LOAD_CONST               1 (0)
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_DEREF               2 (a_digits)
+               CALL                     1
+               CALL                     3
+               POP_TOP
+
+ 315   L1:     LOAD_DEREF               2 (a_digits)
+               RETURN_VALUE
+
+Disassembly of <code object inner at 0x0000013FEB43BDE0, file "_pylong.py", line 302>:
+  --           COPY_FREE_VARS           3
+
+ 302           RESUME                   0
+
+ 303           LOAD_FAST                1 (L)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                2 (R)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L1)
+
+ 304           LOAD_FAST                0 (x)
+               LOAD_DEREF               7 (a_digits)
+               LOAD_FAST                1 (L)
+               STORE_SUBSCR
+
+ 305           RETURN_CONST             0 (None)
+
+ 306   L1:     LOAD_FAST_LOAD_FAST     18 (L, R)
+               BINARY_OP                0 (+)
+               LOAD_CONST               1 (1)
+               BINARY_OP                9 (>>)
+               STORE_FAST               3 (mid)
+
+ 307           LOAD_FAST_LOAD_FAST     49 (mid, L)
+               BINARY_OP               10 (-)
+               LOAD_DEREF               9 (n)
+               BINARY_OP                5 (*)
+               STORE_FAST               4 (shift)
+
+ 308           LOAD_FAST_LOAD_FAST      4 (x, shift)
+               BINARY_OP                9 (>>)
+               STORE_FAST               5 (upper)
+
+ 309           LOAD_FAST_LOAD_FAST      5 (x, upper)
+               LOAD_FAST                4 (shift)
+               BINARY_OP                3 (<<)
+               BINARY_OP               12 (^)
+               STORE_FAST               6 (lower)
+
+ 310           LOAD_DEREF               8 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     97 (lower, L)
+               LOAD_FAST                3 (mid)
+               CALL                     3
+               POP_TOP
+
+ 311           LOAD_DEREF               8 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     83 (upper, mid)
+               LOAD_FAST                2 (R)
+               CALL                     3
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object _digits2int at 0x0000013FEB4E6670, file "_pylong.py", line 318>:
+  --           MAKE_CELL                0 (digits)
+               MAKE_CELL                1 (n)
+               MAKE_CELL                2 (inner)
+
+ 318           RESUME                   0
+
+ 323           LOAD_FAST                0 (digits)
+               LOAD_FAST                2 (inner)
+               LOAD_FAST                1 (n)
+               BUILD_TUPLE              3
+               LOAD_CONST               1 (<code object inner at 0x0000013FEB42B340, file "_pylong.py", line 323>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              2 (inner)
+
+ 330           LOAD_DEREF               0 (digits)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L1)
+               LOAD_DEREF               2 (inner)
+               PUSH_NULL
+               LOAD_CONST               2 (0)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_DEREF               0 (digits)
+               CALL                     1
+               CALL                     2
+               RETURN_VALUE
+       L1:     LOAD_CONST               2 (0)
+               RETURN_VALUE
+
+Disassembly of <code object inner at 0x0000013FEB42B340, file "_pylong.py", line 323>:
+  --           COPY_FREE_VARS           3
+
+ 323           RESUME                   0
+
+ 324           LOAD_FAST                0 (L)
+               LOAD_CONST               1 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                1 (R)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        5 (to L1)
+
+ 325           LOAD_DEREF               4 (digits)
+               LOAD_FAST                0 (L)
+               BINARY_SUBSCR
+               RETURN_VALUE
+
+ 326   L1:     LOAD_FAST_LOAD_FAST      1 (L, R)
+               BINARY_OP                0 (+)
+               LOAD_CONST               1 (1)
+               BINARY_OP                9 (>>)
+               STORE_FAST               2 (mid)
+
+ 327           LOAD_FAST_LOAD_FAST     32 (mid, L)
+               BINARY_OP               10 (-)
+               LOAD_DEREF               6 (n)
+               BINARY_OP                5 (*)
+               STORE_FAST               3 (shift)
+
+ 328           LOAD_DEREF               5 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     33 (mid, R)
+               CALL                     2
+               LOAD_FAST                3 (shift)
+               BINARY_OP                3 (<<)
+               LOAD_DEREF               5 (inner)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      2 (L, mid)
+               CALL                     2
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+Disassembly of <code object _divmod_pos at 0x0000013FEB3ECDB0, file "_pylong.py", line 333>:
+333           RESUME                   0
+
+337           LOAD_FAST                1 (b)
+              LOAD_ATTR                1 (bit_length + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (n)
+
+338           LOAD_GLOBAL              3 (_int2digits + NULL)
+              LOAD_FAST_LOAD_FAST      2 (a, n)
+              CALL                     2
+              STORE_FAST               3 (a_digits)
+
+340           LOAD_CONST               1 (0)
+              STORE_FAST               4 (r)
+
+341           BUILD_LIST               0
+              STORE_FAST               5 (q_digits)
+
+342           LOAD_GLOBAL              5 (reversed + NULL)
+              LOAD_FAST                3 (a_digits)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                39 (to L2)
+              STORE_FAST               6 (a_digit)
+
+343           LOAD_GLOBAL              7 (_div2n1n + NULL)
+              LOAD_FAST_LOAD_FAST     66 (r, n)
+              BINARY_OP                3 (<<)
+              LOAD_FAST                6 (a_digit)
+              BINARY_OP                0 (+)
+              LOAD_FAST_LOAD_FAST     18 (b, n)
+              CALL                     3
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  116 (q_digit, r)
+
+344           LOAD_FAST                5 (q_digits)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                7 (q_digit)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           41 (to L1)
+
+342   L2:     END_FOR
+              POP_TOP
+
+345           LOAD_FAST                5 (q_digits)
+              LOAD_ATTR               11 (reverse + NULL|self)
+              CALL                     0
+              POP_TOP
+
+346           LOAD_GLOBAL             13 (_digits2int + NULL)
+              LOAD_FAST_LOAD_FAST     82 (q_digits, n)
+              CALL                     2
+              STORE_FAST               8 (q)
+
+347           LOAD_FAST_LOAD_FAST    132 (q, r)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object int_divmod at 0x0000013FEB4BCA40, file "_pylong.py", line 350>:
+350           RESUME                   0
+
+354           LOAD_FAST                1 (b)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        6 (to L1)
+
+355           LOAD_GLOBAL              0 (ZeroDivisionError)
+              RAISE_VARARGS            1
+
+356   L1:     LOAD_FAST                1 (b)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       20 (to L2)
+
+357           LOAD_GLOBAL              3 (int_divmod + NULL)
+              LOAD_FAST                0 (a)
+              UNARY_NEGATIVE
+              LOAD_FAST                1 (b)
+              UNARY_NEGATIVE
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (q, r)
+
+358           LOAD_FAST_LOAD_FAST     35 (q, r)
+              UNARY_NEGATIVE
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+359   L2:     LOAD_FAST                0 (a)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       23 (to L3)
+
+360           LOAD_GLOBAL              3 (int_divmod + NULL)
+              LOAD_FAST                0 (a)
+              UNARY_INVERT
+              LOAD_FAST                1 (b)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (q, r)
+
+361           LOAD_FAST                2 (q)
+              UNARY_INVERT
+              LOAD_FAST_LOAD_FAST     19 (b, r)
+              UNARY_INVERT
+              BINARY_OP                0 (+)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+363   L3:     LOAD_GLOBAL              5 (_divmod_pos + NULL)
+              LOAD_FAST_LOAD_FAST      1 (a, b)
+              CALL                     2
+              RETURN_VALUE

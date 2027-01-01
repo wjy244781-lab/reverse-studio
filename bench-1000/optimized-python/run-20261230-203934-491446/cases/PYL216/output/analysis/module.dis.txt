@@ -1,0 +1,1815 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nBuild call-back mechanism for f2py2e.\n\nCopyright 1999 -- 2011 Pearu Peterson all rights reserved.\nCopyright 2011 -- present NumPy Developers.\nPermission to use, modify, and distribute this software is given under the\nterms of the NumPy License.\n\nNO WARRANTY IS EXPRESSED OR IMPLIED.  USE AT YOUR OWN RISK.\n')
+              STORE_NAME               0 (__doc__)
+
+ 11           LOAD_CONST               1 (1)
+              LOAD_CONST               2 (('__version__', 'cfuncs'))
+              IMPORT_NAME              1
+              IMPORT_FROM              2 (__version__)
+              STORE_NAME               2 (__version__)
+              IMPORT_FROM              3 (cfuncs)
+              STORE_NAME               3 (cfuncs)
+              POP_TOP
+
+ 12           LOAD_CONST               1 (1)
+              LOAD_CONST               3 (('applyrules', 'debugcapi', 'dictappend', 'errmess', 'getargs', 'hasnote', 'isarray', 'iscomplex', 'iscomplexarray', 'iscomplexfunction', 'isfunction', 'isintent_c', 'isintent_hide', 'isintent_in', 'isintent_inout', 'isintent_nothide', 'isintent_out', 'isoptional', 'isrequired', 'isscalar', 'isstring', 'isstringfunction', 'issubroutine', 'l_and', 'l_not', 'l_or', 'outmess', 'replace', 'stripcomma', 'throw_error'))
+              IMPORT_NAME              4 (auxfuncs)
+              IMPORT_FROM              5 (applyrules)
+              STORE_NAME               5 (applyrules)
+              IMPORT_FROM              6 (debugcapi)
+              STORE_NAME               6 (debugcapi)
+              IMPORT_FROM              7 (dictappend)
+              STORE_NAME               7 (dictappend)
+              IMPORT_FROM              8 (errmess)
+              STORE_NAME               8 (errmess)
+              IMPORT_FROM              9 (getargs)
+              STORE_NAME               9 (getargs)
+              IMPORT_FROM             10 (hasnote)
+              STORE_NAME              10 (hasnote)
+              IMPORT_FROM             11 (isarray)
+              STORE_NAME              11 (isarray)
+              IMPORT_FROM             12 (iscomplex)
+              STORE_NAME              12 (iscomplex)
+              IMPORT_FROM             13 (iscomplexarray)
+              STORE_NAME              13 (iscomplexarray)
+              IMPORT_FROM             14 (iscomplexfunction)
+              STORE_NAME              14 (iscomplexfunction)
+              IMPORT_FROM             15 (isfunction)
+              STORE_NAME              15 (isfunction)
+              IMPORT_FROM             16 (isintent_c)
+              STORE_NAME              16 (isintent_c)
+              IMPORT_FROM             17 (isintent_hide)
+              STORE_NAME              17 (isintent_hide)
+              IMPORT_FROM             18 (isintent_in)
+              STORE_NAME              18 (isintent_in)
+              IMPORT_FROM             19 (isintent_inout)
+              STORE_NAME              19 (isintent_inout)
+              IMPORT_FROM             20 (isintent_nothide)
+              STORE_NAME              20 (isintent_nothide)
+              IMPORT_FROM             21 (isintent_out)
+              STORE_NAME              21 (isintent_out)
+              IMPORT_FROM             22 (isoptional)
+              STORE_NAME              22 (isoptional)
+              IMPORT_FROM             23 (isrequired)
+              STORE_NAME              23 (isrequired)
+              IMPORT_FROM             24 (isscalar)
+              STORE_NAME              24 (isscalar)
+              IMPORT_FROM             25 (isstring)
+              STORE_NAME              25 (isstring)
+              IMPORT_FROM             26 (isstringfunction)
+              STORE_NAME              26 (isstringfunction)
+              IMPORT_FROM             27 (issubroutine)
+              STORE_NAME              27 (issubroutine)
+              IMPORT_FROM             28 (l_and)
+              STORE_NAME              28 (l_and)
+              IMPORT_FROM             29 (l_not)
+              STORE_NAME              29 (l_not)
+              IMPORT_FROM             30 (l_or)
+              STORE_NAME              30 (l_or)
+              IMPORT_FROM             31 (outmess)
+              STORE_NAME              31 (outmess)
+              IMPORT_FROM             32 (replace)
+              STORE_NAME              32 (replace)
+              IMPORT_FROM             33 (stripcomma)
+              STORE_NAME              33 (stripcomma)
+              IMPORT_FROM             34 (throw_error)
+              STORE_NAME              34 (throw_error)
+              POP_TOP
+
+ 45           LOAD_NAME                2 (__version__)
+              LOAD_ATTR               70 (version)
+              STORE_NAME              36 (f2py_version)
+
+ 51           LOAD_CONST               4 ('typedef #rctype#(*#name#_typedef)(#optargs_td##args_td##strarglens_td##noargs#);')
+
+ 52           LOAD_CONST               5 ('\n#begintitle#\ntypedef struct {\n    PyObject *capi;\n    PyTupleObject *args_capi;\n    int nofargs;\n    jmp_buf jmpbuf;\n} #name#_t;\n\n#if defined(F2PY_THREAD_LOCAL_DECL) && !defined(F2PY_USE_PYTHON_TLS)\n\nstatic F2PY_THREAD_LOCAL_DECL #name#_t *_active_#name# = NULL;\n\nstatic #name#_t *swap_active_#name#(#name#_t *ptr) {\n    #name#_t *prev = _active_#name#;\n    _active_#name# = ptr;\n    return prev;\n}\n\nstatic #name#_t *get_active_#name#(void) {\n    return _active_#name#;\n}\n\n#else\n\nstatic #name#_t *swap_active_#name#(#name#_t *ptr) {\n    char *key = "__f2py_cb_#name#";\n    return (#name#_t *)F2PySwapThreadLocalCallbackPtr(key, ptr);\n}\n\nstatic #name#_t *get_active_#name#(void) {\n    char *key = "__f2py_cb_#name#";\n    return (#name#_t *)F2PyGetThreadLocalCallbackPtr(key);\n}\n\n#endif\n\n/*typedef #rctype#(*#name#_typedef)(#optargs_td##args_td##strarglens_td##noargs#);*/\n#static# #rctype# #callbackname# (#optargs##args##strarglens##noargs#) {\n    #name#_t cb_local = { NULL, NULL, 0 };\n    #name#_t *cb = NULL;\n    PyTupleObject *capi_arglist = NULL;\n    PyObject *capi_return = NULL;\n    PyObject *capi_tmp = NULL;\n    PyObject *capi_arglist_list = NULL;\n    int capi_j,capi_i = 0;\n    int capi_longjmp_ok = 1;\n#decl#\n#ifdef F2PY_REPORT_ATEXIT\nf2py_cb_start_clock();\n#endif\n    cb = get_active_#name#();\n    if (cb == NULL) {\n        capi_longjmp_ok = 0;\n        cb = &cb_local;\n    }\n    capi_arglist = cb->args_capi;\n    CFUNCSMESS("cb:Call-back function #name# (maxnofargs=#maxnofargs#(-#nofoptargs#))\\n");\n    CFUNCSMESSPY("cb:#name#_capi=",cb->capi);\n    if (cb->capi==NULL) {\n        capi_longjmp_ok = 0;\n        cb->capi = PyObject_GetAttrString(#modulename#_module,"#argname#");\n        CFUNCSMESSPY("cb:#name#_capi=",cb->capi);\n    }\n    if (cb->capi==NULL) {\n        PyErr_SetString(#modulename#_error,"cb: Callback #argname# not defined (as an argument or module #modulename# attribute).\\n");\n        goto capi_fail;\n    }\n    if (F2PyCapsule_Check(cb->capi)) {\n    #name#_typedef #name#_cptr;\n    #name#_cptr = F2PyCapsule_AsVoidPtr(cb->capi);\n    #returncptr#(*#name#_cptr)(#optargs_nm##args_nm##strarglens_nm#);\n    #return#\n    }\n    if (capi_arglist==NULL) {\n        capi_longjmp_ok = 0;\n        capi_tmp = PyObject_GetAttrString(#modulename#_module,"#argname#_extra_args");\n        if (capi_tmp) {\n            capi_arglist = (PyTupleObject *)PySequence_Tuple(capi_tmp);\n            Py_DECREF(capi_tmp);\n            if (capi_arglist==NULL) {\n                PyErr_SetString(#modulename#_error,"Failed to convert #modulename#.#argname#_extra_args to tuple.\\n");\n                goto capi_fail;\n            }\n        } else {\n            PyErr_Clear();\n            capi_arglist = (PyTupleObject *)Py_BuildValue("()");\n        }\n    }\n    if (capi_arglist == NULL) {\n        PyErr_SetString(#modulename#_error,"Callback #argname# argument list is not set.\\n");\n        goto capi_fail;\n    }\n#setdims#\n#ifdef PYPY_VERSION\n#define CAPI_ARGLIST_SETITEM(idx, value) PyList_SetItem((PyObject *)capi_arglist_list, idx, value)\n    capi_arglist_list = PySequence_List((PyObject *)capi_arglist);\n    if (capi_arglist_list == NULL) goto capi_fail;\n#else\n#define CAPI_ARGLIST_SETITEM(idx, value) PyTuple_SetItem((PyObject *)capi_arglist, idx, value)\n#endif\n#pyobjfrom#\n#undef CAPI_ARGLIST_SETITEM\n#ifdef PYPY_VERSION\n    CFUNCSMESSPY("cb:capi_arglist=",capi_arglist_list);\n#else\n    CFUNCSMESSPY("cb:capi_arglist=",capi_arglist);\n#endif\n    CFUNCSMESS("cb:Call-back calling Python function #argname#.\\n");\n#ifdef F2PY_REPORT_ATEXIT\nf2py_cb_start_call_clock();\n#endif\n#ifdef PYPY_VERSION\n    capi_return = PyObject_CallObject(cb->capi,(PyObject *)capi_arglist_list);\n    Py_DECREF(capi_arglist_list);\n    capi_arglist_list = NULL;\n#else\n    capi_return = PyObject_CallObject(cb->capi,(PyObject *)capi_arglist);\n#endif\n#ifdef F2PY_REPORT_ATEXIT\nf2py_cb_stop_call_clock();\n#endif\n    CFUNCSMESSPY("cb:capi_return=",capi_return);\n    if (capi_return == NULL) {\n        fprintf(stderr,"capi_return is NULL\\n");\n        goto capi_fail;\n    }\n    if (capi_return == Py_None) {\n        Py_DECREF(capi_return);\n        capi_return = Py_BuildValue("()");\n    }\n    else if (!PyTuple_Check(capi_return)) {\n        capi_return = Py_BuildValue("(N)",capi_return);\n    }\n    capi_j = PyTuple_Size(capi_return);\n    capi_i = 0;\n#frompyobj#\n    CFUNCSMESS("cb:#name#:successful\\n");\n    Py_DECREF(capi_return);\n#ifdef F2PY_REPORT_ATEXIT\nf2py_cb_stop_clock();\n#endif\n    goto capi_return_pt;\ncapi_fail:\n    fprintf(stderr,"Call-back #name# failed.\\n");\n    Py_XDECREF(capi_return);\n    Py_XDECREF(capi_arglist_list);\n    if (capi_longjmp_ok) {\n        longjmp(cb->jmpbuf,-1);\n    }\ncapi_return_pt:\n    ;\n#return#\n}\n#endtitle#\n')
+
+208           BUILD_LIST               0
+              LOAD_CONST               6 (('setjmp.h', 'CFUNCSMESS', 'F2PY_THREAD_LOCAL_DECL'))
+              LIST_EXTEND              1
+
+209           LOAD_CONST               7 ('#maxnofargs#')
+
+210           LOAD_CONST               8 ('#nofoptargs#')
+
+211           LOAD_CONST               9 ('    def #argname#(#docsignature#): return #docreturn#\\n\\\n#docstrsigns#')
+
+214           LOAD_CONST              10 ('\n{{}\\verb@def #argname#(#latexdocsignature#): return #docreturn#@{}}\n#routnote#\n\n#latexdocstrsigns#')
+
+219           LOAD_CONST              11 ('def #argname#(#docsignature#): return #docreturn#')
+
+ 50           LOAD_CONST              12 (('cbtypedefs', 'body', 'need', 'maxnofargs', 'nofoptargs', 'docstr', 'latexdocstr', 'docstrshort'))
+              BUILD_CONST_KEY_MAP      8
+              STORE_NAME              37 (cb_routine_rules)
+
+222           BUILD_MAP                0
+
+223           LOAD_CONST              13 ('separatorsfor')
+              BUILD_MAP                0
+              LOAD_CONST              14 ('decl')
+              LOAD_CONST              15 ('\n')
+              MAP_ADD                  1
+
+224           LOAD_CONST              16 ('args')
+              LOAD_CONST              17 (',')
+
+223           MAP_ADD                  1
+
+224           LOAD_CONST              18 ('optargs')
+              LOAD_CONST              19 ('')
+
+223           MAP_ADD                  1
+
+224           LOAD_CONST              20 ('pyobjfrom')
+              LOAD_CONST              15 ('\n')
+
+223           MAP_ADD                  1
+
+224           LOAD_CONST              21 ('freemem')
+              LOAD_CONST              15 ('\n')
+
+223           MAP_ADD                  1
+
+225           LOAD_CONST              22 ('args_td')
+              LOAD_CONST              17 (',')
+
+223           MAP_ADD                  1
+
+225           LOAD_CONST              23 ('optargs_td')
+              LOAD_CONST              19 ('')
+
+223           MAP_ADD                  1
+
+226           LOAD_CONST              24 ('args_nm')
+              LOAD_CONST              17 (',')
+
+223           MAP_ADD                  1
+
+226           LOAD_CONST              25 ('optargs_nm')
+              LOAD_CONST              19 ('')
+
+223           MAP_ADD                  1
+
+227           LOAD_CONST              26 ('frompyobj')
+              LOAD_CONST              15 ('\n')
+
+223           MAP_ADD                  1
+
+227           LOAD_CONST              27 ('setdims')
+              LOAD_CONST              15 ('\n')
+
+223           MAP_ADD                  1
+
+228           LOAD_CONST              28 ('docstrsigns')
+              LOAD_CONST              29 ('\\n"\n"')
+
+223           MAP_ADD                  1
+
+229           LOAD_CONST              30 ('latexdocstrsigns')
+              LOAD_CONST              15 ('\n')
+
+223           MAP_ADD                  1
+
+230           LOAD_CONST              31 ('latexdocstrreq')
+              LOAD_CONST              15 ('\n')
+
+223           MAP_ADD                  1
+
+230           LOAD_CONST              32 ('latexdocstropt')
+              LOAD_CONST              15 ('\n')
+
+223           MAP_ADD                  1
+
+231           LOAD_CONST              33 ('latexdocstrout')
+              LOAD_CONST              15 ('\n')
+
+223           MAP_ADD                  1
+
+231           LOAD_CONST              34 ('latexdocstrcbs')
+              LOAD_CONST              15 ('\n')
+
+223           MAP_ADD                  1
+
+222           MAP_ADD                  1
+
+233           LOAD_CONST              14 ('decl')
+              LOAD_CONST              35 ('/*decl*/')
+
+222           MAP_ADD                  1
+
+233           LOAD_CONST              20 ('pyobjfrom')
+              LOAD_CONST              36 ('/*pyobjfrom*/')
+
+222           MAP_ADD                  1
+
+233           LOAD_CONST              26 ('frompyobj')
+              LOAD_CONST              37 ('/*frompyobj*/')
+
+222           MAP_ADD                  1
+
+234           LOAD_CONST              16 ('args')
+              BUILD_LIST               0
+
+222           MAP_ADD                  1
+
+234           LOAD_CONST              18 ('optargs')
+              LOAD_CONST              19 ('')
+
+222           MAP_ADD                  1
+
+234           LOAD_CONST              38 ('return')
+              LOAD_CONST              19 ('')
+
+222           MAP_ADD                  1
+
+234           LOAD_CONST              39 ('strarglens')
+              LOAD_CONST              19 ('')
+
+222           MAP_ADD                  1
+
+234           LOAD_CONST              21 ('freemem')
+              LOAD_CONST              40 ('/*freemem*/')
+
+222           MAP_ADD                  1
+
+235           LOAD_CONST              22 ('args_td')
+              BUILD_LIST               0
+
+222           MAP_ADD                  1
+
+235           LOAD_CONST              23 ('optargs_td')
+              LOAD_CONST              19 ('')
+
+222           MAP_ADD                  1
+
+235           LOAD_CONST              41 ('strarglens_td')
+              LOAD_CONST              19 ('')
+
+222           MAP_ADD                  1
+
+236           LOAD_CONST              24 ('args_nm')
+              BUILD_LIST               0
+
+222           MAP_ADD                  1
+
+236           LOAD_CONST              25 ('optargs_nm')
+              LOAD_CONST              19 ('')
+
+222           MAP_ADD                  1
+
+236           LOAD_CONST              42 ('strarglens_nm')
+              LOAD_CONST              19 ('')
+
+222           MAP_ADD                  1
+
+237           LOAD_CONST              43 ('noargs')
+              LOAD_CONST              19 ('')
+
+222           MAP_ADD                  1
+
+238           LOAD_CONST              27 ('setdims')
+              LOAD_CONST              44 ('/*setdims*/')
+
+222           MAP_ADD                  1
+
+239           LOAD_CONST              19 ('')
+              LOAD_CONST              19 ('')
+
+240           LOAD_CONST              45 ('    Required arguments:')
+
+241           LOAD_CONST              46 ('    Optional arguments:')
+
+242           LOAD_CONST              47 ('    Return objects:')
+
+243           LOAD_CONST              48 ('    Call-back functions:')
+
+244           LOAD_CONST              19 ('')
+              LOAD_CONST              19 ('')
+              LOAD_CONST              19 ('')
+
+245           LOAD_CONST              49 ('\\noindent Required arguments:')
+
+246           LOAD_CONST              50 ('\\noindent Optional arguments:')
+
+247           LOAD_CONST              51 ('\\noindent Return objects:')
+
+248           LOAD_CONST              52 ('\\noindent Call-back functions:')
+
+249           LOAD_NAME               10 (hasnote)
+              LOAD_CONST              53 ('--- #note#')
+              LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               10 (hasnote)
+              CALL                     1
+              LOAD_CONST              19 ('')
+              BUILD_MAP                2
+
+222           LOAD_CONST              54 (('docstrsigns', 'latexdocstrsigns', 'docstrreq', 'docstropt', 'docstrout', 'docstrcbs', 'docreturn', 'docsign', 'docsignopt', 'latexdocstrreq', 'latexdocstropt', 'latexdocstrout', 'latexdocstrcbs', 'routnote'))
+              BUILD_CONST_KEY_MAP     14
+              DICT_UPDATE              1
+
+251           LOAD_CONST              55 ('    #ctype# return_value = 0;')
+
+253           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST              56 ('    CFUNCSMESS("cb:Getting return_value->");')
+              BUILD_MAP                1
+
+254           LOAD_CONST              57 ('    if (capi_j>capi_i) {\n        GETSCALARFROMPYTUPLE(capi_return,capi_i++,&return_value,#ctype#,\n          "#ctype#_from_pyobj failed in converting return_value of"\n          " call-back function #name# to C #ctype#\\n");\n    } else {\n        fprintf(stderr,"Warning: call-back function #name# did not provide"\n                       " return value (index=%d, type=#ctype#)\\n",capi_i);\n    }')
+
+263           LOAD_NAME                6 (debugcapi)
+
+264           LOAD_CONST              58 ('    fprintf(stderr,"#showvalueformat#.\\n",return_value);')
+
+263           BUILD_MAP                1
+
+252           BUILD_LIST               3
+
+266           LOAD_CONST              59 ('#ctype#_from_pyobj')
+              LOAD_NAME                6 (debugcapi)
+              LOAD_CONST              60 ('CFUNCSMESS')
+              BUILD_MAP                1
+              LOAD_CONST              61 ('GETSCALARFROMPYTUPLE')
+              BUILD_LIST               3
+
+267           LOAD_CONST              62 ('    return return_value;')
+
+268           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               15 (isfunction)
+              LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               26 (isstringfunction)
+              CALL                     1
+              LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               14 (iscomplexfunction)
+              CALL                     1
+              CALL                     3
+
+250           LOAD_CONST              63 (('decl', 'frompyobj', 'need', 'return', '_check'))
+              BUILD_CONST_KEY_MAP      5
+
+271           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST              64 ('    fprintf(stderr,"debug-capi:cb:#name#:%d:\\n",return_value_len);')
+              BUILD_MAP                1
+
+272           LOAD_CONST              65 ('#ctype# return_value,int return_value_len')
+
+273           LOAD_CONST              66 ('return_value,&return_value_len')
+
+274           LOAD_CONST              67 ('#ctype# ,int')
+
+276           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST              68 ('    CFUNCSMESS("cb:Getting return_value->\\"");')
+              BUILD_MAP                1
+
+277           LOAD_CONST              69 ('    if (capi_j>capi_i) {\n        GETSTRFROMPYTUPLE(capi_return,capi_i++,return_value,return_value_len);\n    } else {\n        fprintf(stderr,"Warning: call-back function #name# did not provide"\n                       " return value (index=%d, type=#ctype#)\\n",capi_i);\n    }')
+
+284           LOAD_NAME                6 (debugcapi)
+
+285           LOAD_CONST              70 ('    fprintf(stderr,"#showvalueformat#\\".\\n",return_value);')
+
+284           BUILD_MAP                1
+
+275           BUILD_LIST               3
+
+287           LOAD_CONST              59 ('#ctype#_from_pyobj')
+              LOAD_NAME                6 (debugcapi)
+              LOAD_CONST              60 ('CFUNCSMESS')
+              BUILD_MAP                1
+
+288           LOAD_CONST              71 ('string.h')
+              LOAD_CONST              72 ('GETSTRFROMPYTUPLE')
+
+287           BUILD_LIST               4
+
+289           LOAD_CONST              73 ('return;')
+
+290           LOAD_NAME               26 (isstringfunction)
+
+270           LOAD_CONST              74 (('pyobjfrom', 'args', 'args_nm', 'args_td', 'frompyobj', 'need', 'return', '_check'))
+              BUILD_CONST_KEY_MAP      8
+
+293           LOAD_CONST              75 ('\n#ifndef F2PY_CB_RETURNCOMPLEX\n#ctype# *return_value\n#endif\n')
+
+298           LOAD_CONST              76 ('\n#ifndef F2PY_CB_RETURNCOMPLEX\nreturn_value\n#endif\n')
+
+303           LOAD_CONST              77 ('\n#ifndef F2PY_CB_RETURNCOMPLEX\n#ctype# *\n#endif\n')
+
+308           LOAD_CONST              78 ('\n#ifdef F2PY_CB_RETURNCOMPLEX\n    #ctype# return_value = {0, 0};\n#endif\n')
+
+314           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST              56 ('    CFUNCSMESS("cb:Getting return_value->");')
+              BUILD_MAP                1
+
+315           LOAD_CONST              79 ('    if (capi_j>capi_i) {\n#ifdef F2PY_CB_RETURNCOMPLEX\n        GETSCALARFROMPYTUPLE(capi_return,capi_i++,&return_value,#ctype#,\n          "#ctype#_from_pyobj failed in converting return_value of call-back"\n          " function #name# to C #ctype#\\n");\n#else\n        GETSCALARFROMPYTUPLE(capi_return,capi_i++,return_value,#ctype#,\n          "#ctype#_from_pyobj failed in converting return_value of call-back"\n          " function #name# to C #ctype#\\n");\n#endif\n    } else {\n        fprintf(stderr,\n                "Warning: call-back function #name# did not provide"\n                " return value (index=%d, type=#ctype#)\\n",capi_i);\n    }')
+
+331           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST              80 ('#ifdef F2PY_CB_RETURNCOMPLEX\n    fprintf(stderr,"#showvalueformat#.\\n",(return_value).r,(return_value).i);\n#else\n    fprintf(stderr,"#showvalueformat#.\\n",(*return_value).r,(*return_value).i);\n#endif\n')
+              BUILD_MAP                1
+
+313           BUILD_LIST               3
+
+339           LOAD_CONST              81 ('\n#ifdef F2PY_CB_RETURNCOMPLEX\n    return return_value;\n#else\n    return;\n#endif\n')
+
+346           LOAD_CONST              59 ('#ctype#_from_pyobj')
+              LOAD_NAME                6 (debugcapi)
+              LOAD_CONST              60 ('CFUNCSMESS')
+              BUILD_MAP                1
+
+347           LOAD_CONST              71 ('string.h')
+              LOAD_CONST              61 ('GETSCALARFROMPYTUPLE')
+              LOAD_CONST              82 ('#ctype#')
+
+346           BUILD_LIST               5
+
+348           LOAD_NAME               14 (iscomplexfunction)
+
+292           LOAD_CONST              83 (('optargs', 'optargs_nm', 'optargs_td', 'decl', 'frompyobj', 'return', 'need', '_check'))
+              BUILD_CONST_KEY_MAP      8
+
+350           LOAD_CONST              84 ('        #pydocsignout#')
+
+351           LOAD_CONST              85 ('\\item[]{{}\\verb@#pydocsignout#@{}}')
+
+352           LOAD_NAME               10 (hasnote)
+              LOAD_CONST              53 ('--- #note#')
+              BUILD_MAP                1
+
+351           BUILD_LIST               2
+
+353           LOAD_CONST              86 ('#rname#,')
+
+354           LOAD_NAME               15 (isfunction)
+
+350           LOAD_CONST              87 (('docstrout', 'latexdocstrout', 'docreturn', '_check'))
+              BUILD_CONST_KEY_MAP      4
+
+355           LOAD_NAME               27 (issubroutine)
+              LOAD_CONST              73 ('return;')
+              LOAD_CONST              88 (('_check', 'return'))
+              BUILD_CONST_KEY_MAP      2
+
+221           BUILD_LIST               6
+              STORE_NAME              38 (cb_rout_rules)
+
+360           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               22 (isoptional)
+              LOAD_NAME               20 (isintent_nothide)
+              CALL                     2
+              LOAD_CONST              89 ('        #pydocsign#')
+              BUILD_MAP                1
+
+361           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               23 (isrequired)
+              LOAD_NAME               20 (isintent_nothide)
+              CALL                     2
+              LOAD_CONST              89 ('        #pydocsign#')
+              BUILD_MAP                1
+
+362           LOAD_NAME               21 (isintent_out)
+              LOAD_CONST              84 ('        #pydocsignout#')
+              BUILD_MAP                1
+
+363           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               22 (isoptional)
+              LOAD_NAME               20 (isintent_nothide)
+              CALL                     2
+              LOAD_CONST              90 ('\\item[]{{}\\verb@#pydocsign#@{}}')
+
+364           LOAD_NAME               10 (hasnote)
+              LOAD_CONST              53 ('--- #note#')
+              BUILD_MAP                1
+
+363           BUILD_LIST               2
+              BUILD_MAP                1
+
+365           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               23 (isrequired)
+              LOAD_NAME               20 (isintent_nothide)
+              CALL                     2
+              LOAD_CONST              90 ('\\item[]{{}\\verb@#pydocsign#@{}}')
+
+366           LOAD_NAME               10 (hasnote)
+              LOAD_CONST              53 ('--- #note#')
+              BUILD_MAP                1
+
+365           BUILD_LIST               2
+              BUILD_MAP                1
+
+367           LOAD_NAME               21 (isintent_out)
+              LOAD_CONST              85 ('\\item[]{{}\\verb@#pydocsignout#@{}}')
+
+368           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               10 (hasnote)
+              LOAD_NAME               17 (isintent_hide)
+              CALL                     2
+              LOAD_CONST              53 ('--- #note#')
+
+369           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               10 (hasnote)
+              LOAD_NAME               20 (isintent_nothide)
+              CALL                     2
+              LOAD_CONST              91 ('--- See above.')
+
+368           BUILD_MAP                2
+
+367           BUILD_LIST               2
+              BUILD_MAP                1
+
+370           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               23 (isrequired)
+              LOAD_NAME               20 (isintent_nothide)
+              CALL                     2
+              LOAD_CONST              92 ('#varname#,')
+              BUILD_MAP                1
+
+371           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               22 (isoptional)
+              LOAD_NAME               20 (isintent_nothide)
+              CALL                     2
+              LOAD_CONST              92 ('#varname#,')
+              BUILD_MAP                1
+
+372           LOAD_CONST              19 ('')
+
+359           LOAD_CONST              93 (('docstropt', 'docstrreq', 'docstrout', 'latexdocstropt', 'latexdocstrreq', 'latexdocstrout', 'docsign', 'docsignopt', 'depend'))
+              BUILD_CONST_KEY_MAP      9
+
+376           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               24 (isscalar)
+              LOAD_NAME               16 (isintent_c)
+              CALL                     2
+              LOAD_CONST              94 ('#ctype# #varname_i#')
+
+377           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               24 (isscalar)
+              LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               16 (isintent_c)
+              CALL                     1
+              CALL                     2
+              LOAD_CONST              95 ('#ctype# *#varname_i#_cb_capi')
+
+378           LOAD_NAME               11 (isarray)
+              LOAD_CONST              96 ('#ctype# *#varname_i#')
+
+379           LOAD_NAME               25 (isstring)
+              LOAD_CONST              94 ('#ctype# #varname_i#')
+
+375           BUILD_MAP                4
+
+382           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               24 (isscalar)
+              LOAD_NAME               16 (isintent_c)
+              CALL                     2
+              LOAD_CONST              97 ('#varname_i#')
+
+383           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               24 (isscalar)
+              LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               16 (isintent_c)
+              CALL                     1
+              CALL                     2
+              LOAD_CONST              98 ('#varname_i#_cb_capi')
+
+384           LOAD_NAME               11 (isarray)
+              LOAD_CONST              97 ('#varname_i#')
+
+385           LOAD_NAME               25 (isstring)
+              LOAD_CONST              97 ('#varname_i#')
+
+381           BUILD_MAP                4
+
+388           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               24 (isscalar)
+              LOAD_NAME               16 (isintent_c)
+              CALL                     2
+              LOAD_CONST              82 ('#ctype#')
+
+389           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               24 (isscalar)
+              LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               16 (isintent_c)
+              CALL                     1
+              CALL                     2
+              LOAD_CONST              99 ('#ctype# *')
+
+390           LOAD_NAME               11 (isarray)
+              LOAD_CONST              99 ('#ctype# *')
+
+391           LOAD_NAME               25 (isstring)
+              LOAD_CONST              82 ('#ctype#')
+
+387           BUILD_MAP                4
+
+393           LOAD_NAME               30 (l_or)
+              PUSH_NULL
+              LOAD_NAME               24 (isscalar)
+              LOAD_NAME               11 (isarray)
+              LOAD_NAME               25 (isstring)
+              CALL                     3
+              LOAD_CONST              82 ('#ctype#')
+              BUILD_MAP                1
+
+395           LOAD_NAME               25 (isstring)
+              LOAD_CONST             100 (',int #varname_i#_cb_len')
+              BUILD_MAP                1
+
+396           LOAD_NAME               25 (isstring)
+              LOAD_CONST             101 (',int')
+              BUILD_MAP                1
+
+398           LOAD_NAME               25 (isstring)
+              LOAD_CONST             102 (',#varname_i#_cb_len')
+              BUILD_MAP                1
+
+374           LOAD_CONST             103 (('args', 'args_nm', 'args_td', 'need', 'strarglens', 'strarglens_td', 'strarglens_nm'))
+              BUILD_CONST_KEY_MAP      7
+
+401           LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               16 (isintent_c)
+              CALL                     1
+              LOAD_CONST             104 ('    #ctype# #varname_i#=(*#varname_i#_cb_capi);')
+              BUILD_MAP                1
+
+402           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               16 (isintent_c)
+              LOAD_NAME               21 (isintent_out)
+
+403           LOAD_NAME               34 (throw_error)
+              PUSH_NULL
+              LOAD_CONST             105 ('intent(c,out) is forbidden for callback scalar arguments')
+              CALL                     1
+
+402           CALL                     3
+
+404           LOAD_CONST              19 ('')
+
+402           BUILD_MAP                1
+
+405           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST             106 ('    CFUNCSMESS("cb:Getting #varname#->");')
+              BUILD_MAP                1
+
+406           LOAD_NAME               21 (isintent_out)
+
+407           LOAD_CONST             107 ('    if (capi_j>capi_i)\n        GETSCALARFROMPYTUPLE(capi_return,capi_i++,#varname_i#_cb_capi,#ctype#,"#ctype#_from_pyobj failed in converting argument #varname# of call-back function #name# to C #ctype#\\n");')
+
+406           BUILD_MAP                1
+
+408           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME                6 (debugcapi)
+              LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               12 (iscomplex)
+              CALL                     1
+              LOAD_NAME               16 (isintent_c)
+              CALL                     2
+              CALL                     2
+
+409           LOAD_CONST             108 ('    fprintf(stderr,"#showvalueformat#.\\n",#varname_i#);')
+
+408           BUILD_MAP                1
+
+410           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME                6 (debugcapi)
+              LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               12 (iscomplex)
+              CALL                     1
+              LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               16 (isintent_c)
+              CALL                     1
+              CALL                     2
+              CALL                     2
+
+411           LOAD_CONST             109 ('    fprintf(stderr,"#showvalueformat#.\\n",*#varname_i#_cb_capi);')
+
+410           BUILD_MAP                1
+
+412           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME                6 (debugcapi)
+              LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               12 (iscomplex)
+              LOAD_NAME               16 (isintent_c)
+              CALL                     2
+              CALL                     2
+
+413           LOAD_CONST             110 ('    fprintf(stderr,"#showvalueformat#.\\n",(#varname_i#).r,(#varname_i#).i);')
+
+412           BUILD_MAP                1
+
+414           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME                6 (debugcapi)
+              LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               12 (iscomplex)
+              LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               16 (isintent_c)
+              CALL                     1
+              CALL                     2
+              CALL                     2
+
+415           LOAD_CONST             111 ('    fprintf(stderr,"#showvalueformat#.\\n",(*#varname_i#_cb_capi).r,(*#varname_i#_cb_capi).i);')
+
+414           BUILD_MAP                1
+
+405           BUILD_LIST               6
+
+417           LOAD_NAME               21 (isintent_out)
+              LOAD_CONST              59 ('#ctype#_from_pyobj')
+              LOAD_CONST              61 ('GETSCALARFROMPYTUPLE')
+              BUILD_LIST               2
+              BUILD_MAP                1
+
+418           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST              60 ('CFUNCSMESS')
+              BUILD_MAP                1
+
+417           BUILD_LIST               2
+
+419           LOAD_NAME               24 (isscalar)
+
+400           LOAD_CONST             112 (('decl', 'error', 'frompyobj', 'need', '_check'))
+              BUILD_CONST_KEY_MAP      5
+
+421           LOAD_NAME               18 (isintent_in)
+              LOAD_CONST             113 ('    if (cb->nofargs>capi_i)\n        if (CAPI_ARGLIST_SETITEM(capi_i++,pyobj_from_#ctype#1(#varname_i#)))\n            goto capi_fail;')
+              BUILD_MAP                1
+
+425           LOAD_NAME               19 (isintent_inout)
+              LOAD_CONST             114 ('    if (cb->nofargs>capi_i)\n        if (CAPI_ARGLIST_SETITEM(capi_i++,pyarr_from_p_#ctype#1(#varname_i#_cb_capi)))\n            goto capi_fail;')
+              BUILD_MAP                1
+
+421           BUILD_LIST               2
+
+429           LOAD_NAME               18 (isintent_in)
+              LOAD_CONST             115 ('pyobj_from_#ctype#1')
+              BUILD_MAP                1
+
+430           LOAD_NAME               19 (isintent_inout)
+              LOAD_CONST             116 ('pyarr_from_p_#ctype#1')
+              BUILD_MAP                1
+
+431           LOAD_NAME               12 (iscomplex)
+              LOAD_CONST              82 ('#ctype#')
+              BUILD_MAP                1
+
+429           BUILD_LIST               3
+
+432           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               24 (isscalar)
+              LOAD_NAME               20 (isintent_nothide)
+              CALL                     2
+
+433           LOAD_CONST              19 ('')
+
+420           LOAD_CONST             117 (('pyobjfrom', 'need', '_check', '_optional'))
+              BUILD_CONST_KEY_MAP      4
+
+435           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST             118 ('    CFUNCSMESS("cb:Getting #varname#->\\"");')
+              BUILD_MAP                1
+
+436           LOAD_CONST             119 ('    if (capi_j>capi_i)\n        GETSTRFROMPYTUPLE(capi_return,capi_i++,#varname_i#,#varname_i#_cb_len);')
+
+438           LOAD_NAME                6 (debugcapi)
+
+439           LOAD_CONST             120 ('    fprintf(stderr,"#showvalueformat#\\":%d:.\\n",#varname_i#,#varname_i#_cb_len);')
+
+438           BUILD_MAP                1
+
+435           BUILD_LIST               3
+
+441           LOAD_CONST              82 ('#ctype#')
+              LOAD_CONST              72 ('GETSTRFROMPYTUPLE')
+
+442           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST              60 ('CFUNCSMESS')
+              BUILD_MAP                1
+              LOAD_CONST              71 ('string.h')
+
+441           BUILD_LIST               4
+
+443           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               25 (isstring)
+              LOAD_NAME               21 (isintent_out)
+              CALL                     2
+
+434           LOAD_CONST             121 (('frompyobj', 'need', '_check'))
+              BUILD_CONST_KEY_MAP      3
+
+446           LOAD_NAME                6 (debugcapi)
+
+447           LOAD_CONST             122 ('    fprintf(stderr,"debug-capi:cb:#varname#=#showvalueformat#:%d:\\n",#varname_i#,#varname_i#_cb_len);')
+
+446           BUILD_MAP                1
+
+449           LOAD_NAME               18 (isintent_in)
+              LOAD_CONST             123 ('    if (cb->nofargs>capi_i)\n        if (CAPI_ARGLIST_SETITEM(capi_i++,pyobj_from_#ctype#1size(#varname_i#,#varname_i#_cb_len)))\n            goto capi_fail;')
+              BUILD_MAP                1
+
+453           LOAD_NAME               19 (isintent_inout)
+              LOAD_CONST             124 ('    if (cb->nofargs>capi_i) {\n        int #varname_i#_cb_dims[] = {#varname_i#_cb_len};\n        if (CAPI_ARGLIST_SETITEM(capi_i++,pyarr_from_p_#ctype#1(#varname_i#,#varname_i#_cb_dims)))\n            goto capi_fail;\n    }')
+              BUILD_MAP                1
+
+445           BUILD_LIST               3
+
+459           LOAD_NAME               18 (isintent_in)
+              LOAD_CONST             125 ('pyobj_from_#ctype#1size')
+              BUILD_MAP                1
+
+460           LOAD_NAME               19 (isintent_inout)
+              LOAD_CONST             116 ('pyarr_from_p_#ctype#1')
+              BUILD_MAP                1
+
+459           BUILD_LIST               2
+
+461           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               25 (isstring)
+              LOAD_NAME               20 (isintent_nothide)
+              CALL                     2
+
+462           LOAD_CONST              19 ('')
+
+444           LOAD_CONST             117 (('pyobjfrom', 'need', '_check', '_optional'))
+              BUILD_CONST_KEY_MAP      4
+
+466           LOAD_CONST             126 ('    npy_intp #varname_i#_Dims[#rank#] = {#rank*[-1]#};')
+
+467           LOAD_CONST             127 ('    #cbsetdims#;')
+
+468           LOAD_NAME               11 (isarray)
+
+469           LOAD_CONST              19 ('')
+
+465           LOAD_CONST             128 (('decl', 'setdims', '_check', '_depend'))
+              BUILD_CONST_KEY_MAP      4
+
+472           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST             129 ('    fprintf(stderr,"debug-capi:cb:#varname#\\n");')
+              BUILD_MAP                1
+
+473           LOAD_NAME               16 (isintent_c)
+              LOAD_CONST             130 ('    if (cb->nofargs>capi_i) {\n        /* tmp_arr will be inserted to capi_arglist_list that will be\n           destroyed when leaving callback function wrapper together\n           with tmp_arr. */\n        PyArrayObject *tmp_arr = (PyArrayObject *)PyArray_New(&PyArray_Type,\n          #rank#,#varname_i#_Dims,#atype#,NULL,(char*)#varname_i#,#elsize#,\n          NPY_ARRAY_CARRAY,NULL);\n')
+
+482           LOAD_NAME               29 (l_not)
+              PUSH_NULL
+              LOAD_NAME               16 (isintent_c)
+              CALL                     1
+              LOAD_CONST             131 ('    if (cb->nofargs>capi_i) {\n        /* tmp_arr will be inserted to capi_arglist_list that will be\n           destroyed when leaving callback function wrapper together\n           with tmp_arr. */\n        PyArrayObject *tmp_arr = (PyArrayObject *)PyArray_New(&PyArray_Type,\n          #rank#,#varname_i#_Dims,#atype#,NULL,(char*)#varname_i#,#elsize#,\n          NPY_ARRAY_FARRAY,NULL);\n')
+
+473           BUILD_MAP                2
+
+492           LOAD_CONST             132 ('\n        if (tmp_arr==NULL)\n            goto capi_fail;\n        if (CAPI_ARGLIST_SETITEM(capi_i++,(PyObject *)tmp_arr))\n            goto capi_fail;\n}')
+
+472           BUILD_LIST               3
+
+498           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               11 (isarray)
+              LOAD_NAME               20 (isintent_nothide)
+              LOAD_NAME               30 (l_or)
+              PUSH_NULL
+              LOAD_NAME               18 (isintent_in)
+              LOAD_NAME               19 (isintent_inout)
+              CALL                     2
+              CALL                     3
+
+499           LOAD_CONST              19 ('')
+
+471           LOAD_CONST             133 (('pyobjfrom', '_check', '_optional'))
+              BUILD_CONST_KEY_MAP      3
+
+501           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST             106 ('    CFUNCSMESS("cb:Getting #varname#->");')
+              BUILD_MAP                1
+
+502           LOAD_CONST             134 ('    if (capi_j>capi_i) {\n        PyArrayObject *rv_cb_arr = NULL;\n        if ((capi_tmp = PyTuple_GetItem(capi_return,capi_i++))==NULL) goto capi_fail;\n        rv_cb_arr =  array_from_pyobj(#atype#,#varname_i#_Dims,#rank#,F2PY_INTENT_IN')
+
+506           LOAD_NAME               16 (isintent_c)
+              LOAD_CONST             135 ('|F2PY_INTENT_C')
+              BUILD_MAP                1
+
+507           LOAD_CONST             136 (',capi_tmp);\n        if (rv_cb_arr == NULL) {\n            fprintf(stderr,"rv_cb_arr is NULL\\n");\n            goto capi_fail;\n        }\n        MEMCOPY(#varname_i#,PyArray_DATA(rv_cb_arr),PyArray_NBYTES(rv_cb_arr));\n        if (capi_tmp != (PyObject *)rv_cb_arr) {\n            Py_DECREF(rv_cb_arr);\n        }\n    }')
+
+517           LOAD_NAME                6 (debugcapi)
+              LOAD_CONST             137 ('    fprintf(stderr,"<-.\\n");')
+              BUILD_MAP                1
+
+501           BUILD_LIST               5
+
+519           LOAD_CONST             138 ('MEMCOPY')
+              LOAD_NAME               13 (iscomplexarray)
+              LOAD_CONST              82 ('#ctype#')
+              BUILD_MAP                1
+              BUILD_LIST               2
+
+520           LOAD_NAME               28 (l_and)
+              PUSH_NULL
+              LOAD_NAME               11 (isarray)
+              LOAD_NAME               21 (isintent_out)
+              CALL                     2
+
+500           LOAD_CONST             121 (('frompyobj', 'need', '_check'))
+              BUILD_CONST_KEY_MAP      3
+
+522           LOAD_CONST              92 ('#varname#,')
+
+523           LOAD_NAME               21 (isintent_out)
+
+521           LOAD_CONST             139 (('docreturn', '_check'))
+              BUILD_CONST_KEY_MAP      2
+
+358           BUILD_LIST              10
+              STORE_NAME              39 (cb_arg_rules)
+
+528           BUILD_MAP                0
+              STORE_NAME              40 (cb_map)
+
+531           LOAD_CONST             140 (<code object buildcallbacks at 0x000001F9E469D230, file "numpy/f2py/cb_rules.py", line 531>)
+              MAKE_FUNCTION
+              STORE_NAME              41 (buildcallbacks)
+
+542           LOAD_CONST             141 (<code object buildcallback at 0x000001F9E47E1490, file "numpy/f2py/cb_rules.py", line 542>)
+              MAKE_FUNCTION
+              STORE_NAME              42 (buildcallback)
+              RETURN_CONST           142 (None)
+
+Disassembly of <code object buildcallbacks at 0x000001F9E469D230, file "numpy/f2py/cb_rules.py", line 531>:
+531           RESUME                   0
+
+532           BUILD_LIST               0
+              LOAD_GLOBAL              0 (cb_map)
+              LOAD_FAST                0 (m)
+              LOAD_CONST               1 ('name')
+              BINARY_SUBSCR
+              STORE_SUBSCR
+
+533           LOAD_FAST                0 (m)
+              LOAD_CONST               2 ('body')
+              BINARY_SUBSCR
+              GET_ITER
+      L1:     FOR_ITER                67 (to L6)
+              STORE_FAST               1 (bi)
+
+534           LOAD_FAST                1 (bi)
+              LOAD_CONST               3 ('block')
+              BINARY_SUBSCR
+              LOAD_CONST               4 ('interface')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           14 (to L1)
+
+535   L2:     LOAD_FAST                1 (bi)
+              LOAD_CONST               2 ('body')
+              BINARY_SUBSCR
+              GET_ITER
+      L3:     FOR_ITER                44 (to L5)
+              STORE_FAST               2 (b)
+
+536           LOAD_FAST                2 (b)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L4)
+
+537           LOAD_GLOBAL              3 (buildcallback + NULL)
+              LOAD_FAST_LOAD_FAST     32 (b, m)
+              LOAD_CONST               1 ('name')
+              BINARY_SUBSCR
+              CALL                     2
+              POP_TOP
+              JUMP_BACKWARD           26 (to L3)
+
+539   L4:     LOAD_GLOBAL              5 (errmess + NULL)
+              LOAD_CONST               5 ('warning: empty body for ')
+              LOAD_FAST                0 (m)
+              LOAD_CONST               1 ('name')
+              BINARY_SUBSCR
+              FORMAT_SIMPLE
+              LOAD_CONST               6 ('\n')
+              BUILD_STRING             3
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           46 (to L3)
+
+535   L5:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           69 (to L1)
+
+533   L6:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object buildcallback at 0x000001F9E47E1490, file "numpy/f2py/cb_rules.py", line 542>:
+542            RESUME                   0
+
+543            LOAD_CONST               1 (1)
+               LOAD_CONST               2 (('capi_maps',))
+               IMPORT_NAME              0
+               IMPORT_FROM              1 (capi_maps)
+               STORE_FAST               2 (capi_maps)
+               POP_TOP
+
+545            LOAD_GLOBAL              5 (outmess + NULL)
+               LOAD_CONST               3 ('    Constructing call-back function "cb_')
+               LOAD_FAST                0 (rout)
+               LOAD_CONST               4 ('name')
+               BINARY_SUBSCR
+               FORMAT_SIMPLE
+               LOAD_CONST               5 ('_in_')
+               LOAD_FAST                1 (um)
+               FORMAT_SIMPLE
+               LOAD_CONST               6 ('"\n')
+               BUILD_STRING             5
+               CALL                     1
+               POP_TOP
+
+546            LOAD_GLOBAL              7 (getargs + NULL)
+               LOAD_FAST                0 (rout)
+               CALL                     1
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   52 (args, depargs)
+
+547            LOAD_FAST_LOAD_FAST     66 (depargs, capi_maps)
+               STORE_ATTR               4 (depargs)
+
+548            LOAD_FAST                0 (rout)
+               LOAD_CONST               7 ('vars')
+               BINARY_SUBSCR
+               STORE_FAST               5 (var)
+
+549            LOAD_FAST                2 (capi_maps)
+               LOAD_ATTR               11 (cb_routsign2map + NULL|self)
+               LOAD_FAST_LOAD_FAST      1 (rout, um)
+               CALL                     2
+               STORE_FAST               6 (vrd)
+
+550            LOAD_GLOBAL             13 (dictappend + NULL)
+               BUILD_MAP                0
+               LOAD_FAST                6 (vrd)
+               CALL                     2
+               STORE_FAST               7 (rd)
+
+551            LOAD_GLOBAL             14 (cb_map)
+               LOAD_FAST                1 (um)
+               BINARY_SUBSCR
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_FAST                0 (rout)
+               LOAD_CONST               4 ('name')
+               BINARY_SUBSCR
+               LOAD_FAST                7 (rd)
+               LOAD_CONST               4 ('name')
+               BINARY_SUBSCR
+               BUILD_LIST               2
+               CALL                     1
+               POP_TOP
+
+552            LOAD_GLOBAL             18 (cb_rout_rules)
+               GET_ITER
+       L1:     FOR_ITER                56 (to L4)
+               STORE_FAST               8 (r)
+
+553            LOAD_CONST               8 ('_check')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       16 (to L2)
+               LOAD_FAST                8 (r)
+               LOAD_CONST               8 ('_check')
+               BINARY_SUBSCR
+               PUSH_NULL
+               LOAD_FAST                0 (rout)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         8 (to L3)
+       L2:     LOAD_CONST               8 ('_check')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              1
+               POP_JUMP_IF_TRUE         2 (to L3)
+               JUMP_BACKWARD           33 (to L1)
+
+554    L3:     LOAD_GLOBAL             21 (applyrules + NULL)
+               LOAD_FAST_LOAD_FAST    134 (r, vrd)
+               LOAD_FAST                0 (rout)
+               CALL                     3
+               STORE_FAST               9 (ar)
+
+555            LOAD_GLOBAL             13 (dictappend + NULL)
+               LOAD_FAST_LOAD_FAST    121 (rd, ar)
+               CALL                     2
+               STORE_FAST               7 (rd)
+               JUMP_BACKWARD           58 (to L1)
+
+552    L4:     END_FOR
+               POP_TOP
+
+556            BUILD_MAP                0
+               STORE_FAST              10 (savevrd)
+
+557            LOAD_GLOBAL             23 (enumerate + NULL)
+               LOAD_FAST                3 (args)
+               CALL                     1
+               GET_ITER
+       L5:     FOR_ITER               141 (to L13)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  188 (i, a)
+
+558            LOAD_FAST                2 (capi_maps)
+               LOAD_ATTR               25 (cb_sign2map + NULL|self)
+               LOAD_FAST_LOAD_FAST    197 (a, var)
+               LOAD_FAST               12 (a)
+               BINARY_SUBSCR
+               LOAD_FAST               11 (i)
+               LOAD_CONST               9 (('index',))
+               CALL_KW                  3
+               STORE_FAST               6 (vrd)
+
+559            LOAD_FAST_LOAD_FAST    106 (vrd, savevrd)
+               LOAD_FAST               12 (a)
+               STORE_SUBSCR
+
+560            LOAD_GLOBAL             26 (cb_arg_rules)
+               GET_ITER
+       L6:     FOR_ITER               103 (to L12)
+               STORE_FAST               8 (r)
+
+561            LOAD_CONST              10 ('_depend')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        2 (to L7)
+
+562            JUMP_BACKWARD           11 (to L6)
+
+563    L7:     LOAD_CONST              11 ('_optional')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       20 (to L8)
+               LOAD_GLOBAL             29 (isoptional + NULL)
+               LOAD_FAST_LOAD_FAST     92 (var, a)
+               BINARY_SUBSCR
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L8)
+
+564            JUMP_BACKWARD           37 (to L6)
+
+565    L8:     LOAD_CONST               8 ('_check')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       18 (to L9)
+               LOAD_FAST                8 (r)
+               LOAD_CONST               8 ('_check')
+               BINARY_SUBSCR
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     92 (var, a)
+               BINARY_SUBSCR
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         8 (to L10)
+       L9:     LOAD_CONST               8 ('_check')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              1
+               POP_JUMP_IF_TRUE         2 (to L10)
+               JUMP_BACKWARD           69 (to L6)
+
+566   L10:     LOAD_GLOBAL             21 (applyrules + NULL)
+               LOAD_FAST_LOAD_FAST    134 (r, vrd)
+               LOAD_FAST_LOAD_FAST     92 (var, a)
+               BINARY_SUBSCR
+               CALL                     3
+               STORE_FAST               9 (ar)
+
+567            LOAD_GLOBAL             13 (dictappend + NULL)
+               LOAD_FAST_LOAD_FAST    121 (rd, ar)
+               CALL                     2
+               STORE_FAST               7 (rd)
+
+568            LOAD_CONST              12 ('_break')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_TRUE         2 (to L11)
+               JUMP_BACKWARD          102 (to L6)
+
+569   L11:     POP_TOP
+               JUMP_BACKWARD          139 (to L5)
+
+560   L12:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD          143 (to L5)
+
+557   L13:     END_FOR
+               POP_TOP
+
+570            LOAD_FAST                3 (args)
+               GET_ITER
+      L14:     FOR_ITER               126 (to L23)
+               STORE_FAST              12 (a)
+
+571            LOAD_FAST_LOAD_FAST    172 (savevrd, a)
+               BINARY_SUBSCR
+               STORE_FAST               6 (vrd)
+
+572            LOAD_GLOBAL             26 (cb_arg_rules)
+               GET_ITER
+      L15:     FOR_ITER               109 (to L22)
+               STORE_FAST               8 (r)
+
+573            LOAD_CONST              10 ('_depend')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        2 (to L16)
+
+574            JUMP_BACKWARD           11 (to L15)
+
+575   L16:     LOAD_CONST              11 ('_optional')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              1
+               POP_JUMP_IF_TRUE        24 (to L17)
+               LOAD_CONST              11 ('_optional')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       20 (to L18)
+               LOAD_GLOBAL             31 (isrequired + NULL)
+               LOAD_FAST_LOAD_FAST     92 (var, a)
+               BINARY_SUBSCR
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L18)
+
+576   L17:     JUMP_BACKWARD           43 (to L15)
+
+577   L18:     LOAD_CONST               8 ('_check')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       18 (to L19)
+               LOAD_FAST                8 (r)
+               LOAD_CONST               8 ('_check')
+               BINARY_SUBSCR
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     92 (var, a)
+               BINARY_SUBSCR
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         8 (to L20)
+      L19:     LOAD_CONST               8 ('_check')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              1
+               POP_JUMP_IF_TRUE         2 (to L20)
+               JUMP_BACKWARD           75 (to L15)
+
+578   L20:     LOAD_GLOBAL             21 (applyrules + NULL)
+               LOAD_FAST_LOAD_FAST    134 (r, vrd)
+               LOAD_FAST_LOAD_FAST     92 (var, a)
+               BINARY_SUBSCR
+               CALL                     3
+               STORE_FAST               9 (ar)
+
+579            LOAD_GLOBAL             13 (dictappend + NULL)
+               LOAD_FAST_LOAD_FAST    121 (rd, ar)
+               CALL                     2
+               STORE_FAST               7 (rd)
+
+580            LOAD_CONST              12 ('_break')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_TRUE         2 (to L21)
+               JUMP_BACKWARD          108 (to L15)
+
+581   L21:     POP_TOP
+               JUMP_BACKWARD          124 (to L14)
+
+572   L22:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD          128 (to L14)
+
+570   L23:     END_FOR
+               POP_TOP
+
+582            LOAD_FAST                4 (depargs)
+               GET_ITER
+      L24:     FOR_ITER               102 (to L32)
+               STORE_FAST              12 (a)
+
+583            LOAD_FAST_LOAD_FAST    172 (savevrd, a)
+               BINARY_SUBSCR
+               STORE_FAST               6 (vrd)
+
+584            LOAD_GLOBAL             26 (cb_arg_rules)
+               GET_ITER
+      L25:     FOR_ITER                85 (to L31)
+               STORE_FAST               8 (r)
+
+585            LOAD_CONST              10 ('_depend')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE        2 (to L26)
+
+586            JUMP_BACKWARD           11 (to L25)
+
+587   L26:     LOAD_CONST              11 ('_optional')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        2 (to L27)
+
+588            JUMP_BACKWARD           19 (to L25)
+
+589   L27:     LOAD_CONST               8 ('_check')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       18 (to L28)
+               LOAD_FAST                8 (r)
+               LOAD_CONST               8 ('_check')
+               BINARY_SUBSCR
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     92 (var, a)
+               BINARY_SUBSCR
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         8 (to L29)
+      L28:     LOAD_CONST               8 ('_check')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              1
+               POP_JUMP_IF_TRUE         2 (to L29)
+               JUMP_BACKWARD           51 (to L25)
+
+590   L29:     LOAD_GLOBAL             21 (applyrules + NULL)
+               LOAD_FAST_LOAD_FAST    134 (r, vrd)
+               LOAD_FAST_LOAD_FAST     92 (var, a)
+               BINARY_SUBSCR
+               CALL                     3
+               STORE_FAST               9 (ar)
+
+591            LOAD_GLOBAL             13 (dictappend + NULL)
+               LOAD_FAST_LOAD_FAST    121 (rd, ar)
+               CALL                     2
+               STORE_FAST               7 (rd)
+
+592            LOAD_CONST              12 ('_break')
+               LOAD_FAST                8 (r)
+               CONTAINS_OP              0
+               POP_JUMP_IF_TRUE         2 (to L30)
+               JUMP_BACKWARD           84 (to L25)
+
+593   L30:     POP_TOP
+               JUMP_BACKWARD          100 (to L24)
+
+584   L31:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD          104 (to L24)
+
+582   L32:     END_FOR
+               POP_TOP
+
+594            LOAD_CONST              13 ('args')
+               LOAD_FAST                7 (rd)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       66 (to L33)
+               LOAD_CONST              14 ('optargs')
+               LOAD_FAST                7 (rd)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       60 (to L33)
+
+595            LOAD_GLOBAL             33 (isinstance + NULL)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              14 ('optargs')
+               BINARY_SUBSCR
+               LOAD_GLOBAL             34 (list)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       36 (to L33)
+
+596            LOAD_FAST                7 (rd)
+               LOAD_CONST              14 ('optargs')
+               BINARY_SUBSCR
+               LOAD_CONST              15 ('\n#ifndef F2PY_CB_RETURNCOMPLEX\n,\n#endif\n')
+               BUILD_LIST               1
+               BINARY_OP                0 (+)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              14 ('optargs')
+               STORE_SUBSCR
+
+601            LOAD_FAST                7 (rd)
+               LOAD_CONST              16 ('optargs_nm')
+               BINARY_SUBSCR
+               LOAD_CONST              15 ('\n#ifndef F2PY_CB_RETURNCOMPLEX\n,\n#endif\n')
+               BUILD_LIST               1
+               BINARY_OP                0 (+)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              16 ('optargs_nm')
+               STORE_SUBSCR
+
+606            LOAD_FAST                7 (rd)
+               LOAD_CONST              17 ('optargs_td')
+               BINARY_SUBSCR
+               LOAD_CONST              15 ('\n#ifndef F2PY_CB_RETURNCOMPLEX\n,\n#endif\n')
+               BUILD_LIST               1
+               BINARY_OP                0 (+)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              17 ('optargs_td')
+               STORE_SUBSCR
+
+611   L33:     LOAD_GLOBAL             33 (isinstance + NULL)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              18 ('docreturn')
+               BINARY_SUBSCR
+               LOAD_GLOBAL             34 (list)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       29 (to L34)
+
+612            LOAD_GLOBAL             37 (stripcomma + NULL)
+
+613            LOAD_GLOBAL             39 (replace + NULL)
+               LOAD_CONST              19 ('#docreturn#')
+               LOAD_CONST              18 ('docreturn')
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              18 ('docreturn')
+               BINARY_SUBSCR
+               BUILD_MAP                1
+               CALL                     2
+
+612            CALL                     1
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              18 ('docreturn')
+               STORE_SUBSCR
+
+614   L34:     LOAD_GLOBAL             37 (stripcomma + NULL)
+               LOAD_GLOBAL             39 (replace + NULL)
+               LOAD_CONST              20 ('#docsignopt#')
+
+615            LOAD_CONST              21 ('docsignopt')
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              21 ('docsignopt')
+               BINARY_SUBSCR
+               BUILD_MAP                1
+
+614            CALL                     2
+               CALL                     1
+               STORE_FAST              13 (optargs)
+
+617            LOAD_FAST               13 (optargs)
+               LOAD_CONST              22 ('')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       30 (to L35)
+
+618            LOAD_GLOBAL             37 (stripcomma + NULL)
+
+619            LOAD_GLOBAL             39 (replace + NULL)
+               LOAD_CONST              23 ('#docsign#')
+               LOAD_CONST              24 ('docsign')
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              24 ('docsign')
+               BINARY_SUBSCR
+               BUILD_MAP                1
+               CALL                     2
+
+618            CALL                     1
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              25 ('docsignature')
+               STORE_SUBSCR
+               JUMP_FORWARD            21 (to L36)
+
+621   L35:     LOAD_GLOBAL             39 (replace + NULL)
+               LOAD_CONST              26 ('#docsign#[#docsignopt#]')
+
+622            LOAD_FAST                7 (rd)
+               LOAD_CONST              24 ('docsign')
+               BINARY_SUBSCR
+
+623            LOAD_FAST               13 (optargs)
+
+622            LOAD_CONST              27 (('docsign', 'docsignopt'))
+               BUILD_CONST_KEY_MAP      2
+
+621            CALL                     2
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              25 ('docsignature')
+               STORE_SUBSCR
+
+625   L36:     LOAD_FAST                7 (rd)
+               LOAD_CONST              25 ('docsignature')
+               BINARY_SUBSCR
+               LOAD_ATTR               39 (replace + NULL|self)
+               LOAD_CONST              28 ('_')
+               LOAD_CONST              29 ('\\_')
+               CALL                     2
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              30 ('latexdocsignature')
+               STORE_SUBSCR
+
+626            LOAD_FAST                7 (rd)
+               LOAD_CONST              30 ('latexdocsignature')
+               BINARY_SUBSCR
+               LOAD_ATTR               39 (replace + NULL|self)
+               LOAD_CONST              31 (',')
+               LOAD_CONST              32 (', ')
+               CALL                     2
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              30 ('latexdocsignature')
+               STORE_SUBSCR
+
+627            BUILD_LIST               0
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              33 ('docstrsigns')
+               STORE_SUBSCR
+
+628            BUILD_LIST               0
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              34 ('latexdocstrsigns')
+               STORE_SUBSCR
+
+629            LOAD_CONST              35 (('docstrreq', 'docstropt', 'docstrout', 'docstrcbs'))
+               GET_ITER
+      L37:     FOR_ITER               113 (to L41)
+               STORE_FAST              14 (k)
+
+630            LOAD_FAST_LOAD_FAST    231 (k, rd)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       36 (to L38)
+               LOAD_GLOBAL             33 (isinstance + NULL)
+               LOAD_FAST_LOAD_FAST    126 (rd, k)
+               BINARY_SUBSCR
+               LOAD_GLOBAL             34 (list)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       13 (to L38)
+
+631            LOAD_FAST                7 (rd)
+               LOAD_CONST              33 ('docstrsigns')
+               BINARY_SUBSCR
+               LOAD_FAST_LOAD_FAST    126 (rd, k)
+               BINARY_SUBSCR
+               BINARY_OP                0 (+)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              33 ('docstrsigns')
+               STORE_SUBSCR
+
+632   L38:     LOAD_CONST              36 ('latex')
+               LOAD_FAST               14 (k)
+               BINARY_OP                0 (+)
+               STORE_FAST              14 (k)
+
+633            LOAD_FAST_LOAD_FAST    231 (k, rd)
+               CONTAINS_OP              0
+               POP_JUMP_IF_TRUE         2 (to L39)
+               JUMP_BACKWARD           56 (to L37)
+      L39:     LOAD_GLOBAL             33 (isinstance + NULL)
+               LOAD_FAST_LOAD_FAST    126 (rd, k)
+               BINARY_SUBSCR
+               LOAD_GLOBAL             34 (list)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L40)
+               JUMP_BACKWARD           81 (to L37)
+
+634   L40:     LOAD_FAST                7 (rd)
+               LOAD_CONST              34 ('latexdocstrsigns')
+               BINARY_SUBSCR
+               LOAD_FAST_LOAD_FAST    126 (rd, k)
+               BINARY_SUBSCR
+               LOAD_CONST              37 (0)
+               LOAD_CONST               1 (1)
+               BINARY_SLICE
+               BINARY_OP                0 (+)
+
+635            LOAD_CONST              38 ('\\begin{description}')
+               BUILD_LIST               1
+
+634            BINARY_OP                0 (+)
+
+635            LOAD_FAST_LOAD_FAST    126 (rd, k)
+               BINARY_SUBSCR
+               LOAD_CONST               1 (1)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+
+634            BINARY_OP                0 (+)
+
+636            LOAD_CONST              39 ('\\end{description}')
+               BUILD_LIST               1
+
+634            BINARY_OP                0 (+)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              34 ('latexdocstrsigns')
+               STORE_SUBSCR
+               JUMP_BACKWARD          115 (to L37)
+
+629   L41:     END_FOR
+               POP_TOP
+
+637            LOAD_CONST              13 ('args')
+               LOAD_FAST                7 (rd)
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       15 (to L42)
+
+638            LOAD_CONST              22 ('')
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              13 ('args')
+               STORE_SUBSCR
+
+639            LOAD_CONST              22 ('')
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              40 ('args_td')
+               STORE_SUBSCR
+
+640            LOAD_CONST              22 ('')
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              41 ('args_nm')
+               STORE_SUBSCR
+
+641   L42:     LOAD_FAST                7 (rd)
+               LOAD_ATTR               41 (get + NULL|self)
+               LOAD_CONST              13 ('args')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        49 (to L43)
+               LOAD_FAST                7 (rd)
+               LOAD_ATTR               41 (get + NULL|self)
+               LOAD_CONST              14 ('optargs')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        27 (to L43)
+               LOAD_FAST                7 (rd)
+               LOAD_ATTR               41 (get + NULL|self)
+               LOAD_CONST              42 ('strarglens')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         5 (to L43)
+
+642            LOAD_CONST              43 ('void')
+               LOAD_FAST                7 (rd)
+               LOAD_CONST              44 ('noargs')
+               STORE_SUBSCR
+
+644   L43:     LOAD_GLOBAL             21 (applyrules + NULL)
+               LOAD_GLOBAL             42 (cb_routine_rules)
+               LOAD_FAST                7 (rd)
+               CALL                     2
+               STORE_FAST               9 (ar)
+
+645            LOAD_FAST                9 (ar)
+               LOAD_CONST              45 ('body')
+               BINARY_SUBSCR
+               LOAD_GLOBAL             44 (cfuncs)
+               LOAD_ATTR               46 (callbacks)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST               4 ('name')
+               BINARY_SUBSCR
+               STORE_SUBSCR
+
+646            LOAD_GLOBAL             33 (isinstance + NULL)
+               LOAD_FAST                9 (ar)
+               LOAD_CONST              46 ('need')
+               BINARY_SUBSCR
+               LOAD_GLOBAL             48 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        9 (to L44)
+
+647            LOAD_FAST                9 (ar)
+               LOAD_CONST              46 ('need')
+               BINARY_SUBSCR
+               BUILD_LIST               1
+               LOAD_FAST                9 (ar)
+               LOAD_CONST              46 ('need')
+               STORE_SUBSCR
+
+649   L44:     LOAD_CONST              46 ('need')
+               LOAD_FAST                7 (rd)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       67 (to L48)
+
+650            LOAD_GLOBAL             44 (cfuncs)
+               LOAD_ATTR               50 (typedefs)
+               LOAD_ATTR               53 (keys + NULL|self)
+               CALL                     0
+               GET_ITER
+      L45:     FOR_ITER                33 (to L47)
+               STORE_FAST              15 (t)
+
+651            LOAD_FAST_LOAD_FAST    247 (t, rd)
+               LOAD_CONST              46 ('need')
+               BINARY_SUBSCR
+               CONTAINS_OP              0
+               POP_JUMP_IF_TRUE         2 (to L46)
+               JUMP_BACKWARD           13 (to L45)
+
+652   L46:     LOAD_FAST                9 (ar)
+               LOAD_CONST              46 ('need')
+               BINARY_SUBSCR
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_FAST               15 (t)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           35 (to L45)
+
+650   L47:     END_FOR
+               POP_TOP
+
+654   L48:     LOAD_FAST                9 (ar)
+               LOAD_CONST              47 ('cbtypedefs')
+               BINARY_SUBSCR
+               LOAD_GLOBAL             44 (cfuncs)
+               LOAD_ATTR               54 (typedefs_generated)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST               4 ('name')
+               BINARY_SUBSCR
+               LOAD_CONST              48 ('_typedef')
+               BINARY_OP                0 (+)
+               STORE_SUBSCR
+
+655            LOAD_FAST                9 (ar)
+               LOAD_CONST              46 ('need')
+               BINARY_SUBSCR
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST               4 ('name')
+               BINARY_SUBSCR
+               LOAD_CONST              48 ('_typedef')
+               BINARY_OP                0 (+)
+               CALL                     1
+               POP_TOP
+
+656            LOAD_FAST                9 (ar)
+               LOAD_CONST              46 ('need')
+               BINARY_SUBSCR
+               LOAD_GLOBAL             44 (cfuncs)
+               LOAD_ATTR               56 (needs)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST               4 ('name')
+               BINARY_SUBSCR
+               STORE_SUBSCR
+
+658            LOAD_FAST                9 (ar)
+               LOAD_CONST              49 ('maxnofargs')
+               BINARY_SUBSCR
+
+659            LOAD_FAST                9 (ar)
+               LOAD_CONST              50 ('nofoptargs')
+               BINARY_SUBSCR
+
+660            LOAD_FAST                9 (ar)
+               LOAD_CONST              51 ('docstr')
+               BINARY_SUBSCR
+
+661            LOAD_FAST                9 (ar)
+               LOAD_CONST              52 ('latexdocstr')
+               BINARY_SUBSCR
+
+662            LOAD_FAST                7 (rd)
+               LOAD_CONST              53 ('argname')
+               BINARY_SUBSCR
+
+658            LOAD_CONST              54 (('maxnofargs', 'nofoptargs', 'docstr', 'latexdocstr', 'argname'))
+               BUILD_CONST_KEY_MAP      5
+               LOAD_FAST                2 (capi_maps)
+               LOAD_ATTR               58 (lcb2_map)
+               LOAD_FAST                7 (rd)
+               LOAD_CONST               4 ('name')
+               BINARY_SUBSCR
+               STORE_SUBSCR
+
+664            LOAD_GLOBAL              5 (outmess + NULL)
+               LOAD_CONST              55 ('      ')
+               LOAD_FAST                9 (ar)
+               LOAD_CONST              56 ('docstrshort')
+               BINARY_SUBSCR
+               FORMAT_SIMPLE
+               LOAD_CONST              57 ('\n')
+               BUILD_STRING             3
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)

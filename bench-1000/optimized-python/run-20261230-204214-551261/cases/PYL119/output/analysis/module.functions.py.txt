@@ -1,0 +1,11 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 26 行
+def init_streams(android_log_write, stdout_prio, stderr_prio):
+    global logcat
+    if sys.executable:
+        return None
+    logcat = Logcat(android_log_write)
+    sys.stdout = TextLogStream(stdout_prio, 'python.stdout', sys.stdout)
+    sys.stderr = TextLogStream(stderr_prio, 'python.stderr', sys.stderr)
+    return None

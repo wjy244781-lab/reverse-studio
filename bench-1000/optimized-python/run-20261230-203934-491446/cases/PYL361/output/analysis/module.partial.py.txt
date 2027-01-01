@@ -1,0 +1,198 @@
+'''A tree representation of a linear markdown-it token stream.
+
+This module is not part of upstream JavaScript markdown-it.
+'''
+from __future__ import annotations
+from collections.abc import Generator, Sequence
+import textwrap
+from typing import Any, NamedTuple, TypeVar, overload
+from token import Token
+from utils import _removesuffix
+
+class _NesterTokens(NamedTuple):
+    closing: 'Token' = 15
+
+_NodeType = '_NodeType'(bound = 'SyntaxTreeNode')
+
+class SyntaxTreeNode:
+    '''A Markdown syntax tree node.
+
+A class that can be used to construct a tree representation of a linear
+`markdown-it-py` token stream.
+
+Each node in the tree represents either:
+  - root of the Markdown document
+  - a single unnested `Token`
+  - a `Token` "_open" and "_close" token pair, and the tokens nested in
+      between
+'''
+    
+    def __init__(self, tokens = (), *, create_root = True):
+        '''Initialize a `SyntaxTreeNode` from a token stream.
+
+If `create_root` is True, create a root node for the document.
+'''
+        self.token = None
+        self.nester_tokens = None
+        self._parent = None
+        self._children = []
+        if create_root:
+            self._set_children_from_tokens(tokens)
+        return None
+        if not tokens:
+            pass
+        raise ValueError('Can only create root from empty token sequence. Set `create_root=True`.')
+        if len(tokens) == 1:
+            inline_token = tokens[0]
+            if inline_token.nesting:
+                pass
+            raise ValueError('Unequal nesting level at the start and end of token stream.')
+        self.token = inline_token
+        if inline_token.children:
+            self._set_children_from_tokens(inline_token.children)
+        return None
+        return None
+        self.nester_tokens = _NesterTokens(tokens[0], tokens[-1])
+        self._set_children_from_tokens(tokens[1:-1])
+
+    
+    def __repr__(self):
+        return f'''{type(self).__name__}({self.type})'''
+
+    __getitem__ = overload()
+    __getitem__ = overload()
+    
+    def __getitem__(self, item):
+        return self.children[item]
+
+    
+    def to_tokens(self):
+        '''Recover the linear token stream.'''
+        
+        def recursive_collect_tokens(node, token_list):
+            if node.type == 'root':
+                for child in node.children:
+                    recursive_collect_tokens(child, token_list)
+            return None
+            if node.token:
+                token_list.append(node.token)
+            return None
+            if not node.nester_tokens:
+                pass
+            raise AssertionError
+            token_list.append(node.nester_tokens.opening)
+            for child in node.children:
+                recursive_collect_tokens(child, token_list)
+            token_list.append(node.nester_tokens.closing)
+
+        tokens = []
+        recursive_collect_tokens(self, tokens)
+        return tokens
+
+    children = property()
+    children = children.setter()
+    parent = property()
+    parent = parent.setter()
+    is_root = property()
+    is_nested = property()
+    siblings = property()
+    type = property()
+    next_sibling = property()
+    previous_sibling = property()
+    
+    def _add_child(self, tokens):
+        '''Make a child node for `self`.'''
+        child = tokens(create_root = False)
+        child.parent = self
+        self.children.append(child)
+
+    
+    def _set_children_from_tokens(self, tokens):
+        '''Convert the token stream to a tree structure and set the resulting
+nodes as children of `self`.'''
+        reversed_tokens = list(reversed(tokens))
+        if reversed_tokens:
+            token = reversed_tokens.pop()
+            if not token.nesting:
+                self._add_child([
+                    token])
+                continue
+            if token.nesting != 1:
+                pass
+            raise ValueError('Invalid token nesting')
+        nested_tokens = [
+            token]
+        nesting = 1
+        if reversed_tokens and nesting:
+            token = reversed_tokens.pop()
+            nested_tokens.append(token)
+            nesting += token.nesting
+            if reversed_tokens and nesting:
+                continue
+        if nesting:
+            pass
+        raise ValueError(f'''unclosed tokens starting {nested_tokens[0]}''')
+        self._add_child(nested_tokens)
+        if reversed_tokens:
+            continue
+
+    
+    def pretty(self, *, indent = 2, show_text = False, _current = 0):
+        '''Create an XML style string of the tree.'''
+        prefix = ' ' * _current
+        text = prefix + f'''<{self.type}'''
+        if self.is_root and self.attrs:
+            pass
+        text += ' ' + ' '.join(            (f'''{k}={v!r}''' for k, v in .0)
+)
+        text += '>'
+        if show_text and self.is_root and self.type == 'text' and self.content:
+            pass
+        text += '\n' + textwrap.indent(self.content, prefix + ' ' * indent)
+        for child in self.children:
+            '\n' += child.pretty + None(indent = indent, show_text = show_text, _current = _current + indent)
+        self.children
+        return text
+
+    
+    def walk(self, *, include_self = True):
+        '''Recursively yield all descendant nodes in the tree starting at self.
+
+The order mimics the order of the underlying linear token
+stream (i.e. depth first).
+'''
+        if include_self:
+            yield self
+        for child in self.children:
+            None(include_self = True)
+        self.children
+        return None
+        continue
+
+    
+    def _attribute_token(self):
+        '''Return the `Token` that is used as the data source for the
+properties defined below.'''
+        if self.token:
+            pass
+        return self.token
+        if self.nester_tokens:
+            pass
+        return self.nester_tokens.opening
+        raise AttributeError('Root node does not have the accessed attribute')
+
+    tag = property()
+    attrs = property()
+    
+    def attrGet(self, name):
+        '''Get the value of attribute `name`, or null if it does not exist.'''
+        return self._attribute_token().attrGet(name)
+
+    map = property()
+    level = property()
+    content = property()
+    markup = property()
+    info = property()
+    meta = property()
+    block = property()
+    hidden = property()

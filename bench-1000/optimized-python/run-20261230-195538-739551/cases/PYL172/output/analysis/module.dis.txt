@@ -1,0 +1,1779 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Helper class to quickly write a loop over all standard input files.\n\nTypical use is:\n\n    import fileinput\n    for line in fileinput.input(encoding="utf-8"):\n        process(line)\n\nThis iterates over the lines of all files listed in sys.argv[1:],\ndefaulting to sys.stdin if the list is empty.  If a filename is \'-\' it\nis also replaced by sys.stdin and the optional arguments mode and\nopenhook are ignored.  To specify an alternative list of filenames,\npass it as the argument to input().  A single file name is also allowed.\n\nFunctions filename(), lineno() return the filename and cumulative line\nnumber of the line that has just been read; filelineno() returns its\nline number in the current file; isfirstline() returns true iff the\nline just read is the first line of its file; isstdin() returns true\niff the line was read from sys.stdin.  Function nextfile() closes the\ncurrent file so that the next iteration will read the first line from\nthe next file (if any); lines not read from the file will not count\ntowards the cumulative line count; the filename is not changed until\nafter the first line of the next file has been read.  Function close()\ncloses the sequence.\n\nBefore any lines have been read, filename() returns None and both line\nnumbers are zero; nextfile() has no effect.  After all lines have been\nread, filename() and the line number functions return the values\npertaining to the last line read; nextfile() has no effect.\n\nAll files are opened in text mode by default, you can override this by\nsetting the mode parameter to input() or FileInput.__init__().\nIf an I/O error occurs during opening or reading a file, the OSError\nexception is raised.\n\nIf sys.stdin is used more than once, the second and further use will\nreturn no lines, except perhaps for interactive use, or if it has been\nexplicitly reset (e.g. using sys.stdin.seek(0)).\n\nEmpty files are opened and immediately closed; the only time their\npresence in the list of filenames is noticeable at all is when the\nlast file opened is empty.\n\nIt is possible that the last line of a file doesn\'t end in a newline\ncharacter; otherwise lines are returned including the trailing\nnewline.\n\nClass FileInput is the implementation; its methods filename(),\nlineno(), fileline(), isfirstline(), isstdin(), nextfile() and close()\ncorrespond to the functions in the module.  In addition it has a\nreadline() method which returns the next input line, and a\n__getitem__() method which implements the sequence behavior.  The\nsequence must be accessed in strictly sequential order; sequence\naccess and readline() cannot be mixed.\n\nOptional in-place filtering: if the keyword argument inplace=True is\npassed to input() or to the FileInput constructor, the file is moved\nto a backup file and standard output is directed to the input file.\nThis makes it possible to write a filter that rewrites its input file\nin place.  If the keyword argument backup=".<some extension>" is also\ngiven, it specifies the extension for the backup file, and the backup\nfile remains around; by default, the extension is ".bak" and it is\ndeleted when the output file is closed.  In-place filtering is\ndisabled when standard input is read.  XXX The current implementation\ndoes not work for MS-DOS 8+3 filesystems.\n')
+              STORE_NAME               0 (__doc__)
+
+ 68           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (io)
+              STORE_NAME               1 (io)
+
+ 69           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (sys)
+              STORE_NAME               2 (sys)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (os)
+              STORE_NAME               3 (os)
+
+ 70           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('GenericAlias',))
+              IMPORT_NAME              4 (types)
+              IMPORT_FROM              5 (GenericAlias)
+              STORE_NAME               5 (GenericAlias)
+              POP_TOP
+
+ 72           BUILD_LIST               0
+              LOAD_CONST               4 (('input', 'close', 'nextfile', 'filename', 'lineno', 'filelineno', 'fileno', 'isfirstline', 'isstdin', 'FileInput', 'hook_compressed', 'hook_encoded'))
+              LIST_EXTEND              1
+              STORE_NAME               6 (__all__)
+
+ 76           LOAD_CONST               2 (None)
+              STORE_GLOBAL             7 (_state)
+
+ 78           LOAD_CONST              23 ((None, False, ''))
+              LOAD_CONST               5 ('r')
+              LOAD_CONST               2 (None)
+
+ 79           LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+
+ 78           LOAD_CONST               6 (('mode', 'openhook', 'encoding', 'errors'))
+              BUILD_CONST_KEY_MAP      4
+              LOAD_CONST               7 (<code object input at 0x0000016CACD8B8A0, file "fileinput.py", line 78>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (input)
+
+ 93           LOAD_CONST               8 (<code object close at 0x0000016CACD70E00, file "fileinput.py", line 93>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (close)
+
+101           LOAD_CONST               9 (<code object nextfile at 0x0000016CACE36670, file "fileinput.py", line 101>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (nextfile)
+
+115           LOAD_CONST              10 (<code object filename at 0x0000016CACE36790, file "fileinput.py", line 115>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (filename)
+
+124           LOAD_CONST              11 (<code object lineno at 0x0000016CACE368B0, file "fileinput.py", line 124>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (lineno)
+
+134           LOAD_CONST              12 (<code object filelineno at 0x0000016CACE369D0, file "fileinput.py", line 134>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (filelineno)
+
+144           LOAD_CONST              13 (<code object fileno at 0x0000016CACE36AF0, file "fileinput.py", line 144>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (fileno)
+
+153           LOAD_CONST              14 (<code object isfirstline at 0x0000016CACE36C10, file "fileinput.py", line 153>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (isfirstline)
+
+162           LOAD_CONST              15 (<code object isstdin at 0x0000016CACE36D30, file "fileinput.py", line 162>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (isstdin)
+
+171           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              16 (<code object FileInput at 0x0000016CACE0CA40, file "fileinput.py", line 171>)
+              MAKE_FUNCTION
+              LOAD_CONST              17 ('FileInput')
+              CALL                     2
+              STORE_NAME              17 (FileInput)
+
+401           LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              LOAD_CONST              18 (('encoding', 'errors'))
+              BUILD_CONST_KEY_MAP      2
+              LOAD_CONST              19 (<code object hook_compressed at 0x0000016CACD491A0, file "fileinput.py", line 401>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME              18 (hook_compressed)
+
+420           LOAD_CONST              24 ((None,))
+              LOAD_CONST              20 (<code object hook_encoded at 0x0000016CACDDEF70, file "fileinput.py", line 420>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              19 (hook_encoded)
+
+426           LOAD_CONST              21 (<code object _test at 0x0000016CACC4D7B0, file "fileinput.py", line 426>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (_test)
+
+441           LOAD_NAME               21 (__name__)
+              LOAD_CONST              22 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+442           LOAD_NAME               20 (_test)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+441   L1:     RETURN_CONST             2 (None)
+
+Disassembly of <code object input at 0x0000016CACD8B8A0, file "fileinput.py", line 78>:
+ 78           RESUME                   0
+
+ 87           LOAD_GLOBAL              0 (_state)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L1)
+              LOAD_GLOBAL              0 (_state)
+              LOAD_ATTR                2 (_file)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+ 88           LOAD_GLOBAL              5 (RuntimeError + NULL)
+              LOAD_CONST               1 ('input() already active')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 89   L1:     LOAD_GLOBAL              7 (FileInput + NULL)
+              LOAD_FAST_LOAD_FAST      1 (files, inplace)
+              LOAD_FAST_LOAD_FAST     35 (backup, mode)
+              LOAD_FAST                4 (openhook)
+
+ 90           LOAD_FAST_LOAD_FAST     86 (encoding, errors)
+
+ 89           LOAD_CONST               2 (('mode', 'openhook', 'encoding', 'errors'))
+              CALL_KW                  7
+              STORE_GLOBAL             0 (_state)
+
+ 91           LOAD_GLOBAL              0 (_state)
+              RETURN_VALUE
+
+Disassembly of <code object close at 0x0000016CACD70E00, file "fileinput.py", line 93>:
+ 93           RESUME                   0
+
+ 96           LOAD_GLOBAL              0 (_state)
+              STORE_FAST               0 (state)
+
+ 97           LOAD_CONST               1 (None)
+              STORE_GLOBAL             0 (_state)
+
+ 98           LOAD_FAST                0 (state)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+ 99           LOAD_FAST                0 (state)
+              LOAD_ATTR                3 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+ 98   L1:     RETURN_CONST             1 (None)
+
+Disassembly of <code object nextfile at 0x0000016CACE36670, file "fileinput.py", line 101>:
+101           RESUME                   0
+
+111           LOAD_GLOBAL              0 (_state)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+112           LOAD_GLOBAL              3 (RuntimeError + NULL)
+              LOAD_CONST               1 ('no active input()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+113   L1:     LOAD_GLOBAL              0 (_state)
+              LOAD_ATTR                5 (nextfile + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object filename at 0x0000016CACE36790, file "fileinput.py", line 115>:
+115           RESUME                   0
+
+120           LOAD_GLOBAL              0 (_state)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+121           LOAD_GLOBAL              3 (RuntimeError + NULL)
+              LOAD_CONST               1 ('no active input()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+122   L1:     LOAD_GLOBAL              0 (_state)
+              LOAD_ATTR                5 (filename + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object lineno at 0x0000016CACE368B0, file "fileinput.py", line 124>:
+124           RESUME                   0
+
+130           LOAD_GLOBAL              0 (_state)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+131           LOAD_GLOBAL              3 (RuntimeError + NULL)
+              LOAD_CONST               1 ('no active input()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+132   L1:     LOAD_GLOBAL              0 (_state)
+              LOAD_ATTR                5 (lineno + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object filelineno at 0x0000016CACE369D0, file "fileinput.py", line 134>:
+134           RESUME                   0
+
+140           LOAD_GLOBAL              0 (_state)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+141           LOAD_GLOBAL              3 (RuntimeError + NULL)
+              LOAD_CONST               1 ('no active input()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+142   L1:     LOAD_GLOBAL              0 (_state)
+              LOAD_ATTR                5 (filelineno + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object fileno at 0x0000016CACE36AF0, file "fileinput.py", line 144>:
+144           RESUME                   0
+
+149           LOAD_GLOBAL              0 (_state)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+150           LOAD_GLOBAL              3 (RuntimeError + NULL)
+              LOAD_CONST               1 ('no active input()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+151   L1:     LOAD_GLOBAL              0 (_state)
+              LOAD_ATTR                5 (fileno + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object isfirstline at 0x0000016CACE36C10, file "fileinput.py", line 153>:
+153           RESUME                   0
+
+158           LOAD_GLOBAL              0 (_state)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+159           LOAD_GLOBAL              3 (RuntimeError + NULL)
+              LOAD_CONST               1 ('no active input()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+160   L1:     LOAD_GLOBAL              0 (_state)
+              LOAD_ATTR                5 (isfirstline + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object isstdin at 0x0000016CACE36D30, file "fileinput.py", line 162>:
+162           RESUME                   0
+
+167           LOAD_GLOBAL              0 (_state)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L1)
+
+168           LOAD_GLOBAL              3 (RuntimeError + NULL)
+              LOAD_CONST               1 ('no active input()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+169   L1:     LOAD_GLOBAL              0 (_state)
+              LOAD_ATTR                5 (isstdin + NULL|self)
+              CALL                     0
+              RETURN_VALUE
+
+Disassembly of <code object FileInput at 0x0000016CACE0CA40, file "fileinput.py", line 171>:
+171           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('FileInput')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (171)
+              STORE_NAME               3 (__firstlineno__)
+
+172           LOAD_CONST               2 ('FileInput([files[, inplace[, backup]]], *, mode=None, openhook=None)\n\nClass FileInput is the implementation of the module; its methods\nfilename(), lineno(), fileline(), isfirstline(), isstdin(), fileno(),\nnextfile() and close() correspond to the functions of the same name\nin the module.\nIn addition it has a readline() method which returns the next\ninput line, and a __getitem__() method which implements the\nsequence behavior. The sequence must be accessed in strictly\nsequential order; random access and readline() cannot be mixed.\n')
+              STORE_NAME               4 (__doc__)
+
+184           LOAD_CONST              23 ((None, False, ''))
+
+185           LOAD_CONST               4 ('r')
+              LOAD_CONST               3 (None)
+              LOAD_CONST               3 (None)
+              LOAD_CONST               3 (None)
+
+184           LOAD_CONST               5 (('mode', 'openhook', 'encoding', 'errors'))
+              BUILD_CONST_KEY_MAP      4
+              LOAD_CONST               6 (<code object __init__ at 0x0000016CACE7ABC0, file "fileinput.py", line 184>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+231           LOAD_CONST               7 (<code object __del__ at 0x0000016CACE24990, file "fileinput.py", line 231>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__del__)
+
+234           LOAD_CONST               8 (<code object close at 0x0000016CACE36E50, file "fileinput.py", line 234>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (close)
+
+240           LOAD_CONST               9 (<code object __enter__ at 0x0000016CACE29960, file "fileinput.py", line 240>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__enter__)
+
+243           LOAD_CONST              10 (<code object __exit__ at 0x0000016CACE24C60, file "fileinput.py", line 243>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (__exit__)
+
+246           LOAD_CONST              11 (<code object __iter__ at 0x0000016CACE29B00, file "fileinput.py", line 246>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (__iter__)
+
+249           LOAD_CONST              12 (<code object __next__ at 0x0000016CACC66D30, file "fileinput.py", line 249>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (__next__)
+
+260           LOAD_CONST              13 (<code object nextfile at 0x0000016CACE71820, file "fileinput.py", line 260>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (nextfile)
+
+290           LOAD_CONST              14 (<code object readline at 0x0000016CACDD0930, file "fileinput.py", line 290>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (readline)
+
+301           LOAD_CONST              15 (<code object _readline at 0x0000016CACE62760, file "fileinput.py", line 301>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_readline)
+
+374           LOAD_CONST              16 (<code object filename at 0x0000016CACE24D50, file "fileinput.py", line 374>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (filename)
+
+377           LOAD_CONST              17 (<code object lineno at 0x0000016CACDDA830, file "fileinput.py", line 377>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (lineno)
+
+380           LOAD_CONST              18 (<code object filelineno at 0x0000016CACE24E40, file "fileinput.py", line 380>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (filelineno)
+
+383           LOAD_CONST              19 (<code object fileno at 0x0000016CACD8B9F0, file "fileinput.py", line 383>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (fileno)
+
+392           LOAD_CONST              20 (<code object isfirstline at 0x0000016CACE24F30, file "fileinput.py", line 392>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (isfirstline)
+
+395           LOAD_CONST              21 (<code object isstdin at 0x0000016CACE25020, file "fileinput.py", line 395>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (isstdin)
+
+398           LOAD_NAME               21 (classmethod)
+              PUSH_NULL
+              LOAD_NAME               22 (GenericAlias)
+              CALL                     1
+              STORE_NAME              23 (__class_getitem__)
+              LOAD_CONST              22 (('_backup', '_backupfilename', '_encoding', '_errors', '_file', '_filelineno', '_filename', '_files', '_inplace', '_isstdin', '_mode', '_openhook', '_output', '_readline', '_savestdout', '_startlineno', '_write_mode'))
+              STORE_NAME              24 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x0000016CACE7ABC0, file "fileinput.py", line 184>:
+184           RESUME                   0
+
+186           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (files)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        4 (to L1)
+
+187           LOAD_FAST                1 (files)
+              BUILD_TUPLE              1
+              STORE_FAST               1 (files)
+              JUMP_FORWARD            98 (to L5)
+
+188   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (files)
+              LOAD_GLOBAL              4 (os)
+              LOAD_ATTR                6 (PathLike)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       24 (to L2)
+
+189           LOAD_GLOBAL              4 (os)
+              LOAD_ATTR                8 (fspath)
+              PUSH_NULL
+              LOAD_FAST                1 (files)
+              CALL                     1
+              BUILD_TUPLE              1
+              STORE_FAST               1 (files)
+              JUMP_FORWARD            43 (to L5)
+
+191   L2:     LOAD_FAST                1 (files)
+              POP_JUMP_IF_NOT_NONE    19 (to L3)
+
+192           LOAD_GLOBAL             10 (sys)
+              LOAD_ATTR               12 (argv)
+              LOAD_CONST               1 (1)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              STORE_FAST               1 (files)
+
+193   L3:     LOAD_FAST                1 (files)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         3 (to L4)
+
+194           LOAD_CONST               2 (('-',))
+              STORE_FAST               1 (files)
+              JUMP_FORWARD            11 (to L5)
+
+196   L4:     LOAD_GLOBAL             15 (tuple + NULL)
+              LOAD_FAST                1 (files)
+              CALL                     1
+              STORE_FAST               1 (files)
+
+197   L5:     LOAD_FAST_LOAD_FAST     16 (files, self)
+              STORE_ATTR               8 (_files)
+
+198           LOAD_FAST_LOAD_FAST     32 (inplace, self)
+              STORE_ATTR               9 (_inplace)
+
+199           LOAD_FAST_LOAD_FAST     48 (backup, self)
+              STORE_ATTR              10 (_backup)
+
+200           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              11 (_savestdout)
+
+201           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              12 (_output)
+
+202           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              13 (_filename)
+
+203           LOAD_CONST               3 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              14 (_startlineno)
+
+204           LOAD_CONST               3 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              15 (_filelineno)
+
+205           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              16 (_file)
+
+206           LOAD_CONST               4 (False)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              17 (_isstdin)
+
+207           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              18 (_backupfilename)
+
+208           LOAD_FAST_LOAD_FAST     96 (encoding, self)
+              STORE_ATTR              19 (_encoding)
+
+209           LOAD_FAST_LOAD_FAST    112 (errors, self)
+              STORE_ATTR              20 (_errors)
+
+213           LOAD_GLOBAL             10 (sys)
+              LOAD_ATTR               42 (flags)
+              LOAD_ATTR               44 (warn_default_encoding)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       39 (to L6)
+
+214           LOAD_CONST               5 ('b')
+              LOAD_FAST                4 (mode)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       33 (to L6)
+              LOAD_FAST                6 (encoding)
+              POP_JUMP_IF_NOT_NONE    30 (to L6)
+              LOAD_FAST                5 (openhook)
+              POP_JUMP_IF_NOT_NONE    27 (to L6)
+
+215           LOAD_CONST               3 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME             23 (warnings)
+              STORE_FAST               8 (warnings)
+
+216           LOAD_FAST                8 (warnings)
+              LOAD_ATTR               49 (warn + NULL|self)
+              LOAD_CONST               6 ("'encoding' argument not specified.")
+
+217           LOAD_GLOBAL             50 (EncodingWarning)
+              LOAD_CONST               7 (2)
+
+216           CALL                     3
+              POP_TOP
+
+220   L6:     LOAD_FAST                4 (mode)
+              LOAD_CONST               8 (('r', 'rb'))
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       11 (to L7)
+
+221           LOAD_GLOBAL             53 (ValueError + NULL)
+              LOAD_CONST               9 ("FileInput opening mode must be 'r' or 'rb'")
+              CALL                     1
+              RAISE_VARARGS            1
+
+222   L7:     LOAD_FAST_LOAD_FAST     64 (mode, self)
+              STORE_ATTR              27 (_mode)
+
+223           LOAD_FAST                4 (mode)
+              LOAD_ATTR               57 (replace + NULL|self)
+              LOAD_CONST              10 ('r')
+              LOAD_CONST              11 ('w')
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR              29 (_write_mode)
+
+224           LOAD_FAST                5 (openhook)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       45 (to L9)
+
+225           LOAD_FAST                2 (inplace)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L8)
+
+226           LOAD_GLOBAL             53 (ValueError + NULL)
+              LOAD_CONST              12 ('FileInput cannot use an opening hook in inplace mode')
+              CALL                     1
+              RAISE_VARARGS            1
+
+227   L8:     LOAD_GLOBAL             61 (callable + NULL)
+              LOAD_FAST                5 (openhook)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L9)
+
+228           LOAD_GLOBAL             53 (ValueError + NULL)
+              LOAD_CONST              13 ('FileInput openhook must be callable')
+              CALL                     1
+              RAISE_VARARGS            1
+
+229   L9:     LOAD_FAST_LOAD_FAST     80 (openhook, self)
+              STORE_ATTR              31 (_openhook)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __del__ at 0x0000016CACE24990, file "fileinput.py", line 231>:
+231           RESUME                   0
+
+232           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object close at 0x0000016CACE36E50, file "fileinput.py", line 234>:
+ 234           RESUME                   0
+
+ 235           NOP
+
+ 236   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (nextfile + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 238   L2:     LOAD_CONST               1 (())
+               LOAD_FAST                0 (self)
+               STORE_ATTR               1 (_files)
+               RETURN_CONST             0 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+ 238           LOAD_CONST               1 (())
+               LOAD_FAST                0 (self)
+               STORE_ATTR               1 (_files)
+               RERAISE                  0
+
+  --   L4:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L4 [1] lasti
+
+Disassembly of <code object __enter__ at 0x0000016CACE29960, file "fileinput.py", line 240>:
+240           RESUME                   0
+
+241           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x0000016CACE24C60, file "fileinput.py", line 243>:
+243           RESUME                   0
+
+244           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (close + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __iter__ at 0x0000016CACE29B00, file "fileinput.py", line 246>:
+246           RESUME                   0
+
+247           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __next__ at 0x0000016CACC66D30, file "fileinput.py", line 249>:
+249           RESUME                   0
+
+250           NOP
+
+251   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_readline + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (line)
+
+252           LOAD_FAST                1 (line)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L2)
+
+253           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                2 (_filelineno)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               1 (_filelineno)
+
+254           LOAD_FAST                1 (line)
+              RETURN_VALUE
+
+255   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_file)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L3)
+
+256           LOAD_GLOBAL              6 (StopIteration)
+              RAISE_VARARGS            1
+
+257   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (nextfile + NULL|self)
+              CALL                     0
+              POP_TOP
+
+250           JUMP_BACKWARD           87 (to L1)
+
+Disassembly of <code object nextfile at 0x0000016CACE71820, file "fileinput.py", line 260>:
+ 260            RESUME                   0
+
+ 261            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_savestdout)
+                STORE_FAST               1 (savestdout)
+
+ 262            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               0 (_savestdout)
+
+ 263            LOAD_FAST                1 (savestdout)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L1)
+
+ 264            LOAD_FAST                1 (savestdout)
+                LOAD_GLOBAL              2 (sys)
+                STORE_ATTR               2 (stdout)
+
+ 266    L1:     LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_output)
+                STORE_FAST               2 (output)
+
+ 267            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               3 (_output)
+
+ 268            NOP
+
+ 269    L2:     LOAD_FAST                2 (output)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       16 (to L3)
+
+ 270            LOAD_FAST                2 (output)
+                LOAD_ATTR                9 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 272    L3:     LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_file)
+                STORE_FAST               3 (file)
+
+ 273            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               5 (_file)
+
+ 274            NOP
+
+ 275    L4:     LOAD_FAST                0 (self)
+                DELETE_ATTR              6 (_readline)
+
+ 278    L5:     NOP
+
+ 279    L6:     LOAD_FAST                3 (file)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       33 (to L7)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (_isstdin)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        16 (to L7)
+
+ 280            LOAD_FAST                3 (file)
+                LOAD_ATTR                9 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 282    L7:     LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (_backupfilename)
+                STORE_FAST               4 (backupfilename)
+
+ 283            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               9 (_backupfilename)
+
+ 284            LOAD_FAST                4 (backupfilename)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       39 (to L9)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               20 (_backup)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        22 (to L9)
+
+ 285    L8:     LOAD_GLOBAL             22 (os)
+                LOAD_ATTR               24 (unlink)
+                PUSH_NULL
+                LOAD_FAST                4 (backupfilename)
+                CALL                     1
+                POP_TOP
+
+ 288    L9:     LOAD_CONST               1 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               8 (_isstdin)
+                RETURN_CONST             0 (None)
+
+  --   L10:     PUSH_EXC_INFO
+
+ 276            LOAD_GLOBAL             14 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L12)
+                POP_TOP
+
+ 277   L11:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 126 (to L5)
+
+ 276   L12:     RERAISE                  0
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L14:     PUSH_EXC_INFO
+
+ 286            LOAD_GLOBAL             26 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L16)
+                POP_TOP
+       L15:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 36 (to L9)
+       L16:     RERAISE                  0
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L18:     PUSH_EXC_INFO
+
+ 282            LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (_backupfilename)
+                STORE_FAST               4 (backupfilename)
+
+ 283            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               9 (_backupfilename)
+
+ 284            LOAD_FAST                4 (backupfilename)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       70 (to L25)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               20 (_backup)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        53 (to L25)
+
+ 285   L19:     LOAD_GLOBAL             22 (os)
+                LOAD_ATTR               24 (unlink)
+                PUSH_NULL
+                LOAD_FAST                4 (backupfilename)
+                CALL                     1
+                POP_TOP
+
+ 288   L20:     LOAD_CONST               1 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               8 (_isstdin)
+                RERAISE                  0
+
+  --   L21:     PUSH_EXC_INFO
+
+ 286            LOAD_GLOBAL             26 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       10 (to L23)
+                POP_TOP
+       L22:     POP_EXCEPT
+
+ 288            LOAD_CONST               1 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               8 (_isstdin)
+                RERAISE                  0
+
+ 286   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 288   L25:     LOAD_CONST               1 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               8 (_isstdin)
+                RERAISE                  0
+
+  --   L26:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L27:     PUSH_EXC_INFO
+
+ 272            LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (_file)
+                STORE_FAST               3 (file)
+
+ 273            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               5 (_file)
+
+ 274   L28:     NOP
+
+ 275   L29:     LOAD_FAST                0 (self)
+                DELETE_ATTR              6 (_readline)
+       L30:     JUMP_FORWARD            16 (to L35)
+
+  --   L31:     PUSH_EXC_INFO
+
+ 276            LOAD_GLOBAL             14 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L33)
+                POP_TOP
+
+ 277   L32:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L35)
+
+ 276   L33:     RERAISE                  0
+
+  --   L34:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 278   L35:     NOP
+
+ 279   L36:     LOAD_FAST                3 (file)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       33 (to L37)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (_isstdin)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        16 (to L37)
+
+ 280            LOAD_FAST                3 (file)
+                LOAD_ATTR                9 (close + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 282   L37:     LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (_backupfilename)
+                STORE_FAST               4 (backupfilename)
+
+ 283            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               9 (_backupfilename)
+
+ 284            LOAD_FAST                4 (backupfilename)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       56 (to L44)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               20 (_backup)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        39 (to L44)
+
+ 285   L38:     LOAD_GLOBAL             22 (os)
+                LOAD_ATTR               24 (unlink)
+                PUSH_NULL
+                LOAD_FAST                4 (backupfilename)
+                CALL                     1
+                POP_TOP
+       L39:     JUMP_FORWARD            16 (to L44)
+
+  --   L40:     PUSH_EXC_INFO
+
+ 286            LOAD_GLOBAL             26 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L42)
+                POP_TOP
+       L41:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L44)
+       L42:     RERAISE                  0
+
+  --   L43:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 288   L44:     LOAD_CONST               1 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               8 (_isstdin)
+                RERAISE                  0
+
+  --   L45:     PUSH_EXC_INFO
+
+ 282            LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (_backupfilename)
+                STORE_FAST               4 (backupfilename)
+
+ 283            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               9 (_backupfilename)
+
+ 284            LOAD_FAST                4 (backupfilename)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       70 (to L52)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               20 (_backup)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        53 (to L52)
+
+ 285   L46:     LOAD_GLOBAL             22 (os)
+                LOAD_ATTR               24 (unlink)
+                PUSH_NULL
+                LOAD_FAST                4 (backupfilename)
+                CALL                     1
+                POP_TOP
+
+ 288   L47:     LOAD_CONST               1 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               8 (_isstdin)
+                RERAISE                  0
+
+  --   L48:     PUSH_EXC_INFO
+
+ 286            LOAD_GLOBAL             26 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       10 (to L50)
+                POP_TOP
+       L49:     POP_EXCEPT
+
+ 288            LOAD_CONST               1 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               8 (_isstdin)
+                RERAISE                  0
+
+ 286   L50:     RERAISE                  0
+
+  --   L51:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 288   L52:     LOAD_CONST               1 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               8 (_isstdin)
+                RERAISE                  0
+
+  --   L53:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L54:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L27 [0]
+  L4 to L5 -> L10 [0]
+  L6 to L7 -> L18 [0]
+  L8 to L9 -> L14 [0]
+  L10 to L11 -> L13 [1] lasti
+  L12 to L13 -> L13 [1] lasti
+  L14 to L15 -> L17 [1] lasti
+  L16 to L17 -> L17 [1] lasti
+  L18 to L19 -> L26 [1] lasti
+  L19 to L20 -> L21 [2]
+  L20 to L21 -> L26 [1] lasti
+  L21 to L22 -> L24 [3] lasti
+  L22 to L23 -> L26 [1] lasti
+  L23 to L24 -> L24 [3] lasti
+  L24 to L26 -> L26 [1] lasti
+  L27 to L28 -> L54 [1] lasti
+  L29 to L30 -> L31 [2]
+  L30 to L31 -> L54 [1] lasti
+  L31 to L32 -> L34 [3] lasti
+  L32 to L33 -> L54 [1] lasti
+  L33 to L34 -> L34 [3] lasti
+  L34 to L35 -> L54 [1] lasti
+  L36 to L37 -> L45 [2]
+  L37 to L38 -> L54 [1] lasti
+  L38 to L39 -> L40 [2]
+  L39 to L40 -> L54 [1] lasti
+  L40 to L41 -> L43 [3] lasti
+  L41 to L42 -> L54 [1] lasti
+  L42 to L43 -> L43 [3] lasti
+  L43 to L45 -> L54 [1] lasti
+  L45 to L46 -> L53 [3] lasti
+  L46 to L47 -> L48 [4]
+  L47 to L48 -> L53 [3] lasti
+  L48 to L49 -> L51 [5] lasti
+  L49 to L50 -> L53 [3] lasti
+  L50 to L51 -> L51 [5] lasti
+  L51 to L53 -> L53 [3] lasti
+  L53 to L54 -> L54 [1] lasti
+
+Disassembly of <code object readline at 0x0000016CACDD0930, file "fileinput.py", line 290>:
+290           RESUME                   0
+
+291           NOP
+
+292   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_readline + NULL|self)
+              CALL                     0
+              STORE_FAST               1 (line)
+
+293           LOAD_FAST                1 (line)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L2)
+
+294           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                2 (_filelineno)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               1 (_filelineno)
+
+295           LOAD_FAST                1 (line)
+              RETURN_VALUE
+
+296   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_file)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L3)
+
+297           LOAD_FAST                1 (line)
+              RETURN_VALUE
+
+298   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (nextfile + NULL|self)
+              CALL                     0
+              POP_TOP
+
+291           JUMP_BACKWARD           83 (to L1)
+
+Disassembly of <code object _readline at 0x0000016CACE62760, file "fileinput.py", line 301>:
+ 301            RESUME                   0
+
+ 302            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_files)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        18 (to L2)
+
+ 303            LOAD_CONST               1 ('b')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_mode)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        1 (to L1)
+
+ 304            RETURN_CONST             2 (b'')
+
+ 306    L1:     RETURN_CONST             3 ('')
+
+ 307    L2:     LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_files)
+                LOAD_CONST               4 (0)
+                BINARY_SUBSCR
+                LOAD_FAST                0 (self)
+                STORE_ATTR               2 (_filename)
+
+ 308            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_files)
+                LOAD_CONST               5 (1)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                LOAD_FAST                0 (self)
+                STORE_ATTR               0 (_files)
+
+ 309            LOAD_FAST                0 (self)
+                LOAD_ATTR                7 (lineno + NULL|self)
+                CALL                     0
+                LOAD_FAST                0 (self)
+                STORE_ATTR               4 (_startlineno)
+
+ 310            LOAD_CONST               4 (0)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               5 (_filelineno)
+
+ 311            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               6 (_file)
+
+ 312            LOAD_CONST               6 (False)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (_isstdin)
+
+ 313            LOAD_CONST               4 (0)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               8 (_backupfilename)
+
+ 316            LOAD_CONST               1 ('b')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_mode)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE       22 (to L4)
+
+ 317            LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (_encoding)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L3)
+                POP_TOP
+                LOAD_CONST               7 ('locale')
+        L3:     STORE_FAST               1 (encoding)
+                JUMP_FORWARD             2 (to L5)
+
+ 319    L4:     LOAD_CONST               0 (None)
+                STORE_FAST               1 (encoding)
+
+ 321    L5:     LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_filename)
+                LOAD_CONST               8 ('-')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      100 (to L8)
+
+ 322            LOAD_CONST               9 ('<stdin>')
+                LOAD_FAST                0 (self)
+                STORE_ATTR               2 (_filename)
+
+ 323            LOAD_CONST               1 ('b')
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_mode)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       47 (to L6)
+
+ 324            LOAD_GLOBAL             21 (getattr + NULL)
+                LOAD_GLOBAL             22 (sys)
+                LOAD_ATTR               24 (stdin)
+                LOAD_CONST              10 ('buffer')
+                LOAD_GLOBAL             22 (sys)
+                LOAD_ATTR               24 (stdin)
+                CALL                     3
+                LOAD_FAST                0 (self)
+                STORE_ATTR               6 (_file)
+                JUMP_FORWARD            21 (to L7)
+
+ 326    L6:     LOAD_GLOBAL             22 (sys)
+                LOAD_ATTR               24 (stdin)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               6 (_file)
+
+ 327    L7:     LOAD_CONST              11 (True)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (_isstdin)
+                EXTENDED_ARG             2
+                JUMP_FORWARD           686 (to L20)
+
+ 329    L8:     LOAD_FAST                0 (self)
+                LOAD_ATTR               26 (_inplace)
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      484 (to L17)
+
+ 331            LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               30 (fspath)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_filename)
+                CALL                     1
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               32 (_backup)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L9)
+                POP_TOP
+                LOAD_CONST              12 ('.bak')
+        L9:     BINARY_OP                0 (+)
+
+ 330            LOAD_FAST                0 (self)
+                STORE_ATTR               8 (_backupfilename)
+
+ 332            NOP
+
+ 333   L10:     LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               34 (unlink)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (_backupfilename)
+                CALL                     1
+                POP_TOP
+
+ 337   L11:     LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               38 (rename)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_filename)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (_backupfilename)
+                CALL                     2
+                POP_TOP
+
+ 338            LOAD_GLOBAL             41 (open + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (_backupfilename)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_mode)
+
+ 339            LOAD_FAST_LOAD_FAST     16 (encoding, self)
+                LOAD_ATTR               42 (_errors)
+
+ 338            LOAD_CONST              13 (('encoding', 'errors'))
+                CALL_KW                  4
+                LOAD_FAST                0 (self)
+                STORE_ATTR               6 (_file)
+
+ 340            NOP
+
+ 341   L12:     LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               44 (fstat)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (_file)
+                LOAD_ATTR               47 (fileno + NULL|self)
+                CALL                     0
+                CALL                     1
+                LOAD_ATTR               48 (st_mode)
+                STORE_FAST               2 (perm)
+
+ 346   L13:     LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               50 (O_CREAT)
+                LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               52 (O_WRONLY)
+                BINARY_OP                7 (|)
+                LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               54 (O_TRUNC)
+                BINARY_OP                7 (|)
+                STORE_FAST               3 (mode)
+
+ 347            LOAD_GLOBAL             57 (hasattr + NULL)
+                LOAD_GLOBAL             28 (os)
+                LOAD_CONST              14 ('O_BINARY')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       19 (to L14)
+
+ 348            LOAD_FAST                3 (mode)
+                LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               58 (O_BINARY)
+                BINARY_OP               20 (|=)
+                STORE_FAST               3 (mode)
+
+ 350   L14:     LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               40 (open)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_filename)
+                LOAD_FAST_LOAD_FAST     50 (mode, perm)
+                CALL                     3
+                STORE_FAST               4 (fd)
+
+ 351            LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               60 (fdopen)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     64 (fd, self)
+                LOAD_ATTR               62 (_write_mode)
+
+ 352            LOAD_FAST_LOAD_FAST     16 (encoding, self)
+                LOAD_ATTR               42 (_errors)
+
+ 351            LOAD_CONST              13 (('encoding', 'errors'))
+                CALL_KW                  4
+                LOAD_FAST                0 (self)
+                STORE_ATTR              32 (_output)
+
+ 353            NOP
+
+ 354   L15:     LOAD_GLOBAL             28 (os)
+                LOAD_ATTR               66 (chmod)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_filename)
+                LOAD_FAST                2 (perm)
+                CALL                     2
+                POP_TOP
+
+ 357   L16:     LOAD_GLOBAL             22 (sys)
+                LOAD_ATTR               68 (stdout)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              35 (_savestdout)
+
+ 358            LOAD_FAST                0 (self)
+                LOAD_ATTR               64 (_output)
+                LOAD_GLOBAL             22 (sys)
+                STORE_ATTR              34 (stdout)
+                JUMP_FORWARD           184 (to L20)
+
+ 361   L17:     LOAD_FAST                0 (self)
+                LOAD_ATTR               72 (_openhook)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      121 (to L19)
+
+ 364            LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (_encoding)
+                POP_JUMP_IF_NOT_NONE    44 (to L18)
+
+ 365            LOAD_FAST                0 (self)
+                LOAD_ATTR               73 (_openhook + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_filename)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_mode)
+                CALL                     2
+                LOAD_FAST                0 (self)
+                STORE_ATTR               6 (_file)
+                JUMP_FORWARD           110 (to L20)
+
+ 367   L18:     LOAD_FAST                0 (self)
+                LOAD_ATTR               73 (_openhook + NULL|self)
+
+ 368            LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_filename)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_mode)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (_encoding)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               42 (_errors)
+
+ 367            LOAD_CONST              13 (('encoding', 'errors'))
+                CALL_KW                  4
+                LOAD_FAST                0 (self)
+                STORE_ATTR               6 (_file)
+                JUMP_FORWARD            46 (to L20)
+
+ 370   L19:     LOAD_GLOBAL             41 (open + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_filename)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_mode)
+                LOAD_FAST_LOAD_FAST     16 (encoding, self)
+                LOAD_ATTR               42 (_errors)
+                LOAD_CONST              13 (('encoding', 'errors'))
+                CALL_KW                  4
+                LOAD_FAST                0 (self)
+                STORE_ATTR               6 (_file)
+
+ 371   L20:     LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (_file)
+                LOAD_ATTR               74 (readline)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              38 (_readline)
+
+ 372            LOAD_FAST                0 (self)
+                LOAD_ATTR               77 (_readline + NULL|self)
+                CALL                     0
+                RETURN_VALUE
+
+  --   L21:     PUSH_EXC_INFO
+
+ 334            LOAD_GLOBAL             36 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L23)
+                POP_TOP
+
+ 335   L22:     POP_EXCEPT
+                EXTENDED_ARG             2
+                JUMP_BACKWARD_NO_INTERRUPT 632 (to L11)
+
+ 334   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L25:     PUSH_EXC_INFO
+
+ 355            LOAD_GLOBAL             36 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L27)
+                POP_TOP
+
+ 356   L26:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 300 (to L16)
+
+ 355   L27:     RERAISE                  0
+
+  --   L28:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L29:     PUSH_EXC_INFO
+
+ 342            LOAD_GLOBAL             36 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       50 (to L31)
+                POP_TOP
+
+ 343            LOAD_GLOBAL             41 (open + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_filename)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               62 (_write_mode)
+
+ 344            LOAD_FAST_LOAD_FAST     16 (encoding, self)
+                LOAD_ATTR               42 (_errors)
+
+ 343            LOAD_CONST              13 (('encoding', 'errors'))
+                CALL_KW                  4
+                LOAD_FAST                0 (self)
+                STORE_ATTR              32 (_output)
+       L30:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 363 (to L16)
+
+ 342   L31:     RERAISE                  0
+
+  --   L32:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L10 to L11 -> L21 [0]
+  L12 to L13 -> L29 [0]
+  L15 to L16 -> L25 [0]
+  L21 to L22 -> L24 [1] lasti
+  L23 to L24 -> L24 [1] lasti
+  L25 to L26 -> L28 [1] lasti
+  L27 to L28 -> L28 [1] lasti
+  L29 to L30 -> L32 [1] lasti
+  L31 to L32 -> L32 [1] lasti
+
+Disassembly of <code object filename at 0x0000016CACE24D50, file "fileinput.py", line 374>:
+374           RESUME                   0
+
+375           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_filename)
+              RETURN_VALUE
+
+Disassembly of <code object lineno at 0x0000016CACDDA830, file "fileinput.py", line 377>:
+377           RESUME                   0
+
+378           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_startlineno)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_filelineno)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object filelineno at 0x0000016CACE24E40, file "fileinput.py", line 380>:
+380           RESUME                   0
+
+381           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_filelineno)
+              RETURN_VALUE
+
+Disassembly of <code object fileno at 0x0000016CACD8B9F0, file "fileinput.py", line 383>:
+ 383           RESUME                   0
+
+ 384           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_file)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       27 (to L3)
+
+ 385           NOP
+
+ 386   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_file)
+               LOAD_ATTR                3 (fileno + NULL|self)
+               CALL                     0
+       L2:     RETURN_VALUE
+
+ 390   L3:     RETURN_CONST             1 (-1)
+
+  --   L4:     PUSH_EXC_INFO
+
+ 387           LOAD_GLOBAL              4 (ValueError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L6)
+               POP_TOP
+
+ 388   L5:     POP_EXCEPT
+               RETURN_CONST             1 (-1)
+
+ 387   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+Disassembly of <code object isfirstline at 0x0000016CACE24F30, file "fileinput.py", line 392>:
+392           RESUME                   0
+
+393           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_filelineno)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object isstdin at 0x0000016CACE25020, file "fileinput.py", line 395>:
+395           RESUME                   0
+
+396           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_isstdin)
+              RETURN_VALUE
+
+Disassembly of <code object hook_compressed at 0x0000016CACD491A0, file "fileinput.py", line 401>:
+401           RESUME                   0
+
+402           LOAD_FAST                2 (encoding)
+              POP_JUMP_IF_NOT_NONE     8 (to L1)
+              LOAD_CONST               1 ('b')
+              LOAD_FAST                1 (mode)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+403           LOAD_CONST               2 ('locale')
+              STORE_FAST               2 (encoding)
+
+404   L1:     LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (path)
+              LOAD_ATTR                5 (splitext + NULL|self)
+              LOAD_FAST                0 (filename)
+              CALL                     1
+              LOAD_CONST               3 (1)
+              BINARY_SUBSCR
+              STORE_FAST               4 (ext)
+
+405           LOAD_FAST                4 (ext)
+              LOAD_CONST               4 ('.gz')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       22 (to L2)
+
+406           LOAD_CONST               5 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              3 (gzip)
+              STORE_FAST               5 (gzip)
+
+407           LOAD_FAST                5 (gzip)
+              LOAD_ATTR                9 (open + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (filename, mode)
+              CALL                     2
+              STORE_FAST               6 (stream)
+              JUMP_FORWARD            38 (to L4)
+
+408   L2:     LOAD_FAST                4 (ext)
+              LOAD_CONST               6 ('.bz2')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       22 (to L3)
+
+409           LOAD_CONST               5 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              5 (bz2)
+              STORE_FAST               7 (bz2)
+
+410           LOAD_FAST                7 (bz2)
+              LOAD_ATTR               13 (BZ2File + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (filename, mode)
+              CALL                     2
+              STORE_FAST               6 (stream)
+              JUMP_FORWARD            10 (to L4)
+
+412   L3:     LOAD_GLOBAL              9 (open + NULL)
+              LOAD_FAST_LOAD_FAST      1 (filename, mode)
+              LOAD_FAST_LOAD_FAST     35 (encoding, errors)
+              LOAD_CONST               7 (('encoding', 'errors'))
+              CALL_KW                  4
+              RETURN_VALUE
+
+415   L4:     LOAD_CONST               1 ('b')
+              LOAD_FAST                1 (mode)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       21 (to L5)
+
+416           LOAD_GLOBAL             14 (io)
+              LOAD_ATTR               16 (TextIOWrapper)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     98 (stream, encoding)
+              LOAD_FAST                3 (errors)
+              LOAD_CONST               7 (('encoding', 'errors'))
+              CALL_KW                  3
+              STORE_FAST               6 (stream)
+
+417   L5:     LOAD_FAST                6 (stream)
+              RETURN_VALUE
+
+Disassembly of <code object hook_encoded at 0x0000016CACDDEF70, file "fileinput.py", line 420>:
+  --           MAKE_CELL                0 (encoding)
+               MAKE_CELL                1 (errors)
+
+ 420           RESUME                   0
+
+ 421           LOAD_FAST                0 (encoding)
+               LOAD_FAST                1 (errors)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object openhook at 0x0000016CACE25200, file "fileinput.py", line 421>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (openhook)
+
+ 423           LOAD_FAST                2 (openhook)
+               RETURN_VALUE
+
+Disassembly of <code object openhook at 0x0000016CACE25200, file "fileinput.py", line 421>:
+  --           COPY_FREE_VARS           2
+
+ 421           RESUME                   0
+
+ 422           LOAD_GLOBAL              1 (open + NULL)
+               LOAD_FAST_LOAD_FAST      1 (filename, mode)
+               LOAD_DEREF               2 (encoding)
+               LOAD_DEREF               3 (errors)
+               LOAD_CONST               1 (('encoding', 'errors'))
+               CALL_KW                  4
+               RETURN_VALUE
+
+Disassembly of <code object _test at 0x0000016CACC4D7B0, file "fileinput.py", line 426>:
+426            RESUME                   0
+
+427            LOAD_CONST               1 (0)
+               LOAD_CONST               0 (None)
+               IMPORT_NAME              0 (getopt)
+               STORE_FAST               0 (getopt)
+
+428            LOAD_CONST               2 (False)
+               STORE_FAST               1 (inplace)
+
+429            LOAD_CONST               2 (False)
+               STORE_FAST               2 (backup)
+
+430            LOAD_FAST                0 (getopt)
+               LOAD_ATTR                1 (getopt + NULL|self)
+               LOAD_GLOBAL              2 (sys)
+               LOAD_ATTR                4 (argv)
+               LOAD_CONST               3 (1)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               LOAD_CONST               4 ('ib:')
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   52 (opts, args)
+
+431            LOAD_FAST                3 (opts)
+               GET_ITER
+       L1:     FOR_ITER                23 (to L4)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   86 (o, a)
+
+432            LOAD_FAST                5 (o)
+               LOAD_CONST               5 ('-i')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        2 (to L2)
+               LOAD_CONST               6 (True)
+               STORE_FAST               1 (inplace)
+
+433    L2:     LOAD_FAST                5 (o)
+               LOAD_CONST               7 ('-b')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L3)
+               JUMP_BACKWARD           21 (to L1)
+       L3:     LOAD_FAST                6 (a)
+               STORE_FAST               2 (backup)
+               JUMP_BACKWARD           25 (to L1)
+
+431    L4:     END_FOR
+               POP_TOP
+
+434            LOAD_GLOBAL              7 (input + NULL)
+               LOAD_FAST_LOAD_FAST     65 (args, inplace)
+               LOAD_FAST                2 (backup)
+               LOAD_CONST               8 (('inplace', 'backup'))
+               CALL_KW                  3
+               GET_ITER
+       L5:     FOR_ITER               100 (to L10)
+               STORE_FAST               7 (line)
+
+435            LOAD_FAST                7 (line)
+               LOAD_CONST               9 (-1)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               LOAD_CONST              10 ('\n')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        5 (to L6)
+               LOAD_FAST                7 (line)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               9 (-1)
+               BINARY_SLICE
+               STORE_FAST               7 (line)
+
+436    L6:     LOAD_FAST                7 (line)
+               LOAD_CONST               9 (-1)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               LOAD_CONST              11 ('\r')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        5 (to L7)
+               LOAD_FAST                7 (line)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               9 (-1)
+               BINARY_SLICE
+               STORE_FAST               7 (line)
+
+437    L7:     LOAD_GLOBAL              9 (print + NULL)
+               LOAD_CONST              12 ('%d: %s[%d]%s %s')
+               LOAD_GLOBAL             11 (lineno + NULL)
+               CALL                     0
+               LOAD_GLOBAL             13 (filename + NULL)
+               CALL                     0
+               LOAD_GLOBAL             15 (filelineno + NULL)
+               CALL                     0
+
+438            LOAD_GLOBAL             17 (isfirstline + NULL)
+               CALL                     0
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L8)
+               POP_TOP
+               LOAD_CONST              13 ('*')
+       L8:     COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L9)
+               POP_TOP
+               LOAD_CONST              14 ('')
+       L9:     LOAD_FAST                7 (line)
+
+437            BUILD_TUPLE              5
+               BINARY_OP                6 (%)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD          102 (to L5)
+
+434   L10:     END_FOR
+               POP_TOP
+
+439            LOAD_GLOBAL              9 (print + NULL)
+               LOAD_CONST              15 ('%d: %s[%d]')
+               LOAD_GLOBAL             11 (lineno + NULL)
+               CALL                     0
+               LOAD_GLOBAL             13 (filename + NULL)
+               CALL                     0
+               LOAD_GLOBAL             15 (filelineno + NULL)
+               CALL                     0
+               BUILD_TUPLE              3
+               BINARY_OP                6 (%)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)

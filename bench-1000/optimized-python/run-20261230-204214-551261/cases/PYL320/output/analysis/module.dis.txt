@@ -1,0 +1,2509 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('Statistical transformations for visualization.\n\nThis module is currently private, but is being written to eventually form part\nof the public API.\n\nThe classes should behave roughly in the style of scikit-learn.\n\n- All data-independent parameters should be passed to the class constructor.\n- Each class should implement a default transformation that is exposed through\n  __call__. These are currently written for vector arguments, but I think\n  consuming a whole `plot_data` DataFrame and return it with transformed\n  variables would make more sense.\n- Some class have data-dependent preprocessing that should be cached and used\n  multiple times (think defining histogram bins off all data and then counting\n  observations within each bin multiple times per data subsets). These currently\n  have unique names, but it would be good to have a common name. Not quite\n  `fit`, but something similar.\n- Alternatively, the transform interface could take some information about grouping\n  variables and do a groupby internally.\n- Some classes should define alternate transforms that might make the most sense\n  with a different function. For example, KDE usually evaluates the distribution\n  on a regular grid, but it would be useful for it to transform at the actual\n  datapoints. Then again, this could be controlled by a parameter at  the time of\n  class instantiation.\n\n')
+               STORE_NAME               0 (__doc__)
+
+  27           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (('Number',))
+               IMPORT_NAME              1 (numbers)
+               IMPORT_FROM              2 (Number)
+               STORE_NAME               2 (Number)
+               POP_TOP
+
+  28           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (('NormalDist',))
+               IMPORT_NAME              3 (statistics)
+               IMPORT_FROM              4 (NormalDist)
+               STORE_NAME               4 (NormalDist)
+               POP_TOP
+
+  29           LOAD_CONST               1 (0)
+               LOAD_CONST               4 (None)
+               IMPORT_NAME              5 (numpy)
+               STORE_NAME               6 (np)
+
+  30           LOAD_CONST               1 (0)
+               LOAD_CONST               4 (None)
+               IMPORT_NAME              7 (pandas)
+               STORE_NAME               8 (pd)
+
+  31           NOP
+
+  32   L1:     LOAD_CONST               1 (0)
+               LOAD_CONST               5 (('gaussian_kde',))
+               IMPORT_NAME              9 (scipy.stats)
+               IMPORT_FROM             10 (gaussian_kde)
+               STORE_NAME              10 (gaussian_kde)
+               POP_TOP
+
+  33           LOAD_CONST               6 (False)
+               STORE_NAME              11 (_no_scipy)
+
+  38   L2:     LOAD_CONST               7 (1)
+               LOAD_CONST               9 (('bootstrap',))
+               IMPORT_NAME             14 (algorithms)
+               IMPORT_FROM             15 (bootstrap)
+               STORE_NAME              15 (bootstrap)
+               POP_TOP
+
+  39           LOAD_CONST               7 (1)
+               LOAD_CONST              10 (('_check_argument',))
+               IMPORT_NAME             16 (utils)
+               IMPORT_FROM             17 (_check_argument)
+               STORE_NAME              17 (_check_argument)
+               POP_TOP
+
+  42           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              11 (<code object KDE at 0x0000014337B6A1F0, file "seaborn/_statistics.py", line 42>)
+               MAKE_FUNCTION
+               LOAD_CONST              12 ('KDE')
+               CALL                     2
+               STORE_NAME              18 (KDE)
+
+ 200           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              13 (<code object Histogram at 0x0000014337BB6550, file "seaborn/_statistics.py", line 200>)
+               MAKE_FUNCTION
+               LOAD_CONST              14 ('Histogram')
+               CALL                     2
+               STORE_NAME              19 (Histogram)
+
+ 402           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              15 (<code object ECDF at 0x0000014337B71F30, file "seaborn/_statistics.py", line 402>)
+               MAKE_FUNCTION
+               LOAD_CONST              16 ('ECDF')
+               CALL                     2
+               STORE_NAME              20 (ECDF)
+
+ 457           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              17 (<code object EstimateAggregator at 0x000001433772A6A0, file "seaborn/_statistics.py", line 457>)
+               MAKE_FUNCTION
+               LOAD_CONST              18 ('EstimateAggregator')
+               CALL                     2
+               STORE_NAME              21 (EstimateAggregator)
+
+ 523           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              19 (<code object WeightedAggregator at 0x000001433772BC30, file "seaborn/_statistics.py", line 523>)
+               MAKE_FUNCTION
+               LOAD_CONST              20 ('WeightedAggregator')
+               CALL                     2
+               STORE_NAME              22 (WeightedAggregator)
+
+ 579           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              21 (<code object LetterValues at 0x0000014337BB06C0, file "seaborn/_statistics.py", line 579>)
+               MAKE_FUNCTION
+               LOAD_CONST              22 ('LetterValues')
+               CALL                     2
+               STORE_NAME              23 (LetterValues)
+
+ 663           LOAD_CONST              23 (<code object _percentile_interval at 0x0000014337BB6790, file "seaborn/_statistics.py", line 663>)
+               MAKE_FUNCTION
+               STORE_NAME              24 (_percentile_interval)
+
+ 670           LOAD_CONST              24 (<code object _validate_errorbar_arg at 0x0000014337508260, file "seaborn/_statistics.py", line 670>)
+               MAKE_FUNCTION
+               STORE_NAME              25 (_validate_errorbar_arg)
+               RETURN_CONST             4 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  34           LOAD_NAME               12 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       11 (to L5)
+               POP_TOP
+
+  35           LOAD_CONST               7 (1)
+               LOAD_CONST               5 (('gaussian_kde',))
+               IMPORT_NAME             13 (external.kde)
+               IMPORT_FROM             10 (gaussian_kde)
+               STORE_NAME              10 (gaussian_kde)
+               POP_TOP
+
+  36           LOAD_CONST               8 (True)
+               STORE_NAME              11 (_no_scipy)
+       L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 95 (to L2)
+
+  34   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object KDE at 0x0000014337B6A1F0, file "seaborn/_statistics.py", line 42>:
+ 42           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('KDE')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (42)
+              STORE_NAME               3 (__firstlineno__)
+
+ 43           LOAD_CONST               2 ('Univariate and bivariate kernel density estimator.')
+              STORE_NAME               4 (__doc__)
+
+ 46           LOAD_CONST               3 (None)
+
+ 47           LOAD_CONST               4 (1)
+
+ 48           LOAD_CONST               5 (200)
+
+ 49           LOAD_CONST               6 (3)
+
+ 50           LOAD_CONST               3 (None)
+
+ 51           LOAD_CONST               7 (False)
+
+ 44           LOAD_CONST               8 (('bw_method', 'bw_adjust', 'gridsize', 'cut', 'clip', 'cumulative'))
+              BUILD_CONST_KEY_MAP      6
+              LOAD_CONST               9 (<code object __init__ at 0x00000143376D9B80, file "seaborn/_statistics.py", line 44>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              STORE_NAME               5 (__init__)
+
+ 90           LOAD_CONST              10 (<code object _define_support_grid at 0x0000014337641D40, file "seaborn/_statistics.py", line 90>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_define_support_grid)
+
+ 98           LOAD_CONST              11 (<code object _define_support_univariate at 0x0000014337631E90, file "seaborn/_statistics.py", line 98>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (_define_support_univariate)
+
+107           LOAD_CONST              12 (<code object _define_support_bivariate at 0x00000143374E9250, file "seaborn/_statistics.py", line 107>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_define_support_bivariate)
+
+125           LOAD_CONST              19 ((None, None, True))
+              LOAD_CONST              13 (<code object define_support at 0x0000014337B69A70, file "seaborn/_statistics.py", line 125>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (define_support)
+
+137           LOAD_CONST              20 ((None,))
+              LOAD_CONST              14 (<code object _fit at 0x00000143376A75D0, file "seaborn/_statistics.py", line 137>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (_fit)
+
+148           LOAD_CONST              20 ((None,))
+              LOAD_CONST              15 (<code object _eval_univariate at 0x0000014337BD0030, file "seaborn/_statistics.py", line 148>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              11 (_eval_univariate)
+
+166           LOAD_CONST              20 ((None,))
+              LOAD_CONST              16 (<code object _eval_bivariate at 0x000001433781E2D0, file "seaborn/_statistics.py", line 166>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              12 (_eval_bivariate)
+
+190           LOAD_CONST              21 ((None, None))
+              LOAD_CONST              17 (<code object __call__ at 0x0000014337BB6310, file "seaborn/_statistics.py", line 190>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (__call__)
+              LOAD_CONST              18 (('bw_adjust', 'bw_method', 'clip', 'cumulative', 'cut', 'gridsize', 'support'))
+              STORE_NAME              14 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x00000143376D9B80, file "seaborn/_statistics.py", line 44>:
+ 44           RESUME                   0
+
+ 75           LOAD_FAST                5 (clip)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+
+ 76           LOAD_CONST               2 ((None, None))
+              STORE_FAST               5 (clip)
+
+ 78   L1:     LOAD_FAST_LOAD_FAST     16 (bw_method, self)
+              STORE_ATTR               0 (bw_method)
+
+ 79           LOAD_FAST_LOAD_FAST     32 (bw_adjust, self)
+              STORE_ATTR               1 (bw_adjust)
+
+ 80           LOAD_FAST_LOAD_FAST     48 (gridsize, self)
+              STORE_ATTR               2 (gridsize)
+
+ 81           LOAD_FAST_LOAD_FAST     64 (cut, self)
+              STORE_ATTR               3 (cut)
+
+ 82           LOAD_FAST_LOAD_FAST     80 (clip, self)
+              STORE_ATTR               4 (clip)
+
+ 83           LOAD_FAST_LOAD_FAST     96 (cumulative, self)
+              STORE_ATTR               5 (cumulative)
+
+ 85           LOAD_FAST                6 (cumulative)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       22 (to L2)
+              LOAD_GLOBAL             12 (_no_scipy)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+ 86           LOAD_GLOBAL             15 (RuntimeError + NULL)
+              LOAD_CONST               3 ('Cumulative KDE evaluation requires scipy')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 88   L2:     LOAD_CONST               1 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (support)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object _define_support_grid at 0x0000014337641D40, file "seaborn/_statistics.py", line 90>:
+ 90           RESUME                   0
+
+ 92           LOAD_FAST                4 (clip)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              POP_JUMP_IF_NOT_NONE    17 (to L1)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (inf)
+              UNARY_NEGATIVE
+              JUMP_FORWARD             4 (to L2)
+      L1:     LOAD_FAST                4 (clip)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+      L2:     STORE_FAST               6 (clip_lo)
+
+ 93           LOAD_FAST                4 (clip)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              POP_JUMP_IF_NOT_NONE    17 (to L3)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (inf)
+              CALL_INTRINSIC_1         5 (INTRINSIC_UNARY_POSITIVE)
+              JUMP_FORWARD             4 (to L4)
+      L3:     LOAD_FAST                4 (clip)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+      L4:     STORE_FAST               7 (clip_hi)
+
+ 94           LOAD_GLOBAL              5 (max + NULL)
+              LOAD_FAST                1 (x)
+              LOAD_ATTR                7 (min + NULL|self)
+              CALL                     0
+              LOAD_FAST_LOAD_FAST     35 (bw, cut)
+              BINARY_OP                5 (*)
+              BINARY_OP               10 (-)
+              LOAD_FAST                6 (clip_lo)
+              CALL                     2
+              STORE_FAST               8 (gridmin)
+
+ 95           LOAD_GLOBAL              7 (min + NULL)
+              LOAD_FAST                1 (x)
+              LOAD_ATTR                5 (max + NULL|self)
+              CALL                     0
+              LOAD_FAST_LOAD_FAST     35 (bw, cut)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              LOAD_FAST                7 (clip_hi)
+              CALL                     2
+              STORE_FAST               9 (gridmax)
+
+ 96           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (linspace)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST    137 (gridmin, gridmax)
+              LOAD_FAST                5 (gridsize)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object _define_support_univariate at 0x0000014337631E90, file "seaborn/_statistics.py", line 98>:
+ 98           RESUME                   0
+
+100           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_fit + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (x, weights)
+              CALL                     2
+              STORE_FAST               3 (kde)
+
+101           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (sqrt)
+              PUSH_NULL
+              LOAD_FAST                3 (kde)
+              LOAD_ATTR                6 (covariance)
+              LOAD_ATTR                9 (squeeze + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               4 (bw)
+
+102           LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (_define_support_grid + NULL|self)
+
+103           LOAD_FAST_LOAD_FAST     20 (x, bw)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (cut)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (clip)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (gridsize)
+
+102           CALL                     5
+              STORE_FAST               5 (grid)
+
+105           LOAD_FAST                5 (grid)
+              RETURN_VALUE
+
+Disassembly of <code object _define_support_bivariate at 0x00000143374E9250, file "seaborn/_statistics.py", line 107>:
+107           RESUME                   0
+
+109           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (clip)
+              STORE_FAST               4 (clip)
+
+110           LOAD_FAST                4 (clip)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              POP_JUMP_IF_NONE        30 (to L1)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (isscalar)
+              PUSH_NULL
+              LOAD_FAST                4 (clip)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L2)
+
+111   L1:     LOAD_FAST_LOAD_FAST     68 (clip, clip)
+              BUILD_TUPLE              2
+              STORE_FAST               4 (clip)
+
+113   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_fit + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (x1, x2)
+              BUILD_LIST               2
+              LOAD_FAST                3 (weights)
+              CALL                     2
+              STORE_FAST               5 (kde)
+
+114           LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                8 (sqrt)
+              PUSH_NULL
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR               10 (diag)
+              PUSH_NULL
+              LOAD_FAST                5 (kde)
+              LOAD_ATTR               12 (covariance)
+              CALL                     1
+              LOAD_ATTR               15 (squeeze + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               6 (bw)
+
+116           LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (_define_support_grid + NULL|self)
+
+117           LOAD_FAST_LOAD_FAST     22 (x1, bw)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (cut)
+              LOAD_FAST                4 (clip)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (gridsize)
+
+116           CALL                     5
+              STORE_FAST               7 (grid1)
+
+119           LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (_define_support_grid + NULL|self)
+
+120           LOAD_FAST_LOAD_FAST     38 (x2, bw)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (cut)
+              LOAD_FAST                4 (clip)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (gridsize)
+
+119           CALL                     5
+              STORE_FAST               8 (grid2)
+
+123           LOAD_FAST_LOAD_FAST    120 (grid1, grid2)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object define_support at 0x0000014337B69A70, file "seaborn/_statistics.py", line 125>:
+125           RESUME                   0
+
+127           LOAD_FAST                2 (x2)
+              POP_JUMP_IF_NOT_NONE    18 (to L1)
+
+128           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_define_support_univariate + NULL|self)
+              LOAD_FAST_LOAD_FAST     19 (x1, weights)
+              CALL                     2
+              STORE_FAST               5 (support)
+              JUMP_FORWARD            18 (to L2)
+
+130   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_define_support_bivariate + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (x1, x2)
+              LOAD_FAST                3 (weights)
+              CALL                     3
+              STORE_FAST               5 (support)
+
+132   L2:     LOAD_FAST                4 (cache)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L3)
+
+133           LOAD_FAST_LOAD_FAST     80 (support, self)
+              STORE_ATTR               2 (support)
+
+135   L3:     LOAD_FAST                5 (support)
+              RETURN_VALUE
+
+Disassembly of <code object _fit at 0x00000143376A75D0, file "seaborn/_statistics.py", line 137>:
+137           RESUME                   0
+
+139           LOAD_CONST               1 ('bw_method')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (bw_method)
+              BUILD_MAP                1
+              STORE_FAST               3 (fit_kws)
+
+140           LOAD_FAST                2 (weights)
+              POP_JUMP_IF_NONE         4 (to L1)
+
+141           LOAD_FAST_LOAD_FAST     35 (weights, fit_kws)
+              LOAD_CONST               2 ('weights')
+              STORE_SUBSCR
+
+143   L1:     LOAD_GLOBAL              3 (gaussian_kde + NULL)
+              LOAD_FAST                1 (fit_data)
+              BUILD_TUPLE              1
+              BUILD_MAP                0
+              LOAD_FAST                3 (fit_kws)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              STORE_FAST               4 (kde)
+
+144           LOAD_FAST                4 (kde)
+              LOAD_ATTR                5 (set_bandwidth + NULL|self)
+              LOAD_FAST                4 (kde)
+              LOAD_ATTR                6 (factor)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (bw_adjust)
+              BINARY_OP                5 (*)
+              CALL                     1
+              POP_TOP
+
+146           LOAD_FAST                4 (kde)
+              RETURN_VALUE
+
+Disassembly of <code object _eval_univariate at 0x0000014337BD0030, file "seaborn/_statistics.py", line 148>:
+ 148           RESUME                   0
+
+ 150           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (support)
+               STORE_FAST               3 (support)
+
+ 151           LOAD_FAST                3 (support)
+               POP_JUMP_IF_NOT_NONE    16 (to L1)
+
+ 152           LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (define_support + NULL|self)
+               LOAD_FAST                1 (x)
+               LOAD_CONST               1 (False)
+               LOAD_CONST               2 (('cache',))
+               CALL_KW                  2
+               STORE_FAST               3 (support)
+
+ 154   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (_fit + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (x, weights)
+               CALL                     2
+               STORE_FAST               4 (kde)
+
+ 156           LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (cumulative)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       61 (to L6)
+
+ 157           LOAD_FAST                3 (support)
+               LOAD_CONST               3 (0)
+               BINARY_SUBSCR
+               STORE_FAST               5 (s_0)
+
+ 158           LOAD_GLOBAL              8 (np)
+               LOAD_ATTR               10 (array)
+               PUSH_NULL
+
+ 159           LOAD_FAST                3 (support)
+               GET_ITER
+
+ 158           LOAD_FAST_AND_CLEAR      6 (s_i)
+               SWAP                     2
+       L2:     BUILD_LIST               0
+               SWAP                     2
+
+ 159           GET_ITER
+       L3:     FOR_ITER                19 (to L4)
+               STORE_FAST_LOAD_FAST   100 (s_i, kde)
+               LOAD_ATTR               13 (integrate_box_1d + NULL|self)
+               LOAD_FAST_LOAD_FAST     86 (s_0, s_i)
+               CALL                     2
+               LIST_APPEND              2
+               JUMP_BACKWARD           21 (to L3)
+       L4:     END_FOR
+               POP_TOP
+
+ 158   L5:     SWAP                     2
+               STORE_FAST               6 (s_i)
+               CALL                     1
+               STORE_FAST               7 (density)
+
+ 164           LOAD_FAST_LOAD_FAST    115 (density, support)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+ 162   L6:     LOAD_FAST                4 (kde)
+               PUSH_NULL
+               LOAD_FAST                3 (support)
+               CALL                     1
+               STORE_FAST               7 (density)
+
+ 164           LOAD_FAST_LOAD_FAST    115 (density, support)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+ 158           SWAP                     2
+               STORE_FAST               6 (s_i)
+               RERAISE                  0
+ExceptionTable:
+  L2 to L5 -> L7 [4]
+
+Disassembly of <code object _eval_bivariate at 0x000001433781E2D0, file "seaborn/_statistics.py", line 166>:
+166           RESUME                   0
+
+168           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (support)
+              STORE_FAST               4 (support)
+
+169           LOAD_FAST                4 (support)
+              POP_JUMP_IF_NOT_NONE    16 (to L1)
+
+170           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (define_support + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (x1, x2)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               2 (('cache',))
+              CALL_KW                  3
+              STORE_FAST               4 (support)
+
+172   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (_fit + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (x1, x2)
+              BUILD_LIST               2
+              LOAD_FAST                3 (weights)
+              CALL                     2
+              STORE_FAST               5 (kde)
+
+174           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (cumulative)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      146 (to L6)
+
+176           LOAD_FAST                4 (support)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  103 (grid1, grid2)
+
+177           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (zeros)
+              PUSH_NULL
+              LOAD_FAST                6 (grid1)
+              LOAD_ATTR               12 (size)
+              LOAD_FAST                7 (grid2)
+              LOAD_ATTR               12 (size)
+              BUILD_TUPLE              2
+              CALL                     1
+              STORE_FAST               8 (density)
+
+178           LOAD_FAST                6 (grid1)
+              LOAD_ATTR               15 (min + NULL|self)
+              CALL                     0
+              LOAD_FAST                7 (grid2)
+              LOAD_ATTR               15 (min + NULL|self)
+              CALL                     0
+              BUILD_TUPLE              2
+              STORE_FAST               9 (p0)
+
+179           LOAD_GLOBAL             17 (enumerate + NULL)
+              LOAD_FAST                6 (grid1)
+              CALL                     1
+              GET_ITER
+      L2:     FOR_ITER                48 (to L5)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  171 (i, xi)
+
+180           LOAD_GLOBAL             17 (enumerate + NULL)
+              LOAD_FAST                7 (grid2)
+              CALL                     1
+              GET_ITER
+      L3:     FOR_ITER                28 (to L4)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  205 (j, xj)
+
+181           LOAD_FAST                5 (kde)
+              LOAD_ATTR               19 (integrate_box + NULL|self)
+              LOAD_FAST_LOAD_FAST    155 (p0, xi)
+              LOAD_FAST               13 (xj)
+              BUILD_TUPLE              2
+              CALL                     2
+              LOAD_FAST_LOAD_FAST    138 (density, i)
+              LOAD_FAST               12 (j)
+              BUILD_TUPLE              2
+              STORE_SUBSCR
+              JUMP_BACKWARD           30 (to L3)
+
+180   L4:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           50 (to L2)
+
+179   L5:     END_FOR
+              POP_TOP
+
+188           LOAD_FAST_LOAD_FAST    132 (density, support)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+185   L6:     LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               20 (meshgrid)
+              PUSH_NULL
+              LOAD_FAST                4 (support)
+              CALL_FUNCTION_EX         0
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  239 (xx1, xx2)
+
+186           LOAD_FAST                5 (kde)
+              PUSH_NULL
+              LOAD_FAST               14 (xx1)
+              LOAD_ATTR               23 (ravel + NULL|self)
+              CALL                     0
+              LOAD_FAST               15 (xx2)
+              LOAD_ATTR               23 (ravel + NULL|self)
+              CALL                     0
+              BUILD_LIST               2
+              CALL                     1
+              LOAD_ATTR               25 (reshape + NULL|self)
+              LOAD_FAST               14 (xx1)
+              LOAD_ATTR               26 (shape)
+              CALL                     1
+              STORE_FAST               8 (density)
+
+188           LOAD_FAST_LOAD_FAST    132 (density, support)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object __call__ at 0x0000014337BB6310, file "seaborn/_statistics.py", line 190>:
+190           RESUME                   0
+
+192           LOAD_FAST                2 (x2)
+              POP_JUMP_IF_NOT_NONE    17 (to L1)
+
+193           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_eval_univariate + NULL|self)
+              LOAD_FAST_LOAD_FAST     19 (x1, weights)
+              CALL                     2
+              RETURN_VALUE
+
+195   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_eval_bivariate + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (x1, x2)
+              LOAD_FAST                3 (weights)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object Histogram at 0x0000014337BB6550, file "seaborn/_statistics.py", line 200>:
+200           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Histogram')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (200)
+              STORE_NAME               3 (__firstlineno__)
+
+201           LOAD_CONST               2 ('Univariate and bivariate histogram estimator.')
+              STORE_NAME               4 (__doc__)
+
+204           NOP
+
+205           NOP
+
+206           NOP
+
+207           NOP
+
+208           NOP
+
+209           NOP
+
+202           LOAD_CONST              11 (('count', 'auto', None, None, False, False))
+              LOAD_CONST               4 (<code object __init__ at 0x0000014337BA17D0, file "seaborn/_statistics.py", line 202>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+255           LOAD_CONST               5 (<code object _define_bin_edges at 0x0000014337504090, file "seaborn/_statistics.py", line 255>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_define_bin_edges)
+
+276           LOAD_CONST              12 ((None, None, True))
+              LOAD_CONST               6 (<code object define_bin_params at 0x00000143375249E0, file "seaborn/_statistics.py", line 276>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (define_bin_params)
+
+336           LOAD_CONST               7 (<code object _eval_bivariate at 0x00000143374ED2E0, file "seaborn/_statistics.py", line 336>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (_eval_bivariate)
+
+368           LOAD_CONST               8 (<code object _eval_univariate at 0x00000143377F0C90, file "seaborn/_statistics.py", line 368>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (_eval_univariate)
+
+394           LOAD_CONST              13 ((None, None))
+              LOAD_CONST               9 (<code object __call__ at 0x0000014337BB6430, file "seaborn/_statistics.py", line 394>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (__call__)
+              LOAD_CONST              10 (('bin_kws', 'binrange', 'bins', 'binwidth', 'cumulative', 'discrete', 'stat'))
+              STORE_NAME              11 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x0000014337BA17D0, file "seaborn/_statistics.py", line 202>:
+202           RESUME                   0
+
+241           BUILD_LIST               0
+              LOAD_CONST               1 (('count', 'frequency', 'density', 'probability', 'proportion', 'percent'))
+              LIST_EXTEND              1
+              STORE_FAST               7 (stat_choices)
+
+244           LOAD_GLOBAL              1 (_check_argument + NULL)
+              LOAD_CONST               2 ('stat')
+              LOAD_FAST_LOAD_FAST    113 (stat_choices, stat)
+              CALL                     3
+              POP_TOP
+
+246           LOAD_FAST_LOAD_FAST     16 (stat, self)
+              STORE_ATTR               1 (stat)
+
+247           LOAD_FAST_LOAD_FAST     32 (bins, self)
+              STORE_ATTR               2 (bins)
+
+248           LOAD_FAST_LOAD_FAST     48 (binwidth, self)
+              STORE_ATTR               3 (binwidth)
+
+249           LOAD_FAST_LOAD_FAST     64 (binrange, self)
+              STORE_ATTR               4 (binrange)
+
+250           LOAD_FAST_LOAD_FAST     80 (discrete, self)
+              STORE_ATTR               5 (discrete)
+
+251           LOAD_FAST_LOAD_FAST     96 (cumulative, self)
+              STORE_ATTR               6 (cumulative)
+
+253           LOAD_CONST               3 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (bin_kws)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object _define_bin_edges at 0x0000014337504090, file "seaborn/_statistics.py", line 255>:
+255           RESUME                   0
+
+257           LOAD_FAST                5 (binrange)
+              POP_JUMP_IF_NOT_NONE    32 (to L1)
+
+258           LOAD_FAST                1 (x)
+              LOAD_ATTR                1 (min + NULL|self)
+              CALL                     0
+              LOAD_FAST                1 (x)
+              LOAD_ATTR                3 (max + NULL|self)
+              CALL                     0
+              STORE_FAST_STORE_FAST  135 (stop, start)
+              JUMP_FORWARD             4 (to L2)
+
+260   L1:     LOAD_FAST                5 (binrange)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  120 (start, stop)
+
+262   L2:     LOAD_FAST                6 (discrete)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L3)
+
+263           LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (arange)
+              PUSH_NULL
+              LOAD_FAST                7 (start)
+              LOAD_CONST               1 (0.5)
+              BINARY_OP               10 (-)
+              LOAD_FAST                8 (stop)
+              LOAD_CONST               2 (1.5)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               9 (bin_edges)
+
+274           LOAD_FAST                9 (bin_edges)
+              RETURN_VALUE
+
+264   L3:     LOAD_FAST                4 (binwidth)
+              POP_JUMP_IF_NONE       104 (to L6)
+
+265           LOAD_FAST                4 (binwidth)
+              STORE_FAST              10 (step)
+
+266           LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (arange)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST    120 (start, stop)
+              LOAD_FAST               10 (step)
+              BINARY_OP                0 (+)
+              LOAD_FAST               10 (step)
+              CALL                     3
+              STORE_FAST               9 (bin_edges)
+
+268           LOAD_FAST                9 (bin_edges)
+              LOAD_ATTR                3 (max + NULL|self)
+              CALL                     0
+              LOAD_FAST                8 (stop)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE        15 (to L4)
+              LOAD_GLOBAL              9 (len + NULL)
+              LOAD_FAST                9 (bin_edges)
+              CALL                     1
+              LOAD_CONST               3 (2)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       39 (to L5)
+
+269   L4:     LOAD_GLOBAL              4 (np)
+              LOAD_ATTR               10 (append)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST    153 (bin_edges, bin_edges)
+              LOAD_ATTR                3 (max + NULL|self)
+              CALL                     0
+              LOAD_FAST               10 (step)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               9 (bin_edges)
+
+274   L5:     LOAD_FAST                9 (bin_edges)
+              RETURN_VALUE
+
+271   L6:     LOAD_GLOBAL              4 (np)
+              LOAD_ATTR               12 (histogram_bin_edges)
+              PUSH_NULL
+
+272           LOAD_FAST_LOAD_FAST     19 (x, bins)
+              LOAD_FAST_LOAD_FAST     82 (binrange, weights)
+
+271           CALL                     4
+              STORE_FAST               9 (bin_edges)
+
+274           LOAD_FAST                9 (bin_edges)
+              RETURN_VALUE
+
+Disassembly of <code object define_bin_params at 0x00000143375249E0, file "seaborn/_statistics.py", line 276>:
+276            RESUME                   0
+
+278            LOAD_FAST                2 (x2)
+               POP_JUMP_IF_NOT_NONE   166 (to L2)
+
+280            LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (_define_bin_edges + NULL|self)
+
+281            LOAD_FAST_LOAD_FAST     19 (x1, weights)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (bins)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (binwidth)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (binrange)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (discrete)
+
+280            CALL                     6
+               STORE_FAST               5 (bin_edges)
+
+284            LOAD_GLOBAL             11 (isinstance + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (bins)
+               LOAD_GLOBAL             12 (str)
+               LOAD_GLOBAL             14 (Number)
+               BUILD_TUPLE              2
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       57 (to L1)
+
+285            LOAD_GLOBAL             17 (len + NULL)
+               LOAD_FAST                5 (bin_edges)
+               CALL                     1
+               LOAD_CONST               1 (1)
+               BINARY_OP               10 (-)
+               STORE_FAST               6 (n_bins)
+
+286            LOAD_FAST                5 (bin_edges)
+               LOAD_ATTR               19 (min + NULL|self)
+               CALL                     0
+               LOAD_FAST                5 (bin_edges)
+               LOAD_ATTR               21 (max + NULL|self)
+               CALL                     0
+               BUILD_TUPLE              2
+               STORE_FAST               7 (bin_range)
+
+287            LOAD_GLOBAL             23 (dict + NULL)
+               LOAD_FAST_LOAD_FAST    103 (n_bins, bin_range)
+               LOAD_CONST               2 (('bins', 'range'))
+               CALL_KW                  2
+               STORE_FAST               8 (bin_kws)
+               EXTENDED_ARG             1
+               JUMP_FORWARD           304 (to L14)
+
+289    L1:     LOAD_GLOBAL             23 (dict + NULL)
+               LOAD_FAST                5 (bin_edges)
+               LOAD_CONST               3 (('bins',))
+               CALL_KW                  1
+               STORE_FAST               8 (bin_kws)
+               EXTENDED_ARG             1
+               JUMP_FORWARD           293 (to L14)
+
+293    L2:     BUILD_LIST               0
+               STORE_FAST               5 (bin_edges)
+
+294            LOAD_GLOBAL             25 (enumerate + NULL)
+               LOAD_FAST_LOAD_FAST     18 (x1, x2)
+               BUILD_LIST               2
+               CALL                     1
+               GET_ITER
+       L3:     EXTENDED_ARG             1
+               FOR_ITER               256 (to L13)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST  154 (i, x)
+
+299            LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (bins)
+               STORE_FAST              11 (bins)
+
+300            LOAD_FAST               11 (bins)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       27 (to L4)
+               LOAD_GLOBAL             11 (isinstance + NULL)
+               LOAD_FAST               11 (bins)
+               LOAD_GLOBAL             12 (str)
+               LOAD_GLOBAL             14 (Number)
+               BUILD_TUPLE              2
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        1 (to L5)
+
+301    L4:     JUMP_FORWARD            47 (to L7)
+
+302    L5:     LOAD_GLOBAL             11 (isinstance + NULL)
+               LOAD_FAST_LOAD_FAST    185 (bins, i)
+               BINARY_SUBSCR
+               LOAD_GLOBAL             12 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        5 (to L6)
+
+303            LOAD_FAST_LOAD_FAST    185 (bins, i)
+               BINARY_SUBSCR
+               STORE_FAST              11 (bins)
+               JUMP_FORWARD            19 (to L7)
+
+304    L6:     LOAD_GLOBAL             17 (len + NULL)
+               LOAD_FAST               11 (bins)
+               CALL                     1
+               LOAD_CONST               4 (2)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        4 (to L7)
+
+305            LOAD_FAST_LOAD_FAST    185 (bins, i)
+               BINARY_SUBSCR
+               STORE_FAST              11 (bins)
+
+307    L7:     LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (binwidth)
+               STORE_FAST              12 (binwidth)
+
+308            LOAD_FAST               12 (binwidth)
+               POP_JUMP_IF_NOT_NONE     1 (to L8)
+
+309            JUMP_FORWARD            25 (to L9)
+
+310    L8:     LOAD_GLOBAL             11 (isinstance + NULL)
+               LOAD_FAST               12 (binwidth)
+               LOAD_GLOBAL             14 (Number)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L9)
+
+311            LOAD_FAST_LOAD_FAST    201 (binwidth, i)
+               BINARY_SUBSCR
+               STORE_FAST              12 (binwidth)
+
+313    L9:     LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (binrange)
+               STORE_FAST              13 (binrange)
+
+314            LOAD_FAST               13 (binrange)
+               POP_JUMP_IF_NOT_NONE     1 (to L10)
+
+315            JUMP_FORWARD            28 (to L11)
+
+316   L10:     LOAD_GLOBAL             11 (isinstance + NULL)
+               LOAD_FAST               13 (binrange)
+               LOAD_CONST               5 (0)
+               BINARY_SUBSCR
+               LOAD_GLOBAL             14 (Number)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L11)
+
+317            LOAD_FAST_LOAD_FAST    217 (binrange, i)
+               BINARY_SUBSCR
+               STORE_FAST              13 (binrange)
+
+319   L11:     LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (discrete)
+               STORE_FAST              14 (discrete)
+
+320            LOAD_GLOBAL             11 (isinstance + NULL)
+               LOAD_FAST               14 (discrete)
+               LOAD_GLOBAL             26 (bool)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         4 (to L12)
+
+321            LOAD_FAST_LOAD_FAST    233 (discrete, i)
+               BINARY_SUBSCR
+               STORE_FAST              14 (discrete)
+
+325   L12:     LOAD_FAST                5 (bin_edges)
+               LOAD_ATTR               29 (append + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (_define_bin_edges + NULL|self)
+
+326            LOAD_FAST_LOAD_FAST    163 (x, weights)
+               LOAD_FAST_LOAD_FAST    188 (bins, binwidth)
+               LOAD_FAST_LOAD_FAST    222 (binrange, discrete)
+
+325            CALL                     6
+               CALL                     1
+               POP_TOP
+               EXTENDED_ARG             1
+               JUMP_BACKWARD          259 (to L3)
+
+294   L13:     END_FOR
+               POP_TOP
+
+329            LOAD_GLOBAL             23 (dict + NULL)
+               LOAD_GLOBAL             31 (tuple + NULL)
+               LOAD_FAST                5 (bin_edges)
+               CALL                     1
+               LOAD_CONST               3 (('bins',))
+               CALL_KW                  1
+               STORE_FAST               8 (bin_kws)
+
+331   L14:     LOAD_FAST                4 (cache)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L15)
+
+332            LOAD_FAST_LOAD_FAST    128 (bin_kws, self)
+               STORE_ATTR              16 (bin_kws)
+
+334   L15:     LOAD_FAST                8 (bin_kws)
+               RETURN_VALUE
+
+Disassembly of <code object _eval_bivariate at 0x00000143374ED2E0, file "seaborn/_statistics.py", line 336>:
+336           RESUME                   0
+
+338           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (bin_kws)
+              STORE_FAST               4 (bin_kws)
+
+339           LOAD_FAST                4 (bin_kws)
+              POP_JUMP_IF_NOT_NONE    16 (to L1)
+
+340           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (define_bin_params + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (x1, x2)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               2 (('cache',))
+              CALL_KW                  3
+              STORE_FAST               4 (bin_kws)
+
+342   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               3 ('density')
+              COMPARE_OP              72 (==)
+              STORE_FAST               5 (density)
+
+344           LOAD_GLOBAL              6 (np)
+              LOAD_ATTR                8 (histogram2d)
+              PUSH_NULL
+
+345           LOAD_FAST_LOAD_FAST     18 (x1, x2)
+
+344           BUILD_TUPLE              2
+              BUILD_MAP                0
+
+345           LOAD_FAST                4 (bin_kws)
+
+344           DICT_MERGE               1
+
+345           LOAD_FAST_LOAD_FAST     53 (weights, density)
+
+344           LOAD_CONST               4 (('weights', 'density'))
+              BUILD_CONST_KEY_MAP      2
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              UNPACK_EX                1
+              STORE_FAST_STORE_FAST  103 (hist, bin_edges)
+
+348           LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               10 (outer)
+              PUSH_NULL
+
+349           LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               12 (diff)
+              PUSH_NULL
+              LOAD_FAST                7 (bin_edges)
+              LOAD_CONST               5 (0)
+              BINARY_SUBSCR
+              CALL                     1
+
+350           LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               12 (diff)
+              PUSH_NULL
+              LOAD_FAST                7 (bin_edges)
+              LOAD_CONST               6 (1)
+              BINARY_SUBSCR
+              CALL                     1
+
+348           CALL                     2
+              STORE_FAST               8 (area)
+
+353           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               7 ('probability')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE        16 (to L2)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               8 ('proportion')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       39 (to L3)
+
+354   L2:     LOAD_FAST                6 (hist)
+              LOAD_ATTR               15 (astype + NULL|self)
+              LOAD_GLOBAL             16 (float)
+              CALL                     1
+              LOAD_FAST                6 (hist)
+              LOAD_ATTR               19 (sum + NULL|self)
+              CALL                     0
+              BINARY_OP               11 (/)
+              STORE_FAST               6 (hist)
+              JUMP_FORWARD            98 (to L5)
+
+355   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               9 ('percent')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       42 (to L4)
+
+356           LOAD_FAST                6 (hist)
+              LOAD_ATTR               15 (astype + NULL|self)
+              LOAD_GLOBAL             16 (float)
+              CALL                     1
+              LOAD_FAST                6 (hist)
+              LOAD_ATTR               19 (sum + NULL|self)
+              CALL                     0
+              BINARY_OP               11 (/)
+              LOAD_CONST              10 (100)
+              BINARY_OP                5 (*)
+              STORE_FAST               6 (hist)
+              JUMP_FORWARD            40 (to L5)
+
+357   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST              11 ('frequency')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L5)
+
+358           LOAD_FAST                6 (hist)
+              LOAD_ATTR               15 (astype + NULL|self)
+              LOAD_GLOBAL             16 (float)
+              CALL                     1
+              LOAD_FAST                8 (area)
+              BINARY_OP               11 (/)
+              STORE_FAST               6 (hist)
+
+360   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (cumulative)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       77 (to L7)
+
+361           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST              12 (('density', 'frequency'))
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       33 (to L6)
+
+362           LOAD_FAST_LOAD_FAST    104 (hist, area)
+              BINARY_OP                5 (*)
+              LOAD_ATTR               23 (cumsum + NULL|self)
+              LOAD_CONST               5 (0)
+              LOAD_CONST              13 (('axis',))
+              CALL_KW                  1
+              LOAD_ATTR               23 (cumsum + NULL|self)
+              LOAD_CONST               6 (1)
+              LOAD_CONST              13 (('axis',))
+              CALL_KW                  1
+              STORE_FAST               6 (hist)
+
+366           LOAD_FAST_LOAD_FAST    103 (hist, bin_edges)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+364   L6:     LOAD_FAST                6 (hist)
+              LOAD_ATTR               23 (cumsum + NULL|self)
+              LOAD_CONST               5 (0)
+              LOAD_CONST              13 (('axis',))
+              CALL_KW                  1
+              LOAD_ATTR               23 (cumsum + NULL|self)
+              LOAD_CONST               6 (1)
+              LOAD_CONST              13 (('axis',))
+              CALL_KW                  1
+              STORE_FAST               6 (hist)
+
+366   L7:     LOAD_FAST_LOAD_FAST    103 (hist, bin_edges)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _eval_univariate at 0x00000143377F0C90, file "seaborn/_statistics.py", line 368>:
+368           RESUME                   0
+
+370           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (bin_kws)
+              STORE_FAST               3 (bin_kws)
+
+371           LOAD_FAST                3 (bin_kws)
+              POP_JUMP_IF_NOT_NONE    16 (to L1)
+
+372           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (define_bin_params + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (x, weights)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               2 (('weights', 'cache'))
+              CALL_KW                  3
+              STORE_FAST               3 (bin_kws)
+
+374   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               3 ('density')
+              COMPARE_OP              72 (==)
+              STORE_FAST               4 (density)
+
+375           LOAD_GLOBAL              6 (np)
+              LOAD_ATTR                8 (histogram)
+              PUSH_NULL
+
+376           LOAD_FAST                1 (x)
+
+375           BUILD_TUPLE              1
+              BUILD_MAP                0
+
+376           LOAD_FAST                3 (bin_kws)
+
+375           DICT_MERGE               1
+
+376           LOAD_FAST_LOAD_FAST     36 (weights, density)
+
+375           LOAD_CONST               4 (('weights', 'density'))
+              BUILD_CONST_KEY_MAP      2
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (hist, bin_edges)
+
+379           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               5 ('probability')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE        16 (to L2)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               6 ('proportion')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       39 (to L3)
+
+380   L2:     LOAD_FAST                5 (hist)
+              LOAD_ATTR               11 (astype + NULL|self)
+              LOAD_GLOBAL             12 (float)
+              CALL                     1
+              LOAD_FAST                5 (hist)
+              LOAD_ATTR               15 (sum + NULL|self)
+              CALL                     0
+              BINARY_OP               11 (/)
+              STORE_FAST               5 (hist)
+              JUMP_FORWARD           118 (to L5)
+
+381   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               7 ('percent')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       42 (to L4)
+
+382           LOAD_FAST                5 (hist)
+              LOAD_ATTR               11 (astype + NULL|self)
+              LOAD_GLOBAL             12 (float)
+              CALL                     1
+              LOAD_FAST                5 (hist)
+              LOAD_ATTR               15 (sum + NULL|self)
+              CALL                     0
+              BINARY_OP               11 (/)
+              LOAD_CONST               8 (100)
+              BINARY_OP                5 (*)
+              STORE_FAST               5 (hist)
+              JUMP_FORWARD            60 (to L5)
+
+383   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               9 ('frequency')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       44 (to L5)
+
+384           LOAD_FAST                5 (hist)
+              LOAD_ATTR               11 (astype + NULL|self)
+              LOAD_GLOBAL             12 (float)
+              CALL                     1
+              LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               16 (diff)
+              PUSH_NULL
+              LOAD_FAST                6 (bin_edges)
+              CALL                     1
+              BINARY_OP               11 (/)
+              STORE_FAST               5 (hist)
+
+386   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (cumulative)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       74 (to L7)
+
+387           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST              10 (('density', 'frequency'))
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       42 (to L6)
+
+388           LOAD_FAST                5 (hist)
+              LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               16 (diff)
+              PUSH_NULL
+              LOAD_FAST                6 (bin_edges)
+              CALL                     1
+              BINARY_OP                5 (*)
+              LOAD_ATTR               21 (cumsum + NULL|self)
+              CALL                     0
+              STORE_FAST               5 (hist)
+
+392           LOAD_FAST_LOAD_FAST     86 (hist, bin_edges)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+390   L6:     LOAD_FAST                5 (hist)
+              LOAD_ATTR               21 (cumsum + NULL|self)
+              CALL                     0
+              STORE_FAST               5 (hist)
+
+392   L7:     LOAD_FAST_LOAD_FAST     86 (hist, bin_edges)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object __call__ at 0x0000014337BB6430, file "seaborn/_statistics.py", line 394>:
+394           RESUME                   0
+
+396           LOAD_FAST                2 (x2)
+              POP_JUMP_IF_NOT_NONE    17 (to L1)
+
+397           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_eval_univariate + NULL|self)
+              LOAD_FAST_LOAD_FAST     19 (x1, weights)
+              CALL                     2
+              RETURN_VALUE
+
+399   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_eval_bivariate + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (x1, x2)
+              LOAD_FAST                3 (weights)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object ECDF at 0x0000014337B71F30, file "seaborn/_statistics.py", line 402>:
+402           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ECDF')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (402)
+              STORE_NAME               3 (__firstlineno__)
+
+403           LOAD_CONST               2 ('Univariate empirical cumulative distribution estimator.')
+              STORE_NAME               4 (__doc__)
+
+404           LOAD_CONST               9 (('proportion', False))
+              LOAD_CONST               3 (<code object __init__ at 0x000001433770D570, file "seaborn/_statistics.py", line 404>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+419           LOAD_CONST               4 (<code object _eval_bivariate at 0x0000014337B56870, file "seaborn/_statistics.py", line 419>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_eval_bivariate)
+
+423           LOAD_CONST               5 (<code object _eval_univariate at 0x0000014337815740, file "seaborn/_statistics.py", line 423>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (_eval_univariate)
+
+443           LOAD_CONST              10 ((None, None))
+              LOAD_CONST               7 (<code object __call__ at 0x00000143376337E0, file "seaborn/_statistics.py", line 443>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (__call__)
+              LOAD_CONST               8 (('complementary', 'stat'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001433770D570, file "seaborn/_statistics.py", line 404>:
+404           RESUME                   0
+
+415           LOAD_GLOBAL              1 (_check_argument + NULL)
+              LOAD_CONST               1 ('stat')
+              BUILD_LIST               0
+              LOAD_CONST               2 (('count', 'percent', 'proportion'))
+              LIST_EXTEND              1
+              LOAD_FAST                1 (stat)
+              CALL                     3
+              POP_TOP
+
+416           LOAD_FAST_LOAD_FAST     16 (stat, self)
+              STORE_ATTR               1 (stat)
+
+417           LOAD_FAST_LOAD_FAST     32 (complementary, self)
+              STORE_ATTR               2 (complementary)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object _eval_bivariate at 0x0000014337B56870, file "seaborn/_statistics.py", line 419>:
+419           RESUME                   0
+
+421           LOAD_GLOBAL              1 (NotImplementedError + NULL)
+              LOAD_CONST               1 ('Bivariate ECDF is not implemented')
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object _eval_univariate at 0x0000014337815740, file "seaborn/_statistics.py", line 423>:
+423           RESUME                   0
+
+425           LOAD_FAST                1 (x)
+              LOAD_ATTR                1 (argsort + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (sorter)
+
+426           LOAD_FAST_LOAD_FAST     19 (x, sorter)
+              BINARY_SUBSCR
+              STORE_FAST               1 (x)
+
+427           LOAD_FAST_LOAD_FAST     35 (weights, sorter)
+              BINARY_SUBSCR
+              STORE_FAST               2 (weights)
+
+428           LOAD_FAST                2 (weights)
+              LOAD_ATTR                3 (cumsum + NULL|self)
+              CALL                     0
+              STORE_FAST               4 (y)
+
+430           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               1 (('percent', 'proportion'))
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+431           LOAD_FAST_LOAD_FAST     68 (y, y)
+              LOAD_ATTR                7 (max + NULL|self)
+              CALL                     0
+              BINARY_OP               11 (/)
+              STORE_FAST               4 (y)
+
+432   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (stat)
+              LOAD_CONST               2 ('percent')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L2)
+
+433           LOAD_FAST                4 (y)
+              LOAD_CONST               3 (100)
+              BINARY_OP                5 (*)
+              STORE_FAST               4 (y)
+
+435   L2:     LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (r_)
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               12 (inf)
+              UNARY_NEGATIVE
+              LOAD_FAST                1 (x)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              STORE_FAST               1 (x)
+
+436           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (r_)
+              LOAD_CONST               4 (0)
+              LOAD_FAST                4 (y)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              STORE_FAST               4 (y)
+
+438           LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (complementary)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L3)
+
+439           LOAD_FAST                4 (y)
+              LOAD_ATTR                7 (max + NULL|self)
+              CALL                     0
+              LOAD_FAST                4 (y)
+              BINARY_OP               10 (-)
+              STORE_FAST               4 (y)
+
+441   L3:     LOAD_FAST_LOAD_FAST     65 (y, x)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object __call__ at 0x00000143376337E0, file "seaborn/_statistics.py", line 443>:
+443           RESUME                   0
+
+445           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (asarray)
+              PUSH_NULL
+              LOAD_FAST                1 (x1)
+              CALL                     1
+              STORE_FAST               1 (x1)
+
+446           LOAD_FAST                3 (weights)
+              POP_JUMP_IF_NOT_NONE    23 (to L1)
+
+447           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                4 (ones_like)
+              PUSH_NULL
+              LOAD_FAST                1 (x1)
+              CALL                     1
+              STORE_FAST               3 (weights)
+              JUMP_FORWARD            22 (to L2)
+
+449   L1:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (asarray)
+              PUSH_NULL
+              LOAD_FAST                3 (weights)
+              CALL                     1
+              STORE_FAST               3 (weights)
+
+451   L2:     LOAD_FAST                2 (x2)
+              POP_JUMP_IF_NOT_NONE    17 (to L3)
+
+452           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_eval_univariate + NULL|self)
+              LOAD_FAST_LOAD_FAST     19 (x1, weights)
+              CALL                     2
+              RETURN_VALUE
+
+454   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (_eval_bivariate + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (x1, x2)
+              LOAD_FAST                3 (weights)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object EstimateAggregator at 0x000001433772A6A0, file "seaborn/_statistics.py", line 457>:
+457           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('EstimateAggregator')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (457)
+              STORE_NAME               3 (__firstlineno__)
+
+459           LOAD_CONST               6 ((None,))
+              LOAD_CONST               3 (<code object __init__ at 0x0000014337BB6670, file "seaborn/_statistics.py", line 459>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+484           LOAD_CONST               4 (<code object __call__ at 0x00000143377F2BB0, file "seaborn/_statistics.py", line 484>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__call__)
+              LOAD_CONST               5 (('boot_kws', 'error_level', 'error_method', 'estimator'))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x0000014337BB6670, file "seaborn/_statistics.py", line 459>:
+459           RESUME                   0
+
+476           LOAD_FAST_LOAD_FAST     16 (estimator, self)
+              STORE_ATTR               0 (estimator)
+
+478           LOAD_GLOBAL              3 (_validate_errorbar_arg + NULL)
+              LOAD_FAST                2 (errorbar)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (method, level)
+
+479           LOAD_FAST_LOAD_FAST     64 (method, self)
+              STORE_ATTR               2 (error_method)
+
+480           LOAD_FAST_LOAD_FAST     80 (level, self)
+              STORE_ATTR               3 (error_level)
+
+482           LOAD_FAST_LOAD_FAST     48 (boot_kws, self)
+              STORE_ATTR               4 (boot_kws)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object __call__ at 0x00000143377F2BB0, file "seaborn/_statistics.py", line 484>:
+484           RESUME                   0
+
+486           LOAD_FAST_LOAD_FAST     18 (data, var)
+              BINARY_SUBSCR
+              STORE_FAST               3 (vals)
+
+487           LOAD_GLOBAL              1 (callable + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (estimator)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+490           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (estimator + NULL|self)
+              LOAD_FAST                3 (vals)
+              CALL                     1
+              STORE_FAST               4 (estimate)
+              JUMP_FORWARD            27 (to L2)
+
+492   L1:     LOAD_FAST                3 (vals)
+              LOAD_ATTR                5 (agg + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (estimator)
+              CALL                     1
+              STORE_FAST               4 (estimate)
+
+495   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (error_method)
+              POP_JUMP_IF_NOT_NONE    19 (to L3)
+
+496           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (nan)
+              COPY                     1
+              STORE_FAST_STORE_FAST   86 (err_min, err_max)
+              EXTENDED_ARG             1
+              JUMP_FORWARD           317 (to L9)
+
+497   L3:     LOAD_GLOBAL             13 (len + NULL)
+              LOAD_FAST                1 (data)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       19 (to L4)
+
+498           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (nan)
+              COPY                     1
+              STORE_FAST_STORE_FAST   86 (err_min, err_max)
+              EXTENDED_ARG             1
+              JUMP_FORWARD           283 (to L9)
+
+501   L4:     LOAD_GLOBAL              1 (callable + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (error_method)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L5)
+
+502           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (error_method + NULL|self)
+              LOAD_FAST                3 (vals)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (err_min, err_max)
+              JUMP_FORWARD           237 (to L9)
+
+505   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (error_method)
+              LOAD_CONST               3 ('sd')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       37 (to L6)
+
+506           LOAD_FAST                3 (vals)
+              LOAD_ATTR               15 (std + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (error_level)
+              BINARY_OP                5 (*)
+              STORE_FAST               7 (half_interval)
+
+507           LOAD_FAST_LOAD_FAST     71 (estimate, half_interval)
+              BINARY_OP               10 (-)
+              LOAD_FAST_LOAD_FAST     71 (estimate, half_interval)
+              BINARY_OP                0 (+)
+              STORE_FAST_STORE_FAST  101 (err_max, err_min)
+              JUMP_FORWARD           184 (to L9)
+
+508   L6:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (error_method)
+              LOAD_CONST               4 ('se')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       37 (to L7)
+
+509           LOAD_FAST                3 (vals)
+              LOAD_ATTR               19 (sem + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (error_level)
+              BINARY_OP                5 (*)
+              STORE_FAST               7 (half_interval)
+
+510           LOAD_FAST_LOAD_FAST     71 (estimate, half_interval)
+              BINARY_OP               10 (-)
+              LOAD_FAST_LOAD_FAST     71 (estimate, half_interval)
+              BINARY_OP                0 (+)
+              STORE_FAST_STORE_FAST  101 (err_max, err_min)
+              JUMP_FORWARD           131 (to L9)
+
+513   L7:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (error_method)
+              LOAD_CONST               5 ('pi')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L8)
+
+514           LOAD_GLOBAL             21 (_percentile_interval + NULL)
+              LOAD_FAST_LOAD_FAST     48 (vals, self)
+              LOAD_ATTR               16 (error_level)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (err_min, err_max)
+              JUMP_FORWARD            91 (to L9)
+
+515   L8:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (error_method)
+              LOAD_CONST               6 ('ci')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       75 (to L9)
+
+516           LOAD_FAST                1 (data)
+              LOAD_ATTR               23 (get + NULL|self)
+              LOAD_CONST               7 ('units')
+              LOAD_CONST               1 (None)
+              CALL                     2
+              STORE_FAST               8 (units)
+
+517           LOAD_GLOBAL             25 (bootstrap + NULL)
+              LOAD_FAST                3 (vals)
+              BUILD_TUPLE              1
+              LOAD_FAST_LOAD_FAST    128 (units, self)
+              LOAD_ATTR                2 (estimator)
+              LOAD_CONST               8 (('units', 'func'))
+              BUILD_CONST_KEY_MAP      2
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (boot_kws)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              STORE_FAST               9 (boots)
+
+518           LOAD_GLOBAL             21 (_percentile_interval + NULL)
+              LOAD_FAST_LOAD_FAST    144 (boots, self)
+              LOAD_ATTR               16 (error_level)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (err_min, err_max)
+
+520   L9:     LOAD_GLOBAL             28 (pd)
+              LOAD_ATTR               30 (Series)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     36 (var, estimate)
+              LOAD_FAST                2 (var)
+              FORMAT_SIMPLE
+              LOAD_CONST               9 ('min')
+              BUILD_STRING             2
+              LOAD_FAST_CHECK          5 (err_min)
+              LOAD_FAST                2 (var)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 ('max')
+              BUILD_STRING             2
+              LOAD_FAST_CHECK          6 (err_max)
+              BUILD_MAP                3
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object WeightedAggregator at 0x000001433772BC30, file "seaborn/_statistics.py", line 523>:
+523           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('WeightedAggregator')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (523)
+              STORE_NAME               3 (__firstlineno__)
+
+525           LOAD_CONST               6 ((None,))
+              LOAD_CONST               3 (<code object __init__ at 0x00000143376CD230, file "seaborn/_statistics.py", line 525>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+558           LOAD_CONST               4 (<code object __call__ at 0x0000014337510920, file "seaborn/_statistics.py", line 558>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__call__)
+              LOAD_CONST               5 (('boot_kws', 'error_level', 'error_method', 'estimator'))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x00000143376CD230, file "seaborn/_statistics.py", line 525>:
+525           RESUME                   0
+
+541           LOAD_FAST                1 (estimator)
+              LOAD_CONST               1 ('mean')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       16 (to L1)
+
+545           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               2 ("Weighted estimator must be 'mean', not ")
+              LOAD_FAST                1 (estimator)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('.')
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+546   L1:     LOAD_FAST_LOAD_FAST     16 (estimator, self)
+              STORE_ATTR               1 (estimator)
+
+548           LOAD_GLOBAL              5 (_validate_errorbar_arg + NULL)
+              LOAD_FAST                2 (errorbar)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (method, level)
+
+549           LOAD_FAST                4 (method)
+              POP_JUMP_IF_NONE        22 (to L2)
+              LOAD_FAST                4 (method)
+              LOAD_CONST               5 ('ci')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       16 (to L2)
+
+552           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               6 ("Error bar method must be 'ci', not ")
+              LOAD_FAST                4 (method)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('.')
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+553   L2:     LOAD_FAST_LOAD_FAST     64 (method, self)
+              STORE_ATTR               3 (error_method)
+
+554           LOAD_FAST_LOAD_FAST     80 (level, self)
+              STORE_ATTR               4 (error_level)
+
+556           LOAD_FAST_LOAD_FAST     48 (boot_kws, self)
+              STORE_ATTR               5 (boot_kws)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __call__ at 0x0000014337510920, file "seaborn/_statistics.py", line 558>:
+558           RESUME                   0
+
+560           LOAD_FAST_LOAD_FAST     18 (data, var)
+              BINARY_SUBSCR
+              STORE_FAST               3 (vals)
+
+561           LOAD_FAST                1 (data)
+              LOAD_CONST               1 ('weight')
+              BINARY_SUBSCR
+              STORE_FAST               4 (weights)
+
+563           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (average)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     52 (vals, weights)
+              LOAD_CONST               2 (('weights',))
+              CALL_KW                  2
+              STORE_FAST               5 (estimate)
+
+565           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (error_method)
+              LOAD_CONST               3 ('ci')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       66 (to L1)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                1 (data)
+              CALL                     1
+              LOAD_CONST               4 (1)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       51 (to L1)
+
+567           LOAD_CONST               5 (<code object error_func at 0x0000014337B72030, file "seaborn/_statistics.py", line 567>)
+              MAKE_FUNCTION
+              STORE_FAST               6 (error_func)
+
+570           LOAD_GLOBAL              9 (bootstrap + NULL)
+              LOAD_FAST_LOAD_FAST     52 (vals, weights)
+              BUILD_TUPLE              2
+              LOAD_CONST               6 ('func')
+              LOAD_FAST                6 (error_func)
+              BUILD_MAP                1
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (boot_kws)
+              DICT_MERGE               1
+              CALL_FUNCTION_EX         1
+              STORE_FAST               7 (boots)
+
+571           LOAD_GLOBAL             13 (_percentile_interval + NULL)
+              LOAD_FAST_LOAD_FAST    112 (boots, self)
+              LOAD_ATTR               14 (error_level)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  137 (err_min, err_max)
+              JUMP_FORWARD            17 (to L2)
+
+574   L1:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               16 (nan)
+              COPY                     1
+              STORE_FAST_STORE_FAST  137 (err_min, err_max)
+
+576   L2:     LOAD_GLOBAL             18 (pd)
+              LOAD_ATTR               20 (Series)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     37 (var, estimate)
+              LOAD_FAST                2 (var)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 ('min')
+              BUILD_STRING             2
+              LOAD_FAST_LOAD_FAST    130 (err_min, var)
+              FORMAT_SIMPLE
+              LOAD_CONST               8 ('max')
+              BUILD_STRING             2
+              LOAD_FAST                9 (err_max)
+              BUILD_MAP                3
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object error_func at 0x0000014337B72030, file "seaborn/_statistics.py", line 567>:
+567           RESUME                   0
+
+568           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (average)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (x, w)
+              LOAD_CONST               1 (('weights',))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object LetterValues at 0x0000014337BB06C0, file "seaborn/_statistics.py", line 579>:
+579           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('LetterValues')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (579)
+              STORE_NAME               3 (__firstlineno__)
+
+581           LOAD_CONST               2 (<code object __init__ at 0x00000143376E6290, file "seaborn/_statistics.py", line 581>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+619           LOAD_CONST               3 (<code object _compute_k at 0x00000143377F13D0, file "seaborn/_statistics.py", line 619>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (_compute_k)
+
+640           LOAD_CONST               4 (<code object __call__ at 0x00000143374ED6F0, file "seaborn/_statistics.py", line 640>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__call__)
+              LOAD_CONST               5 (('k_depth', 'outlier_prop', 'trust_alpha'))
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x00000143376E6290, file "seaborn/_statistics.py", line 581>:
+581           RESUME                   0
+
+605           BUILD_LIST               0
+              LOAD_CONST               1 (('tukey', 'proportion', 'trustworthy', 'full'))
+              LIST_EXTEND              1
+              STORE_FAST               4 (k_options)
+
+606           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (k_depth)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L1)
+
+607           LOAD_GLOBAL              5 (_check_argument + NULL)
+              LOAD_CONST               2 ('k_depth')
+              LOAD_FAST_LOAD_FAST     65 (k_options, k_depth)
+              CALL                     3
+              POP_TOP
+              JUMP_FORWARD            42 (to L2)
+
+608   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (k_depth)
+              LOAD_GLOBAL              6 (int)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        21 (to L2)
+
+610           LOAD_CONST               3 ('The `k_depth` parameter must be either an integer or string (one of ')
+
+611           LOAD_FAST                4 (k_options)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('), not ')
+              LOAD_FAST                1 (k_depth)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('.')
+
+610           BUILD_STRING             5
+
+609           STORE_FAST               5 (err)
+
+613           LOAD_GLOBAL              9 (TypeError + NULL)
+              LOAD_FAST                5 (err)
+              CALL                     1
+              RAISE_VARARGS            1
+
+615   L2:     LOAD_FAST_LOAD_FAST     16 (k_depth, self)
+              STORE_ATTR               5 (k_depth)
+
+616           LOAD_FAST_LOAD_FAST     32 (outlier_prop, self)
+              STORE_ATTR               6 (outlier_prop)
+
+617           LOAD_FAST_LOAD_FAST     48 (trust_alpha, self)
+              STORE_ATTR               7 (trust_alpha)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object _compute_k at 0x00000143377F13D0, file "seaborn/_statistics.py", line 619>:
+619           RESUME                   0
+
+622           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (k_depth)
+              LOAD_CONST               1 ('full')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       36 (to L1)
+
+624           LOAD_GLOBAL              3 (int + NULL)
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (log2)
+              PUSH_NULL
+              LOAD_FAST                1 (n)
+              CALL                     1
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               2 (k)
+              EXTENDED_ARG             1
+              JUMP_FORWARD           290 (to L5)
+
+625   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (k_depth)
+              LOAD_CONST               3 ('tukey')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       35 (to L2)
+
+627           LOAD_GLOBAL              3 (int + NULL)
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (log2)
+              PUSH_NULL
+              LOAD_FAST                1 (n)
+              CALL                     1
+              CALL                     1
+              LOAD_CONST               4 (3)
+              BINARY_OP               10 (-)
+              STORE_FAST               2 (k)
+              JUMP_FORWARD           239 (to L5)
+
+628   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (k_depth)
+              LOAD_CONST               5 ('proportion')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       79 (to L3)
+
+629           LOAD_GLOBAL              3 (int + NULL)
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (log2)
+              PUSH_NULL
+              LOAD_FAST                1 (n)
+              CALL                     1
+              CALL                     1
+              LOAD_GLOBAL              3 (int + NULL)
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (log2)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     16 (n, self)
+              LOAD_ATTR                8 (outlier_prop)
+              BINARY_OP                5 (*)
+              CALL                     1
+              CALL                     1
+              BINARY_OP               10 (-)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               2 (k)
+              JUMP_FORWARD           144 (to L5)
+
+630   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (k_depth)
+              LOAD_CONST               6 ('trustworthy')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      107 (to L4)
+
+631           LOAD_GLOBAL              4 (np)
+              LOAD_ATTR               10 (vectorize)
+              PUSH_NULL
+              LOAD_GLOBAL             13 (NormalDist + NULL)
+              CALL                     0
+              LOAD_ATTR               14 (inv_cdf)
+              CALL                     1
+              STORE_FAST               3 (normal_quantile_func)
+
+632           LOAD_CONST               7 (2)
+              LOAD_FAST                3 (normal_quantile_func)
+              PUSH_NULL
+              LOAD_CONST               2 (1)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (trust_alpha)
+              LOAD_CONST               7 (2)
+              BINARY_OP               11 (/)
+              BINARY_OP               10 (-)
+              CALL                     1
+              LOAD_CONST               7 (2)
+              BINARY_OP                8 (**)
+              BINARY_OP                5 (*)
+              STORE_FAST               4 (point_conf)
+
+633           LOAD_GLOBAL              3 (int + NULL)
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (log2)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     20 (n, point_conf)
+              BINARY_OP               11 (/)
+              CALL                     1
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               2 (k)
+              JUMP_FORWARD            21 (to L5)
+
+636   L4:     LOAD_GLOBAL              3 (int + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (k_depth)
+              CALL                     1
+              STORE_FAST               2 (k)
+
+638   L5:     LOAD_GLOBAL             19 (max + NULL)
+              LOAD_FAST                2 (k)
+              LOAD_CONST               2 (1)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __call__ at 0x00000143374ED6F0, file "seaborn/_statistics.py", line 640>:
+640           RESUME                   0
+
+642           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_compute_k + NULL|self)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (x)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               2 (k)
+
+643           LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (arange)
+              PUSH_NULL
+              LOAD_FAST                2 (k)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              LOAD_CONST               1 (1)
+              LOAD_CONST               2 (-1)
+              CALL                     3
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (arange)
+              PUSH_NULL
+              LOAD_CONST               3 (2)
+              LOAD_FAST                2 (k)
+              LOAD_CONST               3 (2)
+              BINARY_OP                0 (+)
+              CALL                     2
+              BUILD_TUPLE              2
+              STORE_FAST               3 (exp)
+
+644           LOAD_FAST                2 (k)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                8 (concatenate)
+              PUSH_NULL
+              LOAD_FAST                3 (exp)
+              LOAD_CONST               4 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                3 (exp)
+              LOAD_CONST               1 (1)
+              BINARY_SUBSCR
+              LOAD_CONST               1 (1)
+              LOAD_CONST               5 (None)
+              BINARY_SLICE
+              BUILD_LIST               2
+              CALL                     1
+              BINARY_OP               10 (-)
+              STORE_FAST               4 (levels)
+
+645           LOAD_CONST               6 (100)
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                8 (concatenate)
+              PUSH_NULL
+              LOAD_CONST               7 (0.5)
+              LOAD_FAST                3 (exp)
+              LOAD_CONST               4 (0)
+              BINARY_SUBSCR
+              BINARY_OP                8 (**)
+              LOAD_CONST               1 (1)
+              LOAD_CONST               7 (0.5)
+              LOAD_FAST                3 (exp)
+              LOAD_CONST               1 (1)
+              BINARY_SUBSCR
+              BINARY_OP                8 (**)
+              BINARY_OP               10 (-)
+              BUILD_LIST               2
+              CALL                     1
+              BINARY_OP                5 (*)
+              STORE_FAST               5 (percentiles)
+
+646           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (k_depth)
+              LOAD_CONST               8 ('full')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       10 (to L1)
+
+647           LOAD_CONST               4 (0)
+              LOAD_FAST                5 (percentiles)
+              LOAD_CONST               4 (0)
+              STORE_SUBSCR
+
+648           LOAD_CONST               6 (100)
+              LOAD_FAST                5 (percentiles)
+              LOAD_CONST               2 (-1)
+              STORE_SUBSCR
+
+649   L1:     LOAD_GLOBAL              4 (np)
+              LOAD_ATTR               12 (percentile)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     21 (x, percentiles)
+              CALL                     2
+              STORE_FAST               6 (values)
+
+650           LOAD_GLOBAL              4 (np)
+              LOAD_ATTR               14 (asarray)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     17 (x, x)
+              LOAD_FAST                6 (values)
+              LOAD_ATTR               17 (min + NULL|self)
+              CALL                     0
+              COMPARE_OP               2 (<)
+              LOAD_FAST_LOAD_FAST     22 (x, values)
+              LOAD_ATTR               19 (max + NULL|self)
+              CALL                     0
+              COMPARE_OP             132 (>)
+              BINARY_OP                7 (|)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_FAST               7 (fliers)
+
+651           LOAD_GLOBAL              4 (np)
+              LOAD_ATTR               12 (percentile)
+              PUSH_NULL
+              LOAD_FAST                1 (x)
+              LOAD_CONST               9 (50)
+              CALL                     2
+              STORE_FAST               8 (median)
+
+654           LOAD_FAST                2 (k)
+
+655           LOAD_FAST                4 (levels)
+
+656           LOAD_FAST                5 (percentiles)
+
+657           LOAD_FAST                6 (values)
+
+658           LOAD_FAST                7 (fliers)
+
+659           LOAD_FAST                8 (median)
+
+653           LOAD_CONST              10 (('k', 'levels', 'percs', 'values', 'fliers', 'median'))
+              BUILD_CONST_KEY_MAP      6
+              RETURN_VALUE
+
+Disassembly of <code object _percentile_interval at 0x0000014337BB6790, file "seaborn/_statistics.py", line 663>:
+663           RESUME                   0
+
+665           LOAD_CONST               1 (100)
+              LOAD_FAST                1 (width)
+              BINARY_OP               10 (-)
+              LOAD_CONST               2 (2)
+              BINARY_OP               11 (/)
+              STORE_FAST               2 (edge)
+
+666           LOAD_FAST                2 (edge)
+              LOAD_CONST               1 (100)
+              LOAD_FAST                2 (edge)
+              BINARY_OP               10 (-)
+              BUILD_TUPLE              2
+              STORE_FAST               3 (percentiles)
+
+667           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (nanpercentile)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      3 (data, percentiles)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _validate_errorbar_arg at 0x0000014337508260, file "seaborn/_statistics.py", line 670>:
+ 670            RESUME                   0
+
+ 673            LOAD_CONST               1 (95)
+
+ 674            LOAD_CONST               1 (95)
+
+ 675            LOAD_CONST               2 (1)
+
+ 676            LOAD_CONST               2 (1)
+
+ 672            LOAD_CONST               3 (('ci', 'pi', 'se', 'sd'))
+                BUILD_CONST_KEY_MAP      4
+                STORE_FAST               1 (DEFAULT_LEVELS)
+
+ 679            LOAD_CONST               4 ('`errorbar` must be a callable, string, or (string, number) tuple')
+                STORE_FAST               2 (usage)
+
+ 681            LOAD_FAST                0 (arg)
+                POP_JUMP_IF_NOT_NONE     1 (to L1)
+
+ 682            RETURN_CONST             6 ((None, None))
+
+ 683    L1:     LOAD_GLOBAL              1 (callable + NULL)
+                LOAD_FAST                0 (arg)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        4 (to L2)
+
+ 684            LOAD_FAST                0 (arg)
+                LOAD_CONST               5 (None)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+ 685    L2:     LOAD_GLOBAL              3 (isinstance + NULL)
+                LOAD_FAST                0 (arg)
+                LOAD_GLOBAL              4 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       21 (to L3)
+
+ 686            LOAD_FAST                0 (arg)
+                STORE_FAST               3 (method)
+
+ 687            LOAD_FAST                1 (DEFAULT_LEVELS)
+                LOAD_ATTR                7 (get + NULL|self)
+                LOAD_FAST                3 (method)
+                LOAD_CONST               5 (None)
+                CALL                     2
+                STORE_FAST               4 (level)
+                JUMP_FORWARD             5 (to L5)
+
+ 689    L3:     NOP
+
+ 690    L4:     LOAD_FAST                0 (arg)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   52 (method, level)
+
+ 694    L5:     LOAD_GLOBAL             15 (_check_argument + NULL)
+                LOAD_CONST               7 ('errorbar')
+                LOAD_GLOBAL             17 (list + NULL)
+                LOAD_FAST                1 (DEFAULT_LEVELS)
+                CALL                     1
+                LOAD_FAST                3 (method)
+                CALL                     3
+                POP_TOP
+
+ 695            LOAD_FAST                4 (level)
+                POP_JUMP_IF_NONE        32 (to L6)
+                LOAD_GLOBAL              3 (isinstance + NULL)
+                LOAD_FAST                4 (level)
+                LOAD_GLOBAL             18 (Number)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L6)
+
+ 696            LOAD_GLOBAL             11 (TypeError + NULL)
+                LOAD_FAST                2 (usage)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 698    L6:     LOAD_FAST_LOAD_FAST     52 (method, level)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+ 691            LOAD_GLOBAL              8 (ValueError)
+                LOAD_GLOBAL             10 (TypeError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       23 (to L10)
+                STORE_FAST               5 (err)
+
+ 692    L8:     LOAD_FAST                5 (err)
+                LOAD_ATTR               13 (__class__ + NULL|self)
+                LOAD_FAST                2 (usage)
+                CALL                     1
+                LOAD_FAST                5 (err)
+                RAISE_VARARGS            2
+
+  --    L9:     LOAD_CONST               5 (None)
+                STORE_FAST               5 (err)
+                DELETE_FAST              5 (err)
+                RERAISE                  1
+
+ 691   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L4 to L5 -> L7 [0]
+  L7 to L8 -> L11 [1] lasti
+  L8 to L9 -> L9 [1] lasti
+  L9 to L11 -> L11 [1] lasti

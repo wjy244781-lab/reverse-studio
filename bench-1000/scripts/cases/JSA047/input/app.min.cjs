@@ -1,0 +1,1 @@
+const n=Number(process.argv[2]);function chunk(o,r){const s=[];for(let t=0;t<o.length;t+=r)s.push(o.slice(t,t+r));return s}const result=chunk([1,2,n,4,5],Math.abs(n)%3+1);console.log(JSON.stringify(result));

@@ -1,0 +1,59 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              4 (configparser)
+              STORE_NAME               4 (configparser)
+
+  4           LOAD_NAME                4 (configparser)
+              LOAD_ATTR               10 (ConfigParser)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME               6 (cfg)
+
+  5           LOAD_NAME                6 (cfg)
+              LOAD_ATTR               15 (read_string + NULL|self)
+              LOAD_CONST               3 ('[app]\nlimit=')
+              LOAD_NAME                8 (str)
+              PUSH_NULL
+              LOAD_NAME                3 (n)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_CONST               4 ('\nenabled=yes')
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+
+  6           LOAD_NAME                6 (cfg)
+              LOAD_ATTR               19 (getint + NULL|self)
+              LOAD_CONST               5 ('app')
+              LOAD_CONST               6 ('limit')
+              CALL                     2
+              LOAD_NAME                6 (cfg)
+              LOAD_ATTR               21 (getboolean + NULL|self)
+              LOAD_CONST               5 ('app')
+              LOAD_CONST               7 ('enabled')
+              CALL                     2
+              BUILD_TUPLE              2
+              STORE_NAME              11 (result)
+
+  7           LOAD_NAME               12 (print)
+              PUSH_NULL
+              LOAD_NAME               11 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

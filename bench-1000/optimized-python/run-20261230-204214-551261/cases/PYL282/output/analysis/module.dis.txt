@@ -1,0 +1,242 @@
+  0           RESUME                   0
+
+  9           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (os)
+              STORE_NAME               0 (os)
+
+ 10           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (socket)
+              STORE_NAME               1 (socket)
+
+ 11           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              2 (_socket)
+              STORE_NAME               2 (_socket)
+
+ 12           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('Connection',))
+              IMPORT_NAME              3 (multiprocessing.connection)
+              IMPORT_FROM              4 (Connection)
+              STORE_NAME               4 (Connection)
+              POP_TOP
+
+ 13           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('get_spawning_popen',))
+              IMPORT_NAME              5 (multiprocessing.context)
+              IMPORT_FROM              6 (get_spawning_popen)
+              STORE_NAME               6 (get_spawning_popen)
+              POP_TOP
+
+ 15           LOAD_CONST               4 (1)
+              LOAD_CONST               5 (('register',))
+              IMPORT_NAME              7 (reduction)
+              IMPORT_FROM              8 (register)
+              STORE_NAME               8 (register)
+              POP_TOP
+
+ 18           LOAD_NAME                9 (hasattr)
+              PUSH_NULL
+              LOAD_NAME                1 (socket)
+              LOAD_CONST               6 ('CMSG_LEN')
+              CALL                     2
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       35 (to L1)
+              POP_TOP
+
+ 19           LOAD_NAME                9 (hasattr)
+              PUSH_NULL
+              LOAD_NAME                1 (socket)
+              LOAD_CONST               7 ('SCM_RIGHTS')
+              CALL                     2
+
+ 18           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L1)
+              POP_TOP
+
+ 20           LOAD_NAME                9 (hasattr)
+              PUSH_NULL
+              LOAD_NAME                1 (socket)
+              LOAD_ATTR                2 (socket)
+              LOAD_CONST               8 ('sendmsg')
+              CALL                     2
+
+ 17   L1:     STORE_NAME              10 (HAVE_SEND_HANDLE)
+
+ 24           LOAD_CONST               9 (<code object _mk_inheritable at 0x00000190E3150130, file "joblib/externals/loky/backend/_posix_reduction.py", line 24>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (_mk_inheritable)
+
+ 29           LOAD_CONST              10 (<code object DupFd at 0x00000190E2CAD230, file "joblib/externals/loky/backend/_posix_reduction.py", line 29>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (DupFd)
+
+ 45           LOAD_CONST              11 (<code object _reduce_socket at 0x00000190E3181920, file "joblib/externals/loky/backend/_posix_reduction.py", line 45>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_reduce_socket)
+
+ 50           LOAD_CONST              12 (<code object _rebuild_socket at 0x00000190E3196310, file "joblib/externals/loky/backend/_posix_reduction.py", line 50>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_rebuild_socket)
+
+ 55           LOAD_CONST              13 (<code object rebuild_connection at 0x00000190E2C3BEE0, file "joblib/externals/loky/backend/_posix_reduction.py", line 55>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (rebuild_connection)
+
+ 60           LOAD_CONST              14 (<code object reduce_connection at 0x00000190E31496B0, file "joblib/externals/loky/backend/_posix_reduction.py", line 60>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (reduce_connection)
+
+ 65           LOAD_NAME                8 (register)
+              PUSH_NULL
+              LOAD_NAME                1 (socket)
+              LOAD_ATTR                2 (socket)
+              LOAD_NAME               13 (_reduce_socket)
+              CALL                     2
+              POP_TOP
+
+ 66           LOAD_NAME                8 (register)
+              PUSH_NULL
+              LOAD_NAME                2 (_socket)
+              LOAD_ATTR                2 (socket)
+              LOAD_NAME               13 (_reduce_socket)
+              CALL                     2
+              POP_TOP
+
+ 67           LOAD_NAME                8 (register)
+              PUSH_NULL
+              LOAD_NAME                4 (Connection)
+              LOAD_NAME               16 (reduce_connection)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object _mk_inheritable at 0x00000190E3150130, file "joblib/externals/loky/backend/_posix_reduction.py", line 24>:
+ 24           RESUME                   0
+
+ 25           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (set_inheritable)
+              PUSH_NULL
+              LOAD_FAST                0 (fd)
+              LOAD_CONST               1 (True)
+              CALL                     2
+              POP_TOP
+
+ 26           LOAD_FAST                0 (fd)
+              RETURN_VALUE
+
+Disassembly of <code object DupFd at 0x00000190E2CAD230, file "joblib/externals/loky/backend/_posix_reduction.py", line 29>:
+ 29           RESUME                   0
+
+ 31           LOAD_GLOBAL              1 (get_spawning_popen + NULL)
+              CALL                     0
+              STORE_FAST               1 (popen_obj)
+
+ 32           LOAD_FAST                1 (popen_obj)
+              POP_JUMP_IF_NONE        32 (to L1)
+
+ 33           LOAD_FAST                1 (popen_obj)
+              LOAD_ATTR                3 (DupFd + NULL|self)
+              LOAD_FAST                1 (popen_obj)
+              LOAD_ATTR                5 (duplicate_for_child + NULL|self)
+              LOAD_FAST                0 (fd)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+ 34   L1:     LOAD_GLOBAL              6 (HAVE_SEND_HANDLE)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L2)
+
+ 35           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('resource_sharer',))
+              IMPORT_NAME              4 (multiprocessing)
+              IMPORT_FROM              5 (resource_sharer)
+              STORE_FAST               2 (resource_sharer)
+              POP_TOP
+
+ 37           LOAD_FAST                2 (resource_sharer)
+              LOAD_ATTR                3 (DupFd + NULL|self)
+              LOAD_FAST                0 (fd)
+              CALL                     1
+              RETURN_VALUE
+
+ 39   L2:     LOAD_GLOBAL             13 (TypeError + NULL)
+
+ 40           LOAD_CONST               3 ('Cannot pickle connection object. This object can only be passed when spawning a new process')
+
+ 39           CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object _reduce_socket at 0x00000190E3181920, file "joblib/externals/loky/backend/_posix_reduction.py", line 45>:
+ 45           RESUME                   0
+
+ 46           LOAD_GLOBAL              1 (DupFd + NULL)
+              LOAD_FAST                0 (s)
+              LOAD_ATTR                3 (fileno + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               1 (df)
+
+ 47           LOAD_GLOBAL              4 (_rebuild_socket)
+              LOAD_FAST_LOAD_FAST     16 (df, s)
+              LOAD_ATTR                6 (family)
+              LOAD_FAST                0 (s)
+              LOAD_ATTR                8 (type)
+              LOAD_FAST                0 (s)
+              LOAD_ATTR               10 (proto)
+              BUILD_TUPLE              4
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _rebuild_socket at 0x00000190E3196310, file "joblib/externals/loky/backend/_posix_reduction.py", line 50>:
+ 50           RESUME                   0
+
+ 51           LOAD_FAST                0 (df)
+              LOAD_ATTR                1 (detach + NULL|self)
+              CALL                     0
+              STORE_FAST               4 (fd)
+
+ 52           LOAD_GLOBAL              2 (socket)
+              LOAD_ATTR                4 (fromfd)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     65 (fd, family)
+              LOAD_FAST_LOAD_FAST     35 (type, proto)
+              CALL                     4
+              RETURN_VALUE
+
+Disassembly of <code object rebuild_connection at 0x00000190E2C3BEE0, file "joblib/externals/loky/backend/_posix_reduction.py", line 55>:
+ 55           RESUME                   0
+
+ 56           LOAD_FAST                0 (df)
+              LOAD_ATTR                1 (detach + NULL|self)
+              CALL                     0
+              STORE_FAST               3 (fd)
+
+ 57           LOAD_GLOBAL              3 (Connection + NULL)
+              LOAD_FAST_LOAD_FAST     49 (fd, readable)
+              LOAD_FAST                2 (writable)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object reduce_connection at 0x00000190E31496B0, file "joblib/externals/loky/backend/_posix_reduction.py", line 60>:
+ 60           RESUME                   0
+
+ 61           LOAD_GLOBAL              1 (DupFd + NULL)
+              LOAD_FAST                0 (conn)
+              LOAD_ATTR                3 (fileno + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               1 (df)
+
+ 62           LOAD_GLOBAL              4 (rebuild_connection)
+              LOAD_FAST_LOAD_FAST     16 (df, conn)
+              LOAD_ATTR                6 (readable)
+              LOAD_FAST                0 (conn)
+              LOAD_ATTR                8 (writable)
+              BUILD_TUPLE              3
+              BUILD_TUPLE              2
+              RETURN_VALUE

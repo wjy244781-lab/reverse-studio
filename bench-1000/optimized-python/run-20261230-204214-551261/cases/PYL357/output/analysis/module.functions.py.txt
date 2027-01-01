@@ -1,0 +1,10 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 279 行
+def _reconstruct(*args, **kwargs):
+    np_major_version = np.__version__[None:2]
+    if np_major_version == '1.':
+        from numpy.core.multiarray import _reconstruct as np_reconstruct
+    elif np_major_version == '2.':
+        from numpy._core.multiarray import _reconstruct as np_reconstruct
+    return np_reconstruct(*args, **kwargs)

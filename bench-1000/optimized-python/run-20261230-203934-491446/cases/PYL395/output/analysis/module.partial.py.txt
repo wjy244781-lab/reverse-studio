@@ -1,0 +1,267 @@
+from __future__ import annotations
+import re
+from typing import Any as typing_Any
+from typing import Iterable
+from typing import Optional
+from typing import Sequence
+from typing import TYPE_CHECKING
+from typing import TypeVar
+from typing import Union
+from operators import CONTAINED_BY
+from operators import CONTAINS
+from operators import OVERLAP
+from  import types as sqltypes
+from  import util
+from sql import expression
+from sql import operators
+from sql.visitors import InternalTraversal
+if TYPE_CHECKING:
+    from engine.interfaces import Dialect
+    from sql._typing import _ColumnExpressionArgument
+    from sql._typing import _TypeEngineArgument
+    from sql.elements import ColumnElement
+    from sql.elements import Grouping
+    from sql.expression import BindParameter
+    from sql.operators import OperatorType
+    from sql.selectable import _SelectIterable
+    from sql.type_api import _BindProcessorType
+    from sql.type_api import _LiteralProcessorType
+    from sql.type_api import _ResultProcessorType
+    from sql.type_api import TypeEngine
+    from sql.visitors import _TraverseInternalsType
+from util.typing import Self
+_T = '_T'(bound = typing_Any)
+
+def Any(other, arrexpr, operator = operators.eq):
+    '''A synonym for the ARRAY-level :meth:`.ARRAY.Comparator.any` method.
+See that method for details.
+
+'''
+    return arrexpr.any(other, operator)
+
+
+def All(other, arrexpr, operator = operators.eq):
+    '''A synonym for the ARRAY-level :meth:`.ARRAY.Comparator.all` method.
+See that method for details.
+
+'''
+    return arrexpr.all(other, operator)
+
+
+def array():
+    '''array'''
+    __doc__ = 'A PostgreSQL ARRAY literal.\n\nThis is used to produce ARRAY literals in SQL expressions, e.g.::\n\n    from sqlalchemy.dialects.postgresql import array\n    from sqlalchemy.dialects import postgresql\n    from sqlalchemy import select, func\n\n    stmt = select(array([1, 2]) + array([3, 4, 5]))\n\n    print(stmt.compile(dialect=postgresql.dialect()))\n\nProduces the SQL:\n\n.. sourcecode:: sql\n\n    SELECT ARRAY[%(param_1)s, %(param_2)s] ||\n        ARRAY[%(param_3)s, %(param_4)s, %(param_5)s]) AS anon_1\n\nAn instance of :class:`.array` will always have the datatype\n:class:`_types.ARRAY`.  The "inner" type of the array is inferred from the\nvalues present, unless the :paramref:`_postgresql.array.type_` keyword\nargument is passed::\n\n    array(["foo", "bar"], type_=CHAR)\n\nWhen constructing an empty array, the :paramref:`_postgresql.array.type_`\nargument is particularly important as PostgreSQL server typically requires\na cast to be rendered for the inner type in order to render an empty array.\nSQLAlchemy\'s compilation for the empty array will produce this cast so\nthat::\n\n    stmt = array([], type_=Integer)\n    print(stmt.compile(dialect=postgresql.dialect()))\n\nProduces:\n\n.. sourcecode:: sql\n\n    ARRAY[]::INTEGER[]\n\nAs required by PostgreSQL for empty arrays.\n\n.. versionadded:: 2.0.40 added support to render empty PostgreSQL array\n   literals with a required cast.\n\nMultidimensional arrays are produced by nesting :class:`.array` constructs.\nThe dimensionality of the final :class:`_types.ARRAY`\ntype is calculated by\nrecursively adding the dimensions of the inner :class:`_types.ARRAY`\ntype::\n\n    stmt = select(\n        array(\n            [array([1, 2]), array([3, 4]), array([column("q"), column("x")])]\n        )\n    )\n    print(stmt.compile(dialect=postgresql.dialect()))\n\nProduces:\n\n.. sourcecode:: sql\n\n    SELECT ARRAY[\n        ARRAY[%(param_1)s, %(param_2)s],\n        ARRAY[%(param_3)s, %(param_4)s],\n        ARRAY[q, x]\n    ] AS anon_1\n\n.. versionadded:: 1.3.6 added support for multidimensional array literals\n\n.. seealso::\n\n    :class:`_postgresql.ARRAY`\n\n'
+    __visit_name__ = 'array'
+    stringify_dialect = 'postgresql'
+    _traverse_internals: '_TraverseInternalsType' = [
+        ('clauses', InternalTraversal.dp_clauseelement_tuple),
+        ('type', InternalTraversal.dp_type)]
+    
+    def __init__(self, clauses, *, type_ = None, **kw):
+        '''Construct an ARRAY literal.
+
+:param clauses: iterable, such as a list, containing elements to be
+ rendered in the array
+:param type\\_: optional type.  If omitted, the type is inferred
+ from the contents of the array.
+
+'''
+        __class__().__init__(*(operators.comma_op, *clauses), **{ })
+        if type_ is not None:
+            pass
+        elif self.clauses:
+            pass
+        
+        main_type = sqltypes.NULLTYPE
+        if isinstance(main_type, ARRAY):
+            self.type = main_type.item_type(dimensions = main_type.dimensions + 1 if main_type.dimensions is not None else 2)
+        return None
+        self.type = ARRAY(main_type)
+
+    _select_iterable = property()
+    
+    def _bind_param(self, operator, obj, type_ = None, _assume_scalar = False):
+        if _assume_scalar or operator is operators.getitem:
+            pass
+        return None(obj, _compared_to_operator = operator, type_ = type_, _compared_to_type = self.type, unique = True)
+        return None([ operator(o, _assume_scalar = True, type_ = type_) for None in obj ])
+        expression.BindParameter
+
+    
+    def self_group(self, against = None):
+        if against in (operators.any_op, operators.all_op, operators.getitem):
+            pass
+        return expression.Grouping(self)
+        return self
+
+    __static_attributes__ = ('type',)
+    __classcell__ = __class__
+    return __class__
+
+array = <NODE:27>(array, 'array', expression.ExpressionClauseList[_T])
+
+def ARRAY():
+    '''ARRAY'''
+    __doc__ = 'PostgreSQL ARRAY type.\n\nThe :class:`_postgresql.ARRAY` type is constructed in the same way\nas the core :class:`_types.ARRAY` type; a member type is required, and a\nnumber of dimensions is recommended if the type is to be used for more\nthan one dimension::\n\n    from sqlalchemy.dialects import postgresql\n\n    mytable = Table(\n        "mytable",\n        metadata,\n        Column("data", postgresql.ARRAY(Integer, dimensions=2)),\n    )\n\nThe :class:`_postgresql.ARRAY` type provides all operations defined on the\ncore :class:`_types.ARRAY` type, including support for "dimensions",\nindexed access, and simple matching such as\n:meth:`.types.ARRAY.Comparator.any` and\n:meth:`.types.ARRAY.Comparator.all`.  :class:`_postgresql.ARRAY`\nclass also\nprovides PostgreSQL-specific methods for containment operations, including\n:meth:`.postgresql.ARRAY.Comparator.contains`\n:meth:`.postgresql.ARRAY.Comparator.contained_by`, and\n:meth:`.postgresql.ARRAY.Comparator.overlap`, e.g.::\n\n    mytable.c.data.contains([1, 2])\n\nIndexed access is one-based by default, to match that of PostgreSQL;\nfor zero-based indexed access, set\n:paramref:`_postgresql.ARRAY.zero_indexes`.\n\nAdditionally, the :class:`_postgresql.ARRAY`\ntype does not work directly in\nconjunction with the :class:`.ENUM` type.  For a workaround, see the\nspecial type at :ref:`postgresql_array_of_enum`.\n\n.. container:: topic\n\n    **Detecting Changes in ARRAY columns when using the ORM**\n\n    The :class:`_postgresql.ARRAY` type, when used with the SQLAlchemy ORM,\n    does not detect in-place mutations to the array. In order to detect\n    these, the :mod:`sqlalchemy.ext.mutable` extension must be used, using\n    the :class:`.MutableList` class::\n\n        from sqlalchemy.dialects.postgresql import ARRAY\n        from sqlalchemy.ext.mutable import MutableList\n\n\n        class SomeOrmClass(Base):\n            # ...\n\n            data = Column(MutableList.as_mutable(ARRAY(Integer)))\n\n    This extension will allow "in-place" changes such to the array\n    such as ``.append()`` to produce events which will be detected by the\n    unit of work.  Note that changes to elements **inside** the array,\n    including subarrays that are mutated in place, are **not** detected.\n\n    Alternatively, assigning a new array value to an ORM element that\n    replaces the old one will always trigger a change event.\n\n.. seealso::\n\n    :class:`_types.ARRAY` - base array type\n\n    :class:`_postgresql.array` - produces a literal array value.\n\n'
+    
+    def __init__(self, item_type, as_tuple = False, dimensions = None, zero_indexes = False):
+        '''Construct an ARRAY.
+
+E.g.::
+
+  Column("myarray", ARRAY(Integer))
+
+Arguments are:
+
+:param item_type: The data type of items of this array. Note that
+  dimensionality is irrelevant here, so multi-dimensional arrays like
+  ``INTEGER[][]``, are constructed as ``ARRAY(Integer)``, not as
+  ``ARRAY(ARRAY(Integer))`` or such.
+
+:param as_tuple=False: Specify whether return results
+  should be converted to tuples from lists. DBAPIs such
+  as psycopg2 return lists by default. When tuples are
+  returned, the results are hashable.
+
+:param dimensions: if non-None, the ARRAY will assume a fixed
+ number of dimensions.  This will cause the DDL emitted for this
+ ARRAY to include the exact number of bracket clauses ``[]``,
+ and will also optimize the performance of the type overall.
+ Note that PG arrays are always implicitly "non-dimensioned",
+ meaning they can store any number of dimensions no matter how
+ they were declared.
+
+:param zero_indexes=False: when True, index values will be converted
+ between Python zero-based and PostgreSQL one-based indexes, e.g.
+ a value of one will be added to all index values before passing
+ to the database.
+
+'''
+        if isinstance(item_type, ARRAY):
+            pass
+        raise ValueError('Do not nest ARRAY types; ARRAY(basetype) handles multi-dimensional arrays of basetype')
+        if isinstance(item_type, type):
+            pass
+        item_type = item_type()
+        self.item_type = item_type
+        self.as_tuple = as_tuple
+        self.dimensions = dimensions
+        self.zero_indexes = zero_indexes
+
+    
+    def Comparator():
+        '''ARRAY.Comparator'''
+        __doc__ = 'Define comparison operations for :class:`_types.ARRAY`.\n\nNote that these operations are in addition to those provided\nby the base :class:`.types.ARRAY.Comparator` class, including\n:meth:`.types.ARRAY.Comparator.any` and\n:meth:`.types.ARRAY.Comparator.all`.\n\n'
+        
+        def contains(self, other, **kwargs):
+            '''Boolean expression.  Test if elements are a superset of the
+elements of the argument array expression.
+
+kwargs may be ignored by this operator but are required for API
+conformance.
+'''
+            return CONTAINS(other, result_type = sqltypes.Boolean)
+
+        
+        def contained_by(self, other):
+            '''Boolean expression.  Test if elements are a proper subset of the
+elements of the argument array expression.
+'''
+            return CONTAINED_BY(other, result_type = sqltypes.Boolean)
+
+        
+        def overlap(self, other):
+            '''Boolean expression.  Test if array has elements in common with
+an argument array expression.
+'''
+            return OVERLAP(other, result_type = sqltypes.Boolean)
+
+
+    Comparator = <NODE:27>(Comparator, 'Comparator', sqltypes.ARRAY.Comparator[_T])
+    comparator_factory = Comparator
+    _against_native_enum = util.memoized_property()
+    
+    def literal_processor(self, dialect):
+        item_proc = self.item_type.dialect_impl(dialect).literal_processor(dialect)
+        if item_proc is None:
+            pass
+        return None
+        
+        def to_str(elements):
+            return f'''ARRAY[{', '.join(elements)}]'''
+
+        
+        def process(value):
+            inner = self._apply_item_processor(value, item_proc, self.dimensions, to_str)
+            return inner
+
+        return process
+
+    
+    def bind_processor(self, dialect):
+        item_proc = self.item_type.dialect_impl(dialect).bind_processor(dialect)
+        
+        def process(value):
+            if value is None:
+                pass
+            return value
+            return self._apply_item_processor(value, item_proc, self.dimensions, list)
+
+        return process
+
+    
+    def result_processor(self, dialect, coltype):
+        item_proc = self.item_type.dialect_impl(dialect).result_processor(dialect, coltype)
+        
+        def process(value):
+            if value is None:
+                pass
+            return value
+            if self.as_tuple:
+                pass
+            return self._apply_item_processor(value, item_proc, self.dimensions, tuple)
+            return None(None, None, None, list)
+
+        if self._against_native_enum:
+            super_rp = process
+            pattern = re.compile('^{(.*)}$')
+            
+            def handle_raw_string(value):
+                inner = pattern.match(value).group(1)
+                return _split_enum_values(inner)
+
+        
+        def process(value):
+            if value is None:
+                pass
+            return value
+            if isinstance(value, str):
+                pass
+            return super_rp(handle_raw_string(value))
+            return None(value)
+
+        return process
+
+
+ARRAY = <NODE:27>(ARRAY, 'ARRAY', sqltypes.ARRAY[_T])
+
+def _split_enum_values(array_string):
+    if '"' not in array_string:
+        if array_string:
+            pass
+        return array_string.split(',')
+    return []
+    text = array_string.replace('\\"', '_$ESC_QUOTE$_')
+    text = text.replace('\\\\', '\\')
+    result = []
+    on_quotes = re.split('(")', text)
+    in_quotes = False
+    for tok in on_quotes:
+        if tok == '"':
+            in_quotes = not in_quotes
+            continue
+        if in_quotes:
+            result.append(tok.replace('_$ESC_QUOTE$_', '"'))
+            continue
+        result.extend(re.findall('([^\\s,]+),?', tok))
+    return result

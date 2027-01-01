@@ -1,0 +1,15 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 92 行
+def _replace_attr_charref(match):
+    ref = match.group(0)
+    if ref.startswith('&#'):
+        return unescape(ref)
+    if not ref.endswith('='):
+        if ref[1:None] in html5_entities:
+            return unescape(ref)
+    return ref
+
+# 原文件第 104 行
+def _unescape_attrvalue(s):
+    return attr_charref.sub(_replace_attr_charref, s)

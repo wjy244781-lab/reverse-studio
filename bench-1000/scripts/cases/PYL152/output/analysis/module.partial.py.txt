@@ -1,0 +1,194 @@
+'''Library that exposes various tables found in the StringPrep RFC 3454.
+
+There are two kinds of tables: sets, for which a member test is provided,
+and mappings, for which a mapping function is provided.
+'''
+from unicodedata import ucd_3_2_0 as unicodedata
+if not unicodedata.unidata_version == '3.2.0':
+    pass
+raise AssertionError
+
+def in_table_a1(code):
+    if unicodedata.category(code) != 'Cn':
+        pass
+    return False
+    c = ord(code)
+    if 64976 <= c and c < 65008:
+        return False
+    return c & 65535 not in (65534, 65535)
+
+b1_set = set([
+    173,
+    847,
+    6150,
+    6155,
+    6156,
+    6157,
+    8203,
+    8204,
+    8205,
+    8288,
+    65279] + list(range(65024, 65040)))
+
+def in_table_b1(code):
+    return ord(code) in b1_set
+
+b3_exceptions = {
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{ },
+    **{
+        120742: 'χ',
+        120743: 'ψ',
+        120744: 'ω',
+        120763: 'σ' } }
+
+def map_table_b3(code):
+    r = b3_exceptions.get(ord(code))
+    if r is not None:
+        pass
+    return r
+    return code.lower()
+
+
+def map_table_b2(a):
+    al = map_table_b3(a)
+    b = unicodedata.normalize('NFKC', al)
+    bl = ''.join([ map_table_b3(ch) for None in b ])
+    c = unicodedata.normalize('NFKC', bl)
+    if b != c:
+        pass
+    return c
+    return al
+
+
+def in_table_c11(code):
+    return code == ' '
+
+
+def in_table_c12(code):
+    if unicodedata.category(code) == 'Zs':
+        unicodedata.category(code) == 'Zs'
+    return code != ' '
+
+
+def in_table_c11_c12(code):
+    return unicodedata.category(code) == 'Zs'
+
+
+def in_table_c21(code):
+    if ord(code) < 128:
+        ord(code) < 128
+    return unicodedata.category(code) == 'Cc'
+
+c22_specials = set([
+    1757,
+    1807,
+    6158,
+    8204,
+    8205,
+    8232,
+    8233,
+    65279] + list(range(8288, 8292)) + list(range(8298, 8304)) + list(range(65529, 65533)) + list(range(119155, 119163)))
+
+def in_table_c22(code):
+    c = ord(code)
+    if c < 128:
+        pass
+    return False
+    if unicodedata.category(code) == 'Cc':
+        pass
+    return True
+    return c in c22_specials
+
+
+def in_table_c21_c22(code):
+    if not unicodedata.category(code) == 'Cc':
+        unicodedata.category(code) == 'Cc'
+    return ord(code) in c22_specials
+
+
+def in_table_c3(code):
+    return unicodedata.category(code) == 'Co'
+
+
+def in_table_c4(code):
+    c = ord(code)
+    if c < 64976:
+        pass
+    return False
+    if c < 65008:
+        pass
+    return True
+    return ord(code) & 65535 in (65534, 65535)
+
+
+def in_table_c5(code):
+    return unicodedata.category(code) == 'Cs'
+
+c6_set = set(range(65529, 65534))
+
+def in_table_c6(code):
+    return ord(code) in c6_set
+
+c7_set = set(range(12272, 12284))
+
+def in_table_c7(code):
+    return ord(code) in c7_set
+
+c8_set = set([
+    832,
+    833,
+    8206,
+    8207] + list(range(8234, 8239)) + list(range(8298, 8304)))
+
+def in_table_c8(code):
+    return ord(code) in c8_set
+
+c9_set = set([
+    917505] + list(range(917536, 917632)))
+
+def in_table_c9(code):
+    return ord(code) in c9_set
+
+
+def in_table_d1(code):
+    return unicodedata.bidirectional(code) in ('R', 'AL')
+
+
+def in_table_d2(code):
+    return unicodedata.bidirectional(code) == 'L'

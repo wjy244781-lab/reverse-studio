@@ -1,0 +1,58 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_NAME                4 (abs)
+              PUSH_NULL
+              LOAD_NAME                3 (n)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_NAME               5 (k)
+
+  4           LOAD_CONST               3 ((0, 1))
+              UNPACK_SEQUENCE          2
+              STORE_NAME               6 (x)
+              STORE_NAME               7 (y)
+
+  5           LOAD_NAME                8 (range)
+              PUSH_NULL
+              LOAD_NAME                5 (k)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                11 (to L2)
+              STORE_NAME               9 (_)
+
+  6           LOAD_NAME                7 (y)
+              LOAD_NAME                6 (x)
+              LOAD_NAME                7 (y)
+              BINARY_OP                0 (+)
+              SWAP                     2
+              STORE_NAME               6 (x)
+              STORE_NAME               7 (y)
+              JUMP_BACKWARD           13 (to L1)
+
+  5   L2:     END_FOR
+              POP_TOP
+
+  7           LOAD_NAME                6 (x)
+              STORE_NAME              10 (result)
+
+  8           LOAD_NAME               11 (print)
+              PUSH_NULL
+              LOAD_NAME               10 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

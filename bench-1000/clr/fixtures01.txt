@@ -1,0 +1,31 @@
+# Control flow, sequences and data processing
+1 :: 带符号十进制数位反转 :: int m=Math.Abs(n*103+70),t=0; do{t=t*10+m%10;m/=10;}while(m>0);return n<0?-t:t;
+2 :: 迭代斐波那契数对 :: int a=0,b=1;for(int i=0;i<Math.Abs(n)+5;i++){int prev=a;a=b;b+=prev;}return a+","+b;
+3 :: 递归累乘与早返回 :: return Product(1,Math.Abs(n)+1); :: static long Product(int a,int b){if(a==b)return a;int m=(a+b)/2;return Product(a,m)*Product(m+1,b);}
+4 :: 组合数三角形按列更新 :: int[] a=new int[12];a[0]=1;for(int r=1;r<=3+Math.Abs(n);r++)for(int i=r;i>=1;i--)a[i]+=a[i-1];return string.Join(":",a);
+5 :: 浮点迭代与容差停止 :: double x=Math.Abs(n)+0.25,y=x;for(int i=0;i<40;i++){double old=y;y=(x/y+y)/2;if(Math.Abs(old-y)<1e-7) break;}return y.ToString("F7");
+6 :: 十进制定点金额分摊 :: decimal total=n*9.87m+2.3m; decimal share=Math.Round(total/7m,2,MidpointRounding.AwayFromZero);return $"{share:F2}/{total-6*share:F2}";
+7 :: 受检整型溢出后备路径 :: try {return checked(n*900000000);}catch(OverflowException){return (long)n*900000000L;}
+8 :: 空值传播和缺省值 :: int? first=s.Length==0?(int?)null:(int)s[0];return (first?.ToString("X2")??"NA")+"-"+((first+n)??-1);
+9 :: 多分支与条件贯穿 :: int score=0;foreach(char c in s){switch(char.ToLowerInvariant(c)){case 'a':case 'e':score+=2;break;case 'b':score+=3;goto case '-';case '-':score--;break;default:if(char.IsDigit(c))score+=c-'0';break;}}return score;
+10 :: 分段税率计算 :: decimal basePay=1000+n*93;return basePay<800?0m:basePay<1200?(basePay-800)*0.12m:48m+(basePay-1200)*0.25m;
+11 :: 双指针回文区间选择 :: string t=s.ToLowerInvariant();string best="";for(int i=0;i<t.Length;i++)for(int j=i;j<t.Length;j++){int l=i,r=j;while(l<r&&t[l]==t[r]){l++;r--;}if(l>=r&&j-i+1>best.Length)best=t.Substring(i,j-i+1);}return best;
+12 :: 游程压缩字符管道 :: var b=new StringBuilder();for(int i=0;i<s.Length;){int j=i+1;while(j<s.Length&&s[j]==s[i])j++;b.Append(s[i]).Append(j-i);i=j;}return b.ToString();
+13 :: 正则表达式回调替换 :: return Regex.Replace(s,@"\d+",m=>(int.Parse(m.Value)+n).ToString("D3"));
+14 :: UTF8 多字节往返与字节计数 :: var b=Encoding.UTF8.GetBytes("示例😀"+s);return b.Length+":"+Encoding.UTF8.GetString(b).Length;
+15 :: 词频重排与并列消解 :: return string.Join("/",s.ToLowerInvariant().GroupBy(c=>c).OrderByDescending(g=>g.Count()).ThenBy(g=>g.Key).Select(g=>g.Key+":"+g.Count()));
+16 :: 括号栈与嵌套深度 :: var st=new Stack<char>();int mx=0;foreach(char c in "("+s+")"){if(c=='('||c=='a'){st.Push(c);mx=Math.Max(mx,st.Count);}else if(c==')'||c=='b'){if(st.Count==0)return "missing";st.Pop();}}return st.Count==0?mx.ToString():"open";
+17 :: 字符串前缀表 :: int[] p=new int[s.Length];for(int i=1;i<s.Length;i++){int j=p[i-1];while(j>0&&s[i]!=s[j])j=p[j-1];if(s[i]==s[j])j++;p[i]=j;}return string.Join(",",p);
+18 :: 编辑距离矩阵 :: string other="beta";int[,] d=new int[s.Length+1,other.Length+1];for(int i=0;i<=s.Length;i++)for(int j=0;j<=other.Length;j++)d[i,j]=i==0?j:j==0?i:Math.Min(Math.Min(d[i-1,j]+1,d[i,j-1]+1),d[i-1,j-1]+(s[i-1]==other[j-1]?0:1));return d[s.Length,other.Length];
+19 :: 数字符号状态机 :: int acc=0,sum=0,sign=1;foreach(char c in s+" "){if(char.IsDigit(c)){acc=acc*10+c-'0';continue;}sum+=sign*acc;acc=0;sign=c=='-'?-1:1;}return sum;
+20 :: 文本分词与首字母标题化 :: var ti=CultureInfo.InvariantCulture.TextInfo;return string.Join("|",s.Split(new[]{' ','-'},StringSplitOptions.RemoveEmptyEntries).Select(t=>ti.ToTitleCase(t.ToLowerInvariant())));
+21 :: 归并排序与递归拆分 :: return new string(Sort(s.ToCharArray())); :: static char[] Sort(char[] a){if(a.Length<2)return a;int m=a.Length/2;var b=Sort(a.Take(m).ToArray());var c=Sort(a.Skip(m).ToArray());int i=0,j=0;for(int k=0;k<a.Length;k++)a[k]=j==c.Length||(i<b.Length&&b[i]<c[j])?b[i++]:c[j++];return a;}
+22 :: 二分定位插入点 :: var a=new[]{-8,-5,-3,1,6,7};int i=0,j=a.Length;while(i<j){int m=i+(j-i)/2;if(a[m]<n)i=m+1;else j=m;}return i;
+23 :: 中位数和离群差值 :: int[] a=s.Select(c=>(int)c).Concat(new[]{n,0,60}).OrderBy(k=>k).ToArray();int m=a[a.Length/2];return m+":"+a.Max(x=>Math.Abs(x-m));
+24 :: 最长递增子序列 :: int[] d=new int[s.Length];for(int i=0;i<s.Length;i++){d[i]=1;for(int j=0;j<i;j++)if(s[j]<s[i])d[i]=Math.Max(d[i],d[j]+1);}return d.DefaultIfEmpty().Max();
+25 :: 循环滑窗最小和 :: int[] a={n,4,-2,6,-7,n-1,2};int best=int.MaxValue;for(int i=0;i<a.Length;i++){int t=0;for(int j=0;j<3;j++)t+=a[(i+j)%a.Length];best=Math.Min(best,t);}return best;
+26 :: 零一背包动态规划 :: int limit=7+Math.Abs(n);int[] w={2,3,5,8},v={3,5,11,13};int[] d=new int[limit+1];for(int i=0;i<w.Length;i++)for(int j=limit;j>=w[i];j--)d[j]=Math.Max(d[j],v[i]+d[j-w[i]]);return d[limit];
+27 :: 组合枚举和剪枝 :: var results=new List<string>();Pick("ABCDE","",Math.Abs(n)%4+1,results);return string.Join(",",results); :: static void Pick(string a,string p,int k,List<string> all){if(k==0){all.Add(p);return;}for(int i=0;i<=a.Length-k;i++)Pick(a.Substring(i+1),p+a[i],k-1,all);}
+28 :: 广度优先最短跳数 :: int[][] g={new[]{1,3},new[]{2,3},new[]{0},new[]{4},new[]{2}};var q=new Queue<int>();int[] d={0,-1,-1,-1,-1};q.Enqueue(0);while(q.Count>0){int u=q.Dequeue();foreach(int v in g[u])if(d[v]<0){d[v]=d[u]+1;q.Enqueue(v);}}return d[Math.Abs(n)%5];
+29 :: 递归二叉树后序遍历 :: var b=new StringBuilder();Walk(s,b,0);return b.ToString(); :: static void Walk(string s,StringBuilder b,int i){if(i>=s.Length)return;Walk(s,b,2*i+1);Walk(s,b,2*i+2);b.Append(s[i]);}
+30 :: 堆排序下沉调整 :: char[] a=s.ToCharArray();for(int i=a.Length/2-1;i>=0;--i)Down(a,i,a.Length);for(int i=a.Length-1;i>0;i--){char t=a[0];a[0]=a[i];a[i]=t;Down(a,0,i);}return new string(a); :: static void Down(char[] a,int i,int size){while(2*i+1<size){int j=2*i+1;if(j+1<size&&a[j+1]>a[j])j++;if(a[j]<=a[i])break;char t=a[i];a[i]=a[j];a[j]=t;i=j;}}

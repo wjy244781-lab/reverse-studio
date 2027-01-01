@@ -1,0 +1,3341 @@
+  0           RESUME                   0
+
+  4           LOAD_CONST               0 ('Fraction, infinite-precision, rational numbers.')
+              STORE_NAME               0 (__doc__)
+
+  6           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('Decimal',))
+              IMPORT_NAME              1 (decimal)
+              IMPORT_FROM              2 (Decimal)
+              STORE_NAME               2 (Decimal)
+              POP_TOP
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (functools)
+              STORE_NAME               3 (functools)
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              4 (math)
+              STORE_NAME               4 (math)
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              5 (numbers)
+              STORE_NAME               5 (numbers)
+
+ 10           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              6 (operator)
+              STORE_NAME               6 (operator)
+
+ 11           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              7 (re)
+              STORE_NAME               7 (re)
+
+ 12           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              8 (sys)
+              STORE_NAME               8 (sys)
+
+ 14           LOAD_CONST               4 ('Fraction')
+              BUILD_LIST               1
+              STORE_NAME               9 (__all__)
+
+ 19           LOAD_NAME                8 (sys)
+              LOAD_ATTR               20 (hash_info)
+              LOAD_ATTR               22 (modulus)
+              STORE_NAME              12 (_PyHASH_MODULUS)
+
+ 22           LOAD_NAME                8 (sys)
+              LOAD_ATTR               20 (hash_info)
+              LOAD_ATTR               26 (inf)
+              STORE_NAME              14 (_PyHASH_INF)
+
+ 24           LOAD_NAME                3 (functools)
+              LOAD_ATTR               30 (lru_cache)
+              PUSH_NULL
+              LOAD_CONST               5 (16384)
+              LOAD_CONST               6 (('maxsize',))
+              CALL_KW                  1
+
+ 25           LOAD_CONST               7 (<code object _hash_algorithm at 0x000001A069BCEF10, file "fractions.py", line 24>)
+              MAKE_FUNCTION
+
+ 24           CALL                     0
+
+ 25           STORE_NAME              16 (_hash_algorithm)
+
+ 57           LOAD_NAME                7 (re)
+              LOAD_ATTR               34 (compile)
+              PUSH_NULL
+              LOAD_CONST               8 ('\n    \\A\\s*                                  # optional whitespace at the start,\n    (?P<sign>[-+]?)                        # an optional sign, then\n    (?=\\d|\\.\\d)                            # lookahead for digit or .digit\n    (?P<num>\\d*|\\d+(_\\d+)*)                # numerator (possibly empty)\n    (?:                                    # followed by\n       (?:\\s*/\\s*(?P<denom>\\d+(_\\d+)*))?   # an optional denominator\n    |                                      # or\n       (?:\\.(?P<decimal>\\d*|\\d+(_\\d+)*))?  # an optional fractional part\n       (?:E(?P<exp>[-+]?\\d+(_\\d+)*))?      # and optional exponent\n    )\n    \\s*\\Z                                  # and optional whitespace to finish\n')
+
+ 69           LOAD_NAME                7 (re)
+              LOAD_ATTR               36 (VERBOSE)
+              LOAD_NAME                7 (re)
+              LOAD_ATTR               38 (IGNORECASE)
+              BINARY_OP                7 (|)
+
+ 57           CALL                     2
+              STORE_NAME              20 (_RATIONAL_FORMAT)
+
+ 74           LOAD_CONST              14 ((False,))
+              LOAD_CONST               9 (<code object _round_to_exponent at 0x000001A069C2D7A0, file "fractions.py", line 74>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              21 (_round_to_exponent)
+
+103           LOAD_CONST              10 (<code object _round_to_figures at 0x000001A069C58B10, file "fractions.py", line 103>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (_round_to_figures)
+
+143           LOAD_NAME                7 (re)
+              LOAD_ATTR               34 (compile)
+              PUSH_NULL
+              LOAD_CONST              11 ("\n    (?:\n        (?P<fill>.)?\n        (?P<align>[<>=^])\n    )?\n    (?P<sign>[-+ ]?)\n    # Alt flag forces a slash and denominator in the output, even for\n    # integer-valued Fraction objects.\n    (?P<alt>\\#)?\n    # We don't implement the zeropad flag since there's no single obvious way\n    # to interpret it.\n    (?P<minimumwidth>0|[1-9][0-9]*)?\n    (?P<thousands_sep>[,_])?\n")
+
+156           LOAD_NAME                7 (re)
+              LOAD_ATTR               46 (DOTALL)
+              LOAD_NAME                7 (re)
+              LOAD_ATTR               36 (VERBOSE)
+              BINARY_OP                7 (|)
+
+143           CALL                     2
+
+156           LOAD_ATTR               48 (fullmatch)
+
+143           STORE_NAME              25 (_GENERAL_FORMAT_SPECIFICATION_MATCHER)
+
+161           LOAD_NAME                7 (re)
+              LOAD_ATTR               34 (compile)
+              PUSH_NULL
+              LOAD_CONST              12 ("\n    (?:\n        (?P<fill>.)?\n        (?P<align>[<>=^])\n    )?\n    (?P<sign>[-+ ]?)\n    (?P<no_neg_zero>z)?\n    (?P<alt>\\#)?\n    # A '0' that's *not* followed by another digit is parsed as a minimum width\n    # rather than a zeropad flag.\n    (?P<zeropad>0(?=[0-9]))?\n    (?P<minimumwidth>0|[1-9][0-9]*)?\n    (?P<thousands_sep>[,_])?\n    (?:\\.(?P<precision>0|[1-9][0-9]*))?\n    (?P<presentation_type>[eEfFgG%])\n")
+
+176           LOAD_NAME                7 (re)
+              LOAD_ATTR               46 (DOTALL)
+              LOAD_NAME                7 (re)
+              LOAD_ATTR               36 (VERBOSE)
+              BINARY_OP                7 (|)
+
+161           CALL                     2
+
+176           LOAD_ATTR               48 (fullmatch)
+
+161           STORE_NAME              26 (_FLOAT_FORMAT_SPECIFICATION_MATCHER)
+
+179           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              13 (<code object Fraction at 0x000001A069AC8230, file "fractions.py", line 179>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 ('Fraction')
+              LOAD_NAME                5 (numbers)
+              LOAD_ATTR               54 (Rational)
+              CALL                     3
+              STORE_NAME              28 (Fraction)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object _hash_algorithm at 0x000001A069BCEF10, file "fractions.py", line 24>:
+  24            RESUME                   0
+
+  32            NOP
+
+  33    L1:     LOAD_GLOBAL              1 (pow + NULL)
+                LOAD_FAST                1 (denominator)
+                LOAD_CONST               1 (-1)
+                LOAD_GLOBAL              2 (_PyHASH_MODULUS)
+                CALL                     3
+                STORE_FAST               2 (dinv)
+
+  53    L2:     LOAD_GLOBAL              5 (hash + NULL)
+                LOAD_GLOBAL              5 (hash + NULL)
+                LOAD_GLOBAL              7 (abs + NULL)
+                LOAD_FAST                0 (numerator)
+                CALL                     1
+                CALL                     1
+                LOAD_FAST                2 (dinv)
+                BINARY_OP                5 (*)
+                CALL                     1
+                STORE_FAST               3 (hash_)
+
+  54    L3:     LOAD_FAST                0 (numerator)
+                LOAD_CONST               2 (0)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE        2 (to L4)
+                LOAD_FAST                3 (hash_)
+                JUMP_FORWARD             2 (to L5)
+        L4:     LOAD_FAST                3 (hash_)
+                UNARY_NEGATIVE
+        L5:     STORE_FAST               4 (result)
+
+  55            LOAD_FAST                4 (result)
+                LOAD_CONST               1 (-1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L6)
+                LOAD_CONST               3 (-2)
+                RETURN_VALUE
+        L6:     LOAD_FAST                4 (result)
+                RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+  34            LOAD_GLOBAL              8 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        9 (to L9)
+                POP_TOP
+
+  36            LOAD_GLOBAL             10 (_PyHASH_INF)
+                STORE_FAST               3 (hash_)
+        L8:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 39 (to L3)
+
+  34    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [0]
+  L7 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+
+Disassembly of <code object _round_to_exponent at 0x000001A069C2D7A0, file "fractions.py", line 74>:
+ 74           RESUME                   0
+
+ 88           LOAD_FAST                2 (exponent)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE        9 (to L1)
+
+ 89           LOAD_FAST                1 (d)
+              LOAD_CONST               2 (10)
+              LOAD_FAST                2 (exponent)
+              BINARY_OP                8 (**)
+              BINARY_OP               18 (*=)
+              STORE_FAST               1 (d)
+              JUMP_FORWARD             9 (to L2)
+
+ 91   L1:     LOAD_FAST                0 (n)
+              LOAD_CONST               2 (10)
+              LOAD_FAST                2 (exponent)
+              UNARY_NEGATIVE
+              BINARY_OP                8 (**)
+              BINARY_OP               18 (*=)
+              STORE_FAST               0 (n)
+
+ 95   L2:     LOAD_GLOBAL              1 (divmod + NULL)
+              LOAD_FAST_LOAD_FAST      1 (n, d)
+              LOAD_CONST               3 (1)
+              BINARY_OP                9 (>>)
+              BINARY_OP                0 (+)
+              LOAD_FAST                1 (d)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (q, r)
+
+ 96           LOAD_FAST                5 (r)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L3)
+              LOAD_FAST                1 (d)
+              LOAD_CONST               3 (1)
+              BINARY_OP                1 (&)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        5 (to L3)
+
+ 97           LOAD_FAST                4 (q)
+              LOAD_CONST               4 (-2)
+              BINARY_OP               14 (&=)
+              STORE_FAST               4 (q)
+
+ 99   L3:     LOAD_FAST                3 (no_neg_zero)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L4)
+              LOAD_FAST                4 (q)
+              LOAD_CONST               1 (0)
+              COMPARE_OP               2 (<)
+              JUMP_FORWARD             4 (to L5)
+      L4:     LOAD_FAST                0 (n)
+              LOAD_CONST               1 (0)
+              COMPARE_OP               2 (<)
+      L5:     STORE_FAST               6 (sign)
+
+100           LOAD_FAST                6 (sign)
+              LOAD_GLOBAL              3 (abs + NULL)
+              LOAD_FAST                4 (q)
+              CALL                     1
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _round_to_figures at 0x000001A069C58B10, file "fractions.py", line 103>:
+103           RESUME                   0
+
+120           LOAD_FAST                0 (n)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+121           LOAD_CONST               2 (False)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               3 (1)
+              LOAD_FAST                2 (figures)
+              BINARY_OP               10 (-)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+125   L1:     LOAD_GLOBAL              1 (str + NULL)
+              LOAD_GLOBAL              3 (abs + NULL)
+              LOAD_FAST                0 (n)
+              CALL                     1
+              CALL                     1
+              LOAD_GLOBAL              1 (str + NULL)
+              LOAD_FAST                1 (d)
+              CALL                     1
+              STORE_FAST_STORE_FAST   67 (str_d, str_n)
+
+126           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                3 (str_n)
+              CALL                     1
+              LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                4 (str_d)
+              CALL                     1
+              BINARY_OP               10 (-)
+              LOAD_FAST_LOAD_FAST     67 (str_d, str_n)
+              COMPARE_OP              42 (<=)
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (m)
+
+130           LOAD_FAST_LOAD_FAST     82 (m, figures)
+              BINARY_OP               10 (-)
+              STORE_FAST               6 (exponent)
+
+131           LOAD_GLOBAL              7 (_round_to_exponent + NULL)
+              LOAD_FAST_LOAD_FAST      1 (n, d)
+              LOAD_FAST                6 (exponent)
+              CALL                     3
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  120 (sign, significand)
+
+135           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_GLOBAL              1 (str + NULL)
+              LOAD_FAST                8 (significand)
+              CALL                     1
+              CALL                     1
+              LOAD_FAST                2 (figures)
+              LOAD_CONST               3 (1)
+              BINARY_OP                0 (+)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       10 (to L2)
+
+136           LOAD_FAST                8 (significand)
+              LOAD_CONST               4 (10)
+              BINARY_OP               15 (//=)
+              STORE_FAST               8 (significand)
+
+137           LOAD_FAST                6 (exponent)
+              LOAD_CONST               3 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (exponent)
+
+139   L2:     LOAD_FAST_LOAD_FAST    120 (sign, significand)
+              LOAD_FAST                6 (exponent)
+              BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object Fraction at 0x000001A069AC8230, file "fractions.py", line 179>:
+  --           MAKE_CELL                0 (__class__)
+
+ 179           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Fraction')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (179)
+               STORE_NAME               3 (__firstlineno__)
+
+ 180           LOAD_CONST               2 ("This class implements rational numbers.\n\nIn the two-argument form of the constructor, Fraction(8, 6) will\nproduce a rational number equivalent to 4/3. Both arguments must\nbe Rational. The numerator defaults to 0 and the denominator\ndefaults to 1 so that Fraction(3) == 3 and Fraction() == 0.\n\nFractions can also be constructed from:\n\n  - numeric strings similar to those accepted by the\n    float constructor (for example, '-2.3' or '1e10')\n\n  - strings of the form '123/456'\n\n  - float and Decimal instances\n\n  - other Rational instances (including integers)\n\n")
+               STORE_NAME               4 (__doc__)
+
+ 200           LOAD_CONST               3 (('_numerator', '_denominator'))
+               STORE_NAME               5 (__slots__)
+
+ 203           LOAD_CONST              49 ((0, None))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object __new__ at 0x000001A069AF6BB0, file "fractions.py", line 203>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (__new__)
+
+ 308           LOAD_NAME                7 (classmethod)
+
+ 309           LOAD_CONST               5 (<code object from_float at 0x000001A069C48FB0, file "fractions.py", line 308>)
+               MAKE_FUNCTION
+
+ 308           CALL                     0
+
+ 309           STORE_NAME               8 (from_float)
+
+ 322           LOAD_NAME                7 (classmethod)
+
+ 323           LOAD_CONST               6 (<code object from_decimal at 0x000001A069B8FC30, file "fractions.py", line 322>)
+               MAKE_FUNCTION
+
+ 322           CALL                     0
+
+ 323           STORE_NAME               9 (from_decimal)
+
+ 334           LOAD_NAME                7 (classmethod)
+
+ 335           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               7 (<code object _from_coprime_ints at 0x000001A069C707A0, file "fractions.py", line 334>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 334           CALL                     0
+
+ 335           STORE_NAME              10 (_from_coprime_ints)
+
+ 346           LOAD_CONST               8 (<code object is_integer at 0x000001A069C6C120, file "fractions.py", line 346>)
+               MAKE_FUNCTION
+               STORE_NAME              11 (is_integer)
+
+ 350           LOAD_CONST               9 (<code object as_integer_ratio at 0x000001A069CB2630, file "fractions.py", line 350>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (as_integer_ratio)
+
+ 357           LOAD_CONST              50 ((1000000,))
+               LOAD_CONST              10 (<code object limit_denominator at 0x000001A069AC6370, file "fractions.py", line 357>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              13 (limit_denominator)
+
+ 414           LOAD_NAME               14 (property)
+
+ 415           LOAD_CONST              11 (<code object numerator at 0x000001A069C6CE40, file "fractions.py", line 414>)
+               MAKE_FUNCTION
+
+ 414           CALL                     0
+
+ 415           STORE_NAME              15 (numerator)
+
+ 418           LOAD_NAME               14 (property)
+
+ 419           LOAD_CONST              12 (<code object denominator at 0x000001A069D204E0, file "fractions.py", line 418>)
+               MAKE_FUNCTION
+
+ 418           CALL                     0
+
+ 419           STORE_NAME              16 (denominator)
+
+ 422           LOAD_CONST              13 (<code object __repr__ at 0x000001A069C3F730, file "fractions.py", line 422>)
+               MAKE_FUNCTION
+               STORE_NAME              17 (__repr__)
+
+ 427           LOAD_CONST              14 (<code object __str__ at 0x000001A069C87600, file "fractions.py", line 427>)
+               MAKE_FUNCTION
+               STORE_NAME              18 (__str__)
+
+ 434           LOAD_CONST              15 (<code object _format_general at 0x000001A069AEEF90, file "fractions.py", line 434>)
+               MAKE_FUNCTION
+               STORE_NAME              19 (_format_general)
+
+ 468           LOAD_CONST              16 (<code object _format_float_style at 0x000001A069AC66B0, file "fractions.py", line 468>)
+               MAKE_FUNCTION
+               STORE_NAME              20 (_format_float_style)
+
+ 568           LOAD_CONST              17 (<code object __format__ at 0x000001A069C50FF0, file "fractions.py", line 568>)
+               MAKE_FUNCTION
+               STORE_NAME              21 (__format__)
+
+ 586           NOP
+
+ 585           LOAD_CONST              51 ((True,))
+               LOAD_CONST              18 (<code object _operator_fallbacks at 0x000001A069C0B290, file "fractions.py", line 585>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              22 (_operator_fallbacks)
+
+ 763           LOAD_CONST              19 (<code object _add at 0x000001A069862EF0, file "fractions.py", line 763>)
+               MAKE_FUNCTION
+               STORE_NAME              23 (_add)
+
+ 777           LOAD_NAME               22 (_operator_fallbacks)
+               PUSH_NULL
+               LOAD_NAME               23 (_add)
+               LOAD_NAME               24 (operator)
+               LOAD_ATTR               50 (add)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_NAME              26 (__add__)
+               STORE_NAME              27 (__radd__)
+
+ 779           LOAD_CONST              20 (<code object _sub at 0x000001A0698633D0, file "fractions.py", line 779>)
+               MAKE_FUNCTION
+               STORE_NAME              28 (_sub)
+
+ 793           LOAD_NAME               22 (_operator_fallbacks)
+               PUSH_NULL
+               LOAD_NAME               28 (_sub)
+               LOAD_NAME               24 (operator)
+               LOAD_ATTR               58 (sub)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_NAME              30 (__sub__)
+               STORE_NAME              31 (__rsub__)
+
+ 795           LOAD_CONST              21 (<code object _mul at 0x000001A069C4AAD0, file "fractions.py", line 795>)
+               MAKE_FUNCTION
+               STORE_NAME              32 (_mul)
+
+ 809           LOAD_NAME               22 (_operator_fallbacks)
+               PUSH_NULL
+               LOAD_NAME               32 (_mul)
+               LOAD_NAME               24 (operator)
+               LOAD_ATTR               66 (mul)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_NAME              34 (__mul__)
+               STORE_NAME              35 (__rmul__)
+
+ 811           LOAD_CONST              22 (<code object _div at 0x000001A069A43190, file "fractions.py", line 811>)
+               MAKE_FUNCTION
+               STORE_NAME              36 (_div)
+
+ 831           LOAD_NAME               22 (_operator_fallbacks)
+               PUSH_NULL
+               LOAD_NAME               36 (_div)
+               LOAD_NAME               24 (operator)
+               LOAD_ATTR               74 (truediv)
+               CALL                     2
+               UNPACK_SEQUENCE          2
+               STORE_NAME              38 (__truediv__)
+               STORE_NAME              39 (__rtruediv__)
+
+ 833           LOAD_CONST              23 (<code object _floordiv at 0x000001A069C77340, file "fractions.py", line 833>)
+               MAKE_FUNCTION
+               STORE_NAME              40 (_floordiv)
+
+ 837           LOAD_NAME               22 (_operator_fallbacks)
+               PUSH_NULL
+               LOAD_NAME               40 (_floordiv)
+               LOAD_NAME               24 (operator)
+               LOAD_ATTR               82 (floordiv)
+               LOAD_CONST              24 (False)
+               CALL                     3
+               UNPACK_SEQUENCE          2
+               STORE_NAME              42 (__floordiv__)
+               STORE_NAME              43 (__rfloordiv__)
+
+ 839           LOAD_CONST              25 (<code object _divmod at 0x000001A069CFCD20, file "fractions.py", line 839>)
+               MAKE_FUNCTION
+               STORE_NAME              44 (_divmod)
+
+ 845           LOAD_NAME               22 (_operator_fallbacks)
+               PUSH_NULL
+               LOAD_NAME               44 (_divmod)
+               LOAD_NAME               45 (divmod)
+               LOAD_CONST              24 (False)
+               CALL                     3
+               UNPACK_SEQUENCE          2
+               STORE_NAME              46 (__divmod__)
+               STORE_NAME              47 (__rdivmod__)
+
+ 847           LOAD_CONST              26 (<code object _mod at 0x000001A069C878A0, file "fractions.py", line 847>)
+               MAKE_FUNCTION
+               STORE_NAME              48 (_mod)
+
+ 852           LOAD_NAME               22 (_operator_fallbacks)
+               PUSH_NULL
+               LOAD_NAME               48 (_mod)
+               LOAD_NAME               24 (operator)
+               LOAD_ATTR               98 (mod)
+               LOAD_CONST              24 (False)
+               CALL                     3
+               UNPACK_SEQUENCE          2
+               STORE_NAME              50 (__mod__)
+               STORE_NAME              51 (__rmod__)
+
+ 854           LOAD_CONST              27 (<code object __pow__ at 0x000001A069AC7B60, file "fractions.py", line 854>)
+               MAKE_FUNCTION
+               STORE_NAME              52 (__pow__)
+
+ 886           LOAD_CONST              28 (<code object __rpow__ at 0x000001A0699C8B70, file "fractions.py", line 886>)
+               MAKE_FUNCTION
+               STORE_NAME              53 (__rpow__)
+
+ 900           LOAD_CONST              29 (<code object __pos__ at 0x000001A069D26310, file "fractions.py", line 900>)
+               MAKE_FUNCTION
+               STORE_NAME              54 (__pos__)
+
+ 904           LOAD_CONST              30 (<code object __neg__ at 0x000001A069D26430, file "fractions.py", line 904>)
+               MAKE_FUNCTION
+               STORE_NAME              55 (__neg__)
+
+ 908           LOAD_CONST              31 (<code object __abs__ at 0x000001A069C77470, file "fractions.py", line 908>)
+               MAKE_FUNCTION
+               STORE_NAME              56 (__abs__)
+
+ 912           LOAD_NAME               24 (operator)
+               LOAD_ATTR              114 (index)
+               BUILD_TUPLE              1
+               LOAD_CONST              32 (<code object __int__ at 0x000001A069CFCE90, file "fractions.py", line 912>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              58 (__int__)
+
+ 919           LOAD_CONST              33 (<code object __trunc__ at 0x000001A069CC1A50, file "fractions.py", line 919>)
+               MAKE_FUNCTION
+               STORE_NAME              59 (__trunc__)
+
+ 926           LOAD_CONST              34 (<code object __floor__ at 0x000001A069CB2830, file "fractions.py", line 926>)
+               MAKE_FUNCTION
+               STORE_NAME              60 (__floor__)
+
+ 930           LOAD_CONST              35 (<code object __ceil__ at 0x000001A069CB2C30, file "fractions.py", line 930>)
+               MAKE_FUNCTION
+               STORE_NAME              61 (__ceil__)
+
+ 935           LOAD_CONST              52 ((None,))
+               LOAD_CONST              36 (<code object __round__ at 0x000001A069D44030, file "fractions.py", line 935>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              62 (__round__)
+
+ 961           LOAD_CONST              37 (<code object __hash__ at 0x000001A069C72230, file "fractions.py", line 961>)
+               MAKE_FUNCTION
+               STORE_NAME              63 (__hash__)
+
+ 965           LOAD_CONST              38 (<code object __eq__ at 0x000001A069AC7EF0, file "fractions.py", line 965>)
+               MAKE_FUNCTION
+               STORE_NAME              64 (__eq__)
+
+ 986           LOAD_CONST              39 (<code object _richcmp at 0x000001A069AC5530, file "fractions.py", line 986>)
+               MAKE_FUNCTION
+               STORE_NAME              65 (_richcmp)
+
+1008           LOAD_CONST              40 (<code object __lt__ at 0x000001A069D28AD0, file "fractions.py", line 1008>)
+               MAKE_FUNCTION
+               STORE_NAME              66 (__lt__)
+
+1012           LOAD_CONST              41 (<code object __gt__ at 0x000001A069D28BE0, file "fractions.py", line 1012>)
+               MAKE_FUNCTION
+               STORE_NAME              67 (__gt__)
+
+1016           LOAD_CONST              42 (<code object __le__ at 0x000001A069D28CF0, file "fractions.py", line 1016>)
+               MAKE_FUNCTION
+               STORE_NAME              68 (__le__)
+
+1020           LOAD_CONST              43 (<code object __ge__ at 0x000001A069D28E00, file "fractions.py", line 1020>)
+               MAKE_FUNCTION
+               STORE_NAME              69 (__ge__)
+
+1024           LOAD_CONST              44 (<code object __bool__ at 0x000001A069CB3230, file "fractions.py", line 1024>)
+               MAKE_FUNCTION
+               STORE_NAME              70 (__bool__)
+
+1032           LOAD_CONST              45 (<code object __reduce__ at 0x000001A069D26550, file "fractions.py", line 1032>)
+               MAKE_FUNCTION
+               STORE_NAME              71 (__reduce__)
+
+1035           LOAD_CONST              46 (<code object __copy__ at 0x000001A069C3F9B0, file "fractions.py", line 1035>)
+               MAKE_FUNCTION
+               STORE_NAME              72 (__copy__)
+
+1040           LOAD_CONST              47 (<code object __deepcopy__ at 0x000001A069C3FEB0, file "fractions.py", line 1040>)
+               MAKE_FUNCTION
+               STORE_NAME              73 (__deepcopy__)
+               LOAD_CONST              48 (('_denominator', '_numerator'))
+               STORE_NAME              74 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              75 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __new__ at 0x000001A069AF6BB0, file "fractions.py", line 203>:
+  --            COPY_FREE_VARS           1
+
+ 203            RESUME                   0
+
+ 234            LOAD_GLOBAL              0 (super)
+                LOAD_GLOBAL              2 (Fraction)
+                LOAD_FAST                0 (cls)
+                LOAD_SUPER_ATTR         11 (__new__ + NULL|self)
+                LOAD_FAST                0 (cls)
+                CALL                     1
+                STORE_FAST               3 (self)
+
+ 236            LOAD_FAST                2 (denominator)
+                EXTENDED_ARG             1
+                POP_JUMP_IF_NOT_NONE   462 (to L12)
+
+ 237            LOAD_GLOBAL              7 (type + NULL)
+                LOAD_FAST                1 (numerator)
+                CALL                     1
+                LOAD_GLOBAL              8 (int)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE       15 (to L1)
+
+ 238            LOAD_FAST_LOAD_FAST     19 (numerator, self)
+                STORE_ATTR               5 (_numerator)
+
+ 239            LOAD_CONST               1 (1)
+                LOAD_FAST                3 (self)
+                STORE_ATTR               6 (_denominator)
+
+ 240            LOAD_FAST                3 (self)
+                RETURN_VALUE
+
+ 242    L1:     LOAD_GLOBAL             15 (isinstance + NULL)
+                LOAD_FAST                1 (numerator)
+                LOAD_GLOBAL             16 (numbers)
+                LOAD_ATTR               18 (Rational)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       36 (to L2)
+
+ 243            LOAD_FAST                1 (numerator)
+                LOAD_ATTR               20 (numerator)
+                LOAD_FAST                3 (self)
+                STORE_ATTR               5 (_numerator)
+
+ 244            LOAD_FAST                1 (numerator)
+                LOAD_ATTR               22 (denominator)
+                LOAD_FAST                3 (self)
+                STORE_ATTR               6 (_denominator)
+
+ 245            LOAD_FAST                3 (self)
+                RETURN_VALUE
+
+ 247    L2:     LOAD_GLOBAL             15 (isinstance + NULL)
+                LOAD_FAST                1 (numerator)
+                LOAD_GLOBAL             24 (float)
+                LOAD_GLOBAL             26 (Decimal)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       31 (to L3)
+
+ 249            LOAD_FAST                1 (numerator)
+                LOAD_ATTR               29 (as_integer_ratio + NULL|self)
+                CALL                     0
+                UNPACK_SEQUENCE          2
+                LOAD_FAST                3 (self)
+                STORE_ATTR               5 (_numerator)
+                LOAD_FAST                3 (self)
+                STORE_ATTR               6 (_denominator)
+
+ 250            LOAD_FAST                3 (self)
+                RETURN_VALUE
+
+ 252    L3:     LOAD_GLOBAL             15 (isinstance + NULL)
+                LOAD_FAST                1 (numerator)
+                LOAD_GLOBAL             30 (str)
+                CALL                     2
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      271 (to L11)
+
+ 254            LOAD_GLOBAL             32 (_RATIONAL_FORMAT)
+                LOAD_ATTR               35 (match + NULL|self)
+                LOAD_FAST                1 (numerator)
+                CALL                     1
+                STORE_FAST               4 (m)
+
+ 255            LOAD_FAST                4 (m)
+                POP_JUMP_IF_NOT_NONE    14 (to L4)
+
+ 256            LOAD_GLOBAL             37 (ValueError + NULL)
+                LOAD_CONST               2 ('Invalid literal for Fraction: %r')
+
+ 257            LOAD_FAST                1 (numerator)
+
+ 256            BINARY_OP                6 (%)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 258    L4:     LOAD_GLOBAL              9 (int + NULL)
+                LOAD_FAST                4 (m)
+                LOAD_ATTR               39 (group + NULL|self)
+                LOAD_CONST               3 ('num')
+                CALL                     1
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L5)
+                POP_TOP
+                LOAD_CONST               4 ('0')
+        L5:     CALL                     1
+                STORE_FAST               1 (numerator)
+
+ 259            LOAD_FAST                4 (m)
+                LOAD_ATTR               39 (group + NULL|self)
+                LOAD_CONST               5 ('denom')
+                CALL                     1
+                STORE_FAST               5 (denom)
+
+ 260            LOAD_FAST                5 (denom)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       12 (to L6)
+
+ 261            LOAD_GLOBAL              9 (int + NULL)
+                LOAD_FAST                5 (denom)
+                CALL                     1
+                STORE_FAST               2 (denominator)
+                JUMP_FORWARD           137 (to L9)
+
+ 263    L6:     LOAD_CONST               1 (1)
+                STORE_FAST               2 (denominator)
+
+ 264            LOAD_FAST                4 (m)
+                LOAD_ATTR               39 (group + NULL|self)
+                LOAD_CONST               6 ('decimal')
+                CALL                     1
+                STORE_FAST               6 (decimal)
+
+ 265            LOAD_FAST                6 (decimal)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       52 (to L7)
+
+ 266            LOAD_FAST                6 (decimal)
+                LOAD_ATTR               41 (replace + NULL|self)
+                LOAD_CONST               7 ('_')
+                LOAD_CONST               8 ('')
+                CALL                     2
+                STORE_FAST               6 (decimal)
+
+ 267            LOAD_CONST               9 (10)
+                LOAD_GLOBAL             43 (len + NULL)
+                LOAD_FAST                6 (decimal)
+                CALL                     1
+                BINARY_OP                8 (**)
+                STORE_FAST               7 (scale)
+
+ 268            LOAD_FAST_LOAD_FAST     23 (numerator, scale)
+                BINARY_OP                5 (*)
+                LOAD_GLOBAL              9 (int + NULL)
+                LOAD_FAST                6 (decimal)
+                CALL                     1
+                BINARY_OP                0 (+)
+                STORE_FAST               1 (numerator)
+
+ 269            LOAD_FAST_LOAD_FAST     39 (denominator, scale)
+                BINARY_OP               18 (*=)
+                STORE_FAST               2 (denominator)
+
+ 270    L7:     LOAD_FAST                4 (m)
+                LOAD_ATTR               39 (group + NULL|self)
+                LOAD_CONST              10 ('exp')
+                CALL                     1
+                STORE_FAST               8 (exp)
+
+ 271            LOAD_FAST                8 (exp)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       35 (to L9)
+
+ 272            LOAD_GLOBAL              9 (int + NULL)
+                LOAD_FAST                8 (exp)
+                CALL                     1
+                STORE_FAST               8 (exp)
+
+ 273            LOAD_FAST                8 (exp)
+                LOAD_CONST              11 (0)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE        9 (to L8)
+
+ 274            LOAD_FAST                1 (numerator)
+                LOAD_CONST               9 (10)
+                LOAD_FAST                8 (exp)
+                BINARY_OP                8 (**)
+                BINARY_OP               18 (*=)
+                STORE_FAST               1 (numerator)
+                JUMP_FORWARD             9 (to L9)
+
+ 276    L8:     LOAD_FAST                2 (denominator)
+                LOAD_CONST               9 (10)
+                LOAD_FAST                8 (exp)
+                UNARY_NEGATIVE
+                BINARY_OP                8 (**)
+                BINARY_OP               18 (*=)
+                STORE_FAST               2 (denominator)
+
+ 277    L9:     LOAD_FAST                4 (m)
+                LOAD_ATTR               39 (group + NULL|self)
+                LOAD_CONST              12 ('sign')
+                CALL                     1
+                LOAD_CONST              13 ('-')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L10)
+
+ 278            LOAD_FAST                1 (numerator)
+                UNARY_NEGATIVE
+                STORE_FAST               1 (numerator)
+
+  --   L10:     JUMP_FORWARD           171 (to L17)
+
+ 281   L11:     LOAD_GLOBAL             45 (TypeError + NULL)
+                LOAD_CONST              14 ('argument should be a string or a Rational instance')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 284   L12:     LOAD_GLOBAL              7 (type + NULL)
+                LOAD_FAST                1 (numerator)
+                CALL                     1
+                LOAD_GLOBAL              8 (int)
+                SWAP                     2
+                COPY                     2
+                IS_OP                    0
+                POP_JUMP_IF_FALSE       14 (to L13)
+                LOAD_GLOBAL              7 (type + NULL)
+                LOAD_FAST                2 (denominator)
+                CALL                     1
+                IS_OP                    0
+                POP_JUMP_IF_FALSE        4 (to L15)
+                JUMP_FORWARD             2 (to L14)
+       L13:     POP_TOP
+                JUMP_FORWARD             1 (to L15)
+
+ 285   L14:     JUMP_FORWARD           123 (to L17)
+
+ 287   L15:     LOAD_GLOBAL             15 (isinstance + NULL)
+                LOAD_FAST                1 (numerator)
+                LOAD_GLOBAL             16 (numbers)
+                LOAD_ATTR               18 (Rational)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       81 (to L16)
+
+ 288            LOAD_GLOBAL             15 (isinstance + NULL)
+                LOAD_FAST                2 (denominator)
+                LOAD_GLOBAL             16 (numbers)
+                LOAD_ATTR               18 (Rational)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       50 (to L16)
+
+ 290            LOAD_FAST                1 (numerator)
+                LOAD_ATTR               20 (numerator)
+                LOAD_FAST                2 (denominator)
+                LOAD_ATTR               22 (denominator)
+                BINARY_OP                5 (*)
+
+ 291            LOAD_FAST                2 (denominator)
+                LOAD_ATTR               20 (numerator)
+                LOAD_FAST                1 (numerator)
+                LOAD_ATTR               22 (denominator)
+                BINARY_OP                5 (*)
+
+ 289            STORE_FAST_STORE_FAST   33 (denominator, numerator)
+                JUMP_FORWARD            11 (to L17)
+
+ 294   L16:     LOAD_GLOBAL             45 (TypeError + NULL)
+                LOAD_CONST              15 ('both arguments should be Rational instances')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 297   L17:     LOAD_FAST                2 (denominator)
+                LOAD_CONST              11 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       14 (to L18)
+
+ 298            LOAD_GLOBAL             47 (ZeroDivisionError + NULL)
+                LOAD_CONST              16 ('Fraction(%s, 0)')
+                LOAD_FAST                1 (numerator)
+                BINARY_OP                6 (%)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 299   L18:     LOAD_GLOBAL             48 (math)
+                LOAD_ATTR               50 (gcd)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     18 (numerator, denominator)
+                CALL                     2
+                STORE_FAST               9 (g)
+
+ 300            LOAD_FAST                2 (denominator)
+                LOAD_CONST              11 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        3 (to L19)
+
+ 301            LOAD_FAST                9 (g)
+                UNARY_NEGATIVE
+                STORE_FAST               9 (g)
+
+ 302   L19:     LOAD_FAST_LOAD_FAST     25 (numerator, g)
+                BINARY_OP               15 (//=)
+                STORE_FAST               1 (numerator)
+
+ 303            LOAD_FAST_LOAD_FAST     41 (denominator, g)
+                BINARY_OP               15 (//=)
+                STORE_FAST               2 (denominator)
+
+ 304            LOAD_FAST_LOAD_FAST     19 (numerator, self)
+                STORE_ATTR               5 (_numerator)
+
+ 305            LOAD_FAST_LOAD_FAST     35 (denominator, self)
+                STORE_ATTR               6 (_denominator)
+
+ 306            LOAD_FAST                3 (self)
+                RETURN_VALUE
+
+Disassembly of <code object from_float at 0x000001A069C48FB0, file "fractions.py", line 308>:
+308           RESUME                   0
+
+315           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (f)
+              LOAD_GLOBAL              2 (numbers)
+              LOAD_ATTR                4 (Integral)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+316           LOAD_FAST                0 (cls)
+              PUSH_NULL
+              LOAD_FAST                1 (f)
+              CALL                     1
+              RETURN_VALUE
+
+317   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (f)
+              LOAD_GLOBAL              6 (float)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        52 (to L2)
+
+318           LOAD_GLOBAL              9 (TypeError + NULL)
+
+319           LOAD_FAST                0 (cls)
+              LOAD_ATTR               10 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('.from_float() only takes floats, not ')
+              LOAD_FAST                1 (f)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' (')
+              LOAD_GLOBAL             13 (type + NULL)
+              LOAD_FAST                1 (f)
+              CALL                     1
+              LOAD_ATTR               10 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (')')
+
+318           BUILD_STRING             6
+              CALL                     1
+              RAISE_VARARGS            1
+
+320   L2:     LOAD_FAST                0 (cls)
+              LOAD_ATTR               14 (_from_coprime_ints)
+              PUSH_NULL
+              LOAD_FAST                1 (f)
+              LOAD_ATTR               17 (as_integer_ratio + NULL|self)
+              CALL                     0
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object from_decimal at 0x000001A069B8FC30, file "fractions.py", line 322>:
+322           RESUME                   0
+
+325           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('Decimal',))
+              IMPORT_NAME              0 (decimal)
+              IMPORT_FROM              1 (Decimal)
+              STORE_FAST               2 (Decimal)
+              POP_TOP
+
+326           LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                1 (dec)
+              LOAD_GLOBAL              6 (numbers)
+              LOAD_ATTR                8 (Integral)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+327           LOAD_FAST                2 (Decimal)
+              PUSH_NULL
+              LOAD_GLOBAL             11 (int + NULL)
+              LOAD_FAST                1 (dec)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               1 (dec)
+              JUMP_FORWARD            68 (to L2)
+
+328   L1:     LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST_LOAD_FAST     18 (dec, Decimal)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        52 (to L2)
+
+329           LOAD_GLOBAL             13 (TypeError + NULL)
+
+331           LOAD_FAST                0 (cls)
+              LOAD_ATTR               14 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('.from_decimal() only takes Decimals, not ')
+              LOAD_FAST                1 (dec)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' (')
+              LOAD_GLOBAL             17 (type + NULL)
+              LOAD_FAST                1 (dec)
+              CALL                     1
+              LOAD_ATTR               14 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (')')
+
+330           BUILD_STRING             6
+
+329           CALL                     1
+              RAISE_VARARGS            1
+
+332   L2:     LOAD_FAST                0 (cls)
+              LOAD_ATTR               18 (_from_coprime_ints)
+              PUSH_NULL
+              LOAD_FAST                1 (dec)
+              LOAD_ATTR               21 (as_integer_ratio + NULL|self)
+              CALL                     0
+              CALL_FUNCTION_EX         0
+              RETURN_VALUE
+
+Disassembly of <code object _from_coprime_ints at 0x000001A069C707A0, file "fractions.py", line 334>:
+  --           COPY_FREE_VARS           1
+
+ 334           RESUME                   0
+
+ 341           LOAD_GLOBAL              0 (super)
+               LOAD_GLOBAL              2 (Fraction)
+               LOAD_FAST                0 (cls)
+               LOAD_SUPER_ATTR         11 (__new__ + NULL|self)
+               LOAD_FAST                0 (cls)
+               CALL                     1
+               STORE_FAST               3 (obj)
+
+ 342           LOAD_FAST_LOAD_FAST     19 (numerator, obj)
+               STORE_ATTR               3 (_numerator)
+
+ 343           LOAD_FAST_LOAD_FAST     35 (denominator, obj)
+               STORE_ATTR               4 (_denominator)
+
+ 344           LOAD_FAST                3 (obj)
+               RETURN_VALUE
+
+Disassembly of <code object is_integer at 0x000001A069C6C120, file "fractions.py", line 346>:
+346           RESUME                   0
+
+348           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_denominator)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+Disassembly of <code object as_integer_ratio at 0x000001A069CB2630, file "fractions.py", line 350>:
+350           RESUME                   0
+
+355           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_denominator)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object limit_denominator at 0x000001A069AC6370, file "fractions.py", line 357>:
+357           RESUME                   0
+
+389           LOAD_FAST                1 (max_denominator)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+390           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               2 ('max_denominator should be at least 1')
+              CALL                     1
+              RAISE_VARARGS            1
+
+391   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_denominator)
+              LOAD_FAST                1 (max_denominator)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+392           LOAD_GLOBAL              5 (Fraction + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              RETURN_VALUE
+
+394   L2:     LOAD_CONST               3 ((0, 1, 1, 0))
+              UNPACK_SEQUENCE          4
+              STORE_FAST_STORE_FAST   35 (p0, q0)
+              STORE_FAST_STORE_FAST   69 (p1, q1)
+
+395           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_numerator)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_denominator)
+              STORE_FAST_STORE_FAST  118 (d, n)
+
+396           NOP
+
+397   L3:     LOAD_FAST_LOAD_FAST    103 (n, d)
+              BINARY_OP                2 (//)
+              STORE_FAST               8 (a)
+
+398           LOAD_FAST_LOAD_FAST     56 (q0, a)
+              LOAD_FAST                5 (q1)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               9 (q2)
+
+399           LOAD_FAST_LOAD_FAST    145 (q2, max_denominator)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        1 (to L4)
+
+400           JUMP_FORWARD            22 (to L5)
+
+401   L4:     LOAD_FAST_LOAD_FAST     69 (p1, q1)
+              LOAD_FAST_LOAD_FAST     40 (p0, a)
+              LOAD_FAST                4 (p1)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              LOAD_FAST                9 (q2)
+              BUILD_TUPLE              4
+              UNPACK_SEQUENCE          4
+              STORE_FAST_STORE_FAST   35 (p0, q0)
+              STORE_FAST_STORE_FAST   69 (p1, q1)
+
+402           LOAD_FAST_LOAD_FAST    118 (d, n)
+              LOAD_FAST_LOAD_FAST    135 (a, d)
+              BINARY_OP                5 (*)
+              BINARY_OP               10 (-)
+              STORE_FAST_STORE_FAST  118 (d, n)
+
+396           JUMP_BACKWARD           39 (to L3)
+
+403   L5:     LOAD_FAST_LOAD_FAST     19 (max_denominator, q0)
+              BINARY_OP               10 (-)
+              LOAD_FAST                5 (q1)
+              BINARY_OP                2 (//)
+              STORE_FAST              10 (k)
+
+409           LOAD_CONST               4 (2)
+              LOAD_FAST                7 (d)
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST     58 (q0, k)
+              LOAD_FAST                5 (q1)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_denominator)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       21 (to L6)
+
+410           LOAD_GLOBAL              4 (Fraction)
+              LOAD_ATTR                9 (_from_coprime_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST     69 (p1, q1)
+              CALL                     2
+              RETURN_VALUE
+
+412   L6:     LOAD_GLOBAL              4 (Fraction)
+              LOAD_ATTR                9 (_from_coprime_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST     42 (p0, k)
+              LOAD_FAST                4 (p1)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              LOAD_FAST_LOAD_FAST     58 (q0, k)
+              LOAD_FAST                5 (q1)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object numerator at 0x000001A069C6CE40, file "fractions.py", line 414>:
+414           RESUME                   0
+
+416           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              RETURN_VALUE
+
+Disassembly of <code object denominator at 0x000001A069D204E0, file "fractions.py", line 418>:
+418           RESUME                   0
+
+420           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_denominator)
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x000001A069C3F730, file "fractions.py", line 422>:
+422           RESUME                   0
+
+424           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_ATTR                2 (__name__)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 ('(')
+
+425           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_numerator)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (', ')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_denominator)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (')')
+
+424           BUILD_STRING             6
+              RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x000001A069C87600, file "fractions.py", line 427>:
+427           RESUME                   0
+
+429           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_denominator)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       21 (to L1)
+
+430           LOAD_GLOBAL              3 (str + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_numerator)
+              CALL                     1
+              RETURN_VALUE
+
+432   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_numerator)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 ('/')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_denominator)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object _format_general at 0x000001A069AEEF90, file "fractions.py", line 434>:
+434            RESUME                   0
+
+441            LOAD_FAST                1 (match)
+               LOAD_CONST               1 ('fill')
+               BINARY_SUBSCR
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L1)
+               POP_TOP
+               LOAD_CONST               2 (' ')
+       L1:     STORE_FAST               2 (fill)
+
+442            LOAD_FAST                1 (match)
+               LOAD_CONST               3 ('align')
+               BINARY_SUBSCR
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L2)
+               POP_TOP
+               LOAD_CONST               4 ('>')
+       L2:     STORE_FAST               3 (align)
+
+443            LOAD_FAST                1 (match)
+               LOAD_CONST               5 ('sign')
+               BINARY_SUBSCR
+               LOAD_CONST               6 ('-')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        2 (to L3)
+               LOAD_CONST               7 ('')
+               JUMP_FORWARD             4 (to L4)
+       L3:     LOAD_FAST                1 (match)
+               LOAD_CONST               5 ('sign')
+               BINARY_SUBSCR
+       L4:     STORE_FAST               4 (pos_sign)
+
+444            LOAD_GLOBAL              1 (bool + NULL)
+               LOAD_FAST                1 (match)
+               LOAD_CONST               8 ('alt')
+               BINARY_SUBSCR
+               CALL                     1
+               STORE_FAST               5 (alternate_form)
+
+445            LOAD_GLOBAL              3 (int + NULL)
+               LOAD_FAST                1 (match)
+               LOAD_CONST               9 ('minimumwidth')
+               BINARY_SUBSCR
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L5)
+               POP_TOP
+               LOAD_CONST              10 ('0')
+       L5:     CALL                     1
+               STORE_FAST               6 (minimumwidth)
+
+446            LOAD_FAST                1 (match)
+               LOAD_CONST              11 ('thousands_sep')
+               BINARY_SUBSCR
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L6)
+               POP_TOP
+               LOAD_CONST               7 ('')
+       L6:     STORE_FAST               7 (thousands_sep)
+
+449            LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (_numerator)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (_denominator)
+               STORE_FAST_STORE_FAST  152 (d, n)
+
+450            LOAD_FAST                9 (d)
+               LOAD_CONST              12 (1)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_TRUE         7 (to L7)
+               LOAD_FAST                5 (alternate_form)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       20 (to L8)
+
+451    L7:     LOAD_GLOBAL              9 (abs + NULL)
+               LOAD_FAST                8 (n)
+               CALL                     1
+               LOAD_FAST                7 (thousands_sep)
+               FORMAT_SIMPLE
+               FORMAT_WITH_SPEC
+               LOAD_CONST              13 ('/')
+               LOAD_FAST_LOAD_FAST    151 (d, thousands_sep)
+               FORMAT_SIMPLE
+               FORMAT_WITH_SPEC
+               BUILD_STRING             3
+               STORE_FAST              10 (body)
+               JUMP_FORWARD            14 (to L9)
+
+453    L8:     LOAD_GLOBAL              9 (abs + NULL)
+               LOAD_FAST                8 (n)
+               CALL                     1
+               LOAD_FAST                7 (thousands_sep)
+               FORMAT_SIMPLE
+               FORMAT_WITH_SPEC
+               STORE_FAST              10 (body)
+
+454    L9:     LOAD_FAST                8 (n)
+               LOAD_CONST              14 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L10)
+               LOAD_CONST               6 ('-')
+               JUMP_FORWARD             1 (to L11)
+      L10:     LOAD_FAST                4 (pos_sign)
+      L11:     STORE_FAST              11 (sign)
+
+457            LOAD_FAST_LOAD_FAST     38 (fill, minimumwidth)
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST               11 (sign)
+               CALL                     1
+               BINARY_OP               10 (-)
+               LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST               10 (body)
+               CALL                     1
+               BINARY_OP               10 (-)
+               BINARY_OP                5 (*)
+               STORE_FAST              12 (padding)
+
+458            LOAD_FAST                3 (align)
+               LOAD_CONST               4 ('>')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        7 (to L12)
+
+459            LOAD_FAST_LOAD_FAST    203 (padding, sign)
+               BINARY_OP                0 (+)
+               LOAD_FAST               10 (body)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+460   L12:     LOAD_FAST                3 (align)
+               LOAD_CONST              15 ('<')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        7 (to L13)
+
+461            LOAD_FAST_LOAD_FAST    186 (sign, body)
+               BINARY_OP                0 (+)
+               LOAD_FAST               12 (padding)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+462   L13:     LOAD_FAST                3 (align)
+               LOAD_CONST              16 ('^')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       30 (to L14)
+
+463            LOAD_GLOBAL             11 (len + NULL)
+               LOAD_FAST               12 (padding)
+               CALL                     1
+               LOAD_CONST              17 (2)
+               BINARY_OP                2 (//)
+               STORE_FAST              13 (half)
+
+464            LOAD_FAST               12 (padding)
+               LOAD_CONST              18 (None)
+               LOAD_FAST               13 (half)
+               BINARY_SLICE
+               LOAD_FAST               11 (sign)
+               BINARY_OP                0 (+)
+               LOAD_FAST               10 (body)
+               BINARY_OP                0 (+)
+               LOAD_FAST_LOAD_FAST    205 (padding, half)
+               LOAD_CONST              18 (None)
+               BINARY_SLICE
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+466   L14:     LOAD_FAST_LOAD_FAST    188 (sign, padding)
+               BINARY_OP                0 (+)
+               LOAD_FAST               10 (body)
+               BINARY_OP                0 (+)
+               RETURN_VALUE
+
+Disassembly of <code object _format_float_style at 0x000001A069AC66B0, file "fractions.py", line 468>:
+  --            MAKE_CELL               31 (leading)
+                MAKE_CELL               32 (thousands_sep)
+
+ 468            RESUME                   0
+
+ 470            LOAD_FAST                1 (match)
+                LOAD_CONST               1 ('fill')
+                BINARY_SUBSCR
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L1)
+                POP_TOP
+                LOAD_CONST               2 (' ')
+        L1:     STORE_FAST               2 (fill)
+
+ 471            LOAD_FAST                1 (match)
+                LOAD_CONST               3 ('align')
+                BINARY_SUBSCR
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L2)
+                POP_TOP
+                LOAD_CONST               4 ('>')
+        L2:     STORE_FAST               3 (align)
+
+ 472            LOAD_FAST                1 (match)
+                LOAD_CONST               5 ('sign')
+                BINARY_SUBSCR
+                LOAD_CONST               6 ('-')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L3)
+                LOAD_CONST               7 ('')
+                JUMP_FORWARD             4 (to L4)
+        L3:     LOAD_FAST                1 (match)
+                LOAD_CONST               5 ('sign')
+                BINARY_SUBSCR
+        L4:     STORE_FAST               4 (pos_sign)
+
+ 473            LOAD_GLOBAL              1 (bool + NULL)
+                LOAD_FAST                1 (match)
+                LOAD_CONST               8 ('no_neg_zero')
+                BINARY_SUBSCR
+                CALL                     1
+                STORE_FAST               5 (no_neg_zero)
+
+ 474            LOAD_GLOBAL              1 (bool + NULL)
+                LOAD_FAST                1 (match)
+                LOAD_CONST               9 ('alt')
+                BINARY_SUBSCR
+                CALL                     1
+                STORE_FAST               6 (alternate_form)
+
+ 475            LOAD_GLOBAL              1 (bool + NULL)
+                LOAD_FAST                1 (match)
+                LOAD_CONST              10 ('zeropad')
+                BINARY_SUBSCR
+                CALL                     1
+                STORE_FAST               7 (zeropad)
+
+ 476            LOAD_GLOBAL              3 (int + NULL)
+                LOAD_FAST                1 (match)
+                LOAD_CONST              11 ('minimumwidth')
+                BINARY_SUBSCR
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L5)
+                POP_TOP
+                LOAD_CONST              12 ('0')
+        L5:     CALL                     1
+                STORE_FAST               8 (minimumwidth)
+
+ 477            LOAD_FAST                1 (match)
+                LOAD_CONST              13 ('thousands_sep')
+                BINARY_SUBSCR
+                STORE_DEREF             32 (thousands_sep)
+
+ 478            LOAD_GLOBAL              3 (int + NULL)
+                LOAD_FAST                1 (match)
+                LOAD_CONST              14 ('precision')
+                BINARY_SUBSCR
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L6)
+                POP_TOP
+                LOAD_CONST              15 ('6')
+        L6:     CALL                     1
+                STORE_FAST               9 (precision)
+
+ 479            LOAD_FAST                1 (match)
+                LOAD_CONST              16 ('presentation_type')
+                BINARY_SUBSCR
+                STORE_FAST              10 (presentation_type)
+
+ 480            LOAD_FAST               10 (presentation_type)
+                LOAD_CONST              17 ('gG')
+                CONTAINS_OP              0
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        7 (to L7)
+                POP_TOP
+                LOAD_FAST                6 (alternate_form)
+                TO_BOOL
+                UNARY_NOT
+        L7:     STORE_FAST              11 (trim_zeros)
+
+ 481            LOAD_FAST                6 (alternate_form)
+                TO_BOOL
+                UNARY_NOT
+                STORE_FAST              12 (trim_point)
+
+ 482            LOAD_FAST               10 (presentation_type)
+                LOAD_CONST              18 ('EFG')
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        2 (to L8)
+                LOAD_CONST              19 ('E')
+                JUMP_FORWARD             1 (to L9)
+        L8:     LOAD_CONST              20 ('e')
+        L9:     STORE_FAST              13 (exponent_indicator)
+
+ 484            LOAD_FAST                3 (align)
+                LOAD_CONST              21 ('=')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        8 (to L10)
+                LOAD_FAST                2 (fill)
+                LOAD_CONST              12 ('0')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L10)
+
+ 485            LOAD_CONST              22 (True)
+                STORE_FAST               7 (zeropad)
+
+ 491   L10:     LOAD_FAST               10 (presentation_type)
+                LOAD_CONST              23 ('fF%')
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       55 (to L12)
+
+ 492            LOAD_FAST                9 (precision)
+                UNARY_NEGATIVE
+                STORE_FAST              14 (exponent)
+
+ 493            LOAD_FAST               10 (presentation_type)
+                LOAD_CONST              24 ('%')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L11)
+
+ 494            LOAD_FAST               14 (exponent)
+                LOAD_CONST              25 (2)
+                BINARY_OP               23 (-=)
+                STORE_FAST              14 (exponent)
+
+ 495   L11:     LOAD_GLOBAL              5 (_round_to_exponent + NULL)
+
+ 496            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_numerator)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (_denominator)
+                LOAD_FAST_LOAD_FAST    229 (exponent, no_neg_zero)
+
+ 495            CALL                     4
+                UNPACK_SEQUENCE          2
+                STORE_FAST              15 (negative)
+                STORE_FAST              16 (significand)
+
+ 497            LOAD_CONST              26 (False)
+                STORE_FAST              17 (scientific)
+
+ 498            LOAD_FAST                9 (precision)
+                STORE_FAST              18 (point_pos)
+                JUMP_FORWARD           107 (to L18)
+
+ 502   L12:     LOAD_FAST               10 (presentation_type)
+                LOAD_CONST              17 ('gG')
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       12 (to L13)
+
+ 501            LOAD_GLOBAL             11 (max + NULL)
+                LOAD_FAST                9 (precision)
+                LOAD_CONST              27 (1)
+                CALL                     2
+                JUMP_FORWARD             4 (to L14)
+
+ 503   L13:     LOAD_FAST                9 (precision)
+                LOAD_CONST              27 (1)
+                BINARY_OP                0 (+)
+
+ 500   L14:     STORE_FAST              19 (figures)
+
+ 505            LOAD_GLOBAL             13 (_round_to_figures + NULL)
+
+ 506            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (_numerator)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (_denominator)
+                LOAD_FAST               19 (figures)
+
+ 505            CALL                     3
+                UNPACK_SEQUENCE          3
+                STORE_FAST              15 (negative)
+                STORE_FAST              16 (significand)
+                STORE_FAST              14 (exponent)
+
+ 508            LOAD_FAST               10 (presentation_type)
+                LOAD_CONST              28 ('eE')
+                CONTAINS_OP              0
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        20 (to L15)
+                POP_TOP
+
+ 509            LOAD_FAST               14 (exponent)
+                LOAD_CONST              29 (0)
+                COMPARE_OP             132 (>)
+
+ 508            COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         8 (to L15)
+                POP_TOP
+
+ 510            LOAD_FAST               14 (exponent)
+                LOAD_FAST               19 (figures)
+                BINARY_OP                0 (+)
+                LOAD_CONST              30 (-4)
+                COMPARE_OP              42 (<=)
+
+ 507   L15:     STORE_FAST              17 (scientific)
+
+ 512            LOAD_FAST               17 (scientific)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L16)
+                LOAD_FAST               19 (figures)
+                LOAD_CONST              27 (1)
+                BINARY_OP               10 (-)
+                JUMP_FORWARD             2 (to L17)
+       L16:     LOAD_FAST               14 (exponent)
+                UNARY_NEGATIVE
+       L17:     STORE_FAST              18 (point_pos)
+
+ 515   L18:     LOAD_FAST               10 (presentation_type)
+                LOAD_CONST              24 ('%')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        3 (to L19)
+
+ 516            LOAD_CONST              24 ('%')
+                STORE_FAST              20 (suffix)
+                JUMP_FORWARD            20 (to L21)
+
+ 517   L19:     LOAD_FAST               17 (scientific)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L20)
+
+ 518            LOAD_FAST               13 (exponent_indicator)
+                FORMAT_SIMPLE
+                LOAD_FAST               14 (exponent)
+                LOAD_FAST               18 (point_pos)
+                BINARY_OP                0 (+)
+                LOAD_CONST              31 ('+03d')
+                FORMAT_WITH_SPEC
+                BUILD_STRING             2
+                STORE_FAST              20 (suffix)
+                JUMP_FORWARD             2 (to L21)
+
+ 520   L20:     LOAD_CONST               7 ('')
+                STORE_FAST              20 (suffix)
+
+ 524   L21:     LOAD_FAST               16 (significand)
+                LOAD_CONST              12 ('0')
+                LOAD_FAST               18 (point_pos)
+                LOAD_CONST              27 (1)
+                BINARY_OP                0 (+)
+                FORMAT_SIMPLE
+                LOAD_CONST              32 ('d')
+                BUILD_STRING             3
+                FORMAT_WITH_SPEC
+                STORE_FAST              21 (digits)
+
+ 529            LOAD_FAST               15 (negative)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L22)
+                LOAD_CONST               6 ('-')
+                JUMP_FORWARD             1 (to L23)
+       L22:     LOAD_FAST                4 (pos_sign)
+       L23:     STORE_FAST              22 (sign)
+
+ 530            LOAD_FAST               21 (digits)
+                LOAD_CONST              33 (None)
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST               21 (digits)
+                CALL                     1
+                LOAD_FAST               18 (point_pos)
+                BINARY_OP               10 (-)
+                BINARY_SLICE
+                STORE_DEREF             31 (leading)
+
+ 531            LOAD_FAST               21 (digits)
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST               21 (digits)
+                CALL                     1
+                LOAD_FAST               18 (point_pos)
+                BINARY_OP               10 (-)
+                LOAD_CONST              33 (None)
+                BINARY_SLICE
+                STORE_FAST              23 (frac_part)
+
+ 532            LOAD_FAST               11 (trim_zeros)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L24)
+
+ 533            LOAD_FAST               23 (frac_part)
+                LOAD_ATTR               17 (rstrip + NULL|self)
+                LOAD_CONST              12 ('0')
+                CALL                     1
+                STORE_FAST              23 (frac_part)
+
+ 534   L24:     LOAD_FAST               12 (trim_point)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L25)
+                LOAD_FAST               23 (frac_part)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L25)
+                LOAD_CONST               7 ('')
+                JUMP_FORWARD             1 (to L26)
+       L25:     LOAD_CONST              34 ('.')
+       L26:     STORE_FAST              24 (separator)
+
+ 535            LOAD_FAST               24 (separator)
+                LOAD_FAST               23 (frac_part)
+                BINARY_OP                0 (+)
+                LOAD_FAST               20 (suffix)
+                BINARY_OP                0 (+)
+                STORE_FAST              25 (trailing)
+
+ 538            LOAD_FAST                7 (zeropad)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       61 (to L29)
+
+ 539            LOAD_FAST                8 (minimumwidth)
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST               22 (sign)
+                CALL                     1
+                BINARY_OP               10 (-)
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST               25 (trailing)
+                CALL                     1
+                BINARY_OP               10 (-)
+                STORE_FAST              26 (min_leading)
+
+ 542            LOAD_DEREF              31 (leading)
+                LOAD_ATTR               19 (zfill + NULL|self)
+
+ 543            LOAD_DEREF              32 (thousands_sep)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L27)
+                LOAD_CONST              35 (3)
+                LOAD_FAST               26 (min_leading)
+                BINARY_OP                5 (*)
+                LOAD_CONST              36 (4)
+                BINARY_OP                2 (//)
+                LOAD_CONST              27 (1)
+                BINARY_OP                0 (+)
+                JUMP_FORWARD             1 (to L28)
+       L27:     LOAD_FAST               26 (min_leading)
+
+ 542   L28:     CALL                     1
+                STORE_DEREF             31 (leading)
+
+ 547   L29:     LOAD_DEREF              32 (thousands_sep)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       74 (to L30)
+
+ 548            LOAD_CONST              27 (1)
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_DEREF              31 (leading)
+                CALL                     1
+                LOAD_CONST              27 (1)
+                BINARY_OP               10 (-)
+                LOAD_CONST              35 (3)
+                BINARY_OP                6 (%)
+                BINARY_OP                0 (+)
+                STORE_FAST              27 (first_pos)
+
+ 549            LOAD_DEREF              31 (leading)
+                LOAD_CONST              33 (None)
+                LOAD_FAST               27 (first_pos)
+                BINARY_SLICE
+                LOAD_CONST               7 ('')
+                LOAD_ATTR               21 (join + NULL|self)
+                LOAD_FAST               31 (leading)
+                LOAD_FAST               32 (thousands_sep)
+                BUILD_TUPLE              2
+                LOAD_CONST              37 (<code object <genexpr> at 0x000001A069CB2730, file "fractions.py", line 549>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 551            LOAD_GLOBAL             23 (range + NULL)
+                LOAD_FAST               27 (first_pos)
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_DEREF              31 (leading)
+                CALL                     1
+                LOAD_CONST              35 (3)
+                CALL                     3
+                GET_ITER
+
+ 549            CALL                     0
+                CALL                     1
+                BINARY_OP                0 (+)
+                STORE_DEREF             31 (leading)
+
+ 556   L30:     LOAD_DEREF              31 (leading)
+                LOAD_FAST               25 (trailing)
+                BINARY_OP                0 (+)
+                STORE_FAST              28 (body)
+
+ 557            LOAD_FAST_LOAD_FAST     40 (fill, minimumwidth)
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST               22 (sign)
+                CALL                     1
+                BINARY_OP               10 (-)
+                LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST               28 (body)
+                CALL                     1
+                BINARY_OP               10 (-)
+                BINARY_OP                5 (*)
+                STORE_FAST              29 (padding)
+
+ 558            LOAD_FAST                3 (align)
+                LOAD_CONST               4 ('>')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        8 (to L31)
+
+ 559            LOAD_FAST               29 (padding)
+                LOAD_FAST               22 (sign)
+                BINARY_OP                0 (+)
+                LOAD_FAST               28 (body)
+                BINARY_OP                0 (+)
+                RETURN_VALUE
+
+ 560   L31:     LOAD_FAST                3 (align)
+                LOAD_CONST              38 ('<')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        8 (to L32)
+
+ 561            LOAD_FAST               22 (sign)
+                LOAD_FAST               28 (body)
+                BINARY_OP                0 (+)
+                LOAD_FAST               29 (padding)
+                BINARY_OP                0 (+)
+                RETURN_VALUE
+
+ 562   L32:     LOAD_FAST                3 (align)
+                LOAD_CONST              39 ('^')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       31 (to L33)
+
+ 563            LOAD_GLOBAL             15 (len + NULL)
+                LOAD_FAST               29 (padding)
+                CALL                     1
+                LOAD_CONST              25 (2)
+                BINARY_OP                2 (//)
+                STORE_FAST              30 (half)
+
+ 564            LOAD_FAST               29 (padding)
+                LOAD_CONST              33 (None)
+                LOAD_FAST               30 (half)
+                BINARY_SLICE
+                LOAD_FAST               22 (sign)
+                BINARY_OP                0 (+)
+                LOAD_FAST               28 (body)
+                BINARY_OP                0 (+)
+                LOAD_FAST               29 (padding)
+                LOAD_FAST               30 (half)
+                LOAD_CONST              33 (None)
+                BINARY_SLICE
+                BINARY_OP                0 (+)
+                RETURN_VALUE
+
+ 566   L33:     LOAD_FAST               22 (sign)
+                LOAD_FAST               29 (padding)
+                BINARY_OP                0 (+)
+                LOAD_FAST               28 (body)
+                BINARY_OP                0 (+)
+                RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001A069CB2730, file "fractions.py", line 549>:
+  --           COPY_FREE_VARS           2
+
+ 549           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 551           GET_ITER
+       L2:     FOR_ITER                15 (to L3)
+               STORE_FAST               1 (pos)
+
+ 550           LOAD_DEREF               3 (thousands_sep)
+               LOAD_DEREF               2 (leading)
+               LOAD_FAST_LOAD_FAST     17 (pos, pos)
+               LOAD_CONST               0 (3)
+               BINARY_OP                0 (+)
+               BINARY_SLICE
+               BINARY_OP                0 (+)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           17 (to L2)
+
+ 551   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object __format__ at 0x000001A069C50FF0, file "fractions.py", line 568>:
+568           RESUME                   0
+
+571           LOAD_GLOBAL              1 (_GENERAL_FORMAT_SPECIFICATION_MATCHER + NULL)
+              LOAD_FAST                1 (format_spec)
+              CALL                     1
+              COPY                     1
+              STORE_FAST               2 (match)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+572           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_format_general + NULL|self)
+              LOAD_FAST                2 (match)
+              CALL                     1
+              RETURN_VALUE
+
+574   L1:     LOAD_GLOBAL              5 (_FLOAT_FORMAT_SPECIFICATION_MATCHER + NULL)
+              LOAD_FAST                1 (format_spec)
+              CALL                     1
+              COPY                     1
+              STORE_FAST               2 (match)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       29 (to L3)
+
+577           LOAD_FAST                2 (match)
+              LOAD_CONST               1 ('align')
+              BINARY_SUBSCR
+              POP_JUMP_IF_NONE         6 (to L2)
+              LOAD_FAST                2 (match)
+              LOAD_CONST               2 ('zeropad')
+              BINARY_SUBSCR
+              POP_JUMP_IF_NOT_NONE    17 (to L3)
+
+578   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_format_float_style + NULL|self)
+              LOAD_FAST                2 (match)
+              CALL                     1
+              RETURN_VALUE
+
+580   L3:     LOAD_GLOBAL              9 (ValueError + NULL)
+
+581           LOAD_CONST               3 ('Invalid format specifier ')
+              LOAD_FAST                1 (format_spec)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' for object of type ')
+
+582           LOAD_GLOBAL             11 (type + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              LOAD_ATTR               12 (__name__)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+
+581           BUILD_STRING             4
+
+580           CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object _operator_fallbacks at 0x000001A069C0B290, file "fractions.py", line 585>:
+  --           MAKE_CELL                0 (monomorphic_operator)
+               MAKE_CELL                1 (fallback_operator)
+               MAKE_CELL                2 (handle_complex)
+
+ 585           RESUME                   0
+
+ 666           LOAD_FAST                1 (fallback_operator)
+               LOAD_FAST                2 (handle_complex)
+               LOAD_FAST                0 (monomorphic_operator)
+               BUILD_TUPLE              3
+               LOAD_CONST               1 (<code object forward at 0x000001A069ADA0A0, file "fractions.py", line 666>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               3 (forward)
+
+ 677           LOAD_CONST               2 ('__')
+               LOAD_DEREF               1 (fallback_operator)
+               LOAD_ATTR                0 (__name__)
+               BINARY_OP                0 (+)
+               LOAD_CONST               2 ('__')
+               BINARY_OP                0 (+)
+               LOAD_FAST                3 (forward)
+               STORE_ATTR               0 (__name__)
+
+ 678           LOAD_DEREF               0 (monomorphic_operator)
+               LOAD_ATTR                2 (__doc__)
+               LOAD_FAST                3 (forward)
+               STORE_ATTR               1 (__doc__)
+
+ 680           LOAD_FAST                1 (fallback_operator)
+               LOAD_FAST                2 (handle_complex)
+               LOAD_FAST                0 (monomorphic_operator)
+               BUILD_TUPLE              3
+               LOAD_CONST               3 (<code object reverse at 0x000001A069A41B10, file "fractions.py", line 680>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               4 (reverse)
+
+ 690           LOAD_CONST               4 ('__r')
+               LOAD_DEREF               1 (fallback_operator)
+               LOAD_ATTR                0 (__name__)
+               BINARY_OP                0 (+)
+               LOAD_CONST               2 ('__')
+               BINARY_OP                0 (+)
+               LOAD_FAST                4 (reverse)
+               STORE_ATTR               0 (__name__)
+
+ 691           LOAD_DEREF               0 (monomorphic_operator)
+               LOAD_ATTR                2 (__doc__)
+               LOAD_FAST                4 (reverse)
+               STORE_ATTR               1 (__doc__)
+
+ 693           LOAD_FAST_LOAD_FAST     52 (forward, reverse)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object forward at 0x000001A069ADA0A0, file "fractions.py", line 666>:
+  --           COPY_FREE_VARS           3
+
+ 666           RESUME                   0
+
+ 667           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (b)
+               LOAD_GLOBAL              2 (Fraction)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE        8 (to L1)
+
+ 668           LOAD_DEREF               4 (monomorphic_operator)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (a, b)
+               CALL                     2
+               RETURN_VALUE
+
+ 669   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (b)
+               LOAD_GLOBAL              4 (int)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L2)
+
+ 670           LOAD_DEREF               4 (monomorphic_operator)
+               PUSH_NULL
+               LOAD_FAST                0 (a)
+               LOAD_GLOBAL              3 (Fraction + NULL)
+               LOAD_FAST                1 (b)
+               CALL                     1
+               CALL                     2
+               RETURN_VALUE
+
+ 671   L2:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (b)
+               LOAD_GLOBAL              6 (float)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L3)
+
+ 672           LOAD_DEREF               2 (fallback_operator)
+               PUSH_NULL
+               LOAD_GLOBAL              7 (float + NULL)
+               LOAD_FAST                0 (a)
+               CALL                     1
+               LOAD_FAST                1 (b)
+               CALL                     2
+               RETURN_VALUE
+
+ 673   L3:     LOAD_DEREF               3 (handle_complex)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       39 (to L4)
+               LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (b)
+               LOAD_GLOBAL              8 (complex)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L4)
+
+ 674           LOAD_DEREF               2 (fallback_operator)
+               PUSH_NULL
+               LOAD_GLOBAL              9 (complex + NULL)
+               LOAD_FAST                0 (a)
+               CALL                     1
+               LOAD_FAST                1 (b)
+               CALL                     2
+               RETURN_VALUE
+
+ 676   L4:     LOAD_GLOBAL             10 (NotImplemented)
+               RETURN_VALUE
+
+Disassembly of <code object reverse at 0x000001A069A41B10, file "fractions.py", line 680>:
+  --           COPY_FREE_VARS           3
+
+ 680           RESUME                   0
+
+ 681           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (a)
+               LOAD_GLOBAL              2 (numbers)
+               LOAD_ATTR                4 (Rational)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L1)
+
+ 683           LOAD_DEREF               4 (monomorphic_operator)
+               PUSH_NULL
+               LOAD_GLOBAL              7 (Fraction + NULL)
+               LOAD_FAST                1 (a)
+               CALL                     1
+               LOAD_FAST                0 (b)
+               CALL                     2
+               RETURN_VALUE
+
+ 684   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (a)
+               LOAD_GLOBAL              2 (numbers)
+               LOAD_ATTR                8 (Real)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       27 (to L2)
+
+ 685           LOAD_DEREF               2 (fallback_operator)
+               PUSH_NULL
+               LOAD_GLOBAL             11 (float + NULL)
+               LOAD_FAST                1 (a)
+               CALL                     1
+               LOAD_GLOBAL             11 (float + NULL)
+               LOAD_FAST                0 (b)
+               CALL                     1
+               CALL                     2
+               RETURN_VALUE
+
+ 686   L2:     LOAD_DEREF               3 (handle_complex)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       58 (to L3)
+               LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (a)
+               LOAD_GLOBAL              2 (numbers)
+               LOAD_ATTR               12 (Complex)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       27 (to L3)
+
+ 687           LOAD_DEREF               2 (fallback_operator)
+               PUSH_NULL
+               LOAD_GLOBAL             15 (complex + NULL)
+               LOAD_FAST                1 (a)
+               CALL                     1
+               LOAD_GLOBAL             15 (complex + NULL)
+               LOAD_FAST                0 (b)
+               CALL                     1
+               CALL                     2
+               RETURN_VALUE
+
+ 689   L3:     LOAD_GLOBAL             16 (NotImplemented)
+               RETURN_VALUE
+
+Disassembly of <code object _add at 0x000001A069862EF0, file "fractions.py", line 763>:
+763           RESUME                   0
+
+765           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (_denominator)
+              STORE_FAST_STORE_FAST   50 (da, na)
+
+766           LOAD_FAST                1 (b)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                2 (_denominator)
+              STORE_FAST_STORE_FAST   84 (db, nb)
+
+767           LOAD_GLOBAL              4 (math)
+              LOAD_ATTR                6 (gcd)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     53 (da, db)
+              CALL                     2
+              STORE_FAST               6 (g)
+
+768           LOAD_FAST                6 (g)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       31 (to L1)
+
+769           LOAD_GLOBAL              8 (Fraction)
+              LOAD_ATTR               11 (_from_coprime_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST     37 (na, db)
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST     52 (da, nb)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              LOAD_FAST_LOAD_FAST     53 (da, db)
+              BINARY_OP                5 (*)
+              CALL                     2
+              RETURN_VALUE
+
+770   L1:     LOAD_FAST_LOAD_FAST     54 (da, g)
+              BINARY_OP                2 (//)
+              STORE_FAST               7 (s)
+
+771           LOAD_FAST_LOAD_FAST     37 (na, db)
+              LOAD_FAST                6 (g)
+              BINARY_OP                2 (//)
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST     71 (nb, s)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               8 (t)
+
+772           LOAD_GLOBAL              4 (math)
+              LOAD_ATTR                6 (gcd)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST    134 (t, g)
+              CALL                     2
+              STORE_FAST               9 (g2)
+
+773           LOAD_FAST                9 (g2)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L2)
+
+774           LOAD_GLOBAL              8 (Fraction)
+              LOAD_ATTR               11 (_from_coprime_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST    135 (t, s)
+              LOAD_FAST                5 (db)
+              BINARY_OP                5 (*)
+              CALL                     2
+              RETURN_VALUE
+
+775   L2:     LOAD_GLOBAL              8 (Fraction)
+              LOAD_ATTR               11 (_from_coprime_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST    137 (t, g2)
+              BINARY_OP                2 (//)
+              LOAD_FAST_LOAD_FAST    117 (s, db)
+              LOAD_FAST                9 (g2)
+              BINARY_OP                2 (//)
+              BINARY_OP                5 (*)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _sub at 0x000001A0698633D0, file "fractions.py", line 779>:
+779           RESUME                   0
+
+781           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (_denominator)
+              STORE_FAST_STORE_FAST   50 (da, na)
+
+782           LOAD_FAST                1 (b)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                2 (_denominator)
+              STORE_FAST_STORE_FAST   84 (db, nb)
+
+783           LOAD_GLOBAL              4 (math)
+              LOAD_ATTR                6 (gcd)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     53 (da, db)
+              CALL                     2
+              STORE_FAST               6 (g)
+
+784           LOAD_FAST                6 (g)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       31 (to L1)
+
+785           LOAD_GLOBAL              8 (Fraction)
+              LOAD_ATTR               11 (_from_coprime_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST     37 (na, db)
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST     52 (da, nb)
+              BINARY_OP                5 (*)
+              BINARY_OP               10 (-)
+              LOAD_FAST_LOAD_FAST     53 (da, db)
+              BINARY_OP                5 (*)
+              CALL                     2
+              RETURN_VALUE
+
+786   L1:     LOAD_FAST_LOAD_FAST     54 (da, g)
+              BINARY_OP                2 (//)
+              STORE_FAST               7 (s)
+
+787           LOAD_FAST_LOAD_FAST     37 (na, db)
+              LOAD_FAST                6 (g)
+              BINARY_OP                2 (//)
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST     71 (nb, s)
+              BINARY_OP                5 (*)
+              BINARY_OP               10 (-)
+              STORE_FAST               8 (t)
+
+788           LOAD_GLOBAL              4 (math)
+              LOAD_ATTR                6 (gcd)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST    134 (t, g)
+              CALL                     2
+              STORE_FAST               9 (g2)
+
+789           LOAD_FAST                9 (g2)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L2)
+
+790           LOAD_GLOBAL              8 (Fraction)
+              LOAD_ATTR               11 (_from_coprime_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST    135 (t, s)
+              LOAD_FAST                5 (db)
+              BINARY_OP                5 (*)
+              CALL                     2
+              RETURN_VALUE
+
+791   L2:     LOAD_GLOBAL              8 (Fraction)
+              LOAD_ATTR               11 (_from_coprime_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST    137 (t, g2)
+              BINARY_OP                2 (//)
+              LOAD_FAST_LOAD_FAST    117 (s, db)
+              LOAD_FAST                9 (g2)
+              BINARY_OP                2 (//)
+              BINARY_OP                5 (*)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _mul at 0x000001A069C4AAD0, file "fractions.py", line 795>:
+795           RESUME                   0
+
+797           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (_denominator)
+              STORE_FAST_STORE_FAST   50 (da, na)
+
+798           LOAD_FAST                1 (b)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                2 (_denominator)
+              STORE_FAST_STORE_FAST   84 (db, nb)
+
+799           LOAD_GLOBAL              4 (math)
+              LOAD_ATTR                6 (gcd)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     37 (na, db)
+              CALL                     2
+              STORE_FAST               6 (g1)
+
+800           LOAD_FAST                6 (g1)
+              LOAD_CONST               1 (1)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+801           LOAD_FAST_LOAD_FAST     38 (na, g1)
+              BINARY_OP               15 (//=)
+              STORE_FAST               2 (na)
+
+802           LOAD_FAST_LOAD_FAST     86 (db, g1)
+              BINARY_OP               15 (//=)
+              STORE_FAST               5 (db)
+
+803   L1:     LOAD_GLOBAL              4 (math)
+              LOAD_ATTR                6 (gcd)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     67 (nb, da)
+              CALL                     2
+              STORE_FAST               7 (g2)
+
+804           LOAD_FAST                7 (g2)
+              LOAD_CONST               1 (1)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        8 (to L2)
+
+805           LOAD_FAST_LOAD_FAST     71 (nb, g2)
+              BINARY_OP               15 (//=)
+              STORE_FAST               4 (nb)
+
+806           LOAD_FAST_LOAD_FAST     55 (da, g2)
+              BINARY_OP               15 (//=)
+              STORE_FAST               3 (da)
+
+807   L2:     LOAD_GLOBAL              8 (Fraction)
+              LOAD_ATTR               11 (_from_coprime_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST     36 (na, nb)
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST     83 (db, da)
+              BINARY_OP                5 (*)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _div at 0x000001A069A43190, file "fractions.py", line 811>:
+811           RESUME                   0
+
+814           LOAD_FAST                1 (b)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                2 (_denominator)
+              STORE_FAST_STORE_FAST   50 (db, nb)
+
+815           LOAD_FAST                2 (nb)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L1)
+
+816           LOAD_GLOBAL              5 (ZeroDivisionError + NULL)
+              LOAD_CONST               2 ('Fraction(%s, 0)')
+              LOAD_FAST                3 (db)
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+817   L1:     LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (_denominator)
+              STORE_FAST_STORE_FAST   84 (da, na)
+
+818           LOAD_GLOBAL              6 (math)
+              LOAD_ATTR                8 (gcd)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     66 (na, nb)
+              CALL                     2
+              STORE_FAST               6 (g1)
+
+819           LOAD_FAST                6 (g1)
+              LOAD_CONST               3 (1)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        8 (to L2)
+
+820           LOAD_FAST_LOAD_FAST     70 (na, g1)
+              BINARY_OP               15 (//=)
+              STORE_FAST               4 (na)
+
+821           LOAD_FAST_LOAD_FAST     38 (nb, g1)
+              BINARY_OP               15 (//=)
+              STORE_FAST               2 (nb)
+
+822   L2:     LOAD_GLOBAL              6 (math)
+              LOAD_ATTR                8 (gcd)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     53 (db, da)
+              CALL                     2
+              STORE_FAST               7 (g2)
+
+823           LOAD_FAST                7 (g2)
+              LOAD_CONST               3 (1)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        8 (to L3)
+
+824           LOAD_FAST_LOAD_FAST     87 (da, g2)
+              BINARY_OP               15 (//=)
+              STORE_FAST               5 (da)
+
+825           LOAD_FAST_LOAD_FAST     55 (db, g2)
+              BINARY_OP               15 (//=)
+              STORE_FAST               3 (db)
+
+826   L3:     LOAD_FAST_LOAD_FAST     67 (na, db)
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST     37 (nb, da)
+              BINARY_OP                5 (*)
+              STORE_FAST_STORE_FAST  152 (d, n)
+
+827           LOAD_FAST                9 (d)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        5 (to L4)
+
+828           LOAD_FAST                8 (n)
+              UNARY_NEGATIVE
+              LOAD_FAST                9 (d)
+              UNARY_NEGATIVE
+              STORE_FAST_STORE_FAST  152 (d, n)
+
+829   L4:     LOAD_GLOBAL             10 (Fraction)
+              LOAD_ATTR               13 (_from_coprime_ints + NULL|self)
+              LOAD_FAST_LOAD_FAST    137 (n, d)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _floordiv at 0x000001A069C77340, file "fractions.py", line 833>:
+833           RESUME                   0
+
+835           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (numerator)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                2 (denominator)
+              BINARY_OP                5 (*)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (denominator)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                0 (numerator)
+              BINARY_OP                5 (*)
+              BINARY_OP                2 (//)
+              RETURN_VALUE
+
+Disassembly of <code object _divmod at 0x000001A069CFCD20, file "fractions.py", line 839>:
+839           RESUME                   0
+
+841           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (denominator)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                0 (denominator)
+              STORE_FAST_STORE_FAST   50 (db, da)
+
+842           LOAD_GLOBAL              3 (divmod + NULL)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                4 (numerator)
+              LOAD_FAST                3 (db)
+              BINARY_OP                5 (*)
+              LOAD_FAST_LOAD_FAST     33 (da, b)
+              LOAD_ATTR                4 (numerator)
+              BINARY_OP                5 (*)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (div, n_mod)
+
+843           LOAD_FAST                4 (div)
+              LOAD_GLOBAL              7 (Fraction + NULL)
+              LOAD_FAST_LOAD_FAST     82 (n_mod, da)
+              LOAD_FAST                3 (db)
+              BINARY_OP                5 (*)
+              CALL                     2
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _mod at 0x000001A069C878A0, file "fractions.py", line 847>:
+847           RESUME                   0
+
+849           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (denominator)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                0 (denominator)
+              STORE_FAST_STORE_FAST   50 (db, da)
+
+850           LOAD_GLOBAL              3 (Fraction + NULL)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                4 (numerator)
+              LOAD_FAST                3 (db)
+              BINARY_OP                5 (*)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                4 (numerator)
+              LOAD_FAST                2 (da)
+              BINARY_OP                5 (*)
+              BINARY_OP                6 (%)
+              LOAD_FAST_LOAD_FAST     35 (da, db)
+              BINARY_OP                5 (*)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __pow__ at 0x000001A069AC7B60, file "fractions.py", line 854>:
+854           RESUME                   0
+
+862           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (b)
+              LOAD_GLOBAL              2 (numbers)
+              LOAD_ATTR                4 (Rational)
+              CALL                     2
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      267 (to L5)
+
+863           LOAD_FAST                1 (b)
+              LOAD_ATTR                6 (denominator)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      228 (to L4)
+
+864           LOAD_FAST                1 (b)
+              LOAD_ATTR                8 (numerator)
+              STORE_FAST               2 (power)
+
+865           LOAD_FAST                2 (power)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       48 (to L1)
+
+866           LOAD_GLOBAL             10 (Fraction)
+              LOAD_ATTR               13 (_from_coprime_ints + NULL|self)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR               14 (_numerator)
+              LOAD_FAST                2 (power)
+              BINARY_OP                8 (**)
+
+867           LOAD_FAST                0 (a)
+              LOAD_ATTR               16 (_denominator)
+              LOAD_FAST                2 (power)
+              BINARY_OP                8 (**)
+
+866           CALL                     2
+              RETURN_VALUE
+
+868   L1:     LOAD_FAST                0 (a)
+              LOAD_ATTR               14 (_numerator)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       50 (to L2)
+
+869           LOAD_GLOBAL             10 (Fraction)
+              LOAD_ATTR               13 (_from_coprime_ints + NULL|self)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR               16 (_denominator)
+              LOAD_FAST                2 (power)
+              UNARY_NEGATIVE
+              BINARY_OP                8 (**)
+
+870           LOAD_FAST                0 (a)
+              LOAD_ATTR               14 (_numerator)
+              LOAD_FAST                2 (power)
+              UNARY_NEGATIVE
+              BINARY_OP                8 (**)
+
+869           CALL                     2
+              RETURN_VALUE
+
+871   L2:     LOAD_FAST                0 (a)
+              LOAD_ATTR               14 (_numerator)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       28 (to L3)
+
+872           LOAD_GLOBAL             19 (ZeroDivisionError + NULL)
+              LOAD_CONST               3 ('Fraction(%s, 0)')
+
+873           LOAD_FAST                0 (a)
+              LOAD_ATTR               16 (_denominator)
+              LOAD_FAST                2 (power)
+              UNARY_NEGATIVE
+              BINARY_OP                8 (**)
+
+872           BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+875   L3:     LOAD_GLOBAL             10 (Fraction)
+              LOAD_ATTR               13 (_from_coprime_ints + NULL|self)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR               16 (_denominator)
+              UNARY_NEGATIVE
+              LOAD_FAST                2 (power)
+              UNARY_NEGATIVE
+              BINARY_OP                8 (**)
+
+876           LOAD_FAST                0 (a)
+              LOAD_ATTR               14 (_numerator)
+              UNARY_NEGATIVE
+              LOAD_FAST                2 (power)
+              UNARY_NEGATIVE
+              BINARY_OP                8 (**)
+
+875           CALL                     2
+              RETURN_VALUE
+
+880   L4:     LOAD_GLOBAL             21 (float + NULL)
+              LOAD_FAST                0 (a)
+              CALL                     1
+              LOAD_GLOBAL             21 (float + NULL)
+              LOAD_FAST                1 (b)
+              CALL                     1
+              BINARY_OP                8 (**)
+              RETURN_VALUE
+
+881   L5:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (b)
+              LOAD_GLOBAL             20 (float)
+              LOAD_GLOBAL             22 (complex)
+              BUILD_TUPLE              2
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L6)
+
+882           LOAD_GLOBAL             21 (float + NULL)
+              LOAD_FAST                0 (a)
+              CALL                     1
+              LOAD_FAST                1 (b)
+              BINARY_OP                8 (**)
+              RETURN_VALUE
+
+884   L6:     LOAD_GLOBAL             24 (NotImplemented)
+              RETURN_VALUE
+
+Disassembly of <code object __rpow__ at 0x000001A0699C8B70, file "fractions.py", line 886>:
+886           RESUME                   0
+
+888           LOAD_FAST                0 (b)
+              LOAD_ATTR                0 (_denominator)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       30 (to L1)
+              LOAD_FAST                0 (b)
+              LOAD_ATTR                2 (_numerator)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE       14 (to L1)
+
+890           LOAD_FAST_LOAD_FAST     16 (a, b)
+              LOAD_ATTR                2 (_numerator)
+              BINARY_OP                8 (**)
+              RETURN_VALUE
+
+892   L1:     LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                1 (a)
+              LOAD_GLOBAL              6 (numbers)
+              LOAD_ATTR                8 (Rational)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       35 (to L2)
+
+893           LOAD_GLOBAL             11 (Fraction + NULL)
+              LOAD_FAST                1 (a)
+              LOAD_ATTR               12 (numerator)
+              LOAD_FAST                1 (a)
+              LOAD_ATTR               14 (denominator)
+              CALL                     2
+              LOAD_FAST                0 (b)
+              BINARY_OP                8 (**)
+              RETURN_VALUE
+
+895   L2:     LOAD_FAST                0 (b)
+              LOAD_ATTR                0 (_denominator)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L3)
+
+896           LOAD_FAST_LOAD_FAST     16 (a, b)
+              LOAD_ATTR                2 (_numerator)
+              BINARY_OP                8 (**)
+              RETURN_VALUE
+
+898   L3:     LOAD_FAST                1 (a)
+              LOAD_GLOBAL             17 (float + NULL)
+              LOAD_FAST                0 (b)
+              CALL                     1
+              BINARY_OP                8 (**)
+              RETURN_VALUE
+
+Disassembly of <code object __pos__ at 0x000001A069D26310, file "fractions.py", line 900>:
+900           RESUME                   0
+
+902           LOAD_GLOBAL              0 (Fraction)
+              LOAD_ATTR                3 (_from_coprime_ints + NULL|self)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                4 (_numerator)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                6 (_denominator)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __neg__ at 0x000001A069D26430, file "fractions.py", line 904>:
+904           RESUME                   0
+
+906           LOAD_GLOBAL              0 (Fraction)
+              LOAD_ATTR                3 (_from_coprime_ints + NULL|self)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                4 (_numerator)
+              UNARY_NEGATIVE
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                6 (_denominator)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __abs__ at 0x000001A069C77470, file "fractions.py", line 908>:
+908           RESUME                   0
+
+910           LOAD_GLOBAL              0 (Fraction)
+              LOAD_ATTR                3 (_from_coprime_ints + NULL|self)
+              LOAD_GLOBAL              5 (abs + NULL)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                6 (_numerator)
+              CALL                     1
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                8 (_denominator)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __int__ at 0x000001A069CFCE90, file "fractions.py", line 912>:
+912           RESUME                   0
+
+914           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       33 (to L1)
+
+915           LOAD_FAST                1 (_index)
+              PUSH_NULL
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              UNARY_NEGATIVE
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (_denominator)
+              BINARY_OP                2 (//)
+              UNARY_NEGATIVE
+              CALL                     1
+              RETURN_VALUE
+
+917   L1:     LOAD_FAST                1 (_index)
+              PUSH_NULL
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (_denominator)
+              BINARY_OP                2 (//)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __trunc__ at 0x000001A069CC1A50, file "fractions.py", line 919>:
+919           RESUME                   0
+
+921           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       27 (to L1)
+
+922           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              UNARY_NEGATIVE
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (_denominator)
+              BINARY_OP                2 (//)
+              UNARY_NEGATIVE
+              RETURN_VALUE
+
+924   L1:     LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (_denominator)
+              BINARY_OP                2 (//)
+              RETURN_VALUE
+
+Disassembly of <code object __floor__ at 0x000001A069CB2830, file "fractions.py", line 926>:
+926           RESUME                   0
+
+928           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (_denominator)
+              BINARY_OP                2 (//)
+              RETURN_VALUE
+
+Disassembly of <code object __ceil__ at 0x000001A069CB2C30, file "fractions.py", line 930>:
+930           RESUME                   0
+
+933           LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (_numerator)
+              UNARY_NEGATIVE
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (_denominator)
+              BINARY_OP                2 (//)
+              UNARY_NEGATIVE
+              RETURN_VALUE
+
+Disassembly of <code object __round__ at 0x000001A069D44030, file "fractions.py", line 935>:
+935           RESUME                   0
+
+940           LOAD_FAST                1 (ndigits)
+              POP_JUMP_IF_NOT_NONE    77 (to L4)
+
+941           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_denominator)
+              STORE_FAST               2 (d)
+
+942           LOAD_GLOBAL              3 (divmod + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_numerator)
+              LOAD_FAST                2 (d)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (floor, remainder)
+
+943           LOAD_FAST                4 (remainder)
+              LOAD_CONST               1 (2)
+              BINARY_OP                5 (*)
+              LOAD_FAST                2 (d)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+944           LOAD_FAST                3 (floor)
+              RETURN_VALUE
+
+945   L1:     LOAD_FAST                4 (remainder)
+              LOAD_CONST               1 (2)
+              BINARY_OP                5 (*)
+              LOAD_FAST                2 (d)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        5 (to L2)
+
+946           LOAD_FAST                3 (floor)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+948   L2:     LOAD_FAST                3 (floor)
+              LOAD_CONST               1 (2)
+              BINARY_OP                6 (%)
+              LOAD_CONST               3 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L3)
+
+949           LOAD_FAST                3 (floor)
+              RETURN_VALUE
+
+951   L3:     LOAD_FAST                3 (floor)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+952   L4:     LOAD_CONST               4 (10)
+              LOAD_GLOBAL              7 (abs + NULL)
+              LOAD_FAST                1 (ndigits)
+              CALL                     1
+              BINARY_OP                8 (**)
+              STORE_FAST               5 (shift)
+
+956           LOAD_FAST                1 (ndigits)
+              LOAD_CONST               3 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       23 (to L5)
+
+957           LOAD_GLOBAL              9 (Fraction + NULL)
+              LOAD_GLOBAL             11 (round + NULL)
+              LOAD_FAST_LOAD_FAST      5 (self, shift)
+              BINARY_OP                5 (*)
+              CALL                     1
+              LOAD_FAST                5 (shift)
+              CALL                     2
+              RETURN_VALUE
+
+959   L5:     LOAD_GLOBAL              9 (Fraction + NULL)
+              LOAD_GLOBAL             11 (round + NULL)
+              LOAD_FAST_LOAD_FAST      5 (self, shift)
+              BINARY_OP               11 (/)
+              CALL                     1
+              LOAD_FAST                5 (shift)
+              BINARY_OP                5 (*)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __hash__ at 0x000001A069C72230, file "fractions.py", line 961>:
+961           RESUME                   0
+
+963           LOAD_GLOBAL              1 (_hash_algorithm + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_numerator)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_denominator)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object __eq__ at 0x000001A069AC7EF0, file "fractions.py", line 965>:
+965           RESUME                   0
+
+967           LOAD_GLOBAL              1 (type + NULL)
+              LOAD_FAST                1 (b)
+              CALL                     1
+              LOAD_GLOBAL              2 (int)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE       37 (to L2)
+
+968           LOAD_FAST                0 (a)
+              LOAD_ATTR                4 (_numerator)
+              LOAD_FAST                1 (b)
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L1)
+              POP_TOP
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                6 (_denominator)
+              LOAD_CONST               1 (1)
+              COMPARE_OP              72 (==)
+      L1:     RETURN_VALUE
+
+969   L2:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST                1 (b)
+              LOAD_GLOBAL             10 (numbers)
+              LOAD_ATTR               12 (Rational)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       57 (to L4)
+
+970           LOAD_FAST                0 (a)
+              LOAD_ATTR                4 (_numerator)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR               14 (numerator)
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L3)
+              POP_TOP
+
+971           LOAD_FAST                0 (a)
+              LOAD_ATTR                6 (_denominator)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR               16 (denominator)
+              COMPARE_OP              72 (==)
+
+970   L3:     RETURN_VALUE
+
+972   L4:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST                1 (b)
+              LOAD_GLOBAL             10 (numbers)
+              LOAD_ATTR               18 (Complex)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       28 (to L5)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR               20 (imag)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       12 (to L5)
+
+973           LOAD_FAST                1 (b)
+              LOAD_ATTR               22 (real)
+              STORE_FAST               1 (b)
+
+974   L5:     LOAD_GLOBAL              9 (isinstance + NULL)
+              LOAD_FAST                1 (b)
+              LOAD_GLOBAL             24 (float)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       78 (to L8)
+
+975           LOAD_GLOBAL             26 (math)
+              LOAD_ATTR               28 (isnan)
+              PUSH_NULL
+              LOAD_FAST                1 (b)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        27 (to L6)
+              LOAD_GLOBAL             26 (math)
+              LOAD_ATTR               30 (isinf)
+              PUSH_NULL
+              LOAD_FAST                1 (b)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        5 (to L7)
+
+978   L6:     LOAD_CONST               3 (0.0)
+              LOAD_FAST                1 (b)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+980   L7:     LOAD_FAST_LOAD_FAST      0 (a, a)
+              LOAD_ATTR               33 (from_float + NULL|self)
+              LOAD_FAST                1 (b)
+              CALL                     1
+              COMPARE_OP              72 (==)
+              RETURN_VALUE
+
+984   L8:     LOAD_GLOBAL             34 (NotImplemented)
+              RETURN_VALUE
+
+Disassembly of <code object _richcmp at 0x000001A069AC5530, file "fractions.py", line 986>:
+ 986           RESUME                   0
+
+ 997           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (other)
+               LOAD_GLOBAL              2 (numbers)
+               LOAD_ATTR                4 (Rational)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       55 (to L1)
+
+ 998           LOAD_FAST                2 (op)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (_numerator)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR                8 (denominator)
+               BINARY_OP                5 (*)
+
+ 999           LOAD_FAST                0 (self)
+               LOAD_ATTR               10 (_denominator)
+               LOAD_FAST                1 (other)
+               LOAD_ATTR               12 (numerator)
+               BINARY_OP                5 (*)
+
+ 998           CALL                     2
+               RETURN_VALUE
+
+1000   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                1 (other)
+               LOAD_GLOBAL             14 (float)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       86 (to L4)
+
+1001           LOAD_GLOBAL             16 (math)
+               LOAD_ATTR               18 (isnan)
+               PUSH_NULL
+               LOAD_FAST                1 (other)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        27 (to L2)
+               LOAD_GLOBAL             16 (math)
+               LOAD_ATTR               20 (isinf)
+               PUSH_NULL
+               LOAD_FAST                1 (other)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        9 (to L3)
+
+1002   L2:     LOAD_FAST                2 (op)
+               PUSH_NULL
+               LOAD_CONST               1 (0.0)
+               LOAD_FAST                1 (other)
+               CALL                     2
+               RETURN_VALUE
+
+1004   L3:     LOAD_FAST                2 (op)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      0 (self, self)
+               LOAD_ATTR               23 (from_float + NULL|self)
+               LOAD_FAST                1 (other)
+               CALL                     1
+               CALL                     2
+               RETURN_VALUE
+
+1006   L4:     LOAD_GLOBAL             24 (NotImplemented)
+               RETURN_VALUE
+
+Disassembly of <code object __lt__ at 0x000001A069D28AD0, file "fractions.py", line 1008>:
+1008           RESUME                   0
+
+1010           LOAD_FAST                0 (a)
+               LOAD_ATTR                1 (_richcmp + NULL|self)
+               LOAD_FAST                1 (b)
+               LOAD_GLOBAL              2 (operator)
+               LOAD_ATTR                4 (lt)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object __gt__ at 0x000001A069D28BE0, file "fractions.py", line 1012>:
+1012           RESUME                   0
+
+1014           LOAD_FAST                0 (a)
+               LOAD_ATTR                1 (_richcmp + NULL|self)
+               LOAD_FAST                1 (b)
+               LOAD_GLOBAL              2 (operator)
+               LOAD_ATTR                4 (gt)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object __le__ at 0x000001A069D28CF0, file "fractions.py", line 1016>:
+1016           RESUME                   0
+
+1018           LOAD_FAST                0 (a)
+               LOAD_ATTR                1 (_richcmp + NULL|self)
+               LOAD_FAST                1 (b)
+               LOAD_GLOBAL              2 (operator)
+               LOAD_ATTR                4 (le)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object __ge__ at 0x000001A069D28E00, file "fractions.py", line 1020>:
+1020           RESUME                   0
+
+1022           LOAD_FAST                0 (a)
+               LOAD_ATTR                1 (_richcmp + NULL|self)
+               LOAD_FAST                1 (b)
+               LOAD_GLOBAL              2 (operator)
+               LOAD_ATTR                4 (ge)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object __bool__ at 0x000001A069CB3230, file "fractions.py", line 1024>:
+1024           RESUME                   0
+
+1028           LOAD_GLOBAL              1 (bool + NULL)
+               LOAD_FAST                0 (a)
+               LOAD_ATTR                2 (_numerator)
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object __reduce__ at 0x000001A069D26550, file "fractions.py", line 1032>:
+1032           RESUME                   0
+
+1033           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_numerator)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (_denominator)
+               BUILD_TUPLE              2
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object __copy__ at 0x000001A069C3F9B0, file "fractions.py", line 1035>:
+1035           RESUME                   0
+
+1036           LOAD_GLOBAL              1 (type + NULL)
+               LOAD_FAST                0 (self)
+               CALL                     1
+               LOAD_GLOBAL              2 (Fraction)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        2 (to L1)
+
+1037           LOAD_FAST                0 (self)
+               RETURN_VALUE
+
+1038   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (__class__ + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (_numerator)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (_denominator)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object __deepcopy__ at 0x000001A069C3FEB0, file "fractions.py", line 1040>:
+1040           RESUME                   0
+
+1041           LOAD_GLOBAL              1 (type + NULL)
+               LOAD_FAST                0 (self)
+               CALL                     1
+               LOAD_GLOBAL              2 (Fraction)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        2 (to L1)
+
+1042           LOAD_FAST                0 (self)
+               RETURN_VALUE
+
+1043   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (__class__ + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (_numerator)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (_denominator)
+               CALL                     2
+               RETURN_VALUE

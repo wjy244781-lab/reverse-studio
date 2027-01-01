@@ -1,0 +1,86 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('deque',))
+              IMPORT_NAME              4 (collections)
+              IMPORT_FROM              5 (deque)
+              STORE_NAME               5 (deque)
+              POP_TOP
+
+  4           LOAD_CONST               2 (1)
+              LOAD_CONST               4 (2)
+              BUILD_LIST               2
+              LOAD_CONST               4 (2)
+              LOAD_CONST               5 (3)
+              BUILD_LIST               2
+              LOAD_CONST               5 (3)
+              BUILD_LIST               1
+              BUILD_LIST               0
+              BUILD_LIST               4
+              STORE_NAME               6 (edges)
+
+  5           LOAD_NAME                5 (deque)
+              PUSH_NULL
+              LOAD_NAME                3 (n)
+              LOAD_CONST               6 (4)
+              BINARY_OP                6 (%)
+              BUILD_LIST               1
+              CALL                     1
+              STORE_NAME               7 (queue)
+
+  6           BUILD_LIST               0
+              STORE_NAME               8 (result)
+
+  7           LOAD_NAME                7 (queue)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       68 (to L3)
+
+  8   L1:     LOAD_NAME                7 (queue)
+              LOAD_ATTR               19 (popleft + NULL|self)
+              CALL                     0
+              STORE_NAME              10 (cur)
+
+  9           LOAD_NAME               10 (cur)
+              LOAD_NAME                8 (result)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       37 (to L2)
+
+ 10           LOAD_NAME                8 (result)
+              LOAD_ATTR               23 (append + NULL|self)
+              LOAD_NAME               10 (cur)
+              CALL                     1
+              POP_TOP
+
+ 11           LOAD_NAME                7 (queue)
+              LOAD_ATTR               25 (extend + NULL|self)
+              LOAD_NAME                6 (edges)
+              LOAD_NAME               10 (cur)
+              BINARY_SUBSCR
+              CALL                     1
+              POP_TOP
+
+  7   L2:     LOAD_NAME                7 (queue)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L3)
+              JUMP_BACKWARD           68 (to L1)
+
+ 12   L3:     LOAD_NAME               13 (print)
+              PUSH_NULL
+              LOAD_NAME                8 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

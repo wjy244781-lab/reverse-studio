@@ -1,0 +1,110 @@
+import os
+import sys
+from os.path import exists, join
+ROOT_PREFIX = sys.prefix
+old_excepthook = sys.excepthook
+
+def gui_excepthook(exctype, value, tb):
+    import ctypes
+    import traceback
+    MB_ICONERROR = 16
+    title = 'Installation Error'
+    msg = ''.join(traceback.format_exception(exctype, value, tb))
+    ctypes.windll.user32.MessageBoxW(0, msg, title, MB_ICONERROR)
+    old_excepthook(exctype, value, tb)
+    return None
+    old_excepthook(exctype, value, tb)
+
+sys.excepthook = gui_excepthook
+if sys.stdout and sys.stdout.write:
+    out = sys.stdout.write
+    err = sys.stderr.write
+else:
+    import ctypes
+    OutputDebugString = ctypes.windll.kernel32.OutputDebugStringW
+    OutputDebugString.argtypes = [
+        ctypes.c_wchar_p]
+    
+    def out(x):
+        OutputDebugString('_nsis.py: ' + x)
+
+    
+    def err(x):
+        OutputDebugString('_nsis.py: Error: ' + x)
+
+allusers = not exists(join(ROOT_PREFIX, '.nonadmin'))
+PATH_SUFFIXES = ('', os.path.join('Library', 'mingw-w64', 'bin'), os.path.join('Library', 'usr', 'bin'), os.path.join('Library', 'bin'), 'Scripts')
+
+def remove_from_path(root_prefix = None):
+    broadcast_environment_settings_change = broadcast_environment_settings_change
+    remove_from_system_path = remove_from_system_path
+    import _system_path
+    if root_prefix is None:
+        pass
+    root_prefix = ROOT_PREFIX
+    for path in [ os.path.normpath(os.path.join(root_prefix, path_suffix)) for None in PATH_SUFFIXES ]:
+        remove_from_system_path(path, allusers)
+    broadcast_environment_settings_change()
+
+
+def add_to_path(pyversion, arch):
+    if allusers:
+        'PATH manipulation is disabled in All Users mode.'(file = sys.stderr)
+    return None
+    add_to_system_path = add_to_system_path
+    broadcast_environment_settings_change = broadcast_environment_settings_change
+    get_previous_install_prefixes = get_previous_install_prefixes
+    import _system_path
+    remove_from_path(ROOT_PREFIX)
+    
+    try:
+        old_prefixes = get_previous_install_prefixes(pyversion, arch, allusers)
+        for prefix in old_prefixes:
+            out('Removing old installation at %s from PATH (if any entries get found)\n' % prefix)
+            remove_from_path(prefix)
+        print
+        add_to_system_path([ os.path.normpath(os.path.join(ROOT_PREFIX, path_suffix)) for None in PATH_SUFFIXES ], allusers)
+        broadcast_environment_settings_change()
+        return None
+    except IOError:
+        old_prefixes = []
+        continue
+
+
+
+def add_condabin_to_path():
+    if allusers:
+        'PATH manipulation is disabled in All Users mode.'(file = sys.stderr)
+    return None
+    add_to_system_path = add_to_system_path
+    broadcast_environment_settings_change = broadcast_environment_settings_change
+    import _system_path
+    add_to_system_path(os.path.normpath(os.path.join(ROOT_PREFIX, 'condabin')), allusers)
+    broadcast_environment_settings_change()
+
+
+def main():
+    cmd = sys.argv[1].strip()
+    if cmd == 'addpath':
+        if len(sys.argv) > 2:
+            pyver = sys.argv[2]
+        else:
+            pyver = f'''{sys.version_info.major!s}.{sys.version_info.minor!s}.{sys.version_info.micro!s}'''
+        if len(sys.argv) > 3:
+            arch = sys.argv[2]
+        elif tuple.__itemsize__ == 4:
+            pass
+        
+        arch = '64-bit'
+        add_to_path(pyver, arch)
+    return None
+    if cmd == 'addcondabinpath':
+        add_condabin_to_path()
+    return None
+    if cmd == 'rmpath':
+        remove_from_path()
+    return None
+    sys.exit('ERROR: did not expect %r' % cmd)
+
+if __name__ == '__main__':
+    main()

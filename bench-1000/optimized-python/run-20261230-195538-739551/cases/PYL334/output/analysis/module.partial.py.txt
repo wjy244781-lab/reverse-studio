@@ -1,0 +1,712 @@
+'''A base class for a configurable application.'''
+from __future__ import annotations
+import functools
+import json
+import logging
+import os
+import pprint
+import re
+import sys
+import typing as t
+from collections import OrderedDict, defaultdict
+from contextlib import suppress
+from copy import deepcopy
+from logging.config import dictConfig
+from textwrap import dedent
+from traitlets.config.configurable import Configurable, SingletonConfigurable
+from traitlets.config.loader import ArgumentError, Config, ConfigFileNotFound, DeferredConfigString, JSONFileConfigLoader, KVArgParseConfigLoader, PyFileConfigLoader
+from traitlets.traitlets import Bool, Dict, Enum, Instance, List, TraitError, Unicode, default, observe, observe_compat
+from traitlets.utils.bunch import Bunch
+from traitlets.utils.nested_update import nested_update
+from traitlets.utils.text import indent, wrap_paragraphs
+from utils import cast_unicode
+from utils.importstring import import_item
+option_description = '\nThe options below are convenience aliases to configurable class-options,\nas listed in the "Equivalent to" description-line of the aliases.\nTo see all configurable class-options for some <cmd>, use:\n    <cmd> --help-all\n'.strip()
+keyvalue_description = "\nThe command-line option below sets the respective configurable class-parameter:\n    --Class.parameter=value\nThis line is evaluated in Python, so simple expressions are allowed.\nFor instance, to set `C.a=[0,1,2]`, you may type this:\n    --C.a='range(3)'\n".strip()
+if not hasattr(sys, 'argv'):
+    sys.argv = [
+        '']
+subcommand_description = "\nSubcommands are launched as `{app} cmd [args]`. For information on using\nsubcommand 'cmd', do: `{app} cmd -h`.\n"
+_envvar = os.environ.get('TRAITLETS_APPLICATION_RAISE_CONFIG_FILE_ERROR', '')
+if _envvar.lower() in frozenset({'1', 'true'}):
+    TRAITLETS_APPLICATION_RAISE_CONFIG_FILE_ERROR = True
+elif _envvar.lower() in frozenset({'', '0', 'false'}):
+    TRAITLETS_APPLICATION_RAISE_CONFIG_FILE_ERROR = False
+else:
+    raise ValueError("Unsupported value for environment variable: 'TRAITLETS_APPLICATION_RAISE_CONFIG_FILE_ERROR' is set to '%s' which is none of  {'0', '1', 'false', 'true', ''}." % _envvar)
+if sys.executable:
+    sys.executable
+IS_PYTHONW = sys.executable.endswith('pythonw.exe')
+T = 'T'(bound = t.Callable[(..., t.Any)])
+AnyLogger = t.Union[(logging.Logger, 'logging.LoggerAdapter[t.Any]')]
+StrDict = t.Dict[(str, t.Any)]
+ArgvType = t.Optional[t.List[str]]
+ClassesType = t.List[t.Type[Configurable]]
+
+def catch_config_error(method):
+    """Method decorator for catching invalid config (Trait/ArgumentErrors) during init.
+
+On a TraitError (generally caused by bad config), this will print the trait's
+message, and exit the app.
+
+For use on init methods, to prevent invoking excepthook on invalid input.
+"""
+    inner = functools.wraps(method)()
+    return t.cast(T, inner)
+
+
+class ApplicationError(Exception):
+    pass
+
+
+class LevelFormatter(logging.Formatter):
+    """Formatter with additional `highlevel` record
+
+This field is empty if log level is less than highlevel_limit,
+otherwise it is formatted with self.highlevel_format.
+
+Useful for adding 'WARNING' to warning messages,
+without adding 'INFO' to info, etc.
+"""
+    highlevel_limit = logging.WARN
+    highlevel_format = ' %(levelname)s |'
+    
+    def format(self, record):
+        if record.levelno >= self.highlevel_limit:
+            record.highlevel = self.highlevel_format % record.__dict__
+        else:
+            record.highlevel = ''
+        return __class__().format(record)
+
+    __static_attributes__ = ()
+    __classcell__ = __class__
+    return __class__
+
+
+class Application(SingletonConfigurable):
+    '''A singleton application with full configuration support.'''
+    name: 'str | Unicode[str, str | bytes]' = Unicode('application')
+    description: 'str | Unicode[str, str | bytes]' = Unicode('This is an application.')
+    option_description: 'str | Unicode[str, str | bytes]' = Unicode(option_description)
+    keyvalue_description: 'str | Unicode[str, str | bytes]' = Unicode(keyvalue_description)
+    subcommand_description: 'str | Unicode[str, str | bytes]' = Unicode(subcommand_description)
+    python_config_loader_class = PyFileConfigLoader
+    json_config_loader_class = JSONFileConfigLoader
+    examples: 'str | Unicode[str, str | bytes]' = Unicode()
+    classes: 'ClassesType' = []
+    
+    def _classes_inc_parents(self, classes = None):
+        '''Iterate through configurable classes, including configurable parents
+
+:param classes:
+    The list of classes to iterate; if not set, uses :attr:`classes`.
+
+Children should always be after parents, and each class should only be
+yielded once.
+'''
+        if classes is None:
+            pass
+        classes = self.classes
+        seen = set()
+        for c in classes:
+            for parent in reversed(c.mro()):
+                if not issubclass(parent, Configurable):
+                    continue
+                if not parent not in seen:
+                    continue
+                seen.add(parent)
+                yield parent
+                reversed(c.mro())
+
+    version: 'str | Unicode[str, str | bytes]' = Unicode('0.0')
+    argv: 'list[str] | List[str]' = List()
+    raise_config_file_errors = Bool(TRAITLETS_APPLICATION_RAISE_CONFIG_FILE_ERROR)
+    log_level = None(config = True)
+    _log_formatter_cls = LevelFormatter
+    log_datefmt = None(config = True)
+    log_format = None(config = True)
+    
+    def get_default_logging_config(self):
+        '''Return the base logging configuration.
+
+The default is to log to stderr using a StreamHandler, if no default
+handler already exists.
+
+The log handler level starts at logging.WARN, but this can be adjusted
+by setting the ``log_level`` attribute.
+
+The ``logging_config`` trait is merged into this allowing for finer
+control of logging.
+
+'''
+        config = {
+            'version': 1,
+            'handlers': {
+                'console': {
+                    'class': 'logging.StreamHandler',
+                    'formatter': 'console',
+                    'level': logging.getLevelName(self.log_level),
+                    'stream': 'ext://sys.stderr' } },
+            'formatters': {
+                'console': {
+                    'class': f'''{self._log_formatter_cls.__module__}.{self._log_formatter_cls.__name__}''',
+                    'format': self.log_format,
+                    'datefmt': self.log_datefmt } },
+            'loggers': {
+                self.__class__.__name__: {
+                    'level': 'DEBUG',
+                    'handlers': [
+                        'console'] } },
+            'disable_existing_loggers': False }
+        if IS_PYTHONW:
+            del config['handlers']
+        del config['loggers']
+        return config
+
+    _observe_logging_change = observe('log_datefmt', 'log_format', 'log_level', 'logging_config')()
+    _observe_logging_default = 'log'(type = 'default')()
+    
+    def _configure_logging(self):
+        config = self.get_default_logging_config()
+        if not self.logging_config:
+            self.logging_config
+        nested_update(config, { })
+        dictConfig(config)
+        self._logging_configured = True
+
+    _log_default = default('log')()
+    logging_config = None(config = True)
+    aliases: 'StrDict' = {
+        'log-level': 'Application.log_level' }
+    flags: 'StrDict' = {
+        'debug': ({
+            'Application': {
+                'log_level': logging.DEBUG } }, 'Set log-level to debug, for the most verbose logging.'),
+        'show-config': ({
+            'Application': {
+                'show_config': True } }, "Show the application's configuration (human-readable format)"),
+        'show-config-json': ({
+            'Application': {
+                'show_config_json': True } }, "Show the application's configuration (json format)") }
+    subcommands: 'dict[str, t.Any] | Dict[str, t.Any]' = Dict()
+    subapp = 'traitlets.config.application.Application'(allow_none = True)
+    extra_args = List(Unicode())
+    cli_config = Config((), { }, help = 'The subset of our configuration that came from the command-line\n\n        We re-load this configuration after loading config files,\n        to ensure that it maintains highest priority.\n        ')
+    _loaded_config_files: 'List[str]' = List()
+    show_config = None(config = True)
+    show_config_json = None(config = True)
+    _show_config_json_changed = observe('show_config_json')()
+    _show_config_changed = observe('show_config')()
+    
+    def __init__(self, **kwargs):
+        SingletonConfigurable.__init__(*(self,), **{ })
+        cls = self.__class__
+        if cls not in self.classes:
+            if self.classes is cls.classes:
+                self.classes = [
+                    cls,
+                    *self.classes]
+            return None
+        None.classes.insert(0, self.__class__)
+
+    _config_changed = observe('config')()
+    initialize = catch_config_error()
+    
+    def start(self):
+        '''Start the app mainloop.
+
+Override in subclasses.
+'''
+        if self.subapp is not None:
+            if not isinstance(self.subapp, Application):
+                pass
+            raise AssertionError
+        return self.subapp.start()
+
+    
+    def start_show_config(self):
+        '''start function used when show_config is True'''
+        config = self.config.copy()
+        for cls in self.__class__.mro():
+            if not cls.__name__ in config:
+                continue
+            cls_config = config[cls.__name__]
+            cls_config.pop('show_config', None)
+            cls_config.pop('show_config_json', None)
+        if self.show_config_json:
+            config(sys.stdout, indent = 1, sort_keys = True, default = repr)
+            sys.stdout.write('\n')
+        return None
+        if self._loaded_config_files:
+            print('Loaded config files:')
+            for f in self._loaded_config_files:
+                print('  ' + f)
+            json.dump
+        print()
+        for classname in sorted(config):
+            class_config = config[classname]
+            if not class_config:
+                continue
+            print(classname)
+            pformat_kwargs = None(indent = 4, compact = True)
+            for traitname in sorted(class_config):
+                value = class_config[traitname]
+                print(f'''  .{traitname} = {pprint.pformat(*(value,), **{ })}''')
+            dict
+
+    
+    def print_alias_help(self):
+        '''Print the alias parts of the help.'''
+        print('\n'.join(self.emit_alias_help()))
+
+    
+    def emit_alias_help(self):
+        '''Yield the lines for alias part of the help.'''
+        if not self.aliases:
+            pass
+        return None
+        classdict = { }
+        for cls in self.classes:
+            for c in cls.mro()[:-3]:
+                classdict[c.__name__] = t.cast(t.Type[Configurable], c)
+            self.classes
+        for alias, longname in self.aliases.items():
+            
+            (classname, traitname) = longname.split('.')[-2:]
+            longname = classname + '.' + traitname
+            cls = classdict[classname]
+            trait = None(config = True)[traitname]
+            fhelp_lines = trait(helptext = fhelp).splitlines()
+            if not isinstance(alias, tuple):
+                pass
+            alias = (alias,)
+            alias = alias(key = len)
+            alias = ', '.join(                for m in .0:
+                    pass
+                yield '-%s' % m
+                '--%s'
+                continue
+)
+            fhelp_lines[0] = fhelp_lines[0].replace('--' + longname, alias)
+            
+            continue
+            fhelp_lines
+            yield indent('Equivalent to: [--%s]' % longname)
+            sorted
+            continue
+            cls.class_traits
+            return None
+            
+            try:
+                continue
+            except Exception as ex:
+                self.log.error('Failed collecting help-message for alias %r, due to: %s', alias, ex)
+                raise 
+                ex = None
+
+
+
+
+    
+    def print_flag_help(self):
+        '''Print the flag part of the help.'''
+        print('\n'.join(self.emit_flag_help()))
+
+    
+    def emit_flag_help(self):
+        '''Yield the lines for the flag part of the help.'''
+        if not self.flags:
+            pass
+        return None
+        for cfg, fhelp in self.flags.items():
+            
+            try:
+                if not isinstance(flags, tuple):
+                    pass
+                flags = (flags,)
+                flags = flags(key = len)
+                flags = ', '.join(                    for m in .0:
+                        pass
+                    yield '-%s' % m
+                    '--%s'
+                    continue
+)
+                yield flags
+                sorted
+                yield indent(dedent(fhelp.strip()))
+                cfg_list = ' '.join(                    (f'''--{clname}.{prop}={val}''' for clname, props_dict in .0 for prop, val in props_dict.items())
+)
+                cfg_txt = 'Equivalent to: [%s]' % cfg_list
+                yield indent(dedent(cfg_txt))
+                self.flags.items()
+                continue
+                return None
+            except Exception:
+                ex = self.flags.items()
+                self.log.error('Failed collecting help-message for flag %r, due to: %s', flags, ex)
+                raise 
+                ex = None
+                del ex
+
+
+    
+    def print_options(self):
+        '''Print the options part of the help.'''
+        print('\n'.join(self.emit_options_help()))
+
+    
+    def emit_options_help(self):
+        '''Yield the lines for the options part of the help.'''
+        if not self.flags and self.aliases:
+            pass
+        return None
+        header = 'Options'
+        yield header
+        yield '=' * len(header)
+        for p in wrap_paragraphs(self.option_description):
+            yield p
+            wrap_paragraphs(self.option_description)
+            yield ''
+        continue
+        self.emit_flag_help()
+        continue
+        self.emit_alias_help()
+        yield ''
+        return None
+        continue
+        continue
+
+    
+    def print_subcommands(self):
+        '''Print the subcommand part of the help.'''
+        print('\n'.join(self.emit_subcommands_help()))
+
+    
+    def emit_subcommands_help(self):
+        '''Yield the lines for the subcommand part of the help.'''
+        if not self.subcommands:
+            pass
+        return None
+        header = 'Subcommands'
+        yield header
+        yield '=' * len(header)
+        for p in None(None(app = self.name)):
+            yield p
+            None(None(app = self.name))
+            yield ''
+            wrap_paragraphs
+        for _, help in self.subcommands.items():
+            yield subc
+            if not help:
+                continue
+            yield indent(dedent(help.strip()))
+            self.subcommands.items()
+        yield ''
+
+    
+    def emit_help_epilogue(self, classes):
+        '''Yield the very bottom lines of the help message.
+
+If classes=False (the default), print `--help-all` msg.
+'''
+        if not classes:
+            yield 'To see all available configurables, use `--help-all`.'
+            yield ''
+
+    
+    def print_help(self, classes = False):
+        '''Print the help for each Configurable class in self.classes.
+
+If classes=False (the default), only flags and aliases are printed.
+'''
+        None(None(None(classes = classes)))
+
+    
+    def emit_help(self, classes = False):
+        '''Yield the help-lines for each Configurable class in self.classes.
+
+If classes=False (the default), only flags and aliases are printed.
+'''
+        continue
+        self.emit_description()
+        continue
+        self.emit_subcommands_help()
+        continue
+        self.emit_options_help()
+        if classes:
+            help_classes = self._classes_with_config_traits()
+            if help_classes is not None:
+                yield 'Class options'
+                yield '============='
+                for p in wrap_paragraphs(self.keyvalue_description):
+                    yield p
+                    wrap_paragraphs(self.keyvalue_description)
+                    yield ''
+            for cls in help_classes:
+                yield cls.class_get_help()
+                help_classes
+                yield ''
+        continue
+        self.emit_examples()
+        continue
+        self.emit_help_epilogue(classes)
+        return None
+        continue
+        continue
+        continue
+        continue
+        continue
+
+    
+    def document_config_options(self):
+        '''Generate rST format documentation for the config options this application
+
+Returns a multiline string.
+'''
+        return '\n'.join(            (c.class_config_rst_doc() for c in .0)
+)
+
+    
+    def print_description(self):
+        '''Print the application description.'''
+        print('\n'.join(self.emit_description()))
+
+    
+    def emit_description(self):
+        '''Yield lines with the application description.'''
+        if not self.description:
+            self.description
+            if not self.__doc__:
+                self.__doc__
+        for p in wrap_paragraphs(''):
+            yield p
+            wrap_paragraphs('')
+            yield ''
+
+    
+    def print_examples(self):
+        '''Print usage and examples (see `emit_examples()`).'''
+        print('\n'.join(self.emit_examples()))
+
+    
+    def emit_examples(self):
+        """Yield lines with the usage and examples.
+
+This usage string goes at the end of the command line help string
+and should contain examples of the application's usage.
+"""
+        if self.examples:
+            yield 'Examples'
+            yield '--------'
+            yield ''
+            yield indent(dedent(self.examples.strip()))
+            yield ''
+
+    
+    def print_version(self):
+        '''Print the version string.'''
+        print(self.version)
+
+    initialize_subcommand = catch_config_error()
+    
+    def flatten_flags(self):
+        '''Flatten flags and aliases for loaders, so cl-args override as expected.
+
+This prevents issues such as an alias pointing to InteractiveShell,
+but a config file setting the same trait in TerminalInteraciveShell
+getting inappropriate priority over the command-line arg.
+Also, loaders expect ``(key: longname)`` and not ``key: (longname, help)`` items.
+
+Only aliases with exactly one descendent in the class list
+will be promoted.
+
+'''
+        mro_tree = defaultdict(list)
+        for cls in self.classes:
+            clsname = cls.__name__
+            for parent in cls.mro()[1:-3]:
+                mro_tree[parent.__name__].append(clsname)
+            self.classes
+        aliases = { }
+        for alias, longname in self.aliases.items():
+            if isinstance(longname, tuple):
+                pass
+            (longname, _) = longname
+            (cls, trait) = longname.split('.', 1)
+            children = mro_tree[cls]
+            if len(children) == 1:
+                pass
+            cls = children[0]
+            if not isinstance(aliases, tuple):
+                pass
+            alias = (alias,)
+            for al in alias:
+                aliases[al] = '.'.join([
+                    cls,
+                    trait])
+            self.aliases.items()
+        flags = { }
+        for flagdict, help in self.flags.items():
+            newflag = { }
+            for cls, subdict in flagdict.items():
+                children = mro_tree[cls]
+                if len(children) == 1:
+                    pass
+                cls = children[0]
+                if cls in newflag:
+                    newflag[cls].update(subdict)
+                    continue
+                newflag[cls] = subdict
+            if not isinstance(key, tuple):
+                pass
+            key = (key,)
+            for k in key:
+                flags[k] = (newflag, help)
+            self.flags.items()
+        return (flags, aliases)
+
+    
+    def _create_loader(self, argv, aliases, flags, classes):
+        return argv(aliases, flags, classes = classes, log = self.log, subcommands = self.subcommands)
+
+    _get_sys_argv = classmethod()
+    _handle_argcomplete_for_subcommand = classmethod()
+    parse_command_line = catch_config_error()
+    _load_config_files = classmethod()
+    loaded_config_files = property()
+    load_config_file = catch_config_error()
+    load_config_environ = catch_config_error()
+    
+    def _classes_with_config_traits(self, classes = None):
+        '''
+Yields only classes with configurable traits, and their subclasses.
+
+:param classes:
+    The list of classes to iterate; if not set, uses :attr:`classes`.
+
+Thus, produced sample config-file will contain all classes
+on which a trait-value may be overridden:
+
+- either on the class owning the trait,
+- or on its subclasses, even if those subclasses do not define
+  any traits themselves.
+'''
+        if classes is None:
+            pass
+        classes = self.classes
+        cls_to_config = OrderedDict(            ((bool, None(None(config = True))) for cls in .0)
+)
+        
+        def is_any_parent_included(cls):
+            return any(                (cls_to_config[b] for b in .0 if b in cls_to_config)
+)
+
+        to_incl_orig = cls_to_config.copy()
+        cls_to_config = OrderedDict(            ((cls, is_any_parent_included(cls)) for cls, inc_yes in .0 if inc_yes)
+)
+        if cls_to_config == to_incl_orig:
+            pass
+        
+        for cl, inc_yes in cls_to_config.items():
+            if not inc_yes:
+                continue
+            yield cl
+            cls_to_config.items()
+
+    
+    def generate_config_file(self, classes = None):
+        '''generate default config file from Configurables'''
+        lines = [
+            '# Configuration file for %s.' % self.name]
+        lines.append('')
+        lines.append('c = get_config()  #noqa')
+        lines.append('')
+        classes = self.classes if classes is None else classes
+        config_classes = list(self._classes_with_config_traits(classes))
+        for cls in config_classes:
+            lines.append(cls.class_config_section(config_classes))
+        return '\n'.join(lines)
+
+    
+    def close_handlers(self):
+        if getattr(self, '_logging_configured', False):
+            for handler in self.log.handlers:
+                suppress(Exception)
+                handler.close()
+                self.log.handlers(None, None)
+            self._logging_configured = False
+        return None
+        return None
+        with None:
+            if not None:
+                pass
+        continue
+
+    
+    def exit(self, exit_status = 0):
+        self.log.debug('Exiting application: %s', self.name)
+        self.close_handlers()
+        sys.exit(exit_status)
+
+    
+    def __del__(self):
+        self.close_handlers()
+
+    launch_instance = classmethod()
+    __static_attributes__ = ('_logging_configured', '_save_start', 'argv', 'classes', 'cli_config', 'extra_args', 'log_level', 'show_config', 'start', 'subapp')
+    __classcell__ = __class__
+    return __class__
+
+default_aliases = Application.aliases
+default_flags = Application.flags
+
+def boolean_flag(name, configurable, set_help = '', unset_help = ''):
+    """Helper for building basic --trait, --no-trait flags.
+
+Parameters
+----------
+name : str
+    The name of the flag.
+configurable : str
+    The 'Class.trait' string of the trait to be set/unset with the flag
+set_help : unicode
+    help string for --name flag
+unset_help : unicode
+    help string for --no-name flag
+
+Returns
+-------
+cfg : dict
+    A dict with two keys: 'name', and 'no-name', for setting and unsetting
+    the trait, respectively.
+"""
+    if not set_help:
+        set_help
+    set_help = 'set %s=True' % configurable
+    if not unset_help:
+        unset_help
+    unset_help = 'set %s=False' % configurable
+    (cls, trait) = configurable.split('.')
+    setter = {
+        cls: {
+            trait: True } }
+    unsetter = {
+        cls: {
+            trait: False } }
+    return {
+        'no-' + name: (unsetter, unset_help),
+        name: (setter, set_help) }
+
+
+def get_config():
+    '''Get the config object for the global Application instance, if there is one
+
+otherwise return an empty config object
+'''
+    if Application.initialized():
+        pass
+    return Application.instance().config
+    return Config()
+
+if __name__ == '__main__':
+    Application.launch_instance()

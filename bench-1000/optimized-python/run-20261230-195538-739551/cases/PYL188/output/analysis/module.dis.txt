@@ -1,0 +1,844 @@
+  0           RESUME                   0
+
+  1           SETUP_ANNOTATIONS
+              LOAD_CONST               0 ('\nbabel.messages.mofile\n~~~~~~~~~~~~~~~~~~~~~\n\nWriting of files in the ``gettext`` MO (machine object) format.\n\n:copyright: (c) 2013-2025 by the Babel Team.\n:license: BSD, see LICENSE for more details.\n')
+              STORE_NAME               0 (__doc__)
+
+ 10           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('annotations',))
+              IMPORT_NAME              1 (__future__)
+              IMPORT_FROM              2 (annotations)
+              STORE_NAME               2 (annotations)
+              POP_TOP
+
+ 12           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (array)
+              STORE_NAME               3 (array)
+
+ 13           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              4 (struct)
+              STORE_NAME               4 (struct)
+
+ 14           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('TYPE_CHECKING',))
+              IMPORT_NAME              5 (typing)
+              IMPORT_FROM              6 (TYPE_CHECKING)
+              STORE_NAME               6 (TYPE_CHECKING)
+              POP_TOP
+
+ 16           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('Catalog', 'Message'))
+              IMPORT_NAME              7 (babel.messages.catalog)
+              IMPORT_FROM              8 (Catalog)
+              STORE_NAME               8 (Catalog)
+              IMPORT_FROM              9 (Message)
+              STORE_NAME               9 (Message)
+              POP_TOP
+
+ 18           LOAD_NAME                6 (TYPE_CHECKING)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+ 19           LOAD_CONST               1 (0)
+              LOAD_CONST               6 (('SupportsRead', 'SupportsWrite'))
+              IMPORT_NAME             10 (_typeshed)
+              IMPORT_FROM             11 (SupportsRead)
+              STORE_NAME              11 (SupportsRead)
+              IMPORT_FROM             12 (SupportsWrite)
+              STORE_NAME              12 (SupportsWrite)
+              POP_TOP
+
+ 21   L1:     LOAD_CONST               7 (2500072158)
+              STORE_NAME              13 (LE_MAGIC)
+              LOAD_CONST               8 ('int')
+              LOAD_NAME               14 (__annotations__)
+              LOAD_CONST               9 ('LE_MAGIC')
+              STORE_SUBSCR
+
+ 22           LOAD_CONST              10 (3725722773)
+              STORE_NAME              15 (BE_MAGIC)
+              LOAD_CONST               8 ('int')
+              LOAD_NAME               14 (__annotations__)
+              LOAD_CONST              11 ('BE_MAGIC')
+              STORE_SUBSCR
+
+ 25           LOAD_CONST              14 (('fileobj', 'SupportsRead[bytes]', 'return', 'Catalog'))
+              LOAD_CONST              12 (<code object read_mo at 0x0000028DBAE41600, file "babel/messages/mofile.py", line 25>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              16 (read_mo)
+
+107           LOAD_CONST              15 ((False,))
+              LOAD_CONST              16 (('fileobj', 'SupportsWrite[bytes]', 'catalog', 'Catalog', 'use_fuzzy', 'bool', 'return', 'None'))
+              LOAD_CONST              13 (<code object write_mo at 0x0000028DBAB9A2C0, file "babel/messages/mofile.py", line 107>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              17 (write_mo)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object read_mo at 0x0000028DBAE41600, file "babel/messages/mofile.py", line 25>:
+  25            RESUME                   0
+
+  35            LOAD_GLOBAL              1 (Catalog + NULL)
+                CALL                     0
+                STORE_FAST               1 (catalog)
+
+  36            BUILD_MAP                0
+                STORE_FAST               2 (headers)
+
+  38            LOAD_GLOBAL              3 (getattr + NULL)
+                LOAD_FAST                0 (fileobj)
+                LOAD_CONST               1 ('name')
+                LOAD_CONST               2 ('')
+                CALL                     3
+                STORE_FAST               3 (filename)
+
+  40            LOAD_FAST                0 (fileobj)
+                LOAD_ATTR                5 (read + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (buf)
+
+  41            LOAD_GLOBAL              7 (len + NULL)
+                LOAD_FAST                4 (buf)
+                CALL                     1
+                STORE_FAST               5 (buflen)
+
+  42            LOAD_GLOBAL              8 (struct)
+                LOAD_ATTR               10 (unpack)
+                STORE_FAST               6 (unpack)
+
+  46            LOAD_FAST                6 (unpack)
+                PUSH_NULL
+                LOAD_CONST               3 ('<I')
+                LOAD_FAST                4 (buf)
+                LOAD_CONST               4 (None)
+                LOAD_CONST               5 (4)
+                BINARY_SLICE
+                CALL                     2
+                LOAD_CONST               6 (0)
+                BINARY_SUBSCR
+                STORE_FAST               7 (magic)
+
+  47            LOAD_FAST                7 (magic)
+                LOAD_GLOBAL             12 (LE_MAGIC)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       18 (to L1)
+
+  48            LOAD_FAST                6 (unpack)
+                PUSH_NULL
+                LOAD_CONST               7 ('<4I')
+                LOAD_FAST                4 (buf)
+                LOAD_CONST               5 (4)
+                LOAD_CONST               8 (20)
+                BINARY_SLICE
+                CALL                     2
+                UNPACK_SEQUENCE          4
+                STORE_FAST_STORE_FAST  137 (version, msgcount)
+                STORE_FAST_STORE_FAST  171 (origidx, transidx)
+
+  49            LOAD_CONST               9 ('<II')
+                STORE_FAST              12 (ii)
+                JUMP_FORWARD            41 (to L3)
+
+  50    L1:     LOAD_FAST                7 (magic)
+                LOAD_GLOBAL             14 (BE_MAGIC)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       18 (to L2)
+
+  51            LOAD_FAST                6 (unpack)
+                PUSH_NULL
+                LOAD_CONST              10 ('>4I')
+                LOAD_FAST                4 (buf)
+                LOAD_CONST               5 (4)
+                LOAD_CONST               8 (20)
+                BINARY_SLICE
+                CALL                     2
+                UNPACK_SEQUENCE          4
+                STORE_FAST_STORE_FAST  137 (version, msgcount)
+                STORE_FAST_STORE_FAST  171 (origidx, transidx)
+
+  52            LOAD_CONST              11 ('>II')
+                STORE_FAST              12 (ii)
+                JUMP_FORWARD            13 (to L3)
+
+  54    L2:     LOAD_GLOBAL             17 (OSError + NULL)
+                LOAD_CONST               6 (0)
+                LOAD_CONST              12 ('Bad magic number')
+                LOAD_FAST                3 (filename)
+                CALL                     3
+                RAISE_VARARGS            1
+
+  58    L3:     LOAD_GLOBAL             19 (range + NULL)
+                LOAD_FAST                9 (msgcount)
+                CALL                     1
+                GET_ITER
+        L4:     EXTENDED_ARG             1
+                FOR_ITER               476 (to L25)
+                STORE_FAST              13 (_i)
+
+  59            LOAD_FAST                6 (unpack)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    196 (ii, buf)
+                LOAD_FAST_LOAD_FAST    170 (origidx, origidx)
+                LOAD_CONST              13 (8)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  239 (mlen, moff)
+
+  60            LOAD_FAST_LOAD_FAST    254 (moff, mlen)
+                BINARY_OP                0 (+)
+                STORE_FAST              16 (mend)
+
+  61            LOAD_FAST                6 (unpack)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    196 (ii, buf)
+                LOAD_FAST_LOAD_FAST    187 (transidx, transidx)
+                LOAD_CONST              13 (8)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST              17 (tlen)
+                STORE_FAST              18 (toff)
+
+  62            LOAD_FAST               18 (toff)
+                LOAD_FAST               17 (tlen)
+                BINARY_OP                0 (+)
+                STORE_FAST              19 (tend)
+
+  63            LOAD_FAST               16 (mend)
+                LOAD_FAST                5 (buflen)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       16 (to L5)
+                LOAD_FAST               19 (tend)
+                LOAD_FAST                5 (buflen)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       10 (to L5)
+
+  64            LOAD_FAST_LOAD_FAST     79 (buf, moff)
+                LOAD_FAST               16 (mend)
+                BINARY_SLICE
+                STORE_FAST              20 (msg)
+
+  65            LOAD_FAST                4 (buf)
+                LOAD_FAST               18 (toff)
+                LOAD_FAST               19 (tend)
+                BINARY_SLICE
+                STORE_FAST              21 (tmsg)
+                JUMP_FORWARD            13 (to L6)
+
+  67    L5:     LOAD_GLOBAL             17 (OSError + NULL)
+                LOAD_CONST               6 (0)
+                LOAD_CONST              14 ('File is corrupt')
+                LOAD_FAST                3 (filename)
+                CALL                     3
+                RAISE_VARARGS            1
+
+  70    L6:     LOAD_FAST               14 (mlen)
+                LOAD_CONST               6 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      157 (to L12)
+
+  72            LOAD_CONST               4 (None)
+                COPY                     1
+                STORE_FAST              22 (lastkey)
+                STORE_FAST              23 (key)
+
+  73            LOAD_FAST               21 (tmsg)
+                LOAD_ATTR               21 (splitlines + NULL|self)
+                CALL                     0
+                GET_ITER
+        L7:     FOR_ITER               133 (to L11)
+                STORE_FAST              24 (item)
+
+  74            LOAD_FAST               24 (item)
+                LOAD_ATTR               23 (strip + NULL|self)
+                CALL                     0
+                STORE_FAST              24 (item)
+
+  75            LOAD_FAST               24 (item)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L8)
+
+  76            JUMP_BACKWARD           28 (to L7)
+
+  77    L8:     LOAD_CONST              15 (b':')
+                LOAD_FAST               24 (item)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       74 (to L9)
+
+  78            LOAD_FAST               24 (item)
+                LOAD_ATTR               25 (split + NULL|self)
+                LOAD_CONST              15 (b':')
+                LOAD_CONST              16 (1)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST              23 (key)
+                STORE_FAST              25 (value)
+
+  79            LOAD_FAST               23 (key)
+                LOAD_ATTR               23 (strip + NULL|self)
+                CALL                     0
+                LOAD_ATTR               27 (lower + NULL|self)
+                CALL                     0
+                COPY                     1
+                STORE_FAST              22 (lastkey)
+                STORE_FAST              23 (key)
+
+  80            LOAD_FAST               25 (value)
+                LOAD_ATTR               23 (strip + NULL|self)
+                CALL                     0
+                LOAD_FAST                2 (headers)
+                LOAD_FAST               23 (key)
+                STORE_SUBSCR
+                JUMP_BACKWARD          108 (to L7)
+
+  81    L9:     LOAD_FAST               22 (lastkey)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L10)
+                JUMP_BACKWARD          117 (to L7)
+
+  82   L10:     LOAD_FAST                2 (headers)
+                LOAD_FAST               22 (lastkey)
+                COPY                     2
+                COPY                     2
+                BINARY_SUBSCR
+                LOAD_CONST              17 (b'\n')
+                LOAD_FAST               24 (item)
+                BINARY_OP                0 (+)
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+                JUMP_BACKWARD          135 (to L7)
+
+  73   L11:     END_FOR
+                POP_TOP
+
+  84   L12:     LOAD_CONST              18 (b'\x04')
+                LOAD_FAST               20 (msg)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       21 (to L13)
+
+  85            LOAD_FAST               20 (msg)
+                LOAD_ATTR               25 (split + NULL|self)
+                LOAD_CONST              18 (b'\x04')
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST              26 (ctxt)
+                STORE_FAST              20 (msg)
+                JUMP_FORWARD             2 (to L14)
+
+  87   L13:     LOAD_CONST               4 (None)
+                STORE_FAST              26 (ctxt)
+
+  89   L14:     LOAD_CONST              19 (b'\x00')
+                LOAD_FAST               20 (msg)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE      121 (to L23)
+
+  90            LOAD_FAST               20 (msg)
+                LOAD_ATTR               25 (split + NULL|self)
+                LOAD_CONST              19 (b'\x00')
+                CALL                     1
+                STORE_FAST              20 (msg)
+
+  91            LOAD_FAST               21 (tmsg)
+                LOAD_ATTR               25 (split + NULL|self)
+                LOAD_CONST              19 (b'\x00')
+                CALL                     1
+                STORE_FAST              21 (tmsg)
+
+  92            LOAD_FAST               20 (msg)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     27 (x)
+                SWAP                     2
+       L15:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L16:     FOR_ITER                30 (to L17)
+                STORE_FAST              27 (x)
+                LOAD_FAST               27 (x)
+                LOAD_ATTR               29 (decode + NULL|self)
+                LOAD_FAST                1 (catalog)
+                LOAD_ATTR               30 (charset)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           32 (to L16)
+       L17:     END_FOR
+                POP_TOP
+       L18:     STORE_FAST              20 (msg)
+                STORE_FAST              27 (x)
+
+  93            LOAD_FAST               21 (tmsg)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     27 (x)
+                SWAP                     2
+       L19:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L20:     FOR_ITER                30 (to L21)
+                STORE_FAST              27 (x)
+                LOAD_FAST               27 (x)
+                LOAD_ATTR               29 (decode + NULL|self)
+                LOAD_FAST                1 (catalog)
+                LOAD_ATTR               30 (charset)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           32 (to L20)
+       L21:     END_FOR
+                POP_TOP
+       L22:     STORE_FAST              21 (tmsg)
+                STORE_FAST              27 (x)
+                JUMP_FORWARD            54 (to L24)
+
+  95   L23:     LOAD_FAST               20 (msg)
+                LOAD_ATTR               29 (decode + NULL|self)
+                LOAD_FAST                1 (catalog)
+                LOAD_ATTR               30 (charset)
+                CALL                     1
+                STORE_FAST              20 (msg)
+
+  96            LOAD_FAST               21 (tmsg)
+                LOAD_ATTR               29 (decode + NULL|self)
+                LOAD_FAST                1 (catalog)
+                LOAD_ATTR               30 (charset)
+                CALL                     1
+                STORE_FAST              21 (tmsg)
+
+  97   L24:     LOAD_GLOBAL             33 (Message + NULL)
+                LOAD_FAST               20 (msg)
+                LOAD_FAST               21 (tmsg)
+                LOAD_FAST               26 (ctxt)
+                LOAD_CONST              20 (('context',))
+                CALL_KW                  3
+                LOAD_FAST                1 (catalog)
+                LOAD_FAST               20 (msg)
+                STORE_SUBSCR
+
+ 100            LOAD_FAST               10 (origidx)
+                LOAD_CONST              13 (8)
+                BINARY_OP               13 (+=)
+                STORE_FAST              10 (origidx)
+
+ 101            LOAD_FAST               11 (transidx)
+                LOAD_CONST              13 (8)
+                BINARY_OP               13 (+=)
+                STORE_FAST              11 (transidx)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          479 (to L4)
+
+  58   L25:     END_FOR
+                POP_TOP
+
+ 103            LOAD_FAST                2 (headers)
+                LOAD_ATTR               35 (items + NULL|self)
+                CALL                     0
+                LOAD_FAST                1 (catalog)
+                STORE_ATTR              18 (mime_headers)
+
+ 104            LOAD_FAST                1 (catalog)
+                RETURN_VALUE
+
+  --   L26:     SWAP                     2
+                POP_TOP
+
+  92            SWAP                     2
+                STORE_FAST              27 (x)
+                RERAISE                  0
+
+  --   L27:     SWAP                     2
+                POP_TOP
+
+  93            SWAP                     2
+                STORE_FAST              27 (x)
+                RERAISE                  0
+ExceptionTable:
+  L15 to L18 -> L26 [3]
+  L19 to L22 -> L27 [3]
+
+Disassembly of <code object write_mo at 0x0000028DBAB9A2C0, file "babel/messages/mofile.py", line 107>:
+ 107            RESUME                   0
+
+ 155            LOAD_GLOBAL              1 (list + NULL)
+                LOAD_FAST                1 (catalog)
+                CALL                     1
+                STORE_FAST               3 (messages)
+
+ 156            LOAD_FAST                3 (messages)
+                LOAD_CONST               1 (1)
+                LOAD_CONST               2 (None)
+                BINARY_SLICE
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (m)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                50 (to L7)
+                STORE_FAST               4 (m)
+
+ 157            LOAD_FAST                4 (m)
+                LOAD_ATTR                2 (string)
+                TO_BOOL
+
+ 156    L3:     POP_JUMP_IF_TRUE         2 (to L4)
+                JUMP_BACKWARD           22 (to L2)
+
+ 157    L4:     LOAD_FAST                2 (use_fuzzy)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        19 (to L6)
+                LOAD_FAST                4 (m)
+                LOAD_ATTR                4 (fuzzy)
+                TO_BOOL
+
+ 156    L5:     POP_JUMP_IF_FALSE        2 (to L6)
+                JUMP_BACKWARD           48 (to L2)
+        L6:     LOAD_FAST                4 (m)
+                LIST_APPEND              2
+                JUMP_BACKWARD           52 (to L2)
+        L7:     END_FOR
+                POP_TOP
+        L8:     SWAP                     2
+                STORE_FAST               4 (m)
+                LOAD_FAST                3 (messages)
+                LOAD_CONST               1 (1)
+                LOAD_CONST               2 (None)
+                STORE_SLICE
+
+ 158            LOAD_FAST                3 (messages)
+                LOAD_ATTR                7 (sort + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 160            LOAD_CONST               3 (b'')
+                COPY                     1
+                STORE_FAST_STORE_FAST   86 (ids, strs)
+
+ 161            BUILD_LIST               0
+                STORE_FAST               7 (offsets)
+
+ 163            LOAD_FAST                3 (messages)
+                GET_ITER
+        L9:     EXTENDED_ARG             1
+                FOR_ITER               471 (to L24)
+                STORE_FAST               8 (message)
+
+ 166            LOAD_FAST                8 (message)
+                LOAD_ATTR                8 (pluralizable)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      234 (to L21)
+
+ 167            LOAD_CONST               4 (b'\x00')
+                LOAD_ATTR               11 (join + NULL|self)
+
+ 168            LOAD_FAST                8 (message)
+                LOAD_ATTR               12 (id)
+                GET_ITER
+
+ 167            LOAD_FAST_AND_CLEAR      9 (msgid)
+                SWAP                     2
+       L10:     BUILD_LIST               0
+                SWAP                     2
+
+ 168            GET_ITER
+       L11:     FOR_ITER                29 (to L12)
+                STORE_FAST_LOAD_FAST   153 (msgid, msgid)
+                LOAD_ATTR               15 (encode + NULL|self)
+                LOAD_FAST                1 (catalog)
+                LOAD_ATTR               16 (charset)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           31 (to L11)
+       L12:     END_FOR
+                POP_TOP
+
+ 167   L13:     SWAP                     2
+                STORE_FAST               9 (msgid)
+                CALL                     1
+                STORE_FAST               9 (msgid)
+
+ 170            BUILD_LIST               0
+                STORE_FAST              10 (msgstrs)
+
+ 171            LOAD_GLOBAL             19 (enumerate + NULL)
+                LOAD_FAST                8 (message)
+                LOAD_ATTR                2 (string)
+                CALL                     1
+                GET_ITER
+       L14:     FOR_ITER                80 (to L16)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  188 (idx, string)
+
+ 172            LOAD_FAST               12 (string)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        51 (to L15)
+
+ 173            LOAD_FAST               10 (msgstrs)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST                8 (message)
+                LOAD_ATTR               12 (id)
+                LOAD_GLOBAL             23 (min + NULL)
+                LOAD_GLOBAL             25 (int + NULL)
+                LOAD_FAST               11 (idx)
+                CALL                     1
+                LOAD_CONST               1 (1)
+                CALL                     2
+                BINARY_SUBSCR
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           63 (to L14)
+
+ 175   L15:     LOAD_FAST               10 (msgstrs)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST               12 (string)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           82 (to L14)
+
+ 171   L16:     END_FOR
+                POP_TOP
+
+ 176            LOAD_CONST               4 (b'\x00')
+                LOAD_ATTR               11 (join + NULL|self)
+
+ 177            LOAD_FAST               10 (msgstrs)
+                GET_ITER
+
+ 176            LOAD_FAST_AND_CLEAR     13 (msgstr)
+                SWAP                     2
+       L17:     BUILD_LIST               0
+                SWAP                     2
+
+ 177            GET_ITER
+       L18:     FOR_ITER                29 (to L19)
+                STORE_FAST_LOAD_FAST   221 (msgstr, msgstr)
+                LOAD_ATTR               15 (encode + NULL|self)
+                LOAD_FAST                1 (catalog)
+                LOAD_ATTR               16 (charset)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           31 (to L18)
+       L19:     END_FOR
+                POP_TOP
+
+ 176   L20:     SWAP                     2
+                STORE_FAST              13 (msgstr)
+                CALL                     1
+                STORE_FAST              13 (msgstr)
+                JUMP_FORWARD            74 (to L22)
+
+ 180   L21:     LOAD_FAST                8 (message)
+                LOAD_ATTR               12 (id)
+                LOAD_ATTR               15 (encode + NULL|self)
+                LOAD_FAST                1 (catalog)
+                LOAD_ATTR               16 (charset)
+                CALL                     1
+                STORE_FAST               9 (msgid)
+
+ 181            LOAD_FAST                8 (message)
+                LOAD_ATTR                2 (string)
+                LOAD_ATTR               15 (encode + NULL|self)
+                LOAD_FAST                1 (catalog)
+                LOAD_ATTR               16 (charset)
+                CALL                     1
+                STORE_FAST              13 (msgstr)
+
+ 182   L22:     LOAD_FAST                8 (message)
+                LOAD_ATTR               26 (context)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       54 (to L23)
+
+ 183            LOAD_CONST               5 (b'\x04')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_FAST                8 (message)
+                LOAD_ATTR               26 (context)
+                LOAD_ATTR               15 (encode + NULL|self)
+                LOAD_FAST                1 (catalog)
+                LOAD_ATTR               16 (charset)
+                CALL                     1
+
+ 184            LOAD_FAST                9 (msgid)
+
+ 183            BUILD_LIST               2
+                CALL                     1
+                STORE_FAST               9 (msgid)
+
+ 185   L23:     LOAD_FAST                7 (offsets)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_GLOBAL             29 (len + NULL)
+                LOAD_FAST                5 (ids)
+                CALL                     1
+                LOAD_GLOBAL             29 (len + NULL)
+                LOAD_FAST                9 (msgid)
+                CALL                     1
+                LOAD_GLOBAL             29 (len + NULL)
+                LOAD_FAST                6 (strs)
+                CALL                     1
+                LOAD_GLOBAL             29 (len + NULL)
+                LOAD_FAST               13 (msgstr)
+                CALL                     1
+                BUILD_TUPLE              4
+                CALL                     1
+                POP_TOP
+
+ 186            LOAD_FAST_LOAD_FAST     89 (ids, msgid)
+                LOAD_CONST               4 (b'\x00')
+                BINARY_OP                0 (+)
+                BINARY_OP               13 (+=)
+                STORE_FAST               5 (ids)
+
+ 187            LOAD_FAST_LOAD_FAST    109 (strs, msgstr)
+                LOAD_CONST               4 (b'\x00')
+                BINARY_OP                0 (+)
+                BINARY_OP               13 (+=)
+                STORE_FAST               6 (strs)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          474 (to L9)
+
+ 163   L24:     END_FOR
+                POP_TOP
+
+ 191            LOAD_CONST               6 (28)
+                LOAD_CONST               7 (16)
+                LOAD_GLOBAL             29 (len + NULL)
+                LOAD_FAST                3 (messages)
+                CALL                     1
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                STORE_FAST              14 (keystart)
+
+ 192            LOAD_FAST               14 (keystart)
+                LOAD_GLOBAL             29 (len + NULL)
+                LOAD_FAST                5 (ids)
+                CALL                     1
+                BINARY_OP                0 (+)
+                STORE_FAST              15 (valuestart)
+
+ 196            BUILD_LIST               0
+                STORE_FAST              16 (koffsets)
+
+ 197            BUILD_LIST               0
+                STORE_FAST              17 (voffsets)
+
+ 198            LOAD_FAST                7 (offsets)
+                GET_ITER
+       L25:     FOR_ITER                28 (to L26)
+                UNPACK_SEQUENCE          4
+                STORE_FAST              18 (o1)
+                STORE_FAST              19 (l1)
+                STORE_FAST              20 (o2)
+                STORE_FAST              21 (l2)
+
+ 199            LOAD_FAST               16 (koffsets)
+                LOAD_FAST               19 (l1)
+                LOAD_FAST               18 (o1)
+                LOAD_FAST               14 (keystart)
+                BINARY_OP                0 (+)
+                BUILD_LIST               2
+                BINARY_OP               13 (+=)
+                STORE_FAST              16 (koffsets)
+
+ 200            LOAD_FAST               17 (voffsets)
+                LOAD_FAST               21 (l2)
+                LOAD_FAST               20 (o2)
+                LOAD_FAST               15 (valuestart)
+                BINARY_OP                0 (+)
+                BUILD_LIST               2
+                BINARY_OP               13 (+=)
+                STORE_FAST              17 (voffsets)
+                JUMP_BACKWARD           30 (to L25)
+
+ 198   L26:     END_FOR
+                POP_TOP
+
+ 201            LOAD_FAST               16 (koffsets)
+                LOAD_FAST               17 (voffsets)
+                BINARY_OP                0 (+)
+                STORE_FAST               7 (offsets)
+
+ 203            LOAD_FAST                0 (fileobj)
+                LOAD_ATTR               31 (write + NULL|self)
+                LOAD_GLOBAL             32 (struct)
+                LOAD_ATTR               34 (pack)
+                PUSH_NULL
+                LOAD_CONST               8 ('Iiiiiii')
+
+ 204            LOAD_GLOBAL             36 (LE_MAGIC)
+
+ 205            LOAD_CONST               9 (0)
+
+ 206            LOAD_GLOBAL             29 (len + NULL)
+                LOAD_FAST                3 (messages)
+                CALL                     1
+
+ 207            LOAD_CONST               6 (28)
+
+ 208            LOAD_CONST               6 (28)
+                LOAD_GLOBAL             29 (len + NULL)
+                LOAD_FAST                3 (messages)
+                CALL                     1
+                LOAD_CONST              10 (8)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+
+ 209            LOAD_CONST               9 (0)
+                LOAD_CONST               9 (0)
+
+ 203            CALL                     8
+
+ 210            LOAD_GLOBAL             38 (array)
+                LOAD_ATTR               38 (array)
+                LOAD_ATTR               41 (tobytes + NULL|self)
+                LOAD_GLOBAL             38 (array)
+                LOAD_ATTR               38 (array)
+                PUSH_NULL
+                LOAD_CONST              11 ('i')
+                LOAD_FAST                7 (offsets)
+                CALL                     2
+                CALL                     1
+
+ 203            BINARY_OP                0 (+)
+
+ 210            LOAD_FAST                5 (ids)
+
+ 203            BINARY_OP                0 (+)
+
+ 210            LOAD_FAST                6 (strs)
+
+ 203            BINARY_OP                0 (+)
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             2 (None)
+
+  --   L27:     SWAP                     2
+                POP_TOP
+
+ 156            SWAP                     2
+                STORE_FAST               4 (m)
+                RERAISE                  0
+
+  --   L28:     SWAP                     2
+                POP_TOP
+
+ 167            SWAP                     2
+                STORE_FAST               9 (msgid)
+                RERAISE                  0
+
+  --   L29:     SWAP                     2
+                POP_TOP
+
+ 176            SWAP                     2
+                STORE_FAST              13 (msgstr)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L27 [2]
+  L4 to L5 -> L27 [2]
+  L6 to L8 -> L27 [2]
+  L10 to L13 -> L28 [5]
+  L17 to L20 -> L29 [5]

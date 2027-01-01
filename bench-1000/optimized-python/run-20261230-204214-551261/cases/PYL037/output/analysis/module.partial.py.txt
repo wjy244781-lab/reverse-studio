@@ -1,0 +1,92 @@
+'''
+OS-independent base for an event and VT sequence scanner
+
+See unix_eventqueue and windows_eventqueue for subclasses.
+'''
+from collections import deque
+from  import keymap
+from console import Event
+from trace import trace
+
+class BaseEventQueue:
+    
+    def __init__(self, encoding, keymap_dict):
+        self.compiled_keymap = keymap.compile_keymap(keymap_dict)
+        self.keymap = self.compiled_keymap
+        'keymap {k!r}'(k = self.keymap)
+        self.encoding = encoding
+        self.events = deque()
+        self.buf = bytearray()
+
+    
+    def get(self):
+        '''
+Retrieves the next event from the queue.
+'''
+        if self.events:
+            pass
+        return self.events.popleft()
+
+    
+    def empty(self):
+        '''
+Checks if the queue is empty.
+'''
+        return not (self.events)
+
+    
+    def flush_buf(self):
+        '''
+Flushes the buffer and returns its contents.
+'''
+        old = self.buf
+        self.buf = bytearray()
+        return old
+
+    
+    def insert(self, event):
+        '''
+Inserts an event into the queue.
+'''
+        'added event {event}'(event = event)
+        self.events.append(event)
+
+    
+    def push(self, char):
+        '''
+Processes a character by updating the buffer and handling special key mappings.
+'''
+        if not isinstance(char, (int, bytes)):
+            pass
+        raise AssertionError
+        ord_char = char if isinstance(char, int) else ord(char)
+        char = ord_char.to_bytes()
+        self.buf.append(ord_char)
+        if char in self.keymap:
+            if not self.keymap is self.compiled_keymap and len(self.buf) == 1:
+                pass
+            raise AssertionError
+        k = self.keymap[char]
+        'found map {k!r}'(k = k)
+        if isinstance(k, dict):
+            self.keymap = k
+        return None
+        self.insert(Event('key', k, bytes(self.flush_buf())))
+        self.keymap = self.compiled_keymap
+        return None
+        if self.buf and self.buf[0] == 27:
+            trace('unrecognized escape sequence, propagating...')
+            self.keymap = self.compiled_keymap
+            self.insert(Event('key', '\x1b', b'\x1b'))
+            for _c in self.flush_buf()[1:]:
+                self.push(_c)
+            trace
+        return None
+        
+        try:
+            decoded = bytes(self.buf).decode(self.encoding)
+            self.insert(Event('key', decoded, bytes(self.flush_buf())))
+            self.keymap = self.compiled_keymap
+            return None
+        except UnicodeError:
+            return None

@@ -1,0 +1,26 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 11 行
+def _pre():
+    global _factor, _totient
+    maxn = 100000
+    _factor = [0] * maxn
+    _totient = [1] * maxn
+    lim = int(maxn ** 0.5) + 5
+    for i in range(2, lim):
+        if _factor[i] == 0:
+            for j in range(i * i, maxn, i):
+                if _factor[j] == 0:
+                    _factor[j] = i
+    for i in range(2, maxn):
+        if _factor[i] == 0:
+            _factor[i] = i
+            _totient[i] = i - 1
+        else:
+            x = _factor[i]
+            y = i // x
+            if y % x == 0:
+                _totient[i] = _totient[y] * x
+            else:
+                _totient[i] = _totient[y] * (x - 1)
+    return None

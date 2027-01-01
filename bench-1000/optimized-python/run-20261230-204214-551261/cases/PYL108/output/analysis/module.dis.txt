@@ -1,0 +1,857 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Filename matching with shell patterns.\n\nfnmatch(FILENAME, PATTERN) matches according to the local convention.\nfnmatchcase(FILENAME, PATTERN) always takes case in account.\n\nThe functions operate by translating the pattern into a regular\nexpression.  They cache the compiled regular expressions for speed.\n\nThe function translate(PATTERN) returns a regular expression\ncorresponding to PATTERN.  (It does not compile it.)\n')
+              STORE_NAME               0 (__doc__)
+
+ 12           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (os)
+              STORE_NAME               1 (os)
+
+ 13           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (posixpath)
+              STORE_NAME               2 (posixpath)
+
+ 14           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (re)
+              STORE_NAME               3 (re)
+
+ 15           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              4 (functools)
+              STORE_NAME               4 (functools)
+
+ 17           BUILD_LIST               0
+              LOAD_CONST               3 (('filter', 'fnmatch', 'fnmatchcase', 'translate'))
+              LIST_EXTEND              1
+              STORE_NAME               5 (__all__)
+
+ 19           LOAD_CONST               4 (<code object fnmatch at 0x0000027DEDDA75D0, file "fnmatch.py", line 19>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (fnmatch)
+
+ 38           LOAD_NAME                4 (functools)
+              LOAD_ATTR               14 (lru_cache)
+              PUSH_NULL
+              LOAD_CONST               5 (32768)
+              LOAD_CONST               6 (True)
+              LOAD_CONST               7 (('maxsize', 'typed'))
+              CALL_KW                  2
+
+ 39           LOAD_CONST               8 (<code object _compile_pattern at 0x0000027DEE279070, file "fnmatch.py", line 38>)
+              MAKE_FUNCTION
+
+ 38           CALL                     0
+
+ 39           STORE_NAME               8 (_compile_pattern)
+
+ 48           LOAD_CONST               9 (<code object filter at 0x0000027DEDBF86A0, file "fnmatch.py", line 48>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (filter)
+
+ 64           LOAD_CONST              10 (<code object fnmatchcase at 0x0000027DEE270130, file "fnmatch.py", line 64>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (fnmatchcase)
+
+ 74           LOAD_CONST              11 (<code object translate at 0x0000027DEDD5BEE0, file "fnmatch.py", line 74>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (translate)
+
+ 85           LOAD_CONST              12 (<code object _translate at 0x0000027DEDF116C0, file "fnmatch.py", line 85>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (_translate)
+
+157           LOAD_CONST              13 (<code object _join_translated_parts at 0x0000027DEDC054B0, file "fnmatch.py", line 157>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_join_translated_parts)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object fnmatch at 0x0000027DEDDA75D0, file "fnmatch.py", line 19>:
+ 19           RESUME                   0
+
+ 34           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (path)
+              LOAD_ATTR                5 (normcase + NULL|self)
+              LOAD_FAST                0 (name)
+              CALL                     1
+              STORE_FAST               0 (name)
+
+ 35           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (path)
+              LOAD_ATTR                5 (normcase + NULL|self)
+              LOAD_FAST                1 (pat)
+              CALL                     1
+              STORE_FAST               1 (pat)
+
+ 36           LOAD_GLOBAL              7 (fnmatchcase + NULL)
+              LOAD_FAST_LOAD_FAST      1 (name, pat)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _compile_pattern at 0x0000027DEE279070, file "fnmatch.py", line 38>:
+ 38           RESUME                   0
+
+ 40           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (pat)
+              LOAD_GLOBAL              2 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       36 (to L1)
+
+ 41           LOAD_GLOBAL              5 (str + NULL)
+              LOAD_FAST                0 (pat)
+              LOAD_CONST               1 ('ISO-8859-1')
+              CALL                     2
+              STORE_FAST               1 (pat_str)
+
+ 42           LOAD_GLOBAL              7 (translate + NULL)
+              LOAD_FAST                1 (pat_str)
+              CALL                     1
+              STORE_FAST               2 (res_str)
+
+ 43           LOAD_GLOBAL              3 (bytes + NULL)
+              LOAD_FAST                2 (res_str)
+              LOAD_CONST               1 ('ISO-8859-1')
+              CALL                     2
+              STORE_FAST               3 (res)
+              JUMP_FORWARD            11 (to L2)
+
+ 45   L1:     LOAD_GLOBAL              7 (translate + NULL)
+              LOAD_FAST                0 (pat)
+              CALL                     1
+              STORE_FAST               3 (res)
+
+ 46   L2:     LOAD_GLOBAL              8 (re)
+              LOAD_ATTR               10 (compile)
+              PUSH_NULL
+              LOAD_FAST                3 (res)
+              CALL                     1
+              LOAD_ATTR               12 (match)
+              RETURN_VALUE
+
+Disassembly of <code object filter at 0x0000027DEDBF86A0, file "fnmatch.py", line 48>:
+ 48           RESUME                   0
+
+ 50           BUILD_LIST               0
+              STORE_FAST               2 (result)
+
+ 51           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (path)
+              LOAD_ATTR                5 (normcase + NULL|self)
+              LOAD_FAST                1 (pat)
+              CALL                     1
+              STORE_FAST               1 (pat)
+
+ 52           LOAD_GLOBAL              7 (_compile_pattern + NULL)
+              LOAD_FAST                1 (pat)
+              CALL                     1
+              STORE_FAST               3 (match)
+
+ 53           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (path)
+              LOAD_GLOBAL              8 (posixpath)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE       43 (to L4)
+
+ 55           LOAD_FAST                0 (names)
+              GET_ITER
+      L1:     FOR_ITER                35 (to L3)
+              STORE_FAST               4 (name)
+
+ 56           LOAD_FAST                3 (match)
+              PUSH_NULL
+              LOAD_FAST                4 (name)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           18 (to L1)
+
+ 57   L2:     LOAD_FAST                2 (result)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                4 (name)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           37 (to L1)
+
+ 55   L3:     END_FOR
+              POP_TOP
+
+ 62           LOAD_FAST                2 (result)
+              RETURN_VALUE
+
+ 59   L4:     LOAD_FAST                0 (names)
+              GET_ITER
+      L5:     FOR_ITER                64 (to L7)
+              STORE_FAST               4 (name)
+
+ 60           LOAD_FAST                3 (match)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (path)
+              LOAD_ATTR                5 (normcase + NULL|self)
+              LOAD_FAST                4 (name)
+              CALL                     1
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L6)
+              JUMP_BACKWARD           47 (to L5)
+
+ 61   L6:     LOAD_FAST                2 (result)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                4 (name)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           66 (to L5)
+
+ 59   L7:     END_FOR
+              POP_TOP
+
+ 62           LOAD_FAST                2 (result)
+              RETURN_VALUE
+
+Disassembly of <code object fnmatchcase at 0x0000027DEE270130, file "fnmatch.py", line 64>:
+ 64           RESUME                   0
+
+ 70           LOAD_GLOBAL              1 (_compile_pattern + NULL)
+              LOAD_FAST                1 (pat)
+              CALL                     1
+              STORE_FAST               2 (match)
+
+ 71           LOAD_FAST                2 (match)
+              PUSH_NULL
+              LOAD_FAST                0 (name)
+              CALL                     1
+              LOAD_CONST               1 (None)
+              IS_OP                    1
+              RETURN_VALUE
+
+Disassembly of <code object translate at 0x0000027DEDD5BEE0, file "fnmatch.py", line 74>:
+ 74           RESUME                   0
+
+ 80           LOAD_GLOBAL              1 (object + NULL)
+              CALL                     0
+              STORE_FAST               1 (STAR)
+
+ 81           LOAD_GLOBAL              3 (_translate + NULL)
+              LOAD_FAST_LOAD_FAST      1 (pat, STAR)
+              LOAD_CONST               1 ('.')
+              CALL                     3
+              STORE_FAST               2 (parts)
+
+ 82           LOAD_GLOBAL              5 (_join_translated_parts + NULL)
+              LOAD_FAST_LOAD_FAST     33 (parts, STAR)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _translate at 0x0000027DEDF116C0, file "fnmatch.py", line 85>:
+  85            RESUME                   0
+
+  86            BUILD_LIST               0
+                STORE_FAST               3 (res)
+
+  87            LOAD_FAST                3 (res)
+                LOAD_ATTR                0 (append)
+                STORE_FAST               4 (add)
+
+  88            LOAD_CONST               1 (0)
+                LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST                0 (pat)
+                CALL                     1
+                STORE_FAST_STORE_FAST  101 (n, i)
+
+  89            LOAD_FAST_LOAD_FAST     86 (i, n)
+                COMPARE_OP              18 (bool(<))
+                EXTENDED_ARG             2
+                POP_JUMP_IF_FALSE      540 (to L29)
+
+  90    L1:     LOAD_FAST_LOAD_FAST      5 (pat, i)
+                BINARY_SUBSCR
+                STORE_FAST               7 (c)
+
+  91            LOAD_FAST                5 (i)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (i)
+
+  92            LOAD_FAST                7 (c)
+                LOAD_CONST               3 ('*')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       25 (to L4)
+
+  94            LOAD_FAST                3 (res)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        8 (to L2)
+                LOAD_FAST                3 (res)
+                LOAD_CONST               4 (-1)
+                BINARY_SUBSCR
+                LOAD_FAST                1 (STAR)
+                IS_OP                    1
+                POP_JUMP_IF_FALSE        8 (to L3)
+
+  95    L2:     LOAD_FAST                4 (add)
+                PUSH_NULL
+                LOAD_FAST                1 (STAR)
+                CALL                     1
+                POP_TOP
+
+  --    L3:     EXTENDED_ARG             1
+                JUMP_FORWARD           492 (to L28)
+
+  96    L4:     LOAD_FAST                7 (c)
+                LOAD_CONST               5 ('?')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       10 (to L5)
+
+  97            LOAD_FAST                4 (add)
+                PUSH_NULL
+                LOAD_FAST                2 (QUESTION_MARK)
+                CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_FORWARD           476 (to L28)
+
+  98    L5:     LOAD_FAST                7 (c)
+                LOAD_CONST               6 ('[')
+                COMPARE_OP              88 (bool(==))
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      441 (to L27)
+
+  99            LOAD_FAST                5 (i)
+                STORE_FAST               8 (j)
+
+ 100            LOAD_FAST_LOAD_FAST    134 (j, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       13 (to L6)
+                LOAD_FAST_LOAD_FAST      8 (pat, j)
+                BINARY_SUBSCR
+                LOAD_CONST               7 ('!')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L6)
+
+ 101            LOAD_FAST                8 (j)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               8 (j)
+
+ 102    L6:     LOAD_FAST_LOAD_FAST    134 (j, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       13 (to L7)
+                LOAD_FAST_LOAD_FAST      8 (pat, j)
+                BINARY_SUBSCR
+                LOAD_CONST               8 (']')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L7)
+
+ 103            LOAD_FAST                8 (j)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               8 (j)
+
+ 104    L7:     LOAD_FAST_LOAD_FAST    134 (j, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       28 (to L9)
+                LOAD_FAST_LOAD_FAST      8 (pat, j)
+                BINARY_SUBSCR
+                LOAD_CONST               8 (']')
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       20 (to L9)
+
+ 105    L8:     LOAD_FAST                8 (j)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               8 (j)
+
+ 104            LOAD_FAST_LOAD_FAST    134 (j, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       10 (to L9)
+                LOAD_FAST_LOAD_FAST      8 (pat, j)
+                BINARY_SUBSCR
+                LOAD_CONST               8 (']')
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE        2 (to L9)
+                JUMP_BACKWARD           20 (to L8)
+
+ 106    L9:     LOAD_FAST_LOAD_FAST    134 (j, n)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       10 (to L10)
+
+ 107            LOAD_FAST                4 (add)
+                PUSH_NULL
+                LOAD_CONST               9 ('\\[')
+                CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_FORWARD           383 (to L28)
+
+ 109   L10:     LOAD_FAST_LOAD_FAST      5 (pat, i)
+                LOAD_FAST                8 (j)
+                BINARY_SLICE
+                STORE_FAST               9 (stuff)
+
+ 110            LOAD_CONST              10 ('-')
+                LOAD_FAST                9 (stuff)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE       19 (to L11)
+
+ 111            LOAD_FAST                9 (stuff)
+                LOAD_ATTR                5 (replace + NULL|self)
+                LOAD_CONST              11 ('\\')
+                LOAD_CONST              12 ('\\\\')
+                CALL                     2
+                STORE_FAST               9 (stuff)
+                JUMP_FORWARD           221 (to L22)
+
+ 113   L11:     BUILD_LIST               0
+                STORE_FAST              10 (chunks)
+
+ 114            LOAD_FAST_LOAD_FAST      5 (pat, i)
+                BINARY_SUBSCR
+                LOAD_CONST               7 ('!')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L12)
+                LOAD_FAST                5 (i)
+                LOAD_CONST              13 (2)
+                BINARY_OP                0 (+)
+                JUMP_FORWARD             4 (to L13)
+       L12:     LOAD_FAST                5 (i)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+       L13:     STORE_FAST              11 (k)
+
+ 115            NOP
+
+ 116   L14:     LOAD_FAST                0 (pat)
+                LOAD_ATTR                7 (find + NULL|self)
+                LOAD_CONST              10 ('-')
+                LOAD_FAST_LOAD_FAST    184 (k, j)
+                CALL                     3
+                STORE_FAST              11 (k)
+
+ 117            LOAD_FAST               11 (k)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        1 (to L15)
+
+ 118            JUMP_FORWARD            31 (to L16)
+
+ 119   L15:     LOAD_FAST               10 (chunks)
+                LOAD_ATTR                1 (append + NULL|self)
+                LOAD_FAST_LOAD_FAST      5 (pat, i)
+                LOAD_FAST               11 (k)
+                BINARY_SLICE
+                CALL                     1
+                POP_TOP
+
+ 120            LOAD_FAST               11 (k)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (i)
+
+ 121            LOAD_FAST               11 (k)
+                LOAD_CONST              14 (3)
+                BINARY_OP                0 (+)
+                STORE_FAST              11 (k)
+
+ 115            JUMP_BACKWARD           56 (to L14)
+
+ 122   L16:     LOAD_FAST_LOAD_FAST      5 (pat, i)
+                LOAD_FAST                8 (j)
+                BINARY_SLICE
+                STORE_FAST              12 (chunk)
+
+ 123            LOAD_FAST               12 (chunk)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       18 (to L17)
+
+ 124            LOAD_FAST               10 (chunks)
+                LOAD_ATTR                1 (append + NULL|self)
+                LOAD_FAST               12 (chunk)
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            13 (to L18)
+
+ 126   L17:     LOAD_FAST               10 (chunks)
+                LOAD_CONST               4 (-1)
+                COPY                     2
+                COPY                     2
+                BINARY_SUBSCR
+                LOAD_CONST              10 ('-')
+                BINARY_OP               13 (+=)
+                SWAP                     3
+                SWAP                     2
+                STORE_SUBSCR
+
+ 128   L18:     LOAD_GLOBAL              9 (range + NULL)
+                LOAD_GLOBAL              3 (len + NULL)
+                LOAD_FAST               10 (chunks)
+                CALL                     1
+                LOAD_CONST               2 (1)
+                BINARY_OP               10 (-)
+                LOAD_CONST               1 (0)
+                LOAD_CONST               4 (-1)
+                CALL                     3
+                GET_ITER
+       L19:     FOR_ITER                49 (to L21)
+                STORE_FAST              11 (k)
+
+ 129            LOAD_FAST_LOAD_FAST    171 (chunks, k)
+                LOAD_CONST               2 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                LOAD_CONST               4 (-1)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST    171 (chunks, k)
+                BINARY_SUBSCR
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE         2 (to L20)
+                JUMP_BACKWARD           24 (to L19)
+
+ 130   L20:     LOAD_FAST_LOAD_FAST    171 (chunks, k)
+                LOAD_CONST               2 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                LOAD_CONST               0 (None)
+                LOAD_CONST               4 (-1)
+                BINARY_SLICE
+                LOAD_FAST_LOAD_FAST    171 (chunks, k)
+                BINARY_SUBSCR
+                LOAD_CONST               2 (1)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                BINARY_OP                0 (+)
+                LOAD_FAST_LOAD_FAST    171 (chunks, k)
+                LOAD_CONST               2 (1)
+                BINARY_OP               10 (-)
+                STORE_SUBSCR
+
+ 131            LOAD_FAST_LOAD_FAST    171 (chunks, k)
+                DELETE_SUBSCR
+                JUMP_BACKWARD           51 (to L19)
+
+ 128   L21:     END_FOR
+                POP_TOP
+
+ 134            LOAD_CONST              10 ('-')
+                LOAD_ATTR               11 (join + NULL|self)
+                LOAD_CONST              15 (<code object <genexpr> at 0x0000027DEE265920, file "fnmatch.py", line 134>)
+                MAKE_FUNCTION
+
+ 135            LOAD_FAST               10 (chunks)
+                GET_ITER
+
+ 134            CALL                     0
+                CALL                     1
+                STORE_FAST               9 (stuff)
+
+ 137   L22:     LOAD_GLOBAL             12 (re)
+                LOAD_ATTR               14 (sub)
+                PUSH_NULL
+                LOAD_CONST              16 ('([&~|])')
+                LOAD_CONST              17 ('\\\\\\1')
+                LOAD_FAST                9 (stuff)
+                CALL                     3
+                STORE_FAST               9 (stuff)
+
+ 138            LOAD_FAST                8 (j)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (i)
+
+ 139            LOAD_FAST                9 (stuff)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         9 (to L23)
+
+ 141            LOAD_FAST                4 (add)
+                PUSH_NULL
+                LOAD_CONST              18 ('(?!)')
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            88 (to L28)
+
+ 142   L23:     LOAD_FAST                9 (stuff)
+                LOAD_CONST               7 ('!')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        9 (to L24)
+
+ 144            LOAD_FAST                4 (add)
+                PUSH_NULL
+                LOAD_CONST              19 ('.')
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            73 (to L28)
+
+ 146   L24:     LOAD_FAST                9 (stuff)
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               7 ('!')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        9 (to L25)
+
+ 147            LOAD_CONST              20 ('^')
+                LOAD_FAST                9 (stuff)
+                LOAD_CONST               2 (1)
+                LOAD_CONST               0 (None)
+                BINARY_SLICE
+                BINARY_OP                0 (+)
+                STORE_FAST               9 (stuff)
+                JUMP_FORWARD            14 (to L26)
+
+ 148   L25:     LOAD_FAST                9 (stuff)
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+                LOAD_CONST              21 (('^', '['))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        5 (to L26)
+
+ 149            LOAD_CONST              11 ('\\')
+                LOAD_FAST                9 (stuff)
+                BINARY_OP                0 (+)
+                STORE_FAST               9 (stuff)
+
+ 150   L26:     LOAD_FAST                4 (add)
+                PUSH_NULL
+                LOAD_CONST               6 ('[')
+                LOAD_FAST                9 (stuff)
+                FORMAT_SIMPLE
+                LOAD_CONST               8 (']')
+                BUILD_STRING             3
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            28 (to L28)
+
+ 152   L27:     LOAD_FAST                4 (add)
+                PUSH_NULL
+                LOAD_GLOBAL             12 (re)
+                LOAD_ATTR               16 (escape)
+                PUSH_NULL
+                LOAD_FAST                7 (c)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+  89   L28:     LOAD_FAST_LOAD_FAST     86 (i, n)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        3 (to L29)
+                EXTENDED_ARG             2
+                JUMP_BACKWARD          540 (to L1)
+
+ 153   L29:     LOAD_FAST_LOAD_FAST     86 (i, n)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         2 (to L30)
+                LOAD_ASSERTION_ERROR
+                RAISE_VARARGS            1
+
+ 154   L30:     LOAD_FAST                3 (res)
+                RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x0000027DEE265920, file "fnmatch.py", line 134>:
+ 134           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 135           GET_ITER
+       L2:     FOR_ITER                39 (to L3)
+               STORE_FAST               1 (s)
+
+ 134           LOAD_FAST                1 (s)
+               LOAD_ATTR                1 (replace + NULL|self)
+               LOAD_CONST               0 ('\\')
+               LOAD_CONST               1 ('\\\\')
+               CALL                     2
+               LOAD_ATTR                1 (replace + NULL|self)
+               LOAD_CONST               2 ('-')
+               LOAD_CONST               3 ('\\-')
+               CALL                     2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           41 (to L2)
+
+ 135   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             4 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object _join_translated_parts at 0x0000027DEDC054B0, file "fnmatch.py", line 157>:
+157            RESUME                   0
+
+159            BUILD_LIST               0
+               STORE_FAST               2 (res)
+
+160            LOAD_FAST                2 (res)
+               LOAD_ATTR                0 (append)
+               STORE_FAST               3 (add)
+
+161            LOAD_CONST               1 (0)
+               LOAD_GLOBAL              3 (len + NULL)
+               LOAD_FAST                0 (inp)
+               CALL                     1
+               STORE_FAST_STORE_FAST   84 (n, i)
+
+163            LOAD_FAST_LOAD_FAST     69 (i, n)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       36 (to L2)
+               LOAD_FAST_LOAD_FAST      4 (inp, i)
+               BINARY_SUBSCR
+               LOAD_FAST                1 (STAR)
+               IS_OP                    1
+               POP_JUMP_IF_FALSE       29 (to L2)
+
+164    L1:     LOAD_FAST                3 (add)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      4 (inp, i)
+               BINARY_SUBSCR
+               CALL                     1
+               POP_TOP
+
+165            LOAD_FAST                4 (i)
+               LOAD_CONST               2 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (i)
+
+163            LOAD_FAST_LOAD_FAST     69 (i, n)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        9 (to L2)
+               LOAD_FAST_LOAD_FAST      4 (inp, i)
+               BINARY_SUBSCR
+               LOAD_FAST                1 (STAR)
+               IS_OP                    1
+               POP_JUMP_IF_FALSE        2 (to L2)
+               JUMP_BACKWARD           29 (to L1)
+
+173    L2:     LOAD_FAST_LOAD_FAST     69 (i, n)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE      147 (to L11)
+
+174    L3:     LOAD_FAST_LOAD_FAST      4 (inp, i)
+               BINARY_SUBSCR
+               LOAD_FAST                1 (STAR)
+               IS_OP                    0
+               POP_JUMP_IF_TRUE         2 (to L4)
+               LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+
+175    L4:     LOAD_FAST                4 (i)
+               LOAD_CONST               2 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (i)
+
+176            LOAD_FAST_LOAD_FAST     69 (i, n)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        9 (to L5)
+
+177            LOAD_FAST                3 (add)
+               PUSH_NULL
+               LOAD_CONST               3 ('.*')
+               CALL                     1
+               POP_TOP
+
+178            JUMP_FORWARD           119 (to L11)
+
+179    L5:     LOAD_FAST_LOAD_FAST      4 (inp, i)
+               BINARY_SUBSCR
+               LOAD_FAST                1 (STAR)
+               IS_OP                    1
+               POP_JUMP_IF_TRUE         2 (to L6)
+               LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+
+180    L6:     BUILD_LIST               0
+               STORE_FAST               6 (fixed)
+
+181            LOAD_FAST_LOAD_FAST     69 (i, n)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       45 (to L8)
+               LOAD_FAST_LOAD_FAST      4 (inp, i)
+               BINARY_SUBSCR
+               LOAD_FAST                1 (STAR)
+               IS_OP                    1
+               POP_JUMP_IF_FALSE       38 (to L8)
+
+182    L7:     LOAD_FAST                6 (fixed)
+               LOAD_ATTR                1 (append + NULL|self)
+               LOAD_FAST_LOAD_FAST      4 (inp, i)
+               BINARY_SUBSCR
+               CALL                     1
+               POP_TOP
+
+183            LOAD_FAST                4 (i)
+               LOAD_CONST               2 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (i)
+
+181            LOAD_FAST_LOAD_FAST     69 (i, n)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        9 (to L8)
+               LOAD_FAST_LOAD_FAST      4 (inp, i)
+               BINARY_SUBSCR
+               LOAD_FAST                1 (STAR)
+               IS_OP                    1
+               POP_JUMP_IF_FALSE        2 (to L8)
+               JUMP_BACKWARD           38 (to L7)
+
+184    L8:     LOAD_CONST               4 ('')
+               LOAD_ATTR                5 (join + NULL|self)
+               LOAD_FAST                6 (fixed)
+               CALL                     1
+               STORE_FAST               6 (fixed)
+
+185            LOAD_FAST_LOAD_FAST     69 (i, n)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L9)
+
+186            LOAD_FAST                3 (add)
+               PUSH_NULL
+               LOAD_CONST               3 ('.*')
+               CALL                     1
+               POP_TOP
+
+187            LOAD_FAST                3 (add)
+               PUSH_NULL
+               LOAD_FAST                6 (fixed)
+               CALL                     1
+               POP_TOP
+               JUMP_FORWARD            12 (to L10)
+
+189    L9:     LOAD_FAST                3 (add)
+               PUSH_NULL
+               LOAD_CONST               5 ('(?>.*?')
+               LOAD_FAST                6 (fixed)
+               FORMAT_SIMPLE
+               LOAD_CONST               6 (')')
+               BUILD_STRING             3
+               CALL                     1
+               POP_TOP
+
+173   L10:     LOAD_FAST_LOAD_FAST     69 (i, n)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L11)
+               JUMP_BACKWARD          147 (to L3)
+
+190   L11:     LOAD_FAST_LOAD_FAST     69 (i, n)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L12)
+               LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+
+191   L12:     LOAD_CONST               4 ('')
+               LOAD_ATTR                5 (join + NULL|self)
+               LOAD_FAST                2 (res)
+               CALL                     1
+               STORE_FAST               2 (res)
+
+192            LOAD_CONST               7 ('(?s:')
+               LOAD_FAST                2 (res)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 (')\\Z')
+               BUILD_STRING             3
+               RETURN_VALUE

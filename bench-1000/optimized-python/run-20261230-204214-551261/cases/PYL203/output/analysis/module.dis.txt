@@ -1,0 +1,1028 @@
+   0            RESUME                   0
+
+   1            LOAD_CONST               0 ('Custom implementation of multiprocessing.Pool with custom pickler.\n\nThis module provides efficient ways of working with data stored in\nshared memory with numpy.memmap arrays without inducing any memory\ncopy between the parent and child processes.\n\nThis module should not be imported if multiprocessing is not\navailable as it implements subclasses of multiprocessing Pool\nthat uses a custom alternative to SimpleQueue.\n\n')
+                STORE_NAME               0 (__doc__)
+
+  16            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              1 (copyreg)
+                STORE_NAME               1 (copyreg)
+
+  17            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              2 (sys)
+                STORE_NAME               2 (sys)
+
+  18            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              3 (warnings)
+                STORE_NAME               3 (warnings)
+
+  19            LOAD_CONST               1 (0)
+                LOAD_CONST               3 (('sleep',))
+                IMPORT_NAME              4 (time)
+                IMPORT_FROM              5 (sleep)
+                STORE_NAME               5 (sleep)
+                POP_TOP
+
+  21            NOP
+
+  22    L1:     LOAD_NAME                6 (WindowsError)
+                POP_TOP
+
+  26    L2:     LOAD_CONST               1 (0)
+                LOAD_CONST               4 (('BytesIO',))
+                IMPORT_NAME              9 (io)
+                IMPORT_FROM             10 (BytesIO)
+                STORE_NAME              10 (BytesIO)
+                POP_TOP
+
+  30            LOAD_CONST               1 (0)
+                LOAD_CONST               5 (('Pool',))
+                IMPORT_NAME             11 (multiprocessing.pool)
+                IMPORT_FROM             12 (Pool)
+                STORE_NAME              12 (Pool)
+                POP_TOP
+
+  31            LOAD_CONST               1 (0)
+                LOAD_CONST               6 (('HIGHEST_PROTOCOL', 'Pickler'))
+                IMPORT_NAME             13 (pickle)
+                IMPORT_FROM             14 (HIGHEST_PROTOCOL)
+                STORE_NAME              14 (HIGHEST_PROTOCOL)
+                IMPORT_FROM             15 (Pickler)
+                STORE_NAME              15 (Pickler)
+                POP_TOP
+
+  33            LOAD_CONST               7 (1)
+                LOAD_CONST               8 (('TemporaryResourcesManager', 'get_memmapping_reducers'))
+                IMPORT_NAME             16 (_memmapping_reducer)
+                IMPORT_FROM             17 (TemporaryResourcesManager)
+                STORE_NAME              17 (TemporaryResourcesManager)
+                IMPORT_FROM             18 (get_memmapping_reducers)
+                STORE_NAME              18 (get_memmapping_reducers)
+                POP_TOP
+
+  34            LOAD_CONST               7 (1)
+                LOAD_CONST               9 (('assert_spawning', 'mp'))
+                IMPORT_NAME             19 (_multiprocessing_helpers)
+                IMPORT_FROM             20 (assert_spawning)
+                STORE_NAME              20 (assert_spawning)
+                IMPORT_FROM             21 (mp)
+                STORE_NAME              21 (mp)
+                POP_TOP
+
+  36            NOP
+
+  37    L3:     LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME             22 (numpy)
+                STORE_NAME              23 (np)
+
+  46    L4:     LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              10 (<code object CustomizablePickler at 0x000001C10EDB0130, file "joblib/pool.py", line 46>)
+                MAKE_FUNCTION
+                LOAD_CONST              11 ('CustomizablePickler')
+                LOAD_NAME               15 (Pickler)
+                CALL                     3
+                STORE_NAME              25 (CustomizablePickler)
+
+  99            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              12 (<code object CustomizablePicklingQueue at 0x000001C10E94F770, file "joblib/pool.py", line 99>)
+                MAKE_FUNCTION
+                LOAD_CONST              13 ('CustomizablePicklingQueue')
+                LOAD_NAME               26 (object)
+                CALL                     3
+                STORE_NAME              27 (CustomizablePicklingQueue)
+
+ 176            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              14 (<code object PicklingPool at 0x000001C10EDB1F30, file "joblib/pool.py", line 176>)
+                MAKE_FUNCTION
+                LOAD_CONST              15 ('PicklingPool')
+                LOAD_NAME               12 (Pool)
+                CALL                     3
+                STORE_NAME              28 (PicklingPool)
+
+ 214            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST              16 (<code object MemmappingPool at 0x000001C10EDA5A50, file "joblib/pool.py", line 214>)
+                MAKE_FUNCTION
+                LOAD_CONST              17 ('MemmappingPool')
+                LOAD_NAME               28 (PicklingPool)
+                CALL                     3
+                STORE_NAME              29 (MemmappingPool)
+                RETURN_CONST             2 (None)
+
+  --    L5:     PUSH_EXC_INFO
+
+  23            LOAD_NAME                7 (NameError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       11 (to L7)
+                POP_TOP
+
+  24            LOAD_NAME                8 (type)
+                PUSH_NULL
+                LOAD_CONST               2 (None)
+                CALL                     1
+                STORE_NAME               6 (WindowsError)
+        L6:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 102 (to L2)
+
+  23    L7:     RERAISE                  0
+
+  --    L8:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+        L9:     PUSH_EXC_INFO
+
+  38            LOAD_NAME               24 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L11)
+                POP_TOP
+
+  39            LOAD_CONST               2 (None)
+                STORE_NAME              23 (np)
+       L10:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 75 (to L4)
+
+  38   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L3 to L4 -> L9 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+  L9 to L10 -> L12 [1] lasti
+  L11 to L12 -> L12 [1] lasti
+
+Disassembly of <code object CustomizablePickler at 0x000001C10EDB0130, file "joblib/pool.py", line 46>:
+ 46           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('CustomizablePickler')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (46)
+              STORE_NAME               3 (__firstlineno__)
+
+ 47           LOAD_CONST               2 ('Pickler that accepts custom reducers.\n\nTODO python2_drop : can this be simplified ?\n\nHIGHEST_PROTOCOL is selected by default as this pickler is used\nto pickle ephemeral datastructures for interprocess communication\nhence no backward compatibility is required.\n\n`reducers` is expected to be a dictionary with key/values\nbeing `(type, callable)` pairs where `callable` is a function that\ngive an instance of `type` will return a tuple `(constructor,\ntuple_of_objects)` to rebuild an instance out of the pickled\n`tuple_of_objects` as would return a `__reduce__` method. See the\nstandard library documentation on pickling for more details.\n\n')
+              STORE_NAME               4 (__doc__)
+
+ 70           LOAD_CONST               3 (None)
+              LOAD_NAME                5 (HIGHEST_PROTOCOL)
+              BUILD_TUPLE              2
+              LOAD_CONST               4 (<code object __init__ at 0x000001C10E61F430, file "joblib/pool.py", line 70>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (__init__)
+
+ 85           LOAD_CONST               5 (<code object register at 0x000001C10EDA96B0, file "joblib/pool.py", line 85>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (register)
+              LOAD_CONST               6 (('dispatch', 'dispatch_table'))
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x000001C10E61F430, file "joblib/pool.py", line 70>:
+ 70           RESUME                   0
+
+ 71           LOAD_GLOBAL              0 (Pickler)
+              LOAD_ATTR                2 (__init__)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (self, writer)
+              LOAD_FAST                3 (protocol)
+              LOAD_CONST               1 (('protocol',))
+              CALL_KW                  3
+              POP_TOP
+
+ 72           LOAD_FAST                2 (reducers)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+
+ 73           BUILD_MAP                0
+              STORE_FAST               2 (reducers)
+
+ 74   L1:     LOAD_GLOBAL              5 (hasattr + NULL)
+              LOAD_GLOBAL              0 (Pickler)
+              LOAD_CONST               2 ('dispatch')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       36 (to L2)
+
+ 77           LOAD_GLOBAL              0 (Pickler)
+              LOAD_ATTR                6 (dispatch)
+              LOAD_ATTR                9 (copy + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (dispatch)
+              JUMP_FORWARD            35 (to L3)
+
+ 81   L2:     LOAD_GLOBAL             10 (copyreg)
+              LOAD_ATTR               12 (dispatch_table)
+              LOAD_ATTR                9 (copy + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (dispatch_table)
+
+ 82   L3:     LOAD_FAST                2 (reducers)
+              LOAD_ATTR               15 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L4:     FOR_ITER                22 (to L5)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (type, reduce_func)
+
+ 83           LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (register + NULL|self)
+              LOAD_FAST_LOAD_FAST     69 (type, reduce_func)
+              CALL                     2
+              POP_TOP
+              JUMP_BACKWARD           24 (to L4)
+
+ 82   L5:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object register at 0x000001C10EDA96B0, file "joblib/pool.py", line 85>:
+  --           MAKE_CELL                2 (reduce_func)
+
+  85           RESUME                   0
+
+  87           LOAD_GLOBAL              1 (hasattr + NULL)
+               LOAD_GLOBAL              2 (Pickler)
+               LOAD_CONST               1 ('dispatch')
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       21 (to L1)
+
+  90           LOAD_FAST                2 (reduce_func)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object dispatcher at 0x000001C10E89BEE0, file "joblib/pool.py", line 90>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               3 (dispatcher)
+
+  94           LOAD_FAST_LOAD_FAST     48 (dispatcher, self)
+               LOAD_ATTR                4 (dispatch)
+               LOAD_FAST                1 (type)
+               STORE_SUBSCR
+               RETURN_CONST             3 (None)
+
+  96   L1:     LOAD_DEREF               2 (reduce_func)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (dispatch_table)
+               LOAD_FAST                1 (type)
+               STORE_SUBSCR
+               RETURN_CONST             3 (None)
+
+Disassembly of <code object dispatcher at 0x000001C10E89BEE0, file "joblib/pool.py", line 90>:
+  --           COPY_FREE_VARS           1
+
+  90           RESUME                   0
+
+  91           LOAD_DEREF               3 (reduce_func)
+               PUSH_NULL
+               LOAD_FAST                1 (obj)
+               CALL                     1
+               STORE_FAST               2 (reduced)
+
+  92           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (save_reduce)
+               PUSH_NULL
+               LOAD_FAST                2 (reduced)
+               LOAD_CONST               1 ('obj')
+               LOAD_FAST                1 (obj)
+               BUILD_MAP                1
+               CALL_FUNCTION_EX         1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object CustomizablePicklingQueue at 0x000001C10E94F770, file "joblib/pool.py", line 99>:
+ 99           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('CustomizablePicklingQueue')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (99)
+              STORE_NAME               3 (__firstlineno__)
+
+100           LOAD_CONST               2 ('Locked Pipe implementation that uses a customizable pickler.\n\nThis class is an alternative to the multiprocessing implementation\nof SimpleQueue in order to make it possible to pass custom\npickling reducers, for instance to avoid memory copy when passing\nmemory mapped datastructures.\n\n`reducers` is expected to be a dict with key / values being\n`(type, callable)` pairs where `callable` is a function that, given an\ninstance of `type`, will return a tuple `(constructor, tuple_of_objects)`\nto rebuild an instance out of the pickled `tuple_of_objects` as would\nreturn a `__reduce__` method.\n\nSee the standard library documentation on pickling for more details.\n')
+              STORE_NAME               4 (__doc__)
+
+116           LOAD_CONST              10 ((None,))
+              LOAD_CONST               4 (<code object __init__ at 0x000001C10E88A330, file "joblib/pool.py", line 116>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+126           LOAD_CONST               5 (<code object __getstate__ at 0x000001C10E8E75D0, file "joblib/pool.py", line 126>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__getstate__)
+
+130           LOAD_CONST               6 (<code object __setstate__ at 0x000001C10EDA5920, file "joblib/pool.py", line 130>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__setstate__)
+
+134           LOAD_CONST               7 (<code object empty at 0x000001C10E94D350, file "joblib/pool.py", line 134>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (empty)
+
+137           LOAD_CONST               8 (<code object _make_methods at 0x000001C10E9D8E60, file "joblib/pool.py", line 137>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (_make_methods)
+              LOAD_CONST               9 (('_reader', '_recv', '_reducers', '_rlock', '_send', '_wlock', '_writer', 'get', 'put'))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x000001C10E88A330, file "joblib/pool.py", line 116>:
+116           RESUME                   0
+
+117           LOAD_FAST_LOAD_FAST     32 (reducers, self)
+              STORE_ATTR               0 (_reducers)
+
+118           LOAD_FAST                1 (context)
+              LOAD_ATTR                3 (Pipe + NULL|self)
+              LOAD_CONST               1 (False)
+              LOAD_CONST               2 (('duplex',))
+              CALL_KW                  1
+              UNPACK_SEQUENCE          2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (_reader)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (_writer)
+
+119           LOAD_FAST                1 (context)
+              LOAD_ATTR                9 (Lock + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (_rlock)
+
+120           LOAD_GLOBAL             12 (sys)
+              LOAD_ATTR               14 (platform)
+              LOAD_CONST               3 ('win32')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+121           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (_wlock)
+              JUMP_FORWARD            21 (to L2)
+
+123   L1:     LOAD_FAST                1 (context)
+              LOAD_ATTR                9 (Lock + NULL|self)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (_wlock)
+
+124   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               19 (_make_methods + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __getstate__ at 0x000001C10E8E75D0, file "joblib/pool.py", line 126>:
+126           RESUME                   0
+
+127           LOAD_GLOBAL              1 (assert_spawning + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+
+128           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_reader)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_writer)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_rlock)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_wlock)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (_reducers)
+              BUILD_TUPLE              5
+              RETURN_VALUE
+
+Disassembly of <code object __setstate__ at 0x000001C10EDA5920, file "joblib/pool.py", line 130>:
+130           RESUME                   0
+
+131           LOAD_FAST                1 (state)
+              UNPACK_SEQUENCE          5
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (_reader)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (_writer)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (_rlock)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (_wlock)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (_reducers)
+
+132           LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (_make_methods + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object empty at 0x000001C10E94D350, file "joblib/pool.py", line 134>:
+134           RESUME                   0
+
+135           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_reader)
+              LOAD_ATTR                3 (poll + NULL|self)
+              CALL                     0
+              TO_BOOL
+              UNARY_NOT
+              RETURN_VALUE
+
+Disassembly of <code object _make_methods at 0x000001C10E9D8E60, file "joblib/pool.py", line 137>:
+  --           MAKE_CELL                0 (self)
+               MAKE_CELL                3 (racquire)
+               MAKE_CELL                4 (recv)
+               MAKE_CELL                5 (rrelease)
+               MAKE_CELL                6 (send)
+               MAKE_CELL                7 (wlock_acquire)
+               MAKE_CELL                8 (wlock_release)
+
+ 137           RESUME                   0
+
+ 138           LOAD_DEREF               0 (self)
+               LOAD_ATTR                0 (_reader)
+               LOAD_ATTR                2 (recv)
+               COPY                     1
+               LOAD_DEREF               0 (self)
+               STORE_ATTR               2 (_recv)
+               STORE_DEREF              4 (recv)
+
+ 139           LOAD_DEREF               0 (self)
+               LOAD_ATTR                6 (_rlock)
+               LOAD_ATTR                8 (acquire)
+               LOAD_DEREF               0 (self)
+               LOAD_ATTR                6 (_rlock)
+               LOAD_ATTR               10 (release)
+               SWAP                     2
+               STORE_DEREF              3 (racquire)
+               STORE_DEREF              5 (rrelease)
+
+ 141           LOAD_FAST                3 (racquire)
+               LOAD_FAST                4 (recv)
+               LOAD_FAST                5 (rrelease)
+               BUILD_TUPLE              3
+               LOAD_CONST               1 (<code object get at 0x000001C10E94D570, file "joblib/pool.py", line 141>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (get)
+
+ 148           LOAD_FAST                1 (get)
+               LOAD_DEREF               0 (self)
+               STORE_ATTR               6 (get)
+
+ 150           LOAD_DEREF               0 (self)
+               LOAD_ATTR               14 (_reducers)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       14 (to L1)
+
+ 152           LOAD_FAST                0 (self)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object send at 0x000001C10E90D230, file "joblib/pool.py", line 152>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              6 (send)
+
+ 157           LOAD_DEREF               6 (send)
+               LOAD_DEREF               0 (self)
+               STORE_ATTR               8 (_send)
+               JUMP_FORWARD            29 (to L2)
+
+ 159   L1:     LOAD_DEREF               0 (self)
+               LOAD_ATTR               18 (_writer)
+               LOAD_ATTR               20 (send)
+               COPY                     1
+               LOAD_DEREF               0 (self)
+               STORE_ATTR               8 (_send)
+               STORE_DEREF              6 (send)
+
+ 160   L2:     LOAD_DEREF               0 (self)
+               LOAD_ATTR               22 (_wlock)
+               POP_JUMP_IF_NOT_NONE     8 (to L3)
+
+ 162           LOAD_DEREF               6 (send)
+               LOAD_DEREF               0 (self)
+               STORE_ATTR              12 (put)
+               RETURN_CONST             0 (None)
+
+ 164   L3:     LOAD_DEREF               0 (self)
+               LOAD_ATTR               22 (_wlock)
+               LOAD_ATTR                8 (acquire)
+               LOAD_DEREF               0 (self)
+               LOAD_ATTR               22 (_wlock)
+               LOAD_ATTR               10 (release)
+               SWAP                     2
+               STORE_DEREF              7 (wlock_acquire)
+               STORE_DEREF              8 (wlock_release)
+
+ 166           LOAD_FAST                6 (send)
+               LOAD_FAST                7 (wlock_acquire)
+               LOAD_FAST                8 (wlock_release)
+               BUILD_TUPLE              3
+               LOAD_CONST               3 (<code object put at 0x000001C10EDF6430, file "joblib/pool.py", line 166>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (put)
+
+ 173           LOAD_FAST                2 (put)
+               LOAD_DEREF               0 (self)
+               STORE_ATTR              12 (put)
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object get at 0x000001C10E94D570, file "joblib/pool.py", line 141>:
+  --           COPY_FREE_VARS           3
+
+ 141           RESUME                   0
+
+ 142           LOAD_DEREF               0 (racquire)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+
+ 143           NOP
+
+ 144   L1:     LOAD_DEREF               1 (recv)
+               PUSH_NULL
+               CALL                     0
+
+ 146   L2:     LOAD_DEREF               2 (rrelease)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 146           LOAD_DEREF               2 (rrelease)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+               RERAISE                  0
+
+  --   L4:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L4 [1] lasti
+
+Disassembly of <code object send at 0x000001C10E90D230, file "joblib/pool.py", line 152>:
+  --           COPY_FREE_VARS           1
+
+ 152           RESUME                   0
+
+ 153           LOAD_GLOBAL              1 (BytesIO + NULL)
+               CALL                     0
+               STORE_FAST               1 (buffer)
+
+ 154           LOAD_GLOBAL              3 (CustomizablePickler + NULL)
+               LOAD_FAST                1 (buffer)
+               LOAD_DEREF               2 (self)
+               LOAD_ATTR                4 (_reducers)
+               CALL                     2
+               LOAD_ATTR                7 (dump + NULL|self)
+               LOAD_FAST                0 (obj)
+               CALL                     1
+               POP_TOP
+
+ 155           LOAD_DEREF               2 (self)
+               LOAD_ATTR                8 (_writer)
+               LOAD_ATTR               11 (send_bytes + NULL|self)
+               LOAD_FAST                1 (buffer)
+               LOAD_ATTR               13 (getvalue + NULL|self)
+               CALL                     0
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object put at 0x000001C10EDF6430, file "joblib/pool.py", line 166>:
+  --           COPY_FREE_VARS           3
+
+ 166           RESUME                   0
+
+ 167           LOAD_DEREF               2 (wlock_acquire)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+
+ 168           NOP
+
+ 169   L1:     LOAD_DEREF               1 (send)
+               PUSH_NULL
+               LOAD_FAST                0 (obj)
+               CALL                     1
+
+ 171   L2:     LOAD_DEREF               3 (wlock_release)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 171           LOAD_DEREF               3 (wlock_release)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+               RERAISE                  0
+
+  --   L4:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L4 [1] lasti
+
+Disassembly of <code object PicklingPool at 0x000001C10EDB1F30, file "joblib/pool.py", line 176>:
+  --           MAKE_CELL                0 (__class__)
+
+ 176           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('PicklingPool')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (176)
+               STORE_NAME               3 (__firstlineno__)
+
+ 177           LOAD_CONST               2 ('Pool implementation with customizable pickling reducers.\n\nThis is useful to control how data is shipped between processes\nand makes it possible to use shared memory without useless\ncopies induces by the default pickling methods of the original\nobjects passed as arguments to dispatch.\n\n`forward_reducers` and `backward_reducers` are expected to be\ndictionaries with key/values being `(type, callable)` pairs where\n`callable` is a function that, given an instance of `type`, will return a\ntuple `(constructor, tuple_of_objects)` to rebuild an instance out of the\npickled `tuple_of_objects` as would return a `__reduce__` method.\nSee the standard library documentation about pickling for more details.\n\n')
+               STORE_NAME               4 (__doc__)
+
+ 194           NOP
+
+ 193           LOAD_CONST               6 ((None, None, None))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object __init__ at 0x000001C10E90E430, file "joblib/pool.py", line 193>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+
+ 206           LOAD_CONST               4 (<code object _setup_queues at 0x000001C10E8915F0, file "joblib/pool.py", line 206>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (_setup_queues)
+               LOAD_CONST               5 (('_backward_reducers', '_forward_reducers', '_inqueue', '_outqueue', '_quick_get', '_quick_put'))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               8 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001C10E90E430, file "joblib/pool.py", line 193>:
+  --           COPY_FREE_VARS           1
+
+ 193           RESUME                   0
+
+ 196           LOAD_FAST                2 (forward_reducers)
+               POP_JUMP_IF_NOT_NONE    10 (to L1)
+
+ 197           LOAD_GLOBAL              1 (dict + NULL)
+               CALL                     0
+               STORE_FAST               2 (forward_reducers)
+
+ 198   L1:     LOAD_FAST                3 (backward_reducers)
+               POP_JUMP_IF_NOT_NONE    10 (to L2)
+
+ 199           LOAD_GLOBAL              1 (dict + NULL)
+               CALL                     0
+               STORE_FAST               3 (backward_reducers)
+
+ 200   L2:     LOAD_FAST_LOAD_FAST     32 (forward_reducers, self)
+               STORE_ATTR               1 (_forward_reducers)
+
+ 201           LOAD_FAST_LOAD_FAST     48 (backward_reducers, self)
+               STORE_ATTR               2 (_backward_reducers)
+
+ 202           LOAD_GLOBAL              1 (dict + NULL)
+               LOAD_FAST                1 (processes)
+               LOAD_CONST               1 (('processes',))
+               CALL_KW                  1
+               STORE_FAST               5 (poolargs)
+
+ 203           LOAD_FAST                5 (poolargs)
+               LOAD_ATTR                7 (update + NULL|self)
+               LOAD_FAST                4 (kwargs)
+               CALL                     1
+               POP_TOP
+
+ 204           LOAD_GLOBAL              8 (super)
+               LOAD_GLOBAL             10 (PicklingPool)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         26 (__init__)
+               PUSH_NULL
+               LOAD_CONST               2 (())
+               BUILD_MAP                0
+               LOAD_FAST                5 (poolargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object _setup_queues at 0x000001C10E8915F0, file "joblib/pool.py", line 206>:
+206           RESUME                   0
+
+207           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_CONST               1 ('_ctx')
+              LOAD_GLOBAL              2 (mp)
+              CALL                     3
+              STORE_FAST               1 (context)
+
+208           LOAD_GLOBAL              5 (CustomizablePicklingQueue + NULL)
+              LOAD_FAST_LOAD_FAST     16 (context, self)
+              LOAD_ATTR                6 (_forward_reducers)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (_inqueue)
+
+209           LOAD_GLOBAL              5 (CustomizablePicklingQueue + NULL)
+              LOAD_FAST_LOAD_FAST     16 (context, self)
+              LOAD_ATTR               10 (_backward_reducers)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (_outqueue)
+
+210           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_inqueue)
+              LOAD_ATTR               14 (_send)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (_quick_put)
+
+211           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (_outqueue)
+              LOAD_ATTR               18 (_recv)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              10 (_quick_get)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object MemmappingPool at 0x000001C10EDA5A50, file "joblib/pool.py", line 214>:
+  --           MAKE_CELL                0 (__class__)
+
+ 214           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('MemmappingPool')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (214)
+               STORE_NAME               3 (__firstlineno__)
+
+ 215           LOAD_CONST               2 ('Process pool that shares large arrays to avoid memory copy.\n\nThis drop-in replacement for `multiprocessing.pool.Pool` makes\nit possible to work efficiently with shared memory in a numpy\ncontext.\n\nExisting instances of numpy.memmap are preserved: the child\nsuprocesses will have access to the same shared memory in the\noriginal mode except for the \'w+\' mode that is automatically\ntransformed as \'r+\' to avoid zeroing the original data upon\ninstantiation.\n\nFurthermore large arrays from the parent process are automatically\ndumped to a temporary folder on the filesystem such as child\nprocesses to access their content via memmapping (file system\nbacked shared memory).\n\nNote: it is important to call the terminate method to collect\nthe temporary folder used by the pool.\n\nParameters\n----------\nprocesses: int, optional\n    Number of worker processes running concurrently in the pool.\ninitializer: callable, optional\n    Callable executed on worker process creation.\ninitargs: tuple, optional\n    Arguments passed to the initializer callable.\ntemp_folder: (str, callable) optional\n    If str:\n      Folder to be used by the pool for memmapping large arrays\n      for sharing memory with worker processes. If None, this will try in\n      order:\n      - a folder pointed by the JOBLIB_TEMP_FOLDER environment variable,\n      - /dev/shm if the folder exists and is writable: this is a RAMdisk\n        filesystem available by default on modern Linux distributions,\n      - the default system temporary folder that can be overridden\n        with TMP, TMPDIR or TEMP environment variables, typically /tmp\n        under Unix operating systems.\n    if callable:\n        An callable in charge of dynamically resolving a temporary folder\n        for memmapping large arrays.\nmax_nbytes int or None, optional, 1e6 by default\n    Threshold on the size of arrays passed to the workers that\n    triggers automated memory mapping in temp_folder.\n    Use None to disable memmapping of large arrays.\nmmap_mode: {\'r+\', \'r\', \'w+\', \'c\'}\n    Memmapping mode for numpy arrays passed to workers.\n    See \'max_nbytes\' parameter documentation for more details.\nforward_reducers: dictionary, optional\n    Reducers used to pickle objects passed from main process to worker\n    processes: see below.\nbackward_reducers: dictionary, optional\n    Reducers used to pickle return values from workers back to the\n    main process.\nverbose: int, optional\n    Make it possible to monitor how the communication of numpy arrays\n    with the subprocess is handled (pickling or memmapping)\nprewarm: bool or str, optional, "auto" by default.\n    If True, force a read on newly memmapped array to make sure that OS\n    pre-cache it in memory. This can be useful to avoid concurrent disk\n    access when the same data array is passed to different worker\n    processes. If "auto" (by default), prewarm is set to True, unless the\n    Linux shared memory partition /dev/shm is available and used as temp\n    folder.\n\n`forward_reducers` and `backward_reducers` are expected to be\ndictionaries with key/values being `(type, callable)` pairs where\n`callable` is a function that give an instance of `type` will return\na tuple `(constructor, tuple_of_objects)` to rebuild an instance out\nof the pickled `tuple_of_objects` as would return a `__reduce__`\nmethod. See the standard library documentation on pickling for more\ndetails.\n\n')
+               STORE_NAME               4 (__doc__)
+
+ 293           NOP
+
+ 294           NOP
+
+ 295           NOP
+
+ 296           NOP
+
+ 297           NOP
+
+ 298           NOP
+
+ 299           NOP
+
+ 300           NOP
+
+ 291           LOAD_CONST               7 ((None, None, 1000000.0, 'r', None, None, 0, False))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object __init__ at 0x000001C10E806F10, file "joblib/pool.py", line 291>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+
+ 329           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object terminate at 0x000001C10E982E80, file "joblib/pool.py", line 329>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               6 (terminate)
+
+ 349           LOAD_NAME                7 (property)
+
+ 350           LOAD_CONST               5 (<code object _temp_folder at 0x000001C10E8E7730, file "joblib/pool.py", line 349>)
+               MAKE_FUNCTION
+
+ 349           CALL                     0
+
+ 350           STORE_NAME               8 (_temp_folder)
+               LOAD_CONST               6 (('_cached_temp_folder', '_temp_folder_manager'))
+               STORE_NAME               9 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              10 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001C10E806F10, file "joblib/pool.py", line 291>:
+  --           COPY_FREE_VARS           1
+
+ 291           RESUME                   0
+
+ 303           LOAD_GLOBAL              1 (TemporaryResourcesManager + NULL)
+               LOAD_FAST                2 (temp_folder)
+               CALL                     1
+               STORE_FAST              10 (manager)
+
+ 304           LOAD_FAST_LOAD_FAST    160 (manager, self)
+               STORE_ATTR               1 (_temp_folder_manager)
+
+ 310           LOAD_GLOBAL              5 (get_memmapping_reducers + NULL)
+
+ 311           LOAD_FAST               10 (manager)
+               LOAD_ATTR                6 (resolve_temp_folder_name)
+
+ 312           LOAD_FAST                3 (max_nbytes)
+
+ 313           LOAD_FAST                4 (mmap_mode)
+
+ 314           LOAD_FAST                5 (forward_reducers)
+
+ 315           LOAD_FAST                6 (backward_reducers)
+
+ 316           LOAD_FAST                7 (verbose)
+
+ 317           LOAD_CONST               1 (False)
+
+ 318           LOAD_FAST                8 (prewarm)
+
+ 310           LOAD_CONST               2 (('temp_folder_resolver', 'max_nbytes', 'mmap_mode', 'forward_reducers', 'backward_reducers', 'verbose', 'unlink_on_gc_collect', 'prewarm'))
+               CALL_KW                  8
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   86 (forward_reducers, backward_reducers)
+
+ 321           LOAD_GLOBAL              9 (dict + NULL)
+
+ 322           LOAD_FAST                1 (processes)
+
+ 323           LOAD_FAST                5 (forward_reducers)
+
+ 324           LOAD_FAST                6 (backward_reducers)
+
+ 321           LOAD_CONST               3 (('processes', 'forward_reducers', 'backward_reducers'))
+               CALL_KW                  3
+               STORE_FAST              11 (poolargs)
+
+ 326           LOAD_FAST               11 (poolargs)
+               LOAD_ATTR               11 (update + NULL|self)
+               LOAD_FAST                9 (kwargs)
+               CALL                     1
+               POP_TOP
+
+ 327           LOAD_GLOBAL             12 (super)
+               LOAD_GLOBAL             14 (MemmappingPool)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         34 (__init__)
+               PUSH_NULL
+               LOAD_CONST               4 (())
+               BUILD_MAP                0
+               LOAD_FAST               11 (poolargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object terminate at 0x000001C10E982E80, file "joblib/pool.py", line 329>:
+  --            COPY_FREE_VARS           1
+
+ 329            RESUME                   0
+
+ 330            LOAD_CONST               1 (10)
+                STORE_FAST               1 (n_retries)
+
+ 331            LOAD_GLOBAL              1 (range + NULL)
+                LOAD_FAST                1 (n_retries)
+                CALL                     1
+                GET_ITER
+        L1:     FOR_ITER                22 (to L4)
+                STORE_FAST               2 (i)
+
+ 332            NOP
+
+ 333    L2:     LOAD_GLOBAL              2 (super)
+                LOAD_GLOBAL              4 (MemmappingPool)
+                LOAD_FAST                0 (self)
+                LOAD_SUPER_ATTR         15 (terminate + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 334    L3:     POP_TOP
+                JUMP_FORWARD             2 (to L5)
+
+ 331    L4:     END_FOR
+                POP_TOP
+
+ 347    L5:     LOAD_FAST                0 (self)
+                LOAD_ATTR               20 (_temp_folder_manager)
+                LOAD_ATTR               23 (_clean_temporary_resources + NULL|self)
+                CALL                     0
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --    L6:     PUSH_EXC_INFO
+
+ 335            LOAD_GLOBAL              8 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       89 (to L12)
+                STORE_FAST               3 (e)
+
+ 336    L7:     LOAD_GLOBAL             11 (isinstance + NULL)
+                LOAD_FAST                3 (e)
+                LOAD_GLOBAL             12 (WindowsError)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       57 (to L10)
+
+ 339            LOAD_GLOBAL             15 (sleep + NULL)
+                LOAD_CONST               2 (0.1)
+                CALL                     1
+                POP_TOP
+
+ 340            LOAD_FAST                2 (i)
+                LOAD_CONST               3 (1)
+                BINARY_OP                0 (+)
+                LOAD_FAST                1 (n_retries)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       31 (to L9)
+
+ 341            LOAD_GLOBAL             16 (warnings)
+                LOAD_ATTR               18 (warn)
+                PUSH_NULL
+
+ 342            LOAD_CONST               4 ('Failed to terminate worker processes in multiprocessing pool: %r')
+
+ 343            LOAD_FAST                3 (e)
+
+ 342            BINARY_OP                6 (%)
+
+ 341            CALL                     1
+                POP_TOP
+        L8:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               3 (e)
+                DELETE_FAST              3 (e)
+                JUMP_BACKWARD          135 (to L1)
+
+ 340    L9:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               3 (e)
+                DELETE_FAST              3 (e)
+                JUMP_BACKWARD          141 (to L1)
+
+ 336   L10:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               3 (e)
+                DELETE_FAST              3 (e)
+                JUMP_BACKWARD          147 (to L1)
+
+  --   L11:     LOAD_CONST               0 (None)
+                STORE_FAST               3 (e)
+                DELETE_FAST              3 (e)
+                RERAISE                  1
+
+ 335   L12:     RERAISE                  0
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L6 [1]
+  L6 to L7 -> L13 [2] lasti
+  L7 to L8 -> L11 [2] lasti
+  L11 to L13 -> L13 [2] lasti
+
+Disassembly of <code object _temp_folder at 0x000001C10E8E7730, file "joblib/pool.py", line 349>:
+349           RESUME                   0
+
+356           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_CONST               1 ('_cached_temp_folder')
+              LOAD_CONST               0 (None)
+              CALL                     3
+              POP_JUMP_IF_NONE        12 (to L1)
+
+357           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_cached_temp_folder)
+              RETURN_VALUE
+
+360   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_temp_folder_manager)
+              LOAD_ATTR                7 (resolve_temp_folder_name + NULL|self)
+              CALL                     0
+
+359           LOAD_FAST                0 (self)
+              STORE_ATTR               1 (_cached_temp_folder)
+
+362           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_cached_temp_folder)
+              RETURN_VALUE

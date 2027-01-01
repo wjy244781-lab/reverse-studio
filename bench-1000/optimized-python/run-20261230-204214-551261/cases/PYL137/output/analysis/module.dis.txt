@@ -1,0 +1,1059 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('A collection of string constants.\n\nPublic module variables:\n\nwhitespace -- a string containing all ASCII whitespace\nascii_lowercase -- a string containing all ASCII lowercase letters\nascii_uppercase -- a string containing all ASCII uppercase letters\nascii_letters -- a string containing all ASCII letters\ndigits -- a string containing all ASCII decimal digits\nhexdigits -- a string containing all ASCII hexadecimal digits\noctdigits -- a string containing all ASCII octal digits\npunctuation -- a string containing all ASCII punctuation characters\nprintable -- a string containing all ASCII characters considered printable\n\n')
+              STORE_NAME               0 (__doc__)
+
+ 17           BUILD_LIST               0
+              LOAD_CONST               1 (('ascii_letters', 'ascii_lowercase', 'ascii_uppercase', 'capwords', 'digits', 'hexdigits', 'octdigits', 'printable', 'punctuation', 'whitespace', 'Formatter', 'Template'))
+              LIST_EXTEND              1
+              STORE_NAME               1 (__all__)
+
+ 21           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              2 (_string)
+              STORE_NAME               2 (_string)
+
+ 24           LOAD_CONST               4 (' \t\n\r\x0b\x0c')
+              STORE_NAME               3 (whitespace)
+
+ 25           LOAD_CONST               5 ('abcdefghijklmnopqrstuvwxyz')
+              STORE_NAME               4 (ascii_lowercase)
+
+ 26           LOAD_CONST               6 ('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+              STORE_NAME               5 (ascii_uppercase)
+
+ 27           LOAD_NAME                4 (ascii_lowercase)
+              LOAD_NAME                5 (ascii_uppercase)
+              BINARY_OP                0 (+)
+              STORE_NAME               6 (ascii_letters)
+
+ 28           LOAD_CONST               7 ('0123456789')
+              STORE_NAME               7 (digits)
+
+ 29           LOAD_NAME                7 (digits)
+              LOAD_CONST               8 ('abcdef')
+              BINARY_OP                0 (+)
+              LOAD_CONST               9 ('ABCDEF')
+              BINARY_OP                0 (+)
+              STORE_NAME               8 (hexdigits)
+
+ 30           LOAD_CONST              10 ('01234567')
+              STORE_NAME               9 (octdigits)
+
+ 31           LOAD_CONST              11 ('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')
+              STORE_NAME              10 (punctuation)
+
+ 32           LOAD_NAME                7 (digits)
+              LOAD_NAME                6 (ascii_letters)
+              BINARY_OP                0 (+)
+              LOAD_NAME               10 (punctuation)
+              BINARY_OP                0 (+)
+              LOAD_NAME                3 (whitespace)
+              BINARY_OP                0 (+)
+              STORE_NAME              11 (printable)
+
+ 37           LOAD_CONST              18 ((None,))
+              LOAD_CONST              12 (<code object capwords at 0x000001E8E6CA17D0, file "string.py", line 37>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              12 (capwords)
+
+ 52           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME             13 (re)
+              STORE_NAME              14 (_re)
+
+ 53           LOAD_CONST               2 (0)
+              LOAD_CONST              13 (('ChainMap',))
+              IMPORT_NAME             15 (collections)
+              IMPORT_FROM             16 (ChainMap)
+              STORE_NAME              17 (_ChainMap)
+              POP_TOP
+
+ 55           BUILD_MAP                0
+              STORE_NAME              18 (_sentinel_dict)
+
+ 57           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              14 (<code object Template at 0x000001E8E6CA1BC0, file "string.py", line 57>)
+              MAKE_FUNCTION
+              LOAD_CONST              15 ('Template')
+              CALL                     2
+              STORE_NAME              19 (Template)
+
+175           LOAD_NAME               19 (Template)
+              LOAD_ATTR               41 (__init_subclass__ + NULL|self)
+              CALL                     0
+              POP_TOP
+
+188           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              16 (<code object Formatter at 0x000001E8E6CB6310, file "string.py", line 188>)
+              MAKE_FUNCTION
+              LOAD_CONST              17 ('Formatter')
+              CALL                     2
+              STORE_NAME              21 (Formatter)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object capwords at 0x000001E8E6CA17D0, file "string.py", line 37>:
+ 37           RESUME                   0
+
+ 48           LOAD_FAST                1 (sep)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              POP_TOP
+              LOAD_CONST               1 (' ')
+      L1:     LOAD_ATTR                1 (join + NULL|self)
+              LOAD_GLOBAL              3 (map + NULL)
+              LOAD_GLOBAL              4 (str)
+              LOAD_ATTR                6 (capitalize)
+              LOAD_FAST                0 (s)
+              LOAD_ATTR                9 (split + NULL|self)
+              LOAD_FAST                1 (sep)
+              CALL                     1
+              CALL                     2
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object Template at 0x000001E8E6CA1BC0, file "string.py", line 57>:
+  --           MAKE_CELL                0 (__class__)
+
+  57           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('Template')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (57)
+               STORE_NAME               3 (__firstlineno__)
+
+  58           LOAD_CONST               2 ('A string class for supporting $-substitutions.')
+               STORE_NAME               4 (__doc__)
+
+  60           LOAD_CONST               3 ('$')
+               STORE_NAME               5 (delimiter)
+
+  65           LOAD_CONST               4 ('(?a:[_a-z][_a-z0-9]*)')
+               STORE_NAME               6 (idpattern)
+
+  66           LOAD_CONST               5 (None)
+               STORE_NAME               7 (braceidpattern)
+
+  67           LOAD_NAME                8 (_re)
+               LOAD_ATTR               18 (IGNORECASE)
+               STORE_NAME              10 (flags)
+
+  69           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               6 (<code object __init_subclass__ at 0x000001E8E66280A0, file "string.py", line 69>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME              11 (__init_subclass__)
+
+  87           LOAD_CONST               7 (<code object __init__ at 0x000001E8E683C650, file "string.py", line 87>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (__init__)
+
+  92           LOAD_CONST               8 (<code object _invalid at 0x000001E8E6731E90, file "string.py", line 92>)
+               MAKE_FUNCTION
+               STORE_NAME              13 (_invalid)
+
+ 104           LOAD_NAME               14 (_sentinel_dict)
+               BUILD_TUPLE              1
+               LOAD_CONST               9 (<code object substitute at 0x000001E8E67D9B80, file "string.py", line 104>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              15 (substitute)
+
+ 123           LOAD_NAME               14 (_sentinel_dict)
+               BUILD_TUPLE              1
+               LOAD_CONST              10 (<code object safe_substitute at 0x000001E8E67DA2B0, file "string.py", line 123>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              16 (safe_substitute)
+
+ 144           LOAD_CONST              11 (<code object is_valid at 0x000001E8E6CD0030, file "string.py", line 144>)
+               MAKE_FUNCTION
+               STORE_NAME              17 (is_valid)
+
+ 157           LOAD_CONST              12 (<code object get_identifiers at 0x000001E8E6857B70, file "string.py", line 157>)
+               MAKE_FUNCTION
+               STORE_NAME              18 (get_identifiers)
+               LOAD_CONST              13 (('template',))
+               STORE_NAME              19 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              20 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init_subclass__ at 0x000001E8E66280A0, file "string.py", line 69>:
+  --           COPY_FREE_VARS           1
+
+  69           RESUME                   0
+
+  70           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               5 (__class__)
+               LOAD_FAST                0 (cls)
+               LOAD_SUPER_ATTR          5 (__init_subclass__ + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  71           LOAD_CONST               1 ('pattern')
+               LOAD_FAST                0 (cls)
+               LOAD_ATTR                4 (__dict__)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       13 (to L1)
+
+  72           LOAD_FAST                0 (cls)
+               LOAD_ATTR                6 (pattern)
+               STORE_FAST               1 (pattern)
+               JUMP_FORWARD            90 (to L3)
+
+  74   L1:     LOAD_GLOBAL              8 (_re)
+               LOAD_ATTR               10 (escape)
+               PUSH_NULL
+               LOAD_FAST                0 (cls)
+               LOAD_ATTR               12 (delimiter)
+               CALL                     1
+               STORE_FAST               2 (delim)
+
+  75           LOAD_FAST                0 (cls)
+               LOAD_ATTR               14 (idpattern)
+               STORE_FAST               3 (id)
+
+  76           LOAD_FAST                0 (cls)
+               LOAD_ATTR               16 (braceidpattern)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        12 (to L2)
+               POP_TOP
+               LOAD_FAST                0 (cls)
+               LOAD_ATTR               14 (idpattern)
+       L2:     STORE_FAST               4 (bid)
+
+  77           LOAD_CONST               2 ('\n            ')
+
+  78           LOAD_FAST                2 (delim)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 ('(?:\n              (?P<escaped>')
+
+  79           LOAD_FAST                2 (delim)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 (')  |   # Escape sequence of two delimiters\n              (?P<named>')
+
+  80           LOAD_FAST                3 (id)
+               FORMAT_SIMPLE
+               LOAD_CONST               5 (')       |   # delimiter and a Python identifier\n              {(?P<braced>')
+
+  81           LOAD_FAST                4 (bid)
+               FORMAT_SIMPLE
+               LOAD_CONST               6 (')} |   # delimiter and a braced identifier\n              (?P<invalid>)             # Other ill-formed delimiter exprs\n            )\n            ')
+
+  77           BUILD_STRING             9
+               STORE_FAST               1 (pattern)
+
+  85   L3:     LOAD_GLOBAL              8 (_re)
+               LOAD_ATTR               18 (compile)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     16 (pattern, cls)
+               LOAD_ATTR               20 (flags)
+               LOAD_GLOBAL              8 (_re)
+               LOAD_ATTR               22 (VERBOSE)
+               BINARY_OP                7 (|)
+               CALL                     2
+               LOAD_FAST                0 (cls)
+               STORE_ATTR               3 (pattern)
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object __init__ at 0x000001E8E683C650, file "string.py", line 87>:
+ 87           RESUME                   0
+
+ 88           LOAD_FAST_LOAD_FAST     16 (template, self)
+              STORE_ATTR               0 (template)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _invalid at 0x000001E8E6731E90, file "string.py", line 92>:
+ 92           RESUME                   0
+
+ 93           LOAD_FAST                1 (mo)
+              LOAD_ATTR                1 (start + NULL|self)
+              LOAD_CONST               1 ('invalid')
+              CALL                     1
+              STORE_FAST               2 (i)
+
+ 94           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (template)
+              LOAD_CONST               0 (None)
+              LOAD_FAST                2 (i)
+              BINARY_SLICE
+              LOAD_ATTR                5 (splitlines + NULL|self)
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('keepends',))
+              CALL_KW                  1
+              STORE_FAST               3 (lines)
+
+ 95           LOAD_FAST                3 (lines)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         5 (to L1)
+
+ 96           LOAD_CONST               4 (1)
+              STORE_FAST               4 (colno)
+
+ 97           LOAD_CONST               4 (1)
+              STORE_FAST               5 (lineno)
+              JUMP_FORWARD            43 (to L2)
+
+ 99   L1:     LOAD_FAST                2 (i)
+              LOAD_GLOBAL              7 (len + NULL)
+              LOAD_CONST               5 ('')
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_FAST                3 (lines)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               6 (-1)
+              BINARY_SLICE
+              CALL                     1
+              CALL                     1
+              BINARY_OP               10 (-)
+              STORE_FAST               4 (colno)
+
+100           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                3 (lines)
+              CALL                     1
+              STORE_FAST               5 (lineno)
+
+101   L2:     LOAD_GLOBAL             11 (ValueError + NULL)
+              LOAD_CONST               7 ('Invalid placeholder in string: line %d, col %d')
+
+102           LOAD_FAST_LOAD_FAST     84 (lineno, colno)
+              BUILD_TUPLE              2
+
+101           BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object substitute at 0x000001E8E67D9B80, file "string.py", line 104>:
+  --           MAKE_CELL                0 (self)
+               MAKE_CELL                1 (mapping)
+
+ 104           RESUME                   0
+
+ 105           LOAD_DEREF               1 (mapping)
+               LOAD_GLOBAL              0 (_sentinel_dict)
+               IS_OP                    0
+               POP_JUMP_IF_FALSE        3 (to L1)
+
+ 106           LOAD_FAST                2 (kws)
+               STORE_DEREF              1 (mapping)
+               JUMP_FORWARD            19 (to L2)
+
+ 107   L1:     LOAD_FAST                2 (kws)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L2)
+
+ 108           LOAD_GLOBAL              3 (_ChainMap + NULL)
+               LOAD_FAST                2 (kws)
+               LOAD_DEREF               1 (mapping)
+               CALL                     2
+               STORE_DEREF              1 (mapping)
+
+ 110   L2:     LOAD_FAST                1 (mapping)
+               LOAD_FAST                0 (self)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object convert at 0x000001E8E6741D40, file "string.py", line 110>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               3 (convert)
+
+ 121           LOAD_DEREF               0 (self)
+               LOAD_ATTR                4 (pattern)
+               LOAD_ATTR                7 (sub + NULL|self)
+               LOAD_FAST                3 (convert)
+               LOAD_DEREF               0 (self)
+               LOAD_ATTR                8 (template)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object convert at 0x000001E8E6741D40, file "string.py", line 110>:
+  --           COPY_FREE_VARS           2
+
+ 110           RESUME                   0
+
+ 112           LOAD_FAST                0 (mo)
+               LOAD_ATTR                1 (group + NULL|self)
+               LOAD_CONST               1 ('named')
+               CALL                     1
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        17 (to L1)
+               POP_TOP
+               LOAD_FAST                0 (mo)
+               LOAD_ATTR                1 (group + NULL|self)
+               LOAD_CONST               2 ('braced')
+               CALL                     1
+       L1:     STORE_FAST               1 (named)
+
+ 113           LOAD_FAST                1 (named)
+               POP_JUMP_IF_NONE        14 (to L2)
+
+ 114           LOAD_GLOBAL              3 (str + NULL)
+               LOAD_DEREF               2 (mapping)
+               LOAD_FAST                1 (named)
+               BINARY_SUBSCR
+               CALL                     1
+               RETURN_VALUE
+
+ 115   L2:     LOAD_FAST                0 (mo)
+               LOAD_ATTR                1 (group + NULL|self)
+               LOAD_CONST               3 ('escaped')
+               CALL                     1
+               POP_JUMP_IF_NONE        12 (to L3)
+
+ 116           LOAD_DEREF               3 (self)
+               LOAD_ATTR                4 (delimiter)
+               RETURN_VALUE
+
+ 117   L3:     LOAD_FAST                0 (mo)
+               LOAD_ATTR                1 (group + NULL|self)
+               LOAD_CONST               4 ('invalid')
+               CALL                     1
+               POP_JUMP_IF_NONE        17 (to L4)
+
+ 118           LOAD_DEREF               3 (self)
+               LOAD_ATTR                7 (_invalid + NULL|self)
+               LOAD_FAST                0 (mo)
+               CALL                     1
+               POP_TOP
+
+ 119   L4:     LOAD_GLOBAL              9 (ValueError + NULL)
+               LOAD_CONST               5 ('Unrecognized named group in pattern')
+
+ 120           LOAD_DEREF               3 (self)
+               LOAD_ATTR               10 (pattern)
+
+ 119           CALL                     2
+               RAISE_VARARGS            1
+
+Disassembly of <code object safe_substitute at 0x000001E8E67DA2B0, file "string.py", line 123>:
+  --           MAKE_CELL                0 (self)
+               MAKE_CELL                1 (mapping)
+
+ 123           RESUME                   0
+
+ 124           LOAD_DEREF               1 (mapping)
+               LOAD_GLOBAL              0 (_sentinel_dict)
+               IS_OP                    0
+               POP_JUMP_IF_FALSE        3 (to L1)
+
+ 125           LOAD_FAST                2 (kws)
+               STORE_DEREF              1 (mapping)
+               JUMP_FORWARD            19 (to L2)
+
+ 126   L1:     LOAD_FAST                2 (kws)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L2)
+
+ 127           LOAD_GLOBAL              3 (_ChainMap + NULL)
+               LOAD_FAST                2 (kws)
+               LOAD_DEREF               1 (mapping)
+               CALL                     2
+               STORE_DEREF              1 (mapping)
+
+ 129   L2:     LOAD_FAST                1 (mapping)
+               LOAD_FAST                0 (self)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object convert at 0x000001E8E68540F0, file "string.py", line 129>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               3 (convert)
+
+ 142           LOAD_DEREF               0 (self)
+               LOAD_ATTR                4 (pattern)
+               LOAD_ATTR                7 (sub + NULL|self)
+               LOAD_FAST                3 (convert)
+               LOAD_DEREF               0 (self)
+               LOAD_ATTR                8 (template)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object convert at 0x000001E8E68540F0, file "string.py", line 129>:
+  --            COPY_FREE_VARS           2
+
+ 129            RESUME                   0
+
+ 130            LOAD_FAST                0 (mo)
+                LOAD_ATTR                1 (group + NULL|self)
+                LOAD_CONST               1 ('named')
+                CALL                     1
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        17 (to L1)
+                POP_TOP
+                LOAD_FAST                0 (mo)
+                LOAD_ATTR                1 (group + NULL|self)
+                LOAD_CONST               2 ('braced')
+                CALL                     1
+        L1:     STORE_FAST               1 (named)
+
+ 131            LOAD_FAST                1 (named)
+                POP_JUMP_IF_NONE        15 (to L4)
+
+ 132            NOP
+
+ 133    L2:     LOAD_GLOBAL              3 (str + NULL)
+                LOAD_DEREF               2 (mapping)
+                LOAD_FAST                1 (named)
+                BINARY_SUBSCR
+                CALL                     1
+        L3:     RETURN_VALUE
+
+ 136    L4:     LOAD_FAST                0 (mo)
+                LOAD_ATTR                1 (group + NULL|self)
+                LOAD_CONST               3 ('escaped')
+                CALL                     1
+                POP_JUMP_IF_NONE        12 (to L5)
+
+ 137            LOAD_DEREF               3 (self)
+                LOAD_ATTR                6 (delimiter)
+                RETURN_VALUE
+
+ 138    L5:     LOAD_FAST                0 (mo)
+                LOAD_ATTR                1 (group + NULL|self)
+                LOAD_CONST               4 ('invalid')
+                CALL                     1
+                POP_JUMP_IF_NONE        16 (to L6)
+
+ 139            LOAD_FAST                0 (mo)
+                LOAD_ATTR                1 (group + NULL|self)
+                CALL                     0
+                RETURN_VALUE
+
+ 140    L6:     LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_CONST               5 ('Unrecognized named group in pattern')
+
+ 141            LOAD_DEREF               3 (self)
+                LOAD_ATTR               10 (pattern)
+
+ 140            CALL                     2
+                RAISE_VARARGS            1
+
+  --    L7:     PUSH_EXC_INFO
+
+ 134            LOAD_GLOBAL              4 (KeyError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       19 (to L9)
+                POP_TOP
+
+ 135            LOAD_FAST                0 (mo)
+                LOAD_ATTR                1 (group + NULL|self)
+                CALL                     0
+                SWAP                     2
+        L8:     POP_EXCEPT
+                RETURN_VALUE
+
+ 134    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L7 [0]
+  L7 to L8 -> L10 [1] lasti
+  L9 to L10 -> L10 [1] lasti
+
+Disassembly of <code object is_valid at 0x000001E8E6CD0030, file "string.py", line 144>:
+144           RESUME                   0
+
+145           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pattern)
+              LOAD_ATTR                3 (finditer + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (template)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER               103 (to L6)
+              STORE_FAST               1 (mo)
+
+146           LOAD_FAST                1 (mo)
+              LOAD_ATTR                7 (group + NULL|self)
+              LOAD_CONST               1 ('invalid')
+              CALL                     1
+              POP_JUMP_IF_NONE         2 (to L2)
+
+147           POP_TOP
+              RETURN_CONST             2 (False)
+
+148   L2:     LOAD_FAST                1 (mo)
+              LOAD_ATTR                7 (group + NULL|self)
+              LOAD_CONST               3 ('named')
+              CALL                     1
+              POP_JUMP_IF_NONE         2 (to L3)
+              JUMP_BACKWARD           43 (to L1)
+
+149   L3:     LOAD_FAST                1 (mo)
+              LOAD_ATTR                7 (group + NULL|self)
+              LOAD_CONST               4 ('braced')
+              CALL                     1
+              POP_JUMP_IF_NONE         2 (to L4)
+              JUMP_BACKWARD           63 (to L1)
+
+150   L4:     LOAD_FAST                1 (mo)
+              LOAD_ATTR                7 (group + NULL|self)
+              LOAD_CONST               5 ('escaped')
+              CALL                     1
+              POP_JUMP_IF_NONE         2 (to L5)
+              JUMP_BACKWARD           83 (to L1)
+
+153   L5:     LOAD_GLOBAL              9 (ValueError + NULL)
+              LOAD_CONST               6 ('Unrecognized named group in pattern')
+
+154           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pattern)
+
+153           CALL                     2
+              RAISE_VARARGS            1
+
+145   L6:     END_FOR
+              POP_TOP
+
+155           RETURN_CONST             7 (True)
+
+Disassembly of <code object get_identifiers at 0x000001E8E6857B70, file "string.py", line 157>:
+157           RESUME                   0
+
+158           BUILD_LIST               0
+              STORE_FAST               1 (ids)
+
+159           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pattern)
+              LOAD_ATTR                3 (finditer + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (template)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER               136 (to L7)
+              STORE_FAST               2 (mo)
+
+160           LOAD_FAST                2 (mo)
+              LOAD_ATTR                7 (group + NULL|self)
+              LOAD_CONST               1 ('named')
+              CALL                     1
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        17 (to L2)
+              POP_TOP
+              LOAD_FAST                2 (mo)
+              LOAD_ATTR                7 (group + NULL|self)
+              LOAD_CONST               2 ('braced')
+              CALL                     1
+      L2:     STORE_FAST               3 (named)
+
+161           LOAD_FAST                3 (named)
+              POP_JUMP_IF_NONE        24 (to L3)
+              LOAD_FAST_LOAD_FAST     49 (named, ids)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       19 (to L3)
+
+163           LOAD_FAST                1 (ids)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                3 (named)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           71 (to L1)
+
+164   L3:     LOAD_FAST                3 (named)
+              POP_JUMP_IF_NONE         2 (to L4)
+              JUMP_BACKWARD           76 (to L1)
+
+165   L4:     LOAD_FAST                2 (mo)
+              LOAD_ATTR                7 (group + NULL|self)
+              LOAD_CONST               3 ('invalid')
+              CALL                     1
+              POP_JUMP_IF_NONE         2 (to L5)
+              JUMP_BACKWARD           96 (to L1)
+
+166   L5:     LOAD_FAST                2 (mo)
+              LOAD_ATTR                7 (group + NULL|self)
+              LOAD_CONST               4 ('escaped')
+              CALL                     1
+              POP_JUMP_IF_NONE         2 (to L6)
+              JUMP_BACKWARD          116 (to L1)
+
+169   L6:     LOAD_GLOBAL             11 (ValueError + NULL)
+              LOAD_CONST               5 ('Unrecognized named group in pattern')
+
+170           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pattern)
+
+169           CALL                     2
+              RAISE_VARARGS            1
+
+159   L7:     END_FOR
+              POP_TOP
+
+171           LOAD_FAST                1 (ids)
+              RETURN_VALUE
+
+Disassembly of <code object Formatter at 0x000001E8E6CB6310, file "string.py", line 188>:
+188           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Formatter')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (188)
+              STORE_NAME               3 (__firstlineno__)
+
+189           LOAD_CONST               2 (<code object format at 0x000001E8E6829020, file "string.py", line 189>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (format)
+
+192           LOAD_CONST               3 (<code object vformat at 0x000001E8E6C65920, file "string.py", line 192>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (vformat)
+
+199           NOP
+
+198           LOAD_CONST              13 ((0,))
+              LOAD_CONST               4 (<code object _vformat at 0x000001E8E69604F0, file "string.py", line 198>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (_vformat)
+
+252           LOAD_CONST               5 (<code object get_value at 0x000001E8E680D350, file "string.py", line 252>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (get_value)
+
+259           LOAD_CONST               6 (<code object check_unused_args at 0x000001E8E6CCCB90, file "string.py", line 259>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (check_unused_args)
+
+263           LOAD_CONST               7 (<code object format_field at 0x000001E8E6C56950, file "string.py", line 263>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (format_field)
+
+267           LOAD_CONST               8 (<code object convert_field at 0x000001E8E67DA420, file "string.py", line 267>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (convert_field)
+
+287           LOAD_CONST               9 (<code object parse at 0x000001E8E6C70130, file "string.py", line 287>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (parse)
+
+296           LOAD_CONST              10 (<code object get_field at 0x000001E8E67DA590, file "string.py", line 296>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (get_field)
+              LOAD_CONST              11 (())
+              STORE_NAME              13 (__static_attributes__)
+              RETURN_CONST            12 (None)
+
+Disassembly of <code object format at 0x000001E8E6829020, file "string.py", line 189>:
+189           RESUME                   0
+
+190           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (vformat + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (format_string, args)
+              LOAD_FAST                3 (kwargs)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object vformat at 0x000001E8E6C65920, file "string.py", line 192>:
+192           RESUME                   0
+
+193           LOAD_GLOBAL              1 (set + NULL)
+              CALL                     0
+              STORE_FAST               4 (used_args)
+
+194           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_vformat + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (format_string, args)
+              LOAD_FAST_LOAD_FAST     52 (kwargs, used_args)
+              LOAD_CONST               1 (2)
+              CALL                     5
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (result, _)
+
+195           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (check_unused_args + NULL|self)
+              LOAD_FAST_LOAD_FAST     66 (used_args, args)
+              LOAD_FAST                3 (kwargs)
+              CALL                     3
+              POP_TOP
+
+196           LOAD_FAST                5 (result)
+              RETURN_VALUE
+
+Disassembly of <code object _vformat at 0x000001E8E69604F0, file "string.py", line 198>:
+198           RESUME                   0
+
+200           LOAD_FAST                5 (recursion_depth)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+201           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               2 ('Max string recursion exceeded')
+              CALL                     1
+              RAISE_VARARGS            1
+
+202   L1:     BUILD_LIST               0
+              STORE_FAST               7 (result)
+
+204           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (parse + NULL|self)
+              LOAD_FAST                1 (format_string)
+              CALL                     1
+              GET_ITER
+      L2:     FOR_ITER               224 (to L9)
+
+203           UNPACK_SEQUENCE          4
+              STORE_FAST_STORE_FAST  137 (literal_text, field_name)
+              STORE_FAST_STORE_FAST  171 (format_spec, conversion)
+
+207           LOAD_FAST                8 (literal_text)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L3)
+
+208           LOAD_FAST                7 (result)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST                8 (literal_text)
+              CALL                     1
+              POP_TOP
+
+211   L3:     LOAD_FAST                9 (field_name)
+              POP_JUMP_IF_NOT_NONE     2 (to L4)
+              JUMP_BACKWARD           35 (to L2)
+
+216   L4:     LOAD_FAST                9 (field_name)
+              LOAD_CONST               3 ('')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       33 (to L6)
+
+217           LOAD_FAST                6 (auto_arg_index)
+              LOAD_CONST               4 (False)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE       11 (to L5)
+
+218           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               5 ('cannot switch from manual field specification to automatic field numbering')
+              CALL                     1
+              RAISE_VARARGS            1
+
+221   L5:     LOAD_GLOBAL              7 (str + NULL)
+              LOAD_FAST                6 (auto_arg_index)
+              CALL                     1
+              STORE_FAST               9 (field_name)
+
+222           LOAD_FAST                6 (auto_arg_index)
+              LOAD_CONST               6 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (auto_arg_index)
+              JUMP_FORWARD            41 (to L8)
+
+223   L6:     LOAD_FAST                9 (field_name)
+              LOAD_ATTR                9 (isdigit + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L8)
+
+224           LOAD_FAST                6 (auto_arg_index)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L7)
+
+225           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               5 ('cannot switch from manual field specification to automatic field numbering')
+              CALL                     1
+              RAISE_VARARGS            1
+
+230   L7:     LOAD_CONST               4 (False)
+              STORE_FAST               6 (auto_arg_index)
+
+234   L8:     LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (get_field + NULL|self)
+              LOAD_FAST_LOAD_FAST    146 (field_name, args)
+              LOAD_FAST                3 (kwargs)
+              CALL                     3
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  205 (obj, arg_used)
+
+235           LOAD_FAST                4 (used_args)
+              LOAD_ATTR               13 (add + NULL|self)
+              LOAD_FAST               13 (arg_used)
+              CALL                     1
+              POP_TOP
+
+238           LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (convert_field + NULL|self)
+              LOAD_FAST_LOAD_FAST    203 (obj, conversion)
+              CALL                     2
+              STORE_FAST              12 (obj)
+
+241           LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (_vformat + NULL|self)
+
+242           LOAD_FAST_LOAD_FAST    162 (format_spec, args)
+              LOAD_FAST                3 (kwargs)
+
+243           LOAD_FAST_LOAD_FAST     69 (used_args, recursion_depth)
+              LOAD_CONST               6 (1)
+              BINARY_OP               10 (-)
+
+244           LOAD_FAST                6 (auto_arg_index)
+
+241           LOAD_CONST               7 (('auto_arg_index',))
+              CALL_KW                  6
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  166 (format_spec, auto_arg_index)
+
+247           LOAD_FAST                7 (result)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               19 (format_field + NULL|self)
+              LOAD_FAST_LOAD_FAST    202 (obj, format_spec)
+              CALL                     2
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD          226 (to L2)
+
+204   L9:     END_FOR
+              POP_TOP
+
+249           LOAD_CONST               3 ('')
+              LOAD_ATTR               21 (join + NULL|self)
+              LOAD_FAST                7 (result)
+              CALL                     1
+              LOAD_FAST                6 (auto_arg_index)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object get_value at 0x000001E8E680D350, file "string.py", line 252>:
+252           RESUME                   0
+
+253           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (key)
+              LOAD_GLOBAL              2 (int)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        4 (to L1)
+
+254           LOAD_FAST_LOAD_FAST     33 (args, key)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+256   L1:     LOAD_FAST_LOAD_FAST     49 (kwargs, key)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+Disassembly of <code object check_unused_args at 0x000001E8E6CCCB90, file "string.py", line 259>:
+259           RESUME                   0
+
+260           RETURN_CONST             0 (None)
+
+Disassembly of <code object format_field at 0x000001E8E6C56950, file "string.py", line 263>:
+263           RESUME                   0
+
+264           LOAD_GLOBAL              1 (format + NULL)
+              LOAD_FAST_LOAD_FAST     18 (value, format_spec)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object convert_field at 0x000001E8E67DA420, file "string.py", line 267>:
+267           RESUME                   0
+
+269           LOAD_FAST                2 (conversion)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+
+270           LOAD_FAST                1 (value)
+              RETURN_VALUE
+
+271   L1:     LOAD_FAST                2 (conversion)
+              LOAD_CONST               1 ('s')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+272           LOAD_GLOBAL              1 (str + NULL)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              RETURN_VALUE
+
+273   L2:     LOAD_FAST                2 (conversion)
+              LOAD_CONST               2 ('r')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       11 (to L3)
+
+274           LOAD_GLOBAL              3 (repr + NULL)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              RETURN_VALUE
+
+275   L3:     LOAD_FAST                2 (conversion)
+              LOAD_CONST               3 ('a')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       11 (to L4)
+
+276           LOAD_GLOBAL              5 (ascii + NULL)
+              LOAD_FAST                1 (value)
+              CALL                     1
+              RETURN_VALUE
+
+277   L4:     LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               4 ('Unknown conversion specifier {0!s}')
+              LOAD_ATTR                9 (format + NULL|self)
+              LOAD_FAST                2 (conversion)
+              CALL                     1
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object parse at 0x000001E8E6C70130, file "string.py", line 287>:
+287           RESUME                   0
+
+288           LOAD_GLOBAL              0 (_string)
+              LOAD_ATTR                2 (formatter_parser)
+              PUSH_NULL
+              LOAD_FAST                1 (format_string)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object get_field at 0x000001E8E67DA590, file "string.py", line 296>:
+296           RESUME                   0
+
+297           LOAD_GLOBAL              0 (_string)
+              LOAD_ATTR                2 (formatter_field_name_split)
+              PUSH_NULL
+              LOAD_FAST                1 (field_name)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (first, rest)
+
+299           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (get_value + NULL|self)
+              LOAD_FAST_LOAD_FAST     66 (first, args)
+              LOAD_FAST                3 (kwargs)
+              CALL                     3
+              STORE_FAST               6 (obj)
+
+303           LOAD_FAST                5 (rest)
+              GET_ITER
+      L1:     FOR_ITER                29 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST  120 (is_attr, i)
+
+304           LOAD_FAST                7 (is_attr)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L2)
+
+305           LOAD_GLOBAL              7 (getattr + NULL)
+              LOAD_FAST_LOAD_FAST    104 (obj, i)
+              CALL                     2
+              STORE_FAST               6 (obj)
+              JUMP_BACKWARD           25 (to L1)
+
+307   L2:     LOAD_FAST_LOAD_FAST    104 (obj, i)
+              BINARY_SUBSCR
+              STORE_FAST               6 (obj)
+              JUMP_BACKWARD           31 (to L1)
+
+303   L3:     END_FOR
+              POP_TOP
+
+309           LOAD_FAST_LOAD_FAST    100 (obj, first)
+              BUILD_TUPLE              2
+              RETURN_VALUE

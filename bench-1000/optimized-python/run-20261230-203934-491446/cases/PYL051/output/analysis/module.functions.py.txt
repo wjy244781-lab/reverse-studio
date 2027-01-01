@@ -1,0 +1,21 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 82 行
+def _parse_feature_string(s):
+    features = []
+    parts = s.split()
+    i = 0
+    length = len(parts)
+    while i < length:
+        feature = parts[i]
+        if feature[0] in '0123456789':
+            raise ValueError(f'bad feature name: {feature!r}')
+        i = i + 1
+        version = None
+        if i < length:
+            v = parts[i]
+            if v[0] in '0123456789':
+                i = i + 1
+                version = v
+        features.append((feature, version))
+    return tuple(features)

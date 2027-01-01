@@ -1,0 +1,21 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 157 行
+def _date_to_string(d, aware_datetime):
+    if aware_datetime:
+        d = d.astimezone(datetime.UTC)
+    return '%04d-%02d-%02dT%02d:%02d:%02dZ' % (d.year, d.month, d.day, d.hour, d.minute, d.second)
+
+# 原文件第 629 行
+def _count_to_size(count):
+    if count < 256:
+        return 1
+    if count < 65536:
+        return 2
+    if count < 4294967296:
+        return 4
+    return 8
+
+# 原文件第 862 行
+def _is_fmt_binary(header):
+    return header[None:8] == b'bplist00'

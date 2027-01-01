@@ -1,0 +1,463 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nSubraph centrality and communicability betweenness.\n')
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (networkx)
+              STORE_NAME               2 (nx)
+
+  6           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('not_implemented_for',))
+              IMPORT_NAME              3 (networkx.utils)
+              IMPORT_FROM              4 (not_implemented_for)
+              STORE_NAME               4 (not_implemented_for)
+              POP_TOP
+
+  8           BUILD_LIST               0
+              LOAD_CONST               4 (('subgraph_centrality_exp', 'subgraph_centrality', 'communicability_betweenness_centrality', 'estrada_index'))
+              LIST_EXTEND              1
+              STORE_NAME               5 (__all__)
+
+ 16           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               5 ('directed')
+              CALL                     1
+
+ 17           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               6 ('multigraph')
+              CALL                     1
+
+ 18           LOAD_NAME                2 (nx)
+              LOAD_ATTR               12 (_dispatchable)
+
+ 19           LOAD_CONST               7 (<code object subgraph_centrality_exp at 0x000001B27F8B0E30, file "networkx/algorithms/centrality/subgraph_alg.py", line 16>)
+              MAKE_FUNCTION
+
+ 18           CALL                     0
+
+ 17           CALL                     0
+
+ 16           CALL                     0
+
+ 19           STORE_NAME               7 (subgraph_centrality_exp)
+
+101           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               5 ('directed')
+              CALL                     1
+
+102           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               6 ('multigraph')
+              CALL                     1
+
+103           LOAD_NAME                2 (nx)
+              LOAD_ATTR               12 (_dispatchable)
+
+104           LOAD_CONST               8 (<code object subgraph_centrality at 0x000001B27F5FF8F0, file "networkx/algorithms/centrality/subgraph_alg.py", line 101>)
+              MAKE_FUNCTION
+
+103           CALL                     0
+
+102           CALL                     0
+
+101           CALL                     0
+
+104           STORE_NAME               8 (subgraph_centrality)
+
+193           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               5 ('directed')
+              CALL                     1
+
+194           LOAD_NAME                4 (not_implemented_for)
+              PUSH_NULL
+              LOAD_CONST               6 ('multigraph')
+              CALL                     1
+
+195           LOAD_NAME                2 (nx)
+              LOAD_ATTR               12 (_dispatchable)
+
+196           LOAD_CONST               9 (<code object communicability_betweenness_centrality at 0x000001B27F715BD0, file "networkx/algorithms/centrality/subgraph_alg.py", line 193>)
+              MAKE_FUNCTION
+
+195           CALL                     0
+
+194           CALL                     0
+
+193           CALL                     0
+
+196           STORE_NAME               9 (communicability_betweenness_centrality)
+
+296           LOAD_NAME                2 (nx)
+              LOAD_ATTR               12 (_dispatchable)
+
+297           LOAD_CONST              10 (<code object estrada_index at 0x000001B27F8D07A0, file "networkx/algorithms/centrality/subgraph_alg.py", line 296>)
+              MAKE_FUNCTION
+
+296           CALL                     0
+
+297           STORE_NAME              10 (estrada_index)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object subgraph_centrality_exp at 0x000001B27F8B0E30, file "networkx/algorithms/centrality/subgraph_alg.py", line 16>:
+ 16           RESUME                   0
+
+ 89           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (scipy)
+              STORE_FAST               1 (sp)
+
+ 91           LOAD_GLOBAL              3 (list + NULL)
+              LOAD_FAST                0 (G)
+              CALL                     1
+              STORE_FAST               2 (nodelist)
+
+ 92           LOAD_GLOBAL              4 (nx)
+              LOAD_ATTR                6 (to_numpy_array)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      2 (G, nodelist)
+              CALL                     2
+              STORE_FAST               3 (A)
+
+ 94           LOAD_CONST               3 (1)
+              LOAD_FAST_LOAD_FAST     51 (A, A)
+              LOAD_CONST               4 (0.0)
+              COMPARE_OP             103 (!=)
+              STORE_SUBSCR
+
+ 95           LOAD_FAST                1 (sp)
+              LOAD_ATTR                8 (linalg)
+              LOAD_ATTR               11 (expm + NULL|self)
+              LOAD_FAST                3 (A)
+              CALL                     1
+              STORE_FAST               4 (expA)
+
+ 97           LOAD_GLOBAL             13 (dict + NULL)
+              LOAD_GLOBAL             15 (zip + NULL)
+              LOAD_FAST                2 (nodelist)
+              LOAD_GLOBAL             17 (map + NULL)
+              LOAD_GLOBAL             18 (float)
+              LOAD_FAST                4 (expA)
+              LOAD_ATTR               21 (diagonal + NULL|self)
+              CALL                     0
+              CALL                     2
+              CALL                     2
+              CALL                     1
+              STORE_FAST               5 (sc)
+
+ 98           LOAD_FAST                5 (sc)
+              RETURN_VALUE
+
+Disassembly of <code object subgraph_centrality at 0x000001B27F5FF8F0, file "networkx/algorithms/centrality/subgraph_alg.py", line 101>:
+101           RESUME                   0
+
+178           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (numpy)
+              STORE_FAST               1 (np)
+
+180           LOAD_GLOBAL              3 (list + NULL)
+              LOAD_FAST                0 (G)
+              CALL                     1
+              STORE_FAST               2 (nodelist)
+
+181           LOAD_GLOBAL              4 (nx)
+              LOAD_ATTR                6 (to_numpy_array)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      2 (G, nodelist)
+              CALL                     2
+              STORE_FAST               3 (A)
+
+183           LOAD_CONST               3 (1)
+              LOAD_FAST_LOAD_FAST     49 (A, np)
+              LOAD_ATTR                9 (nonzero + NULL|self)
+              LOAD_FAST                3 (A)
+              CALL                     1
+              STORE_SUBSCR
+
+184           LOAD_FAST                1 (np)
+              LOAD_ATTR               10 (linalg)
+              LOAD_ATTR               13 (eigh + NULL|self)
+              LOAD_FAST                3 (A)
+              CALL                     1
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (w, v)
+
+185           LOAD_FAST                1 (np)
+              LOAD_ATTR               15 (array + NULL|self)
+              LOAD_FAST                5 (v)
+              CALL                     1
+              LOAD_CONST               4 (2)
+              BINARY_OP                8 (**)
+              STORE_FAST               6 (vsquare)
+
+186           LOAD_FAST                1 (np)
+              LOAD_ATTR               17 (exp + NULL|self)
+              LOAD_FAST                4 (w)
+              CALL                     1
+              STORE_FAST               7 (expw)
+
+187           LOAD_FAST_LOAD_FAST    103 (vsquare, expw)
+              BINARY_OP                4 (@)
+              STORE_FAST               8 (xg)
+
+189           LOAD_GLOBAL             19 (dict + NULL)
+              LOAD_GLOBAL             21 (zip + NULL)
+              LOAD_FAST                2 (nodelist)
+              LOAD_GLOBAL             23 (map + NULL)
+              LOAD_GLOBAL             24 (float)
+              LOAD_FAST                8 (xg)
+              CALL                     2
+              CALL                     2
+              CALL                     1
+              STORE_FAST               9 (sc)
+
+190           LOAD_FAST                9 (sc)
+              RETURN_VALUE
+
+Disassembly of <code object communicability_betweenness_centrality at 0x000001B27F715BD0, file "networkx/algorithms/centrality/subgraph_alg.py", line 193>:
+ 193           RESUME                   0
+
+ 261           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              0 (numpy)
+               STORE_FAST               1 (np)
+
+ 262           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              1 (scipy)
+               STORE_FAST               2 (sp)
+
+ 264           LOAD_GLOBAL              5 (list + NULL)
+               LOAD_FAST                0 (G)
+               CALL                     1
+               STORE_FAST               3 (nodelist)
+
+ 265           LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST                3 (nodelist)
+               CALL                     1
+               STORE_FAST               4 (n)
+
+ 266           LOAD_GLOBAL              8 (nx)
+               LOAD_ATTR               10 (to_numpy_array)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      3 (G, nodelist)
+               CALL                     2
+               STORE_FAST               5 (A)
+
+ 268           LOAD_CONST               3 (1)
+               LOAD_FAST_LOAD_FAST     81 (A, np)
+               LOAD_ATTR               13 (nonzero + NULL|self)
+               LOAD_FAST                5 (A)
+               CALL                     1
+               STORE_SUBSCR
+
+ 269           LOAD_FAST                2 (sp)
+               LOAD_ATTR               14 (linalg)
+               LOAD_ATTR               17 (expm + NULL|self)
+               LOAD_FAST                5 (A)
+               CALL                     1
+               STORE_FAST               6 (expA)
+
+ 270           LOAD_GLOBAL             19 (dict + NULL)
+               LOAD_GLOBAL             21 (zip + NULL)
+               LOAD_FAST                3 (nodelist)
+               LOAD_GLOBAL             23 (range + NULL)
+               LOAD_FAST                4 (n)
+               CALL                     1
+               CALL                     2
+               CALL                     1
+               STORE_FAST               7 (mapping)
+
+ 271           BUILD_MAP                0
+               STORE_FAST               8 (cbc)
+
+ 272           LOAD_FAST                0 (G)
+               GET_ITER
+       L1:     FOR_ITER               195 (to L2)
+               STORE_FAST               9 (v)
+
+ 274           LOAD_FAST_LOAD_FAST    121 (mapping, v)
+               BINARY_SUBSCR
+               STORE_FAST              10 (i)
+
+ 275           LOAD_FAST_LOAD_FAST     90 (A, i)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               BUILD_SLICE              2
+               BUILD_TUPLE              2
+               BINARY_SUBSCR
+               LOAD_ATTR               25 (copy + NULL|self)
+               CALL                     0
+               STORE_FAST              11 (row)
+
+ 276           LOAD_FAST                5 (A)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               BUILD_SLICE              2
+               LOAD_FAST               10 (i)
+               BUILD_TUPLE              2
+               BINARY_SUBSCR
+               LOAD_ATTR               25 (copy + NULL|self)
+               CALL                     0
+               STORE_FAST              12 (col)
+
+ 277           LOAD_CONST               1 (0)
+               LOAD_FAST_LOAD_FAST     90 (A, i)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               BUILD_SLICE              2
+               BUILD_TUPLE              2
+               STORE_SUBSCR
+
+ 278           LOAD_CONST               1 (0)
+               LOAD_FAST                5 (A)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               BUILD_SLICE              2
+               LOAD_FAST               10 (i)
+               BUILD_TUPLE              2
+               STORE_SUBSCR
+
+ 279           LOAD_FAST_LOAD_FAST     98 (expA, sp)
+               LOAD_ATTR               14 (linalg)
+               LOAD_ATTR               17 (expm + NULL|self)
+               LOAD_FAST                5 (A)
+               CALL                     1
+               BINARY_OP               10 (-)
+               LOAD_FAST                6 (expA)
+               BINARY_OP               11 (/)
+               STORE_FAST              13 (B)
+
+ 281           LOAD_CONST               1 (0)
+               LOAD_FAST_LOAD_FAST    218 (B, i)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               BUILD_SLICE              2
+               BUILD_TUPLE              2
+               STORE_SUBSCR
+
+ 282           LOAD_CONST               1 (0)
+               LOAD_FAST               13 (B)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               BUILD_SLICE              2
+               LOAD_FAST               10 (i)
+               BUILD_TUPLE              2
+               STORE_SUBSCR
+
+ 283           LOAD_FAST_LOAD_FAST    209 (B, np)
+               LOAD_ATTR               27 (diag + NULL|self)
+               LOAD_FAST                1 (np)
+               LOAD_ATTR               27 (diag + NULL|self)
+               LOAD_FAST               13 (B)
+               CALL                     1
+               CALL                     1
+               BINARY_OP               23 (-=)
+               STORE_FAST              13 (B)
+
+ 284           LOAD_GLOBAL             29 (float + NULL)
+               LOAD_FAST               13 (B)
+               LOAD_ATTR               31 (sum + NULL|self)
+               CALL                     0
+               CALL                     1
+               LOAD_FAST_LOAD_FAST    137 (cbc, v)
+               STORE_SUBSCR
+
+ 286           LOAD_FAST_LOAD_FAST    181 (row, A)
+               LOAD_FAST               10 (i)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               BUILD_SLICE              2
+               BUILD_TUPLE              2
+               STORE_SUBSCR
+
+ 287           LOAD_FAST_LOAD_FAST    197 (col, A)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               2 (None)
+               BUILD_SLICE              2
+               LOAD_FAST               10 (i)
+               BUILD_TUPLE              2
+               STORE_SUBSCR
+               JUMP_BACKWARD          197 (to L1)
+
+ 272   L2:     END_FOR
+               POP_TOP
+
+ 289           LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST                8 (cbc)
+               CALL                     1
+               STORE_FAST              14 (order)
+
+ 290           LOAD_FAST               14 (order)
+               LOAD_CONST               4 (2)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       58 (to L7)
+
+ 291           LOAD_CONST               5 (1.0)
+               LOAD_FAST               14 (order)
+               LOAD_CONST               5 (1.0)
+               BINARY_OP               10 (-)
+               LOAD_CONST               4 (2)
+               BINARY_OP                8 (**)
+               LOAD_FAST               14 (order)
+               LOAD_CONST               5 (1.0)
+               BINARY_OP               10 (-)
+               BINARY_OP               10 (-)
+               BINARY_OP               11 (/)
+               STORE_FAST              15 (scale)
+
+ 292           LOAD_FAST                8 (cbc)
+               LOAD_ATTR               33 (items + NULL|self)
+               CALL                     0
+               GET_ITER
+               LOAD_FAST_AND_CLEAR     16 (node)
+               LOAD_FAST_AND_CLEAR     17 (value)
+               SWAP                     3
+       L3:     BUILD_MAP                0
+               SWAP                     2
+               GET_ITER
+       L4:     FOR_ITER                12 (to L5)
+               UNPACK_SEQUENCE          2
+               STORE_FAST              16 (node)
+               STORE_FAST              17 (value)
+               LOAD_FAST               16 (node)
+               LOAD_FAST               17 (value)
+               LOAD_FAST               15 (scale)
+               BINARY_OP                5 (*)
+               MAP_ADD                  2
+               JUMP_BACKWARD           14 (to L4)
+       L5:     END_FOR
+               POP_TOP
+       L6:     STORE_FAST               8 (cbc)
+               STORE_FAST              16 (node)
+               STORE_FAST              17 (value)
+
+ 293   L7:     LOAD_FAST                8 (cbc)
+               RETURN_VALUE
+
+  --   L8:     SWAP                     2
+               POP_TOP
+
+ 292           SWAP                     3
+               STORE_FAST              17 (value)
+               STORE_FAST              16 (node)
+               RERAISE                  0
+ExceptionTable:
+  L3 to L6 -> L8 [3]
+
+Disassembly of <code object estrada_index at 0x000001B27F8D07A0, file "networkx/algorithms/centrality/subgraph_alg.py", line 296>:
+296           RESUME                   0
+
+342           LOAD_GLOBAL              1 (sum + NULL)
+              LOAD_GLOBAL              3 (subgraph_centrality + NULL)
+              LOAD_FAST                0 (G)
+              CALL                     1
+              LOAD_ATTR                5 (values + NULL|self)
+              CALL                     0
+              CALL                     1
+              RETURN_VALUE

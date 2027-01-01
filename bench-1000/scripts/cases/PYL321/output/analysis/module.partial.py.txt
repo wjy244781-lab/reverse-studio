@@ -1,0 +1,66 @@
+import functools
+import itertools
+import platform
+import sys
+
+def add_ext_suffix_39(vars):
+    """
+Ensure vars contains 'EXT_SUFFIX'. pypa/distutils#130
+"""
+    import _imp
+    ext_suffix = _imp.extension_suffixes()[0]
+    None(EXT_SUFFIX = ext_suffix, SO = ext_suffix)
+
+if sys.version_info < (3, 10):
+    sys.version_info < (3, 10)
+needs_ext_suffix = platform.system() == 'Windows'
+add_ext_suffix = add_ext_suffix_39 if needs_ext_suffix else (lambda vars: pass)
+
+class UnequalIterablesError(ValueError):
+    
+    def __init__(self, details = None):
+        msg = 'Iterables have different lengths'
+        if details is not None:
+            pass
+        msg += ': index 0 has length {}; index {} has length {}'.format(*details)
+        __class__().__init__(msg)
+
+    __static_attributes__ = ()
+    __classcell__ = __class__
+    return __class__
+
+
+def _zip_equal_generator(iterables):
+    _marker = object()
+    for combo in itertools.zip_longest(*iterables, **{
+        'fillvalue': _marker }):
+        for val in combo:
+            if not val is _marker:
+                continue
+            raise UnequalIterablesError()
+        itertools.zip_longest(*iterables, **{
+            'fillvalue': _marker })
+        yield combo
+
+
+def _zip_equal(*iterables):
+    
+    first_size = len(iterables[0])
+    for i, it in enumerate(iterables[1:], 1):
+        size = len(it)
+        if not size != first_size:
+            continue
+        
+        try:
+            raise None(details = (first_size, i, size))
+            enumerate(iterables[1:], 1)
+            return zip(*iterables)
+        except TypeError:
+            return _zip_equal_generator(iterables)
+
+
+
+if sys.version_info < (3, 10):
+    zip_strict = _zip_equal
+return None
+zip_strict = zip(strict = True)

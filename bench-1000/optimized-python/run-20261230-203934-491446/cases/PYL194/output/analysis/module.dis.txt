@@ -1,0 +1,1530 @@
+   0           RESUME                   0
+
+   2           LOAD_CONST               0 ('\nThis module provides an interface to the native time zone data on Windows,\nincluding :py:class:`datetime.tzinfo` implementations.\n\nAttempting to import this module on a non-Windows platform will raise an\n:py:obj:`ImportError`.\n')
+               STORE_NAME               0 (__doc__)
+
+  10           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              1 (datetime)
+               STORE_NAME               1 (datetime)
+
+  11           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              2 (struct)
+               STORE_NAME               2 (struct)
+
+  13           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (('winreg',))
+               IMPORT_NAME              3 (six.moves)
+               IMPORT_FROM              4 (winreg)
+               STORE_NAME               4 (winreg)
+               POP_TOP
+
+  14           LOAD_CONST               1 (0)
+               LOAD_CONST               4 (('text_type',))
+               IMPORT_NAME              5 (six)
+               IMPORT_FROM              6 (text_type)
+               STORE_NAME               6 (text_type)
+               POP_TOP
+
+  16           NOP
+
+  17   L1:     LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              7 (ctypes)
+               STORE_NAME               7 (ctypes)
+
+  18           LOAD_CONST               1 (0)
+               LOAD_CONST               5 (('wintypes',))
+               IMPORT_NAME              7 (ctypes)
+               IMPORT_FROM              8 (wintypes)
+               STORE_NAME               8 (wintypes)
+               POP_TOP
+
+  23   L2:     LOAD_CONST               7 (1)
+               LOAD_CONST               8 (('tzrangebase',))
+               IMPORT_NAME             11 (_common)
+               IMPORT_FROM             12 (tzrangebase)
+               STORE_NAME              12 (tzrangebase)
+               POP_TOP
+
+  25           BUILD_LIST               0
+               LOAD_CONST               9 (('tzwin', 'tzwinlocal', 'tzres'))
+               LIST_EXTEND              1
+               STORE_NAME              13 (__all__)
+
+  27           LOAD_NAME                1 (datetime)
+               LOAD_ATTR               28 (timedelta)
+               PUSH_NULL
+               LOAD_CONST              10 (7)
+               CALL                     1
+               STORE_NAME              15 (ONEWEEK)
+
+  29           LOAD_CONST              11 ('SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones')
+               STORE_NAME              16 (TZKEYNAMENT)
+
+  30           LOAD_CONST              12 ('SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Time Zones')
+               STORE_NAME              17 (TZKEYNAME9X)
+
+  31           LOAD_CONST              13 ('SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation')
+               STORE_NAME              18 (TZLOCALKEYNAME)
+
+  34           LOAD_CONST              14 (<code object _settzkeyname at 0x0000016D50791420, file "dateutil/tz/win.py", line 34>)
+               MAKE_FUNCTION
+               STORE_NAME              19 (_settzkeyname)
+
+  45           LOAD_NAME               19 (_settzkeyname)
+               PUSH_NULL
+               CALL                     0
+               STORE_NAME              20 (TZKEYNAME)
+
+  48           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              15 (<code object tzres at 0x0000016D50CA5920, file "dateutil/tz/win.py", line 48>)
+               MAKE_FUNCTION
+               LOAD_CONST              16 ('tzres')
+               LOAD_NAME               21 (object)
+               CALL                     3
+               STORE_NAME              22 (tzres)
+
+ 125           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              17 (<code object tzwinbase at 0x0000016D50CF6310, file "dateutil/tz/win.py", line 125>)
+               MAKE_FUNCTION
+               LOAD_CONST              18 ('tzwinbase')
+               LOAD_NAME               12 (tzrangebase)
+               CALL                     3
+               STORE_NAME              23 (tzwinbase)
+
+ 202           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              19 (<code object tzwin at 0x0000016D50CB2030, file "dateutil/tz/win.py", line 202>)
+               MAKE_FUNCTION
+               LOAD_CONST              20 ('tzwin')
+               LOAD_NAME               23 (tzwinbase)
+               CALL                     3
+               STORE_NAME              24 (tzwin)
+
+ 259           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST              21 (<code object tzwinlocal at 0x0000016D50CB1D30, file "dateutil/tz/win.py", line 259>)
+               MAKE_FUNCTION
+               LOAD_CONST              22 ('tzwinlocal')
+               LOAD_NAME               23 (tzwinbase)
+               CALL                     3
+               STORE_NAME              25 (tzwinlocal)
+
+ 333           LOAD_CONST              23 (<code object picknthweekday at 0x0000016D50CB9070, file "dateutil/tz/win.py", line 333>)
+               MAKE_FUNCTION
+               STORE_NAME              26 (picknthweekday)
+
+ 347           LOAD_CONST              24 (<code object valuestodict at 0x0000016D50913C40, file "dateutil/tz/win.py", line 347>)
+               MAKE_FUNCTION
+               STORE_NAME              27 (valuestodict)
+               RETURN_CONST             2 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  19           LOAD_NAME                9 (ValueError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        9 (to L4)
+               POP_TOP
+
+  21           LOAD_NAME               10 (ImportError)
+               PUSH_NULL
+               LOAD_CONST               6 ('Running tzwin on non-Windows system')
+               CALL                     1
+               RAISE_VARARGS            1
+
+  19   L4:     RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L5 -> L5 [1] lasti
+
+Disassembly of <code object _settzkeyname at 0x0000016D50791420, file "dateutil/tz/win.py", line 34>:
+  34           RESUME                   0
+
+  35           LOAD_GLOBAL              0 (winreg)
+               LOAD_ATTR                2 (ConnectRegistry)
+               PUSH_NULL
+               LOAD_CONST               0 (None)
+               LOAD_GLOBAL              0 (winreg)
+               LOAD_ATTR                4 (HKEY_LOCAL_MACHINE)
+               CALL                     2
+               STORE_FAST               0 (handle)
+
+  36           NOP
+
+  37   L1:     LOAD_GLOBAL              0 (winreg)
+               LOAD_ATTR                6 (OpenKey)
+               PUSH_NULL
+               LOAD_FAST                0 (handle)
+               LOAD_GLOBAL              8 (TZKEYNAMENT)
+               CALL                     2
+               LOAD_ATTR               11 (Close + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  38           LOAD_GLOBAL              8 (TZKEYNAMENT)
+               STORE_FAST               1 (TZKEYNAME)
+
+  41   L2:     LOAD_FAST                0 (handle)
+               LOAD_ATTR               11 (Close + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  42           LOAD_FAST                1 (TZKEYNAME)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  39           LOAD_GLOBAL             12 (WindowsError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        9 (to L5)
+               POP_TOP
+
+  40           LOAD_GLOBAL             14 (TZKEYNAME9X)
+               STORE_FAST               1 (TZKEYNAME)
+       L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 36 (to L2)
+
+  39   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object tzres at 0x0000016D50CA5920, file "dateutil/tz/win.py", line 48>:
+ 48           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('tzres')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (48)
+              STORE_NAME               3 (__firstlineno__)
+
+ 49           LOAD_CONST               2 ('\nClass for accessing ``tzres.dll``, which contains timezone name related\nresources.\n\n.. versionadded:: 2.5.0\n')
+              STORE_NAME               4 (__doc__)
+
+ 55           LOAD_NAME                5 (ctypes)
+              LOAD_ATTR               12 (POINTER)
+              PUSH_NULL
+              LOAD_NAME                7 (wintypes)
+              LOAD_ATTR               16 (WCHAR)
+              CALL                     1
+              STORE_NAME               9 (p_wchar)
+
+ 57           LOAD_CONST               8 (('tzres.dll',))
+              LOAD_CONST               3 (<code object __init__ at 0x0000016D50872030, file "dateutil/tz/win.py", line 57>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (__init__)
+
+ 71           LOAD_CONST               4 (<code object load_name at 0x0000016D5078A330, file "dateutil/tz/win.py", line 71>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (load_name)
+
+ 94           LOAD_CONST               5 (<code object name_from_string at 0x0000016D5080D230, file "dateutil/tz/win.py", line 94>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (name_from_string)
+              LOAD_CONST               6 (('LoadStringW', '_tzres', 'tzres_loc'))
+              STORE_NAME              13 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object __init__ at 0x0000016D50872030, file "dateutil/tz/win.py", line 57>:
+ 57           RESUME                   0
+
+ 59           LOAD_GLOBAL              0 (ctypes)
+              LOAD_ATTR                2 (WinDLL)
+              PUSH_NULL
+              LOAD_CONST               1 ('user32')
+              CALL                     1
+              STORE_FAST               2 (user32)
+
+ 62           LOAD_GLOBAL              4 (wintypes)
+              LOAD_ATTR                6 (HINSTANCE)
+
+ 63           LOAD_GLOBAL              4 (wintypes)
+              LOAD_ATTR                8 (UINT)
+
+ 64           LOAD_GLOBAL              4 (wintypes)
+              LOAD_ATTR               10 (LPWSTR)
+
+ 65           LOAD_GLOBAL              0 (ctypes)
+              LOAD_ATTR               12 (c_int)
+
+ 62           BUILD_TUPLE              4
+              LOAD_FAST                2 (user32)
+              LOAD_ATTR               14 (LoadStringW)
+              STORE_ATTR               8 (argtypes)
+
+ 67           LOAD_FAST                2 (user32)
+              LOAD_ATTR               14 (LoadStringW)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (LoadStringW)
+
+ 68           LOAD_GLOBAL              0 (ctypes)
+              LOAD_ATTR                2 (WinDLL)
+              PUSH_NULL
+              LOAD_FAST                1 (tzres_loc)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               9 (_tzres)
+
+ 69           LOAD_FAST_LOAD_FAST     16 (tzres_loc, self)
+              STORE_ATTR              10 (tzres_loc)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object load_name at 0x0000016D5078A330, file "dateutil/tz/win.py", line 71>:
+ 71           RESUME                   0
+
+ 89           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (p_wchar + NULL|self)
+              CALL                     0
+              STORE_FAST               2 (resource)
+
+ 90           LOAD_GLOBAL              2 (ctypes)
+              LOAD_ATTR                4 (cast)
+              PUSH_NULL
+              LOAD_GLOBAL              2 (ctypes)
+              LOAD_ATTR                6 (byref)
+              PUSH_NULL
+              LOAD_FAST                2 (resource)
+              CALL                     1
+              LOAD_GLOBAL              8 (wintypes)
+              LOAD_ATTR               10 (LPWSTR)
+              CALL                     2
+              STORE_FAST               3 (lpBuffer)
+
+ 91           LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (LoadStringW + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (_tzres)
+              LOAD_ATTR               16 (_handle)
+              LOAD_FAST_LOAD_FAST     19 (offset, lpBuffer)
+              LOAD_CONST               1 (0)
+              CALL                     4
+              STORE_FAST               4 (nchar)
+
+ 92           LOAD_FAST                2 (resource)
+              LOAD_CONST               2 (None)
+              LOAD_FAST                4 (nchar)
+              BINARY_SLICE
+              RETURN_VALUE
+
+Disassembly of <code object name_from_string at 0x0000016D5080D230, file "dateutil/tz/win.py", line 94>:
+  94           RESUME                   0
+
+ 113           LOAD_FAST                1 (tzname_str)
+               LOAD_ATTR                1 (startswith + NULL|self)
+               LOAD_CONST               1 ('@')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L1)
+
+ 114           LOAD_FAST                1 (tzname_str)
+               RETURN_VALUE
+
+ 116   L1:     LOAD_FAST                1 (tzname_str)
+               LOAD_ATTR                3 (split + NULL|self)
+               LOAD_CONST               2 (',-')
+               CALL                     1
+               STORE_FAST               2 (name_splt)
+
+ 117           NOP
+
+ 118   L2:     LOAD_GLOBAL              5 (int + NULL)
+               LOAD_FAST                2 (name_splt)
+               LOAD_CONST               3 (1)
+               BINARY_SUBSCR
+               CALL                     1
+               STORE_FAST               3 (offset)
+
+ 122   L3:     LOAD_FAST                0 (self)
+               LOAD_ATTR                9 (load_name + NULL|self)
+               LOAD_FAST                3 (offset)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 119           POP_TOP
+
+ 120           LOAD_GLOBAL              7 (ValueError + NULL)
+               LOAD_CONST               4 ('Malformed timezone string.')
+               CALL                     1
+               RAISE_VARARGS            1
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L5 [1] lasti
+
+Disassembly of <code object tzwinbase at 0x0000016D50CF6310, file "dateutil/tz/win.py", line 125>:
+125           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('tzwinbase')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (125)
+              STORE_NAME               3 (__firstlineno__)
+
+126           LOAD_CONST               2 ("tzinfo class based on win32's timezones available in the registry.")
+              STORE_NAME               4 (__doc__)
+
+127           LOAD_CONST               3 (<code object __init__ at 0x0000016D50C96950, file "dateutil/tz/win.py", line 127>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+
+130           LOAD_CONST               4 (<code object __eq__ at 0x0000016D50959EB0, file "dateutil/tz/win.py", line 130>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__eq__)
+
+148           LOAD_NAME                7 (staticmethod)
+
+149           LOAD_CONST               5 (<code object list at 0x0000016D50916290, file "dateutil/tz/win.py", line 148>)
+              MAKE_FUNCTION
+
+148           CALL                     0
+
+149           STORE_NAME               8 (list)
+
+157           LOAD_CONST               6 (<code object display at 0x0000016D50869020, file "dateutil/tz/win.py", line 157>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (display)
+
+163           LOAD_CONST               7 (<code object transitions at 0x0000016D505394D0, file "dateutil/tz/win.py", line 163>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (transitions)
+
+194           LOAD_CONST               8 (<code object _get_hasdst at 0x0000016D5086A6A0, file "dateutil/tz/win.py", line 194>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (_get_hasdst)
+
+197           LOAD_NAME               12 (property)
+
+198           LOAD_CONST               9 (<code object _dst_base_offset at 0x0000016D5086BC30, file "dateutil/tz/win.py", line 197>)
+              MAKE_FUNCTION
+
+197           CALL                     0
+
+198           STORE_NAME              13 (_dst_base_offset)
+              LOAD_CONST              10 (())
+              STORE_NAME              14 (__static_attributes__)
+              RETURN_CONST            11 (None)
+
+Disassembly of <code object __init__ at 0x0000016D50C96950, file "dateutil/tz/win.py", line 127>:
+127           RESUME                   0
+
+128           LOAD_GLOBAL              1 (NotImplementedError + NULL)
+              LOAD_CONST               1 ('tzwinbase is an abstract base class')
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object __eq__ at 0x0000016D50959EB0, file "dateutil/tz/win.py", line 130>:
+130           RESUME                   0
+
+132           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (other)
+              LOAD_GLOBAL              2 (tzwinbase)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+
+133           LOAD_GLOBAL              4 (NotImplemented)
+              RETURN_VALUE
+
+135   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_std_offset)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                6 (_std_offset)
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      347 (to L2)
+              POP_TOP
+
+136           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_dst_offset)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR                8 (_dst_offset)
+              COMPARE_OP              72 (==)
+
+135           COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      314 (to L2)
+              POP_TOP
+
+137           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (_stddayofweek)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               10 (_stddayofweek)
+              COMPARE_OP              72 (==)
+
+135           COPY                     1
+              TO_BOOL
+              EXTENDED_ARG             1
+              POP_JUMP_IF_FALSE      281 (to L2)
+              POP_TOP
+
+138           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (_dstdayofweek)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               12 (_dstdayofweek)
+              COMPARE_OP              72 (==)
+
+135           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      249 (to L2)
+              POP_TOP
+
+139           LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (_stdweeknumber)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               14 (_stdweeknumber)
+              COMPARE_OP              72 (==)
+
+135           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      217 (to L2)
+              POP_TOP
+
+140           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (_dstweeknumber)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               16 (_dstweeknumber)
+              COMPARE_OP              72 (==)
+
+135           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      185 (to L2)
+              POP_TOP
+
+141           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (_stdhour)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               18 (_stdhour)
+              COMPARE_OP              72 (==)
+
+135           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      153 (to L2)
+              POP_TOP
+
+142           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (_dsthour)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               20 (_dsthour)
+              COMPARE_OP              72 (==)
+
+135           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      121 (to L2)
+              POP_TOP
+
+143           LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (_stdminute)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               22 (_stdminute)
+              COMPARE_OP              72 (==)
+
+135           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       89 (to L2)
+              POP_TOP
+
+144           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (_dstminute)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               24 (_dstminute)
+              COMPARE_OP              72 (==)
+
+135           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       57 (to L2)
+              POP_TOP
+
+145           LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (_std_abbr)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               26 (_std_abbr)
+              COMPARE_OP              72 (==)
+
+135           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L2)
+              POP_TOP
+
+146           LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (_dst_abbr)
+              LOAD_FAST                1 (other)
+              LOAD_ATTR               28 (_dst_abbr)
+              COMPARE_OP              72 (==)
+
+135   L2:     RETURN_VALUE
+
+Disassembly of <code object list at 0x0000016D50916290, file "dateutil/tz/win.py", line 148>:
+ 148            RESUME                   0
+
+ 151            LOAD_GLOBAL              0 (winreg)
+                LOAD_ATTR                2 (ConnectRegistry)
+                PUSH_NULL
+                LOAD_CONST               1 (None)
+                LOAD_GLOBAL              0 (winreg)
+                LOAD_ATTR                4 (HKEY_LOCAL_MACHINE)
+                CALL                     2
+                BEFORE_WITH
+        L1:     STORE_FAST               0 (handle)
+
+ 152            LOAD_GLOBAL              0 (winreg)
+                LOAD_ATTR                6 (OpenKey)
+                PUSH_NULL
+                LOAD_FAST                0 (handle)
+                LOAD_GLOBAL              8 (TZKEYNAME)
+                CALL                     2
+                BEFORE_WITH
+        L2:     STORE_FAST               1 (tzkey)
+
+ 154            LOAD_GLOBAL             11 (range + NULL)
+                LOAD_GLOBAL              0 (winreg)
+                LOAD_ATTR               12 (QueryInfoKey)
+                PUSH_NULL
+                LOAD_FAST                1 (tzkey)
+                CALL                     1
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                CALL                     1
+                GET_ITER
+
+ 153            LOAD_FAST_AND_CLEAR      2 (i)
+                SWAP                     2
+        L3:     BUILD_LIST               0
+                SWAP                     2
+
+ 154            GET_ITER
+        L4:     FOR_ITER                25 (to L5)
+                STORE_FAST               2 (i)
+
+ 153            LOAD_GLOBAL              0 (winreg)
+                LOAD_ATTR               14 (EnumKey)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     18 (tzkey, i)
+                CALL                     2
+                LIST_APPEND              2
+                JUMP_BACKWARD           27 (to L4)
+
+ 154    L5:     END_FOR
+                POP_TOP
+
+ 153    L6:     STORE_FAST               3 (result)
+                STORE_FAST               2 (i)
+
+ 152    L7:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+
+ 151    L8:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+
+ 155            LOAD_FAST_CHECK          3 (result)
+                RETURN_VALUE
+
+  --    L9:     SWAP                     2
+                POP_TOP
+
+ 153            SWAP                     2
+                STORE_FAST               2 (i)
+                RERAISE                  0
+
+ 152   L10:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L11)
+                RERAISE                  2
+       L11:     POP_TOP
+       L12:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 29 (to L8)
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 151   L14:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L15)
+                RERAISE                  2
+       L15:     POP_TOP
+       L16:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+
+ 155            LOAD_FAST_CHECK          3 (result)
+                RETURN_VALUE
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L14 [1] lasti
+  L2 to L3 -> L10 [2] lasti
+  L3 to L6 -> L9 [4]
+  L6 to L7 -> L10 [2] lasti
+  L7 to L8 -> L14 [1] lasti
+  L9 to L10 -> L10 [2] lasti
+  L10 to L12 -> L13 [4] lasti
+  L12 to L14 -> L14 [1] lasti
+  L14 to L16 -> L17 [3] lasti
+
+Disassembly of <code object display at 0x0000016D50869020, file "dateutil/tz/win.py", line 157>:
+157           RESUME                   0
+
+161           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_display)
+              RETURN_VALUE
+
+Disassembly of <code object transitions at 0x0000016D505394D0, file "dateutil/tz/win.py", line 163>:
+163           RESUME                   0
+
+178           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (hasdst)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L1)
+
+179           RETURN_CONST             1 (None)
+
+181   L1:     LOAD_GLOBAL              3 (picknthweekday + NULL)
+              LOAD_FAST_LOAD_FAST     16 (year, self)
+              LOAD_ATTR                4 (_dstmonth)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_dstdayofweek)
+
+182           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_dsthour)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (_dstminute)
+
+183           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (_dstweeknumber)
+
+181           CALL                     6
+              STORE_FAST               2 (dston)
+
+185           LOAD_GLOBAL              3 (picknthweekday + NULL)
+              LOAD_FAST_LOAD_FAST     16 (year, self)
+              LOAD_ATTR               14 (_stdmonth)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (_stddayofweek)
+
+186           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (_stdhour)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (_stdminute)
+
+187           LOAD_FAST                0 (self)
+              LOAD_ATTR               22 (_stdweeknumber)
+
+185           CALL                     6
+              STORE_FAST               3 (dstoff)
+
+190           LOAD_FAST_LOAD_FAST     48 (dstoff, self)
+              LOAD_ATTR               24 (_dst_base_offset)
+              BINARY_OP               23 (-=)
+              STORE_FAST               3 (dstoff)
+
+192           LOAD_FAST_LOAD_FAST     35 (dston, dstoff)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _get_hasdst at 0x0000016D5086A6A0, file "dateutil/tz/win.py", line 194>:
+194           RESUME                   0
+
+195           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_dstmonth)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             103 (!=)
+              RETURN_VALUE
+
+Disassembly of <code object _dst_base_offset at 0x0000016D5086BC30, file "dateutil/tz/win.py", line 197>:
+197           RESUME                   0
+
+199           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_dst_base_offset_)
+              RETURN_VALUE
+
+Disassembly of <code object tzwin at 0x0000016D50CB2030, file "dateutil/tz/win.py", line 202>:
+202           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('tzwin')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (202)
+              STORE_NAME               3 (__firstlineno__)
+
+203           LOAD_CONST               2 ('\nTime zone object created from the zone info in the Windows registry\n\nThese are similar to :py:class:`dateutil.tz.tzrange` objects in that\nthe time zone data is provided in the format of a single offset rule\nfor either 0 or 2 time zone transitions per year.\n\n:param: name\n    The name of a Windows time zone key, e.g. "Eastern Standard Time".\n    The full list of keys can be retrieved with :func:`tzwin.list`.\n')
+              STORE_NAME               4 (__doc__)
+
+215           LOAD_CONST               3 (<code object __init__ at 0x0000016D50569B70, file "dateutil/tz/win.py", line 215>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+
+252           LOAD_CONST               4 (<code object __repr__ at 0x0000016D50CB0130, file "dateutil/tz/win.py", line 252>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__repr__)
+
+255           LOAD_CONST               5 (<code object __reduce__ at 0x0000016D50CB1F30, file "dateutil/tz/win.py", line 255>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__reduce__)
+              LOAD_CONST               6 (('_display', '_dst_abbr', '_dst_base_offset_', '_dst_offset', '_dstdayofweek', '_dsthour', '_dstminute', '_dstmonth', '_dstweeknumber', '_name', '_std_abbr', '_std_offset', '_stddayofweek', '_stdhour', '_stdminute', '_stdmonth', '_stdweeknumber', 'hasdst'))
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object __init__ at 0x0000016D50569B70, file "dateutil/tz/win.py", line 215>:
+ 215            RESUME                   0
+
+ 216            LOAD_FAST_LOAD_FAST     16 (name, self)
+                STORE_ATTR               0 (_name)
+
+ 218            LOAD_GLOBAL              2 (winreg)
+                LOAD_ATTR                4 (ConnectRegistry)
+                PUSH_NULL
+                LOAD_CONST               0 (None)
+                LOAD_GLOBAL              2 (winreg)
+                LOAD_ATTR                6 (HKEY_LOCAL_MACHINE)
+                CALL                     2
+                BEFORE_WITH
+        L1:     STORE_FAST               2 (handle)
+
+ 219            LOAD_GLOBAL              9 (text_type + NULL)
+                LOAD_CONST               1 ('{kn}\\{name}')
+                CALL                     1
+                LOAD_ATTR               11 (format + NULL|self)
+                LOAD_GLOBAL             12 (TZKEYNAME)
+                LOAD_FAST                1 (name)
+                LOAD_CONST               2 (('kn', 'name'))
+                CALL_KW                  2
+                STORE_FAST               3 (tzkeyname)
+
+ 220            LOAD_GLOBAL              2 (winreg)
+                LOAD_ATTR               14 (OpenKey)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     35 (handle, tzkeyname)
+                CALL                     2
+                BEFORE_WITH
+        L2:     STORE_FAST               4 (tzkey)
+
+ 221            LOAD_GLOBAL             17 (valuestodict + NULL)
+                LOAD_FAST                4 (tzkey)
+                CALL                     1
+                STORE_FAST               5 (keydict)
+
+ 220    L3:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+ 218    L4:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+ 223    L5:     LOAD_FAST_CHECK          5 (keydict)
+                LOAD_CONST               3 ('Std')
+                BINARY_SUBSCR
+                LOAD_FAST                0 (self)
+                STORE_ATTR               9 (_std_abbr)
+
+ 224            LOAD_FAST                5 (keydict)
+                LOAD_CONST               4 ('Dlt')
+                BINARY_SUBSCR
+                LOAD_FAST                0 (self)
+                STORE_ATTR              10 (_dst_abbr)
+
+ 226            LOAD_FAST                5 (keydict)
+                LOAD_CONST               5 ('Display')
+                BINARY_SUBSCR
+                LOAD_FAST                0 (self)
+                STORE_ATTR              11 (_display)
+
+ 229            LOAD_GLOBAL             24 (struct)
+                LOAD_ATTR               26 (unpack)
+                PUSH_NULL
+                LOAD_CONST               6 ('=3l16h')
+                LOAD_FAST                5 (keydict)
+                LOAD_CONST               7 ('TZI')
+                BINARY_SUBSCR
+                CALL                     2
+                STORE_FAST               6 (tup)
+
+ 230            LOAD_FAST                6 (tup)
+                LOAD_CONST               8 (0)
+                BINARY_SUBSCR
+                UNARY_NEGATIVE
+                LOAD_FAST                6 (tup)
+                LOAD_CONST               9 (1)
+                BINARY_SUBSCR
+                BINARY_OP               10 (-)
+                STORE_FAST               7 (stdoffset)
+
+ 231            LOAD_FAST_LOAD_FAST    118 (stdoffset, tup)
+                LOAD_CONST              10 (2)
+                BINARY_SUBSCR
+                BINARY_OP               10 (-)
+                STORE_FAST               8 (dstoffset)
+
+ 232            LOAD_GLOBAL             28 (datetime)
+                LOAD_ATTR               30 (timedelta)
+                PUSH_NULL
+                LOAD_FAST                7 (stdoffset)
+                LOAD_CONST              11 (('minutes',))
+                CALL_KW                  1
+                LOAD_FAST                0 (self)
+                STORE_ATTR              16 (_std_offset)
+
+ 233            LOAD_GLOBAL             28 (datetime)
+                LOAD_ATTR               30 (timedelta)
+                PUSH_NULL
+                LOAD_FAST                8 (dstoffset)
+                LOAD_CONST              11 (('minutes',))
+                CALL_KW                  1
+                LOAD_FAST                0 (self)
+                STORE_ATTR              17 (_dst_offset)
+
+ 241            LOAD_FAST                6 (tup)
+                LOAD_CONST              12 (4)
+                LOAD_CONST              13 (9)
+                BINARY_SLICE
+
+ 237            UNPACK_SEQUENCE          5
+                LOAD_FAST                0 (self)
+                STORE_ATTR              18 (_stdmonth)
+
+ 238            LOAD_FAST                0 (self)
+                STORE_ATTR              19 (_stddayofweek)
+
+ 239            LOAD_FAST                0 (self)
+                STORE_ATTR              20 (_stdweeknumber)
+
+ 240            LOAD_FAST                0 (self)
+                STORE_ATTR              21 (_stdhour)
+
+ 241            LOAD_FAST                0 (self)
+                STORE_ATTR              22 (_stdminute)
+
+ 247            LOAD_FAST                6 (tup)
+                LOAD_CONST              14 (12)
+                LOAD_CONST              15 (17)
+                BINARY_SLICE
+
+ 243            UNPACK_SEQUENCE          5
+                LOAD_FAST                0 (self)
+                STORE_ATTR              23 (_dstmonth)
+
+ 244            LOAD_FAST                0 (self)
+                STORE_ATTR              24 (_dstdayofweek)
+
+ 245            LOAD_FAST                0 (self)
+                STORE_ATTR              25 (_dstweeknumber)
+
+ 246            LOAD_FAST                0 (self)
+                STORE_ATTR              26 (_dsthour)
+
+ 247            LOAD_FAST                0 (self)
+                STORE_ATTR              27 (_dstminute)
+
+ 249            LOAD_FAST                0 (self)
+                LOAD_ATTR               34 (_dst_offset)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               32 (_std_offset)
+                BINARY_OP               10 (-)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              28 (_dst_base_offset_)
+
+ 250            LOAD_FAST                0 (self)
+                LOAD_ATTR               59 (_get_hasdst + NULL|self)
+                CALL                     0
+                LOAD_FAST                0 (self)
+                STORE_ATTR              30 (hasdst)
+                RETURN_CONST             0 (None)
+
+ 220    L6:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L7)
+                RERAISE                  2
+        L7:     POP_TOP
+        L8:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 272 (to L4)
+
+  --    L9:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 218   L10:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L11)
+                RERAISE                  2
+       L11:     POP_TOP
+       L12:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 282 (to L5)
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L10 [1] lasti
+  L2 to L3 -> L6 [2] lasti
+  L3 to L4 -> L10 [1] lasti
+  L6 to L8 -> L9 [4] lasti
+  L8 to L10 -> L10 [1] lasti
+  L10 to L12 -> L13 [3] lasti
+
+Disassembly of <code object __repr__ at 0x0000016D50CB0130, file "dateutil/tz/win.py", line 252>:
+252           RESUME                   0
+
+253           LOAD_CONST               1 ('tzwin(%s)')
+              LOAD_GLOBAL              1 (repr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_name)
+              CALL                     1
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object __reduce__ at 0x0000016D50CB1F30, file "dateutil/tz/win.py", line 255>:
+255           RESUME                   0
+
+256           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_name)
+              BUILD_TUPLE              1
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object tzwinlocal at 0x0000016D50CB1D30, file "dateutil/tz/win.py", line 259>:
+259           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('tzwinlocal')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (259)
+              STORE_NAME               3 (__firstlineno__)
+
+260           LOAD_CONST               2 ("\nClass representing the local time zone information in the Windows registry\n\nWhile :class:`dateutil.tz.tzlocal` makes system calls (via the :mod:`time`\nmodule) to retrieve time zone information, ``tzwinlocal`` retrieves the\nrules directly from the Windows registry and creates an object like\n:class:`dateutil.tz.tzwin`.\n\nBecause Windows does not have an equivalent of :func:`time.tzset`, on\nWindows, :class:`dateutil.tz.tzlocal` instances will always reflect the\ntime zone settings *at the time that the process was started*, meaning\nchanges to the machine's time zone settings during the run of a program\non Windows will **not** be reflected by :class:`dateutil.tz.tzlocal`.\nBecause ``tzwinlocal`` reads the registry directly, it is unaffected by\nthis issue.\n")
+              STORE_NAME               4 (__doc__)
+
+276           LOAD_CONST               3 (<code object __init__ at 0x0000016D503A9AC0, file "dateutil/tz/win.py", line 276>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+
+322           LOAD_CONST               4 (<code object __repr__ at 0x0000016D50D0C850, file "dateutil/tz/win.py", line 322>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__repr__)
+
+325           LOAD_CONST               5 (<code object __str__ at 0x0000016D50CB2130, file "dateutil/tz/win.py", line 325>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__str__)
+
+329           LOAD_CONST               6 (<code object __reduce__ at 0x0000016D5086BD20, file "dateutil/tz/win.py", line 329>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__reduce__)
+              LOAD_CONST               7 (('_display', '_dst_abbr', '_dst_base_offset_', '_dst_offset', '_dstdayofweek', '_dsthour', '_dstminute', '_dstmonth', '_dstweeknumber', '_std_abbr', '_std_offset', '_stddayofweek', '_stdhour', '_stdminute', '_stdmonth', '_stdweeknumber', 'hasdst'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             8 (None)
+
+Disassembly of <code object __init__ at 0x0000016D503A9AC0, file "dateutil/tz/win.py", line 276>:
+ 276            RESUME                   0
+
+ 277            LOAD_GLOBAL              0 (winreg)
+                LOAD_ATTR                2 (ConnectRegistry)
+                PUSH_NULL
+                LOAD_CONST               0 (None)
+                LOAD_GLOBAL              0 (winreg)
+                LOAD_ATTR                4 (HKEY_LOCAL_MACHINE)
+                CALL                     2
+                BEFORE_WITH
+        L1:     STORE_FAST               1 (handle)
+
+ 278            LOAD_GLOBAL              0 (winreg)
+                LOAD_ATTR                6 (OpenKey)
+                PUSH_NULL
+                LOAD_FAST                1 (handle)
+                LOAD_GLOBAL              8 (TZLOCALKEYNAME)
+                CALL                     2
+                BEFORE_WITH
+        L2:     STORE_FAST               2 (tzlocalkey)
+
+ 279            LOAD_GLOBAL             11 (valuestodict + NULL)
+                LOAD_FAST                2 (tzlocalkey)
+                CALL                     1
+                STORE_FAST               3 (keydict)
+
+ 278    L3:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+ 281    L4:     LOAD_FAST_CHECK          3 (keydict)
+                LOAD_CONST               1 ('StandardName')
+                BINARY_SUBSCR
+                LOAD_FAST                0 (self)
+                STORE_ATTR               6 (_std_abbr)
+
+ 282            LOAD_FAST                3 (keydict)
+                LOAD_CONST               2 ('DaylightName')
+                BINARY_SUBSCR
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (_dst_abbr)
+
+ 284    L5:     NOP
+
+ 285    L6:     LOAD_GLOBAL             17 (text_type + NULL)
+                LOAD_CONST               3 ('{kn}\\{sn}')
+                CALL                     1
+                LOAD_ATTR               19 (format + NULL|self)
+                LOAD_GLOBAL             20 (TZKEYNAME)
+
+ 286            LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (_std_abbr)
+
+ 285            LOAD_CONST               4 (('kn', 'sn'))
+                CALL_KW                  2
+                STORE_FAST               4 (tzkeyname)
+
+ 287            LOAD_GLOBAL              0 (winreg)
+                LOAD_ATTR                6 (OpenKey)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     20 (handle, tzkeyname)
+                CALL                     2
+                BEFORE_WITH
+        L7:     STORE_FAST               5 (tzkey)
+
+ 288            LOAD_GLOBAL             11 (valuestodict + NULL)
+                LOAD_FAST                5 (tzkey)
+                CALL                     1
+                STORE_FAST               6 (_keydict)
+
+ 289            LOAD_FAST                6 (_keydict)
+                LOAD_CONST               5 ('Display')
+                BINARY_SUBSCR
+                LOAD_FAST                0 (self)
+                STORE_ATTR              11 (_display)
+
+ 287    L8:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+ 277    L9:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+ 293   L10:     LOAD_FAST_CHECK          3 (keydict)
+                LOAD_CONST               6 ('Bias')
+                BINARY_SUBSCR
+                UNARY_NEGATIVE
+                LOAD_FAST                3 (keydict)
+                LOAD_CONST               7 ('StandardBias')
+                BINARY_SUBSCR
+                BINARY_OP               10 (-)
+                STORE_FAST               7 (stdoffset)
+
+ 294            LOAD_FAST_LOAD_FAST    115 (stdoffset, keydict)
+                LOAD_CONST               8 ('DaylightBias')
+                BINARY_SUBSCR
+                BINARY_OP               10 (-)
+                STORE_FAST               8 (dstoffset)
+
+ 296            LOAD_GLOBAL             26 (datetime)
+                LOAD_ATTR               28 (timedelta)
+                PUSH_NULL
+                LOAD_FAST                7 (stdoffset)
+                LOAD_CONST               9 (('minutes',))
+                CALL_KW                  1
+                LOAD_FAST                0 (self)
+                STORE_ATTR              15 (_std_offset)
+
+ 297            LOAD_GLOBAL             26 (datetime)
+                LOAD_ATTR               28 (timedelta)
+                PUSH_NULL
+                LOAD_FAST                8 (dstoffset)
+                LOAD_CONST               9 (('minutes',))
+                CALL_KW                  1
+                LOAD_FAST                0 (self)
+                STORE_ATTR              16 (_dst_offset)
+
+ 301            LOAD_GLOBAL             34 (struct)
+                LOAD_ATTR               36 (unpack)
+                PUSH_NULL
+                LOAD_CONST              10 ('=8h')
+                LOAD_FAST                3 (keydict)
+                LOAD_CONST              11 ('StandardStart')
+                BINARY_SUBSCR
+                CALL                     2
+                STORE_FAST               9 (tup)
+
+ 306            LOAD_FAST                9 (tup)
+                LOAD_CONST              12 (1)
+                LOAD_CONST              13 (5)
+                BINARY_SLICE
+
+ 303            UNPACK_SEQUENCE          4
+                LOAD_FAST                0 (self)
+                STORE_ATTR              19 (_stdmonth)
+
+ 304            LOAD_FAST                0 (self)
+                STORE_ATTR              20 (_stdweeknumber)
+
+ 305            LOAD_FAST                0 (self)
+                STORE_ATTR              21 (_stdhour)
+
+ 306            LOAD_FAST                0 (self)
+                STORE_ATTR              22 (_stdminute)
+
+ 308            LOAD_FAST                9 (tup)
+                LOAD_CONST              14 (7)
+                BINARY_SUBSCR
+                LOAD_FAST                0 (self)
+                STORE_ATTR              23 (_stddayofweek)
+
+ 310            LOAD_GLOBAL             34 (struct)
+                LOAD_ATTR               36 (unpack)
+                PUSH_NULL
+                LOAD_CONST              10 ('=8h')
+                LOAD_FAST                3 (keydict)
+                LOAD_CONST              15 ('DaylightStart')
+                BINARY_SUBSCR
+                CALL                     2
+                STORE_FAST               9 (tup)
+
+ 315            LOAD_FAST                9 (tup)
+                LOAD_CONST              12 (1)
+                LOAD_CONST              13 (5)
+                BINARY_SLICE
+
+ 312            UNPACK_SEQUENCE          4
+                LOAD_FAST                0 (self)
+                STORE_ATTR              24 (_dstmonth)
+
+ 313            LOAD_FAST                0 (self)
+                STORE_ATTR              25 (_dstweeknumber)
+
+ 314            LOAD_FAST                0 (self)
+                STORE_ATTR              26 (_dsthour)
+
+ 315            LOAD_FAST                0 (self)
+                STORE_ATTR              27 (_dstminute)
+
+ 317            LOAD_FAST                9 (tup)
+                LOAD_CONST              14 (7)
+                BINARY_SUBSCR
+                LOAD_FAST                0 (self)
+                STORE_ATTR              28 (_dstdayofweek)
+
+ 319            LOAD_FAST                0 (self)
+                LOAD_ATTR               32 (_dst_offset)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               30 (_std_offset)
+                BINARY_OP               10 (-)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              29 (_dst_base_offset_)
+
+ 320            LOAD_FAST                0 (self)
+                LOAD_ATTR               61 (_get_hasdst + NULL|self)
+                CALL                     0
+                LOAD_FAST                0 (self)
+                STORE_ATTR              31 (hasdst)
+                RETURN_CONST             0 (None)
+
+ 278   L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L12)
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 388 (to L4)
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 287   L15:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L16)
+                RERAISE                  2
+       L16:     POP_TOP
+       L17:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+       L18:     EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 294 (to L9)
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L20:     PUSH_EXC_INFO
+
+ 290            LOAD_GLOBAL             24 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       11 (to L22)
+                POP_TOP
+
+ 291            LOAD_CONST               0 (None)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              11 (_display)
+       L21:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 317 (to L9)
+
+ 290   L22:     RERAISE                  0
+
+  --   L23:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 277   L24:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L25)
+                RERAISE                  2
+       L25:     POP_TOP
+       L26:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 328 (to L10)
+
+  --   L27:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L24 [1] lasti
+  L2 to L3 -> L11 [2] lasti
+  L3 to L5 -> L24 [1] lasti
+  L6 to L7 -> L20 [1]
+  L7 to L8 -> L15 [2] lasti
+  L8 to L9 -> L20 [1]
+  L11 to L13 -> L14 [4] lasti
+  L13 to L15 -> L24 [1] lasti
+  L15 to L17 -> L19 [4] lasti
+  L17 to L18 -> L20 [1]
+  L18 to L19 -> L24 [1] lasti
+  L19 to L20 -> L20 [1]
+  L20 to L21 -> L23 [2] lasti
+  L21 to L22 -> L24 [1] lasti
+  L22 to L23 -> L23 [2] lasti
+  L23 to L24 -> L24 [1] lasti
+  L24 to L26 -> L27 [3] lasti
+
+Disassembly of <code object __repr__ at 0x0000016D50D0C850, file "dateutil/tz/win.py", line 322>:
+322           RESUME                   0
+
+323           RETURN_CONST             1 ('tzwinlocal()')
+
+Disassembly of <code object __str__ at 0x0000016D50CB2130, file "dateutil/tz/win.py", line 325>:
+325           RESUME                   0
+
+327           LOAD_CONST               1 ('tzwinlocal(%s)')
+              LOAD_GLOBAL              1 (repr + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_std_abbr)
+              CALL                     1
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+Disassembly of <code object __reduce__ at 0x0000016D5086BD20, file "dateutil/tz/win.py", line 329>:
+329           RESUME                   0
+
+330           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (__class__)
+              LOAD_CONST               1 (())
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object picknthweekday at 0x0000016D50CB9070, file "dateutil/tz/win.py", line 333>:
+333           RESUME                   0
+
+335           LOAD_GLOBAL              0 (datetime)
+              LOAD_ATTR                0 (datetime)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (year, month)
+              LOAD_CONST               1 (1)
+              LOAD_FAST_LOAD_FAST     52 (hour, minute)
+              CALL                     5
+              STORE_FAST               6 (first)
+
+339           LOAD_FAST                6 (first)
+              LOAD_ATTR                3 (replace + NULL|self)
+              LOAD_FAST_LOAD_FAST     38 (dayofweek, first)
+              LOAD_ATTR                5 (isoweekday + NULL|self)
+              CALL                     0
+              BINARY_OP               10 (-)
+              LOAD_CONST               2 (7)
+              BINARY_OP                6 (%)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              LOAD_CONST               3 (('day',))
+              CALL_KW                  1
+              STORE_FAST               7 (weekdayone)
+
+340           LOAD_FAST_LOAD_FAST    117 (weekdayone, whichweek)
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL              6 (ONEWEEK)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              STORE_FAST               8 (wd)
+
+341           LOAD_FAST                8 (wd)
+              LOAD_ATTR                8 (month)
+              LOAD_FAST                1 (month)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        9 (to L1)
+
+342           LOAD_FAST                8 (wd)
+              LOAD_GLOBAL              6 (ONEWEEK)
+              BINARY_OP               23 (-=)
+              STORE_FAST               8 (wd)
+
+344   L1:     LOAD_FAST                8 (wd)
+              RETURN_VALUE
+
+Disassembly of <code object valuestodict at 0x0000016D50913C40, file "dateutil/tz/win.py", line 347>:
+ 347           RESUME                   0
+
+ 349           BUILD_MAP                0
+               STORE_FAST               1 (dout)
+
+ 350           LOAD_GLOBAL              0 (winreg)
+               LOAD_ATTR                2 (QueryInfoKey)
+               PUSH_NULL
+               LOAD_FAST                0 (key)
+               CALL                     1
+               LOAD_CONST               1 (1)
+               BINARY_SUBSCR
+               STORE_FAST               2 (size)
+
+ 351           LOAD_CONST               2 (None)
+               STORE_FAST               3 (tz_res)
+
+ 353           LOAD_GLOBAL              5 (range + NULL)
+               LOAD_FAST                2 (size)
+               CALL                     1
+               GET_ITER
+       L1:     FOR_ITER               183 (to L8)
+               STORE_FAST               4 (i)
+
+ 354           LOAD_GLOBAL              0 (winreg)
+               LOAD_ATTR                6 (EnumValue)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      4 (key, i)
+               CALL                     2
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST   86 (key_name, value)
+               STORE_FAST               7 (dtype)
+
+ 355           LOAD_FAST                7 (dtype)
+               LOAD_GLOBAL              0 (winreg)
+               LOAD_ATTR                8 (REG_DWORD)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE        20 (to L2)
+               LOAD_FAST                7 (dtype)
+               LOAD_GLOBAL              0 (winreg)
+               LOAD_ATTR               10 (REG_DWORD_LITTLE_ENDIAN)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       16 (to L4)
+
+ 358   L2:     LOAD_FAST                6 (value)
+               LOAD_CONST               3 (2147483648)
+               BINARY_OP                1 (&)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        5 (to L3)
+
+ 359           LOAD_FAST                6 (value)
+               LOAD_CONST               4 (4294967296)
+               BINARY_OP               10 (-)
+               STORE_FAST               6 (value)
+
+  --   L3:     JUMP_FORWARD            95 (to L7)
+
+ 360   L4:     LOAD_FAST                7 (dtype)
+               LOAD_GLOBAL              0 (winreg)
+               LOAD_ATTR               12 (REG_SZ)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       75 (to L7)
+
+ 362           LOAD_FAST                6 (value)
+               LOAD_ATTR               15 (startswith + NULL|self)
+               LOAD_CONST               5 ('@tzres')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       36 (to L6)
+
+ 363           LOAD_FAST                3 (tz_res)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        10 (to L5)
+               POP_TOP
+               LOAD_GLOBAL             17 (tzres + NULL)
+               CALL                     0
+       L5:     STORE_FAST               3 (tz_res)
+
+ 364           LOAD_FAST                3 (tz_res)
+               LOAD_ATTR               19 (name_from_string + NULL|self)
+               LOAD_FAST                6 (value)
+               CALL                     1
+               STORE_FAST               6 (value)
+
+ 366   L6:     LOAD_FAST                6 (value)
+               LOAD_ATTR               21 (rstrip + NULL|self)
+               LOAD_CONST               6 ('\x00')
+               CALL                     1
+               STORE_FAST               6 (value)
+
+ 368   L7:     LOAD_FAST_LOAD_FAST     97 (value, dout)
+               LOAD_FAST                5 (key_name)
+               STORE_SUBSCR
+               JUMP_BACKWARD          185 (to L1)
+
+ 353   L8:     END_FOR
+               POP_TOP
+
+ 370           LOAD_FAST                1 (dout)
+               RETURN_VALUE

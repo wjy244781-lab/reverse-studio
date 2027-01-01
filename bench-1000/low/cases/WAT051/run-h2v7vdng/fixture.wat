@@ -1,0 +1,10 @@
+(module
+  (type $binary (func (param i32 i32) (result i32)))
+    (func $plus (type $binary) local.get 0 local.get 1 i32.add)
+    (func $minus (type $binary) local.get 0 local.get 1 i32.sub)
+    (func $times (type $binary) local.get 0 local.get 1 i32.mul)
+    (table 3 funcref) (elem (i32.const 0) $plus $minus $times)
+  (func (export "run") (param $x i32) (param $y i32) (result i32)
+    local.get $x local.get $y local.get $y i32.const 3 i32.rem_u call_indirect (type $binary)
+  )
+)

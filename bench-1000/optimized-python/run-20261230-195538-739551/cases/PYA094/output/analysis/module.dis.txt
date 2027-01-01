@@ -1,0 +1,94 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 (0)
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (sys)
+               STORE_NAME               0 (sys)
+
+   2           LOAD_NAME                1 (int)
+               PUSH_NULL
+               LOAD_NAME                0 (sys)
+               LOAD_ATTR                4 (argv)
+               LOAD_CONST               2 (1)
+               BINARY_SUBSCR
+               CALL                     1
+               STORE_NAME               3 (n)
+
+   3           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST               3 (<code object OutOfRange at 0x000002DB9BE6EF70, file "main.py", line 3>)
+               MAKE_FUNCTION
+               LOAD_CONST               4 ('OutOfRange')
+               LOAD_NAME                4 (Exception)
+               CALL                     3
+               STORE_NAME               5 (OutOfRange)
+
+   5           NOP
+
+   6   L1:     LOAD_NAME                3 (n)
+               LOAD_CONST               0 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        8 (to L2)
+
+   7           LOAD_NAME                5 (OutOfRange)
+               PUSH_NULL
+               LOAD_CONST               5 ('negative')
+               CALL                     1
+               RAISE_VARARGS            1
+
+   8   L2:     LOAD_NAME                3 (n)
+               STORE_NAME               6 (result)
+
+  11   L3:     LOAD_NAME                9 (print)
+               PUSH_NULL
+               LOAD_NAME                6 (result)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     PUSH_EXC_INFO
+
+   9           LOAD_NAME                5 (OutOfRange)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       18 (to L8)
+               STORE_NAME               7 (error)
+
+  10   L5:     LOAD_NAME                8 (str)
+               PUSH_NULL
+               LOAD_NAME                7 (error)
+               CALL                     1
+               STORE_NAME               6 (result)
+       L6:     POP_EXCEPT
+               LOAD_CONST               1 (None)
+               STORE_NAME               7 (error)
+               DELETE_NAME              7 (error)
+               JUMP_BACKWARD_NO_INTERRUPT 28 (to L3)
+
+  --   L7:     LOAD_CONST               1 (None)
+               STORE_NAME               7 (error)
+               DELETE_NAME              7 (error)
+               RERAISE                  1
+
+   9   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L4 [0]
+  L4 to L5 -> L9 [1] lasti
+  L5 to L6 -> L7 [1] lasti
+  L7 to L9 -> L9 [1] lasti
+
+Disassembly of <code object OutOfRange at 0x000002DB9BE6EF70, file "main.py", line 3>:
+  3           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('OutOfRange')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (3)
+              STORE_NAME               3 (__firstlineno__)
+
+  4           LOAD_CONST               2 (())
+              STORE_NAME               4 (__static_attributes__)
+              RETURN_CONST             3 (None)

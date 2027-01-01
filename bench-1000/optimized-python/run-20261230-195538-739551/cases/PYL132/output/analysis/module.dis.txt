@@ -1,0 +1,4430 @@
+   0            RESUME                   0
+
+   1            LOAD_CONST               0 ("OS routines for NT or Posix depending on what system we're on.\n\nThis exports:\n  - all functions from posix or nt, e.g. unlink, stat, etc.\n  - os.path is either posixpath or ntpath\n  - os.name is either 'posix' or 'nt'\n  - os.curdir is a string representing the current directory (always '.')\n  - os.pardir is a string representing the parent directory (always '..')\n  - os.sep is the (or a most common) pathname separator ('/' or '\\\\')\n  - os.extsep is the extension separator (always '.')\n  - os.altsep is the alternate pathname separator (None or '/')\n  - os.pathsep is the component separator used in $PATH etc\n  - os.linesep is the line separator in text files ('\\n' or '\\r\\n')\n  - os.defpath is the default search path for executables\n  - os.devnull is the file path of the null device ('/dev/null', etc.)\n\nPrograms that import and use 'os' stand a better chance of being\nportable between different platforms.  Of course, they must then\nonly use functions that are defined by all platforms (e.g., unlink\nand opendir), and leave all pathname manipulation to os.path\n(e.g., split and join).\n")
+                STORE_NAME               0 (__doc__)
+
+  25            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              1 (abc)
+                STORE_NAME               1 (abc)
+
+  26            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              2 (sys)
+                STORE_NAME               2 (sys)
+
+  27            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              3 (stat)
+                STORE_NAME               4 (st)
+
+  29            LOAD_CONST               1 (0)
+                LOAD_CONST               3 (('_check_methods',))
+                IMPORT_NAME              5 (_collections_abc)
+                IMPORT_FROM              6 (_check_methods)
+                STORE_NAME               6 (_check_methods)
+                POP_TOP
+
+  31            LOAD_NAME                7 (type)
+                PUSH_NULL
+                LOAD_NAME                8 (list)
+                LOAD_NAME                9 (int)
+                BINARY_SUBSCR
+                CALL                     1
+                STORE_NAME              10 (GenericAlias)
+
+  33            LOAD_NAME                2 (sys)
+                LOAD_ATTR               22 (builtin_module_names)
+                STORE_NAME              12 (_names)
+
+  36            BUILD_LIST               0
+                LOAD_CONST               4 (('altsep', 'curdir', 'pardir', 'sep', 'pathsep', 'linesep', 'defpath', 'name', 'path', 'devnull', 'SEEK_SET', 'SEEK_CUR', 'SEEK_END', 'fsencode', 'fsdecode', 'get_exec_path', 'fdopen', 'extsep'))
+                LIST_EXTEND              1
+                STORE_NAME              13 (__all__)
+
+  41            LOAD_CONST               5 (<code object _exists at 0x00000202622085D0, file "os.py", line 41>)
+                MAKE_FUNCTION
+                STORE_NAME              14 (_exists)
+
+  44            LOAD_CONST               6 (<code object _get_exports_list at 0x00000202622AC8D0, file "os.py", line 44>)
+                MAKE_FUNCTION
+                STORE_NAME              15 (_get_exports_list)
+
+  52            LOAD_CONST               7 ('posix')
+                LOAD_NAME               12 (_names)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       73 (to L5)
+
+  53            LOAD_CONST               7 ('posix')
+                STORE_NAME              16 (name)
+
+  54            LOAD_CONST               8 ('\n')
+                STORE_NAME              17 (linesep)
+
+  55            LOAD_CONST               1 (0)
+                LOAD_CONST               9 (('*',))
+                IMPORT_NAME             18 (posix)
+                CALL_INTRINSIC_1         2 (INTRINSIC_IMPORT_STAR)
+                POP_TOP
+
+  56            NOP
+
+  57    L1:     LOAD_CONST               1 (0)
+                LOAD_CONST              10 (('_exit',))
+                IMPORT_NAME             18 (posix)
+                IMPORT_FROM             19 (_exit)
+                STORE_NAME              19 (_exit)
+                POP_TOP
+
+  58            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               41 (append + NULL|self)
+                LOAD_CONST              11 ('_exit')
+                CALL                     1
+                POP_TOP
+
+  61    L2:     LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME             22 (posixpath)
+                STORE_NAME              23 (path)
+
+  63            NOP
+
+  64    L3:     LOAD_CONST               1 (0)
+                LOAD_CONST              12 (('_have_functions',))
+                IMPORT_NAME             18 (posix)
+                IMPORT_FROM             24 (_have_functions)
+                STORE_NAME              24 (_have_functions)
+                POP_TOP
+
+  68    L4:     LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME             18 (posix)
+                STORE_NAME              18 (posix)
+
+  69            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               51 (extend + NULL|self)
+                LOAD_NAME               15 (_get_exports_list)
+                PUSH_NULL
+                LOAD_NAME               18 (posix)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+  70            DELETE_NAME             18 (posix)
+                JUMP_FORWARD            87 (to L11)
+
+  72    L5:     LOAD_CONST              13 ('nt')
+                LOAD_NAME               12 (_names)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       73 (to L10)
+
+  73            LOAD_CONST              13 ('nt')
+                STORE_NAME              16 (name)
+
+  74            LOAD_CONST              14 ('\r\n')
+                STORE_NAME              17 (linesep)
+
+  75            LOAD_CONST               1 (0)
+                LOAD_CONST               9 (('*',))
+                IMPORT_NAME             26 (nt)
+                CALL_INTRINSIC_1         2 (INTRINSIC_IMPORT_STAR)
+                POP_TOP
+
+  76            NOP
+
+  77    L6:     LOAD_CONST               1 (0)
+                LOAD_CONST              10 (('_exit',))
+                IMPORT_NAME             26 (nt)
+                IMPORT_FROM             19 (_exit)
+                STORE_NAME              19 (_exit)
+                POP_TOP
+
+  78            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               41 (append + NULL|self)
+                LOAD_CONST              11 ('_exit')
+                CALL                     1
+                POP_TOP
+
+  81    L7:     LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME             27 (ntpath)
+                STORE_NAME              23 (path)
+
+  83            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME             26 (nt)
+                STORE_NAME              26 (nt)
+
+  84            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               51 (extend + NULL|self)
+                LOAD_NAME               15 (_get_exports_list)
+                PUSH_NULL
+                LOAD_NAME               26 (nt)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+  85            DELETE_NAME             26 (nt)
+
+  87            NOP
+
+  88    L8:     LOAD_CONST               1 (0)
+                LOAD_CONST              12 (('_have_functions',))
+                IMPORT_NAME             26 (nt)
+                IMPORT_FROM             24 (_have_functions)
+                STORE_NAME              24 (_have_functions)
+                POP_TOP
+        L9:     JUMP_FORWARD             8 (to L11)
+
+  93   L10:     LOAD_NAME               21 (ImportError)
+                PUSH_NULL
+                LOAD_CONST              15 ('no os specific module found')
+                CALL                     1
+                RAISE_VARARGS            1
+
+  95   L11:     LOAD_NAME               23 (path)
+                LOAD_NAME                2 (sys)
+                LOAD_ATTR               56 (modules)
+                LOAD_CONST              16 ('os.path')
+                STORE_SUBSCR
+
+  96            LOAD_CONST               1 (0)
+                LOAD_CONST              17 (('curdir', 'pardir', 'sep', 'pathsep', 'defpath', 'extsep', 'altsep', 'devnull'))
+                IMPORT_NAME             29 (os.path)
+                IMPORT_FROM             30 (curdir)
+                STORE_NAME              30 (curdir)
+                IMPORT_FROM             31 (pardir)
+                STORE_NAME              31 (pardir)
+                IMPORT_FROM             32 (sep)
+                STORE_NAME              32 (sep)
+                IMPORT_FROM             33 (pathsep)
+                STORE_NAME              33 (pathsep)
+                IMPORT_FROM             34 (defpath)
+                STORE_NAME              34 (defpath)
+                IMPORT_FROM             35 (extsep)
+                STORE_NAME              35 (extsep)
+                IMPORT_FROM             36 (altsep)
+                STORE_NAME              36 (altsep)
+                IMPORT_FROM             37 (devnull)
+                STORE_NAME              37 (devnull)
+                POP_TOP
+
+  99            DELETE_NAME             12 (_names)
+
+ 102            LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST              18 ('_have_functions')
+                CALL                     1
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      493 (to L14)
+
+ 103            LOAD_NAME               38 (globals)
+                PUSH_NULL
+                CALL                     0
+                STORE_NAME              39 (_globals)
+
+ 104            LOAD_CONST              19 (<code object _add at 0x000002026221B340, file "os.py", line 104>)
+                MAKE_FUNCTION
+                STORE_NAME              40 (_add)
+
+ 108            LOAD_NAME               41 (set)
+                PUSH_NULL
+                CALL                     0
+                STORE_NAME              42 (_set)
+
+ 109            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              20 ('HAVE_FACCESSAT')
+                LOAD_CONST              21 ('access')
+                CALL                     2
+                POP_TOP
+
+ 110            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              22 ('HAVE_FCHMODAT')
+                LOAD_CONST              23 ('chmod')
+                CALL                     2
+                POP_TOP
+
+ 111            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              24 ('HAVE_FCHOWNAT')
+                LOAD_CONST              25 ('chown')
+                CALL                     2
+                POP_TOP
+
+ 112            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              26 ('HAVE_FSTATAT')
+                LOAD_CONST              27 ('stat')
+                CALL                     2
+                POP_TOP
+
+ 113            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              28 ('HAVE_LSTAT')
+                LOAD_CONST              29 ('lstat')
+                CALL                     2
+                POP_TOP
+
+ 114            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              30 ('HAVE_FUTIMESAT')
+                LOAD_CONST              31 ('utime')
+                CALL                     2
+                POP_TOP
+
+ 115            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              32 ('HAVE_LINKAT')
+                LOAD_CONST              33 ('link')
+                CALL                     2
+                POP_TOP
+
+ 116            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              34 ('HAVE_MKDIRAT')
+                LOAD_CONST              35 ('mkdir')
+                CALL                     2
+                POP_TOP
+
+ 117            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              36 ('HAVE_MKFIFOAT')
+                LOAD_CONST              37 ('mkfifo')
+                CALL                     2
+                POP_TOP
+
+ 118            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              38 ('HAVE_MKNODAT')
+                LOAD_CONST              39 ('mknod')
+                CALL                     2
+                POP_TOP
+
+ 119            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              40 ('HAVE_OPENAT')
+                LOAD_CONST              41 ('open')
+                CALL                     2
+                POP_TOP
+
+ 120            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              42 ('HAVE_READLINKAT')
+                LOAD_CONST              43 ('readlink')
+                CALL                     2
+                POP_TOP
+
+ 121            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              44 ('HAVE_RENAMEAT')
+                LOAD_CONST              45 ('rename')
+                CALL                     2
+                POP_TOP
+
+ 122            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              46 ('HAVE_SYMLINKAT')
+                LOAD_CONST              47 ('symlink')
+                CALL                     2
+                POP_TOP
+
+ 123            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              48 ('HAVE_UNLINKAT')
+                LOAD_CONST              49 ('unlink')
+                CALL                     2
+                POP_TOP
+
+ 124            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              48 ('HAVE_UNLINKAT')
+                LOAD_CONST              50 ('rmdir')
+                CALL                     2
+                POP_TOP
+
+ 125            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              51 ('HAVE_UTIMENSAT')
+                LOAD_CONST              31 ('utime')
+                CALL                     2
+                POP_TOP
+
+ 126            LOAD_NAME               42 (_set)
+                STORE_NAME              43 (supports_dir_fd)
+
+ 128            LOAD_NAME               41 (set)
+                PUSH_NULL
+                CALL                     0
+                STORE_NAME              42 (_set)
+
+ 129            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              20 ('HAVE_FACCESSAT')
+                LOAD_CONST              21 ('access')
+                CALL                     2
+                POP_TOP
+
+ 130            LOAD_NAME               42 (_set)
+                STORE_NAME              44 (supports_effective_ids)
+
+ 132            LOAD_NAME               41 (set)
+                PUSH_NULL
+                CALL                     0
+                STORE_NAME              42 (_set)
+
+ 133            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              52 ('HAVE_FCHDIR')
+                LOAD_CONST              53 ('chdir')
+                CALL                     2
+                POP_TOP
+
+ 134            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              54 ('HAVE_FCHMOD')
+                LOAD_CONST              23 ('chmod')
+                CALL                     2
+                POP_TOP
+
+ 135            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              55 ('MS_WINDOWS')
+                LOAD_CONST              23 ('chmod')
+                CALL                     2
+                POP_TOP
+
+ 136            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              56 ('HAVE_FCHOWN')
+                LOAD_CONST              25 ('chown')
+                CALL                     2
+                POP_TOP
+
+ 137            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              57 ('HAVE_FDOPENDIR')
+                LOAD_CONST              58 ('listdir')
+                CALL                     2
+                POP_TOP
+
+ 138            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              57 ('HAVE_FDOPENDIR')
+                LOAD_CONST              59 ('scandir')
+                CALL                     2
+                POP_TOP
+
+ 139            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              60 ('HAVE_FEXECVE')
+                LOAD_CONST              61 ('execve')
+                CALL                     2
+                POP_TOP
+
+ 140            LOAD_NAME               42 (_set)
+                LOAD_ATTR               91 (add + NULL|self)
+                LOAD_NAME                3 (stat)
+                CALL                     1
+                POP_TOP
+
+ 141            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              62 ('HAVE_FTRUNCATE')
+                LOAD_CONST              63 ('truncate')
+                CALL                     2
+                POP_TOP
+
+ 142            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              64 ('HAVE_FUTIMENS')
+                LOAD_CONST              31 ('utime')
+                CALL                     2
+                POP_TOP
+
+ 143            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              65 ('HAVE_FUTIMES')
+                LOAD_CONST              31 ('utime')
+                CALL                     2
+                POP_TOP
+
+ 144            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              66 ('HAVE_FPATHCONF')
+                LOAD_CONST              67 ('pathconf')
+                CALL                     2
+                POP_TOP
+
+ 145            LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST              68 ('statvfs')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       22 (to L12)
+                LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST              69 ('fstatvfs')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L12)
+
+ 146            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              70 ('HAVE_FSTATVFS')
+                LOAD_CONST              68 ('statvfs')
+                CALL                     2
+                POP_TOP
+
+ 147   L12:     LOAD_NAME               42 (_set)
+                STORE_NAME              46 (supports_fd)
+
+ 149            LOAD_NAME               41 (set)
+                PUSH_NULL
+                CALL                     0
+                STORE_NAME              42 (_set)
+
+ 150            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              20 ('HAVE_FACCESSAT')
+                LOAD_CONST              21 ('access')
+                CALL                     2
+                POP_TOP
+
+ 172            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              24 ('HAVE_FCHOWNAT')
+                LOAD_CONST              25 ('chown')
+                CALL                     2
+                POP_TOP
+
+ 173            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              26 ('HAVE_FSTATAT')
+                LOAD_CONST              27 ('stat')
+                CALL                     2
+                POP_TOP
+
+ 174            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              71 ('HAVE_LCHFLAGS')
+                LOAD_CONST              72 ('chflags')
+                CALL                     2
+                POP_TOP
+
+ 175            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              73 ('HAVE_LCHMOD')
+                LOAD_CONST              23 ('chmod')
+                CALL                     2
+                POP_TOP
+
+ 176            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              55 ('MS_WINDOWS')
+                LOAD_CONST              23 ('chmod')
+                CALL                     2
+                POP_TOP
+
+ 177            LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST              74 ('lchown')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L13)
+
+ 178            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              75 ('HAVE_LCHOWN')
+                LOAD_CONST              25 ('chown')
+                CALL                     2
+                POP_TOP
+
+ 179   L13:     LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              32 ('HAVE_LINKAT')
+                LOAD_CONST              33 ('link')
+                CALL                     2
+                POP_TOP
+
+ 180            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              76 ('HAVE_LUTIMES')
+                LOAD_CONST              31 ('utime')
+                CALL                     2
+                POP_TOP
+
+ 181            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              28 ('HAVE_LSTAT')
+                LOAD_CONST              27 ('stat')
+                CALL                     2
+                POP_TOP
+
+ 182            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              26 ('HAVE_FSTATAT')
+                LOAD_CONST              27 ('stat')
+                CALL                     2
+                POP_TOP
+
+ 183            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              51 ('HAVE_UTIMENSAT')
+                LOAD_CONST              31 ('utime')
+                CALL                     2
+                POP_TOP
+
+ 184            LOAD_NAME               40 (_add)
+                PUSH_NULL
+                LOAD_CONST              55 ('MS_WINDOWS')
+                LOAD_CONST              27 ('stat')
+                CALL                     2
+                POP_TOP
+
+ 185            LOAD_NAME               42 (_set)
+                STORE_NAME              47 (supports_follow_symlinks)
+
+ 187            DELETE_NAME             42 (_set)
+
+ 188            DELETE_NAME             24 (_have_functions)
+
+ 189            DELETE_NAME             39 (_globals)
+
+ 190            DELETE_NAME             40 (_add)
+
+ 196   L14:     LOAD_CONST               1 (0)
+                STORE_NAME              48 (SEEK_SET)
+
+ 197            LOAD_CONST              77 (1)
+                STORE_NAME              49 (SEEK_CUR)
+
+ 198            LOAD_CONST              78 (2)
+                STORE_NAME              50 (SEEK_END)
+
+ 203            LOAD_CONST             143 ((511, False))
+                LOAD_CONST              80 (<code object makedirs at 0x000002026209E9F0, file "os.py", line 203>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              51 (makedirs)
+
+ 235            LOAD_CONST              81 (<code object removedirs at 0x00000202622C0230, file "os.py", line 235>)
+                MAKE_FUNCTION
+                STORE_NAME              52 (removedirs)
+
+ 257            LOAD_CONST              82 (<code object renames at 0x00000202623366A0, file "os.py", line 257>)
+                MAKE_FUNCTION
+                STORE_NAME              53 (renames)
+
+ 283            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               51 (extend + NULL|self)
+                BUILD_LIST               0
+                LOAD_CONST              83 (('makedirs', 'removedirs', 'renames'))
+                LIST_EXTEND              1
+                CALL                     1
+                POP_TOP
+
+ 287            LOAD_NAME               54 (object)
+                PUSH_NULL
+                CALL                     0
+                STORE_NAME              55 (_walk_symlinks_as_files)
+
+ 289            LOAD_CONST             144 ((True, None, False))
+                LOAD_CONST              84 (<code object walk at 0x0000020262093240, file "os.py", line 289>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              56 (walk)
+
+ 443            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               41 (append + NULL|self)
+                LOAD_CONST              85 ('walk')
+                CALL                     1
+                POP_TOP
+
+ 445            LOAD_NAME               57 (open)
+                LOAD_NAME                3 (stat)
+                BUILD_SET                2
+                LOAD_NAME               43 (supports_dir_fd)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       44 (to L15)
+                LOAD_NAME               58 (scandir)
+                LOAD_NAME                3 (stat)
+                BUILD_SET                2
+                LOAD_NAME               46 (supports_fd)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE       36 (to L15)
+
+ 447            LOAD_CONST             145 (('.', True, None))
+                LOAD_CONST              79 (False)
+                LOAD_CONST               2 (None)
+                LOAD_CONST              86 (('follow_symlinks', 'dir_fd'))
+                BUILD_CONST_KEY_MAP      2
+                LOAD_CONST              87 (<code object fwalk at 0x000002026232AC70, file "os.py", line 447>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              59 (fwalk)
+
+ 495            LOAD_CONST               1 (0)
+                STORE_NAME              60 (_fwalk_walk)
+
+ 496            LOAD_CONST              77 (1)
+                STORE_NAME              61 (_fwalk_yield)
+
+ 497            LOAD_CONST              78 (2)
+                STORE_NAME              62 (_fwalk_close)
+
+ 499            LOAD_CONST              88 (<code object _fwalk at 0x0000020262098710, file "os.py", line 499>)
+                MAKE_FUNCTION
+                STORE_NAME              63 (_fwalk)
+
+ 573            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               41 (append + NULL|self)
+                LOAD_CONST              89 ('fwalk')
+                CALL                     1
+                POP_TOP
+
+ 575   L15:     LOAD_CONST              90 (<code object execl at 0x00000202622C48A0, file "os.py", line 575>)
+                MAKE_FUNCTION
+                STORE_NAME              64 (execl)
+
+ 582            LOAD_CONST              91 (<code object execle at 0x0000020262279030, file "os.py", line 582>)
+                MAKE_FUNCTION
+                STORE_NAME              65 (execle)
+
+ 590            LOAD_CONST              92 (<code object execlp at 0x00000202622C4990, file "os.py", line 590>)
+                MAKE_FUNCTION
+                STORE_NAME              66 (execlp)
+
+ 597            LOAD_CONST              93 (<code object execlpe at 0x000002026227A730, file "os.py", line 597>)
+                MAKE_FUNCTION
+                STORE_NAME              67 (execlpe)
+
+ 606            LOAD_CONST              94 (<code object execvp at 0x00000202622C4C60, file "os.py", line 606>)
+                MAKE_FUNCTION
+                STORE_NAME              68 (execvp)
+
+ 614            LOAD_CONST              95 (<code object execvpe at 0x00000202622C4D50, file "os.py", line 614>)
+                MAKE_FUNCTION
+                STORE_NAME              69 (execvpe)
+
+ 623            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               51 (extend + NULL|self)
+                BUILD_LIST               0
+                LOAD_CONST              96 (('execl', 'execle', 'execlp', 'execlpe', 'execvp', 'execvpe'))
+                LIST_EXTEND              1
+                CALL                     1
+                POP_TOP
+
+ 625            LOAD_CONST             146 ((None,))
+                LOAD_CONST              97 (<code object _execvpe at 0x00000202620045A0, file "os.py", line 625>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              70 (_execvpe)
+
+ 657            LOAD_CONST             146 ((None,))
+                LOAD_CONST              98 (<code object get_exec_path at 0x000002026209F200, file "os.py", line 657>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              71 (get_exec_path)
+
+ 702            LOAD_CONST               1 (0)
+                LOAD_CONST              99 (('MutableMapping', 'Mapping'))
+                IMPORT_NAME              5 (_collections_abc)
+                IMPORT_FROM             72 (MutableMapping)
+                STORE_NAME              72 (MutableMapping)
+                IMPORT_FROM             73 (Mapping)
+                STORE_NAME              73 (Mapping)
+                POP_TOP
+
+ 704            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST             100 (<code object _Environ at 0x000002026221B470, file "os.py", line 704>)
+                MAKE_FUNCTION
+                LOAD_CONST             101 ('_Environ')
+                LOAD_NAME               72 (MutableMapping)
+                CALL                     3
+                STORE_NAME              74 (_Environ)
+
+ 777            LOAD_CONST             102 (<code object _createenviron at 0x00000202621FCCE0, file "os.py", line 777>)
+                MAKE_FUNCTION
+                STORE_NAME              75 (_createenviron)
+
+ 807            LOAD_NAME               75 (_createenviron)
+                PUSH_NULL
+                CALL                     0
+                STORE_NAME              76 (environ)
+
+ 808            DELETE_NAME             75 (_createenviron)
+
+ 811            LOAD_CONST             146 ((None,))
+                LOAD_CONST             103 (<code object getenv at 0x000002026227B230, file "os.py", line 811>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              77 (getenv)
+
+ 817            LOAD_NAME               16 (name)
+                LOAD_CONST              13 ('nt')
+                COMPARE_OP             103 (!=)
+                STORE_NAME              78 (supports_bytes_environ)
+
+ 818            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               51 (extend + NULL|self)
+                LOAD_CONST             104 (('getenv', 'supports_bytes_environ'))
+                CALL                     1
+                POP_TOP
+
+ 820            LOAD_NAME               78 (supports_bytes_environ)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       48 (to L16)
+
+ 821            LOAD_CONST             105 (<code object _check_bytes at 0x00000202622D8530, file "os.py", line 821>)
+                MAKE_FUNCTION
+                STORE_NAME              79 (_check_bytes)
+
+ 827            LOAD_NAME               74 (_Environ)
+                PUSH_NULL
+                LOAD_NAME               76 (environ)
+                LOAD_ATTR              160 (_data)
+
+ 828            LOAD_NAME               79 (_check_bytes)
+                LOAD_NAME               81 (bytes)
+
+ 829            LOAD_NAME               79 (_check_bytes)
+                LOAD_NAME               81 (bytes)
+
+ 827            CALL                     5
+                STORE_NAME              82 (environb)
+
+ 830            DELETE_NAME             79 (_check_bytes)
+
+ 832            LOAD_CONST             146 ((None,))
+                LOAD_CONST             106 (<code object getenvb at 0x000002026227B330, file "os.py", line 832>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME              83 (getenvb)
+
+ 838            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               51 (extend + NULL|self)
+                LOAD_CONST             107 (('environb', 'getenvb'))
+                CALL                     1
+                POP_TOP
+
+ 840   L16:     LOAD_CONST             108 (<code object _fscodec at 0x000002026222B9F0, file "os.py", line 840>)
+                MAKE_FUNCTION
+                STORE_NAME              84 (_fscodec)
+
+ 870            LOAD_NAME               84 (_fscodec)
+                PUSH_NULL
+                CALL                     0
+                UNPACK_SEQUENCE          2
+                STORE_NAME              85 (fsencode)
+                STORE_NAME              86 (fsdecode)
+
+ 871            DELETE_NAME             84 (_fscodec)
+
+ 874            LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST             109 ('fork')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       85 (to L17)
+                LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST             110 ('spawnv')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        72 (to L17)
+                LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST             111 ('execv')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       59 (to L17)
+
+ 876            LOAD_CONST               1 (0)
+                STORE_NAME              87 (P_WAIT)
+
+ 877            LOAD_CONST              77 (1)
+                COPY                     1
+                STORE_NAME              88 (P_NOWAIT)
+                STORE_NAME              89 (P_NOWAITO)
+
+ 879            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               51 (extend + NULL|self)
+                BUILD_LIST               0
+                LOAD_CONST             112 (('P_WAIT', 'P_NOWAIT', 'P_NOWAITO'))
+                LIST_EXTEND              1
+                CALL                     1
+                POP_TOP
+
+ 885            LOAD_CONST             113 (<code object _spawnvef at 0x00000202620697E0, file "os.py", line 885>)
+                MAKE_FUNCTION
+                STORE_NAME              90 (_spawnvef)
+
+ 912            LOAD_CONST             114 (<code object spawnv at 0x00000202622C5110, file "os.py", line 912>)
+                MAKE_FUNCTION
+                STORE_NAME              91 (spawnv)
+
+ 921            LOAD_CONST             115 (<code object spawnve at 0x00000202622C5200, file "os.py", line 921>)
+                MAKE_FUNCTION
+                STORE_NAME              92 (spawnve)
+
+ 933            LOAD_CONST             116 (<code object spawnvp at 0x00000202622C52F0, file "os.py", line 933>)
+                MAKE_FUNCTION
+                STORE_NAME              93 (spawnvp)
+
+ 943            LOAD_CONST             117 (<code object spawnvpe at 0x00000202622C53E0, file "os.py", line 943>)
+                MAKE_FUNCTION
+                STORE_NAME              94 (spawnvpe)
+
+ 954            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               51 (extend + NULL|self)
+                BUILD_LIST               0
+                LOAD_CONST             118 (('spawnv', 'spawnve', 'spawnvp', 'spawnvpe'))
+                LIST_EXTEND              1
+                CALL                     1
+                POP_TOP
+
+ 957   L17:     LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST             110 ('spawnv')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       25 (to L18)
+
+ 961            LOAD_CONST             119 (<code object spawnl at 0x00000202622C54D0, file "os.py", line 961>)
+                MAKE_FUNCTION
+                STORE_NAME              95 (spawnl)
+
+ 970            LOAD_CONST             120 (<code object spawnle at 0x000002026227B430, file "os.py", line 970>)
+                MAKE_FUNCTION
+                STORE_NAME              96 (spawnle)
+
+ 982            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               51 (extend + NULL|self)
+                LOAD_CONST             121 ('spawnl')
+                LOAD_CONST             122 ('spawnle')
+                BUILD_LIST               2
+                CALL                     1
+                POP_TOP
+
+ 985   L18:     LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST             123 ('spawnvp')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       25 (to L19)
+
+ 988            LOAD_CONST             124 (<code object spawnlp at 0x00000202622C55C0, file "os.py", line 988>)
+                MAKE_FUNCTION
+                STORE_NAME              97 (spawnlp)
+
+ 998            LOAD_CONST             125 (<code object spawnlpe at 0x000002026227B530, file "os.py", line 998>)
+                MAKE_FUNCTION
+                STORE_NAME              98 (spawnlpe)
+
+1010            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               51 (extend + NULL|self)
+                LOAD_CONST             126 ('spawnlp')
+                LOAD_CONST             127 ('spawnlpe')
+                BUILD_LIST               2
+                CALL                     1
+                POP_TOP
+
+1014   L19:     LOAD_NAME                2 (sys)
+                LOAD_ATTR              198 (platform)
+                LOAD_CONST             128 ('vxworks')
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       32 (to L20)
+
+1016            LOAD_CONST             147 (('r', -1))
+                LOAD_CONST             129 (<code object popen at 0x0000020262329B50, file "os.py", line 1016>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME             100 (popen)
+
+1038            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST             130 (<code object _wrap_close at 0x000002026227B930, file "os.py", line 1038>)
+                MAKE_FUNCTION
+                LOAD_CONST             131 ('_wrap_close')
+                CALL                     2
+                STORE_NAME             101 (_wrap_close)
+
+1060            LOAD_NAME               13 (__all__)
+                LOAD_ATTR               41 (append + NULL|self)
+                LOAD_CONST             132 ('popen')
+                CALL                     1
+                POP_TOP
+
+1063   L20:     LOAD_CONST             148 (('r', -1, None))
+                LOAD_CONST             133 (<code object fdopen at 0x000002026229D610, file "os.py", line 1063>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                STORE_NAME             102 (fdopen)
+
+1074            LOAD_CONST             134 (<code object _fspath at 0x0000020262330AF0, file "os.py", line 1074>)
+                MAKE_FUNCTION
+                STORE_NAME             103 (_fspath)
+
+1111            LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST             135 ('fspath')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         9 (to L21)
+
+1112            LOAD_NAME              103 (_fspath)
+                STORE_NAME             104 (fspath)
+
+1113            LOAD_CONST             135 ('fspath')
+                LOAD_NAME              104 (fspath)
+                STORE_ATTR             105 (__name__)
+
+1116   L21:     LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST             136 (<code object PathLike at 0x000002026221B6D0, file "os.py", line 1116>)
+                MAKE_FUNCTION
+                LOAD_CONST             137 ('PathLike')
+                LOAD_NAME                1 (abc)
+                LOAD_ATTR              212 (ABC)
+                CALL                     3
+                STORE_NAME             107 (PathLike)
+
+1136            LOAD_NAME               16 (name)
+                LOAD_CONST              13 ('nt')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       13 (to L22)
+
+1137            LOAD_BUILD_CLASS
+                PUSH_NULL
+                LOAD_CONST             138 (<code object _AddedDllDirectory at 0x000002026227BB30, file "os.py", line 1137>)
+                MAKE_FUNCTION
+                LOAD_CONST             139 ('_AddedDllDirectory')
+                CALL                     2
+                STORE_NAME             108 (_AddedDllDirectory)
+
+1154            LOAD_CONST             140 (<code object add_dll_directory at 0x000002026221B930, file "os.py", line 1154>)
+                MAKE_FUNCTION
+                STORE_NAME             109 (add_dll_directory)
+
+1173   L22:     LOAD_NAME               14 (_exists)
+                PUSH_NULL
+                LOAD_CONST             141 ('sched_getaffinity')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       25 (to L23)
+                LOAD_NAME                2 (sys)
+                LOAD_ATTR              220 (_get_cpu_count_config)
+                PUSH_NULL
+                CALL                     0
+                LOAD_CONST               1 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        4 (to L23)
+
+1174            LOAD_CONST             142 (<code object process_cpu_count at 0x000002026227BC30, file "os.py", line 1174>)
+                MAKE_FUNCTION
+                STORE_NAME             111 (process_cpu_count)
+                RETURN_CONST             2 (None)
+
+1184   L23:     LOAD_NAME              112 (cpu_count)
+                STORE_NAME             111 (process_cpu_count)
+                RETURN_CONST             2 (None)
+
+  --   L24:     PUSH_EXC_INFO
+
+  59            LOAD_NAME               21 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L26)
+                POP_TOP
+
+  60   L25:     POP_EXCEPT
+                EXTENDED_ARG             5
+                JUMP_BACKWARD_NO_INTERRUPT 1302 (to L2)
+
+  59   L26:     RERAISE                  0
+
+  --   L27:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L28:     PUSH_EXC_INFO
+
+  65            LOAD_NAME               21 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L30)
+                POP_TOP
+
+  66   L29:     POP_EXCEPT
+                EXTENDED_ARG             5
+                JUMP_BACKWARD_NO_INTERRUPT 1304 (to L4)
+
+  65   L30:     RERAISE                  0
+
+  --   L31:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L32:     PUSH_EXC_INFO
+
+  79            LOAD_NAME               21 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L34)
+                POP_TOP
+
+  80   L33:     POP_EXCEPT
+                EXTENDED_ARG             4
+                JUMP_BACKWARD_NO_INTERRUPT 1249 (to L7)
+
+  79   L34:     RERAISE                  0
+
+  --   L35:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L36:     PUSH_EXC_INFO
+
+  89            LOAD_NAME               21 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L38)
+                POP_TOP
+
+  90   L37:     POP_EXCEPT
+                EXTENDED_ARG             4
+                JUMP_BACKWARD_NO_INTERRUPT 1214 (to L11)
+
+  89   L38:     RERAISE                  0
+
+  --   L39:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L24 [0]
+  L3 to L4 -> L28 [0]
+  L6 to L7 -> L32 [0]
+  L8 to L9 -> L36 [0]
+  L24 to L25 -> L27 [1] lasti
+  L26 to L27 -> L27 [1] lasti
+  L28 to L29 -> L31 [1] lasti
+  L30 to L31 -> L31 [1] lasti
+  L32 to L33 -> L35 [1] lasti
+  L34 to L35 -> L35 [1] lasti
+  L36 to L37 -> L39 [1] lasti
+  L38 to L39 -> L39 [1] lasti
+
+Disassembly of <code object _exists at 0x00000202622085D0, file "os.py", line 41>:
+ 41           RESUME                   0
+
+ 42           LOAD_FAST                0 (name)
+              LOAD_GLOBAL              1 (globals + NULL)
+              CALL                     0
+              CONTAINS_OP              0
+              RETURN_VALUE
+
+Disassembly of <code object _get_exports_list at 0x00000202622AC8D0, file "os.py", line 44>:
+  44            RESUME                   0
+
+  45            NOP
+
+  46    L1:     LOAD_GLOBAL              1 (list + NULL)
+                LOAD_FAST                0 (module)
+                LOAD_ATTR                2 (__all__)
+                CALL                     1
+        L2:     RETURN_VALUE
+
+  --    L3:     PUSH_EXC_INFO
+
+  47            LOAD_GLOBAL              4 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       47 (to L13)
+                POP_TOP
+
+  48            LOAD_GLOBAL              7 (dir + NULL)
+                LOAD_FAST                0 (module)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      1 (n)
+                SWAP                     2
+        L4:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L5:     FOR_ITER                15 (to L8)
+                STORE_FAST_LOAD_FAST    17 (n, n)
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               2 ('_')
+                COMPARE_OP             119 (bool(!=))
+        L6:     POP_JUMP_IF_TRUE         2 (to L7)
+                JUMP_BACKWARD           13 (to L5)
+        L7:     LOAD_FAST                1 (n)
+                LIST_APPEND              2
+                JUMP_BACKWARD           17 (to L5)
+        L8:     END_FOR
+                POP_TOP
+        L9:     JUMP_FORWARD             5 (to L11)
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+  48            SWAP                     2
+                STORE_FAST               1 (n)
+                RERAISE                  0
+       L11:     SWAP                     2
+                STORE_FAST               1 (n)
+                SWAP                     2
+       L12:     POP_EXCEPT
+                RETURN_VALUE
+
+  47   L13:     RERAISE                  0
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L14 [1] lasti
+  L4 to L6 -> L10 [3]
+  L7 to L9 -> L10 [3]
+  L9 to L12 -> L14 [1] lasti
+  L13 to L14 -> L14 [1] lasti
+
+Disassembly of <code object _add at 0x000002026221B340, file "os.py", line 104>:
+104           RESUME                   0
+
+105           LOAD_FAST                1 (fn)
+              LOAD_GLOBAL              0 (_globals)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       40 (to L2)
+              LOAD_FAST                0 (str)
+              LOAD_GLOBAL              2 (_have_functions)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       29 (to L1)
+
+106           LOAD_GLOBAL              4 (_set)
+              LOAD_ATTR                7 (add + NULL|self)
+              LOAD_GLOBAL              0 (_globals)
+              LOAD_FAST                1 (fn)
+              BINARY_SUBSCR
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+105   L1:     RETURN_CONST             0 (None)
+      L2:     RETURN_CONST             0 (None)
+
+Disassembly of <code object makedirs at 0x000002026209E9F0, file "os.py", line 203>:
+ 203            RESUME                   0
+
+ 213            LOAD_GLOBAL              0 (path)
+                LOAD_ATTR                2 (split)
+                PUSH_NULL
+                LOAD_FAST                0 (name)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   52 (head, tail)
+
+ 214            LOAD_FAST                4 (tail)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        24 (to L1)
+
+ 215            LOAD_GLOBAL              0 (path)
+                LOAD_ATTR                2 (split)
+                PUSH_NULL
+                LOAD_FAST                3 (head)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   52 (head, tail)
+
+ 216    L1:     LOAD_FAST                3 (head)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       93 (to L5)
+                LOAD_FAST                4 (tail)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       86 (to L5)
+                LOAD_GLOBAL              0 (path)
+                LOAD_ATTR                4 (exists)
+                PUSH_NULL
+                LOAD_FAST                3 (head)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        59 (to L5)
+
+ 217            NOP
+
+ 218    L2:     LOAD_GLOBAL              7 (makedirs + NULL)
+                LOAD_FAST_LOAD_FAST     50 (head, exist_ok)
+                LOAD_CONST               1 (('exist_ok',))
+                CALL_KW                  2
+                POP_TOP
+
+ 222    L3:     LOAD_GLOBAL             10 (curdir)
+                STORE_FAST               5 (cdir)
+
+ 223            LOAD_GLOBAL             13 (isinstance + NULL)
+                LOAD_FAST                4 (tail)
+                LOAD_GLOBAL             14 (bytes)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       16 (to L4)
+
+ 224            LOAD_GLOBAL             15 (bytes + NULL)
+                LOAD_GLOBAL             10 (curdir)
+                LOAD_CONST               2 ('ASCII')
+                CALL                     2
+                STORE_FAST               5 (cdir)
+
+ 225    L4:     LOAD_FAST_LOAD_FAST     69 (tail, cdir)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        1 (to L5)
+
+ 226            RETURN_CONST             3 (None)
+
+ 227    L5:     NOP
+
+ 228    L6:     LOAD_GLOBAL             17 (mkdir + NULL)
+                LOAD_FAST_LOAD_FAST      1 (name, mode)
+                CALL                     2
+                POP_TOP
+        L7:     RETURN_CONST             3 (None)
+
+  --    L8:     PUSH_EXC_INFO
+
+ 219            LOAD_GLOBAL              8 (FileExistsError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L10)
+                POP_TOP
+
+ 221    L9:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 74 (to L3)
+
+ 219   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L12:     PUSH_EXC_INFO
+
+ 229            LOAD_GLOBAL             18 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       38 (to L15)
+                POP_TOP
+
+ 232            LOAD_FAST                2 (exist_ok)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       27 (to L13)
+                LOAD_GLOBAL              0 (path)
+                LOAD_ATTR               20 (isdir)
+                PUSH_NULL
+                LOAD_FAST                0 (name)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L14)
+
+ 233   L13:     RAISE_VARARGS            0
+
+ 232   L14:     POP_EXCEPT
+                RETURN_CONST             3 (None)
+
+ 229   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L8 [0]
+  L6 to L7 -> L12 [0]
+  L8 to L9 -> L11 [1] lasti
+  L10 to L11 -> L11 [1] lasti
+  L12 to L14 -> L16 [1] lasti
+  L15 to L16 -> L16 [1] lasti
+
+Disassembly of <code object removedirs at 0x00000202622C0230, file "os.py", line 235>:
+ 235            RESUME                   0
+
+ 246            LOAD_GLOBAL              1 (rmdir + NULL)
+                LOAD_FAST                0 (name)
+                CALL                     1
+                POP_TOP
+
+ 247            LOAD_GLOBAL              2 (path)
+                LOAD_ATTR                4 (split)
+                PUSH_NULL
+                LOAD_FAST                0 (name)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (head, tail)
+
+ 248            LOAD_FAST                2 (tail)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        24 (to L1)
+
+ 249            LOAD_GLOBAL              2 (path)
+                LOAD_ATTR                4 (split)
+                PUSH_NULL
+                LOAD_FAST                1 (head)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (head, tail)
+
+ 250    L1:     LOAD_FAST                1 (head)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       62 (to L8)
+                LOAD_FAST                2 (tail)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       54 (to L7)
+
+ 251    L2:     NOP
+
+ 252    L3:     LOAD_GLOBAL              1 (rmdir + NULL)
+                LOAD_FAST                1 (head)
+                CALL                     1
+                POP_TOP
+
+ 255    L4:     LOAD_GLOBAL              2 (path)
+                LOAD_ATTR                4 (split)
+                PUSH_NULL
+                LOAD_FAST                1 (head)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (head, tail)
+
+ 250            LOAD_FAST                1 (head)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L6)
+                LOAD_FAST                2 (tail)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L5)
+                JUMP_BACKWARD           52 (to L2)
+        L5:     RETURN_CONST             1 (None)
+        L6:     RETURN_CONST             1 (None)
+        L7:     RETURN_CONST             1 (None)
+        L8:     RETURN_CONST             1 (None)
+
+  --    L9:     PUSH_EXC_INFO
+
+ 253            LOAD_GLOBAL              6 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L11)
+                POP_TOP
+
+ 254   L10:     POP_EXCEPT
+                RETURN_CONST             1 (None)
+
+ 253   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L9 [0]
+  L9 to L10 -> L12 [1] lasti
+  L11 to L12 -> L12 [1] lasti
+
+Disassembly of <code object renames at 0x00000202623366A0, file "os.py", line 257>:
+ 257           RESUME                   0
+
+ 272           LOAD_GLOBAL              0 (path)
+               LOAD_ATTR                2 (split)
+               PUSH_NULL
+               LOAD_FAST                1 (new)
+               CALL                     1
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (head, tail)
+
+ 273           LOAD_FAST                2 (head)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       45 (to L1)
+               LOAD_FAST                3 (tail)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       38 (to L1)
+               LOAD_GLOBAL              0 (path)
+               LOAD_ATTR                4 (exists)
+               PUSH_NULL
+               LOAD_FAST                2 (head)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        11 (to L1)
+
+ 274           LOAD_GLOBAL              7 (makedirs + NULL)
+               LOAD_FAST                2 (head)
+               CALL                     1
+               POP_TOP
+
+ 275   L1:     LOAD_GLOBAL              9 (rename + NULL)
+               LOAD_FAST_LOAD_FAST      1 (old, new)
+               CALL                     2
+               POP_TOP
+
+ 276           LOAD_GLOBAL              0 (path)
+               LOAD_ATTR                2 (split)
+               PUSH_NULL
+               LOAD_FAST                0 (old)
+               CALL                     1
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (head, tail)
+
+ 277           LOAD_FAST                2 (head)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       21 (to L5)
+               LOAD_FAST                3 (tail)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       13 (to L4)
+
+ 278           NOP
+
+ 279   L2:     LOAD_GLOBAL             11 (removedirs + NULL)
+               LOAD_FAST                2 (head)
+               CALL                     1
+               POP_TOP
+       L3:     RETURN_CONST             1 (None)
+
+ 277   L4:     RETURN_CONST             1 (None)
+       L5:     RETURN_CONST             1 (None)
+
+  --   L6:     PUSH_EXC_INFO
+
+ 280           LOAD_GLOBAL             12 (OSError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L8)
+               POP_TOP
+
+ 281   L7:     POP_EXCEPT
+               RETURN_CONST             1 (None)
+
+ 280   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L6 [0]
+  L6 to L7 -> L9 [1] lasti
+  L8 to L9 -> L9 [1] lasti
+
+Disassembly of <code object walk at 0x0000020262093240, file "os.py", line 289>:
+ 289            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 349            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR                2 (audit)
+                PUSH_NULL
+                LOAD_CONST               1 ('os.walk')
+                LOAD_FAST_LOAD_FAST      1 (top, topdown)
+                LOAD_FAST_LOAD_FAST     35 (onerror, followlinks)
+                CALL                     5
+                POP_TOP
+
+ 351            LOAD_GLOBAL              5 (fspath + NULL)
+                LOAD_FAST                0 (top)
+                CALL                     1
+                BUILD_LIST               1
+                STORE_FAST               4 (stack)
+
+ 352            LOAD_GLOBAL              6 (path)
+                LOAD_ATTR                8 (islink)
+                LOAD_GLOBAL              6 (path)
+                LOAD_ATTR               10 (join)
+                STORE_FAST_STORE_FAST  101 (join, islink)
+
+ 353    L2:     LOAD_FAST                4 (stack)
+                TO_BOOL
+                EXTENDED_ARG             1
+                POP_JUMP_IF_FALSE      297 (to L25)
+
+ 354    L3:     LOAD_FAST                4 (stack)
+                LOAD_ATTR               13 (pop + NULL|self)
+                CALL                     0
+                STORE_FAST               0 (top)
+
+ 355            LOAD_GLOBAL             15 (isinstance + NULL)
+                LOAD_FAST                0 (top)
+                LOAD_GLOBAL             16 (tuple)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        6 (to L4)
+
+ 356            LOAD_FAST                0 (top)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 357            JUMP_BACKWARD           51 (to L2)
+
+ 359    L4:     BUILD_LIST               0
+                STORE_FAST               7 (dirs)
+
+ 360            BUILD_LIST               0
+                STORE_FAST               8 (nondirs)
+
+ 361            BUILD_LIST               0
+                STORE_FAST               9 (walk_dirs)
+
+ 368    L5:     NOP
+
+ 369    L6:     LOAD_GLOBAL             19 (scandir + NULL)
+                LOAD_FAST                0 (top)
+                CALL                     1
+                STORE_FAST              10 (scandir_it)
+
+ 375    L7:     LOAD_CONST               3 (False)
+                STORE_FAST              12 (cont)
+
+ 376            LOAD_FAST               10 (scandir_it)
+                BEFORE_WITH
+        L8:     POP_TOP
+
+ 377            NOP
+
+ 378    L9:     NOP
+
+ 379            NOP
+
+ 380   L10:     LOAD_GLOBAL             23 (next + NULL)
+                LOAD_FAST               10 (scandir_it)
+                CALL                     1
+                STORE_FAST              13 (entry)
+
+ 389   L11:     NOP
+
+ 390   L12:     LOAD_FAST                3 (followlinks)
+                LOAD_GLOBAL             26 (_walk_symlinks_as_files)
+                IS_OP                    0
+                POP_JUMP_IF_FALSE       44 (to L15)
+
+ 391            LOAD_FAST               13 (entry)
+                LOAD_ATTR               29 (is_dir + NULL|self)
+                LOAD_CONST               3 (False)
+                LOAD_CONST               5 (('follow_symlinks',))
+                CALL_KW                  1
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       21 (to L13)
+                POP_TOP
+                LOAD_FAST               13 (entry)
+                LOAD_ATTR               31 (is_junction + NULL|self)
+                CALL                     0
+                TO_BOOL
+                UNARY_NOT
+       L13:     STORE_FAST              14 (is_dir)
+       L14:     JUMP_FORWARD            17 (to L17)
+
+ 393   L15:     LOAD_FAST               13 (entry)
+                LOAD_ATTR               29 (is_dir + NULL|self)
+                CALL                     0
+                STORE_FAST              14 (is_dir)
+       L16:     NOP
+
+ 399   L17:     LOAD_FAST               14 (is_dir)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       28 (to L18)
+
+ 400            LOAD_FAST                7 (dirs)
+                LOAD_ATTR               33 (append + NULL|self)
+                LOAD_FAST               13 (entry)
+                LOAD_ATTR               34 (name)
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            27 (to L19)
+
+ 402   L18:     LOAD_FAST                8 (nondirs)
+                LOAD_ATTR               33 (append + NULL|self)
+                LOAD_FAST               13 (entry)
+                LOAD_ATTR               34 (name)
+                CALL                     1
+                POP_TOP
+
+ 404   L19:     LOAD_FAST                1 (topdown)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        75 (to L24)
+                LOAD_FAST               14 (is_dir)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       68 (to L24)
+
+ 407            LOAD_FAST                3 (followlinks)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L20)
+
+ 408            LOAD_CONST               4 (True)
+                STORE_FAST              15 (walk_into)
+                JUMP_FORWARD            24 (to L23)
+
+ 410   L20:     NOP
+
+ 411   L21:     LOAD_FAST               13 (entry)
+                LOAD_ATTR               37 (is_symlink + NULL|self)
+                CALL                     0
+                STORE_FAST              16 (is_symlink)
+
+ 417   L22:     LOAD_FAST               16 (is_symlink)
+                TO_BOOL
+                UNARY_NOT
+                STORE_FAST              15 (walk_into)
+
+ 419   L23:     LOAD_FAST               15 (walk_into)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       27 (to L24)
+
+ 420            LOAD_FAST                9 (walk_dirs)
+                LOAD_ATTR               33 (append + NULL|self)
+                LOAD_FAST               13 (entry)
+                LOAD_ATTR                6 (path)
+                CALL                     1
+                POP_TOP
+
+ 377   L24:     JUMP_BACKWARD          230 (to L9)
+
+ 353   L25:     RETURN_CONST             2 (None)
+
+  --   L26:     PUSH_EXC_INFO
+
+ 370            LOAD_GLOBAL             20 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       23 (to L30)
+                STORE_FAST              11 (error)
+
+ 371   L27:     LOAD_FAST                2 (onerror)
+                POP_JUMP_IF_NONE         8 (to L28)
+
+ 372            LOAD_FAST                2 (onerror)
+                PUSH_NULL
+                LOAD_FAST               11 (error)
+                CALL                     1
+                POP_TOP
+
+ 373   L28:     POP_EXCEPT
+                LOAD_CONST               2 (None)
+                STORE_FAST              11 (error)
+                DELETE_FAST             11 (error)
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          334 (to L2)
+
+  --   L29:     LOAD_CONST               2 (None)
+                STORE_FAST              11 (error)
+                DELETE_FAST             11 (error)
+                RERAISE                  1
+
+ 370   L30:     RERAISE                  0
+
+  --   L31:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L32:     PUSH_EXC_INFO
+
+ 381            LOAD_GLOBAL             24 (StopIteration)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L35)
+                POP_TOP
+
+ 382   L33:     POP_EXCEPT
+       L34:     JUMP_FORWARD            76 (to L52)
+
+ 381   L35:     RERAISE                  0
+
+  --   L36:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L37:     PUSH_EXC_INFO
+
+ 383            LOAD_GLOBAL             20 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       23 (to L42)
+                STORE_FAST              11 (error)
+
+ 384   L38:     LOAD_FAST                2 (onerror)
+                POP_JUMP_IF_NONE         8 (to L39)
+
+ 385            LOAD_FAST                2 (onerror)
+                PUSH_NULL
+                LOAD_FAST               11 (error)
+                CALL                     1
+                POP_TOP
+
+ 386   L39:     LOAD_CONST               4 (True)
+                STORE_FAST              12 (cont)
+
+ 387   L40:     POP_EXCEPT
+                LOAD_CONST               2 (None)
+                STORE_FAST              11 (error)
+                DELETE_FAST             11 (error)
+                JUMP_FORWARD            44 (to L52)
+
+  --   L41:     LOAD_CONST               2 (None)
+                STORE_FAST              11 (error)
+                DELETE_FAST             11 (error)
+                RERAISE                  1
+
+ 383   L42:     RERAISE                  0
+
+  --   L43:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L44:     PUSH_EXC_INFO
+
+ 394            LOAD_GLOBAL             20 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L46)
+                POP_TOP
+
+ 397            LOAD_CONST               3 (False)
+                STORE_FAST              14 (is_dir)
+       L45:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 249 (to L17)
+
+ 394   L46:     RERAISE                  0
+
+  --   L47:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L48:     PUSH_EXC_INFO
+
+ 412            LOAD_GLOBAL             20 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L50)
+                POP_TOP
+
+ 416            LOAD_CONST               3 (False)
+                STORE_FAST              16 (is_symlink)
+       L49:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 164 (to L22)
+
+ 412   L50:     RERAISE                  0
+
+  --   L51:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 376   L52:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+                JUMP_FORWARD            17 (to L57)
+       L53:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L54)
+                RERAISE                  2
+       L54:     POP_TOP
+       L55:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_FORWARD             3 (to L57)
+
+  --   L56:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 421   L57:     LOAD_FAST               12 (cont)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L58)
+
+ 422            EXTENDED_ARG             1
+                JUMP_BACKWARD          466 (to L2)
+
+ 424   L58:     LOAD_FAST                1 (topdown)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       73 (to L63)
+
+ 426            LOAD_FAST_LOAD_FAST      7 (top, dirs)
+                LOAD_FAST                8 (nondirs)
+                BUILD_TUPLE              3
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 428            LOAD_GLOBAL             39 (reversed + NULL)
+                LOAD_FAST                7 (dirs)
+                CALL                     1
+                GET_ITER
+       L59:     FOR_ITER                51 (to L62)
+                STORE_FAST              17 (dirname)
+
+ 429            LOAD_FAST                6 (join)
+                PUSH_NULL
+                LOAD_FAST                0 (top)
+                LOAD_FAST               17 (dirname)
+                CALL                     2
+                STORE_FAST              18 (new_path)
+
+ 434            LOAD_FAST                3 (followlinks)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        15 (to L61)
+                LOAD_FAST                5 (islink)
+                PUSH_NULL
+                LOAD_FAST               18 (new_path)
+                CALL                     1
+                TO_BOOL
+       L60:     POP_JUMP_IF_FALSE        2 (to L61)
+                JUMP_BACKWARD           34 (to L59)
+
+ 435   L61:     LOAD_FAST                4 (stack)
+                LOAD_ATTR               33 (append + NULL|self)
+                LOAD_FAST               18 (new_path)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           53 (to L59)
+
+ 428   L62:     END_FOR
+                POP_TOP
+                JUMP_FORWARD            54 (to L66)
+
+ 438   L63:     LOAD_FAST                4 (stack)
+                LOAD_ATTR               33 (append + NULL|self)
+                LOAD_FAST_LOAD_FAST      7 (top, dirs)
+                LOAD_FAST                8 (nondirs)
+                BUILD_TUPLE              3
+                CALL                     1
+                POP_TOP
+
+ 440            LOAD_GLOBAL             39 (reversed + NULL)
+                LOAD_FAST                9 (walk_dirs)
+                CALL                     1
+                GET_ITER
+       L64:     FOR_ITER                20 (to L65)
+                STORE_FAST              18 (new_path)
+
+ 441            LOAD_FAST                4 (stack)
+                LOAD_ATTR               33 (append + NULL|self)
+                LOAD_FAST               18 (new_path)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           22 (to L64)
+
+ 440   L65:     END_FOR
+                POP_TOP
+
+ 353   L66:     LOAD_FAST                4 (stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L68)
+       L67:     EXTENDED_ARG             2
+                JUMP_BACKWARD          602 (to L3)
+       L68:     RETURN_CONST             2 (None)
+
+  --   L69:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L69 [0] lasti
+  L6 to L7 -> L26 [0]
+  L7 to L8 -> L69 [0] lasti
+  L8 to L9 -> L53 [1] lasti
+  L10 to L11 -> L32 [1]
+  L12 to L14 -> L44 [1]
+  L14 to L15 -> L53 [1] lasti
+  L15 to L16 -> L44 [1]
+  L16 to L20 -> L53 [1] lasti
+  L21 to L22 -> L48 [1]
+  L22 to L25 -> L53 [1] lasti
+  L25 to L26 -> L69 [0] lasti
+  L26 to L27 -> L31 [1] lasti
+  L27 to L28 -> L29 [1] lasti
+  L28 to L29 -> L69 [0] lasti
+  L29 to L31 -> L31 [1] lasti
+  L31 to L32 -> L69 [0] lasti
+  L32 to L33 -> L36 [2] lasti
+  L33 to L34 -> L37 [1]
+  L34 to L35 -> L53 [1] lasti
+  L35 to L36 -> L36 [2] lasti
+  L36 to L37 -> L37 [1]
+  L37 to L38 -> L43 [2] lasti
+  L38 to L40 -> L41 [2] lasti
+  L40 to L41 -> L53 [1] lasti
+  L41 to L43 -> L43 [2] lasti
+  L43 to L44 -> L53 [1] lasti
+  L44 to L45 -> L47 [2] lasti
+  L45 to L46 -> L53 [1] lasti
+  L46 to L47 -> L47 [2] lasti
+  L47 to L48 -> L53 [1] lasti
+  L48 to L49 -> L51 [2] lasti
+  L49 to L50 -> L53 [1] lasti
+  L50 to L51 -> L51 [2] lasti
+  L51 to L52 -> L53 [1] lasti
+  L52 to L53 -> L69 [0] lasti
+  L53 to L55 -> L56 [3] lasti
+  L55 to L60 -> L69 [0] lasti
+  L61 to L67 -> L69 [0] lasti
+  L68 to L69 -> L69 [0] lasti
+
+Disassembly of <code object fwalk at 0x000002026232AC70, file "os.py", line 447>:
+ 447            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 480            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR                2 (audit)
+                PUSH_NULL
+                LOAD_CONST               1 ('os.fwalk')
+                LOAD_FAST_LOAD_FAST      1 (top, topdown)
+                LOAD_FAST_LOAD_FAST     35 (onerror, follow_symlinks)
+                LOAD_FAST                4 (dir_fd)
+                CALL                     6
+                POP_TOP
+
+ 481            LOAD_GLOBAL              5 (fspath + NULL)
+                LOAD_FAST                0 (top)
+                CALL                     1
+                STORE_FAST               0 (top)
+
+ 482            LOAD_GLOBAL              6 (_fwalk_walk)
+                LOAD_CONST               2 (True)
+                LOAD_FAST_LOAD_FAST     64 (dir_fd, top)
+                LOAD_FAST                0 (top)
+                LOAD_CONST               3 (None)
+                BUILD_TUPLE              5
+                BUILD_TUPLE              2
+                BUILD_LIST               1
+                STORE_FAST               5 (stack)
+
+ 483            LOAD_GLOBAL              9 (isinstance + NULL)
+                LOAD_FAST                0 (top)
+                LOAD_GLOBAL             10 (bytes)
+                CALL                     2
+                STORE_FAST               6 (isbytes)
+
+ 484    L2:     NOP
+
+ 485    L3:     LOAD_FAST                5 (stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L10)
+
+ 486    L4:     LOAD_GLOBAL             13 (_fwalk + NULL)
+                LOAD_FAST_LOAD_FAST     86 (stack, isbytes)
+                LOAD_FAST_LOAD_FAST     18 (topdown, onerror)
+                LOAD_FAST                3 (follow_symlinks)
+                CALL                     5
+                GET_YIELD_FROM_ITER
+                LOAD_CONST               3 (None)
+        L5:     SEND                     3 (to L8)
+        L6:     YIELD_VALUE              1
+        L7:     RESUME                   2
+                JUMP_BACKWARD_NO_INTERRUPT 5 (to L5)
+        L8:     END_SEND
+                POP_TOP
+
+ 485            LOAD_FAST                5 (stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L10)
+        L9:     JUMP_BACKWARD           30 (to L4)
+
+ 489   L10:     LOAD_FAST                5 (stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       49 (to L15)
+
+ 490   L11:     LOAD_FAST                5 (stack)
+                LOAD_ATTR               15 (pop + NULL|self)
+                CALL                     0
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (action, value)
+
+ 491            LOAD_FAST                7 (action)
+                LOAD_GLOBAL             16 (_fwalk_close)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       11 (to L12)
+
+ 492            LOAD_GLOBAL             19 (close + NULL)
+                LOAD_FAST                8 (value)
+                CALL                     1
+                POP_TOP
+
+ 489   L12:     LOAD_FAST                5 (stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L14)
+       L13:     JUMP_BACKWARD           48 (to L11)
+       L14:     RETURN_CONST             3 (None)
+       L15:     RETURN_CONST             3 (None)
+
+ 486   L16:     CLEANUP_THROW
+       L17:     JUMP_BACKWARD_NO_INTERRUPT 70 (to L8)
+
+  --   L18:     PUSH_EXC_INFO
+
+ 489            LOAD_FAST                5 (stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       49 (to L23)
+
+ 490   L19:     LOAD_FAST                5 (stack)
+                LOAD_ATTR               15 (pop + NULL|self)
+                CALL                     0
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  120 (action, value)
+
+ 491            LOAD_FAST                7 (action)
+                LOAD_GLOBAL             16 (_fwalk_close)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       11 (to L20)
+
+ 492            LOAD_GLOBAL             19 (close + NULL)
+                LOAD_FAST                8 (value)
+                CALL                     1
+                POP_TOP
+
+ 489   L20:     LOAD_FAST                5 (stack)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L22)
+       L21:     JUMP_BACKWARD           48 (to L19)
+       L22:     RERAISE                  0
+       L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L25:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L25 [0] lasti
+  L3 to L6 -> L18 [0]
+  L6 to L7 -> L16 [2]
+  L7 to L9 -> L18 [0]
+  L10 to L13 -> L25 [0] lasti
+  L14 to L16 -> L25 [0] lasti
+  L16 to L17 -> L18 [0]
+  L18 to L21 -> L24 [1] lasti
+  L22 to L24 -> L24 [1] lasti
+  L24 to L25 -> L25 [0] lasti
+
+Disassembly of <code object _fwalk at 0x0000020262098710, file "os.py", line 499>:
+  --            MAKE_CELL               18 (topfd)
+                MAKE_CELL               19 (toppath)
+
+ 499            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 504            LOAD_FAST                0 (stack)
+                LOAD_ATTR                1 (pop + NULL|self)
+                CALL                     0
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (action, value)
+
+ 505            LOAD_FAST                5 (action)
+                LOAD_GLOBAL              2 (_fwalk_close)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L2)
+
+ 506            LOAD_GLOBAL              5 (close + NULL)
+                LOAD_FAST                6 (value)
+                CALL                     1
+                POP_TOP
+
+ 507            RETURN_CONST             0 (None)
+
+ 508    L2:     LOAD_FAST                5 (action)
+                LOAD_GLOBAL              6 (_fwalk_yield)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L3)
+
+ 509            LOAD_FAST                6 (value)
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+
+ 510            RETURN_CONST             0 (None)
+
+ 511    L3:     LOAD_FAST                5 (action)
+                LOAD_GLOBAL              8 (_fwalk_walk)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         2 (to L4)
+                LOAD_ASSERTION_ERROR
+                RAISE_VARARGS            1
+
+ 512    L4:     LOAD_FAST                6 (value)
+                UNPACK_SEQUENCE          5
+                STORE_FAST_STORE_FAST  120 (isroot, dirfd)
+                STORE_DEREF             19 (toppath)
+                STORE_FAST_STORE_FAST  154 (topname, entry)
+
+ 513    L5:     NOP
+
+ 514    L6:     LOAD_FAST                4 (follow_symlinks)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        30 (to L8)
+
+ 517            LOAD_FAST               10 (entry)
+                POP_JUMP_IF_NOT_NONE    12 (to L7)
+
+ 518            LOAD_GLOBAL             11 (stat + NULL)
+                LOAD_FAST                9 (topname)
+                LOAD_CONST               1 (False)
+                LOAD_FAST                8 (dirfd)
+                LOAD_CONST               2 (('follow_symlinks', 'dir_fd'))
+                CALL_KW                  3
+                STORE_FAST              11 (orig_st)
+                JUMP_FORWARD            15 (to L8)
+
+ 520    L7:     LOAD_FAST               10 (entry)
+                LOAD_ATTR               11 (stat + NULL|self)
+                LOAD_CONST               1 (False)
+                LOAD_CONST               3 (('follow_symlinks',))
+                CALL_KW                  1
+                STORE_FAST              11 (orig_st)
+
+ 521    L8:     LOAD_GLOBAL             13 (open + NULL)
+                LOAD_FAST                9 (topname)
+                LOAD_GLOBAL             14 (O_RDONLY)
+                LOAD_GLOBAL             16 (O_NONBLOCK)
+                BINARY_OP                7 (|)
+                LOAD_FAST                8 (dirfd)
+                LOAD_CONST               4 (('dir_fd',))
+                CALL_KW                  3
+                STORE_DEREF             18 (topfd)
+
+ 528    L9:     LOAD_FAST                0 (stack)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_GLOBAL              2 (_fwalk_close)
+                LOAD_DEREF              18 (topfd)
+                BUILD_TUPLE              2
+                CALL                     1
+                POP_TOP
+
+ 529            LOAD_FAST                4 (follow_symlinks)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        83 (to L11)
+
+ 530            LOAD_FAST                7 (isroot)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       38 (to L10)
+                LOAD_GLOBAL             22 (st)
+                LOAD_ATTR               24 (S_ISDIR)
+                PUSH_NULL
+                LOAD_FAST_CHECK         11 (orig_st)
+                LOAD_ATTR               26 (st_mode)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L10)
+
+ 531            RETURN_CONST             0 (None)
+
+ 532   L10:     LOAD_GLOBAL             28 (path)
+                LOAD_ATTR               30 (samestat)
+                PUSH_NULL
+                LOAD_FAST_CHECK         11 (orig_st)
+                LOAD_GLOBAL             11 (stat + NULL)
+                LOAD_DEREF              18 (topfd)
+                CALL                     1
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L11)
+
+ 533            RETURN_CONST             0 (None)
+
+ 535   L11:     LOAD_GLOBAL             33 (scandir + NULL)
+                LOAD_DEREF              18 (topfd)
+                CALL                     1
+                STORE_FAST              13 (scandir_it)
+
+ 536            BUILD_LIST               0
+                STORE_FAST              14 (dirs)
+
+ 537            BUILD_LIST               0
+                STORE_FAST              15 (nondirs)
+
+ 538            LOAD_FAST                2 (topdown)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         7 (to L12)
+                LOAD_FAST                4 (follow_symlinks)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L13)
+       L12:     LOAD_CONST               0 (None)
+                JUMP_FORWARD             1 (to L14)
+       L13:     BUILD_LIST               0
+       L14:     STORE_FAST              16 (entries)
+
+ 539            LOAD_FAST               13 (scandir_it)
+                GET_ITER
+       L15:     FOR_ITER               113 (to L22)
+                STORE_FAST              10 (entry)
+
+ 540            LOAD_FAST               10 (entry)
+                LOAD_ATTR               34 (name)
+                STORE_FAST              17 (name)
+
+ 541            LOAD_FAST                1 (isbytes)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L16)
+
+ 542            LOAD_GLOBAL             37 (fsencode + NULL)
+                LOAD_FAST               17 (name)
+                CALL                     1
+                STORE_FAST              17 (name)
+
+ 543   L16:     NOP
+
+ 544   L17:     LOAD_FAST               10 (entry)
+                LOAD_ATTR               39 (is_dir + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       41 (to L20)
+
+ 545            LOAD_FAST               14 (dirs)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST               17 (name)
+                CALL                     1
+                POP_TOP
+
+ 546            LOAD_FAST               16 (entries)
+                POP_JUMP_IF_NONE        19 (to L19)
+
+ 547            LOAD_FAST               16 (entries)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST               10 (entry)
+                CALL                     1
+                POP_TOP
+       L18:     JUMP_BACKWARD           94 (to L15)
+
+ 546   L19:     JUMP_BACKWARD           96 (to L15)
+
+ 549   L20:     LOAD_FAST               15 (nondirs)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST               17 (name)
+                CALL                     1
+                POP_TOP
+       L21:     JUMP_BACKWARD          115 (to L15)
+
+ 539   L22:     END_FOR
+                POP_TOP
+
+ 558            LOAD_FAST                2 (topdown)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        8 (to L23)
+
+ 559            LOAD_DEREF              19 (toppath)
+                LOAD_FAST_LOAD_FAST    239 (dirs, nondirs)
+                LOAD_DEREF              18 (topfd)
+                BUILD_TUPLE              4
+                YIELD_VALUE              0
+                RESUME                   5
+                POP_TOP
+                JUMP_FORWARD            26 (to L24)
+
+ 561   L23:     LOAD_FAST                0 (stack)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_GLOBAL              6 (_fwalk_yield)
+                LOAD_DEREF              19 (toppath)
+                LOAD_FAST_LOAD_FAST    239 (dirs, nondirs)
+                LOAD_DEREF              18 (topfd)
+                BUILD_TUPLE              4
+                BUILD_TUPLE              2
+                CALL                     1
+                POP_TOP
+
+ 563   L24:     LOAD_GLOBAL             28 (path)
+                LOAD_ATTR               42 (join)
+                PUSH_NULL
+                LOAD_DEREF              19 (toppath)
+                LOAD_DEREF              19 (toppath)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               5 (0)
+                BINARY_SLICE
+                CALL                     2
+                STORE_DEREF             19 (toppath)
+
+ 564            LOAD_FAST               16 (entries)
+                POP_JUMP_IF_NOT_NONE    35 (to L25)
+
+ 565            LOAD_FAST                0 (stack)
+                LOAD_ATTR               45 (extend + NULL|self)
+                LOAD_FAST               18 (topfd)
+                LOAD_FAST               19 (toppath)
+                BUILD_TUPLE              2
+                LOAD_CONST               6 (<code object <genexpr> at 0x0000020262210E00, file "os.py", line 565>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 567            LOAD_FAST               14 (dirs)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               7 (-1)
+                BUILD_SLICE              3
+                BINARY_SUBSCR
+                GET_ITER
+
+ 565            CALL                     0
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 569   L25:     LOAD_FAST                0 (stack)
+                LOAD_ATTR               45 (extend + NULL|self)
+                LOAD_FAST               18 (topfd)
+                LOAD_FAST               19 (toppath)
+                BUILD_TUPLE              2
+                LOAD_CONST               8 (<code object <genexpr> at 0x0000020262212230, file "os.py", line 569>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 571            LOAD_GLOBAL             47 (zip + NULL)
+                LOAD_FAST               14 (dirs)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               7 (-1)
+                BUILD_SLICE              3
+                BINARY_SUBSCR
+                LOAD_FAST               16 (entries)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               7 (-1)
+                BUILD_SLICE              3
+                BINARY_SUBSCR
+                CALL                     2
+                GET_ITER
+
+ 569            CALL                     0
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L26:     PUSH_EXC_INFO
+
+ 522            LOAD_GLOBAL             18 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       29 (to L31)
+                STORE_FAST              12 (err)
+
+ 523   L27:     LOAD_FAST                7 (isroot)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        1 (to L28)
+
+ 524            RAISE_VARARGS            0
+
+ 525   L28:     LOAD_FAST                3 (onerror)
+                POP_JUMP_IF_NONE         8 (to L29)
+
+ 526            LOAD_FAST                3 (onerror)
+                PUSH_NULL
+                LOAD_FAST               12 (err)
+                CALL                     1
+                POP_TOP
+
+ 527   L29:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST              12 (err)
+                DELETE_FAST             12 (err)
+                RETURN_CONST             0 (None)
+
+  --   L30:     LOAD_CONST               0 (None)
+                STORE_FAST              12 (err)
+                DELETE_FAST             12 (err)
+                RERAISE                  1
+
+ 522   L31:     RERAISE                  0
+
+  --   L32:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L33:     PUSH_EXC_INFO
+
+ 550            LOAD_GLOBAL             18 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       67 (to L43)
+                POP_TOP
+
+ 551   L34:     NOP
+
+ 553   L35:     LOAD_FAST               10 (entry)
+                LOAD_ATTR               41 (is_symlink + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       21 (to L37)
+
+ 554            LOAD_FAST               15 (nondirs)
+                LOAD_ATTR               21 (append + NULL|self)
+                LOAD_FAST               17 (name)
+                CALL                     1
+                POP_TOP
+       L36:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          368 (to L15)
+
+ 553   L37:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          372 (to L15)
+
+  --   L38:     PUSH_EXC_INFO
+
+ 555            LOAD_GLOBAL             18 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L41)
+                POP_TOP
+
+ 556   L39:     POP_EXCEPT
+       L40:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          387 (to L15)
+
+ 555   L41:     RERAISE                  0
+
+  --   L42:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 550   L43:     RERAISE                  0
+
+  --   L44:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L45:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L45 [0] lasti
+  L6 to L9 -> L26 [0]
+  L9 to L16 -> L45 [0] lasti
+  L17 to L18 -> L33 [1]
+  L18 to L20 -> L45 [0] lasti
+  L20 to L21 -> L33 [1]
+  L21 to L26 -> L45 [0] lasti
+  L26 to L27 -> L32 [1] lasti
+  L27 to L29 -> L30 [1] lasti
+  L29 to L30 -> L45 [0] lasti
+  L30 to L32 -> L32 [1] lasti
+  L32 to L33 -> L45 [0] lasti
+  L33 to L34 -> L44 [2] lasti
+  L35 to L36 -> L38 [2]
+  L36 to L38 -> L45 [0] lasti
+  L38 to L39 -> L42 [3] lasti
+  L39 to L40 -> L44 [2] lasti
+  L40 to L41 -> L45 [0] lasti
+  L41 to L42 -> L42 [3] lasti
+  L42 to L44 -> L44 [2] lasti
+  L44 to L45 -> L45 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x0000020262210E00, file "os.py", line 565>:
+  --           COPY_FREE_VARS           2
+
+ 565           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 567           GET_ITER
+       L2:     FOR_ITER                21 (to L3)
+               STORE_FAST               1 (name)
+
+ 566           LOAD_GLOBAL              0 (_fwalk_walk)
+               LOAD_CONST               0 (False)
+               LOAD_DEREF               2 (topfd)
+               LOAD_DEREF               3 (toppath)
+               LOAD_FAST                1 (name)
+               BINARY_OP                0 (+)
+               LOAD_FAST                1 (name)
+               LOAD_CONST               1 (None)
+               BUILD_TUPLE              5
+               BUILD_TUPLE              2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           23 (to L2)
+
+ 567   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x0000020262212230, file "os.py", line 569>:
+  --           COPY_FREE_VARS           2
+
+ 569           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 571           GET_ITER
+       L2:     FOR_ITER                22 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (name, entry)
+
+ 570           LOAD_GLOBAL              0 (_fwalk_walk)
+               LOAD_CONST               0 (False)
+               LOAD_DEREF               3 (topfd)
+               LOAD_DEREF               4 (toppath)
+               LOAD_FAST                1 (name)
+               BINARY_OP                0 (+)
+               LOAD_FAST_LOAD_FAST     18 (name, entry)
+               BUILD_TUPLE              5
+               BUILD_TUPLE              2
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           24 (to L2)
+
+ 571   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object execl at 0x00000202622C48A0, file "os.py", line 575>:
+575           RESUME                   0
+
+580           LOAD_GLOBAL              1 (execv + NULL)
+              LOAD_FAST_LOAD_FAST      1 (file, args)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object execle at 0x0000020262279030, file "os.py", line 582>:
+582           RESUME                   0
+
+587           LOAD_FAST                1 (args)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              STORE_FAST               2 (env)
+
+588           LOAD_GLOBAL              1 (execve + NULL)
+              LOAD_FAST_LOAD_FAST      1 (file, args)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               1 (-1)
+              BINARY_SLICE
+              LOAD_FAST                2 (env)
+              CALL                     3
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object execlp at 0x00000202622C4990, file "os.py", line 590>:
+590           RESUME                   0
+
+595           LOAD_GLOBAL              1 (execvp + NULL)
+              LOAD_FAST_LOAD_FAST      1 (file, args)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object execlpe at 0x000002026227A730, file "os.py", line 597>:
+597           RESUME                   0
+
+603           LOAD_FAST                1 (args)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              STORE_FAST               2 (env)
+
+604           LOAD_GLOBAL              1 (execvpe + NULL)
+              LOAD_FAST_LOAD_FAST      1 (file, args)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               1 (-1)
+              BINARY_SLICE
+              LOAD_FAST                2 (env)
+              CALL                     3
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object execvp at 0x00000202622C4C60, file "os.py", line 606>:
+606           RESUME                   0
+
+612           LOAD_GLOBAL              1 (_execvpe + NULL)
+              LOAD_FAST_LOAD_FAST      1 (file, args)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object execvpe at 0x00000202622C4D50, file "os.py", line 614>:
+614           RESUME                   0
+
+621           LOAD_GLOBAL              1 (_execvpe + NULL)
+              LOAD_FAST_LOAD_FAST      1 (file, args)
+              LOAD_FAST                2 (env)
+              CALL                     3
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object _execvpe at 0x00000202620045A0, file "os.py", line 625>:
+ 625            RESUME                   0
+
+ 626            LOAD_FAST                2 (env)
+                POP_JUMP_IF_NONE        10 (to L1)
+
+ 627            LOAD_GLOBAL              0 (execve)
+                STORE_FAST               3 (exec_func)
+
+ 628            LOAD_FAST_LOAD_FAST     18 (args, env)
+                BUILD_TUPLE              2
+                STORE_FAST               4 (argrest)
+                JUMP_FORWARD            15 (to L2)
+
+ 630    L1:     LOAD_GLOBAL              2 (execv)
+                STORE_FAST               3 (exec_func)
+
+ 631            LOAD_FAST                1 (args)
+                BUILD_TUPLE              1
+                STORE_FAST               4 (argrest)
+
+ 632            LOAD_GLOBAL              4 (environ)
+                STORE_FAST               2 (env)
+
+ 634    L2:     LOAD_GLOBAL              6 (path)
+                LOAD_ATTR                8 (dirname)
+                PUSH_NULL
+                LOAD_FAST                0 (file)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L3)
+
+ 635            LOAD_FAST                3 (exec_func)
+                PUSH_NULL
+                LOAD_FAST                0 (file)
+                BUILD_LIST               1
+                LOAD_FAST                4 (argrest)
+                LIST_EXTEND              1
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                CALL_FUNCTION_EX         0
+                POP_TOP
+
+ 636            RETURN_CONST             0 (None)
+
+ 637    L3:     LOAD_CONST               0 (None)
+                STORE_FAST               5 (saved_exc)
+
+ 638            LOAD_GLOBAL             11 (get_exec_path + NULL)
+                LOAD_FAST                2 (env)
+                CALL                     1
+                STORE_FAST               6 (path_list)
+
+ 639            LOAD_GLOBAL             12 (name)
+                LOAD_CONST               1 ('nt')
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       27 (to L4)
+
+ 640            LOAD_GLOBAL             15 (fsencode + NULL)
+                LOAD_FAST                0 (file)
+                CALL                     1
+                STORE_FAST               0 (file)
+
+ 641            LOAD_GLOBAL             17 (map + NULL)
+                LOAD_GLOBAL             14 (fsencode)
+                LOAD_FAST                6 (path_list)
+                CALL                     2
+                STORE_FAST               6 (path_list)
+
+ 642    L4:     LOAD_FAST                6 (path_list)
+                GET_ITER
+        L5:     FOR_ITER                35 (to L8)
+                STORE_FAST               7 (dir)
+
+ 643            LOAD_GLOBAL              6 (path)
+                LOAD_ATTR               18 (join)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    112 (dir, file)
+                CALL                     2
+                STORE_FAST               8 (fullname)
+
+ 644            NOP
+
+ 645    L6:     LOAD_FAST                3 (exec_func)
+                PUSH_NULL
+                LOAD_FAST                8 (fullname)
+                BUILD_LIST               1
+                LOAD_FAST                4 (argrest)
+                LIST_EXTEND              1
+                CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+                CALL_FUNCTION_EX         0
+                POP_TOP
+        L7:     JUMP_BACKWARD           37 (to L5)
+
+ 642    L8:     END_FOR
+                POP_TOP
+
+ 652            LOAD_FAST                5 (saved_exc)
+                POP_JUMP_IF_NONE         2 (to L9)
+
+ 653            LOAD_FAST                5 (saved_exc)
+                RAISE_VARARGS            1
+
+ 654    L9:     LOAD_FAST_CHECK         10 (last_exc)
+                RAISE_VARARGS            1
+
+  --   L10:     PUSH_EXC_INFO
+
+ 646            LOAD_GLOBAL             20 (FileNotFoundError)
+                LOAD_GLOBAL             22 (NotADirectoryError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       13 (to L14)
+                STORE_FAST               9 (e)
+
+ 647   L11:     LOAD_FAST                9 (e)
+                STORE_FAST              10 (last_exc)
+       L12:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               9 (e)
+                DELETE_FAST              9 (e)
+                JUMP_BACKWARD           70 (to L5)
+
+  --   L13:     LOAD_CONST               0 (None)
+                STORE_FAST               9 (e)
+                DELETE_FAST              9 (e)
+                RERAISE                  1
+
+ 648   L14:     LOAD_GLOBAL             24 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       24 (to L19)
+                STORE_FAST               9 (e)
+
+ 649   L15:     LOAD_FAST                9 (e)
+                STORE_FAST              10 (last_exc)
+
+ 650            LOAD_FAST                5 (saved_exc)
+                POP_JUMP_IF_NOT_NONE     8 (to L17)
+
+ 651            LOAD_FAST                9 (e)
+                STORE_FAST               5 (saved_exc)
+       L16:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               9 (e)
+                DELETE_FAST              9 (e)
+                JUMP_BACKWARD           96 (to L5)
+
+ 650   L17:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               9 (e)
+                DELETE_FAST              9 (e)
+                JUMP_BACKWARD          102 (to L5)
+
+  --   L18:     LOAD_CONST               0 (None)
+                STORE_FAST               9 (e)
+                DELETE_FAST              9 (e)
+                RERAISE                  1
+
+ 648   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L6 to L7 -> L10 [1]
+  L10 to L11 -> L20 [2] lasti
+  L11 to L12 -> L13 [2] lasti
+  L13 to L15 -> L20 [2] lasti
+  L15 to L16 -> L18 [2] lasti
+  L18 to L20 -> L20 [2] lasti
+
+Disassembly of <code object get_exec_path at 0x000002026209F200, file "os.py", line 657>:
+ 657            RESUME                   0
+
+ 667            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              0 (warnings)
+                STORE_FAST               1 (warnings)
+
+ 669            LOAD_FAST                0 (env)
+                POP_JUMP_IF_NOT_NONE     6 (to L1)
+
+ 670            LOAD_GLOBAL              2 (environ)
+                STORE_FAST               0 (env)
+
+ 674    L1:     LOAD_FAST                1 (warnings)
+                LOAD_ATTR                5 (catch_warnings + NULL|self)
+                CALL                     0
+                BEFORE_WITH
+        L2:     POP_TOP
+
+ 675            LOAD_FAST                1 (warnings)
+                LOAD_ATTR                7 (simplefilter + NULL|self)
+                LOAD_CONST               3 ('ignore')
+                LOAD_GLOBAL              8 (BytesWarning)
+                CALL                     2
+                POP_TOP
+
+ 677    L3:     NOP
+
+ 678    L4:     LOAD_FAST                0 (env)
+                LOAD_ATTR               11 (get + NULL|self)
+                LOAD_CONST               4 ('PATH')
+                CALL                     1
+                STORE_FAST               2 (path_list)
+
+ 682    L5:     LOAD_GLOBAL             14 (supports_bytes_environ)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       57 (to L11)
+
+ 683    L6:     NOP
+
+ 684    L7:     LOAD_FAST                0 (env)
+                LOAD_CONST               5 (b'PATH')
+                BINARY_SUBSCR
+                STORE_FAST               3 (path_listb)
+
+ 688    L8:     LOAD_FAST                2 (path_list)
+                POP_JUMP_IF_NONE        11 (to L9)
+
+ 689            LOAD_GLOBAL             17 (ValueError + NULL)
+
+ 690            LOAD_CONST               6 ("env cannot contain 'PATH' and b'PATH' keys")
+
+ 689            CALL                     1
+                RAISE_VARARGS            1
+
+ 691    L9:     LOAD_FAST                3 (path_listb)
+                STORE_FAST               2 (path_list)
+
+ 693   L10:     LOAD_FAST                2 (path_list)
+                POP_JUMP_IF_NONE        32 (to L11)
+                LOAD_GLOBAL             21 (isinstance + NULL)
+                LOAD_FAST                2 (path_list)
+                LOAD_GLOBAL             22 (bytes)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L11)
+
+ 694            LOAD_GLOBAL             25 (fsdecode + NULL)
+                LOAD_FAST                2 (path_list)
+                CALL                     1
+                STORE_FAST               2 (path_list)
+
+ 674   L11:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+
+ 696   L12:     LOAD_FAST_CHECK          2 (path_list)
+                POP_JUMP_IF_NOT_NONE     6 (to L13)
+
+ 697            LOAD_GLOBAL             26 (defpath)
+                STORE_FAST               2 (path_list)
+
+ 698   L13:     LOAD_FAST                2 (path_list)
+                LOAD_ATTR               29 (split + NULL|self)
+                LOAD_GLOBAL             30 (pathsep)
+                CALL                     1
+                RETURN_VALUE
+
+  --   L14:     PUSH_EXC_INFO
+
+ 679            LOAD_GLOBAL             12 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L16)
+                POP_TOP
+
+ 680            LOAD_CONST               2 (None)
+                STORE_FAST               2 (path_list)
+       L15:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 120 (to L5)
+
+ 679   L16:     RERAISE                  0
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L18:     PUSH_EXC_INFO
+
+ 685            LOAD_GLOBAL             18 (KeyError)
+                LOAD_GLOBAL             12 (TypeError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L20)
+                POP_TOP
+
+ 686   L19:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 109 (to L10)
+
+ 685   L20:     RERAISE                  0
+
+  --   L21:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 674   L22:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L23)
+                RERAISE                  2
+       L23:     POP_TOP
+       L24:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 84 (to L12)
+
+  --   L25:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L22 [1] lasti
+  L4 to L5 -> L14 [1]
+  L5 to L6 -> L22 [1] lasti
+  L7 to L8 -> L18 [1]
+  L8 to L11 -> L22 [1] lasti
+  L14 to L15 -> L17 [2] lasti
+  L15 to L16 -> L22 [1] lasti
+  L16 to L17 -> L17 [2] lasti
+  L17 to L18 -> L22 [1] lasti
+  L18 to L19 -> L21 [2] lasti
+  L19 to L20 -> L22 [1] lasti
+  L20 to L21 -> L21 [2] lasti
+  L21 to L22 -> L22 [1] lasti
+  L22 to L24 -> L25 [3] lasti
+
+Disassembly of <code object _Environ at 0x000002026221B470, file "os.py", line 704>:
+704           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_Environ')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (704)
+              STORE_NAME               3 (__firstlineno__)
+
+705           LOAD_CONST               2 (<code object __init__ at 0x00000202622CCF10, file "os.py", line 705>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+712           LOAD_CONST               3 (<code object __getitem__ at 0x000002026226DA50, file "os.py", line 712>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__getitem__)
+
+720           LOAD_CONST               4 (<code object __setitem__ at 0x000002026222B8A0, file "os.py", line 720>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__setitem__)
+
+726           LOAD_CONST               5 (<code object __delitem__ at 0x000002026226DBB0, file "os.py", line 726>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__delitem__)
+
+735           LOAD_CONST               6 (<code object __iter__ at 0x00000202621E35F0, file "os.py", line 735>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__iter__)
+
+741           LOAD_CONST               7 (<code object __len__ at 0x000002026227A930, file "os.py", line 741>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (__len__)
+
+744           LOAD_CONST               8 (<code object __repr__ at 0x00000202621E3C30, file "os.py", line 744>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (__repr__)
+
+751           LOAD_CONST               9 (<code object copy at 0x000002026227EA30, file "os.py", line 751>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (copy)
+
+754           LOAD_CONST              10 (<code object setdefault at 0x00000202622C4E40, file "os.py", line 754>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (setdefault)
+
+759           LOAD_CONST              11 (<code object __ior__ at 0x00000202622C4F30, file "os.py", line 759>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (__ior__)
+
+763           LOAD_CONST              12 (<code object __or__ at 0x00000202622D8170, file "os.py", line 763>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (__or__)
+
+770           LOAD_CONST              13 (<code object __ror__ at 0x00000202622D82B0, file "os.py", line 770>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (__ror__)
+              LOAD_CONST              14 (('_data', 'decodekey', 'decodevalue', 'encodekey', 'encodevalue'))
+              STORE_NAME              16 (__static_attributes__)
+              RETURN_CONST            15 (None)
+
+Disassembly of <code object __init__ at 0x00000202622CCF10, file "os.py", line 705>:
+705           RESUME                   0
+
+706           LOAD_FAST_LOAD_FAST     32 (encodekey, self)
+              STORE_ATTR               0 (encodekey)
+
+707           LOAD_FAST_LOAD_FAST     48 (decodekey, self)
+              STORE_ATTR               1 (decodekey)
+
+708           LOAD_FAST_LOAD_FAST     64 (encodevalue, self)
+              STORE_ATTR               2 (encodevalue)
+
+709           LOAD_FAST_LOAD_FAST     80 (decodevalue, self)
+              STORE_ATTR               3 (decodevalue)
+
+710           LOAD_FAST_LOAD_FAST     16 (data, self)
+              STORE_ATTR               4 (_data)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __getitem__ at 0x000002026226DA50, file "os.py", line 712>:
+ 712           RESUME                   0
+
+ 713           NOP
+
+ 714   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_data)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                3 (encodekey + NULL|self)
+               LOAD_FAST                1 (key)
+               CALL                     1
+               BINARY_SUBSCR
+               STORE_FAST               2 (value)
+
+ 718   L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (decodevalue + NULL|self)
+               LOAD_FAST                2 (value)
+               CALL                     1
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 715           LOAD_GLOBAL              4 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       13 (to L4)
+               POP_TOP
+
+ 717           LOAD_GLOBAL              5 (KeyError + NULL)
+               LOAD_FAST                1 (key)
+               CALL                     1
+               LOAD_CONST               0 (None)
+               RAISE_VARARGS            2
+
+ 715   L4:     RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L5 -> L5 [1] lasti
+
+Disassembly of <code object __setitem__ at 0x000002026222B8A0, file "os.py", line 720>:
+720           RESUME                   0
+
+721           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (encodekey + NULL|self)
+              LOAD_FAST                1 (key)
+              CALL                     1
+              STORE_FAST               1 (key)
+
+722           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (encodevalue + NULL|self)
+              LOAD_FAST                2 (value)
+              CALL                     1
+              STORE_FAST               2 (value)
+
+723           LOAD_GLOBAL              5 (putenv + NULL)
+              LOAD_FAST_LOAD_FAST     18 (key, value)
+              CALL                     2
+              POP_TOP
+
+724           LOAD_FAST_LOAD_FAST     32 (value, self)
+              LOAD_ATTR                6 (_data)
+              LOAD_FAST                1 (key)
+              STORE_SUBSCR
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __delitem__ at 0x000002026226DBB0, file "os.py", line 726>:
+ 726           RESUME                   0
+
+ 727           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (encodekey + NULL|self)
+               LOAD_FAST                1 (key)
+               CALL                     1
+               STORE_FAST               2 (encodedkey)
+
+ 728           LOAD_GLOBAL              3 (unsetenv + NULL)
+               LOAD_FAST                2 (encodedkey)
+               CALL                     1
+               POP_TOP
+
+ 729           NOP
+
+ 730   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (_data)
+               LOAD_FAST                2 (encodedkey)
+               DELETE_SUBSCR
+       L2:     RETURN_CONST             0 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+ 731           LOAD_GLOBAL              6 (KeyError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       13 (to L4)
+               POP_TOP
+
+ 733           LOAD_GLOBAL              7 (KeyError + NULL)
+               LOAD_FAST                1 (key)
+               CALL                     1
+               LOAD_CONST               0 (None)
+               RAISE_VARARGS            2
+
+ 731   L4:     RERAISE                  0
+
+  --   L5:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L5 -> L5 [1] lasti
+
+Disassembly of <code object __iter__ at 0x00000202621E35F0, file "os.py", line 735>:
+ 735           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+ 737           LOAD_GLOBAL              1 (list + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_data)
+               CALL                     1
+               STORE_FAST               1 (keys)
+
+ 738           LOAD_FAST                1 (keys)
+               GET_ITER
+       L2:     FOR_ITER                22 (to L3)
+               STORE_FAST               2 (key)
+
+ 739           LOAD_FAST                0 (self)
+               LOAD_ATTR                5 (decodekey + NULL|self)
+               LOAD_FAST                2 (key)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           24 (to L2)
+
+ 738   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object __len__ at 0x000002026227A930, file "os.py", line 741>:
+741           RESUME                   0
+
+742           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_data)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __repr__ at 0x00000202621E3C30, file "os.py", line 744>:
+  --           MAKE_CELL                0 (self)
+
+ 744           RESUME                   0
+
+ 745           LOAD_CONST               1 (', ')
+               LOAD_ATTR                1 (join + NULL|self)
+               LOAD_FAST                0 (self)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object <genexpr> at 0x00000202621E39B0, file "os.py", line 745>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+ 747           LOAD_DEREF               0 (self)
+               LOAD_ATTR                2 (_data)
+               LOAD_ATTR                5 (items + NULL|self)
+               CALL                     0
+               GET_ITER
+
+ 745           CALL                     0
+               CALL                     1
+               STORE_FAST               1 (formatted_items)
+
+ 749           LOAD_CONST               3 ('environ({')
+               LOAD_FAST                1 (formatted_items)
+               FORMAT_SIMPLE
+               LOAD_CONST               4 ('})')
+               BUILD_STRING             3
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000202621E39B0, file "os.py", line 745>:
+  --           COPY_FREE_VARS           1
+
+ 745           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+ 747           GET_ITER
+       L2:     FOR_ITER                46 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (key, value)
+
+ 746           LOAD_DEREF               3 (self)
+               LOAD_ATTR                1 (decodekey + NULL|self)
+               LOAD_FAST                1 (key)
+               CALL                     1
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               0 (': ')
+               LOAD_DEREF               3 (self)
+               LOAD_ATTR                3 (decodevalue + NULL|self)
+               LOAD_FAST                2 (value)
+               CALL                     1
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             3
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           48 (to L2)
+
+ 747   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object copy at 0x000002026227EA30, file "os.py", line 751>:
+751           RESUME                   0
+
+752           LOAD_GLOBAL              1 (dict + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object setdefault at 0x00000202622C4E40, file "os.py", line 754>:
+754           RESUME                   0
+
+755           LOAD_FAST_LOAD_FAST     16 (key, self)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        4 (to L1)
+
+756           LOAD_FAST_LOAD_FAST     32 (value, self)
+              LOAD_FAST                1 (key)
+              STORE_SUBSCR
+
+757   L1:     LOAD_FAST_LOAD_FAST      1 (self, key)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+Disassembly of <code object __ior__ at 0x00000202622C4F30, file "os.py", line 759>:
+759           RESUME                   0
+
+760           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (update + NULL|self)
+              LOAD_FAST                1 (other)
+              CALL                     1
+              POP_TOP
+
+761           LOAD_FAST                0 (self)
+              RETURN_VALUE
+
+Disassembly of <code object __or__ at 0x00000202622D8170, file "os.py", line 763>:
+763           RESUME                   0
+
+764           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (other)
+              LOAD_GLOBAL              2 (Mapping)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+
+765           LOAD_GLOBAL              4 (NotImplemented)
+              RETURN_VALUE
+
+766   L1:     LOAD_GLOBAL              7 (dict + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              STORE_FAST               2 (new)
+
+767           LOAD_FAST                2 (new)
+              LOAD_ATTR                9 (update + NULL|self)
+              LOAD_FAST                1 (other)
+              CALL                     1
+              POP_TOP
+
+768           LOAD_FAST                2 (new)
+              RETURN_VALUE
+
+Disassembly of <code object __ror__ at 0x00000202622D82B0, file "os.py", line 770>:
+770           RESUME                   0
+
+771           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                1 (other)
+              LOAD_GLOBAL              2 (Mapping)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+
+772           LOAD_GLOBAL              4 (NotImplemented)
+              RETURN_VALUE
+
+773   L1:     LOAD_GLOBAL              7 (dict + NULL)
+              LOAD_FAST                1 (other)
+              CALL                     1
+              STORE_FAST               2 (new)
+
+774           LOAD_FAST                2 (new)
+              LOAD_ATTR                9 (update + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+
+775           LOAD_FAST                2 (new)
+              RETURN_VALUE
+
+Disassembly of <code object _createenviron at 0x00000202621FCCE0, file "os.py", line 777>:
+  --           MAKE_CELL                6 (encode)
+               MAKE_CELL                7 (encoding)
+
+ 777           RESUME                   0
+
+ 778           LOAD_GLOBAL              0 (name)
+               LOAD_CONST               1 ('nt')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       59 (to L3)
+
+ 780           LOAD_CONST               2 (<code object check_str at 0x00000202622D83F0, file "os.py", line 780>)
+               MAKE_FUNCTION
+               STORE_FAST               0 (check_str)
+
+ 784           LOAD_FAST                0 (check_str)
+               STORE_DEREF              6 (encode)
+
+ 785           LOAD_GLOBAL              2 (str)
+               STORE_FAST               1 (decode)
+
+ 786           LOAD_FAST                6 (encode)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object encodekey at 0x000002026227AD30, file "os.py", line 786>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               2 (encodekey)
+
+ 788           BUILD_MAP                0
+               STORE_FAST               3 (data)
+
+ 789           LOAD_GLOBAL              4 (environ)
+               LOAD_ATTR                7 (items + NULL|self)
+               CALL                     0
+               GET_ITER
+       L1:     FOR_ITER                15 (to L2)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   69 (key, value)
+
+ 790           LOAD_FAST_LOAD_FAST     83 (value, data)
+               LOAD_FAST                2 (encodekey)
+               PUSH_NULL
+               LOAD_FAST                4 (key)
+               CALL                     1
+               STORE_SUBSCR
+               JUMP_BACKWARD           17 (to L1)
+
+ 789   L2:     END_FOR
+               POP_TOP
+               JUMP_FORWARD            41 (to L4)
+
+ 793   L3:     LOAD_GLOBAL              8 (sys)
+               LOAD_ATTR               10 (getfilesystemencoding)
+               PUSH_NULL
+               CALL                     0
+               STORE_DEREF              7 (encoding)
+
+ 794           LOAD_FAST                7 (encoding)
+               BUILD_TUPLE              1
+               LOAD_CONST               4 (<code object encode at 0x000002026226DD10, file "os.py", line 794>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              6 (encode)
+
+ 798           LOAD_FAST                7 (encoding)
+               BUILD_TUPLE              1
+               LOAD_CONST               5 (<code object decode at 0x00000202622C5020, file "os.py", line 798>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (decode)
+
+ 800           LOAD_DEREF               6 (encode)
+               STORE_FAST               2 (encodekey)
+
+ 801           LOAD_GLOBAL              4 (environ)
+               STORE_FAST               3 (data)
+
+ 802   L4:     LOAD_GLOBAL             13 (_Environ + NULL)
+               LOAD_FAST                3 (data)
+
+ 803           LOAD_FAST_LOAD_FAST     33 (encodekey, decode)
+
+ 804           LOAD_DEREF               6 (encode)
+               LOAD_FAST                1 (decode)
+
+ 802           CALL                     5
+               RETURN_VALUE
+
+Disassembly of <code object check_str at 0x00000202622D83F0, file "os.py", line 780>:
+780           RESUME                   0
+
+781           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (value)
+              LOAD_GLOBAL              2 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        33 (to L1)
+
+782           LOAD_GLOBAL              5 (TypeError + NULL)
+              LOAD_CONST               1 ('str expected, not %s')
+              LOAD_GLOBAL              7 (type + NULL)
+              LOAD_FAST                0 (value)
+              CALL                     1
+              LOAD_ATTR                8 (__name__)
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+783   L1:     LOAD_FAST                0 (value)
+              RETURN_VALUE
+
+Disassembly of <code object encodekey at 0x000002026227AD30, file "os.py", line 786>:
+  --           COPY_FREE_VARS           1
+
+ 786           RESUME                   0
+
+ 787           LOAD_DEREF               1 (encode)
+               PUSH_NULL
+               LOAD_FAST                0 (key)
+               CALL                     1
+               LOAD_ATTR                1 (upper + NULL|self)
+               CALL                     0
+               RETURN_VALUE
+
+Disassembly of <code object encode at 0x000002026226DD10, file "os.py", line 794>:
+  --           COPY_FREE_VARS           1
+
+ 794           RESUME                   0
+
+ 795           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                0 (value)
+               LOAD_GLOBAL              2 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        33 (to L1)
+
+ 796           LOAD_GLOBAL              5 (TypeError + NULL)
+               LOAD_CONST               1 ('str expected, not %s')
+               LOAD_GLOBAL              7 (type + NULL)
+               LOAD_FAST                0 (value)
+               CALL                     1
+               LOAD_ATTR                8 (__name__)
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+ 797   L1:     LOAD_FAST                0 (value)
+               LOAD_ATTR               11 (encode + NULL|self)
+               LOAD_DEREF               1 (encoding)
+               LOAD_CONST               2 ('surrogateescape')
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object decode at 0x00000202622C5020, file "os.py", line 798>:
+  --           COPY_FREE_VARS           1
+
+ 798           RESUME                   0
+
+ 799           LOAD_FAST                0 (value)
+               LOAD_ATTR                1 (decode + NULL|self)
+               LOAD_DEREF               1 (encoding)
+               LOAD_CONST               1 ('surrogateescape')
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object getenv at 0x000002026227B230, file "os.py", line 811>:
+811           RESUME                   0
+
+815           LOAD_GLOBAL              0 (environ)
+              LOAD_ATTR                3 (get + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (key, default)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _check_bytes at 0x00000202622D8530, file "os.py", line 821>:
+821           RESUME                   0
+
+822           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (value)
+              LOAD_GLOBAL              2 (bytes)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE        33 (to L1)
+
+823           LOAD_GLOBAL              5 (TypeError + NULL)
+              LOAD_CONST               1 ('bytes expected, not %s')
+              LOAD_GLOBAL              7 (type + NULL)
+              LOAD_FAST                0 (value)
+              CALL                     1
+              LOAD_ATTR                8 (__name__)
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+824   L1:     LOAD_FAST                0 (value)
+              RETURN_VALUE
+
+Disassembly of <code object getenvb at 0x000002026227B330, file "os.py", line 832>:
+832           RESUME                   0
+
+836           LOAD_GLOBAL              0 (environb)
+              LOAD_ATTR                3 (get + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (key, default)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object _fscodec at 0x000002026222B9F0, file "os.py", line 840>:
+  --           MAKE_CELL                2 (encoding)
+               MAKE_CELL                3 (errors)
+
+ 840           RESUME                   0
+
+ 841           LOAD_GLOBAL              0 (sys)
+               LOAD_ATTR                2 (getfilesystemencoding)
+               PUSH_NULL
+               CALL                     0
+               STORE_DEREF              2 (encoding)
+
+ 842           LOAD_GLOBAL              0 (sys)
+               LOAD_ATTR                4 (getfilesystemencodeerrors)
+               PUSH_NULL
+               CALL                     0
+               STORE_DEREF              3 (errors)
+
+ 844           LOAD_FAST                2 (encoding)
+               LOAD_FAST                3 (errors)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object fsencode at 0x00000202622D8670, file "os.py", line 844>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               0 (fsencode)
+
+ 856           LOAD_FAST                2 (encoding)
+               LOAD_FAST                3 (errors)
+               BUILD_TUPLE              2
+               LOAD_CONST               2 (<code object fsdecode at 0x00000202622D87B0, file "os.py", line 856>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (fsdecode)
+
+ 868           LOAD_FAST_LOAD_FAST      1 (fsencode, fsdecode)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object fsencode at 0x00000202622D8670, file "os.py", line 844>:
+  --           COPY_FREE_VARS           2
+
+ 844           RESUME                   0
+
+ 850           LOAD_GLOBAL              1 (fspath + NULL)
+               LOAD_FAST                0 (filename)
+               CALL                     1
+               STORE_FAST               0 (filename)
+
+ 851           LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_FAST                0 (filename)
+               LOAD_GLOBAL              4 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L1)
+
+ 852           LOAD_FAST                0 (filename)
+               LOAD_ATTR                7 (encode + NULL|self)
+               LOAD_DEREF               1 (encoding)
+               LOAD_DEREF               2 (errors)
+               CALL                     2
+               RETURN_VALUE
+
+ 854   L1:     LOAD_FAST                0 (filename)
+               RETURN_VALUE
+
+Disassembly of <code object fsdecode at 0x00000202622D87B0, file "os.py", line 856>:
+  --           COPY_FREE_VARS           2
+
+ 856           RESUME                   0
+
+ 862           LOAD_GLOBAL              1 (fspath + NULL)
+               LOAD_FAST                0 (filename)
+               CALL                     1
+               STORE_FAST               0 (filename)
+
+ 863           LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_FAST                0 (filename)
+               LOAD_GLOBAL              4 (bytes)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L1)
+
+ 864           LOAD_FAST                0 (filename)
+               LOAD_ATTR                7 (decode + NULL|self)
+               LOAD_DEREF               1 (encoding)
+               LOAD_DEREF               2 (errors)
+               CALL                     2
+               RETURN_VALUE
+
+ 866   L1:     LOAD_FAST                0 (filename)
+               RETURN_VALUE
+
+Disassembly of <code object _spawnvef at 0x00000202620697E0, file "os.py", line 885>:
+ 885            RESUME                   0
+
+ 887            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                2 (args)
+                LOAD_GLOBAL              2 (tuple)
+                LOAD_GLOBAL              4 (list)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L1)
+
+ 888            LOAD_GLOBAL              7 (TypeError + NULL)
+                LOAD_CONST               1 ('argv must be a tuple or a list')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 889    L1:     LOAD_FAST                2 (args)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L2)
+                LOAD_FAST                2 (args)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L3)
+
+ 890    L2:     LOAD_GLOBAL              9 (ValueError + NULL)
+                LOAD_CONST               3 ('argv first element cannot be empty')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 891    L3:     LOAD_GLOBAL             11 (fork + NULL)
+                CALL                     0
+                STORE_FAST               5 (pid)
+
+ 892            LOAD_FAST                5 (pid)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        23 (to L8)
+
+ 894            NOP
+
+ 895    L4:     LOAD_FAST                3 (env)
+                POP_JUMP_IF_NOT_NONE     9 (to L6)
+
+ 896            LOAD_FAST                4 (func)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     18 (file, args)
+                CALL                     2
+                POP_TOP
+        L5:     RETURN_CONST             0 (None)
+
+ 898    L6:     LOAD_FAST                4 (func)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     18 (file, args)
+                LOAD_FAST                3 (env)
+                CALL                     3
+                POP_TOP
+        L7:     RETURN_CONST             0 (None)
+
+ 903    L8:     LOAD_FAST                0 (mode)
+                LOAD_GLOBAL             14 (P_NOWAIT)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L9)
+
+ 904            LOAD_FAST                5 (pid)
+                RETURN_VALUE
+
+ 905    L9:     NOP
+
+ 906            LOAD_GLOBAL             17 (waitpid + NULL)
+                LOAD_FAST                5 (pid)
+                LOAD_CONST               2 (0)
+                CALL                     2
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  103 (wpid, sts)
+
+ 907            LOAD_GLOBAL             19 (WIFSTOPPED + NULL)
+                LOAD_FAST                7 (sts)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L10)
+
+ 908            JUMP_BACKWARD           33 (to L9)
+
+ 910   L10:     LOAD_GLOBAL             21 (waitstatus_to_exitcode + NULL)
+                LOAD_FAST                7 (sts)
+                CALL                     1
+                RETURN_VALUE
+
+  --   L11:     PUSH_EXC_INFO
+
+ 899            POP_TOP
+
+ 900            LOAD_GLOBAL             13 (_exit + NULL)
+                LOAD_CONST               4 (127)
+                CALL                     1
+                POP_TOP
+       L12:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L4 to L5 -> L11 [0]
+  L6 to L7 -> L11 [0]
+  L11 to L12 -> L13 [1] lasti
+
+Disassembly of <code object spawnv at 0x00000202622C5110, file "os.py", line 912>:
+912           RESUME                   0
+
+919           LOAD_GLOBAL              1 (_spawnvef + NULL)
+              LOAD_FAST_LOAD_FAST      1 (mode, file)
+              LOAD_FAST                2 (args)
+              LOAD_CONST               1 (None)
+              LOAD_GLOBAL              2 (execv)
+              CALL                     5
+              RETURN_VALUE
+
+Disassembly of <code object spawnve at 0x00000202622C5200, file "os.py", line 921>:
+921           RESUME                   0
+
+929           LOAD_GLOBAL              1 (_spawnvef + NULL)
+              LOAD_FAST_LOAD_FAST      1 (mode, file)
+              LOAD_FAST_LOAD_FAST     35 (args, env)
+              LOAD_GLOBAL              2 (execve)
+              CALL                     5
+              RETURN_VALUE
+
+Disassembly of <code object spawnvp at 0x00000202622C52F0, file "os.py", line 933>:
+933           RESUME                   0
+
+941           LOAD_GLOBAL              1 (_spawnvef + NULL)
+              LOAD_FAST_LOAD_FAST      1 (mode, file)
+              LOAD_FAST                2 (args)
+              LOAD_CONST               1 (None)
+              LOAD_GLOBAL              2 (execvp)
+              CALL                     5
+              RETURN_VALUE
+
+Disassembly of <code object spawnvpe at 0x00000202622C53E0, file "os.py", line 943>:
+943           RESUME                   0
+
+951           LOAD_GLOBAL              1 (_spawnvef + NULL)
+              LOAD_FAST_LOAD_FAST      1 (mode, file)
+              LOAD_FAST_LOAD_FAST     35 (args, env)
+              LOAD_GLOBAL              2 (execvpe)
+              CALL                     5
+              RETURN_VALUE
+
+Disassembly of <code object spawnl at 0x00000202622C54D0, file "os.py", line 961>:
+961           RESUME                   0
+
+968           LOAD_GLOBAL              1 (spawnv + NULL)
+              LOAD_FAST_LOAD_FAST      1 (mode, file)
+              LOAD_FAST                2 (args)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object spawnle at 0x000002026227B430, file "os.py", line 970>:
+970           RESUME                   0
+
+978           LOAD_FAST                2 (args)
+              LOAD_CONST               1 (-1)
+              BINARY_SUBSCR
+              STORE_FAST               3 (env)
+
+979           LOAD_GLOBAL              1 (spawnve + NULL)
+              LOAD_FAST_LOAD_FAST      1 (mode, file)
+              LOAD_FAST                2 (args)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               1 (-1)
+              BINARY_SLICE
+              LOAD_FAST                3 (env)
+              CALL                     4
+              RETURN_VALUE
+
+Disassembly of <code object spawnlp at 0x00000202622C55C0, file "os.py", line 988>:
+988           RESUME                   0
+
+996           LOAD_GLOBAL              1 (spawnvp + NULL)
+              LOAD_FAST_LOAD_FAST      1 (mode, file)
+              LOAD_FAST                2 (args)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object spawnlpe at 0x000002026227B530, file "os.py", line 998>:
+ 998           RESUME                   0
+
+1006           LOAD_FAST                2 (args)
+               LOAD_CONST               1 (-1)
+               BINARY_SUBSCR
+               STORE_FAST               3 (env)
+
+1007           LOAD_GLOBAL              1 (spawnvpe + NULL)
+               LOAD_FAST_LOAD_FAST      1 (mode, file)
+               LOAD_FAST                2 (args)
+               LOAD_CONST               2 (None)
+               LOAD_CONST               1 (-1)
+               BINARY_SLICE
+               LOAD_FAST                3 (env)
+               CALL                     4
+               RETURN_VALUE
+
+Disassembly of <code object popen at 0x0000020262329B50, file "os.py", line 1016>:
+1016           RESUME                   0
+
+1017           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                0 (cmd)
+               LOAD_GLOBAL              2 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        23 (to L1)
+
+1018           LOAD_GLOBAL              5 (TypeError + NULL)
+               LOAD_CONST               1 ('invalid cmd type (%s, expected string)')
+               LOAD_GLOBAL              7 (type + NULL)
+               LOAD_FAST                0 (cmd)
+               CALL                     1
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+1019   L1:     LOAD_FAST                1 (mode)
+               LOAD_CONST               2 (('r', 'w'))
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       14 (to L2)
+
+1020           LOAD_GLOBAL              9 (ValueError + NULL)
+               LOAD_CONST               3 ('invalid mode %r')
+               LOAD_FAST                1 (mode)
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+1021   L2:     LOAD_FAST                2 (buffering)
+               LOAD_CONST               4 (0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         3 (to L3)
+               LOAD_FAST                2 (buffering)
+               POP_JUMP_IF_NOT_NONE    11 (to L4)
+
+1022   L3:     LOAD_GLOBAL              9 (ValueError + NULL)
+               LOAD_CONST               5 ('popen() does not support unbuffered streams')
+               CALL                     1
+               RAISE_VARARGS            1
+
+1023   L4:     LOAD_CONST               4 (0)
+               LOAD_CONST               0 (None)
+               IMPORT_NAME              5 (subprocess)
+               STORE_FAST               3 (subprocess)
+
+1024           LOAD_FAST                1 (mode)
+               LOAD_CONST               6 ('r')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       51 (to L5)
+
+1025           LOAD_FAST                3 (subprocess)
+               LOAD_ATTR               13 (Popen + NULL|self)
+               LOAD_FAST                0 (cmd)
+
+1026           LOAD_CONST               7 (True)
+               LOAD_CONST               7 (True)
+
+1027           LOAD_FAST                3 (subprocess)
+               LOAD_ATTR               14 (PIPE)
+
+1028           LOAD_FAST                2 (buffering)
+
+1025           LOAD_CONST               8 (('shell', 'text', 'stdout', 'bufsize'))
+               CALL_KW                  5
+               STORE_FAST               4 (proc)
+
+1029           LOAD_GLOBAL             17 (_wrap_close + NULL)
+               LOAD_FAST                4 (proc)
+               LOAD_ATTR               18 (stdout)
+               LOAD_FAST                4 (proc)
+               CALL                     2
+               RETURN_VALUE
+
+1031   L5:     LOAD_FAST                3 (subprocess)
+               LOAD_ATTR               13 (Popen + NULL|self)
+               LOAD_FAST                0 (cmd)
+
+1032           LOAD_CONST               7 (True)
+               LOAD_CONST               7 (True)
+
+1033           LOAD_FAST                3 (subprocess)
+               LOAD_ATTR               14 (PIPE)
+
+1034           LOAD_FAST                2 (buffering)
+
+1031           LOAD_CONST               9 (('shell', 'text', 'stdin', 'bufsize'))
+               CALL_KW                  5
+               STORE_FAST               4 (proc)
+
+1035           LOAD_GLOBAL             17 (_wrap_close + NULL)
+               LOAD_FAST                4 (proc)
+               LOAD_ATTR               20 (stdin)
+               LOAD_FAST                4 (proc)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object _wrap_close at 0x000002026227B930, file "os.py", line 1038>:
+1038           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_wrap_close')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (1038)
+               STORE_NAME               3 (__firstlineno__)
+
+1039           LOAD_CONST               2 (<code object __init__ at 0x00000202622C56B0, file "os.py", line 1039>)
+               MAKE_FUNCTION
+               STORE_NAME               4 (__init__)
+
+1042           LOAD_CONST               3 (<code object close at 0x00000202622ACE90, file "os.py", line 1042>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (close)
+
+1051           LOAD_CONST               4 (<code object __enter__ at 0x00000202622C9D70, file "os.py", line 1051>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__enter__)
+
+1053           LOAD_CONST               5 (<code object __exit__ at 0x00000202622C57A0, file "os.py", line 1053>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (__exit__)
+
+1055           LOAD_CONST               6 (<code object __getattr__ at 0x000002026227B730, file "os.py", line 1055>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (__getattr__)
+
+1057           LOAD_CONST               7 (<code object __iter__ at 0x000002026227B830, file "os.py", line 1057>)
+               MAKE_FUNCTION
+               STORE_NAME               9 (__iter__)
+               LOAD_CONST               8 (('_proc', '_stream'))
+               STORE_NAME              10 (__static_attributes__)
+               RETURN_CONST             9 (None)
+
+Disassembly of <code object __init__ at 0x00000202622C56B0, file "os.py", line 1039>:
+1039           RESUME                   0
+
+1040           LOAD_FAST_LOAD_FAST     16 (stream, self)
+               STORE_ATTR               0 (_stream)
+
+1041           LOAD_FAST_LOAD_FAST     32 (proc, self)
+               STORE_ATTR               1 (_proc)
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object close at 0x00000202622ACE90, file "os.py", line 1042>:
+1042           RESUME                   0
+
+1043           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_stream)
+               LOAD_ATTR                3 (close + NULL|self)
+               CALL                     0
+               POP_TOP
+
+1044           LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (_proc)
+               LOAD_ATTR                7 (wait + NULL|self)
+               CALL                     0
+               STORE_FAST               1 (returncode)
+
+1045           LOAD_FAST                1 (returncode)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L1)
+
+1046           RETURN_CONST             0 (None)
+
+1047   L1:     LOAD_GLOBAL              8 (name)
+               LOAD_CONST               2 ('nt')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        2 (to L2)
+
+1048           LOAD_FAST                1 (returncode)
+               RETURN_VALUE
+
+1050   L2:     LOAD_FAST                1 (returncode)
+               LOAD_CONST               3 (8)
+               BINARY_OP                3 (<<)
+               RETURN_VALUE
+
+Disassembly of <code object __enter__ at 0x00000202622C9D70, file "os.py", line 1051>:
+1051           RESUME                   0
+
+1052           LOAD_FAST                0 (self)
+               RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x00000202622C57A0, file "os.py", line 1053>:
+1053           RESUME                   0
+
+1054           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (close + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object __getattr__ at 0x000002026227B730, file "os.py", line 1055>:
+1055           RESUME                   0
+
+1056           LOAD_GLOBAL              1 (getattr + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_stream)
+               LOAD_FAST                1 (name)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object __iter__ at 0x000002026227B830, file "os.py", line 1057>:
+1057           RESUME                   0
+
+1058           LOAD_GLOBAL              1 (iter + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_stream)
+               CALL                     1
+               RETURN_VALUE
+
+Disassembly of <code object fdopen at 0x000002026229D610, file "os.py", line 1063>:
+1063           RESUME                   0
+
+1064           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                0 (fd)
+               LOAD_GLOBAL              2 (int)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE        23 (to L1)
+
+1065           LOAD_GLOBAL              5 (TypeError + NULL)
+               LOAD_CONST               1 ('invalid fd type (%s, expected integer)')
+               LOAD_GLOBAL              7 (type + NULL)
+               LOAD_FAST                0 (fd)
+               CALL                     1
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+1066   L1:     LOAD_CONST               2 (0)
+               LOAD_CONST               0 (None)
+               IMPORT_NAME              4 (io)
+               STORE_FAST               6 (io)
+
+1067           LOAD_CONST               3 ('b')
+               LOAD_FAST                1 (mode)
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       17 (to L2)
+
+1068           LOAD_FAST                6 (io)
+               LOAD_ATTR               11 (text_encoding + NULL|self)
+               LOAD_FAST                3 (encoding)
+               CALL                     1
+               STORE_FAST               3 (encoding)
+
+1069   L2:     LOAD_FAST                6 (io)
+               LOAD_ATTR               12 (open)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (fd, mode)
+               LOAD_FAST_LOAD_FAST     35 (buffering, encoding)
+               BUILD_LIST               4
+               LOAD_FAST                4 (args)
+               LIST_EXTEND              1
+               CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+               BUILD_MAP                0
+               LOAD_FAST                5 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               RETURN_VALUE
+
+Disassembly of <code object _fspath at 0x0000020262330AF0, file "os.py", line 1074>:
+1074            RESUME                   0
+
+1082            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                0 (path)
+                LOAD_GLOBAL              2 (str)
+                LOAD_GLOBAL              4 (bytes)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L1)
+
+1083            LOAD_FAST                0 (path)
+                RETURN_VALUE
+
+1087    L1:     LOAD_GLOBAL              7 (type + NULL)
+                LOAD_FAST                0 (path)
+                CALL                     1
+                STORE_FAST               1 (path_type)
+
+1088            NOP
+
+1089    L2:     LOAD_FAST                1 (path_type)
+                LOAD_ATTR                9 (__fspath__ + NULL|self)
+                LOAD_FAST                0 (path)
+                CALL                     1
+                STORE_FAST               2 (path_repr)
+
+1102    L3:     LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                2 (path_repr)
+                LOAD_GLOBAL              2 (str)
+                LOAD_GLOBAL              4 (bytes)
+                BUILD_TUPLE              2
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L4)
+
+1103            LOAD_FAST                2 (path_repr)
+                RETURN_VALUE
+
+1105    L4:     LOAD_GLOBAL             15 (TypeError + NULL)
+                LOAD_CONST               4 ('expected {}.__fspath__() to return str or bytes, not {}')
+
+1106            LOAD_ATTR               19 (format + NULL|self)
+                LOAD_FAST                1 (path_type)
+                LOAD_ATTR               16 (__name__)
+
+1107            LOAD_GLOBAL              7 (type + NULL)
+                LOAD_FAST                2 (path_repr)
+                CALL                     1
+                LOAD_ATTR               16 (__name__)
+
+1106            CALL                     2
+
+1105            CALL                     1
+                RAISE_VARARGS            1
+
+  --    L5:     PUSH_EXC_INFO
+
+1090            LOAD_GLOBAL             10 (AttributeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       43 (to L7)
+                POP_TOP
+
+1091            LOAD_GLOBAL             13 (hasattr + NULL)
+                LOAD_FAST                1 (path_type)
+                LOAD_CONST               1 ('__fspath__')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE        1 (to L6)
+
+1092            RAISE_VARARGS            0
+
+1094    L6:     LOAD_GLOBAL             15 (TypeError + NULL)
+                LOAD_CONST               2 ('expected str, bytes or os.PathLike object, not ')
+
+1095            LOAD_FAST                1 (path_type)
+                LOAD_ATTR               16 (__name__)
+
+1094            BINARY_OP                0 (+)
+                CALL                     1
+                RAISE_VARARGS            1
+
+1096    L7:     LOAD_GLOBAL             14 (TypeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       40 (to L9)
+                POP_TOP
+
+1097            LOAD_FAST                1 (path_type)
+                LOAD_ATTR                8 (__fspath__)
+                POP_JUMP_IF_NOT_NONE    25 (to L8)
+
+1098            LOAD_GLOBAL             15 (TypeError + NULL)
+                LOAD_CONST               2 ('expected str, bytes or os.PathLike object, not ')
+
+1099            LOAD_FAST                1 (path_type)
+                LOAD_ATTR               16 (__name__)
+
+1098            BINARY_OP                0 (+)
+                CALL                     1
+
+1099            LOAD_CONST               3 (None)
+
+1098            RAISE_VARARGS            2
+
+1101    L8:     RAISE_VARARGS            0
+
+1096    L9:     RERAISE                  0
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L5 [0]
+  L5 to L10 -> L10 [1] lasti
+
+Disassembly of <code object PathLike at 0x000002026221B6D0, file "os.py", line 1116>:
+1116           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('PathLike')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (1116)
+               STORE_NAME               3 (__firstlineno__)
+
+1118           LOAD_CONST               2 ('Abstract base class for implementing the file system path protocol.')
+               STORE_NAME               4 (__doc__)
+
+1120           LOAD_CONST               3 (())
+               STORE_NAME               5 (__slots__)
+
+1122           LOAD_NAME                6 (abc)
+               LOAD_ATTR               14 (abstractmethod)
+
+1123           LOAD_CONST               4 (<code object __fspath__ at 0x000002026227FAD0, file "os.py", line 1122>)
+               MAKE_FUNCTION
+
+1122           CALL                     0
+
+1123           STORE_NAME               8 (__fspath__)
+
+1127           LOAD_NAME                9 (classmethod)
+
+1128           LOAD_CONST               5 (<code object __subclasshook__ at 0x000002026227BA30, file "os.py", line 1127>)
+               MAKE_FUNCTION
+
+1127           CALL                     0
+
+1128           STORE_NAME              10 (__subclasshook__)
+
+1133           LOAD_NAME                9 (classmethod)
+               PUSH_NULL
+               LOAD_NAME               11 (GenericAlias)
+               CALL                     1
+               STORE_NAME              12 (__class_getitem__)
+               LOAD_CONST               3 (())
+               STORE_NAME              13 (__static_attributes__)
+               RETURN_CONST             6 (None)
+
+Disassembly of <code object __fspath__ at 0x000002026227FAD0, file "os.py", line 1122>:
+1122           RESUME                   0
+
+1125           LOAD_GLOBAL              0 (NotImplementedError)
+               RAISE_VARARGS            1
+
+Disassembly of <code object __subclasshook__ at 0x000002026227BA30, file "os.py", line 1127>:
+1127           RESUME                   0
+
+1129           LOAD_FAST                0 (cls)
+               LOAD_GLOBAL              0 (PathLike)
+               IS_OP                    0
+               POP_JUMP_IF_FALSE       12 (to L1)
+
+1130           LOAD_GLOBAL              3 (_check_methods + NULL)
+               LOAD_FAST                1 (subclass)
+               LOAD_CONST               1 ('__fspath__')
+               CALL                     2
+               RETURN_VALUE
+
+1131   L1:     LOAD_GLOBAL              4 (NotImplemented)
+               RETURN_VALUE
+
+Disassembly of <code object _AddedDllDirectory at 0x000002026227BB30, file "os.py", line 1137>:
+1137           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_AddedDllDirectory')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (1137)
+               STORE_NAME               3 (__firstlineno__)
+
+1138           LOAD_CONST               2 (<code object __init__ at 0x00000202622C5890, file "os.py", line 1138>)
+               MAKE_FUNCTION
+               STORE_NAME               4 (__init__)
+
+1142           LOAD_CONST               3 (<code object close at 0x00000202622CD020, file "os.py", line 1142>)
+               MAKE_FUNCTION
+               STORE_NAME               5 (close)
+
+1145           LOAD_CONST               4 (<code object __enter__ at 0x00000202622C9E40, file "os.py", line 1145>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (__enter__)
+
+1147           LOAD_CONST               5 (<code object __exit__ at 0x00000202622C5980, file "os.py", line 1147>)
+               MAKE_FUNCTION
+               STORE_NAME               7 (__exit__)
+
+1149           LOAD_CONST               6 (<code object __repr__ at 0x000002026221B800, file "os.py", line 1149>)
+               MAKE_FUNCTION
+               STORE_NAME               8 (__repr__)
+               LOAD_CONST               7 (('_cookie', '_remove_dll_directory', 'path'))
+               STORE_NAME               9 (__static_attributes__)
+               RETURN_CONST             8 (None)
+
+Disassembly of <code object __init__ at 0x00000202622C5890, file "os.py", line 1138>:
+1138           RESUME                   0
+
+1139           LOAD_FAST_LOAD_FAST     16 (path, self)
+               STORE_ATTR               0 (path)
+
+1140           LOAD_FAST_LOAD_FAST     32 (cookie, self)
+               STORE_ATTR               1 (_cookie)
+
+1141           LOAD_FAST_LOAD_FAST     48 (remove_dll_directory, self)
+               STORE_ATTR               2 (_remove_dll_directory)
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object close at 0x00000202622CD020, file "os.py", line 1142>:
+1142           RESUME                   0
+
+1143           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (_remove_dll_directory + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_cookie)
+               CALL                     1
+               POP_TOP
+
+1144           LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               2 (path)
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object __enter__ at 0x00000202622C9E40, file "os.py", line 1145>:
+1145           RESUME                   0
+
+1146           LOAD_FAST                0 (self)
+               RETURN_VALUE
+
+Disassembly of <code object __exit__ at 0x00000202622C5980, file "os.py", line 1147>:
+1147           RESUME                   0
+
+1148           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (close + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object __repr__ at 0x000002026221B800, file "os.py", line 1149>:
+1149           RESUME                   0
+
+1150           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (path)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       27 (to L1)
+
+1151           LOAD_CONST               1 ('<AddedDllDirectory({!r})>')
+               LOAD_ATTR                3 (format + NULL|self)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (path)
+               CALL                     1
+               RETURN_VALUE
+
+1152   L1:     RETURN_CONST             2 ('<AddedDllDirectory()>')
+
+Disassembly of <code object add_dll_directory at 0x000002026221B930, file "os.py", line 1154>:
+1154           RESUME                   0
+
+1164           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              0 (nt)
+               STORE_FAST               1 (nt)
+
+1165           LOAD_FAST                1 (nt)
+               LOAD_ATTR                2 (_add_dll_directory)
+               PUSH_NULL
+               LOAD_FAST                0 (path)
+               CALL                     1
+               STORE_FAST               2 (cookie)
+
+1166           LOAD_GLOBAL              5 (_AddedDllDirectory + NULL)
+
+1167           LOAD_FAST                0 (path)
+
+1168           LOAD_FAST                2 (cookie)
+
+1169           LOAD_FAST                1 (nt)
+               LOAD_ATTR                6 (_remove_dll_directory)
+
+1166           CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object process_cpu_count at 0x000002026227BC30, file "os.py", line 1174>:
+1174           RESUME                   0
+
+1181           LOAD_GLOBAL              1 (len + NULL)
+               LOAD_GLOBAL              3 (sched_getaffinity + NULL)
+               LOAD_CONST               1 (0)
+               CALL                     1
+               CALL                     1
+               RETURN_VALUE

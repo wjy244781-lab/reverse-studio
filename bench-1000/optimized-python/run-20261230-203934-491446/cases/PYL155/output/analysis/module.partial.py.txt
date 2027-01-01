@@ -1,0 +1,592 @@
+"""zipimport provides support for importing Python modules from Zip archives.
+
+This module exports two objects:
+- zipimporter: a class; its constructor takes a path to a Zip archive.
+- ZipImportError: exception raised by zipimporter objects. It's a
+  subclass of ImportError, so it can be caught as ImportError, too.
+
+It is usually not needed to use the zipimport module explicitly; it is
+used by the builtin import mechanism for sys.path items that are paths
+to Zip archives.
+"""
+import _frozen_importlib_external as _bootstrap_external
+from _frozen_importlib_external import _unpack_uint16, _unpack_uint32, _unpack_uint64
+import _frozen_importlib as _bootstrap
+import _imp
+import _io
+import marshal
+import sys
+import time
+import _warnings
+__all__ = [
+    'ZipImportError',
+    'zipimporter']
+path_sep = _bootstrap_external.path_sep
+alt_path_sep = _bootstrap_external.path_separators[1:]
+
+class ZipImportError(ImportError):
+    pass
+
+_zip_directory_cache = { }
+_module_type = type(sys)
+END_CENTRAL_DIR_SIZE = 22
+END_CENTRAL_DIR_SIZE_64 = 56
+END_CENTRAL_DIR_LOCATOR_SIZE_64 = 20
+STRING_END_ARCHIVE = b'PK\x05\x06'
+STRING_END_LOCATOR_64 = b'PK\x06\x07'
+STRING_END_ZIP_64 = b'PK\x06\x06'
+MAX_COMMENT_LEN = 65535
+MAX_UINT32 = 0xFFFFFFFF
+ZIP64_EXTRA_TAG = 1
+
+class zipimporter(_bootstrap_external._LoaderBasics):
+    """zipimporter(archivepath) -> zipimporter object
+
+Create a new zipimporter instance. 'archivepath' must be a path to
+a zipfile, or to a specific path inside a zipfile. For example, it can be
+'/tmp/myimport.zip', or '/tmp/myimport.zip/mydirectory', if mydirectory is a
+valid directory inside the archive.
+
+'ZipImportError is raised if 'archivepath' doesn't point to a valid Zip
+archive.
+
+The 'archive' attribute of zipimporter objects contains the name of the
+zipfile targeted.
+"""
+    
+    def __init__(self, path):
+        if not isinstance(path, str):
+            pass
+        raise TypeError(f'''expected str, not {type(path)!r}''')
+        if not path:
+            pass
+        raise 'archive path is empty'(path = path)
+        if alt_path_sep:
+            pass
+        path = path.replace(alt_path_sep, path_sep)
+        prefix = []
+        
+        try:
+            st = _bootstrap_external._path_stat(path)
+            if st.st_mode & 61440 != 32768:
+                pass
+            raise 'not a Zip file'(path = path)
+            if path not in _zip_directory_cache:
+                _zip_directory_cache[path] = _read_directory(path)
+            self.archive = path
+            self.prefix = _bootstrap_external._path_join(*prefix[::-1])
+            if self.prefix:
+                self.prefix += path_sep
+            return None
+            return None
+        except (OSError, ValueError):
+            (dirname, basename) = _bootstrap_external._path_split(path)
+            if dirname == path:
+                pass
+            raise 'not a Zip file'(path = path)
+            path = dirname
+            prefix.append(basename)
+
+        continue
+
+    
+    def find_spec(self, fullname, target = None):
+        '''Create a ModuleSpec for the specified module.
+
+Returns None if the module cannot be found.
+'''
+        module_info = _get_module_info(self, fullname)
+        if module_info is not None:
+            pass
+        return fullname(self, is_package = module_info)
+        modpath = _get_module_path(self, fullname)
+        if _is_dir(self, modpath):
+            path = f'''{self.archive}{path_sep}{modpath}'''
+            spec = None(name = fullname, loader = None, is_package = True)
+            spec.submodule_search_locations.append(path)
+        return spec
+
+    
+    def get_code(self, fullname):
+        """get_code(fullname) -> code object.
+
+Return the code object for the specified module. Raise ZipImportError
+if the module couldn't be imported.
+"""
+        (code, ispackage, modpath) = _get_module_code(self, fullname)
+        return code
+
+    
+    def get_data(self, pathname):
+        """get_data(pathname) -> string with file data.
+
+Return the data associated with 'pathname'. Raise OSError if
+the file wasn't found.
+"""
+        if alt_path_sep:
+            pass
+        pathname = pathname.replace(alt_path_sep, path_sep)
+        key = pathname
+        if pathname.startswith(self.archive + path_sep):
+            pass
+        key = pathname[len(self.archive + path_sep):]
+        
+        try:
+            toc_entry = self._get_files()[key]
+            return _get_data(self.archive, toc_entry)
+        except KeyError:
+            raise OSError(0, '', key)
+
+
+    
+    def get_filename(self, fullname):
+        """get_filename(fullname) -> filename string.
+
+Return the filename for the specified module or raise ZipImportError
+if it couldn't be imported.
+"""
+        (code, ispackage, modpath) = _get_module_code(self, fullname)
+        return modpath
+
+    
+    def get_source(self, fullname):
+        """get_source(fullname) -> source string.
+
+Return the source code for the specified module. Raise ZipImportError
+if the module couldn't be found, return None if the archive does
+contain the module, but has no source for it.
+"""
+        mi = _get_module_info(self, fullname)
+        if mi is None:
+            pass
+        raise f'''can\'t find module {fullname!r}'''(name = fullname)
+        path = _get_module_path(self, fullname)
+        
+        try:
+            toc_entry = self._get_files()[fullpath]
+            return _get_data(self.archive, toc_entry).decode()
+        except KeyError:
+            return None
+
+
+    
+    def is_package(self, fullname):
+        """is_package(fullname) -> bool.
+
+Return True if the module specified by fullname is a package.
+Raise ZipImportError if the module couldn't be found.
+"""
+        mi = _get_module_info(self, fullname)
+        if mi is None:
+            pass
+        raise f'''can\'t find module {fullname!r}'''(name = fullname)
+        return mi
+
+    
+    def load_module(self, fullname):
+        """load_module(fullname) -> module.
+
+Load the module specified by 'fullname'. 'fullname' must be the
+fully qualified (dotted) module name. It returns the imported
+module, or raises ZipImportError if it could not be imported.
+
+Deprecated since Python 3.10. Use exec_module() instead.
+"""
+        msg = 'zipimport.zipimporter.load_module() is deprecated and slated for removal in Python 3.12; use exec_module() instead'
+        _warnings.warn(msg, DeprecationWarning)
+        (code, ispackage, modpath) = _get_module_code(self, fullname)
+        mod = sys.modules.get(fullname)
+        if not mod is not None or isinstance(mod, _module_type):
+            mod = _module_type(fullname)
+            sys.modules[fullname] = mod
+        mod.__loader__ = self
+        
+        if ispackage:
+            path = _get_module_path(self, fullname)
+            fullpath = _bootstrap_external._path_join(self.archive, path)
+            mod.__path__ = [
+                fullpath]
+        if not hasattr(mod, '__builtins__'):
+            mod.__builtins__ = __builtins__
+        _bootstrap_external._fix_up_module(mod.__dict__, fullname, modpath)
+        exec(code, mod.__dict__)
+        
+        try:
+            mod = sys.modules[fullname]
+            _bootstrap._verbose_message('import {} # loaded from Zip {}', fullname, modpath)
+            return mod
+            del sys.modules[fullname]
+            raise 
+        except KeyError:
+            raise ImportError(f'''Loaded module {fullname!r} not found in sys.modules''')
+
+
+
+    
+    def get_resource_reader(self, fullname):
+        '''Return the ResourceReader for a module in a zip file.'''
+        ZipReader = ZipReader
+        import importlib.readers
+        return ZipReader(self, fullname)
+
+    
+    def _get_files(self):
+        '''Return the files within the archive path.'''
+        
+        try:
+            files = _zip_directory_cache[self.archive]
+            return files
+        except KeyError:
+            
+            try:
+                files = _read_directory(self.archive)
+                _zip_directory_cache[self.archive] = _read_directory(self.archive)
+                return files
+            except ZipImportError:
+                files = { }
+                return files
+
+
+
+    
+    def invalidate_caches(self):
+        '''Invalidates the cache of file data of the archive path.'''
+        _zip_directory_cache.pop(self.archive, None)
+
+    
+    def __repr__(self):
+        return f'''<zipimporter object "{self.archive}{path_sep}{self.prefix}">'''
+
+
+_zip_searchorder = ((path_sep + '__init__.pyc', True, True), (path_sep + '__init__.py', False, True), ('.pyc', True, False), ('.py', False, False))
+
+def _get_module_path(self, fullname):
+    return self.prefix + fullname.rpartition('.')[2]
+
+
+def _is_dir(self, path):
+    dirpath = path + path_sep
+    return dirpath in self._get_files()
+
+
+def _get_module_info(self, fullname):
+    path = _get_module_path(self, fullname)
+    for suffix, isbytecode, ispackage in _zip_searchorder:
+        fullpath = path + suffix
+        if not fullpath in self._get_files():
+            continue
+        _zip_searchorder
+        return ispackage
+
+
+def _read_directory(archive):
+    
+    fp = _io.open_code(archive)
+    fp
+    start_offset = fp.tell()
+    
+    fp.seek(0, 2)
+    file_size = fp.tell()
+    max_comment_plus_dirs_size = MAX_COMMENT_LEN + END_CENTRAL_DIR_SIZE + END_CENTRAL_DIR_SIZE_64 + END_CENTRAL_DIR_LOCATOR_SIZE_64
+    max_comment_start = max(file_size - max_comment_plus_dirs_size, 0)
+    
+    try:
+        fp.seek(max_comment_start)
+        data = fp.read(max_comment_plus_dirs_size)
+        pos = data.rfind(STRING_END_ARCHIVE)
+        pos64 = data.rfind(STRING_END_ZIP_64)
+        if pos64 >= 0 and pos64 + END_CENTRAL_DIR_SIZE_64 + END_CENTRAL_DIR_LOCATOR_SIZE_64 == pos:
+            buffer = data[pos64:pos64 + END_CENTRAL_DIR_SIZE_64]
+            if len(buffer) != END_CENTRAL_DIR_SIZE_64:
+                pass
+            raise f'''corrupt Zip64 file: Expected {END_CENTRAL_DIR_SIZE_64} byte zip64 central directory, but read {len(buffer)} bytes.'''(path = archive)
+        header_position = (file_size - len(data)) + pos64
+        central_directory_size = _unpack_uint64(buffer[40:48])
+        central_directory_position = _unpack_uint64(buffer[48:56])
+        num_entries = _unpack_uint64(buffer[24:32])
+    if pos >= 0:
+        buffer = data[pos:pos + END_CENTRAL_DIR_SIZE]
+        if len(buffer) != END_CENTRAL_DIR_SIZE:
+            pass
+        raise f'''corrupt Zip file: {archive!r}'''(path = archive)
+    header_position = (file_size - len(data)) + pos
+    central_directory_size = _unpack_uint32(buffer[12:16])
+    central_directory_position = _unpack_uint32(buffer[16:20])
+    num_entries = _unpack_uint16(buffer[8:10])
+    except:
+        raise f'''not a Zip file: {archive!r}'''(path = archive)
+
+    if header_position < central_directory_size:
+        pass
+    raise f'''bad central directory size: {archive!r}'''(path = archive)
+    if header_position < central_directory_position:
+        pass
+    raise f'''bad central directory offset: {archive!r}'''(path = archive)
+    header_position -= central_directory_size
+    arc_offset = header_position - central_directory_position
+    if arc_offset < 0:
+        pass
+    raise f'''bad central directory size or offset: {archive!r}'''(path = archive)
+    files = { }
+    count = 0
+    
+    fp.seek(header_position)
+    buffer = fp.read(46)
+    if len(buffer) < 4:
+        pass
+    raise EOFError('EOF read where not expected')
+    if buffer[:4] != b'PK\x01\x02':
+        if count != num_entries:
+            pass
+        raise f'''mismatched num_entries: {count} should be {num_entries} in {archive!r}'''(path = archive)if len(buffer) != 46:
+        pass
+
+    raise EOFError('EOF read where not expected')
+    flags = _unpack_uint16(buffer[8:10])
+    compress = _unpack_uint16(buffer[10:12])
+    time = _unpack_uint16(buffer[12:14])
+    date = _unpack_uint16(buffer[14:16])
+    crc = _unpack_uint32(buffer[16:20])
+    data_size = _unpack_uint32(buffer[20:24])
+    file_size = _unpack_uint32(buffer[24:28])
+    name_size = _unpack_uint16(buffer[28:30])
+    extra_size = _unpack_uint16(buffer[30:32])
+    comment_size = _unpack_uint16(buffer[32:34])
+    file_offset = _unpack_uint32(buffer[42:46])
+    header_size = name_size + extra_size + comment_size
+    
+    name = fp.read(name_size)
+    if len(name) != name_size:
+        pass
+    raise f'''can\'t read Zip file: {archive!r}'''(path = archive)
+    
+    try:
+        extra_data_len = header_size - name_size
+        extra_data = memoryview(fp.read(extra_data_len))
+        if len(extra_data) != extra_data_len:
+            pass
+        raise f'''can\'t read Zip file: {archive!r}'''(path = archive)
+        _bootstrap._verbose_message('zipimport: suspected zip64 but no zip64 extra for {!r}', path)
+        if file_offset > central_directory_position:
+            pass
+        raise f'''bad local header offset: {archive!r}'''(path = archive)
+        file_offset += arc_offset
+        t = (path, compress, data_size, file_size, file_offset, time, date, crc)
+        files[name] = t
+        count += 1
+        continue
+        fp.seek(start_offset)
+        ZipImportError(None, None)
+        _bootstrap._verbose_message('zipimport: found {} names in {!r}', count, archive)
+        return files
+        except OSError:
+            ZipImportError
+        raise ZipImportError
+        except OSError:
+            ZipImportError
+        raise ZipImportError
+        except OSError:
+            ZipImportError
+        raise ZipImportError
+        except OSError:
+            ZipImportError
+        raise ZipImportError
+        raise None
+    except OSError:
+        raise f'''can\'t read Zip file: {archive!r}'''(path = archive)
+        except UnicodeDecodeError:
+            ZipImportError
+            name = name.decode('latin1').translate(cp437_table)
+            continue
+            fp.seek(start_offset)
+            with None:
+                if not None:
+                    pass
+        continue
+
+
+
+
+
+cp437_table = '\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\x7fÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ '
+_importing_zlib = False
+
+def _get_decompress_func():
+    global _importing_zlib, _importing_zlib, _importing_zlib
+    if _importing_zlib:
+        _bootstrap._verbose_message('zipimport: zlib UNAVAILABLE')
+    raise ZipImportError("can't decompress data; zlib not available")
+    _importing_zlib = True
+    
+    try:
+        decompress = decompress
+        import zlib
+        _importing_zlib = False
+        _bootstrap._verbose_message('zipimport: zlib available')
+        return decompress
+    except Exception:
+        _bootstrap._verbose_message('zipimport: zlib UNAVAILABLE')
+        raise ZipImportError("can't decompress data; zlib not available")
+        _importing_zlib = False
+
+
+
+def _get_data(archive, toc_entry):
+    (datapath, compress, data_size, file_size, file_offset, time, date, crc) = toc_entry
+    if data_size < 0:
+        pass
+    raise ZipImportError('negative data size')
+    fp = _io.open_code(archive)
+    
+    fp.seek(file_offset)
+    buffer = fp.read(30)
+    if len(buffer) != 30:
+        pass
+    raise EOFError('EOF read where not expected')
+    if buffer[:4] != b'PK\x03\x04':
+        pass
+    raise f'''bad local file header: {archive!r}'''(path = archive)
+    name_size = _unpack_uint16(buffer[26:28])
+    extra_size = _unpack_uint16(buffer[28:30])
+    header_size = 30 + name_size + extra_size
+    file_offset += header_size
+    
+    fp.seek(file_offset)
+    raw_data = fp.read(data_size)
+    if len(raw_data) != data_size:
+        pass
+    raise OSError("zipimport: can't read data")
+    ZipImportError(None, None)
+    if compress == 0:
+        pass
+    return raw_data
+    
+    try:
+        decompress = _get_decompress_func()
+        return decompress(raw_data, -15)
+        raise None
+        raise None
+        with None:
+            if not None:
+                pass
+        continue
+    except Exception:
+        raise ZipImportError("can't decompress data; zlib not available")
+
+
+
+
+
+def _eq_mtime(t1, t2):
+    return abs(t1 - t2) <= 1
+
+
+def _unmarshal_code(self, pathname, fullpath, fullname, data):
+    exc_details = {
+        'name': fullname,
+        'path': fullpath }
+    flags = _bootstrap_external._classify_pyc(data, fullname, exc_details)
+    hash_based = flags & 1 != 0
+    if hash_based:
+        check_source = flags & 2 != 0
+        if _imp.check_hash_based_pycs != 'never':
+            if check_source or _imp.check_hash_based_pycs == 'always':
+                source_bytes = _get_pyc_source(self, fullpath)
+                if source_bytes is not None:
+                    source_hash = _imp.source_hash(_bootstrap_external._RAW_MAGIC_NUMBER, source_bytes)
+        _bootstrap_external._validate_hash_pyc(data, source_hash, fullname, exc_details)
+    else:
+        (source_mtime, source_size) = _get_mtime_and_size_of_source(self, fullpath)
+        if source_mtime:
+            if _eq_mtime(_unpack_uint32(data[8:12]), source_mtime) and _unpack_uint32(data[12:16]) != source_size:
+                _bootstrap._verbose_message(f'''bytecode is stale for {fullname!r}''')
+        return None
+    code = None.loads(data[16:])
+    if not isinstance(code, _code_type):
+        pass
+    raise TypeError(f'''compiled module {pathname!r} is not a code object''')
+    return code
+
+_code_type = type(_unmarshal_code.__code__)
+
+def _normalize_line_endings(source):
+    source = source.replace(b'\r\n', b'\n')
+    source = source.replace(b'\r', b'\n')
+    return source
+
+
+def _compile_source(pathname, source):
+    source = _normalize_line_endings(source)
+    return source(pathname, 'exec', dont_inherit = True)
+
+
+def _parse_dostime(d, t):
+    return time.mktime(((d >> 9) + 1980, d >> 5 & 15, d & 31, t >> 11, t >> 5 & 63, (t & 31) * 2, -1, -1, -1))
+
+
+def _get_mtime_and_size_of_source(self, path):
+    
+    try:
+        if not path[-1:] in ('c', 'o'):
+            pass
+        raise AssertionError
+        path = path[:-1]
+        toc_entry = self._get_files()[path]
+        time = toc_entry[5]
+        date = toc_entry[6]
+        uncompressed_size = toc_entry[3]
+        return (_parse_dostime(date, time), uncompressed_size)
+    except (KeyError, IndexError, TypeError):
+        return (0, 0)
+
+
+
+def _get_pyc_source(self, path):
+    if not path[-1:] in ('c', 'o'):
+        pass
+    raise AssertionError
+    path = path[:-1]
+    
+    try:
+        toc_entry = self._get_files()[path]
+        return _get_data(self.archive, toc_entry)
+    except KeyError:
+        return None
+
+
+
+def _get_module_code(self, fullname):
+    path = _get_module_path(self, fullname)
+    import_error = None
+    for suffix, isbytecode, ispackage in _zip_searchorder:
+        fullpath = path + suffix
+        'trying {}{}{}'(self.archive, path_sep, fullpath, verbosity = 2)
+        
+        try:
+            toc_entry = self._get_files()[fullpath]
+            modpath = toc_entry[0]
+            data = _get_data(self.archive, toc_entry)
+            code = None
+            if isbytecode:
+                
+                code = _unmarshal_code(self, modpath, fullpath, fullname, data)code = _compile_source(modpath, data)if code is None:
+                    continue
+
+            modpath = toc_entry[0]
+            _bootstrap._verbose_message
+            return (code, ispackage, modpath)
+            if import_error:
+                msg = f'''module load failed: {import_error}'''
+            raise msg(name = fullname) from import_error
+            raise f'''can\'t find module {fullname!r}'''(name = fullname)
+            except ImportError:
+                exc = ZipImportError
+                import_error = exc
+                exc = None
+                del exc
+                continue
+                exc = None
+                del exc
+        except KeyError:
+            _zip_searchorder
+            continue

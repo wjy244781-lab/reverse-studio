@@ -1,0 +1,50 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 48 行
+def _ctoi(c):
+    if isinstance(c, str):
+        return ord(c)
+    return c
+
+# 原文件第 57 行
+def isblank(c):
+    return _ctoi(c) in (9, 32)
+
+# 原文件第 64 行
+def isspace(c):
+    return _ctoi(c) in (9, 10, 11, 12, 13, 32)
+
+# 原文件第 69 行
+def ismeta(c):
+    return _ctoi(c) > 127
+
+# 原文件第 71 行
+def ascii(c):
+    if isinstance(c, str):
+        return chr(_ctoi(c) & 127)
+    return _ctoi(c) & 127
+
+# 原文件第 77 行
+def ctrl(c):
+    if isinstance(c, str):
+        return chr(_ctoi(c) & 31)
+    return _ctoi(c) & 31
+
+# 原文件第 83 行
+def alt(c):
+    if isinstance(c, str):
+        return chr(_ctoi(c) | 128)
+    return _ctoi(c) | 128
+
+# 原文件第 89 行
+def unctrl(c):
+    bits = _ctoi(c)
+    if bits == 127:
+        rep = '^?'
+    elif isprint(bits & 127):
+        rep = chr(bits & 127)
+    else:
+        rep = '^' + chr((bits & 127 | 32) + 32)
+    if bits & 128:
+        return '!' + rep
+    return rep

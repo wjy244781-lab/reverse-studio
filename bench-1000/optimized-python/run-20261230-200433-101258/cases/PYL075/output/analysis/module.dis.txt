@@ -1,0 +1,537 @@
+  0           RESUME                   0
+
+ 51           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (copy)
+              STORE_NAME               0 (copy)
+
+ 52           LOAD_CONST               2 (1)
+              LOAD_CONST               3 (('ElementTree',))
+              IMPORT_NAME              1
+              IMPORT_FROM              2 (ElementTree)
+              STORE_NAME               2 (ElementTree)
+              POP_TOP
+
+ 53           LOAD_CONST               0 (0)
+              LOAD_CONST               4 (('urljoin',))
+              IMPORT_NAME              3 (urllib.parse)
+              IMPORT_FROM              4 (urljoin)
+              STORE_NAME               4 (urljoin)
+              POP_TOP
+
+ 55           LOAD_CONST               5 ('{http://www.w3.org/2001/XInclude}')
+              STORE_NAME               5 (XINCLUDE)
+
+ 57           LOAD_NAME                5 (XINCLUDE)
+              LOAD_CONST               6 ('include')
+              BINARY_OP                0 (+)
+              STORE_NAME               6 (XINCLUDE_INCLUDE)
+
+ 58           LOAD_NAME                5 (XINCLUDE)
+              LOAD_CONST               7 ('fallback')
+              BINARY_OP                0 (+)
+              STORE_NAME               7 (XINCLUDE_FALLBACK)
+
+ 61           LOAD_CONST               8 (6)
+              STORE_NAME               8 (DEFAULT_MAX_INCLUSION_DEPTH)
+
+ 67           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object FatalIncludeError at 0x00000183D6A19450, file "xml/etree/ElementInclude.py", line 67>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 ('FatalIncludeError')
+              LOAD_NAME                9 (SyntaxError)
+              CALL                     3
+              STORE_NAME              10 (FatalIncludeError)
+
+ 71           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              11 (<code object LimitedRecursiveIncludeError at 0x00000183D6E38B90, file "xml/etree/ElementInclude.py", line 71>)
+              MAKE_FUNCTION
+              LOAD_CONST              12 ('LimitedRecursiveIncludeError')
+              LOAD_NAME               10 (FatalIncludeError)
+              CALL                     3
+              STORE_NAME              11 (LimitedRecursiveIncludeError)
+
+ 87           LOAD_CONST              16 ((None,))
+              LOAD_CONST              13 (<code object default_loader at 0x00000183D6A05630, file "xml/etree/ElementInclude.py", line 87>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              12 (default_loader)
+
+117           LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+
+118           LOAD_NAME                8 (DEFAULT_MAX_INCLUSION_DEPTH)
+
+117           BUILD_TUPLE              3
+              LOAD_CONST              14 (<code object include at 0x00000183D69AC7B0, file "xml/etree/ElementInclude.py", line 117>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (include)
+
+132           LOAD_CONST              15 (<code object _include at 0x00000183D6ABD3F0, file "xml/etree/ElementInclude.py", line 132>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_include)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object FatalIncludeError at 0x00000183D6A19450, file "xml/etree/ElementInclude.py", line 67>:
+ 67           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('FatalIncludeError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (67)
+              STORE_NAME               3 (__firstlineno__)
+
+ 68           LOAD_CONST               2 (())
+              STORE_NAME               4 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object LimitedRecursiveIncludeError at 0x00000183D6E38B90, file "xml/etree/ElementInclude.py", line 71>:
+ 71           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('LimitedRecursiveIncludeError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (71)
+              STORE_NAME               3 (__firstlineno__)
+
+ 72           LOAD_CONST               2 (())
+              STORE_NAME               4 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object default_loader at 0x00000183D6A05630, file "xml/etree/ElementInclude.py", line 87>:
+  87            RESUME                   0
+
+  88            LOAD_FAST                1 (parse)
+                LOAD_CONST               1 ('xml')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       59 (to L3)
+
+  89            LOAD_GLOBAL              1 (open + NULL)
+                LOAD_FAST                0 (href)
+                LOAD_CONST               2 ('rb')
+                CALL                     2
+                BEFORE_WITH
+        L1:     STORE_FAST               3 (file)
+
+  90            LOAD_GLOBAL              2 (ElementTree)
+                LOAD_ATTR                4 (parse)
+                PUSH_NULL
+                LOAD_FAST                3 (file)
+                CALL                     1
+                LOAD_ATTR                7 (getroot + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (data)
+
+  89    L2:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+  96            LOAD_FAST                4 (data)
+                RETURN_VALUE
+
+  92    L3:     LOAD_FAST                2 (encoding)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L4)
+
+  93            LOAD_CONST               3 ('UTF-8')
+                STORE_FAST               2 (encoding)
+
+  94    L4:     LOAD_GLOBAL              1 (open + NULL)
+                LOAD_FAST                0 (href)
+                LOAD_CONST               4 ('r')
+                LOAD_FAST                2 (encoding)
+                LOAD_CONST               5 (('encoding',))
+                CALL_KW                  3
+                BEFORE_WITH
+        L5:     STORE_FAST               3 (file)
+
+  95            LOAD_FAST                3 (file)
+                LOAD_ATTR                9 (read + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (data)
+
+  94    L6:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+  96            LOAD_FAST                4 (data)
+                RETURN_VALUE
+
+  89    L7:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L8)
+                RERAISE                  2
+        L8:     POP_TOP
+        L9:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+
+  96            LOAD_FAST_CHECK          4 (data)
+                RETURN_VALUE
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+  94   L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L12)
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+
+  96            LOAD_FAST_CHECK          4 (data)
+                RETURN_VALUE
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L7 [1] lasti
+  L5 to L6 -> L11 [1] lasti
+  L7 to L9 -> L10 [3] lasti
+  L11 to L13 -> L14 [3] lasti
+
+Disassembly of <code object include at 0x00000183D69AC7B0, file "xml/etree/ElementInclude.py", line 117>:
+117           RESUME                   0
+
+119           LOAD_FAST                3 (max_depth)
+              POP_JUMP_IF_NOT_NONE     3 (to L1)
+
+120           LOAD_CONST               1 (-1)
+              STORE_FAST               3 (max_depth)
+              JUMP_FORWARD            20 (to L2)
+
+121   L1:     LOAD_FAST                3 (max_depth)
+              LOAD_CONST               2 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       14 (to L2)
+
+122           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               3 ("expected non-negative depth or None for 'max_depth', got %r")
+              LOAD_FAST                3 (max_depth)
+              BINARY_OP                6 (%)
+              CALL                     1
+              RAISE_VARARGS            1
+
+124   L2:     LOAD_GLOBAL              3 (hasattr + NULL)
+              LOAD_FAST                0 (elem)
+              LOAD_CONST               4 ('getroot')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L3)
+
+125           LOAD_FAST                0 (elem)
+              LOAD_ATTR                5 (getroot + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (elem)
+
+126   L3:     LOAD_FAST                1 (loader)
+              POP_JUMP_IF_NOT_NONE     6 (to L4)
+
+127           LOAD_GLOBAL              6 (default_loader)
+              STORE_FAST               1 (loader)
+
+129   L4:     LOAD_GLOBAL              9 (_include + NULL)
+              LOAD_FAST_LOAD_FAST      1 (elem, loader)
+              LOAD_FAST_LOAD_FAST     35 (base_url, max_depth)
+              LOAD_GLOBAL             11 (set + NULL)
+              CALL                     0
+              CALL                     5
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _include at 0x00000183D6ABD3F0, file "xml/etree/ElementInclude.py", line 132>:
+132            RESUME                   0
+
+134            LOAD_CONST               1 (0)
+               STORE_FAST               5 (i)
+
+135    L1:     LOAD_FAST                5 (i)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                0 (elem)
+               CALL                     1
+               COMPARE_OP              18 (bool(<))
+               EXTENDED_ARG             2
+               POP_JUMP_IF_FALSE      542 (to L21)
+
+136    L2:     LOAD_FAST_LOAD_FAST      5 (elem, i)
+               BINARY_SUBSCR
+               STORE_FAST               6 (e)
+
+137            LOAD_FAST                6 (e)
+               LOAD_ATTR                2 (tag)
+               LOAD_GLOBAL              4 (XINCLUDE_INCLUDE)
+               COMPARE_OP              88 (bool(==))
+               EXTENDED_ARG             1
+               POP_JUMP_IF_FALSE      436 (to L17)
+
+139            LOAD_FAST                6 (e)
+               LOAD_ATTR                7 (get + NULL|self)
+               LOAD_CONST               2 ('href')
+               CALL                     1
+               STORE_FAST               7 (href)
+
+140            LOAD_FAST                2 (base_url)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       11 (to L3)
+
+141            LOAD_GLOBAL              9 (urljoin + NULL)
+               LOAD_FAST_LOAD_FAST     39 (base_url, href)
+               CALL                     2
+               STORE_FAST               7 (href)
+
+142    L3:     LOAD_FAST                6 (e)
+               LOAD_ATTR                7 (get + NULL|self)
+               LOAD_CONST               3 ('parse')
+               LOAD_CONST               4 ('xml')
+               CALL                     2
+               STORE_FAST               8 (parse)
+
+143            LOAD_FAST                8 (parse)
+               LOAD_CONST               4 ('xml')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      202 (to L9)
+
+144            LOAD_FAST_LOAD_FAST    116 (href, _parent_hrefs)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       14 (to L4)
+
+145            LOAD_GLOBAL             11 (FatalIncludeError + NULL)
+               LOAD_CONST               5 ('recursive include of %s')
+               LOAD_FAST                7 (href)
+               BINARY_OP                6 (%)
+               CALL                     1
+               RAISE_VARARGS            1
+
+146    L4:     LOAD_FAST                3 (max_depth)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       14 (to L5)
+
+147            LOAD_GLOBAL             13 (LimitedRecursiveIncludeError + NULL)
+
+148            LOAD_CONST               6 ('maximum xinclude depth reached when including file %s')
+               LOAD_FAST                7 (href)
+               BINARY_OP                6 (%)
+
+147            CALL                     1
+               RAISE_VARARGS            1
+
+149    L5:     LOAD_FAST                4 (_parent_hrefs)
+               LOAD_ATTR               15 (add + NULL|self)
+               LOAD_FAST                7 (href)
+               CALL                     1
+               POP_TOP
+
+150            LOAD_FAST                1 (loader)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    120 (href, parse)
+               CALL                     2
+               STORE_FAST               9 (node)
+
+151            LOAD_FAST                9 (node)
+               POP_JUMP_IF_NOT_NONE    19 (to L6)
+
+152            LOAD_GLOBAL             11 (FatalIncludeError + NULL)
+               LOAD_CONST               7 ('cannot load ')
+
+153            LOAD_FAST                7 (href)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 (' as ')
+               LOAD_FAST                8 (parse)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             4
+
+152            CALL                     1
+               RAISE_VARARGS            1
+
+155    L6:     LOAD_GLOBAL             16 (copy)
+               LOAD_ATTR               16 (copy)
+               PUSH_NULL
+               LOAD_FAST                9 (node)
+               CALL                     1
+               STORE_FAST               9 (node)
+
+156            LOAD_GLOBAL             19 (_include + NULL)
+               LOAD_FAST_LOAD_FAST    145 (node, loader)
+               LOAD_FAST_LOAD_FAST    115 (href, max_depth)
+               LOAD_CONST               9 (1)
+               BINARY_OP               10 (-)
+               LOAD_FAST                4 (_parent_hrefs)
+               CALL                     5
+               POP_TOP
+
+157            LOAD_FAST                4 (_parent_hrefs)
+               LOAD_ATTR               21 (remove + NULL|self)
+               LOAD_FAST                7 (href)
+               CALL                     1
+               POP_TOP
+
+158            LOAD_FAST                6 (e)
+               LOAD_ATTR               22 (tail)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       39 (to L8)
+
+159            LOAD_FAST                9 (node)
+               LOAD_ATTR               22 (tail)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L7)
+               POP_TOP
+               LOAD_CONST              10 ('')
+       L7:     LOAD_FAST                6 (e)
+               LOAD_ATTR               22 (tail)
+               BINARY_OP                0 (+)
+               LOAD_FAST                9 (node)
+               STORE_ATTR              11 (tail)
+
+160    L8:     LOAD_FAST_LOAD_FAST    144 (node, elem)
+               LOAD_FAST                5 (i)
+               STORE_SUBSCR
+               JUMP_FORWARD           232 (to L19)
+
+161    L9:     LOAD_FAST                8 (parse)
+               LOAD_CONST              11 ('text')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      155 (to L16)
+
+162            LOAD_FAST                1 (loader)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    120 (href, parse)
+               LOAD_FAST                6 (e)
+               LOAD_ATTR                7 (get + NULL|self)
+               LOAD_CONST              12 ('encoding')
+               CALL                     1
+               CALL                     3
+               STORE_FAST              10 (text)
+
+163            LOAD_FAST               10 (text)
+               POP_JUMP_IF_NOT_NONE    19 (to L10)
+
+164            LOAD_GLOBAL             11 (FatalIncludeError + NULL)
+               LOAD_CONST               7 ('cannot load ')
+
+165            LOAD_FAST                7 (href)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               8 (' as ')
+               LOAD_FAST                8 (parse)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             4
+
+164            CALL                     1
+               RAISE_VARARGS            1
+
+167   L10:     LOAD_FAST                6 (e)
+               LOAD_ATTR               22 (tail)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       14 (to L11)
+
+168            LOAD_FAST_LOAD_FAST    166 (text, e)
+               LOAD_ATTR               22 (tail)
+               BINARY_OP               13 (+=)
+               STORE_FAST              10 (text)
+
+169   L11:     LOAD_FAST                5 (i)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       37 (to L13)
+
+170            LOAD_FAST_LOAD_FAST      5 (elem, i)
+               LOAD_CONST               9 (1)
+               BINARY_OP               10 (-)
+               BINARY_SUBSCR
+               STORE_FAST               9 (node)
+
+171            LOAD_FAST                9 (node)
+               LOAD_ATTR               22 (tail)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L12)
+               POP_TOP
+               LOAD_CONST              10 ('')
+      L12:     LOAD_FAST               10 (text)
+               BINARY_OP                0 (+)
+               LOAD_FAST                9 (node)
+               STORE_ATTR              11 (tail)
+               JUMP_FORWARD            29 (to L15)
+
+173   L13:     LOAD_FAST                0 (elem)
+               LOAD_ATTR               24 (text)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L14)
+               POP_TOP
+               LOAD_CONST              10 ('')
+      L14:     LOAD_FAST               10 (text)
+               BINARY_OP                0 (+)
+               LOAD_FAST                0 (elem)
+               STORE_ATTR              12 (text)
+
+174   L15:     LOAD_FAST_LOAD_FAST      5 (elem, i)
+               DELETE_SUBSCR
+
+175            EXTENDED_ARG             1
+               JUMP_BACKWARD          463 (to L1)
+
+177   L16:     LOAD_GLOBAL             11 (FatalIncludeError + NULL)
+
+178            LOAD_CONST              13 ('unknown parse type in xi:include tag (%r)')
+               LOAD_FAST                8 (parse)
+               BINARY_OP                6 (%)
+
+177            CALL                     1
+               RAISE_VARARGS            1
+
+180   L17:     LOAD_FAST                6 (e)
+               LOAD_ATTR                2 (tag)
+               LOAD_GLOBAL             26 (XINCLUDE_FALLBACK)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       24 (to L18)
+
+181            LOAD_GLOBAL             11 (FatalIncludeError + NULL)
+
+182            LOAD_CONST              14 ('xi:fallback tag must be child of xi:include (%r)')
+               LOAD_FAST                6 (e)
+               LOAD_ATTR                2 (tag)
+               BINARY_OP                6 (%)
+
+181            CALL                     1
+               RAISE_VARARGS            1
+
+185   L18:     LOAD_GLOBAL             19 (_include + NULL)
+               LOAD_FAST_LOAD_FAST     97 (e, loader)
+               LOAD_FAST_LOAD_FAST     35 (base_url, max_depth)
+               LOAD_FAST                4 (_parent_hrefs)
+               CALL                     5
+               POP_TOP
+
+186   L19:     LOAD_FAST                5 (i)
+               LOAD_CONST               9 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (i)
+
+135            LOAD_FAST                5 (i)
+               LOAD_GLOBAL              1 (len + NULL)
+               LOAD_FAST                0 (elem)
+               CALL                     1
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        3 (to L20)
+               EXTENDED_ARG             2
+               JUMP_BACKWARD          541 (to L2)
+      L20:     RETURN_CONST             0 (None)
+      L21:     RETURN_CONST             0 (None)

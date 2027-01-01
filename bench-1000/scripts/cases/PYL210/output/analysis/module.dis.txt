@@ -1,0 +1,689 @@
+   0            RESUME                   0
+
+   1            LOAD_CONST               0 ('\nQt binding and backend selector.\n\nThe selection logic is as follows:\n- if any of PyQt6, PySide6, PyQt5, or PySide2 have already been\n  imported (checked in that order), use it;\n- otherwise, if the QT_API environment variable (used by Enthought) is set, use\n  it to determine which binding to use;\n- otherwise, use whatever the rcParams indicate.\n')
+                STORE_NAME               0 (__doc__)
+
+  12            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              1 (operator)
+                STORE_NAME               1 (operator)
+
+  13            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              2 (os)
+                STORE_NAME               2 (os)
+
+  14            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              3 (platform)
+                STORE_NAME               3 (platform)
+
+  15            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              4 (sys)
+                STORE_NAME               4 (sys)
+
+  17            LOAD_CONST               1 (0)
+                LOAD_CONST               3 (('parse',))
+                IMPORT_NAME              5 (packaging.version)
+                IMPORT_FROM              6 (parse)
+                STORE_NAME               7 (parse_version)
+                POP_TOP
+
+  19            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              8 (matplotlib)
+                STORE_NAME               9 (mpl)
+
+  21            LOAD_CONST               4 (1)
+                LOAD_CONST               5 (('_QT_FORCE_QT5_BINDING',))
+                IMPORT_NAME             10
+                IMPORT_FROM             11 (_QT_FORCE_QT5_BINDING)
+                STORE_NAME              11 (_QT_FORCE_QT5_BINDING)
+                POP_TOP
+
+  23            LOAD_CONST               6 ('PyQt6')
+                STORE_NAME              12 (QT_API_PYQT6)
+
+  24            LOAD_CONST               7 ('PySide6')
+                STORE_NAME              13 (QT_API_PYSIDE6)
+
+  25            LOAD_CONST               8 ('PyQt5')
+                STORE_NAME              14 (QT_API_PYQT5)
+
+  26            LOAD_CONST               9 ('PySide2')
+                STORE_NAME              15 (QT_API_PYSIDE2)
+
+  27            LOAD_NAME                2 (os)
+                LOAD_ATTR               32 (environ)
+                LOAD_ATTR               35 (get + NULL|self)
+                LOAD_CONST              10 ('QT_API')
+                CALL                     1
+                STORE_NAME              18 (QT_API_ENV)
+
+  28            LOAD_NAME               18 (QT_API_ENV)
+                POP_JUMP_IF_NONE        16 (to L1)
+
+  29            LOAD_NAME               18 (QT_API_ENV)
+                LOAD_ATTR               39 (lower + NULL|self)
+                CALL                     0
+                STORE_NAME              18 (QT_API_ENV)
+
+  31    L1:     LOAD_NAME               12 (QT_API_PYQT6)
+                LOAD_NAME               13 (QT_API_PYSIDE6)
+
+  32            LOAD_NAME               14 (QT_API_PYQT5)
+                LOAD_NAME               15 (QT_API_PYSIDE2)
+
+  30            LOAD_CONST              11 (('pyqt6', 'pyside6', 'pyqt5', 'pyside2'))
+                BUILD_CONST_KEY_MAP      4
+                STORE_NAME              20 (_ETS)
+
+  35            LOAD_NAME                4 (sys)
+                LOAD_ATTR               42 (modules)
+                LOAD_ATTR               35 (get + NULL|self)
+                LOAD_CONST              12 ('PyQt6.QtCore')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L2)
+
+  36            LOAD_NAME               12 (QT_API_PYQT6)
+                STORE_NAME              22 (QT_API)
+                JUMP_FORWARD           248 (to L11)
+
+  37    L2:     LOAD_NAME                4 (sys)
+                LOAD_ATTR               42 (modules)
+                LOAD_ATTR               35 (get + NULL|self)
+                LOAD_CONST              13 ('PySide6.QtCore')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L3)
+
+  38            LOAD_NAME               13 (QT_API_PYSIDE6)
+                STORE_NAME              22 (QT_API)
+                JUMP_FORWARD           213 (to L11)
+
+  39    L3:     LOAD_NAME                4 (sys)
+                LOAD_ATTR               42 (modules)
+                LOAD_ATTR               35 (get + NULL|self)
+                LOAD_CONST              14 ('PyQt5.QtCore')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L4)
+
+  40            LOAD_NAME               14 (QT_API_PYQT5)
+                STORE_NAME              22 (QT_API)
+                JUMP_FORWARD           178 (to L11)
+
+  41    L4:     LOAD_NAME                4 (sys)
+                LOAD_ATTR               42 (modules)
+                LOAD_ATTR               35 (get + NULL|self)
+                LOAD_CONST              15 ('PySide2.QtCore')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        3 (to L5)
+
+  42            LOAD_NAME               15 (QT_API_PYSIDE2)
+                STORE_NAME              22 (QT_API)
+                JUMP_FORWARD           143 (to L11)
+
+  48    L5:     LOAD_NAME                9 (mpl)
+                LOAD_ATTR               46 (rcParams)
+                LOAD_ATTR               49 (_get_backend_or_none + NULL|self)
+                CALL                     0
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L6)
+                POP_TOP
+                LOAD_CONST              16 ('')
+        L6:     LOAD_ATTR               39 (lower + NULL|self)
+                CALL                     0
+                LOAD_ATTR               51 (startswith + NULL|self)
+                LOAD_CONST              17 ('qt5')
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       17 (to L8)
+
+  49            LOAD_NAME               18 (QT_API_ENV)
+                LOAD_CONST              18 (('pyqt5', 'pyside2'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        6 (to L7)
+
+  50            LOAD_NAME               20 (_ETS)
+                LOAD_NAME               18 (QT_API_ENV)
+                BINARY_SUBSCR
+                STORE_NAME              22 (QT_API)
+                JUMP_FORWARD            62 (to L11)
+
+  52    L7:     LOAD_CONST              19 (True)
+                STORE_NAME              11 (_QT_FORCE_QT5_BINDING)
+
+  53            LOAD_CONST               2 (None)
+                STORE_NAME              22 (QT_API)
+                JUMP_FORWARD            57 (to L11)
+
+  56    L8:     LOAD_NAME               18 (QT_API_ENV)
+                POP_JUMP_IF_NOT_NONE     3 (to L9)
+
+  57            LOAD_CONST               2 (None)
+                STORE_NAME              22 (QT_API)
+                JUMP_FORWARD            51 (to L11)
+
+  58    L9:     LOAD_NAME               18 (QT_API_ENV)
+                LOAD_NAME               20 (_ETS)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        6 (to L10)
+
+  59            LOAD_NAME               20 (_ETS)
+                LOAD_NAME               18 (QT_API_ENV)
+                BINARY_SUBSCR
+                STORE_NAME              22 (QT_API)
+                JUMP_FORWARD            39 (to L11)
+
+  61   L10:     LOAD_NAME               26 (RuntimeError)
+                PUSH_NULL
+
+  62            LOAD_CONST              20 ('The environment variable QT_API has the unrecognized value {!r}; valid values are {}')
+
+  63            LOAD_ATTR               55 (format + NULL|self)
+                LOAD_NAME               18 (QT_API_ENV)
+                LOAD_CONST              21 (', ')
+                LOAD_ATTR               57 (join + NULL|self)
+                LOAD_NAME               20 (_ETS)
+                CALL                     1
+                CALL                     2
+
+  61            CALL                     1
+                RAISE_VARARGS            1
+
+  66   L11:     LOAD_CONST              22 (<code object _setup_pyqt5plus at 0x000001C936BEE150, file "matplotlib/backends/qt_compat.py", line 66>)
+                MAKE_FUNCTION
+                STORE_NAME              29 (_setup_pyqt5plus)
+
+ 108            LOAD_NAME               22 (QT_API)
+                LOAD_NAME               12 (QT_API_PYQT6)
+                LOAD_NAME               14 (QT_API_PYQT5)
+                LOAD_NAME               13 (QT_API_PYSIDE6)
+                LOAD_NAME               15 (QT_API_PYSIDE2)
+                BUILD_TUPLE              4
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        8 (to L12)
+
+ 109            LOAD_NAME               29 (_setup_pyqt5plus)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+                JUMP_FORWARD           123 (to L24)
+
+ 110   L12:     LOAD_NAME               22 (QT_API)
+                POP_JUMP_IF_NOT_NONE   109 (to L23)
+
+ 111            LOAD_NAME               11 (_QT_FORCE_QT5_BINDING)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        9 (to L13)
+
+ 113            LOAD_NAME               29 (_setup_pyqt5plus)
+                LOAD_NAME               14 (QT_API_PYQT5)
+                BUILD_TUPLE              2
+
+ 114            LOAD_NAME               29 (_setup_pyqt5plus)
+                LOAD_NAME               15 (QT_API_PYSIDE2)
+                BUILD_TUPLE              2
+
+ 112            BUILD_LIST               2
+                STORE_NAME              30 (_candidates)
+                JUMP_FORWARD            14 (to L14)
+
+ 118   L13:     LOAD_NAME               29 (_setup_pyqt5plus)
+                LOAD_NAME               12 (QT_API_PYQT6)
+                BUILD_TUPLE              2
+
+ 119            LOAD_NAME               29 (_setup_pyqt5plus)
+                LOAD_NAME               13 (QT_API_PYSIDE6)
+                BUILD_TUPLE              2
+
+ 120            LOAD_NAME               29 (_setup_pyqt5plus)
+                LOAD_NAME               14 (QT_API_PYQT5)
+                BUILD_TUPLE              2
+
+ 121            LOAD_NAME               29 (_setup_pyqt5plus)
+                LOAD_NAME               15 (QT_API_PYSIDE2)
+                BUILD_TUPLE              2
+
+ 117            BUILD_LIST               4
+                STORE_NAME              30 (_candidates)
+
+ 123   L14:     LOAD_NAME               30 (_candidates)
+                GET_ITER
+       L15:     FOR_ITER                14 (to L18)
+                UNPACK_SEQUENCE          2
+                STORE_NAME              31 (_setup)
+                STORE_NAME              22 (QT_API)
+
+ 124            NOP
+
+ 125   L16:     LOAD_NAME               31 (_setup)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+
+ 128   L17:     POP_TOP
+                JUMP_FORWARD            72 (to L24)
+
+ 123   L18:     END_FOR
+                POP_TOP
+
+ 130            LOAD_NAME               32 (ImportError)
+                PUSH_NULL
+
+ 131            LOAD_CONST              23 ('Failed to import any of the following Qt binding modules: {}')
+
+ 132            LOAD_ATTR               55 (format + NULL|self)
+                LOAD_CONST              21 (', ')
+                LOAD_ATTR               57 (join + NULL|self)
+                LOAD_NAME               30 (_candidates)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      0 (_)
+                LOAD_FAST_AND_CLEAR      1 (QT_API)
+                SWAP                     3
+       L19:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L20:     FOR_ITER                 7 (to L21)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST    1 (_, QT_API)
+                LOAD_FAST                1 (QT_API)
+                LIST_APPEND              2
+                JUMP_BACKWARD            9 (to L20)
+       L21:     END_FOR
+                POP_TOP
+       L22:     SWAP                     3
+                STORE_FAST               1 (QT_API)
+                STORE_FAST               0 (_)
+                CALL                     1
+                CALL                     1
+
+ 130            CALL                     1
+                RAISE_VARARGS            1
+
+ 135   L23:     LOAD_NAME               33 (AssertionError)
+                PUSH_NULL
+                LOAD_CONST              24 ('Unexpected QT_API: ')
+                LOAD_NAME               22 (QT_API)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 136   L24:     LOAD_NAME               34 (tuple)
+                PUSH_NULL
+                LOAD_GLOBAL             70 (QtCore)
+                LOAD_ATTR               72 (QLibraryInfo)
+                LOAD_ATTR               75 (version + NULL|self)
+                CALL                     0
+                LOAD_ATTR               77 (segments + NULL|self)
+                CALL                     0
+                CALL                     1
+                STORE_NAME              39 (_version_info)
+
+ 139            LOAD_NAME               39 (_version_info)
+                LOAD_CONST              25 ((5, 12))
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       54 (to L25)
+
+ 140            LOAD_NAME               32 (ImportError)
+                PUSH_NULL
+
+ 141            LOAD_CONST              26 ('The Qt version imported is ')
+
+ 142            LOAD_GLOBAL             70 (QtCore)
+                LOAD_ATTR               72 (QLibraryInfo)
+                LOAD_ATTR               75 (version + NULL|self)
+                CALL                     0
+                LOAD_ATTR               81 (toString + NULL|self)
+                CALL                     0
+                FORMAT_SIMPLE
+                LOAD_CONST              27 (' but Matplotlib requires Qt>=5.12')
+
+ 141            BUILD_STRING             3
+
+ 140            CALL                     1
+                RAISE_VARARGS            1
+
+ 148   L25:     LOAD_NAME                4 (sys)
+                LOAD_ATTR                6 (platform)
+                LOAD_CONST              28 ('darwin')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       70 (to L26)
+
+ 149            LOAD_NAME                7 (parse_version)
+                PUSH_NULL
+                LOAD_NAME                3 (platform)
+                LOAD_ATTR               82 (mac_ver)
+                PUSH_NULL
+                CALL                     0
+                LOAD_CONST               1 (0)
+                BINARY_SUBSCR
+                CALL                     1
+                LOAD_NAME                7 (parse_version)
+                PUSH_NULL
+                LOAD_CONST              29 ('10.16')
+                CALL                     1
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       34 (to L26)
+
+ 150            LOAD_NAME               39 (_version_info)
+                LOAD_CONST              30 ((5, 15, 2))
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       28 (to L26)
+
+ 151            LOAD_NAME                2 (os)
+                LOAD_ATTR               32 (environ)
+                LOAD_ATTR               85 (setdefault + NULL|self)
+                LOAD_CONST              31 ('QT_MAC_WANTS_LAYER')
+                LOAD_CONST              32 ('1')
+                CALL                     2
+                POP_TOP
+
+ 157   L26:     LOAD_CONST              33 (<code object _exec at 0x000001C936D57210, file "matplotlib/backends/qt_compat.py", line 157>)
+                MAKE_FUNCTION
+                STORE_NAME              43 (_exec)
+                RETURN_CONST             2 (None)
+
+  --   L27:     PUSH_EXC_INFO
+
+ 126            LOAD_NAME               32 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L29)
+                POP_TOP
+
+ 127   L28:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          298 (to L15)
+
+ 126   L29:     RERAISE                  0
+
+  --   L30:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L31:     SWAP                     2
+                POP_TOP
+
+ 132            SWAP                     3
+                STORE_FAST               1 (QT_API)
+                STORE_FAST               0 (_)
+                RERAISE                  0
+ExceptionTable:
+  L16 to L17 -> L27 [1]
+  L19 to L22 -> L31 [9]
+  L27 to L28 -> L30 [2] lasti
+  L29 to L30 -> L30 [2] lasti
+
+Disassembly of <code object _setup_pyqt5plus at 0x000001C936BEE150, file "matplotlib/backends/qt_compat.py", line 66>:
+  --            MAKE_CELL                1 (shiboken2)
+                MAKE_CELL                2 (shiboken6)
+
+  66            RESUME                   0
+
+  70            LOAD_GLOBAL              0 (QT_API)
+                LOAD_GLOBAL              2 (QT_API_PYQT6)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      138 (to L1)
+
+  71            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (('QtCore', 'QtGui', 'QtWidgets', 'sip'))
+                IMPORT_NAME              2 (PyQt6)
+                IMPORT_FROM              3 (QtCore)
+                STORE_GLOBAL             3 (QtCore)
+                IMPORT_FROM              4 (QtGui)
+                STORE_GLOBAL             4 (QtGui)
+                IMPORT_FROM              5 (QtWidgets)
+                STORE_GLOBAL             5 (QtWidgets)
+                IMPORT_FROM              6 (sip)
+                STORE_FAST               0 (sip)
+                POP_TOP
+
+  72            LOAD_GLOBAL              6 (QtCore)
+                LOAD_ATTR               14 (PYQT_VERSION_STR)
+                STORE_GLOBAL             8 (__version__)
+
+  73            LOAD_GLOBAL              6 (QtCore)
+                LOAD_ATTR               18 (pyqtSignal)
+                LOAD_GLOBAL              6 (QtCore)
+                STORE_ATTR              10 (Signal)
+
+  74            LOAD_GLOBAL              6 (QtCore)
+                LOAD_ATTR               22 (pyqtSlot)
+                LOAD_GLOBAL              6 (QtCore)
+                STORE_ATTR              12 (Slot)
+
+  75            LOAD_GLOBAL              6 (QtCore)
+                LOAD_ATTR               26 (pyqtProperty)
+                LOAD_GLOBAL              6 (QtCore)
+                STORE_ATTR              14 (Property)
+
+  76            LOAD_FAST                0 (sip)
+                LOAD_ATTR               30 (isdeleted)
+                STORE_GLOBAL            16 (_isdeleted)
+
+  77            LOAD_GLOBAL             34 (operator)
+                LOAD_ATTR               36 (attrgetter)
+                PUSH_NULL
+                LOAD_CONST               3 ('value')
+                CALL                     1
+                STORE_GLOBAL            19 (_to_int)
+                RETURN_CONST             0 (None)
+
+  78    L1:     LOAD_GLOBAL              0 (QT_API)
+                LOAD_GLOBAL             40 (QT_API_PYSIDE6)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       80 (to L3)
+
+  79            LOAD_CONST               1 (0)
+                LOAD_CONST               4 (('QtCore', 'QtGui', 'QtWidgets', '__version__'))
+                IMPORT_NAME             21 (PySide6)
+                IMPORT_FROM              3 (QtCore)
+                STORE_GLOBAL             3 (QtCore)
+                IMPORT_FROM              4 (QtGui)
+                STORE_GLOBAL             4 (QtGui)
+                IMPORT_FROM              5 (QtWidgets)
+                STORE_GLOBAL             5 (QtWidgets)
+                IMPORT_FROM              8 (__version__)
+                STORE_GLOBAL             8 (__version__)
+                POP_TOP
+
+  80            LOAD_CONST               1 (0)
+                LOAD_CONST               0 (None)
+                IMPORT_NAME             22 (shiboken6)
+                STORE_DEREF              2 (shiboken6)
+
+  81            LOAD_FAST                2 (shiboken6)
+                BUILD_TUPLE              1
+                LOAD_CONST               5 (<code object _isdeleted at 0x000001C936D90F30, file "matplotlib/backends/qt_compat.py", line 81>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_GLOBAL            16 (_isdeleted)
+
+  82            LOAD_GLOBAL             47 (parse_version + NULL)
+                LOAD_GLOBAL             16 (__version__)
+                CALL                     1
+                LOAD_GLOBAL             47 (parse_version + NULL)
+                LOAD_CONST               6 ('6.4')
+                CALL                     1
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       23 (to L2)
+
+  83            LOAD_GLOBAL             34 (operator)
+                LOAD_ATTR               36 (attrgetter)
+                PUSH_NULL
+                LOAD_CONST               3 ('value')
+                CALL                     1
+                STORE_GLOBAL            19 (_to_int)
+                RETURN_CONST             0 (None)
+
+  85    L2:     LOAD_GLOBAL             48 (int)
+                STORE_GLOBAL            19 (_to_int)
+                RETURN_CONST             0 (None)
+
+  86    L3:     LOAD_GLOBAL              0 (QT_API)
+                LOAD_GLOBAL             50 (QT_API_PYQT5)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      124 (to L4)
+
+  87            LOAD_CONST               1 (0)
+                LOAD_CONST               7 (('QtCore', 'QtGui', 'QtWidgets'))
+                IMPORT_NAME             26 (PyQt5)
+                IMPORT_FROM              3 (QtCore)
+                STORE_GLOBAL             3 (QtCore)
+                IMPORT_FROM              4 (QtGui)
+                STORE_GLOBAL             4 (QtGui)
+                IMPORT_FROM              5 (QtWidgets)
+                STORE_GLOBAL             5 (QtWidgets)
+                POP_TOP
+
+  88            LOAD_CONST               1 (0)
+                LOAD_CONST               0 (None)
+                IMPORT_NAME              6 (sip)
+                STORE_FAST               0 (sip)
+
+  89            LOAD_GLOBAL              6 (QtCore)
+                LOAD_ATTR               14 (PYQT_VERSION_STR)
+                STORE_GLOBAL             8 (__version__)
+
+  90            LOAD_GLOBAL              6 (QtCore)
+                LOAD_ATTR               18 (pyqtSignal)
+                LOAD_GLOBAL              6 (QtCore)
+                STORE_ATTR              10 (Signal)
+
+  91            LOAD_GLOBAL              6 (QtCore)
+                LOAD_ATTR               22 (pyqtSlot)
+                LOAD_GLOBAL              6 (QtCore)
+                STORE_ATTR              12 (Slot)
+
+  92            LOAD_GLOBAL              6 (QtCore)
+                LOAD_ATTR               26 (pyqtProperty)
+                LOAD_GLOBAL              6 (QtCore)
+                STORE_ATTR              14 (Property)
+
+  93            LOAD_FAST                0 (sip)
+                LOAD_ATTR               30 (isdeleted)
+                STORE_GLOBAL            16 (_isdeleted)
+
+  94            LOAD_GLOBAL             48 (int)
+                STORE_GLOBAL            19 (_to_int)
+                RETURN_CONST             0 (None)
+
+  95    L4:     LOAD_GLOBAL              0 (QT_API)
+                LOAD_GLOBAL             54 (QT_API_PYSIDE2)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       32 (to L7)
+
+  96            LOAD_CONST               1 (0)
+                LOAD_CONST               4 (('QtCore', 'QtGui', 'QtWidgets', '__version__'))
+                IMPORT_NAME             28 (PySide2)
+                IMPORT_FROM              3 (QtCore)
+                STORE_GLOBAL             3 (QtCore)
+                IMPORT_FROM              4 (QtGui)
+                STORE_GLOBAL             4 (QtGui)
+                IMPORT_FROM              5 (QtWidgets)
+                STORE_GLOBAL             5 (QtWidgets)
+                IMPORT_FROM              8 (__version__)
+                STORE_GLOBAL             8 (__version__)
+                POP_TOP
+
+  97            NOP
+
+  98    L5:     LOAD_CONST               1 (0)
+                LOAD_CONST               8 (('shiboken2',))
+                IMPORT_NAME             28 (PySide2)
+                IMPORT_FROM             29 (shiboken2)
+                STORE_DEREF              1 (shiboken2)
+                POP_TOP
+
+ 101    L6:     LOAD_FAST                1 (shiboken2)
+                BUILD_TUPLE              1
+                LOAD_CONST               9 (<code object _isdeleted at 0x000001C936D92630, file "matplotlib/backends/qt_compat.py", line 101>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_GLOBAL            16 (_isdeleted)
+
+ 103            LOAD_GLOBAL             48 (int)
+                STORE_GLOBAL            19 (_to_int)
+                RETURN_CONST             0 (None)
+
+ 105    L7:     LOAD_GLOBAL             63 (AssertionError + NULL)
+                LOAD_CONST              10 ('Unexpected QT_API: ')
+                LOAD_GLOBAL              0 (QT_API)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                RAISE_VARARGS            1
+
+  --    L8:     PUSH_EXC_INFO
+
+  99            LOAD_GLOBAL             60 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        7 (to L10)
+                POP_TOP
+
+ 100            LOAD_CONST               1 (0)
+                LOAD_CONST               0 (None)
+                IMPORT_NAME             29 (shiboken2)
+                STORE_DEREF              1 (shiboken2)
+        L9:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 47 (to L6)
+
+  99   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L5 to L6 -> L8 [0]
+  L8 to L9 -> L11 [1] lasti
+  L10 to L11 -> L11 [1] lasti
+
+Disassembly of <code object _isdeleted at 0x000001C936D90F30, file "matplotlib/backends/qt_compat.py", line 81>:
+  --           COPY_FREE_VARS           1
+
+  81           RESUME                   0
+               LOAD_DEREF               1 (shiboken6)
+               LOAD_ATTR                1 (isValid + NULL|self)
+               LOAD_FAST                0 (obj)
+               CALL                     1
+               TO_BOOL
+               UNARY_NOT
+               RETURN_VALUE
+
+Disassembly of <code object _isdeleted at 0x000001C936D92630, file "matplotlib/backends/qt_compat.py", line 101>:
+  --           COPY_FREE_VARS           1
+
+ 101           RESUME                   0
+
+ 102           LOAD_DEREF               1 (shiboken2)
+               LOAD_ATTR                1 (isValid + NULL|self)
+               LOAD_FAST                0 (obj)
+               CALL                     1
+               TO_BOOL
+               UNARY_NOT
+               RETURN_VALUE
+
+Disassembly of <code object _exec at 0x000001C936D57210, file "matplotlib/backends/qt_compat.py", line 157>:
+157           RESUME                   0
+
+159           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST                0 (obj)
+              LOAD_CONST               1 ('exec')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+              LOAD_FAST                0 (obj)
+              LOAD_ATTR                3 (exec + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+      L1:     LOAD_FAST                0 (obj)
+              LOAD_ATTR                5 (exec_ + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)

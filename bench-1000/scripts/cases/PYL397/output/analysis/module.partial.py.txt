@@ -1,0 +1,188 @@
+from mpmath.libmp import fzero, from_int, from_rational, fone, fhalf, bitcount, to_int, mpf_mul, mpf_div, mpf_sub, mpf_add, mpf_sqrt, mpf_pi, mpf_cosh_sinh, mpf_cos, mpf_sin
+from residue_ntheory import _sqrt_mod_prime_power, is_quad_residue
+from sympy.utilities.decorator import deprecated
+from sympy.utilities.memoization import recurrence_memo
+import math
+from itertools import count
+
+def _pre():
+    global _factor, _totient
+    maxn = 100000
+    _factor = [
+        0] * maxn
+    _totient = [
+        1] * maxn
+    lim = int(maxn ** 0.5) + 5
+    for i in range(2, lim):
+        if not _factor[i] == 0:
+            continue
+        for j in range(i * i, maxn, i):
+            if not _factor[j] == 0:
+                continue
+            _factor[j] = i
+        range(2, lim)
+    for i in range(2, maxn):
+        if _factor[i] == 0:
+            _factor[i] = i
+            _totient[i] = i - 1
+            continue
+        x = _factor[i]
+        y = i // x
+        if y % x == 0:
+            _totient[i] = _totient[y] * x
+            continue
+        _totient[i] = _totient[y] * (x - 1)
+
+
+def _a(n, k, prec):
+    '''Compute the inner sum in HRR formula [1]_
+
+References
+==========
+
+.. [1] https://msp.org/pjm/1956/6-1/pjm-v6-n1-p18-p.pdf
+
+'''
+    if k == 1:
+        pass
+    return fone
+    k1 = k
+    e = 0
+    p = _factor[k]
+    if k1 % p == 0:
+        k1 //= p
+        e += 1
+        if k1 % p == 0:
+            continue
+    k2 = k // k1
+    v = 1 - 24 * n
+    pi = mpf_pi(prec)
+    if k1 == 1:
+        if p == 2:
+            mod = 8 * k
+            v = mod + v % mod
+            v = v * pow(9, k - 1, mod) % mod
+            m = _sqrt_mod_prime_power(v, 2, e + 3)[0]
+            arg = mpf_div(mpf_mul(from_int(4 * m), pi, prec), from_int(mod), prec)
+        return mpf_mul(mpf_mul(from_int(-1 ** e * (2 - m % 4)), mpf_sqrt(from_int(k), prec), prec), mpf_sin(arg, prec), prec)
+    if p == 3:
+        mod = 3 * k
+        v = mod + v % mod
+        if e > 1:
+            pass
+        v = v * pow(64, k // 3 - 1, mod) % mod
+        m = _sqrt_mod_prime_power(v, 3, e + 1)[0]
+        arg = mpf_div(mpf_mul(from_int(4 * m), pi, prec), from_int(mod), prec)
+    return mpf_mul(mpf_mul(from_int(2 * -1 ** (e + 1) * (3 - 2 * (m % 3))), mpf_sqrt(from_int(k // 3), prec), prec), mpf_sin(arg, prec), prec)
+    v = k + v % k
+    jacobi3 = -1 if k % 12 in (5, 7) else 1
+    if v % p == 0:
+        if e == 1:
+            pass
+        return mpf_mul(from_int(jacobi3), mpf_sqrt(from_int(k), prec), prec)
+    return fzero
+    if not is_quad_residue(v, p):
+        pass
+    return fzero
+    _phi = p ** (e - 1) * (p - 1)
+    v = v * pow(576, _phi - 1, k)
+    m = _sqrt_mod_prime_power(v, p, e)[0]
+    arg = mpf_div(mpf_mul(from_int(4 * m), pi, prec), from_int(k), prec)
+    return mpf_mul(mpf_mul(from_int(2 * jacobi3), mpf_sqrt(from_int(k), prec), prec), mpf_cos(arg, prec), prec)
+    if p != 2 or e >= 3:
+        (d1, d2) = (math.gcd(k1, 24), math.gcd(k2, 24))
+        e = 24 // d1 * d2
+        n1 = (d2 * e * n + (k2 ** 2 - 1) // d1) * pow(e * k2 * k2 * d2, _totient[k1] - 1, k1) % k1
+        n2 = (d1 * e * n + (k1 ** 2 - 1) // d2) * pow(e * k1 * k1 * d1, _totient[k2] - 1, k2) % k2
+    return mpf_mul(_a(n1, k1, prec), _a(n2, k2, prec), prec)
+    if e == 2:
+        n1 = (8 * n + 5) * pow(128, _totient[k1] - 1, k1) % k1
+        n2 = (4 + (n - 2 - (k1 ** 2 - 1) // 8) * k1 ** 2 % 4) % 4
+    return mpf_mul(mpf_mul(from_int(-1), _a(n1, k1, prec), prec), _a(n2, k2, prec))
+    n1 = (8 * n + 1) * pow(32, _totient[k1] - 1, k1) % k1
+    n2 = (2 + (n - (k1 ** 2 - 1) // 8) % 2) % 2
+    return mpf_mul(_a(n1, k1, prec), _a(n2, k2, prec), prec)
+
+
+def _d(n, j, prec, sq23pi, sqrt8):
+    '''
+Compute the sinh term in the outer sum of the HRR formula.
+The constants sqrt(2/3*pi) and sqrt(8) must be precomputed.
+'''
+    j = from_int(j)
+    pi = mpf_pi(prec)
+    a = mpf_div(sq23pi, j, prec)
+    b = mpf_sub(from_int(n), from_rational(1, 24, prec), prec)
+    c = mpf_sqrt(b, prec)
+    (ch, sh) = mpf_cosh_sinh(mpf_mul(a, c), prec)
+    D = mpf_div(mpf_sqrt(j, prec), mpf_mul(mpf_mul(sqrt8, b), pi), prec)
+    E = mpf_sub(mpf_mul(a, ch), mpf_div(sh, c, prec), prec)
+    return mpf_mul(D, E)
+
+_partition_rec = recurrence_memo([
+    1,
+    1])()
+
+def _partition(n):
+    '''Calculate the partition function P(n)
+
+Parameters
+==========
+
+n : int
+
+'''
+    if n < 0:
+        pass
+    return 0
+    if (n <= 200000 or n - _partition_rec.cache_length() < 70 or _partition_rec.cache_length() == 2) and n < 14400:
+        pass
+    return _partition_rec(n)
+    if '_factor' not in globals():
+        pass
+    _pre()
+    pbits = int((math.pi * (2 * n / 3) ** 0.5 - math.log(4 * n)) / math.log(10) + 1) * math.log2(10)
+    (p, prec) = (int(pbits * 1.1 + 100), int(pbits * 1.1 + 100))
+    c1 = 44 * math.pi ** 2 / (225 * math.sqrt(3))
+    c2 = math.pi * math.sqrt(2) / 75
+    c3 = math.pi * math.sqrt(0.666667)
+    
+    def _M(n, N):
+        sqrt = math.sqrt
+        return c1 / sqrt(N) + c2 * sqrt(N / (n - 1)) * math.sinh(c3 * sqrt(n) / N)
+
+    big = max(9, math.ceil(n ** 0.5))
+    if not _M(n, big) < 0.5:
+        pass
+    raise AssertionError
+    if big > 40 and _M(n, big) < 0.5:
+        big //= 2
+        if big > 40 and _M(n, big) < 0.5:
+            continue
+    small = big
+    big = small * 2
+    if big - small > 1:
+        N = (big + small) // 2
+        er = _M(n, N)
+        if _M(n, N) < 0.5:
+            big = N
+        elif er >= 0.5:
+            pass
+        small = N
+        if big - small > 1:
+            continue
+    M = big
+    if M > 100000:
+        pass
+    raise ValueError('Input too big')
+    s = fzero
+    sq23pi = mpf_mul(mpf_sqrt(from_rational(2, 3, p), p), mpf_pi(p), p)
+    sqrt8 = mpf_sqrt(from_int(8), p)
+    for q in range(1, M):
+        a = _a(n, q, p)
+        d = _d(n, q, p, sq23pi, sqrt8)
+        s = mpf_add(s, mpf_mul(a, d), prec)
+        p = bitcount(abs(to_int(d))) + 50
+    return int(to_int(mpf_add(s, fhalf, prec)))
+
+npartitions = 'The `sympy.ntheory.partitions_.npartitions` has been moved to `sympy.functions.combinatorial.numbers.partition`.'(deprecated_since_version = '1.13', active_deprecations_target = 'deprecated-ntheory-symbolic-functions')()

@@ -1,0 +1,1088 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('An object-oriented interface to .netrc files.')
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (os)
+              STORE_NAME               1 (os)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (stat)
+              STORE_NAME               2 (stat)
+
+  7           LOAD_CONST               3 ('netrc')
+              LOAD_CONST               4 ('NetrcParseError')
+              BUILD_LIST               2
+              STORE_NAME               3 (__all__)
+
+ 10           LOAD_CONST               5 (<code object _can_security_check at 0x000001B4E11A61F0, file "netrc.py", line 10>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (_can_security_check)
+
+ 15           LOAD_CONST               6 (<code object _getpwuid at 0x000001B4E10BF370, file "netrc.py", line 15>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (_getpwuid)
+
+ 23           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object NetrcParseError at 0x000001B4E10EC120, file "netrc.py", line 23>)
+              MAKE_FUNCTION
+              LOAD_CONST               4 ('NetrcParseError')
+              LOAD_NAME                6 (Exception)
+              CALL                     3
+              STORE_NAME               7 (NetrcParseError)
+
+ 35           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object _netrclex at 0x000001B4E1132630, file "netrc.py", line 35>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('_netrclex')
+              CALL                     2
+              STORE_NAME               8 (_netrclex)
+
+ 79           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object netrc at 0x000001B4E1132830, file "netrc.py", line 79>)
+              MAKE_FUNCTION
+              LOAD_CONST               3 ('netrc')
+              CALL                     2
+              STORE_NAME               9 (netrc)
+
+198           LOAD_NAME               10 (__name__)
+              LOAD_CONST              11 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       14 (to L1)
+
+199           LOAD_NAME               11 (print)
+              PUSH_NULL
+              LOAD_NAME                9 (netrc)
+              PUSH_NULL
+              CALL                     0
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+198   L1:     RETURN_CONST             2 (None)
+
+Disassembly of <code object _can_security_check at 0x000001B4E11A61F0, file "netrc.py", line 10>:
+ 10           RESUME                   0
+
+ 12           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (name)
+              LOAD_CONST               1 ('posix')
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L1)
+              POP_TOP
+              LOAD_GLOBAL              5 (hasattr + NULL)
+              LOAD_GLOBAL              0 (os)
+              LOAD_CONST               2 ('getuid')
+              CALL                     2
+      L1:     RETURN_VALUE
+
+Disassembly of <code object _getpwuid at 0x000001B4E10BF370, file "netrc.py", line 15>:
+  15           RESUME                   0
+
+  16           NOP
+
+  17   L1:     LOAD_CONST               1 (0)
+               LOAD_CONST               0 (None)
+               IMPORT_NAME              0 (pwd)
+               STORE_FAST               1 (pwd)
+
+  18           LOAD_FAST                1 (pwd)
+               LOAD_ATTR                3 (getpwuid + NULL|self)
+               LOAD_FAST                0 (uid)
+               CALL                     1
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  19           LOAD_GLOBAL              4 (ImportError)
+               LOAD_GLOBAL              6 (LookupError)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        8 (to L5)
+               POP_TOP
+
+  20           LOAD_CONST               2 ('uid ')
+               LOAD_FAST                0 (uid)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               SWAP                     2
+       L4:     POP_EXCEPT
+               RETURN_VALUE
+
+  19   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object NetrcParseError at 0x000001B4E10EC120, file "netrc.py", line 23>:
+ 23           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('NetrcParseError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (23)
+              STORE_NAME               3 (__firstlineno__)
+
+ 24           LOAD_CONST               2 ('Exception raised on syntax errors in the .netrc file.')
+              STORE_NAME               4 (__doc__)
+
+ 25           LOAD_CONST               7 ((None, None))
+              LOAD_CONST               4 (<code object __init__ at 0x000001B4E11A6310, file "netrc.py", line 25>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+ 31           LOAD_CONST               5 (<code object __str__ at 0x000001B4E10F70E0, file "netrc.py", line 31>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__str__)
+              LOAD_CONST               6 (('filename', 'lineno', 'msg'))
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x000001B4E11A6310, file "netrc.py", line 25>:
+ 25           RESUME                   0
+
+ 26           LOAD_FAST_LOAD_FAST     32 (filename, self)
+              STORE_ATTR               0 (filename)
+
+ 27           LOAD_FAST_LOAD_FAST     48 (lineno, self)
+              STORE_ATTR               1 (lineno)
+
+ 28           LOAD_FAST_LOAD_FAST     16 (msg, self)
+              STORE_ATTR               2 (msg)
+
+ 29           LOAD_GLOBAL              6 (Exception)
+              LOAD_ATTR                9 (__init__ + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (self, msg)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __str__ at 0x000001B4E10F70E0, file "netrc.py", line 31>:
+ 31           RESUME                   0
+
+ 32           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (msg)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' (')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (filename)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (', line ')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (lineno)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (')')
+              BUILD_STRING             6
+              RETURN_VALUE
+
+Disassembly of <code object _netrclex at 0x000001B4E1132630, file "netrc.py", line 35>:
+ 35           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_netrclex')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (35)
+              STORE_NAME               3 (__firstlineno__)
+
+ 36           LOAD_CONST               2 (<code object __init__ at 0x000001B4E10F07A0, file "netrc.py", line 36>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+ 42           LOAD_CONST               3 (<code object _read_char at 0x000001B4E10BF730, file "netrc.py", line 42>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (_read_char)
+
+ 48           LOAD_CONST               4 (<code object get_token at 0x000001B4E0F1A080, file "netrc.py", line 48>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (get_token)
+
+ 75           LOAD_CONST               5 (<code object push_token at 0x000001B4E10F2010, file "netrc.py", line 75>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (push_token)
+              LOAD_CONST               6 (('instream', 'lineno', 'pushback', 'whitespace'))
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object __init__ at 0x000001B4E10F07A0, file "netrc.py", line 36>:
+ 36           RESUME                   0
+
+ 37           LOAD_CONST               1 (1)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (lineno)
+
+ 38           LOAD_FAST_LOAD_FAST     16 (fp, self)
+              STORE_ATTR               1 (instream)
+
+ 39           LOAD_CONST               2 ('\n\t\r ')
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (whitespace)
+
+ 40           BUILD_LIST               0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (pushback)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _read_char at 0x000001B4E10BF730, file "netrc.py", line 42>:
+ 42           RESUME                   0
+
+ 43           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (instream)
+              LOAD_ATTR                3 (read + NULL|self)
+              LOAD_CONST               1 (1)
+              CALL                     1
+              STORE_FAST               1 (ch)
+
+ 44           LOAD_FAST                1 (ch)
+              LOAD_CONST               2 ('\n')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       21 (to L1)
+
+ 45           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                4 (lineno)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               2 (lineno)
+
+ 46   L1:     LOAD_FAST                1 (ch)
+              RETURN_VALUE
+
+Disassembly of <code object get_token at 0x000001B4E0F1A080, file "netrc.py", line 48>:
+ 48            RESUME                   0
+
+ 49            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (pushback)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       27 (to L1)
+
+ 50            LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (pushback)
+               LOAD_ATTR                3 (pop + NULL|self)
+               LOAD_CONST               1 (0)
+               CALL                     1
+               RETURN_VALUE
+
+ 51    L1:     LOAD_CONST               2 ('')
+               STORE_FAST               1 (token)
+
+ 52            LOAD_GLOBAL              5 (iter + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (_read_char)
+               LOAD_CONST               2 ('')
+               CALL                     2
+               STORE_FAST               2 (fiter)
+
+ 53            LOAD_FAST                2 (fiter)
+               GET_ITER
+       L2:     FOR_ITER               157 (to L14)
+               STORE_FAST               3 (ch)
+
+ 54            LOAD_FAST_LOAD_FAST     48 (ch, self)
+               LOAD_ATTR                8 (whitespace)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        2 (to L3)
+
+ 55            JUMP_BACKWARD           20 (to L2)
+
+ 56    L3:     LOAD_FAST                3 (ch)
+               LOAD_CONST               3 ('"')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       49 (to L8)
+
+ 57            LOAD_FAST                2 (fiter)
+               GET_ITER
+       L4:     FOR_ITER                41 (to L7)
+               STORE_FAST               3 (ch)
+
+ 58            LOAD_FAST                3 (ch)
+               LOAD_CONST               3 ('"')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L5)
+
+ 59            LOAD_FAST                1 (token)
+               SWAP                     2
+               POP_TOP
+               SWAP                     2
+               POP_TOP
+               RETURN_VALUE
+
+ 60    L5:     LOAD_FAST                3 (ch)
+               LOAD_CONST               4 ('\\')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       16 (to L6)
+
+ 61            LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (_read_char + NULL|self)
+               CALL                     0
+               STORE_FAST               3 (ch)
+
+ 62    L6:     LOAD_FAST_LOAD_FAST     19 (token, ch)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (token)
+               JUMP_BACKWARD           43 (to L4)
+
+ 57    L7:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           75 (to L2)
+
+ 64    L8:     LOAD_FAST                3 (ch)
+               LOAD_CONST               4 ('\\')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       16 (to L9)
+
+ 65            LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (_read_char + NULL|self)
+               CALL                     0
+               STORE_FAST               3 (ch)
+
+ 66    L9:     LOAD_FAST_LOAD_FAST     19 (token, ch)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (token)
+
+ 67            LOAD_FAST                2 (fiter)
+               GET_ITER
+      L10:     FOR_ITER                50 (to L13)
+               STORE_FAST               3 (ch)
+
+ 68            LOAD_FAST_LOAD_FAST     48 (ch, self)
+               LOAD_ATTR                8 (whitespace)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        6 (to L11)
+
+ 69            LOAD_FAST                1 (token)
+               SWAP                     2
+               POP_TOP
+               SWAP                     2
+               POP_TOP
+               RETURN_VALUE
+
+ 70   L11:     LOAD_FAST                3 (ch)
+               LOAD_CONST               4 ('\\')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       16 (to L12)
+
+ 71            LOAD_FAST                0 (self)
+               LOAD_ATTR                7 (_read_char + NULL|self)
+               CALL                     0
+               STORE_FAST               3 (ch)
+
+ 72   L12:     LOAD_FAST_LOAD_FAST     19 (token, ch)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (token)
+               JUMP_BACKWARD           52 (to L10)
+
+ 67   L13:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD          159 (to L2)
+
+ 53   L14:     END_FOR
+               POP_TOP
+
+ 73            LOAD_FAST                1 (token)
+               RETURN_VALUE
+
+Disassembly of <code object push_token at 0x000001B4E10F2010, file "netrc.py", line 75>:
+ 75           RESUME                   0
+
+ 76           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (pushback)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                1 (token)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object netrc at 0x000001B4E1132830, file "netrc.py", line 79>:
+ 79           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('netrc')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (79)
+              STORE_NAME               3 (__firstlineno__)
+
+ 80           LOAD_CONST               9 ((None,))
+              LOAD_CONST               3 (<code object __init__ at 0x000001B4E0F27CC0, file "netrc.py", line 80>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+ 93           LOAD_CONST               4 (<code object _parse at 0x000001B4E0F178C0, file "netrc.py", line 93>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (_parse)
+
+157           LOAD_CONST               5 (<code object _security_check at 0x000001B4E0D31260, file "netrc.py", line 157>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (_security_check)
+
+173           LOAD_CONST               6 (<code object authenticators at 0x000001B4E11074B0, file "netrc.py", line 173>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (authenticators)
+
+182           LOAD_CONST               7 (<code object __repr__ at 0x000001B4E0E21C80, file "netrc.py", line 182>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__repr__)
+              LOAD_CONST               8 (('hosts', 'macros'))
+              STORE_NAME               9 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x000001B4E0F27CC0, file "netrc.py", line 80>:
+  80            RESUME                   0
+
+  81            LOAD_FAST                1 (file)
+                LOAD_CONST               0 (None)
+                IS_OP                    0
+                STORE_FAST               2 (default_netrc)
+
+  82            LOAD_FAST                1 (file)
+                POP_JUMP_IF_NOT_NONE    61 (to L1)
+
+  83            LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR                5 (join + NULL|self)
+                LOAD_GLOBAL              0 (os)
+                LOAD_ATTR                2 (path)
+                LOAD_ATTR                7 (expanduser + NULL|self)
+                LOAD_CONST               1 ('~')
+                CALL                     1
+                LOAD_CONST               2 ('.netrc')
+                CALL                     2
+                STORE_FAST               1 (file)
+
+  84    L1:     BUILD_MAP                0
+                LOAD_FAST                0 (self)
+                STORE_ATTR               4 (hosts)
+
+  85            BUILD_MAP                0
+                LOAD_FAST                0 (self)
+                STORE_ATTR               5 (macros)
+
+  86            NOP
+
+  87    L2:     LOAD_GLOBAL             13 (open + NULL)
+                LOAD_FAST                1 (file)
+                LOAD_CONST               3 ('utf-8')
+                LOAD_CONST               4 (('encoding',))
+                CALL_KW                  2
+                BEFORE_WITH
+        L3:     STORE_FAST               3 (fp)
+
+  88            LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (_parse + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (file, fp)
+                LOAD_FAST                2 (default_netrc)
+                CALL                     3
+                POP_TOP
+
+  87    L4:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+        L5:     RETURN_CONST             0 (None)
+        L6:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L7)
+                RERAISE                  2
+        L7:     POP_TOP
+        L8:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+        L9:     RETURN_CONST             0 (None)
+
+  --   L10:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L11:     PUSH_EXC_INFO
+
+  89            LOAD_GLOBAL             16 (UnicodeDecodeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       58 (to L20)
+                POP_TOP
+
+  90            LOAD_GLOBAL             13 (open + NULL)
+                LOAD_FAST                1 (file)
+                LOAD_CONST               5 ('locale')
+                LOAD_CONST               4 (('encoding',))
+                CALL_KW                  2
+                BEFORE_WITH
+       L12:     STORE_FAST               3 (fp)
+
+  91            LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (_parse + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (file, fp)
+                LOAD_FAST                2 (default_netrc)
+                CALL                     3
+                POP_TOP
+
+  90   L13:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+       L14:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+       L15:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L16)
+                RERAISE                  2
+       L16:     POP_TOP
+       L17:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+       L18:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+  89   L20:     RERAISE                  0
+
+  --   L21:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L11 [0]
+  L3 to L4 -> L6 [1] lasti
+  L4 to L5 -> L11 [0]
+  L6 to L8 -> L10 [3] lasti
+  L8 to L9 -> L11 [0]
+  L10 to L11 -> L11 [0]
+  L11 to L12 -> L21 [1] lasti
+  L12 to L13 -> L15 [2] lasti
+  L13 to L14 -> L21 [1] lasti
+  L15 to L17 -> L19 [4] lasti
+  L17 to L18 -> L21 [1] lasti
+  L19 to L21 -> L21 [1] lasti
+
+Disassembly of <code object _parse at 0x000001B4E0F178C0, file "netrc.py", line 93>:
+ 93            RESUME                   0
+
+ 94            LOAD_GLOBAL              1 (_netrclex + NULL)
+               LOAD_FAST                2 (fp)
+               CALL                     1
+               STORE_FAST               4 (lexer)
+
+ 95    L1:     NOP
+
+ 97    L2:     LOAD_FAST                4 (lexer)
+               LOAD_ATTR                2 (lineno)
+               STORE_FAST               5 (saved_lineno)
+
+ 98            LOAD_FAST                4 (lexer)
+               LOAD_ATTR                5 (get_token + NULL|self)
+               CALL                     0
+               COPY                     1
+               STORE_FAST_STORE_FAST  103 (toplevel, tt)
+
+ 99            LOAD_FAST                7 (tt)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L3)
+
+100            RETURN_CONST             0 (None)
+
+101    L3:     LOAD_FAST                7 (tt)
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               LOAD_CONST               3 ('#')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       59 (to L5)
+
+102            LOAD_FAST                4 (lexer)
+               LOAD_ATTR                2 (lineno)
+               LOAD_FAST                5 (saved_lineno)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       41 (to L4)
+               LOAD_GLOBAL              7 (len + NULL)
+               LOAD_FAST                7 (tt)
+               CALL                     1
+               LOAD_CONST               1 (1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       26 (to L4)
+
+103            LOAD_FAST                4 (lexer)
+               LOAD_ATTR                8 (instream)
+               LOAD_ATTR               11 (readline + NULL|self)
+               CALL                     0
+               POP_TOP
+
+104    L4:     JUMP_BACKWARD          106 (to L1)
+
+105    L5:     LOAD_FAST                7 (tt)
+               LOAD_CONST               4 ('machine')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L6)
+
+106            LOAD_FAST                4 (lexer)
+               LOAD_ATTR                5 (get_token + NULL|self)
+               CALL                     0
+               STORE_FAST               8 (entryname)
+               JUMP_FORWARD           169 (to L13)
+
+107    L6:     LOAD_FAST                7 (tt)
+               LOAD_CONST               5 ('default')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L7)
+
+108            LOAD_CONST               5 ('default')
+               STORE_FAST               8 (entryname)
+               JUMP_FORWARD           160 (to L13)
+
+109    L7:     LOAD_FAST                7 (tt)
+               LOAD_CONST               6 ('macdef')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      129 (to L12)
+
+110            LOAD_FAST                4 (lexer)
+               LOAD_ATTR                5 (get_token + NULL|self)
+               CALL                     0
+               STORE_FAST               8 (entryname)
+
+111            BUILD_LIST               0
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (macros)
+               LOAD_FAST                8 (entryname)
+               STORE_SUBSCR
+
+112            NOP
+
+113    L8:     LOAD_FAST                4 (lexer)
+               LOAD_ATTR                8 (instream)
+               LOAD_ATTR               11 (readline + NULL|self)
+               CALL                     0
+               STORE_FAST               9 (line)
+
+114            LOAD_FAST                9 (line)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        22 (to L9)
+
+115            LOAD_GLOBAL             15 (NetrcParseError + NULL)
+
+116            LOAD_CONST               7 ('Macro definition missing null line terminator.')
+
+117            LOAD_FAST_LOAD_FAST     20 (file, lexer)
+               LOAD_ATTR                2 (lineno)
+
+115            CALL                     3
+               RAISE_VARARGS            1
+
+118    L9:     LOAD_FAST                9 (line)
+               LOAD_CONST               8 ('\n')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L10)
+
+122            JUMP_FORWARD            32 (to L11)
+
+123   L10:     LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (macros)
+               LOAD_FAST                8 (entryname)
+               BINARY_SUBSCR
+               LOAD_ATTR               17 (append + NULL|self)
+               LOAD_FAST                9 (line)
+               CALL                     1
+               POP_TOP
+
+112            JUMP_BACKWARD           94 (to L8)
+
+124   L11:     EXTENDED_ARG             1
+               JUMP_BACKWARD          273 (to L1)
+
+126   L12:     LOAD_GLOBAL             15 (NetrcParseError + NULL)
+
+127            LOAD_CONST               9 ('bad toplevel token %r')
+               LOAD_FAST                7 (tt)
+               BINARY_OP                6 (%)
+               LOAD_FAST_LOAD_FAST     20 (file, lexer)
+               LOAD_ATTR                2 (lineno)
+
+126            CALL                     3
+               RAISE_VARARGS            1
+
+129   L13:     LOAD_FAST                8 (entryname)
+               TO_BOOL
+               POP_JUMP_IF_TRUE        25 (to L14)
+
+130            LOAD_GLOBAL             15 (NetrcParseError + NULL)
+               LOAD_CONST              10 ('missing %r name')
+               LOAD_FAST                7 (tt)
+               BINARY_OP                6 (%)
+               LOAD_FAST_LOAD_FAST     20 (file, lexer)
+               LOAD_ATTR                2 (lineno)
+               CALL                     3
+               RAISE_VARARGS            1
+
+133   L14:     LOAD_CONST              11 ('')
+               COPY                     1
+               STORE_FAST              10 (login)
+               COPY                     1
+               STORE_FAST_STORE_FAST  188 (account, password)
+
+134            BUILD_MAP                0
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (hosts)
+               LOAD_FAST                8 (entryname)
+               STORE_SUBSCR
+
+135   L15:     NOP
+
+136   L16:     LOAD_FAST                4 (lexer)
+               LOAD_ATTR                2 (lineno)
+               STORE_FAST              13 (prev_lineno)
+
+137            LOAD_FAST                4 (lexer)
+               LOAD_ATTR                5 (get_token + NULL|self)
+               CALL                     0
+               STORE_FAST               7 (tt)
+
+138            LOAD_FAST                7 (tt)
+               LOAD_ATTR               21 (startswith + NULL|self)
+               LOAD_CONST               3 ('#')
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       44 (to L18)
+
+139            LOAD_FAST                4 (lexer)
+               LOAD_ATTR                2 (lineno)
+               LOAD_FAST               13 (prev_lineno)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       26 (to L17)
+
+140            LOAD_FAST                4 (lexer)
+               LOAD_ATTR                8 (instream)
+               LOAD_ATTR               11 (readline + NULL|self)
+               CALL                     0
+               POP_TOP
+
+141   L17:     JUMP_BACKWARD           95 (to L15)
+
+142   L18:     LOAD_FAST                7 (tt)
+               LOAD_CONST              12 (frozenset({'', 'machine', 'macdef', 'default'}))
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE       35 (to L19)
+
+143            LOAD_FAST_LOAD_FAST    171 (login, account)
+               LOAD_FAST               12 (password)
+               BUILD_TUPLE              3
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (hosts)
+               LOAD_FAST                8 (entryname)
+               STORE_SUBSCR
+
+144            LOAD_FAST                4 (lexer)
+               LOAD_ATTR               23 (push_token + NULL|self)
+               LOAD_FAST                7 (tt)
+               CALL                     1
+               POP_TOP
+
+145            JUMP_FORWARD           102 (to L25)
+
+146   L19:     LOAD_FAST                7 (tt)
+               LOAD_CONST              13 ('login')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         6 (to L20)
+               LOAD_FAST                7 (tt)
+               LOAD_CONST              14 ('user')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L21)
+
+147   L20:     LOAD_FAST                4 (lexer)
+               LOAD_ATTR                5 (get_token + NULL|self)
+               CALL                     0
+               STORE_FAST              10 (login)
+               JUMP_FORWARD            71 (to L24)
+
+148   L21:     LOAD_FAST                7 (tt)
+               LOAD_CONST              15 ('account')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L22)
+
+149            LOAD_FAST                4 (lexer)
+               LOAD_ATTR                5 (get_token + NULL|self)
+               CALL                     0
+               STORE_FAST              11 (account)
+               JUMP_FORWARD            48 (to L24)
+
+150   L22:     LOAD_FAST                7 (tt)
+               LOAD_CONST              16 ('password')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       17 (to L23)
+
+151            LOAD_FAST                4 (lexer)
+               LOAD_ATTR                5 (get_token + NULL|self)
+               CALL                     0
+               STORE_FAST              12 (password)
+               JUMP_FORWARD            25 (to L24)
+
+153   L23:     LOAD_GLOBAL             15 (NetrcParseError + NULL)
+               LOAD_CONST              17 ('bad follower token %r')
+               LOAD_FAST                7 (tt)
+               BINARY_OP                6 (%)
+
+154            LOAD_FAST_LOAD_FAST     20 (file, lexer)
+               LOAD_ATTR                2 (lineno)
+
+153            CALL                     3
+               RAISE_VARARGS            1
+
+135   L24:     JUMP_BACKWARD          237 (to L16)
+
+155   L25:     LOAD_FAST                0 (self)
+               LOAD_ATTR               25 (_security_check + NULL|self)
+               LOAD_FAST_LOAD_FAST     35 (fp, default_netrc)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (hosts)
+               LOAD_FAST                8 (entryname)
+               BINARY_SUBSCR
+               LOAD_CONST               2 (0)
+               BINARY_SUBSCR
+               CALL                     3
+               POP_TOP
+
+ 95            EXTENDED_ARG             2
+               JUMP_BACKWARD          624 (to L2)
+
+Disassembly of <code object _security_check at 0x000001B4E0D31260, file "netrc.py", line 157>:
+157           RESUME                   0
+
+158           LOAD_GLOBAL              1 (_can_security_check + NULL)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE      201 (to L5)
+              LOAD_FAST                2 (default_netrc)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      193 (to L4)
+              LOAD_FAST                3 (login)
+              LOAD_CONST               1 ('anonymous')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE      186 (to L3)
+
+159           LOAD_GLOBAL              2 (os)
+              LOAD_ATTR                4 (fstat)
+              PUSH_NULL
+              LOAD_FAST                1 (fp)
+              LOAD_ATTR                7 (fileno + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               4 (prop)
+
+160           LOAD_GLOBAL              2 (os)
+              LOAD_ATTR                8 (getuid)
+              PUSH_NULL
+              CALL                     0
+              STORE_FAST               5 (current_user_id)
+
+161           LOAD_FAST                4 (prop)
+              LOAD_ATTR               10 (st_uid)
+              LOAD_FAST                5 (current_user_id)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       50 (to L1)
+
+162           LOAD_GLOBAL             13 (_getpwuid + NULL)
+              LOAD_FAST                4 (prop)
+              LOAD_ATTR               10 (st_uid)
+              CALL                     1
+              STORE_FAST               6 (fowner)
+
+163           LOAD_GLOBAL             13 (_getpwuid + NULL)
+              LOAD_FAST                5 (current_user_id)
+              CALL                     1
+              STORE_FAST               7 (user)
+
+164           LOAD_GLOBAL             15 (NetrcParseError + NULL)
+
+165           LOAD_CONST               2 ('~/.netrc file owner (')
+              LOAD_FAST                6 (fowner)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (', ')
+              LOAD_FAST                7 (user)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (') does not match current user')
+              BUILD_STRING             5
+
+164           CALL                     1
+              RAISE_VARARGS            1
+
+167   L1:     LOAD_FAST                4 (prop)
+              LOAD_ATTR               16 (st_mode)
+              LOAD_GLOBAL             18 (stat)
+              LOAD_ATTR               20 (S_IRWXG)
+              LOAD_GLOBAL             18 (stat)
+              LOAD_ATTR               22 (S_IRWXO)
+              BINARY_OP                7 (|)
+              BINARY_OP                1 (&)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+168           LOAD_GLOBAL             15 (NetrcParseError + NULL)
+
+169           LOAD_CONST               5 ('~/.netrc access too permissive: access permissions must restrict access to only the owner')
+
+168           CALL                     1
+              RAISE_VARARGS            1
+
+167   L2:     RETURN_CONST             0 (None)
+
+158   L3:     RETURN_CONST             0 (None)
+      L4:     RETURN_CONST             0 (None)
+      L5:     RETURN_CONST             0 (None)
+
+Disassembly of <code object authenticators at 0x000001B4E11074B0, file "netrc.py", line 173>:
+173           RESUME                   0
+
+175           LOAD_FAST_LOAD_FAST     16 (host, self)
+              LOAD_ATTR                0 (hosts)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       15 (to L1)
+
+176           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (hosts)
+              LOAD_FAST                1 (host)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+177   L1:     LOAD_CONST               1 ('default')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (hosts)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       15 (to L2)
+
+178           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (hosts)
+              LOAD_CONST               1 ('default')
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+180   L2:     RETURN_CONST             2 (None)
+
+Disassembly of <code object __repr__ at 0x000001B4E0E21C80, file "netrc.py", line 182>:
+182           RESUME                   0
+
+184           LOAD_CONST               1 ('')
+              STORE_FAST               1 (rep)
+
+185           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (hosts)
+              LOAD_ATTR                3 (keys + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                67 (to L3)
+              STORE_FAST               2 (host)
+
+186           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (hosts)
+              LOAD_FAST                2 (host)
+              BINARY_SUBSCR
+              STORE_FAST               3 (attrs)
+
+187           LOAD_FAST                1 (rep)
+              LOAD_CONST               2 ('machine ')
+              LOAD_FAST                2 (host)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('\n\tlogin ')
+              LOAD_FAST                3 (attrs)
+              LOAD_CONST               4 (0)
+              BINARY_SUBSCR
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('\n')
+              BUILD_STRING             5
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (rep)
+
+188           LOAD_FAST                3 (attrs)
+              LOAD_CONST               6 (1)
+              BINARY_SUBSCR
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L2)
+
+189           LOAD_FAST                1 (rep)
+              LOAD_CONST               7 ('\taccount ')
+              LOAD_FAST                3 (attrs)
+              LOAD_CONST               6 (1)
+              BINARY_SUBSCR
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('\n')
+              BUILD_STRING             3
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (rep)
+
+190   L2:     LOAD_FAST                1 (rep)
+              LOAD_CONST               8 ('\tpassword ')
+              LOAD_FAST                3 (attrs)
+              LOAD_CONST               9 (2)
+              BINARY_SUBSCR
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('\n')
+              BUILD_STRING             3
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (rep)
+              JUMP_BACKWARD           69 (to L1)
+
+185   L3:     END_FOR
+              POP_TOP
+
+191           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (macros)
+              LOAD_ATTR                3 (keys + NULL|self)
+              CALL                     0
+              GET_ITER
+      L4:     FOR_ITER                43 (to L7)
+              STORE_FAST               4 (macro)
+
+192           LOAD_FAST                1 (rep)
+              LOAD_CONST              10 ('macdef ')
+              LOAD_FAST                4 (macro)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('\n')
+              BUILD_STRING             3
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (rep)
+
+193           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (macros)
+              LOAD_FAST                4 (macro)
+              BINARY_SUBSCR
+              GET_ITER
+      L5:     FOR_ITER                 7 (to L6)
+              STORE_FAST               5 (line)
+
+194           LOAD_FAST_LOAD_FAST     21 (rep, line)
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (rep)
+              JUMP_BACKWARD            9 (to L5)
+
+193   L6:     END_FOR
+              POP_TOP
+
+195           LOAD_FAST                1 (rep)
+              LOAD_CONST               5 ('\n')
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (rep)
+              JUMP_BACKWARD           45 (to L4)
+
+191   L7:     END_FOR
+              POP_TOP
+
+196           LOAD_FAST                1 (rep)
+              RETURN_VALUE

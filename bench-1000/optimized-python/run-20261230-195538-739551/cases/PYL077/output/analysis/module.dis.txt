@@ -1,0 +1,1102 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (io)
+              STORE_NAME               2 (io)
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (os)
+              STORE_NAME               3 (os)
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              4 (re)
+              STORE_NAME               4 (re)
+
+  6           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              5 (sys)
+              STORE_NAME               5 (sys)
+
+ 10           NOP
+
+ 17           LOAD_CONST              11 (('return', 'Pager'))
+              LOAD_CONST               3 (<code object get_pager at 0x0000027C0863BB90, file "_pyrepl/pager.py", line 17>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME               9 (get_pager)
+
+ 56           LOAD_CONST              12 (('text', 'str', 'return', 'str'))
+              LOAD_CONST               4 (<code object escape_stdout at 0x0000027C0851CB30, file "_pyrepl/pager.py", line 56>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              10 (escape_stdout)
+
+ 62           LOAD_CONST              13 (('s', 'str', 'return', 'str'))
+              LOAD_CONST               5 (<code object escape_less at 0x0000027C0852A730, file "_pyrepl/pager.py", line 62>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              11 (escape_less)
+
+ 66           LOAD_CONST              12 (('text', 'str', 'return', 'str'))
+              LOAD_CONST               6 (<code object plain at 0x0000027C0852AD30, file "_pyrepl/pager.py", line 66>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              12 (plain)
+
+ 71           LOAD_CONST              14 (('',))
+              LOAD_CONST              15 (('text', 'str', 'title', 'str', 'return', 'None'))
+              LOAD_CONST               7 (<code object tty_pager at 0x0000027C08646E50, file "_pyrepl/pager.py", line 71>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (tty_pager)
+
+122           LOAD_CONST              14 (('',))
+              LOAD_CONST              15 (('text', 'str', 'title', 'str', 'return', 'None'))
+              LOAD_CONST               8 (<code object plain_pager at 0x0000027C084CB340, file "_pyrepl/pager.py", line 122>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              14 (plain_pager)
+
+127           LOAD_CONST              14 (('',))
+              LOAD_CONST              16 (('text', 'str', 'cmd', 'str', 'title', 'str', 'return', 'None'))
+              LOAD_CONST               9 (<code object pipe_pager at 0x0000027C0822EF80, file "_pyrepl/pager.py", line 127>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              15 (pipe_pager)
+
+165           LOAD_CONST              14 (('',))
+              LOAD_CONST              16 (('text', 'str', 'cmd', 'str', 'title', 'str', 'return', 'None'))
+              LOAD_CONST              10 (<code object tempfile_pager at 0x0000027C082B26A0, file "_pyrepl/pager.py", line 165>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (tempfile_pager)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object get_pager at 0x0000027C0863BB90, file "_pyrepl/pager.py", line 17>:
+  --            MAKE_CELL                3 (use_pager)
+
+  17            RESUME                   0
+
+  19            LOAD_GLOBAL              1 (hasattr + NULL)
+                LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR                4 (stdin)
+                LOAD_CONST               1 ('isatty')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         6 (to L1)
+
+  20            LOAD_GLOBAL              6 (plain_pager)
+                RETURN_VALUE
+
+  21    L1:     LOAD_GLOBAL              1 (hasattr + NULL)
+                LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR                8 (stdout)
+                LOAD_CONST               1 ('isatty')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         6 (to L2)
+
+  22            LOAD_GLOBAL              6 (plain_pager)
+                RETURN_VALUE
+
+  23    L2:     LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR                4 (stdin)
+                LOAD_ATTR               11 (isatty + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_FALSE       35 (to L3)
+                LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR                8 (stdout)
+                LOAD_ATTR               11 (isatty + NULL|self)
+                CALL                     0
+                TO_BOOL
+                POP_JUMP_IF_TRUE         6 (to L4)
+
+  24    L3:     LOAD_GLOBAL              6 (plain_pager)
+                RETURN_VALUE
+
+  25    L4:     LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR               12 (platform)
+                LOAD_CONST               2 ('emscripten')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        6 (to L5)
+
+  26            LOAD_GLOBAL              6 (plain_pager)
+                RETURN_VALUE
+
+  27    L5:     LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               16 (environ)
+                LOAD_ATTR               19 (get + NULL|self)
+                LOAD_CONST               3 ('MANPAGER')
+                CALL                     1
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE        31 (to L6)
+                POP_TOP
+                LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               16 (environ)
+                LOAD_ATTR               19 (get + NULL|self)
+                LOAD_CONST               4 ('PAGER')
+                CALL                     1
+        L6:     STORE_DEREF              3 (use_pager)
+
+  28            LOAD_DEREF               3 (use_pager)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       79 (to L9)
+
+  29            LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR               12 (platform)
+                LOAD_CONST               5 ('win32')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        8 (to L7)
+
+  30            LOAD_CONST              21 (('',))
+                LOAD_FAST                3 (use_pager)
+                BUILD_TUPLE              1
+                LOAD_CONST               6 (<code object <lambda> at 0x0000027C08529030, file "_pyrepl/pager.py", line 30>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                RETURN_VALUE
+
+  31    L7:     LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               16 (environ)
+                LOAD_ATTR               19 (get + NULL|self)
+                LOAD_CONST               7 ('TERM')
+                CALL                     1
+                LOAD_CONST               8 (('dumb', 'emacs'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        8 (to L8)
+
+  32            LOAD_CONST              21 (('',))
+                LOAD_FAST                3 (use_pager)
+                BUILD_TUPLE              1
+                LOAD_CONST               9 (<code object <lambda> at 0x0000027C0852A830, file "_pyrepl/pager.py", line 32>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                RETURN_VALUE
+
+  34    L8:     LOAD_CONST              21 (('',))
+                LOAD_FAST                3 (use_pager)
+                BUILD_TUPLE              1
+                LOAD_CONST              10 (<code object <lambda> at 0x0000027C084B85D0, file "_pyrepl/pager.py", line 34>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                RETURN_VALUE
+
+  35    L9:     LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               16 (environ)
+                LOAD_ATTR               19 (get + NULL|self)
+                LOAD_CONST               7 ('TERM')
+                CALL                     1
+                LOAD_CONST               8 (('dumb', 'emacs'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        6 (to L10)
+
+  36            LOAD_GLOBAL              6 (plain_pager)
+                RETURN_VALUE
+
+  37   L10:     LOAD_GLOBAL              2 (sys)
+                LOAD_ATTR               12 (platform)
+                LOAD_CONST               5 ('win32')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L11)
+
+  38            LOAD_CONST              21 (('',))
+                LOAD_CONST              11 (<code object <lambda> at 0x0000027C0852A930, file "_pyrepl/pager.py", line 38>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                RETURN_VALUE
+
+  39   L11:     LOAD_GLOBAL              1 (hasattr + NULL)
+                LOAD_GLOBAL             14 (os)
+                LOAD_CONST              12 ('system')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       31 (to L12)
+                LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               20 (system)
+                PUSH_NULL
+                LOAD_CONST              13 ('(pager) 2>/dev/null')
+                CALL                     1
+                LOAD_CONST              14 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L12)
+
+  40            LOAD_CONST              21 (('',))
+                LOAD_CONST              15 (<code object <lambda> at 0x0000027C084B9200, file "_pyrepl/pager.py", line 40>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                RETURN_VALUE
+
+  41   L12:     LOAD_GLOBAL              1 (hasattr + NULL)
+                LOAD_GLOBAL             14 (os)
+                LOAD_CONST              12 ('system')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       31 (to L13)
+                LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               20 (system)
+                PUSH_NULL
+                LOAD_CONST              16 ('(less) 2>/dev/null')
+                CALL                     1
+                LOAD_CONST              14 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        5 (to L13)
+
+  42            LOAD_CONST              21 (('',))
+                LOAD_CONST              17 (<code object <lambda> at 0x0000027C085748A0, file "_pyrepl/pager.py", line 42>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+                RETURN_VALUE
+
+  44   L13:     LOAD_CONST              14 (0)
+                LOAD_CONST              18 (None)
+                IMPORT_NAME             11 (tempfile)
+                STORE_FAST               0 (tempfile)
+
+  45            LOAD_FAST                0 (tempfile)
+                LOAD_ATTR               25 (mkstemp + NULL|self)
+                CALL                     0
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (fd, filename)
+
+  46            LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               26 (close)
+                PUSH_NULL
+                LOAD_FAST                1 (fd)
+                CALL                     1
+                POP_TOP
+
+  47            NOP
+
+  48   L14:     LOAD_GLOBAL              1 (hasattr + NULL)
+                LOAD_GLOBAL             14 (os)
+                LOAD_CONST              12 ('system')
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       56 (to L16)
+                LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               20 (system)
+                PUSH_NULL
+                LOAD_CONST              19 ('more "%s"')
+                LOAD_FAST                2 (filename)
+                BINARY_OP                6 (%)
+                CALL                     1
+                LOAD_CONST              14 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       27 (to L16)
+
+  49            LOAD_CONST              21 (('',))
+                LOAD_CONST              20 (<code object <lambda> at 0x0000027C08574990, file "_pyrepl/pager.py", line 49>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+  53   L15:     LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               28 (unlink)
+                PUSH_NULL
+                LOAD_FAST                2 (filename)
+                CALL                     1
+                POP_TOP
+                RETURN_VALUE
+
+  51   L16:     LOAD_GLOBAL             30 (tty_pager)
+
+  53   L17:     LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               28 (unlink)
+                PUSH_NULL
+                LOAD_FAST                2 (filename)
+                CALL                     1
+                POP_TOP
+                RETURN_VALUE
+
+  --   L18:     PUSH_EXC_INFO
+
+  53            LOAD_GLOBAL             14 (os)
+                LOAD_ATTR               28 (unlink)
+                PUSH_NULL
+                LOAD_FAST                2 (filename)
+                CALL                     1
+                POP_TOP
+                RERAISE                  0
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L14 to L15 -> L18 [0]
+  L16 to L17 -> L18 [0]
+  L18 to L19 -> L19 [1] lasti
+
+Disassembly of <code object <lambda> at 0x0000027C08529030, file "_pyrepl/pager.py", line 30>:
+  --           COPY_FREE_VARS           1
+
+  30           RESUME                   0
+               LOAD_GLOBAL              1 (tempfile_pager + NULL)
+               LOAD_GLOBAL              3 (plain + NULL)
+               LOAD_FAST                0 (text)
+               CALL                     1
+               LOAD_DEREF               2 (use_pager)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x0000027C0852A830, file "_pyrepl/pager.py", line 32>:
+  --           COPY_FREE_VARS           1
+
+  32           RESUME                   0
+               LOAD_GLOBAL              1 (pipe_pager + NULL)
+               LOAD_GLOBAL              3 (plain + NULL)
+               LOAD_FAST                0 (text)
+               CALL                     1
+               LOAD_DEREF               2 (use_pager)
+               LOAD_FAST                1 (title)
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x0000027C084B85D0, file "_pyrepl/pager.py", line 34>:
+  --           COPY_FREE_VARS           1
+
+  34           RESUME                   0
+               LOAD_GLOBAL              1 (pipe_pager + NULL)
+               LOAD_FAST                0 (text)
+               LOAD_DEREF               2 (use_pager)
+               LOAD_FAST                1 (title)
+               CALL                     3
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x0000027C0852A930, file "_pyrepl/pager.py", line 38>:
+ 38           RESUME                   0
+              LOAD_GLOBAL              1 (tempfile_pager + NULL)
+              LOAD_GLOBAL              3 (plain + NULL)
+              LOAD_FAST                0 (text)
+              CALL                     1
+              LOAD_CONST               1 ('more <')
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x0000027C084B9200, file "_pyrepl/pager.py", line 40>:
+ 40           RESUME                   0
+              LOAD_GLOBAL              1 (pipe_pager + NULL)
+              LOAD_FAST                0 (text)
+              LOAD_CONST               1 ('pager')
+              LOAD_FAST                1 (title)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x0000027C085748A0, file "_pyrepl/pager.py", line 42>:
+ 42           RESUME                   0
+              LOAD_GLOBAL              1 (pipe_pager + NULL)
+              LOAD_FAST                0 (text)
+              LOAD_CONST               1 ('less')
+              LOAD_FAST                1 (title)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x0000027C08574990, file "_pyrepl/pager.py", line 49>:
+ 49           RESUME                   0
+              LOAD_GLOBAL              1 (pipe_pager + NULL)
+              LOAD_FAST                0 (text)
+              LOAD_CONST               1 ('more')
+              LOAD_FAST                1 (title)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object escape_stdout at 0x0000027C0851CB30, file "_pyrepl/pager.py", line 56>:
+ 56           RESUME                   0
+
+ 58           LOAD_GLOBAL              1 (getattr + NULL)
+              LOAD_GLOBAL              2 (sys)
+              LOAD_ATTR                4 (stdout)
+              LOAD_CONST               1 ('encoding')
+              LOAD_CONST               0 (None)
+              CALL                     3
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              POP_TOP
+              LOAD_CONST               2 ('utf-8')
+      L1:     STORE_FAST               1 (encoding)
+
+ 59           LOAD_FAST                0 (text)
+              LOAD_ATTR                7 (encode + NULL|self)
+              LOAD_FAST                1 (encoding)
+              LOAD_CONST               3 ('backslashreplace')
+              CALL                     2
+              LOAD_ATTR                9 (decode + NULL|self)
+              LOAD_FAST                1 (encoding)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object escape_less at 0x0000027C0852A730, file "_pyrepl/pager.py", line 62>:
+ 62           RESUME                   0
+
+ 63           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (sub)
+              PUSH_NULL
+              LOAD_CONST               1 ('([?:.%\\\\])')
+              LOAD_CONST               2 ('\\\\\\1')
+              LOAD_FAST                0 (s)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object plain at 0x0000027C0852AD30, file "_pyrepl/pager.py", line 66>:
+ 66           RESUME                   0
+
+ 68           LOAD_GLOBAL              0 (re)
+              LOAD_ATTR                2 (sub)
+              PUSH_NULL
+              LOAD_CONST               1 ('.\x08')
+              LOAD_CONST               2 ('')
+              LOAD_FAST                0 (text)
+              CALL                     3
+              RETURN_VALUE
+
+Disassembly of <code object tty_pager at 0x0000027C08646E50, file "_pyrepl/pager.py", line 71>:
+  71            RESUME                   0
+
+  73            LOAD_GLOBAL              1 (plain + NULL)
+                LOAD_GLOBAL              3 (escape_stdout + NULL)
+                LOAD_FAST                0 (text)
+                CALL                     1
+                CALL                     1
+                LOAD_ATTR                5 (split + NULL|self)
+                LOAD_CONST               1 ('\n')
+                CALL                     1
+                STORE_FAST               2 (lines)
+
+  74            LOAD_CONST               2 (False)
+                STORE_FAST               3 (has_tty)
+
+  75            NOP
+
+  76    L1:     LOAD_CONST               3 (0)
+                LOAD_CONST               4 (None)
+                IMPORT_NAME              3 (tty)
+                STORE_FAST               4 (tty)
+
+  77            LOAD_CONST               3 (0)
+                LOAD_CONST               4 (None)
+                IMPORT_NAME              4 (termios)
+                STORE_FAST               5 (termios)
+
+  78            LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               12 (stdin)
+                LOAD_ATTR               15 (fileno + NULL|self)
+                CALL                     0
+                STORE_FAST               6 (fd)
+
+  79            LOAD_FAST                5 (termios)
+                LOAD_ATTR               17 (tcgetattr + NULL|self)
+                LOAD_FAST                6 (fd)
+                CALL                     1
+                STORE_FAST               7 (old)
+
+  80            LOAD_FAST                4 (tty)
+                LOAD_ATTR               19 (setcbreak + NULL|self)
+                LOAD_FAST                6 (fd)
+                CALL                     1
+                POP_TOP
+
+  81            LOAD_CONST               5 (True)
+                STORE_FAST               3 (has_tty)
+
+  83            LOAD_CONST              16 (('return', 'str'))
+                LOAD_CONST               6 (<code object getchar at 0x0000027C084C0E00, file "_pyrepl/pager.py", line 83>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   4 (annotations)
+                STORE_FAST               8 (getchar)
+
+  90    L2:     NOP
+
+  91            NOP
+
+  92    L3:     LOAD_GLOBAL             29 (int + NULL)
+                LOAD_GLOBAL             30 (os)
+                LOAD_ATTR               32 (environ)
+                LOAD_ATTR               35 (get + NULL|self)
+                LOAD_CONST               8 ('LINES')
+                LOAD_CONST               3 (0)
+                CALL                     2
+                CALL                     1
+                STORE_FAST               9 (h)
+
+  95    L4:     LOAD_FAST                9 (h)
+                LOAD_CONST               9 (1)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        2 (to L5)
+
+  96            LOAD_CONST              10 (25)
+                STORE_FAST               9 (h)
+
+  97    L5:     LOAD_FAST                9 (h)
+                LOAD_CONST               9 (1)
+                BINARY_OP               10 (-)
+                COPY                     1
+                STORE_FAST_STORE_FAST  171 (r, inc)
+
+  98            LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               38 (stdout)
+                LOAD_ATTR               41 (write + NULL|self)
+                LOAD_CONST               1 ('\n')
+                LOAD_ATTR               43 (join + NULL|self)
+                LOAD_FAST                2 (lines)
+                LOAD_CONST               4 (None)
+                LOAD_FAST               11 (inc)
+                BINARY_SLICE
+                CALL                     1
+                LOAD_CONST               1 ('\n')
+                BINARY_OP                0 (+)
+                CALL                     1
+                POP_TOP
+
+  99    L6:     LOAD_FAST_LOAD_FAST     42 (lines, r)
+                LOAD_CONST               4 (None)
+                BINARY_SLICE
+                TO_BOOL
+                POP_JUMP_IF_FALSE      250 (to L12)
+
+ 100    L7:     LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               38 (stdout)
+                LOAD_ATTR               41 (write + NULL|self)
+                LOAD_CONST              11 ('-- more --')
+                CALL                     1
+                POP_TOP
+
+ 101            LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               38 (stdout)
+                LOAD_ATTR               45 (flush + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 102            LOAD_FAST                8 (getchar)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST              12 (c)
+
+ 104            LOAD_FAST               12 (c)
+                LOAD_CONST              12 (('q', 'Q'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       32 (to L8)
+
+ 105            LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               38 (stdout)
+                LOAD_ATTR               41 (write + NULL|self)
+                LOAD_CONST              13 ('\r          \r')
+                CALL                     1
+                POP_TOP
+
+ 106            JUMP_FORWARD           144 (to L12)
+
+ 107    L8:     LOAD_FAST               12 (c)
+                LOAD_CONST              14 (('\r', '\n'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       46 (to L9)
+
+ 108            LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               38 (stdout)
+                LOAD_ATTR               41 (write + NULL|self)
+                LOAD_CONST              13 ('\r          \r')
+                LOAD_FAST_LOAD_FAST     42 (lines, r)
+                BINARY_SUBSCR
+                BINARY_OP                0 (+)
+                LOAD_CONST               1 ('\n')
+                BINARY_OP                0 (+)
+                CALL                     1
+                POP_TOP
+
+ 109            LOAD_FAST               10 (r)
+                LOAD_CONST               9 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST              10 (r)
+
+ 110            JUMP_BACKWARD          167 (to L6)
+
+ 111    L9:     LOAD_FAST               12 (c)
+                LOAD_CONST              15 (('b', 'B', '\x1b'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       15 (to L10)
+
+ 112            LOAD_FAST_LOAD_FAST    171 (r, inc)
+                BINARY_OP               10 (-)
+                LOAD_FAST               11 (inc)
+                BINARY_OP               10 (-)
+                STORE_FAST              10 (r)
+
+ 113            LOAD_FAST               10 (r)
+                LOAD_CONST               3 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        2 (to L10)
+                LOAD_CONST               3 (0)
+                STORE_FAST              10 (r)
+
+ 114   L10:     LOAD_GLOBAL             10 (sys)
+                LOAD_ATTR               38 (stdout)
+                LOAD_ATTR               41 (write + NULL|self)
+                LOAD_CONST               1 ('\n')
+                LOAD_CONST               1 ('\n')
+                LOAD_ATTR               43 (join + NULL|self)
+                LOAD_FAST_LOAD_FAST     42 (lines, r)
+                LOAD_FAST_LOAD_FAST    171 (r, inc)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                CALL                     1
+                BINARY_OP                0 (+)
+                LOAD_CONST               1 ('\n')
+                BINARY_OP                0 (+)
+                CALL                     1
+                POP_TOP
+
+ 115            LOAD_FAST_LOAD_FAST    171 (r, inc)
+                BINARY_OP                0 (+)
+                STORE_FAST              10 (r)
+
+  99            LOAD_FAST_LOAD_FAST     42 (lines, r)
+                LOAD_CONST               4 (None)
+                BINARY_SLICE
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L12)
+       L11:     JUMP_BACKWARD          250 (to L7)
+
+ 118   L12:     LOAD_FAST                3 (has_tty)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L13)
+
+ 119            LOAD_FAST_CHECK          5 (termios)
+                LOAD_ATTR               47 (tcsetattr + NULL|self)
+                LOAD_FAST_CHECK          6 (fd)
+                LOAD_FAST                5 (termios)
+                LOAD_ATTR               48 (TCSAFLUSH)
+                LOAD_FAST_CHECK          7 (old)
+                CALL                     3
+                POP_TOP
+                RETURN_CONST             4 (None)
+
+ 118   L13:     RETURN_CONST             4 (None)
+
+  --   L14:     PUSH_EXC_INFO
+
+  86            LOAD_GLOBAL             20 (ImportError)
+                LOAD_GLOBAL             22 (AttributeError)
+                LOAD_GLOBAL             24 (io)
+                LOAD_ATTR               26 (UnsupportedOperation)
+                BUILD_TUPLE              3
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        9 (to L16)
+                POP_TOP
+
+  87            LOAD_CONST              16 (('return', 'str'))
+                LOAD_CONST               7 (<code object getchar at 0x0000027C08586550, file "_pyrepl/pager.py", line 87>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   4 (annotations)
+                STORE_FAST               8 (getchar)
+       L15:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 445 (to L2)
+
+  86   L16:     RERAISE                  0
+
+  --   L17:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L18:     PUSH_EXC_INFO
+
+  93            LOAD_GLOBAL             36 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L20)
+                POP_TOP
+
+  94            LOAD_CONST               3 (0)
+                STORE_FAST               9 (h)
+       L19:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 421 (to L4)
+
+  93   L20:     RERAISE                  0
+
+  --   L21:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L22:     PUSH_EXC_INFO
+
+ 118            LOAD_FAST                3 (has_tty)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L23)
+
+ 119            LOAD_FAST_CHECK          5 (termios)
+                LOAD_ATTR               47 (tcsetattr + NULL|self)
+                LOAD_FAST_CHECK          6 (fd)
+                LOAD_FAST                5 (termios)
+                LOAD_ATTR               48 (TCSAFLUSH)
+                LOAD_FAST_CHECK          7 (old)
+                CALL                     3
+                POP_TOP
+                RERAISE                  0
+
+ 118   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L14 [0]
+  L3 to L4 -> L18 [0]
+  L4 to L11 -> L22 [0]
+  L14 to L15 -> L17 [1] lasti
+  L16 to L17 -> L17 [1] lasti
+  L18 to L19 -> L21 [1] lasti
+  L19 to L20 -> L22 [0]
+  L20 to L21 -> L21 [1] lasti
+  L21 to L22 -> L22 [0]
+  L22 to L24 -> L24 [1] lasti
+
+Disassembly of <code object getchar at 0x0000027C084C0E00, file "_pyrepl/pager.py", line 83>:
+ 83           RESUME                   0
+
+ 84           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stdin)
+              LOAD_ATTR                5 (read + NULL|self)
+              LOAD_CONST               1 (1)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object getchar at 0x0000027C08586550, file "_pyrepl/pager.py", line 87>:
+ 87           RESUME                   0
+
+ 88           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stdin)
+              LOAD_ATTR                5 (readline + NULL|self)
+              CALL                     0
+              LOAD_CONST               0 (None)
+              LOAD_CONST               1 (-1)
+              BINARY_SLICE
+              LOAD_CONST               0 (None)
+              LOAD_CONST               2 (1)
+              BINARY_SLICE
+              RETURN_VALUE
+
+Disassembly of <code object plain_pager at 0x0000027C084CB340, file "_pyrepl/pager.py", line 122>:
+122           RESUME                   0
+
+124           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stdout)
+              LOAD_ATTR                5 (write + NULL|self)
+              LOAD_GLOBAL              7 (plain + NULL)
+              LOAD_GLOBAL              9 (escape_stdout + NULL)
+              LOAD_FAST                0 (text)
+              CALL                     1
+              CALL                     1
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object pipe_pager at 0x0000027C0822EF80, file "_pyrepl/pager.py", line 127>:
+ 127            RESUME                   0
+
+ 129            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              0 (subprocess)
+                STORE_FAST               3 (subprocess)
+
+ 130            LOAD_GLOBAL              2 (os)
+                LOAD_ATTR                4 (environ)
+                LOAD_ATTR                7 (copy + NULL|self)
+                CALL                     0
+                STORE_FAST               4 (env)
+
+ 131            LOAD_FAST                2 (title)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L1)
+
+ 132            LOAD_FAST                2 (title)
+                LOAD_CONST               3 (' ')
+                BINARY_OP               13 (+=)
+                STORE_FAST               2 (title)
+
+ 133    L1:     LOAD_GLOBAL              9 (escape_less + NULL)
+                LOAD_FAST                2 (title)
+                CALL                     1
+                STORE_FAST               5 (esc_title)
+
+ 135            LOAD_CONST               3 (' ')
+                LOAD_FAST                5 (esc_title)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+
+ 136            LOAD_CONST               4 ('?ltline %lt?L/%L.:byte %bB?s/%s..?e (END):?pB %pB\\%.. (press h for help or q to quit)')
+
+ 135            BINARY_OP                0 (+)
+
+ 134            STORE_FAST               6 (prompt_string)
+
+ 141            LOAD_CONST               5 ('-RmPm{0}$PM{0}$')
+                LOAD_ATTR               11 (format + NULL|self)
+                LOAD_FAST                6 (prompt_string)
+                CALL                     1
+                LOAD_FAST                4 (env)
+                LOAD_CONST               6 ('LESS')
+                STORE_SUBSCR
+
+ 142            LOAD_FAST                3 (subprocess)
+                LOAD_ATTR               13 (Popen + NULL|self)
+                LOAD_FAST                1 (cmd)
+                LOAD_CONST               7 (True)
+                LOAD_FAST                3 (subprocess)
+                LOAD_ATTR               14 (PIPE)
+
+ 143            LOAD_CONST               8 ('backslashreplace')
+                LOAD_FAST                4 (env)
+
+ 142            LOAD_CONST               9 (('shell', 'stdin', 'errors', 'env'))
+                CALL_KW                  5
+                STORE_FAST               7 (proc)
+
+ 144            LOAD_FAST                7 (proc)
+                LOAD_ATTR               16 (stdin)
+                POP_JUMP_IF_NOT_NONE     2 (to L2)
+                LOAD_ASSERTION_ERROR
+                RAISE_VARARGS            1
+
+ 145    L2:     NOP
+
+ 146    L3:     LOAD_FAST                7 (proc)
+                LOAD_ATTR               16 (stdin)
+                BEFORE_WITH
+        L4:     STORE_FAST               8 (pipe)
+
+ 147    L5:     NOP
+
+ 148    L6:     LOAD_FAST                8 (pipe)
+                LOAD_ATTR               19 (write + NULL|self)
+                LOAD_FAST                0 (text)
+                CALL                     1
+                POP_TOP
+
+ 146    L7:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+
+ 155    L8:     NOP
+
+ 156    L9:     NOP
+
+ 157   L10:     LOAD_FAST                7 (proc)
+                LOAD_ATTR               25 (wait + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 158   L11:     RETURN_CONST             2 (None)
+
+  --   L12:     PUSH_EXC_INFO
+
+ 149            LOAD_GLOBAL             20 (KeyboardInterrupt)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L14)
+                POP_TOP
+
+ 152   L13:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 39 (to L7)
+
+ 149   L14:     RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 146   L16:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L17)
+                RERAISE                  2
+       L17:     POP_TOP
+       L18:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+       L19:     JUMP_BACKWARD_NO_INTERRUPT 49 (to L8)
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L21:     PUSH_EXC_INFO
+
+ 153            LOAD_GLOBAL             22 (OSError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L23)
+                POP_TOP
+
+ 154   L22:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 64 (to L8)
+
+ 153   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L25:     PUSH_EXC_INFO
+
+ 159            LOAD_GLOBAL             20 (KeyboardInterrupt)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L27)
+                POP_TOP
+
+ 162   L26:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L29)
+
+ 159   L27:     RERAISE                  0
+
+  --   L28:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 155   L29:     JUMP_BACKWARD           85 (to L9)
+ExceptionTable:
+  L3 to L4 -> L21 [0]
+  L4 to L5 -> L16 [1] lasti
+  L6 to L7 -> L12 [1]
+  L7 to L8 -> L21 [0]
+  L10 to L11 -> L25 [0]
+  L12 to L13 -> L15 [2] lasti
+  L13 to L14 -> L16 [1] lasti
+  L14 to L15 -> L15 [2] lasti
+  L15 to L16 -> L16 [1] lasti
+  L16 to L18 -> L20 [3] lasti
+  L18 to L19 -> L21 [0]
+  L20 to L21 -> L21 [0]
+  L21 to L22 -> L24 [1] lasti
+  L23 to L24 -> L24 [1] lasti
+  L25 to L26 -> L28 [1] lasti
+  L27 to L28 -> L28 [1] lasti
+
+Disassembly of <code object tempfile_pager at 0x0000027C082B26A0, file "_pyrepl/pager.py", line 165>:
+ 165            RESUME                   0
+
+ 167            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              0 (tempfile)
+                STORE_FAST               3 (tempfile)
+
+ 168            LOAD_FAST                3 (tempfile)
+                LOAD_ATTR                3 (TemporaryDirectory + NULL|self)
+                CALL                     0
+                BEFORE_WITH
+        L1:     STORE_FAST               4 (tempdir)
+
+ 169            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR                6 (path)
+                LOAD_ATTR                9 (join + NULL|self)
+                LOAD_FAST                4 (tempdir)
+                LOAD_CONST               3 ('pydoc.out')
+                CALL                     2
+                STORE_FAST               5 (filename)
+
+ 170            LOAD_GLOBAL             11 (open + NULL)
+                LOAD_FAST                5 (filename)
+                LOAD_CONST               4 ('w')
+                LOAD_CONST               5 ('backslashreplace')
+
+ 172            LOAD_GLOBAL             12 (sys)
+                LOAD_ATTR               14 (platform)
+                LOAD_CONST               6 ('win32')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       22 (to L2)
+
+ 171            LOAD_GLOBAL              4 (os)
+                LOAD_ATTR               16 (device_encoding)
+                PUSH_NULL
+                LOAD_CONST               1 (0)
+                CALL                     1
+                JUMP_FORWARD             1 (to L3)
+
+ 172    L2:     LOAD_CONST               2 (None)
+
+ 170    L3:     LOAD_CONST               7 (('errors', 'encoding'))
+                CALL_KW                  4
+                BEFORE_WITH
+
+ 173    L4:     STORE_FAST               6 (file)
+
+ 174            LOAD_FAST                6 (file)
+                LOAD_ATTR               19 (write + NULL|self)
+                LOAD_FAST                0 (text)
+                CALL                     1
+                POP_TOP
+
+ 170    L5:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+
+ 175    L6:     LOAD_GLOBAL              4 (os)
+                LOAD_ATTR               20 (system)
+                PUSH_NULL
+                LOAD_FAST                1 (cmd)
+                LOAD_CONST               8 (' "')
+                BINARY_OP                0 (+)
+                LOAD_FAST                5 (filename)
+                BINARY_OP                0 (+)
+                LOAD_CONST               9 ('"')
+                BINARY_OP                0 (+)
+                CALL                     1
+                POP_TOP
+
+ 168    L7:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             2 (None)
+
+ 170    L8:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L9)
+                RERAISE                  2
+        L9:     POP_TOP
+       L10:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 54 (to L6)
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 168   L12:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L13)
+                RERAISE                  2
+       L13:     POP_TOP
+       L14:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             2 (None)
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L12 [1] lasti
+  L4 to L5 -> L8 [2] lasti
+  L5 to L7 -> L12 [1] lasti
+  L8 to L10 -> L11 [4] lasti
+  L10 to L12 -> L12 [1] lasti
+  L12 to L14 -> L15 [3] lasti

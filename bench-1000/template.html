@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Reverse Studio · 1000 例恢复报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172936;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}header{background:#102536;color:white}main,.head{max-width:1280px;margin:auto;padding:0 4%}a{text-decoration:none;color:#185e90}a:hover{text-decoration:underline}nav,.row,.end,.tools,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.end,footer{justify-content:space-between}nav{padding:17px 0;border-bottom:1px solid #ffffff22}nav strong{font:600 15px 'Segoe UI',sans-serif;letter-spacing:.5px}nav b{color:#56dfca;font:bold 16px Consolas;padding-right:9px}nav span,nav a{color:#d6e3ed;font-size:13px}h1{font-size:30px;margin:22px 0 2px;letter-spacing:.5px}p{margin:5px 0 10px}.head p{color:#c1d2de;padding-bottom:58px;margin-bottom:0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-39px}.card,article,section{background:white;border:1px solid #e0e6ec;border-radius:12px;box-shadow:0 3px 6px #22384a04}.card{padding:16px 20px}.card strong{display:block;font-weight:650;font-size:31px;line-height:1.4}.card:first-child strong{color:#06796d}.card span{font-size:13px;font-weight:600}.card small,.muted,footer{color:#627282;font-size:12px}article,section{padding:18px 22px;margin-top:16px}h2{font-size:17px;line-height:1.45;margin:0}h3{font-size:14px;margin:18px 0 8px}button,input,select{font:inherit;font-size:13px;border-radius:7px;border:1px solid #d9e1e8;background:white;color:inherit;padding:7px 11px;max-width:100%}button,select{cursor:pointer}button:hover,button.active{color:#0c6e65;border-color:#90c9bd;background:#ecfaf6}button:disabled{opacity:.45;cursor:auto}button:focus-visible,a:focus-visible{outline:3px solid #1ebda6}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{border-radius:6px;padding:5px 11px}.barline{display:grid;grid-template-columns:145px minmax(50px,1fr) 86px;align-items:center;gap:16px;margin:9px 0;width:100%;border:0;padding:1px 0;text-align:left}.barline b{text-align:right;font-weight:550}.bar{display:flex;overflow:hidden;background:#e1e7ee;height:13px;border-radius:4px}.bar i{display:block}.good{background:#118878}.bad{background:#db7651}.skip{background:#dce3eb}.legend{font-size:12px;color:#52687a}.legend i{display:inline-block;width:10px;height:10px;margin:0 5px 0 12px;border-radius:2px}.note{padding-top:10px;border-top:1px solid #e6ebef;color:#596c7a;font-size:13px;margin-top:12px}.tools{margin:15px 0;gap:8px}.tools input{flex:1;min-width:155px}.tools select{max-width:190px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}thead{background:#f5f7fa;color:#586876}th,td{padding:10px 12px;border-bottom:1px solid #e9edf1}th{font-size:12px}tbody tr:hover{background:#f8fafc}td:nth-child(3){white-space:normal;min-width:190px;max-width:340px;overflow-wrap:anywhere}td:first-child{font-family:Consolas,monospace;color:#485b70}.badge{font-size:12px;font-weight:500;color:#405974;display:inline-block;padding:2px 9px;border-radius:5px;background:#edf2f8}.pass{color:#096a5d;background:#ddf5ed}.fail{color:#aa4326;background:#ffede5}.warn{color:#87591b;background:#fff4d9}td button{border:0;color:#14669b;padding:3px 6px;background:none}footer{padding:14px 0 0}.links{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.foot{margin:22px 0 34px;line-height:1.9}details>summary{cursor:pointer}dialog{width:min(760px,95vw);max-height:88vh;border:0;padding:0;border-radius:14px;color:inherit;box-shadow:0 20px 90px #09243e22}dialog::backdrop{background:#0b1b2c91}dialog .end{position:sticky;top:0;background:#f5f7fa;border-bottom:1px solid #e1e8ef;padding:14px 20px}dialog .body{padding:16px 20px;overflow-wrap:anywhere}dialog h2{max-width:85%;overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#f2f5f9;font:13px/1.55 Consolas,monospace;margin:6px 0 10px;padding:10px 12px;border-radius:7px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair>div{min-width:0}.panel{border-top:1px solid #dde3ec;padding-top:12px;margin-top:12px}.pair pre{max-height:170px;overflow:auto}.pill{font-size:12px;color:#b3c9d5}#navInfo{margin-left:10px}.small{font-size:13px}#count{font-size:13px;color:#52708a;font-weight:400;margin-left:9px}
+@media(max-width:780px){.metrics{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.card strong{font-size:24px}.barline{grid-template-columns:106px 1fr 56px;gap:6px;font-size:12px}article,section{padding:14px}h1{font-size:24px}nav .links{gap:10px}.tools select{max-width:46%}.pair{grid-template-columns:1fr}.head p{font-size:13px}#legend{margin-top:5px}.card span{font-size:12px}.end{gap:8px}.legend i{margin-left:5px}td,th{padding:9px 7px}#list td:nth-child(3){min-width:140px}}
+</style></head>
+<body>
+<header><div class="head"><nav><strong><b>&lt;/&gt;</b>Reverse Studio <span class="pill" id="navInfo">本地实测</span></strong><div class="links"><a href="恢复报告.md">阅读报告</a><a href="cases.csv" download>逐例 CSV ↓</a><a href="vectors.csv" download>输入输出 CSV ↓</a></div></nav>
+<h1>源码恢复实测报告</h1><p id="sub"></p></div></header>
+<main>
+<div class="metrics" id="metrics"></div>
+<article><div class="end"><h2>恢复后的程序能否复现原始结果</h2><div class="legend" id="legend"><i class="good"></i>全部输入一致<i class="bad"></i>存在差异<i class="skip"></i>未能对比</div></div>
+<div id="bars"></div><div class="note" id="note"></div></article>
+<section id="examples">
+<div class="end"><h2>案例明细<span id="count"></span></h2>
+<div class="tabs" id="tabs"></div></div>
+<div class="tools"><input id="query" type="search" aria-label="搜索案例" placeholder="搜索编号、模块、案例或诊断"><select id="kind" aria-label="按类型筛选"></select><select id="status" aria-label="按结果筛选"></select><button id="clear">清空筛选</button></div>
+<div class="scroll"><table><thead><tr><th>编号</th><th>类型</th><th>案例 / 模块</th><th>结论</th><th>一致输入</th><th>恢复耗时</th><th>证据</th></tr></thead><tbody id="list"></tbody></table></div>
+<footer><span id="range"></span><div class="row"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></footer>
+</section>
+<details class="foot muted"><summary>统计口径、运行环境与数据文件</summary><p id="env"></p>
+<p>每个单独文件或联合工程计 1 例。输入组数和重复核对不另计。库模块来自本机已安装的标准库和第三方包，仅作恢复与静态检查。JS 映射案例含原文，普通 JS 比较时忽略排版和注释。Python 字节码差异需要进一步核对。原生 DLL 仅记录伪代码覆盖，未运行。</p>
+<p>CLI 核对退出码、标准输出和标准错误的原始字节，并重跑核对摘要。WASM 比较返回值、异常和导出状态。结果只覆盖选定样本及输入，无法代表任意程序。源码可解析或可编译不保证功能一致。</p>
+<div class="links"><a href="summary.json">分组汇总</a><a href="results.json">全部记录</a><a href="inputs.json">输入指纹</a><a href="observations.json">输出明细</a><a href="../scripts/ast-diff.json">语法树差异</a></div></details>
+</main>
+<dialog id="detail"><div class="end"><h2 id="title"></h2><button id="close">关闭</button></div><div class="body" id="body"></div></dialog>
+<script type="application/json" id="dataset">%%DATA%%</script>
+<script>
+const $=id=>document.getElementById(id);
+const {items,events,stats}=JSON.parse($("dataset").textContent), a=stats.overall;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=(n,d)=>(100*n/d).toFixed(1)+"%";
+const number=n=>n.toLocaleString('en-US');
+$("sub").textContent=number(a.n)+" 个独立输入集  ·  "+stats.library.n+" 个真实库模块  /  390 个自建程序  ·  本地离线报告";
+$("navInfo").textContent="  /  "+stats.env.time.slice(0,10);
+$("metrics").innerHTML=[
+["端到端通过率",pct(a.matched,a.planned),a.matched+" / "+a.planned+" 个计划运行的案例"],
+["行为存在差异",a.diff+" 例","另有 "+(a.planned-a.compared)+" 例未能运行对比"],
+["输入结果一致",number(a.passed),number(a.vectors)+" 组实测输入，含 WASM"],
+["编译或重组通过",a.compiled+" / "+a.buildTotal,"涵盖 .NET、Java 和 WASM"]
+].map(x=>'<div class="card"><span>'+x[0]+'</span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join("");
+const families=[[".NET","CLR"],["Java","JVM"],["Python 字节码","PYA"],["JS / TS","JSA"],["WebAssembly","WAT"]];
+$("bars").innerHTML=families.map(([title,id])=>{const rows=items.filter(r=>r.id.startsWith(id)),n=rows.length,p=rows.filter(r=>r.match===true).length,d=rows.filter(r=>r.match===false).length;
+return '<button class="barline" data-group="'+id+'" title="点击查看相关案例"><span>'+title+'</span><span class="bar"><i class="good" style="width:'+p*100/n+'%"></i><i class="bad" style="width:'+d*100/n+'%"></i></span><b>'+p+' / '+n+'</b></button>'}).join("");
+$("note").textContent="仅统计计划做行为对比的 "+a.planned+" 例。点击条形图查看案例。另有 "+stats.library.n+" 个库模块与 10 个原生 DLL 仅作静态检查。";
+$("env").textContent=[stats.env.system,"Python "+stats.env.python,"Node.js "+stats.env.node].join(" · ")+"。工作台有 "+a.recheck+" 例的语法警告混入 JSON，已独立复核，保留双方日志。";
+
+const tabs={"全部":r=>true,"行为差异":r=>r.match===false,"未能对比":r=>r.scope==="行为测试"&&r.match===null,"静态检查":r=>r.scope!=="行为测试","独立补检":r=>r.rechecked};
+let pos=0,tab="全部",found=[],limit=20;
+function tag(r){const css=r.match===true?"pass":r.match===false||r.build===false?"fail":(!r.recovered||r.bytecode===false||r.astEqual===false)?"warn":"";return '<span class="badge '+css+'">'+esc(r.status)+'</span>'}
+for(const [id,label] of [["kind","所有类型"],["status","所有结论"]]){$(id).innerHTML='<option value="">'+label+'</option>'+Array.from(new Set(items.map(r=>r[id]))).map(x=>'<option>'+esc(x)+'</option>').join("")}
+function render(){
+ $("tabs").innerHTML=Object.keys(tabs).map(t=>'<button data-tab="'+t+'" class="'+(tab===t?"active":"")+'">'+t+'</button>').join("");
+ const search=$("query").value.trim().toLowerCase();
+ found=items.filter(r=>tabs[tab](r)&&["kind","status"].every(k=>!$(k).value||r[k]===$(k).value)&&(!search||[r.id,r.title,r.kind,r.engine,r.reason,r.status,r.detail,r.syntaxWarning].join(" ").toLowerCase().includes(search)));
+ $("count").textContent=found.length+" 例";
+ let end=Math.min(pos+limit,found.length);
+ $("list").innerHTML=found.slice(pos,end).map(r=>'<tr><td>'+r.id+'</td><td>'+esc(r.kind)+'</td><td>'+esc(r.title)+(r.rechecked?' <span class="muted">补检</span>':'')+'</td><td>'+tag(r)+'</td><td>'+(r.vectors?r.passed+' / '+r.vectors:'—')+'</td><td>'+r.recoveryMs+' ms</td><td><button data-id="'+r.id+'">查看 ↗</button></td></tr>').join("")||'<tr><td colspan="7">没有匹配的案例，请调整筛选条件。</td></tr>';
+ $("range").textContent=found.length?"第 "+(pos+1)+" 至 "+end+" 例，共 "+found.length+" 例":"0 例";$("page").textContent=(found.length?1+pos/limit:0)+" / "+Math.ceil(found.length/limit);$("prev").disabled=!pos;$("next").disabled=end>=found.length;
+}
+function reset(name="全部",query=""){pos=0;tab=name;$("kind").value=$("status").value="";$("query").value=query;render()}
+for(const id of ["kind","status","query"])$(id).oninput=()=>{pos=0;render()};
+$("clear").onclick=()=>reset();$("tabs").onclick=e=>{if(e.target.dataset.tab)reset(e.target.dataset.tab)};
+$("bars").onclick=e=>{const b=e.target.closest("[data-group]");if(b){reset("全部",b.dataset.group);$("examples").scrollIntoView()}};
+$("prev").onclick=()=>{pos-=limit;render();$("examples").scrollIntoView()};$("next").onclick=()=>{pos+=limit;render();$("examples").scrollIntoView()};
+function show(r){
+  $("title").textContent=r.id+" · "+r.title;
+  const info=[["report","恢复报告"],["output","输出目录"],["primary","主要产物"],["source","测试源代码"],["inputDir","输入目录"],["comparison","对比数据"],["buildLog","编译日志"],["recheckFile","补检日志"]].filter(([key])=>r[key]).map(([key,label])=>'<a target="_blank" rel="noopener" href="../'+esc(r[key].split("/").map(encodeURIComponent).join("/"))+'">'+label+' ↗</a>').join("");
+  let html='<div class="row">'+tag(r)+'<span>'+esc(r.kind)+' · '+esc(r.engine)+'</span></div><p class="small">'+esc(r.detail)+'</p><div class="links small">'+info+'</div>';
+  if(r.reason)html+='<h3>实测诊断</h3><pre>'+esc(r.reason)+'</pre>';
+  if(r.rechecked)html+='<h3>独立语法检查通过，原检查器未能解析输出</h3><pre>'+esc(r.syntaxWarning)+'</pre>';
+  if(r.astChange)html+='<h3>首处语法树变化</h3><p>'+esc(r.astChange.from)+' → '+esc(r.astChange.to)+'</p><pre>'+esc(r.astChange.before)+'</pre><pre>'+esc(r.astChange.after)+'</pre>';
+  if(r.bytecode!=null)html+='<p class="muted">字节码复核 · '+(r.bytecode?"一致":r.recovered?"存在差异":"缺少可重编译的完整文件")+'</p>';
+  if(events[r.id]){
+    html+='<h3>逐组运行结果 · '+r.passed+' / '+r.vectors+' 一致</h3>';
+    for(const v of events[r.id]){
+      html+='<div class="panel"><div class="row"><span class="badge '+(v.match?"pass":"fail")+'">'+(v.match?"一致":"差异")+'</span><span>参数 '+esc(JSON.stringify(v.args))+'</span></div><div class="pair">';
+      for(const key of ["original","recovered"]){
+        const val=v[key];html+='<div><span class="muted">'+(key==="original"?"原程序":"恢复版")+(val.exitCode==null?'':' · 退出码 '+val.exitCode)+'</span><pre>'+esc(val.stdout||"（无标准输出）")+(val.stderr?'\n'+esc(val.stderr):'')+'</pre></div>'
+      } html+='</div></div>';
+    }
+  }
+  html+='<p class="muted">输入集指纹 · '+esc(r.dataHash)+'</p>';
+  $("body").innerHTML=html;$("detail").showModal();$("detail").scrollTop=0;
+}
+$("list").onclick=e=>{if(e.target.dataset.id)show(items.find(r=>r.id===e.target.dataset.id))};$("close").onclick=()=>$("detail").close();
+render();const focusRow=items.find(r=>r.id===location.hash.slice(1));if(focusRow)show(focusRow);
+</script></body></html>

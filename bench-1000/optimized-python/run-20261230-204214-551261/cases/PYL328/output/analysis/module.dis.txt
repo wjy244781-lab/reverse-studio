@@ -1,0 +1,592 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('prod',))
+              IMPORT_NAME              0 (math)
+              IMPORT_FROM              1 (prod)
+              STORE_NAME               1 (prod)
+              POP_TOP
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('gcd', 'gcdext'))
+              IMPORT_NAME              2 (sympy.external.gmpy)
+              IMPORT_FROM              3 (gcd)
+              STORE_NAME               3 (gcd)
+              IMPORT_FROM              4 (gcdext)
+              STORE_NAME               4 (gcdext)
+              POP_TOP
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('isprime',))
+              IMPORT_NAME              5 (sympy.ntheory.primetest)
+              IMPORT_FROM              6 (isprime)
+              STORE_NAME               6 (isprime)
+              POP_TOP
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               4 (('ZZ',))
+              IMPORT_NAME              7 (sympy.polys.domains)
+              IMPORT_FROM              8 (ZZ)
+              STORE_NAME               8 (ZZ)
+              POP_TOP
+
+  6           LOAD_CONST               0 (0)
+              LOAD_CONST               5 (('gf_crt', 'gf_crt1', 'gf_crt2'))
+              IMPORT_NAME              9 (sympy.polys.galoistools)
+              IMPORT_FROM             10 (gf_crt)
+              STORE_NAME              10 (gf_crt)
+              IMPORT_FROM             11 (gf_crt1)
+              STORE_NAME              11 (gf_crt1)
+              IMPORT_FROM             12 (gf_crt2)
+              STORE_NAME              12 (gf_crt2)
+              POP_TOP
+
+  7           LOAD_CONST               0 (0)
+              LOAD_CONST               6 (('as_int',))
+              IMPORT_NAME             13 (sympy.utilities.misc)
+              IMPORT_FROM             14 (as_int)
+              STORE_NAME              14 (as_int)
+              POP_TOP
+
+ 10           LOAD_CONST               7 (<code object symmetric_residue at 0x000001FD49EB9020, file "sympy/ntheory/modular.py", line 10>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (symmetric_residue)
+
+ 24           LOAD_CONST              13 ((False, True))
+              LOAD_CONST               8 (<code object crt at 0x000001FD49F6D060, file "sympy/ntheory/modular.py", line 24>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (crt)
+
+102           LOAD_CONST               9 (<code object crt1 at 0x000001FD49EBA6A0, file "sympy/ntheory/modular.py", line 102>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (crt1)
+
+143           LOAD_CONST              14 ((False,))
+              LOAD_CONST              10 (<code object crt2 at 0x000001FD49E69B80, file "sympy/ntheory/modular.py", line 143>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              18 (crt2)
+
+172           LOAD_CONST              11 (<code object solve_congruence at 0x000001FD49EE28C0, file "sympy/ntheory/modular.py", line 172>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (solve_congruence)
+              RETURN_CONST            12 (None)
+
+Disassembly of <code object symmetric_residue at 0x000001FD49EB9020, file "sympy/ntheory/modular.py", line 10>:
+ 10           RESUME                   0
+
+ 19           LOAD_FAST_LOAD_FAST      1 (a, m)
+              LOAD_CONST               1 (2)
+              BINARY_OP                2 (//)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+ 20           LOAD_FAST                0 (a)
+              RETURN_VALUE
+
+ 21   L1:     LOAD_FAST_LOAD_FAST      1 (a, m)
+              BINARY_OP               10 (-)
+              RETURN_VALUE
+
+Disassembly of <code object crt at 0x000001FD49F6D060, file "sympy/ntheory/modular.py", line 24>:
+  --           MAKE_CELL                5 (result)
+
+  24           RESUME                   0
+
+  82           LOAD_FAST                3 (check)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       50 (to L1)
+
+  83           LOAD_GLOBAL              1 (list + NULL)
+               LOAD_GLOBAL              3 (map + NULL)
+               LOAD_GLOBAL              4 (as_int)
+               LOAD_FAST                0 (m)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               0 (m)
+
+  84           LOAD_GLOBAL              1 (list + NULL)
+               LOAD_GLOBAL              3 (map + NULL)
+               LOAD_GLOBAL              4 (as_int)
+               LOAD_FAST                1 (v)
+               CALL                     2
+               CALL                     1
+               STORE_FAST               1 (v)
+
+  86   L1:     LOAD_GLOBAL              7 (gf_crt + NULL)
+               LOAD_FAST_LOAD_FAST     16 (v, m)
+               LOAD_GLOBAL              8 (ZZ)
+               CALL                     3
+               STORE_DEREF              5 (result)
+
+  87           LOAD_GLOBAL             11 (prod + NULL)
+               LOAD_FAST                0 (m)
+               CALL                     1
+               STORE_FAST               4 (mm)
+
+  89           LOAD_FAST                3 (check)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       75 (to L3)
+
+  90           LOAD_GLOBAL             13 (all + NULL)
+               LOAD_FAST                5 (result)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object <genexpr> at 0x000001FD49DEBEE0, file "sympy/ntheory/modular.py", line 90>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_GLOBAL             15 (zip + NULL)
+               LOAD_FAST_LOAD_FAST     16 (v, m)
+               CALL                     2
+               GET_ITER
+               CALL                     0
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        40 (to L3)
+
+  91           LOAD_GLOBAL             17 (solve_congruence + NULL)
+               LOAD_GLOBAL              1 (list + NULL)
+               LOAD_GLOBAL             15 (zip + NULL)
+               LOAD_FAST_LOAD_FAST     16 (v, m)
+               CALL                     2
+               CALL                     1
+
+  92           LOAD_CONST               2 (False)
+               LOAD_FAST                2 (symmetric)
+
+  91           LOAD_CONST               3 (('check', 'symmetric'))
+               BUILD_CONST_KEY_MAP      2
+               CALL_FUNCTION_EX         1
+               STORE_DEREF              5 (result)
+
+  93           LOAD_DEREF               5 (result)
+               POP_JUMP_IF_NOT_NONE     2 (to L2)
+
+  94           LOAD_DEREF               5 (result)
+               RETURN_VALUE
+
+  95   L2:     LOAD_DEREF               5 (result)
+               UNPACK_SEQUENCE          2
+               STORE_DEREF              5 (result)
+               STORE_FAST               4 (mm)
+
+  97   L3:     LOAD_FAST                2 (symmetric)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       32 (to L4)
+
+  98           LOAD_GLOBAL             19 (int + NULL)
+               LOAD_GLOBAL             21 (symmetric_residue + NULL)
+               LOAD_DEREF               5 (result)
+               LOAD_FAST                4 (mm)
+               CALL                     2
+               CALL                     1
+               LOAD_GLOBAL             19 (int + NULL)
+               LOAD_FAST                4 (mm)
+               CALL                     1
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+  99   L4:     LOAD_GLOBAL             19 (int + NULL)
+               LOAD_DEREF               5 (result)
+               CALL                     1
+               LOAD_GLOBAL             19 (int + NULL)
+               LOAD_FAST                4 (mm)
+               CALL                     1
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001FD49DEBEE0, file "sympy/ntheory/modular.py", line 90>:
+  --           COPY_FREE_VARS           1
+
+  90           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                17 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (v, m)
+               LOAD_FAST_LOAD_FAST     18 (v, m)
+               BINARY_OP                6 (%)
+               LOAD_DEREF               3 (result)
+               LOAD_FAST                2 (m)
+               BINARY_OP                6 (%)
+               COMPARE_OP              72 (==)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           19 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object crt1 at 0x000001FD49EBA6A0, file "sympy/ntheory/modular.py", line 102>:
+102           RESUME                   0
+
+140           LOAD_GLOBAL              1 (gf_crt1 + NULL)
+              LOAD_FAST                0 (m)
+              LOAD_GLOBAL              2 (ZZ)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object crt2 at 0x000001FD49E69B80, file "sympy/ntheory/modular.py", line 143>:
+143           RESUME                   0
+
+165           LOAD_GLOBAL              1 (gf_crt2 + NULL)
+              LOAD_FAST_LOAD_FAST     16 (v, m)
+              LOAD_FAST_LOAD_FAST     35 (mm, e)
+              LOAD_FAST                4 (s)
+              LOAD_GLOBAL              2 (ZZ)
+              CALL                     6
+              STORE_FAST               6 (result)
+
+167           LOAD_FAST                5 (symmetric)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       31 (to L1)
+
+168           LOAD_GLOBAL              5 (int + NULL)
+              LOAD_GLOBAL              7 (symmetric_residue + NULL)
+              LOAD_FAST_LOAD_FAST     98 (result, mm)
+              CALL                     2
+              CALL                     1
+              LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST                2 (mm)
+              CALL                     1
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+169   L1:     LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST                6 (result)
+              CALL                     1
+              LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST                2 (mm)
+              CALL                     1
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object solve_congruence at 0x000001FD49EE28C0, file "sympy/ntheory/modular.py", line 172>:
+ 172            RESUME                   0
+
+ 224            LOAD_CONST               1 (<code object combine at 0x000001FD4A309070, file "sympy/ntheory/modular.py", line 224>)
+                MAKE_FUNCTION
+                STORE_FAST               2 (combine)
+
+ 246            LOAD_FAST                0 (remainder_modulus_pairs)
+                STORE_FAST               3 (rm)
+
+ 247            LOAD_FAST                1 (hint)
+                LOAD_ATTR                1 (get + NULL|self)
+                LOAD_CONST               2 ('symmetric')
+                LOAD_CONST               3 (False)
+                CALL                     2
+                STORE_FAST               4 (symmetric)
+
+ 249            LOAD_FAST                1 (hint)
+                LOAD_ATTR                1 (get + NULL|self)
+                LOAD_CONST               4 ('check')
+                LOAD_CONST               5 (True)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE      171 (to L13)
+
+ 250            LOAD_FAST                3 (rm)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      5 (r)
+                LOAD_FAST_AND_CLEAR      6 (m)
+                SWAP                     3
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                27 (to L3)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (r, m)
+                LOAD_GLOBAL              3 (as_int + NULL)
+                LOAD_FAST                5 (r)
+                CALL                     1
+                LOAD_GLOBAL              3 (as_int + NULL)
+                LOAD_FAST                6 (m)
+                CALL                     1
+                BUILD_TUPLE              2
+                LIST_APPEND              2
+                JUMP_BACKWARD           29 (to L2)
+        L3:     END_FOR
+                POP_TOP
+        L4:     STORE_FAST               3 (rm)
+                STORE_FAST               5 (r)
+                STORE_FAST               6 (m)
+
+ 263            BUILD_MAP                0
+                STORE_FAST               7 (uniq)
+
+ 264            LOAD_FAST                3 (rm)
+                GET_ITER
+        L5:     FOR_ITER                30 (to L8)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (r, m)
+
+ 265            LOAD_FAST_LOAD_FAST     86 (r, m)
+                BINARY_OP               19 (%=)
+                STORE_FAST               5 (r)
+
+ 266            LOAD_FAST_LOAD_FAST    103 (m, uniq)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       12 (to L7)
+
+ 267            LOAD_FAST_LOAD_FAST     87 (r, uniq)
+                LOAD_FAST                6 (m)
+                BINARY_SUBSCR
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE        2 (to L6)
+
+ 268            POP_TOP
+                RETURN_CONST             6 (None)
+
+ 269    L6:     JUMP_BACKWARD           26 (to L5)
+
+ 270    L7:     LOAD_FAST_LOAD_FAST     87 (r, uniq)
+                LOAD_FAST                6 (m)
+                STORE_SUBSCR
+                JUMP_BACKWARD           32 (to L5)
+
+ 264    L8:     END_FOR
+                POP_TOP
+
+ 271            LOAD_FAST                7 (uniq)
+                LOAD_ATTR                5 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      6 (m)
+                LOAD_FAST_AND_CLEAR      5 (r)
+                SWAP                     3
+        L9:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L10:     FOR_ITER                 8 (to L11)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  101 (m, r)
+                LOAD_FAST_LOAD_FAST     86 (r, m)
+                BUILD_TUPLE              2
+                LIST_APPEND              2
+                JUMP_BACKWARD           10 (to L10)
+       L11:     END_FOR
+                POP_TOP
+       L12:     STORE_FAST               3 (rm)
+                STORE_FAST               6 (m)
+                STORE_FAST               5 (r)
+
+ 272            DELETE_FAST              7 (uniq)
+
+ 277            LOAD_GLOBAL              7 (all + NULL)
+                LOAD_CONST               7 (<code object <genexpr> at 0x000001FD49E9D350, file "sympy/ntheory/modular.py", line 277>)
+                MAKE_FUNCTION
+                LOAD_FAST                3 (rm)
+                GET_ITER
+                CALL                     0
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L13)
+
+ 278            LOAD_GLOBAL              9 (list + NULL)
+                LOAD_GLOBAL             11 (zip + NULL)
+                LOAD_FAST                3 (rm)
+                CALL_FUNCTION_EX         0
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (r, m)
+
+ 279            LOAD_GLOBAL             13 (crt + NULL)
+                LOAD_FAST_LOAD_FAST    101 (m, r)
+                LOAD_FAST                4 (symmetric)
+                LOAD_CONST               3 (False)
+                LOAD_CONST               8 (('symmetric', 'check'))
+                CALL_KW                  4
+                RETURN_VALUE
+
+ 281   L13:     LOAD_CONST               9 ((0, 1))
+                STORE_FAST               8 (rv)
+
+ 282            LOAD_FAST                3 (rm)
+                GET_ITER
+       L14:     FOR_ITER                24 (to L16)
+                STORE_FAST               9 (rmi)
+
+ 283            LOAD_FAST                2 (combine)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST    137 (rv, rmi)
+                CALL                     2
+                STORE_FAST               8 (rv)
+
+ 284            LOAD_FAST                8 (rv)
+                POP_JUMP_IF_NOT_NONE     2 (to L15)
+
+ 285            POP_TOP
+                RETURN_CONST             6 (None)
+
+ 286   L15:     LOAD_FAST                8 (rv)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  166 (n, m)
+
+ 287            LOAD_FAST_LOAD_FAST    166 (n, m)
+                BINARY_OP                6 (%)
+                STORE_FAST              10 (n)
+                JUMP_BACKWARD           26 (to L14)
+
+ 282   L16:     END_FOR
+                POP_TOP
+
+ 289            LOAD_FAST                4 (symmetric)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       14 (to L17)
+
+ 290            LOAD_GLOBAL             15 (symmetric_residue + NULL)
+                LOAD_FAST_CHECK         10 (n)
+                LOAD_FAST_CHECK          6 (m)
+                CALL                     2
+                LOAD_FAST                6 (m)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+ 291   L17:     LOAD_FAST_CHECK         10 (n)
+                LOAD_FAST_CHECK          6 (m)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  --   L18:     SWAP                     2
+                POP_TOP
+
+ 250            SWAP                     3
+                STORE_FAST               6 (m)
+                STORE_FAST               5 (r)
+                RERAISE                  0
+
+  --   L19:     SWAP                     2
+                POP_TOP
+
+ 271            SWAP                     3
+                STORE_FAST               5 (r)
+                STORE_FAST               6 (m)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L18 [3]
+  L9 to L12 -> L19 [3]
+
+Disassembly of <code object combine at 0x000001FD4A309070, file "sympy/ntheory/modular.py", line 224>:
+ 224           RESUME                   0
+
+ 233           LOAD_FAST                0 (c1)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   35 (a1, m1)
+
+ 234           LOAD_FAST                1 (c2)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   69 (a2, m2)
+
+ 235           LOAD_FAST_LOAD_FAST     52 (m1, a2)
+               LOAD_FAST                2 (a1)
+               BINARY_OP               10 (-)
+               LOAD_FAST                5 (m2)
+               STORE_FAST_STORE_FAST  135 (c, b)
+               STORE_FAST               6 (a)
+
+ 236           LOAD_GLOBAL              1 (gcd + NULL)
+               LOAD_FAST_LOAD_FAST    103 (a, b)
+               LOAD_FAST                8 (c)
+               CALL                     3
+               STORE_FAST               9 (g)
+
+ 237           LOAD_FAST_LOAD_FAST    103 (a, b)
+               LOAD_FAST                8 (c)
+               BUILD_TUPLE              3
+               GET_ITER
+               LOAD_FAST_AND_CLEAR     10 (i)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                 7 (to L3)
+               STORE_FAST_LOAD_FAST   170 (i, i)
+               LOAD_FAST                9 (g)
+               BINARY_OP                2 (//)
+               LIST_APPEND              2
+               JUMP_BACKWARD            9 (to L2)
+       L3:     END_FOR
+               POP_TOP
+       L4:     SWAP                     2
+               STORE_FAST              10 (i)
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST  103 (a, b)
+               STORE_FAST               8 (c)
+
+ 238           LOAD_FAST                6 (a)
+               LOAD_CONST               1 (1)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       25 (to L6)
+
+ 239           LOAD_GLOBAL              3 (gcdext + NULL)
+               LOAD_FAST_LOAD_FAST    104 (a, c)
+               CALL                     2
+               UNPACK_SEQUENCE          3
+               STORE_FAST_STORE_FAST  155 (g, inv_a)
+               STORE_FAST              12 (_)
+
+ 240           LOAD_FAST                9 (g)
+               LOAD_CONST               1 (1)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        1 (to L5)
+
+ 241           RETURN_CONST             2 (None)
+
+ 242   L5:     LOAD_FAST_LOAD_FAST    123 (b, inv_a)
+               BINARY_OP               18 (*=)
+               STORE_FAST               7 (b)
+
+ 243   L6:     LOAD_FAST_LOAD_FAST     35 (a1, m1)
+               LOAD_FAST                7 (b)
+               BINARY_OP                5 (*)
+               BINARY_OP                0 (+)
+               LOAD_FAST_LOAD_FAST     56 (m1, c)
+               BINARY_OP                5 (*)
+               STORE_FAST_STORE_FAST  214 (m, a)
+
+ 244           LOAD_FAST_LOAD_FAST    109 (a, m)
+               BUILD_TUPLE              2
+               RETURN_VALUE
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+ 237           SWAP                     2
+               STORE_FAST              10 (i)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L7 [2]
+
+Disassembly of <code object <genexpr> at 0x000001FD49E9D350, file "sympy/ntheory/modular.py", line 277>:
+ 277           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                18 (to L3)
+               UNPACK_SEQUENCE          2
+               STORE_FAST_STORE_FAST   18 (r, m)
+               LOAD_GLOBAL              1 (isprime + NULL)
+               LOAD_FAST                2 (m)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           20 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti

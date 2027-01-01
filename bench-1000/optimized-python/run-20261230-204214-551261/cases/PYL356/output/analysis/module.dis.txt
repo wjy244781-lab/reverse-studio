@@ -1,0 +1,392 @@
+  0           RESUME                   0
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (ast)
+              STORE_NAME               0 (ast)
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (operator)
+              STORE_NAME               2 (op)
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('dataclass',))
+              IMPORT_NAME              3 (dataclasses)
+              IMPORT_FROM              4 (dataclass)
+              STORE_NAME               4 (dataclass)
+              POP_TOP
+
+  7           LOAD_CONST               3 (1)
+              LOAD_CONST               4 (('mp',))
+              IMPORT_NAME              5 (_multiprocessing_helpers)
+              IMPORT_FROM              6 (mp)
+              STORE_NAME               6 (mp)
+              POP_TOP
+
+  9           LOAD_NAME                6 (mp)
+              POP_JUMP_IF_NONE         6 (to L1)
+
+ 10           LOAD_CONST               3 (1)
+              LOAD_CONST               5 (('_ExceptionWithTraceback',))
+              IMPORT_NAME              7 (externals.loky.process_executor)
+              IMPORT_FROM              8 (_ExceptionWithTraceback)
+              STORE_NAME               8 (_ExceptionWithTraceback)
+              POP_TOP
+
+ 15   L1:     LOAD_NAME                0 (ast)
+              LOAD_ATTR               18 (Add)
+              LOAD_NAME                2 (op)
+              LOAD_ATTR               20 (add)
+
+ 16           LOAD_NAME                0 (ast)
+              LOAD_ATTR               22 (Sub)
+              LOAD_NAME                2 (op)
+              LOAD_ATTR               24 (sub)
+
+ 17           LOAD_NAME                0 (ast)
+              LOAD_ATTR               26 (Mult)
+              LOAD_NAME                2 (op)
+              LOAD_ATTR               28 (mul)
+
+ 18           LOAD_NAME                0 (ast)
+              LOAD_ATTR               30 (Div)
+              LOAD_NAME                2 (op)
+              LOAD_ATTR               32 (truediv)
+
+ 19           LOAD_NAME                0 (ast)
+              LOAD_ATTR               34 (FloorDiv)
+              LOAD_NAME                2 (op)
+              LOAD_ATTR               36 (floordiv)
+
+ 20           LOAD_NAME                0 (ast)
+              LOAD_ATTR               38 (Mod)
+              LOAD_NAME                2 (op)
+              LOAD_ATTR               40 (mod)
+
+ 21           LOAD_NAME                0 (ast)
+              LOAD_ATTR               42 (Pow)
+              LOAD_NAME                2 (op)
+              LOAD_ATTR               44 (pow)
+
+ 22           LOAD_NAME                0 (ast)
+              LOAD_ATTR               46 (USub)
+              LOAD_NAME                2 (op)
+              LOAD_ATTR               48 (neg)
+
+ 14           BUILD_MAP                8
+              STORE_NAME              25 (operators)
+
+ 26           LOAD_CONST               6 (<code object eval_expr at 0x00000208B3C9D230, file "joblib/_utils.py", line 26>)
+              MAKE_FUNCTION
+              STORE_NAME              26 (eval_expr)
+
+ 43           LOAD_CONST               7 (<code object eval_ at 0x00000208B3A90200, file "joblib/_utils.py", line 43>)
+              MAKE_FUNCTION
+              STORE_NAME              27 (eval_)
+
+ 54           LOAD_NAME                4 (dataclass)
+              PUSH_NULL
+              LOAD_CONST               8 (True)
+              LOAD_CONST               9 (('frozen',))
+              CALL_KW                  1
+
+ 55           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object _Sentinel at 0x00000208B4140130, file "joblib/_utils.py", line 54>)
+              MAKE_FUNCTION
+              LOAD_CONST              11 ('_Sentinel')
+              CALL                     2
+
+ 54           CALL                     0
+
+ 55           STORE_NAME              28 (_Sentinel)
+
+ 64           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              12 (<code object _TracebackCapturingWrapper at 0x00000208B3CF9020, file "joblib/_utils.py", line 64>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 ('_TracebackCapturingWrapper')
+              CALL                     2
+              STORE_NAME              29 (_TracebackCapturingWrapper)
+
+ 77           LOAD_CONST              14 (<code object _retrieve_traceback_capturing_wrapped_call at 0x00000208B3C775D0, file "joblib/_utils.py", line 77>)
+              MAKE_FUNCTION
+              STORE_NAME              30 (_retrieve_traceback_capturing_wrapped_call)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object eval_expr at 0x00000208B3C9D230, file "joblib/_utils.py", line 26>:
+  26           RESUME                   0
+
+  35           NOP
+
+  36   L1:     LOAD_GLOBAL              1 (eval_ + NULL)
+               LOAD_GLOBAL              2 (ast)
+               LOAD_ATTR                4 (parse)
+               PUSH_NULL
+               LOAD_FAST                0 (expr)
+               LOAD_CONST               1 ('eval')
+               LOAD_CONST               2 (('mode',))
+               CALL_KW                  2
+               LOAD_ATTR                6 (body)
+               CALL                     1
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  37           LOAD_GLOBAL              8 (TypeError)
+               LOAD_GLOBAL             10 (SyntaxError)
+               LOAD_GLOBAL             12 (KeyError)
+               BUILD_TUPLE              3
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       21 (to L6)
+               STORE_FAST               1 (e)
+
+  38   L4:     LOAD_GLOBAL             15 (ValueError + NULL)
+
+  39           LOAD_FAST                0 (expr)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               LOAD_CONST               3 (' is not a valid or supported arithmetic expression.')
+               BUILD_STRING             2
+
+  38           CALL                     1
+
+  40           LOAD_FAST                1 (e)
+
+  38           RAISE_VARARGS            2
+
+  --   L5:     LOAD_CONST               4 (None)
+               STORE_FAST               1 (e)
+               DELETE_FAST              1 (e)
+               RERAISE                  1
+
+  37   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L7 [1] lasti
+  L4 to L5 -> L5 [1] lasti
+  L5 to L7 -> L7 [1] lasti
+
+Disassembly of <code object eval_ at 0x00000208B3A90200, file "joblib/_utils.py", line 43>:
+ 43           RESUME                   0
+
+ 44           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (node)
+              LOAD_GLOBAL              2 (ast)
+              LOAD_ATTR                4 (Constant)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+
+ 45           LOAD_FAST                0 (node)
+              LOAD_ATTR                6 (value)
+              RETURN_VALUE
+
+ 46   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (node)
+              LOAD_GLOBAL              2 (ast)
+              LOAD_ATTR                8 (BinOp)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       73 (to L2)
+
+ 47           LOAD_GLOBAL             10 (operators)
+              LOAD_GLOBAL             13 (type + NULL)
+              LOAD_FAST                0 (node)
+              LOAD_ATTR               14 (op)
+              CALL                     1
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_GLOBAL             17 (eval_ + NULL)
+              LOAD_FAST                0 (node)
+              LOAD_ATTR               18 (left)
+              CALL                     1
+              LOAD_GLOBAL             17 (eval_ + NULL)
+              LOAD_FAST                0 (node)
+              LOAD_ATTR               20 (right)
+              CALL                     1
+              CALL                     2
+              RETURN_VALUE
+
+ 48   L2:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (node)
+              LOAD_GLOBAL              2 (ast)
+              LOAD_ATTR               22 (UnaryOp)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       53 (to L3)
+
+ 49           LOAD_GLOBAL             10 (operators)
+              LOAD_GLOBAL             13 (type + NULL)
+              LOAD_FAST                0 (node)
+              LOAD_ATTR               14 (op)
+              CALL                     1
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_GLOBAL             17 (eval_ + NULL)
+              LOAD_FAST                0 (node)
+              LOAD_ATTR               24 (operand)
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+ 51   L3:     LOAD_GLOBAL             27 (TypeError + NULL)
+              LOAD_FAST                0 (node)
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object _Sentinel at 0x00000208B4140130, file "joblib/_utils.py", line 54>:
+ 54           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_Sentinel')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (54)
+              STORE_NAME               3 (__firstlineno__)
+              SETUP_ANNOTATIONS
+
+ 56           LOAD_CONST               2 ('A sentinel to mark a parameter as not explicitly set')
+              STORE_NAME               4 (__doc__)
+
+ 58           LOAD_NAME                5 (object)
+              LOAD_NAME                6 (__annotations__)
+              LOAD_CONST               3 ('default_value')
+              STORE_SUBSCR
+
+ 60           LOAD_CONST               4 (<code object __repr__ at 0x00000208B3C34F30, file "joblib/_utils.py", line 60>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__repr__)
+              LOAD_CONST               5 (())
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __repr__ at 0x00000208B3C34F30, file "joblib/_utils.py", line 60>:
+ 60           RESUME                   0
+
+ 61           LOAD_CONST               1 ('default(')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (default_value)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (')')
+              BUILD_STRING             3
+              RETURN_VALUE
+
+Disassembly of <code object _TracebackCapturingWrapper at 0x00000208B3CF9020, file "joblib/_utils.py", line 64>:
+ 64           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_TracebackCapturingWrapper')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (64)
+              STORE_NAME               3 (__firstlineno__)
+
+ 65           LOAD_CONST               2 ('Protect function call and return error with traceback.')
+              STORE_NAME               4 (__doc__)
+
+ 67           LOAD_CONST               3 (<code object __init__ at 0x00000208B3D0C650, file "joblib/_utils.py", line 67>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+
+ 70           LOAD_CONST               4 (<code object __call__ at 0x00000208B41396B0, file "joblib/_utils.py", line 70>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__call__)
+              LOAD_CONST               5 (('func',))
+              STORE_NAME               7 (__static_attributes__)
+              RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x00000208B3D0C650, file "joblib/_utils.py", line 67>:
+ 67           RESUME                   0
+
+ 68           LOAD_FAST_LOAD_FAST     16 (func, self)
+              STORE_ATTR               0 (func)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __call__ at 0x00000208B41396B0, file "joblib/_utils.py", line 70>:
+  70           RESUME                   0
+
+  71           NOP
+
+  72   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (func)
+               PUSH_NULL
+               LOAD_CONST               1 (())
+               BUILD_MAP                0
+               LOAD_FAST                1 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  73           LOAD_GLOBAL              2 (BaseException)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       21 (to L8)
+               STORE_FAST               2 (e)
+
+  74   L4:     LOAD_GLOBAL              5 (_ExceptionWithTraceback + NULL)
+               LOAD_FAST                2 (e)
+               CALL                     1
+       L5:     SWAP                     2
+       L6:     POP_EXCEPT
+               LOAD_CONST               0 (None)
+               STORE_FAST               2 (e)
+               DELETE_FAST              2 (e)
+               RETURN_VALUE
+
+  --   L7:     LOAD_CONST               0 (None)
+               STORE_FAST               2 (e)
+               DELETE_FAST              2 (e)
+               RERAISE                  1
+
+  73   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L9 [1] lasti
+  L4 to L5 -> L7 [1] lasti
+  L5 to L6 -> L9 [1] lasti
+  L7 to L9 -> L9 [1] lasti
+
+Disassembly of <code object _retrieve_traceback_capturing_wrapped_call at 0x00000208B3C775D0, file "joblib/_utils.py", line 77>:
+ 77           RESUME                   0
+
+ 78           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (out)
+              LOAD_GLOBAL              2 (_ExceptionWithTraceback)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       23 (to L1)
+
+ 79           LOAD_FAST                0 (out)
+              LOAD_ATTR                5 (__reduce__ + NULL|self)
+              CALL                     0
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (rebuild, args)
+
+ 80           LOAD_FAST                1 (rebuild)
+              PUSH_NULL
+              LOAD_FAST                2 (args)
+              CALL_FUNCTION_EX         0
+              STORE_FAST               0 (out)
+
+ 81   L1:     LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (out)
+              LOAD_GLOBAL              6 (BaseException)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L2)
+
+ 82           LOAD_FAST                0 (out)
+              RAISE_VARARGS            1
+
+ 83   L2:     LOAD_FAST                0 (out)
+              RETURN_VALUE

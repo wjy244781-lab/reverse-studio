@@ -1,0 +1,1002 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (numpy)
+              STORE_NAME               1 (np)
+
+  4           LOAD_CONST               7 ((False,))
+              LOAD_CONST               2 (<code object _validate_1d at 0x000001F6AAEC57B0, file "scipy/stats/_censored_data.py", line 4>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               2 (_validate_1d)
+
+ 13           LOAD_CONST               3 (<code object _validate_interval at 0x000001F6AAE2EB00, file "scipy/stats/_censored_data.py", line 13>)
+              MAKE_FUNCTION
+              STORE_NAME               3 (_validate_interval)
+
+ 46           LOAD_CONST               4 (<code object _validate_x_censored at 0x000001F6AAE82A80, file "scipy/stats/_censored_data.py", line 46>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (_validate_x_censored)
+
+ 60           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object CensoredData at 0x000001F6AB1B09D0, file "scipy/stats/_censored_data.py", line 60>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('CensoredData')
+              CALL                     2
+              STORE_NAME               5 (CensoredData)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object _validate_1d at 0x000001F6AAEC57B0, file "scipy/stats/_censored_data.py", line 4>:
+  4           RESUME                   0
+
+  5           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (ndim)
+              PUSH_NULL
+              LOAD_FAST                0 (a)
+              CALL                     1
+              LOAD_CONST               1 (1)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       15 (to L1)
+
+  6           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               2 ('`')
+              LOAD_FAST                1 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('` must be a one-dimensional sequence.')
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+  7   L1:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                6 (isnan)
+              PUSH_NULL
+              LOAD_FAST                0 (a)
+              CALL                     1
+              LOAD_ATTR                9 (any + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L2)
+
+  8           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               2 ('`')
+              LOAD_FAST                1 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('` must not contain nan.')
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+  9   L2:     LOAD_FAST                2 (allow_inf)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        57 (to L4)
+              LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               10 (isinf)
+              PUSH_NULL
+              LOAD_FAST                0 (a)
+              CALL                     1
+              LOAD_ATTR                9 (any + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       15 (to L3)
+
+ 10           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               2 ('`')
+              LOAD_FAST                1 (name)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 ('` must contain only finite values.')
+              BUILD_STRING             3
+              CALL                     1
+              RAISE_VARARGS            1
+
+  9   L3:     RETURN_CONST             0 (None)
+      L4:     RETURN_CONST             0 (None)
+
+Disassembly of <code object _validate_interval at 0x000001F6AAE2EB00, file "scipy/stats/_censored_data.py", line 13>:
+ 13           RESUME                   0
+
+ 14           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (asarray)
+              PUSH_NULL
+              LOAD_FAST                0 (interval)
+              CALL                     1
+              STORE_FAST               0 (interval)
+
+ 15           LOAD_FAST                0 (interval)
+              LOAD_ATTR                4 (shape)
+              LOAD_CONST               1 ((0,))
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       17 (to L1)
+
+ 17           LOAD_FAST                0 (interval)
+              LOAD_ATTR                7 (reshape + NULL|self)
+              LOAD_CONST               2 ((0, 2))
+              CALL                     1
+              STORE_FAST               0 (interval)
+
+ 18   L1:     LOAD_FAST                0 (interval)
+              LOAD_ATTR                8 (ndim)
+              LOAD_CONST               3 (2)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE        19 (to L2)
+              LOAD_FAST                0 (interval)
+              LOAD_ATTR                4 (shape)
+              LOAD_CONST               4 (-1)
+              BINARY_SUBSCR
+              LOAD_CONST               3 (2)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       24 (to L3)
+
+ 19   L2:     LOAD_GLOBAL             11 (ValueError + NULL)
+              LOAD_CONST               5 ('`interval` must be a two-dimensional array with shape (m, 2), where m is the number of interval-censored values, but got shape ')
+
+ 22           LOAD_FAST                0 (interval)
+              LOAD_ATTR                4 (shape)
+              FORMAT_SIMPLE
+
+ 19           BUILD_STRING             2
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 24   L3:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               12 (isnan)
+              PUSH_NULL
+              LOAD_FAST                0 (interval)
+              CALL                     1
+              LOAD_ATTR               15 (any + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L4)
+
+ 25           LOAD_GLOBAL             11 (ValueError + NULL)
+              LOAD_CONST               6 ('`interval` must not contain nan.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 26   L4:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               16 (isinf)
+              PUSH_NULL
+              LOAD_FAST                0 (interval)
+              CALL                     1
+              LOAD_ATTR               19 (all + NULL|self)
+              LOAD_CONST               7 (1)
+              LOAD_CONST               8 (('axis',))
+              CALL_KW                  1
+              LOAD_ATTR               15 (any + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L5)
+
+ 27           LOAD_GLOBAL             11 (ValueError + NULL)
+              LOAD_CONST               9 ('In each row in `interval`, both values must not be infinite.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 29   L5:     LOAD_FAST                0 (interval)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              BUILD_SLICE              2
+              LOAD_CONST              10 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST                0 (interval)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               7 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              COMPARE_OP             132 (>)
+              LOAD_ATTR               15 (any + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L6)
+
+ 30           LOAD_GLOBAL             11 (ValueError + NULL)
+              LOAD_CONST              11 ('In each row of `interval`, the left value must not exceed the right value.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 33   L6:     LOAD_FAST                0 (interval)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              BUILD_SLICE              2
+              LOAD_CONST              10 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST                0 (interval)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               7 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              COMPARE_OP              72 (==)
+              STORE_FAST               1 (uncensored_mask)
+
+ 34           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               16 (isinf)
+              PUSH_NULL
+              LOAD_FAST                0 (interval)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              BUILD_SLICE              2
+              LOAD_CONST              10 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_FAST               2 (left_mask)
+
+ 35           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               16 (isinf)
+              PUSH_NULL
+              LOAD_FAST                0 (interval)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               7 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_FAST               3 (right_mask)
+
+ 36           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR               20 (isfinite)
+              PUSH_NULL
+              LOAD_FAST                0 (interval)
+              CALL                     1
+              LOAD_ATTR               19 (all + NULL|self)
+              LOAD_CONST               7 (1)
+              LOAD_CONST               8 (('axis',))
+              CALL_KW                  1
+              LOAD_FAST                1 (uncensored_mask)
+              UNARY_INVERT
+              BINARY_OP                1 (&)
+              STORE_FAST               4 (interval_mask)
+
+ 38           LOAD_FAST_LOAD_FAST      1 (interval, uncensored_mask)
+              LOAD_CONST              10 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              STORE_FAST               5 (uncensored2)
+
+ 39           LOAD_FAST_LOAD_FAST      2 (interval, left_mask)
+              LOAD_CONST               7 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              STORE_FAST               6 (left2)
+
+ 40           LOAD_FAST_LOAD_FAST      3 (interval, right_mask)
+              LOAD_CONST              10 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              STORE_FAST               7 (right2)
+
+ 41           LOAD_FAST_LOAD_FAST      4 (interval, interval_mask)
+              BINARY_SUBSCR
+              STORE_FAST               8 (interval2)
+
+ 43           LOAD_FAST_LOAD_FAST     86 (uncensored2, left2)
+              LOAD_FAST_LOAD_FAST    120 (right2, interval2)
+              BUILD_TUPLE              4
+              RETURN_VALUE
+
+Disassembly of <code object _validate_x_censored at 0x000001F6AAE82A80, file "scipy/stats/_censored_data.py", line 46>:
+ 46           RESUME                   0
+
+ 47           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (asarray)
+              PUSH_NULL
+              LOAD_FAST                0 (x)
+              CALL                     1
+              STORE_FAST               0 (x)
+
+ 48           LOAD_FAST                0 (x)
+              LOAD_ATTR                4 (ndim)
+              LOAD_CONST               1 (1)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+ 49           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               2 ('`x` must be one-dimensional.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 50   L1:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (asarray)
+              PUSH_NULL
+              LOAD_FAST                1 (censored)
+              CALL                     1
+              STORE_FAST               1 (censored)
+
+ 51           LOAD_FAST                1 (censored)
+              LOAD_ATTR                4 (ndim)
+              LOAD_CONST               1 (1)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       11 (to L2)
+
+ 52           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               3 ('`censored` must be one-dimensional.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 53   L2:     LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (isfinite)
+              PUSH_NULL
+              LOAD_FAST                0 (x)
+              CALL                     1
+              UNARY_INVERT
+              LOAD_ATTR               11 (any + NULL|self)
+              CALL                     0
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L3)
+
+ 54           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               4 ('`x` must not contain nan or inf.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 55   L3:     LOAD_FAST                1 (censored)
+              LOAD_ATTR               12 (size)
+              LOAD_FAST                0 (x)
+              LOAD_ATTR               12 (size)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       11 (to L4)
+
+ 56           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               5 ('`x` and `censored` must have the same length.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 57   L4:     LOAD_FAST_LOAD_FAST      1 (x, censored)
+              LOAD_ATTR               15 (astype + NULL|self)
+              LOAD_GLOBAL             16 (bool)
+              CALL                     1
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object CensoredData at 0x000001F6AB1B09D0, file "scipy/stats/_censored_data.py", line 60>:
+ 60           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('CensoredData')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (60)
+              STORE_NAME               3 (__firstlineno__)
+
+ 61           LOAD_CONST               2 ("\nInstances of this class represent censored data.\n\nInstances may be passed to the ``fit`` method of continuous\nunivariate SciPy distributions for maximum likelihood estimation.\nThe *only* method of the univariate continuous distributions that\nunderstands `CensoredData` is the ``fit`` method.  An instance of\n`CensoredData` can not be passed to methods such as ``pdf`` and\n``cdf``.\n\nAn observation is said to be *censored* when the precise value is unknown,\nbut it has a known upper and/or lower bound.  The conventional terminology\nis:\n\n* left-censored: an observation is below a certain value but it is\n  unknown by how much.\n* right-censored: an observation is above a certain value but it is\n  unknown by how much.\n* interval-censored: an observation lies somewhere on an interval between\n  two values.\n\nLeft-, right-, and interval-censored data can be represented by\n`CensoredData`.\n\nFor convenience, the class methods ``left_censored`` and\n``right_censored`` are provided to create a `CensoredData`\ninstance from a single one-dimensional array of measurements\nand a corresponding boolean array to indicate which measurements\nare censored.  The class method ``interval_censored`` accepts two\none-dimensional arrays that hold the lower and upper bounds of the\nintervals.\n\nParameters\n----------\nuncensored : array_like, 1D\n    Uncensored observations.\nleft : array_like, 1D\n    Left-censored observations.\nright : array_like, 1D\n    Right-censored observations.\ninterval : array_like, 2D, with shape (m, 2)\n    Interval-censored observations.  Each row ``interval[k, :]``\n    represents the interval for the kth interval-censored observation.\n\nNotes\n-----\nIn the input array `interval`, the lower bound of the interval may\nbe ``-inf``, and the upper bound may be ``inf``, but at least one must be\nfinite. When the lower bound is ``-inf``, the row represents a left-\ncensored observation, and when the upper bound is ``inf``, the row\nrepresents a right-censored observation.  If the length of an interval\nis 0 (i.e. ``interval[k, 0] == interval[k, 1]``, the observation is\ntreated as uncensored.  So one can represent all the types of censored\nand uncensored data in ``interval``, but it is generally more convenient\nto use `uncensored`, `left` and `right` for uncensored, left-censored and\nright-censored observations, respectively.\n\nExamples\n--------\nIn the most general case, a censored data set may contain values that\nare left-censored, right-censored, interval-censored, and uncensored.\nFor example, here we create a data set with five observations.  Two\nare uncensored (values 1 and 1.5), one is a left-censored observation\nof 0, one is a right-censored observation of 10 and one is\ninterval-censored in the interval [2, 3].\n\n>>> import numpy as np\n>>> from scipy.stats import CensoredData\n>>> data = CensoredData(uncensored=[1, 1.5], left=[0], right=[10],\n...                     interval=[[2, 3]])\n>>> print(data)\nCensoredData(5 values: 2 not censored, 1 left-censored,\n1 right-censored, 1 interval-censored)\n\nEquivalently,\n\n>>> data = CensoredData(interval=[[1, 1],\n...                               [1.5, 1.5],\n...                               [-np.inf, 0],\n...                               [10, np.inf],\n...                               [2, 3]])\n>>> print(data)\nCensoredData(5 values: 2 not censored, 1 left-censored,\n1 right-censored, 1 interval-censored)\n\nA common case is to have a mix of uncensored observations and censored\nobservations that are all right-censored (or all left-censored). For\nexample, consider an experiment in which six devices are started at\nvarious times and left running until they fail.  Assume that time is\nmeasured in hours, and the experiment is stopped after 30 hours, even\nif all the devices have not failed by that time.  We might end up with\ndata such as this::\n\n    Device  Start-time  Fail-time  Time-to-failure\n       1         0         13           13\n       2         2         24           22\n       3         5         22           17\n       4         8         23           15\n       5        10        ***          >20\n       6        12        ***          >18\n\nTwo of the devices had not failed when the experiment was stopped;\nthe observations of the time-to-failure for these two devices are\nright-censored.  We can represent this data with\n\n>>> data = CensoredData(uncensored=[13, 22, 17, 15], right=[20, 18])\n>>> print(data)\nCensoredData(6 values: 4 not censored, 2 right-censored)\n\nAlternatively, we can use the method `CensoredData.right_censored` to\ncreate a representation of this data.  The time-to-failure observations\nare put the list ``ttf``.  The ``censored`` list indicates which values\nin ``ttf`` are censored.\n\n>>> ttf = [13, 22, 17, 15, 20, 18]\n>>> censored = [False, False, False, False, True, True]\n\nPass these lists to `CensoredData.right_censored` to create an\ninstance of `CensoredData`.\n\n>>> data = CensoredData.right_censored(ttf, censored)\n>>> print(data)\nCensoredData(6 values: 4 not censored, 2 right-censored)\n\nIf the input data is interval censored and already stored in two\narrays, one holding the low end of the intervals and another\nholding the high ends, the class method ``interval_censored`` can\nbe used to create the `CensoredData` instance.\n\nThis example creates an instance with four interval-censored values.\nThe intervals are [10, 11], [0.5, 1], [2, 3], and [12.5, 13.5].\n\n>>> a = [10, 0.5, 2, 12.5]  # Low ends of the intervals\n>>> b = [11, 1.0, 3, 13.5]  # High ends of the intervals\n>>> data = CensoredData.interval_censored(low=a, high=b)\n>>> print(data)\nCensoredData(4 values: 0 not censored, 4 interval-censored)\n\nFinally, we create and censor some data from the `weibull_min`\ndistribution, and then fit `weibull_min` to that data. We'll assume\nthat the location parameter is known to be 0.\n\n>>> from scipy.stats import weibull_min\n>>> rng = np.random.default_rng()\n\nCreate the random data set.\n\n>>> x = weibull_min.rvs(2.5, loc=0, scale=30, size=250, random_state=rng)\n>>> x[x > 40] = 40  # Right-censor values greater or equal to 40.\n\nCreate the `CensoredData` instance with the `right_censored` method.\nThe censored values are those where the value is 40.\n\n>>> data = CensoredData.right_censored(x, x == 40)\n>>> print(data)\nCensoredData(250 values: 215 not censored, 35 right-censored)\n\n35 values have been right-censored.\n\nFit `weibull_min` to the censored data.  We expect to shape and scale\nto be approximately 2.5 and 30, respectively.\n\n>>> weibull_min.fit(data, floc=0)\n(2.3575922823897315, 0, 30.40650074451254)\n\n")
+              STORE_NAME               4 (__doc__)
+
+228           LOAD_CONST              18 ((None,))
+              LOAD_CONST               3 (None)
+              LOAD_CONST               3 (None)
+
+229           LOAD_CONST               3 (None)
+
+228           LOAD_CONST               4 (('left', 'right', 'interval'))
+              BUILD_CONST_KEY_MAP      3
+              LOAD_CONST               5 (<code object __init__ at 0x000001F6AAF20FE0, file "scipy/stats/_censored_data.py", line 228>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+252           LOAD_CONST               6 (<code object __repr__ at 0x000001F6AAFE5010, file "scipy/stats/_censored_data.py", line 252>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (__repr__)
+
+260           LOAD_CONST               7 (<code object __str__ at 0x000001F6AAD50FC0, file "scipy/stats/_censored_data.py", line 260>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (__str__)
+
+278           LOAD_CONST               8 (<code object __sub__ at 0x000001F6AB1774B0, file "scipy/stats/_censored_data.py", line 278>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (__sub__)
+
+284           LOAD_CONST               9 (<code object __truediv__ at 0x000001F6AB177600, file "scipy/stats/_censored_data.py", line 284>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (__truediv__)
+
+290           LOAD_CONST              10 (<code object __len__ at 0x000001F6AB04ED30, file "scipy/stats/_censored_data.py", line 290>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (__len__)
+
+297           LOAD_CONST              11 (<code object num_censored at 0x000001F6AB177750, file "scipy/stats/_censored_data.py", line 297>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (num_censored)
+
+303           LOAD_NAME               12 (classmethod)
+
+304           LOAD_CONST              12 (<code object right_censored at 0x000001F6AB1A0F30, file "scipy/stats/_censored_data.py", line 303>)
+              MAKE_FUNCTION
+
+303           CALL                     0
+
+304           STORE_NAME              13 (right_censored)
+
+344           LOAD_NAME               12 (classmethod)
+
+345           LOAD_CONST              13 (<code object left_censored at 0x000001F6AB1A2630, file "scipy/stats/_censored_data.py", line 344>)
+              MAKE_FUNCTION
+
+344           CALL                     0
+
+345           STORE_NAME              14 (left_censored)
+
+385           LOAD_NAME               12 (classmethod)
+
+386           LOAD_CONST              14 (<code object interval_censored at 0x000001F6AB0FB290, file "scipy/stats/_censored_data.py", line 385>)
+              MAKE_FUNCTION
+
+385           CALL                     0
+
+386           STORE_NAME              15 (interval_censored)
+
+432           LOAD_CONST              15 (<code object _uncensor at 0x000001F6AB1ECA40, file "scipy/stats/_censored_data.py", line 432>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (_uncensor)
+
+445           LOAD_CONST              16 (<code object _supported at 0x000001F6AB128DB0, file "scipy/stats/_censored_data.py", line 445>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (_supported)
+              LOAD_CONST              17 (('_interval', '_left', '_right', '_uncensored'))
+              STORE_NAME              18 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x000001F6AAF20FE0, file "scipy/stats/_censored_data.py", line 228>:
+228           RESUME                   0
+
+230           LOAD_FAST                1 (uncensored)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+
+231           BUILD_LIST               0
+              STORE_FAST               1 (uncensored)
+
+232   L1:     LOAD_FAST                2 (left)
+              POP_JUMP_IF_NOT_NONE     2 (to L2)
+
+233           BUILD_LIST               0
+              STORE_FAST               2 (left)
+
+234   L2:     LOAD_FAST                3 (right)
+              POP_JUMP_IF_NOT_NONE     2 (to L3)
+
+235           BUILD_LIST               0
+              STORE_FAST               3 (right)
+
+236   L3:     LOAD_FAST                4 (interval)
+              POP_JUMP_IF_NOT_NONE    22 (to L4)
+
+237           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (empty)
+              PUSH_NULL
+              LOAD_CONST               1 ((0, 2))
+              CALL                     1
+              STORE_FAST               4 (interval)
+
+239   L4:     LOAD_GLOBAL              5 (_validate_1d + NULL)
+              LOAD_FAST                1 (uncensored)
+              LOAD_CONST               2 ('uncensored')
+              CALL                     2
+              POP_TOP
+
+240           LOAD_GLOBAL              5 (_validate_1d + NULL)
+              LOAD_FAST                2 (left)
+              LOAD_CONST               3 ('left')
+              CALL                     2
+              POP_TOP
+
+241           LOAD_GLOBAL              5 (_validate_1d + NULL)
+              LOAD_FAST                3 (right)
+              LOAD_CONST               4 ('right')
+              CALL                     2
+              POP_TOP
+
+242           LOAD_GLOBAL              7 (_validate_interval + NULL)
+              LOAD_FAST                4 (interval)
+              CALL                     1
+              UNPACK_SEQUENCE          4
+              STORE_FAST_STORE_FAST   86 (uncensored2, left2)
+              STORE_FAST_STORE_FAST  120 (right2, interval2)
+
+244           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (concatenate)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     21 (uncensored, uncensored2)
+              BUILD_TUPLE              2
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (_uncensored)
+
+245           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (concatenate)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     38 (left, left2)
+              BUILD_TUPLE              2
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (_left)
+
+246           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                8 (concatenate)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     55 (right, right2)
+              BUILD_TUPLE              2
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (_right)
+
+250           LOAD_FAST_LOAD_FAST    128 (interval2, self)
+              STORE_ATTR               8 (_interval)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __repr__ at 0x000001F6AAFE5010, file "scipy/stats/_censored_data.py", line 252>:
+252           RESUME                   0
+
+253           LOAD_CONST               1 (' ')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (array_repr)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_uncensored)
+              CALL                     1
+              LOAD_ATTR                9 (split + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               1 (uncensored_str)
+
+254           LOAD_CONST               1 (' ')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (array_repr)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (_left)
+              CALL                     1
+              LOAD_ATTR                9 (split + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               2 (left_str)
+
+255           LOAD_CONST               1 (' ')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (array_repr)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (_right)
+              CALL                     1
+              LOAD_ATTR                9 (split + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               3 (right_str)
+
+256           LOAD_CONST               1 (' ')
+              LOAD_ATTR                1 (join + NULL|self)
+              LOAD_GLOBAL              2 (np)
+              LOAD_ATTR                4 (array_repr)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (_interval)
+              CALL                     1
+              LOAD_ATTR                9 (split + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_FAST               4 (interval_str)
+
+257           LOAD_CONST               2 ('CensoredData(uncensored=')
+              LOAD_FAST                1 (uncensored_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (', left=')
+              LOAD_FAST                2 (left_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (', right=')
+
+258           LOAD_FAST                3 (right_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (', interval=')
+              LOAD_FAST                4 (interval_str)
+              FORMAT_SIMPLE
+              LOAD_CONST               6 (')')
+
+257           BUILD_STRING             9
+              RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x000001F6AAD50FC0, file "scipy/stats/_censored_data.py", line 260>:
+260           RESUME                   0
+
+261           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_uncensored)
+              CALL                     1
+              STORE_FAST               1 (num_nc)
+
+262           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_left)
+              CALL                     1
+              STORE_FAST               2 (num_lc)
+
+263           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_right)
+              CALL                     1
+              STORE_FAST               3 (num_rc)
+
+264           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_interval)
+              CALL                     1
+              STORE_FAST               4 (num_ic)
+
+265           LOAD_FAST_LOAD_FAST     18 (num_nc, num_lc)
+              BINARY_OP                0 (+)
+              LOAD_FAST                3 (num_rc)
+              BINARY_OP                0 (+)
+              LOAD_FAST                4 (num_ic)
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (n)
+
+266           LOAD_FAST                1 (num_nc)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' not censored')
+              BUILD_STRING             2
+              BUILD_LIST               1
+              STORE_FAST               6 (parts)
+
+267           LOAD_FAST                2 (num_lc)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       20 (to L1)
+
+268           LOAD_FAST                6 (parts)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                2 (num_lc)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' left-censored')
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+269   L1:     LOAD_FAST                3 (num_rc)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       20 (to L2)
+
+270           LOAD_FAST                6 (parts)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                3 (num_rc)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' right-censored')
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+271   L2:     LOAD_FAST                4 (num_ic)
+              LOAD_CONST               2 (0)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       20 (to L3)
+
+272           LOAD_FAST                6 (parts)
+              LOAD_ATTR               11 (append + NULL|self)
+              LOAD_FAST                4 (num_ic)
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (' interval-censored')
+              BUILD_STRING             2
+              CALL                     1
+              POP_TOP
+
+273   L3:     LOAD_CONST               6 ('CensoredData(')
+              LOAD_FAST                5 (n)
+              FORMAT_SIMPLE
+              LOAD_CONST               7 (' values: ')
+              BUILD_STRING             3
+              LOAD_CONST               8 (', ')
+              LOAD_ATTR               13 (join + NULL|self)
+              LOAD_FAST                6 (parts)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_CONST               9 (')')
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object __sub__ at 0x000001F6AB1774B0, file "scipy/stats/_censored_data.py", line 278>:
+278           RESUME                   0
+
+279           LOAD_GLOBAL              1 (CensoredData + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_uncensored)
+              LOAD_FAST                1 (other)
+              BINARY_OP               10 (-)
+
+280           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_left)
+              LOAD_FAST                1 (other)
+              BINARY_OP               10 (-)
+
+281           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_right)
+              LOAD_FAST                1 (other)
+              BINARY_OP               10 (-)
+
+282           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_interval)
+              LOAD_FAST                1 (other)
+              BINARY_OP               10 (-)
+
+279           LOAD_CONST               1 (('uncensored', 'left', 'right', 'interval'))
+              CALL_KW                  4
+              RETURN_VALUE
+
+Disassembly of <code object __truediv__ at 0x000001F6AB177600, file "scipy/stats/_censored_data.py", line 284>:
+284           RESUME                   0
+
+285           LOAD_GLOBAL              1 (CensoredData + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_uncensored)
+              LOAD_FAST                1 (other)
+              BINARY_OP               11 (/)
+
+286           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_left)
+              LOAD_FAST                1 (other)
+              BINARY_OP               11 (/)
+
+287           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_right)
+              LOAD_FAST                1 (other)
+              BINARY_OP               11 (/)
+
+288           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_interval)
+              LOAD_FAST                1 (other)
+              BINARY_OP               11 (/)
+
+285           LOAD_CONST               1 (('uncensored', 'left', 'right', 'interval'))
+              CALL_KW                  4
+              RETURN_VALUE
+
+Disassembly of <code object __len__ at 0x000001F6AB04ED30, file "scipy/stats/_censored_data.py", line 290>:
+290           RESUME                   0
+
+294           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_uncensored)
+              CALL                     1
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_left)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_right)
+              CALL                     1
+              BINARY_OP                0 (+)
+
+295           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_interval)
+              CALL                     1
+
+294           BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object num_censored at 0x000001F6AB177750, file "scipy/stats/_censored_data.py", line 297>:
+297           RESUME                   0
+
+301           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_left)
+              CALL                     1
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_right)
+              CALL                     1
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_interval)
+              CALL                     1
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+
+Disassembly of <code object right_censored at 0x000001F6AB1A0F30, file "scipy/stats/_censored_data.py", line 303>:
+303           RESUME                   0
+
+341           LOAD_GLOBAL              1 (_validate_x_censored + NULL)
+              LOAD_FAST_LOAD_FAST     18 (x, censored)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (x, censored)
+
+342           LOAD_FAST                0 (cls)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     18 (x, censored)
+              UNARY_INVERT
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     18 (x, censored)
+              BINARY_SUBSCR
+              LOAD_CONST               1 (('uncensored', 'right'))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object left_censored at 0x000001F6AB1A2630, file "scipy/stats/_censored_data.py", line 344>:
+344           RESUME                   0
+
+382           LOAD_GLOBAL              1 (_validate_x_censored + NULL)
+              LOAD_FAST_LOAD_FAST     18 (x, censored)
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (x, censored)
+
+383           LOAD_FAST                0 (cls)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     18 (x, censored)
+              UNARY_INVERT
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     18 (x, censored)
+              BINARY_SUBSCR
+              LOAD_CONST               1 (('uncensored', 'left'))
+              CALL_KW                  2
+              RETURN_VALUE
+
+Disassembly of <code object interval_censored at 0x000001F6AB0FB290, file "scipy/stats/_censored_data.py", line 385>:
+385           RESUME                   0
+
+423           LOAD_GLOBAL              1 (_validate_1d + NULL)
+              LOAD_FAST                1 (low)
+              LOAD_CONST               1 ('low')
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('allow_inf',))
+              CALL_KW                  3
+              POP_TOP
+
+424           LOAD_GLOBAL              1 (_validate_1d + NULL)
+              LOAD_FAST                2 (high)
+              LOAD_CONST               4 ('high')
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('allow_inf',))
+              CALL_KW                  3
+              POP_TOP
+
+425           LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (low)
+              CALL                     1
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                2 (high)
+              CALL                     1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+426           LOAD_GLOBAL              5 (ValueError + NULL)
+              LOAD_CONST               5 ('`low` and `high` must have the same length.')
+              CALL                     1
+              RAISE_VARARGS            1
+
+427   L1:     LOAD_GLOBAL              6 (np)
+              LOAD_ATTR                8 (column_stack)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     18 (low, high)
+              BUILD_TUPLE              2
+              CALL                     1
+              STORE_FAST               3 (interval)
+
+428           LOAD_GLOBAL             11 (_validate_interval + NULL)
+              LOAD_FAST                3 (interval)
+              CALL                     1
+              UNPACK_SEQUENCE          4
+              STORE_FAST_STORE_FAST   69 (uncensored, left)
+              STORE_FAST_STORE_FAST   99 (right, interval)
+
+429           LOAD_FAST                0 (cls)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     69 (uncensored, left)
+              LOAD_FAST                6 (right)
+
+430           LOAD_FAST                3 (interval)
+
+429           LOAD_CONST               6 (('uncensored', 'left', 'right', 'interval'))
+              CALL_KW                  4
+              RETURN_VALUE
+
+Disassembly of <code object _uncensor at 0x000001F6AB1ECA40, file "scipy/stats/_censored_data.py", line 432>:
+432           RESUME                   0
+
+441           LOAD_GLOBAL              0 (np)
+              LOAD_ATTR                2 (concatenate)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_uncensored)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_left)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_right)
+
+442           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (_interval)
+              LOAD_ATTR               13 (mean + NULL|self)
+              LOAD_CONST               1 (1)
+              LOAD_CONST               2 (('axis',))
+              CALL_KW                  1
+
+441           BUILD_TUPLE              4
+              CALL                     1
+              STORE_FAST               1 (data)
+
+443           LOAD_FAST                1 (data)
+              RETURN_VALUE
+
+Disassembly of <code object _supported at 0x000001F6AB128DB0, file "scipy/stats/_censored_data.py", line 445>:
+445           RESUME                   0
+
+450           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_uncensored)
+              STORE_FAST               3 (uncensored)
+
+451           LOAD_FAST_LOAD_FAST     49 (uncensored, a)
+              LOAD_FAST                3 (uncensored)
+              COMPARE_OP               2 (<)
+              LOAD_FAST_LOAD_FAST     50 (uncensored, b)
+              COMPARE_OP               2 (<)
+              BINARY_OP                1 (&)
+              BINARY_SUBSCR
+              STORE_FAST               3 (uncensored)
+
+452           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (_left)
+              STORE_FAST               4 (left)
+
+453           LOAD_FAST_LOAD_FAST     65 (left, a)
+              LOAD_FAST                4 (left)
+              COMPARE_OP               2 (<)
+              BINARY_SUBSCR
+              STORE_FAST               4 (left)
+
+454           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_right)
+              STORE_FAST               5 (right)
+
+455           LOAD_FAST_LOAD_FAST     85 (right, right)
+              LOAD_FAST                2 (b)
+              COMPARE_OP               2 (<)
+              BINARY_SUBSCR
+              STORE_FAST               5 (right)
+
+456           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_interval)
+              STORE_FAST               6 (interval)
+
+457           LOAD_FAST_LOAD_FAST     97 (interval, a)
+              LOAD_FAST                6 (interval)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               2 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              COMPARE_OP               2 (<)
+              LOAD_FAST                6 (interval)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               3 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST                2 (b)
+              COMPARE_OP               2 (<)
+              BINARY_OP                1 (&)
+              BINARY_SUBSCR
+              STORE_FAST               6 (interval)
+
+458           LOAD_GLOBAL              9 (CensoredData + NULL)
+              LOAD_FAST_LOAD_FAST     52 (uncensored, left)
+              LOAD_FAST                5 (right)
+
+459           LOAD_FAST                6 (interval)
+
+458           LOAD_CONST               4 (('left', 'right', 'interval'))
+              CALL_KW                  4
+              RETURN_VALUE

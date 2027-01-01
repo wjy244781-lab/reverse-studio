@@ -1,0 +1,531 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('\nHelper functionality for interoperability with stdlib `logging`.\n')
+               STORE_NAME               0 (__doc__)
+
+   4           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              1 (logging)
+               STORE_NAME               1 (logging)
+
+   5           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              2 (sys)
+               STORE_NAME               2 (sys)
+
+   6           LOAD_CONST               1 (0)
+               LOAD_CONST               3 (('contextmanager',))
+               IMPORT_NAME              3 (contextlib)
+               IMPORT_FROM              4 (contextmanager)
+               STORE_NAME               4 (contextmanager)
+               POP_TOP
+
+   8           NOP
+
+   9   L1:     LOAD_CONST               1 (0)
+               LOAD_CONST               4 (('Iterator', 'List', 'Optional', 'Type'))
+               IMPORT_NAME              5 (typing)
+               IMPORT_FROM              6 (Iterator)
+               STORE_NAME               6 (Iterator)
+               IMPORT_FROM              7 (List)
+               STORE_NAME               7 (List)
+               IMPORT_FROM              8 (Optional)
+               STORE_NAME               8 (Optional)
+               IMPORT_FROM              9 (Type)
+               STORE_NAME               9 (Type)
+               POP_TOP
+
+  13   L2:     LOAD_CONST               5 (2)
+               LOAD_CONST               6 (('tqdm',))
+               IMPORT_NAME             11 (std)
+               IMPORT_FROM             12 (tqdm)
+               STORE_NAME              13 (std_tqdm)
+               POP_TOP
+
+  16           LOAD_BUILD_CLASS
+               PUSH_NULL
+               LOAD_CONST               7 (<code object _TqdmLoggingHandler at 0x000001D4FC462030, file "tqdm/contrib/logging.py", line 16>)
+               MAKE_FUNCTION
+               LOAD_CONST               8 ('_TqdmLoggingHandler')
+               LOAD_NAME                1 (logging)
+               LOAD_ATTR               28 (StreamHandler)
+               CALL                     3
+               STORE_NAME              15 (_TqdmLoggingHandler)
+
+  35           LOAD_CONST               9 (<code object _is_console_logging_handler at 0x000001D4FBFC9B80, file "tqdm/contrib/logging.py", line 35>)
+               MAKE_FUNCTION
+               STORE_NAME              16 (_is_console_logging_handler)
+
+  40           LOAD_CONST              10 (<code object _get_first_found_console_logging_handler at 0x000001D4FBF4BEE0, file "tqdm/contrib/logging.py", line 40>)
+               MAKE_FUNCTION
+               STORE_NAME              17 (_get_first_found_console_logging_handler)
+
+  46           LOAD_NAME                4 (contextmanager)
+
+  48           LOAD_CONST               2 (None)
+
+  49           LOAD_NAME               13 (std_tqdm)
+
+  47           BUILD_TUPLE              2
+               LOAD_CONST              11 (<code object logging_redirect_tqdm at 0x000001D4FBB33280, file "tqdm/contrib/logging.py", line 46>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+  46           CALL                     0
+
+  47           STORE_NAME              18 (logging_redirect_tqdm)
+
+  99           LOAD_NAME                4 (contextmanager)
+
+ 100           LOAD_CONST              12 (<code object tqdm_logging_redirect at 0x000001D4FBF0F0F0, file "tqdm/contrib/logging.py", line 99>)
+               MAKE_FUNCTION
+
+  99           CALL                     0
+
+ 100           STORE_NAME              19 (tqdm_logging_redirect)
+               RETURN_CONST             2 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  10           LOAD_NAME               10 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+  11   L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 62 (to L2)
+
+  10   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _TqdmLoggingHandler at 0x000001D4FC462030, file "tqdm/contrib/logging.py", line 16>:
+  --           MAKE_CELL                0 (__class__)
+
+  16           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('_TqdmLoggingHandler')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (16)
+               STORE_NAME               3 (__firstlineno__)
+
+  19           LOAD_NAME                4 (std_tqdm)
+
+  17           BUILD_TUPLE              1
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object __init__ at 0x000001D4FC460130, file "tqdm/contrib/logging.py", line 17>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               5 (__init__)
+
+  24           LOAD_CONST               3 (<code object emit at 0x000001D4FBF21E90, file "tqdm/contrib/logging.py", line 24>)
+               MAKE_FUNCTION
+               STORE_NAME               6 (emit)
+               LOAD_CONST               4 (('tqdm_class',))
+               STORE_NAME               7 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME               8 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001D4FC460130, file "tqdm/contrib/logging.py", line 17>:
+  --           COPY_FREE_VARS           1
+
+  17           RESUME                   0
+
+  21           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               2 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               CALL                     0
+               POP_TOP
+
+  22           LOAD_FAST_LOAD_FAST     16 (tqdm_class, self)
+               STORE_ATTR               2 (tqdm_class)
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object emit at 0x000001D4FBF21E90, file "tqdm/contrib/logging.py", line 24>:
+  24           RESUME                   0
+
+  25           NOP
+
+  26   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (format + NULL|self)
+               LOAD_FAST                1 (record)
+               CALL                     1
+               STORE_FAST               2 (msg)
+
+  27           LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (tqdm_class)
+               LOAD_ATTR                5 (write + NULL|self)
+               LOAD_FAST_LOAD_FAST     32 (msg, self)
+               LOAD_ATTR                6 (stream)
+               LOAD_CONST               1 (('file',))
+               CALL_KW                  2
+               POP_TOP
+
+  28           LOAD_FAST                0 (self)
+               LOAD_ATTR                9 (flush + NULL|self)
+               CALL                     0
+               POP_TOP
+       L2:     RETURN_CONST             0 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  29           LOAD_GLOBAL             10 (KeyboardInterrupt)
+               LOAD_GLOBAL             12 (SystemExit)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        2 (to L4)
+               POP_TOP
+
+  30           RAISE_VARARGS            0
+
+  31   L4:     POP_TOP
+
+  32           LOAD_FAST                0 (self)
+               LOAD_ATTR               15 (handleError + NULL|self)
+               LOAD_FAST                1 (record)
+               CALL                     1
+               POP_TOP
+       L5:     POP_EXCEPT
+               RETURN_CONST             0 (None)
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L5 -> L6 [1] lasti
+
+Disassembly of <code object _is_console_logging_handler at 0x000001D4FBFC9B80, file "tqdm/contrib/logging.py", line 35>:
+ 35           RESUME                   0
+
+ 36           LOAD_GLOBAL              1 (isinstance + NULL)
+              LOAD_FAST                0 (handler)
+              LOAD_GLOBAL              2 (logging)
+              LOAD_ATTR                4 (StreamHandler)
+              CALL                     2
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       45 (to L1)
+              POP_TOP
+
+ 37           LOAD_FAST                0 (handler)
+              LOAD_ATTR                6 (stream)
+              LOAD_GLOBAL              8 (sys)
+              LOAD_ATTR               10 (stdout)
+              LOAD_GLOBAL              8 (sys)
+              LOAD_ATTR               12 (stderr)
+              BUILD_SET                2
+              CONTAINS_OP              0
+
+ 36   L1:     RETURN_VALUE
+
+Disassembly of <code object _get_first_found_console_logging_handler at 0x000001D4FBF4BEE0, file "tqdm/contrib/logging.py", line 40>:
+ 40           RESUME                   0
+
+ 41           LOAD_FAST                0 (handlers)
+              GET_ITER
+      L1:     FOR_ITER                23 (to L3)
+              STORE_FAST               1 (handler)
+
+ 42           LOAD_GLOBAL              1 (_is_console_logging_handler + NULL)
+              LOAD_FAST                1 (handler)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              JUMP_BACKWARD           21 (to L1)
+
+ 43   L2:     LOAD_FAST                1 (handler)
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+ 41   L3:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object logging_redirect_tqdm at 0x000001D4FBB33280, file "tqdm/contrib/logging.py", line 46>:
+  46            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+  80            LOAD_FAST                0 (loggers)
+                POP_JUMP_IF_NOT_NONE    17 (to L2)
+
+  81            LOAD_GLOBAL              0 (logging)
+                LOAD_ATTR                2 (root)
+                BUILD_LIST               1
+                STORE_FAST               0 (loggers)
+
+  82    L2:     LOAD_FAST                0 (loggers)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      2 (logger)
+                SWAP                     2
+        L3:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L4:     FOR_ITER                14 (to L5)
+                STORE_FAST_LOAD_FAST    34 (logger, logger)
+                LOAD_ATTR                4 (handlers)
+                LIST_APPEND              2
+                JUMP_BACKWARD           16 (to L4)
+        L5:     END_FOR
+                POP_TOP
+        L6:     STORE_FAST               3 (original_handlers_list)
+                STORE_FAST               2 (logger)
+
+  83    L7:     NOP
+
+  84    L8:     LOAD_FAST                0 (loggers)
+                GET_ITER
+        L9:     FOR_ITER               138 (to L17)
+                STORE_FAST               2 (logger)
+
+  85            LOAD_GLOBAL              7 (_TqdmLoggingHandler + NULL)
+                LOAD_FAST                1 (tqdm_class)
+                CALL                     1
+                STORE_FAST               4 (tqdm_handler)
+
+  86            LOAD_GLOBAL              9 (_get_first_found_console_logging_handler + NULL)
+                LOAD_FAST                2 (logger)
+                LOAD_ATTR                4 (handlers)
+                CALL                     1
+                STORE_FAST               5 (orig_handler)
+
+  87            LOAD_FAST                5 (orig_handler)
+                POP_JUMP_IF_NONE        44 (to L10)
+
+  88            LOAD_FAST                4 (tqdm_handler)
+                LOAD_ATTR               11 (setFormatter + NULL|self)
+                LOAD_FAST                5 (orig_handler)
+                LOAD_ATTR               12 (formatter)
+                CALL                     1
+                POP_TOP
+
+  89            LOAD_FAST                5 (orig_handler)
+                LOAD_ATTR               14 (stream)
+                LOAD_FAST                4 (tqdm_handler)
+                STORE_ATTR               7 (stream)
+
+  91   L10:     LOAD_FAST                2 (logger)
+                LOAD_ATTR                4 (handlers)
+                GET_ITER
+
+  90            LOAD_FAST_AND_CLEAR      6 (handler)
+                SWAP                     2
+       L11:     BUILD_LIST               0
+                SWAP                     2
+
+  91            GET_ITER
+       L12:     FOR_ITER                23 (to L15)
+                STORE_FAST               6 (handler)
+
+  92            LOAD_GLOBAL             17 (_is_console_logging_handler + NULL)
+                LOAD_FAST                6 (handler)
+                CALL                     1
+                TO_BOOL
+
+  91   L13:     POP_JUMP_IF_FALSE        2 (to L14)
+                JUMP_BACKWARD           21 (to L12)
+       L14:     LOAD_FAST                6 (handler)
+                LIST_APPEND              2
+                JUMP_BACKWARD           25 (to L12)
+       L15:     END_FOR
+                POP_TOP
+
+  90   L16:     SWAP                     2
+                STORE_FAST               6 (handler)
+
+  92            LOAD_FAST                4 (tqdm_handler)
+                BUILD_LIST               1
+
+  90            BINARY_OP                0 (+)
+                LOAD_FAST                2 (logger)
+                STORE_ATTR               2 (handlers)
+                JUMP_BACKWARD          140 (to L9)
+
+  84   L17:     END_FOR
+                POP_TOP
+
+  93            LOAD_CONST               1 (None)
+                YIELD_VALUE              0
+                RESUME                   1
+                POP_TOP
+
+  95   L18:     LOAD_GLOBAL             19 (zip + NULL)
+                LOAD_FAST_LOAD_FAST      3 (loggers, original_handlers_list)
+                CALL                     2
+                GET_ITER
+       L19:     FOR_ITER                11 (to L20)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   39 (logger, original_handlers)
+
+  96            LOAD_FAST_LOAD_FAST    114 (original_handlers, logger)
+                STORE_ATTR               2 (handlers)
+                JUMP_BACKWARD           13 (to L19)
+
+  95   L20:     END_FOR
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+  --   L21:     SWAP                     2
+                POP_TOP
+
+  82            SWAP                     2
+                STORE_FAST               2 (logger)
+                RERAISE                  0
+
+  --   L22:     SWAP                     2
+                POP_TOP
+
+  90            SWAP                     2
+                STORE_FAST               6 (handler)
+                RERAISE                  0
+
+  --   L23:     PUSH_EXC_INFO
+
+  95            LOAD_GLOBAL             19 (zip + NULL)
+                LOAD_FAST_LOAD_FAST      3 (loggers, original_handlers_list)
+                CALL                     2
+                GET_ITER
+       L24:     FOR_ITER                11 (to L25)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   39 (logger, original_handlers)
+
+  96            LOAD_FAST_LOAD_FAST    114 (original_handlers, logger)
+                STORE_ATTR               2 (handlers)
+                JUMP_BACKWARD           13 (to L24)
+
+  95   L25:     END_FOR
+                POP_TOP
+                RERAISE                  0
+
+  --   L26:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L27:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L27 [0] lasti
+  L3 to L6 -> L21 [2]
+  L6 to L7 -> L27 [0] lasti
+  L8 to L11 -> L23 [0]
+  L11 to L13 -> L22 [3]
+  L14 to L16 -> L22 [3]
+  L16 to L18 -> L23 [0]
+  L18 to L22 -> L27 [0] lasti
+  L22 to L23 -> L23 [0]
+  L23 to L26 -> L26 [1] lasti
+  L26 to L27 -> L27 [0] lasti
+
+Disassembly of <code object tqdm_logging_redirect at 0x000001D4FBF0F0F0, file "tqdm/contrib/logging.py", line 99>:
+  99            RETURN_GENERATOR
+                POP_TOP
+        L1:     RESUME                   0
+
+ 121            LOAD_FAST                1 (kwargs)
+                LOAD_ATTR                1 (copy + NULL|self)
+                CALL                     0
+                STORE_FAST               2 (tqdm_kwargs)
+
+ 122            LOAD_FAST                2 (tqdm_kwargs)
+                LOAD_ATTR                3 (pop + NULL|self)
+                LOAD_CONST               1 ('loggers')
+                LOAD_CONST               2 (None)
+                CALL                     2
+                STORE_FAST               3 (loggers)
+
+ 123            LOAD_FAST                2 (tqdm_kwargs)
+                LOAD_ATTR                3 (pop + NULL|self)
+                LOAD_CONST               3 ('tqdm_class')
+                LOAD_GLOBAL              4 (std_tqdm)
+                CALL                     2
+                STORE_FAST               4 (tqdm_class)
+
+ 124            LOAD_FAST                4 (tqdm_class)
+                PUSH_NULL
+                LOAD_FAST                0 (args)
+                BUILD_MAP                0
+                LOAD_FAST                2 (tqdm_kwargs)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX         1
+                BEFORE_WITH
+        L2:     STORE_FAST               5 (pbar)
+
+ 125            LOAD_GLOBAL              7 (logging_redirect_tqdm + NULL)
+                LOAD_FAST_LOAD_FAST     52 (loggers, tqdm_class)
+                LOAD_CONST               4 (('loggers', 'tqdm_class'))
+                CALL_KW                  2
+                BEFORE_WITH
+        L3:     POP_TOP
+
+ 126            LOAD_FAST                5 (pbar)
+                YIELD_VALUE              0
+                RESUME                   1
+                POP_TOP
+
+ 125    L4:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+
+ 124    L5:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             2 (None)
+
+ 125    L6:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L7)
+                RERAISE                  2
+        L7:     POP_TOP
+        L8:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 23 (to L5)
+
+  --    L9:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 124   L10:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L11)
+                RERAISE                  2
+       L11:     POP_TOP
+       L12:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             2 (None)
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L14:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L14 [0] lasti
+  L2 to L3 -> L10 [1] lasti
+  L3 to L4 -> L6 [2] lasti
+  L4 to L5 -> L10 [1] lasti
+  L5 to L6 -> L14 [0] lasti
+  L6 to L8 -> L9 [4] lasti
+  L8 to L10 -> L10 [1] lasti
+  L10 to L12 -> L13 [3] lasti
+  L12 to L14 -> L14 [0] lasti

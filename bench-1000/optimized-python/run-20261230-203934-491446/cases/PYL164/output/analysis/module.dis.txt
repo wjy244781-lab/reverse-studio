@@ -1,0 +1,1162 @@
+  0           RESUME                   0
+
+  3           LOAD_CONST               0 ("Tool for measuring execution time of small code snippets.\n\nThis module avoids a number of common traps for measuring execution\ntimes.  See also Tim Peters' introduction to the Algorithms chapter in\nthe Python Cookbook, published by O'Reilly.\n\nLibrary usage: see the Timer class.\n\nCommand line usage:\n    python timeit.py [-n N] [-r N] [-s S] [-p] [-h] [--] [statement]\n\nOptions:\n  -n/--number N: how many times to execute 'statement' (default: see below)\n  -r/--repeat N: how many times to repeat the timer (default 5)\n  -s/--setup S: statement to be executed once initially (default 'pass').\n                Execution time of this setup statement is NOT timed.\n  -p/--process: use time.process_time() (default is time.perf_counter())\n  -v/--verbose: print raw timing results; repeat for more digits precision\n  -u/--unit: set the output time unit (nsec, usec, msec, or sec)\n  -h/--help: print this usage message and exit\n  --: separate options from statement, use when statement starts with -\n  statement: statement to be timed (default 'pass')\n\nA multi-line statement may be given by specifying each line as a\nseparate argument; indented lines are possible by enclosing an\nargument in quotes and using leading spaces.  Multiple -s options are\ntreated similarly.\n\nIf -n is not given, a suitable number of loops is calculated by trying\nincreasing numbers from the sequence 1, 2, 5, 10, 20, 50, ... until the\ntotal time is at least 0.2 seconds.\n\nNote: there is a certain baseline overhead associated with executing a\npass statement.  It differs between versions.  The code here doesn't try\nto hide it, but you should be aware of it.  The baseline overhead can be\nmeasured by invoking the program without arguments.\n\nClasses:\n\n    Timer\n\nFunctions:\n\n    timeit(string, string) -> float\n    repeat(string, string) -> list\n    default_timer() -> float\n\n")
+              STORE_NAME               0 (__doc__)
+
+ 52           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (gc)
+              STORE_NAME               1 (gc)
+
+ 53           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (itertools)
+              STORE_NAME               2 (itertools)
+
+ 54           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (sys)
+              STORE_NAME               3 (sys)
+
+ 55           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              4 (time)
+              STORE_NAME               4 (time)
+
+ 57           BUILD_LIST               0
+              LOAD_CONST               3 (('Timer', 'timeit', 'repeat', 'default_timer'))
+              LIST_EXTEND              1
+              STORE_NAME               5 (__all__)
+
+ 59           LOAD_CONST               4 ('<timeit-src>')
+              STORE_NAME               6 (dummy_src_name)
+
+ 60           LOAD_CONST               5 (1000000)
+              STORE_NAME               7 (default_number)
+
+ 61           LOAD_CONST               6 (5)
+              STORE_NAME               8 (default_repeat)
+
+ 62           LOAD_NAME                4 (time)
+              LOAD_ATTR               18 (perf_counter)
+              STORE_NAME              10 (default_timer)
+
+ 64           LOAD_NAME               11 (globals)
+              STORE_NAME              12 (_globals)
+
+ 69           LOAD_CONST               7 ('\ndef inner(_it, _timer{init}):\n    {setup}\n    _t0 = _timer()\n    for _i in _it:\n        {stmt}\n        pass\n    _t1 = _timer()\n    return _t1 - _t0\n')
+              STORE_NAME              13 (template)
+
+ 81           LOAD_CONST               8 (<code object reindent at 0x0000023A82470130, file "timeit.py", line 81>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (reindent)
+
+ 86           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               9 (<code object Timer at 0x0000023A824B61F0, file "timeit.py", line 86>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 ('Timer')
+              CALL                     2
+              STORE_NAME              15 (Timer)
+
+234           LOAD_CONST              11 ('pass')
+              LOAD_CONST              11 ('pass')
+              LOAD_NAME               10 (default_timer)
+
+235           LOAD_NAME                7 (default_number)
+              LOAD_CONST               2 (None)
+
+234           BUILD_TUPLE              5
+              LOAD_CONST              12 (<code object timeit at 0x0000023A82472030, file "timeit.py", line 234>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (timeit)
+
+240           LOAD_CONST              11 ('pass')
+              LOAD_CONST              11 ('pass')
+              LOAD_NAME               10 (default_timer)
+
+241           LOAD_NAME                8 (default_repeat)
+              LOAD_NAME                7 (default_number)
+              LOAD_CONST               2 (None)
+
+240           BUILD_TUPLE              6
+              LOAD_CONST              13 (<code object repeat at 0x0000023A82472130, file "timeit.py", line 240>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              17 (repeat)
+
+246           LOAD_CONST              17 ((None,))
+              LOAD_CONST               2 (None)
+              LOAD_CONST              14 (('_wrap_timer',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST              15 (<code object main at 0x0000023A81DF5680, file "timeit.py", line 246>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              18 (main)
+
+380           LOAD_NAME               19 (__name__)
+              LOAD_CONST              16 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       24 (to L1)
+
+381           LOAD_NAME                3 (sys)
+              LOAD_ATTR               40 (exit)
+              PUSH_NULL
+              LOAD_NAME               18 (main)
+              PUSH_NULL
+              CALL                     0
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+380   L1:     RETURN_CONST             2 (None)
+
+Disassembly of <code object reindent at 0x0000023A82470130, file "timeit.py", line 81>:
+ 81           RESUME                   0
+
+ 83           LOAD_FAST                0 (src)
+              LOAD_ATTR                1 (replace + NULL|self)
+              LOAD_CONST               1 ('\n')
+              LOAD_CONST               1 ('\n')
+              LOAD_CONST               2 (' ')
+              LOAD_FAST                1 (indent)
+              BINARY_OP                5 (*)
+              BINARY_OP                0 (+)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object Timer at 0x0000023A824B61F0, file "timeit.py", line 86>:
+ 86           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Timer')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (86)
+              STORE_NAME               3 (__firstlineno__)
+
+ 87           LOAD_CONST               2 ("Class for timing execution speed of small code snippets.\n\nThe constructor takes a statement to be timed, an additional\nstatement used for setup, and a timer function.  Both statements\ndefault to 'pass'; the timer function is platform-dependent (see\nmodule doc string).  If 'globals' is specified, the code will be\nexecuted within that namespace (as opposed to inside timeit's\nnamespace).\n\nTo measure the execution time of the first statement, use the\ntimeit() method.  The repeat() method is a convenience to call\ntimeit() multiple times and return a list of results.\n\nThe statements may contain newlines, as long as they don't contain\nmulti-line string literals.\n")
+              STORE_NAME               4 (__doc__)
+
+104           LOAD_CONST               3 ('pass')
+              LOAD_CONST               3 ('pass')
+              LOAD_NAME                5 (default_timer)
+
+105           LOAD_CONST               4 (None)
+
+104           BUILD_TUPLE              4
+              LOAD_CONST               5 (<code object __init__ at 0x0000023A81DDDFE0, file "timeit.py", line 104>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (__init__)
+
+139           LOAD_CONST              11 ((None,))
+              LOAD_CONST               6 (<code object print_exc at 0x0000023A81F31E90, file "timeit.py", line 139>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (print_exc)
+
+166           LOAD_NAME                8 (default_number)
+              BUILD_TUPLE              1
+              LOAD_CONST               7 (<code object timeit at 0x0000023A81E3B4D0, file "timeit.py", line 166>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (timeit)
+
+186           LOAD_NAME               10 (default_repeat)
+              LOAD_NAME                8 (default_number)
+              BUILD_TUPLE              2
+              LOAD_CONST               8 (<code object repeat at 0x0000023A8246D6B0, file "timeit.py", line 186>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              11 (repeat)
+
+212           LOAD_CONST              11 ((None,))
+              LOAD_CONST               9 (<code object autorange at 0x0000023A8249D920, file "timeit.py", line 212>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              12 (autorange)
+              LOAD_CONST              10 (('inner', 'src', 'timer'))
+              STORE_NAME              13 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x0000023A81DDDFE0, file "timeit.py", line 104>:
+104           RESUME                   0
+
+107           LOAD_FAST_LOAD_FAST     48 (timer, self)
+              STORE_ATTR               0 (timer)
+
+108           BUILD_MAP                0
+              STORE_FAST               5 (local_ns)
+
+109           LOAD_FAST                4 (globals)
+              POP_JUMP_IF_NOT_NONE    10 (to L1)
+              LOAD_GLOBAL              3 (_globals + NULL)
+              CALL                     0
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_FAST                4 (globals)
+      L2:     STORE_FAST               6 (global_ns)
+
+110           LOAD_CONST               2 ('')
+              STORE_FAST               7 (init)
+
+111           LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                2 (setup)
+              LOAD_GLOBAL              6 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       35 (to L3)
+
+113           LOAD_GLOBAL              9 (compile + NULL)
+              LOAD_FAST                2 (setup)
+              LOAD_GLOBAL             10 (dummy_src_name)
+              LOAD_CONST               3 ('exec')
+              CALL                     3
+              POP_TOP
+
+114           LOAD_FAST                2 (setup)
+              LOAD_CONST               4 ('\n')
+              BINARY_OP                0 (+)
+              STORE_FAST               8 (stmtprefix)
+
+115           LOAD_GLOBAL             13 (reindent + NULL)
+              LOAD_FAST                2 (setup)
+              LOAD_CONST               5 (4)
+              CALL                     2
+              STORE_FAST               2 (setup)
+              JUMP_FORWARD            41 (to L5)
+
+116   L3:     LOAD_GLOBAL             15 (callable + NULL)
+              LOAD_FAST                2 (setup)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       14 (to L4)
+
+117           LOAD_FAST_LOAD_FAST     37 (setup, local_ns)
+              LOAD_CONST               6 ('_setup')
+              STORE_SUBSCR
+
+118           LOAD_FAST                7 (init)
+              LOAD_CONST               7 (', _setup=_setup')
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (init)
+
+119           LOAD_CONST               2 ('')
+              STORE_FAST               8 (stmtprefix)
+
+120           LOAD_CONST               8 ('_setup()')
+              STORE_FAST               2 (setup)
+              JUMP_FORWARD            11 (to L5)
+
+122   L4:     LOAD_GLOBAL             17 (ValueError + NULL)
+              LOAD_CONST               9 ('setup is neither a string nor callable')
+              CALL                     1
+              RAISE_VARARGS            1
+
+123   L5:     LOAD_GLOBAL              5 (isinstance + NULL)
+              LOAD_FAST                1 (stmt)
+              LOAD_GLOBAL              6 (str)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L6)
+
+125           LOAD_GLOBAL              9 (compile + NULL)
+              LOAD_FAST_LOAD_FAST    129 (stmtprefix, stmt)
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL             10 (dummy_src_name)
+              LOAD_CONST               3 ('exec')
+              CALL                     3
+              POP_TOP
+
+126           LOAD_GLOBAL             13 (reindent + NULL)
+              LOAD_FAST                1 (stmt)
+              LOAD_CONST              10 (8)
+              CALL                     2
+              STORE_FAST               1 (stmt)
+              JUMP_FORWARD            39 (to L8)
+
+127   L6:     LOAD_GLOBAL             15 (callable + NULL)
+              LOAD_FAST                1 (stmt)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L7)
+
+128           LOAD_FAST_LOAD_FAST     21 (stmt, local_ns)
+              LOAD_CONST              11 ('_stmt')
+              STORE_SUBSCR
+
+129           LOAD_FAST                7 (init)
+              LOAD_CONST              12 (', _stmt=_stmt')
+              BINARY_OP               13 (+=)
+              STORE_FAST               7 (init)
+
+130           LOAD_CONST              13 ('_stmt()')
+              STORE_FAST               1 (stmt)
+              JUMP_FORWARD            11 (to L8)
+
+132   L7:     LOAD_GLOBAL             17 (ValueError + NULL)
+              LOAD_CONST              14 ('stmt is neither a string nor callable')
+              CALL                     1
+              RAISE_VARARGS            1
+
+133   L8:     LOAD_GLOBAL             18 (template)
+              LOAD_ATTR               21 (format + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (stmt, setup)
+              LOAD_FAST                7 (init)
+              LOAD_CONST              15 (('stmt', 'setup', 'init'))
+              CALL_KW                  3
+              STORE_FAST               9 (src)
+
+134           LOAD_FAST_LOAD_FAST    144 (src, self)
+              STORE_ATTR              11 (src)
+
+135           LOAD_GLOBAL              9 (compile + NULL)
+              LOAD_FAST                9 (src)
+              LOAD_GLOBAL             10 (dummy_src_name)
+              LOAD_CONST               3 ('exec')
+              CALL                     3
+              STORE_FAST              10 (code)
+
+136           LOAD_GLOBAL             25 (exec + NULL)
+              LOAD_FAST_LOAD_FAST    166 (code, global_ns)
+              LOAD_FAST                5 (local_ns)
+              CALL                     3
+              POP_TOP
+
+137           LOAD_FAST                5 (local_ns)
+              LOAD_CONST              16 ('inner')
+              BINARY_SUBSCR
+              LOAD_FAST                0 (self)
+              STORE_ATTR              13 (inner)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object print_exc at 0x0000023A81F31E90, file "timeit.py", line 139>:
+139           RESUME                   0
+
+156           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (linecache)
+              STORE_FAST               2 (linecache)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (traceback)
+              STORE_FAST               3 (traceback)
+
+157           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (src)
+              POP_JUMP_IF_NONE        71 (to L1)
+
+158           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (src)
+              CALL                     1
+
+159           LOAD_CONST               2 (None)
+
+160           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (src)
+              LOAD_ATTR                9 (split + NULL|self)
+              LOAD_CONST               3 ('\n')
+              CALL                     1
+
+161           LOAD_GLOBAL             10 (dummy_src_name)
+
+158           BUILD_TUPLE              4
+              LOAD_FAST                2 (linecache)
+              LOAD_ATTR               12 (cache)
+              LOAD_GLOBAL             10 (dummy_src_name)
+              STORE_SUBSCR
+
+164   L1:     LOAD_FAST                3 (traceback)
+              LOAD_ATTR               15 (print_exc + NULL|self)
+              LOAD_FAST                1 (file)
+              LOAD_CONST               4 (('file',))
+              CALL_KW                  1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object timeit at 0x0000023A81E3B4D0, file "timeit.py", line 166>:
+ 166           RESUME                   0
+
+ 176           LOAD_GLOBAL              0 (itertools)
+               LOAD_ATTR                2 (repeat)
+               PUSH_NULL
+               LOAD_CONST               1 (None)
+               LOAD_FAST                1 (number)
+               CALL                     2
+               STORE_FAST               2 (it)
+
+ 177           LOAD_GLOBAL              4 (gc)
+               LOAD_ATTR                6 (isenabled)
+               PUSH_NULL
+               CALL                     0
+               STORE_FAST               3 (gcold)
+
+ 178           LOAD_GLOBAL              4 (gc)
+               LOAD_ATTR                8 (disable)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+
+ 179           NOP
+
+ 180   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR               11 (inner + NULL|self)
+               LOAD_FAST_LOAD_FAST     32 (it, self)
+               LOAD_ATTR               12 (timer)
+               CALL                     2
+               STORE_FAST               4 (timing)
+
+ 182   L2:     LOAD_FAST                3 (gcold)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       21 (to L3)
+
+ 183           LOAD_GLOBAL              4 (gc)
+               LOAD_ATTR               14 (enable)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+
+ 184   L3:     LOAD_FAST                4 (timing)
+               RETURN_VALUE
+
+  --   L4:     PUSH_EXC_INFO
+
+ 182           LOAD_FAST                3 (gcold)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       22 (to L5)
+
+ 183           LOAD_GLOBAL              4 (gc)
+               LOAD_ATTR               14 (enable)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+               RERAISE                  0
+
+ 182   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L6 -> L6 [1] lasti
+
+Disassembly of <code object repeat at 0x0000023A8246D6B0, file "timeit.py", line 186>:
+186           RESUME                   0
+
+206           BUILD_LIST               0
+              STORE_FAST               3 (r)
+
+207           LOAD_GLOBAL              1 (range + NULL)
+              LOAD_FAST                1 (repeat)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                37 (to L2)
+              STORE_FAST               4 (i)
+
+208           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (timeit + NULL|self)
+              LOAD_FAST                2 (number)
+              CALL                     1
+              STORE_FAST               5 (t)
+
+209           LOAD_FAST                3 (r)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST                5 (t)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           39 (to L1)
+
+207   L2:     END_FOR
+              POP_TOP
+
+210           LOAD_FAST                3 (r)
+              RETURN_VALUE
+
+Disassembly of <code object autorange at 0x0000023A8249D920, file "timeit.py", line 212>:
+212           RESUME                   0
+
+222           LOAD_CONST               1 (1)
+              STORE_FAST               2 (i)
+
+223           NOP
+
+224   L1:     LOAD_CONST               2 ((1, 2, 5))
+              GET_ITER
+      L2:     FOR_ITER                50 (to L5)
+              STORE_FAST               3 (j)
+
+225           LOAD_FAST_LOAD_FAST     35 (i, j)
+              BINARY_OP                5 (*)
+              STORE_FAST               4 (number)
+
+226           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (timeit + NULL|self)
+              LOAD_FAST                4 (number)
+              CALL                     1
+              STORE_FAST               5 (time_taken)
+
+227           LOAD_FAST                1 (callback)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        8 (to L3)
+
+228           LOAD_FAST                1 (callback)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     69 (number, time_taken)
+              CALL                     2
+              POP_TOP
+
+229   L3:     LOAD_FAST                5 (time_taken)
+              LOAD_CONST               3 (0.2)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_TRUE         2 (to L4)
+              JUMP_BACKWARD           47 (to L2)
+
+230   L4:     LOAD_FAST_LOAD_FAST     69 (number, time_taken)
+              BUILD_TUPLE              2
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+224   L5:     END_FOR
+              POP_TOP
+
+231           LOAD_FAST                2 (i)
+              LOAD_CONST               4 (10)
+              BINARY_OP               18 (*=)
+              STORE_FAST               2 (i)
+
+223           JUMP_BACKWARD           63 (to L1)
+
+Disassembly of <code object timeit at 0x0000023A82472030, file "timeit.py", line 234>:
+234           RESUME                   0
+
+237           LOAD_GLOBAL              1 (Timer + NULL)
+              LOAD_FAST_LOAD_FAST      1 (stmt, setup)
+              LOAD_FAST_LOAD_FAST     36 (timer, globals)
+              CALL                     4
+              LOAD_ATTR                3 (timeit + NULL|self)
+              LOAD_FAST                3 (number)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object repeat at 0x0000023A82472130, file "timeit.py", line 240>:
+240           RESUME                   0
+
+243           LOAD_GLOBAL              1 (Timer + NULL)
+              LOAD_FAST_LOAD_FAST      1 (stmt, setup)
+              LOAD_FAST_LOAD_FAST     37 (timer, globals)
+              CALL                     4
+              LOAD_ATTR                3 (repeat + NULL|self)
+              LOAD_FAST_LOAD_FAST     52 (repeat, number)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object main at 0x0000023A81DF5680, file "timeit.py", line 246>:
+  --            MAKE_CELL               24 (precision)
+                MAKE_CELL               25 (time_unit)
+                MAKE_CELL               26 (units)
+
+ 246            RESUME                   0
+
+ 263            LOAD_FAST                0 (args)
+                POP_JUMP_IF_NOT_NONE    19 (to L1)
+
+ 264            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR                2 (argv)
+                LOAD_CONST               2 (1)
+                LOAD_CONST               1 (None)
+                BINARY_SLICE
+                STORE_FAST               0 (args)
+
+ 265    L1:     LOAD_CONST               3 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              2 (getopt)
+                STORE_FAST               2 (getopt)
+
+ 266            NOP
+
+ 267    L2:     LOAD_FAST                2 (getopt)
+                LOAD_ATTR                5 (getopt + NULL|self)
+                LOAD_FAST                0 (args)
+                LOAD_CONST               4 ('n:u:s:r:pvh')
+
+ 268            BUILD_LIST               0
+                LOAD_CONST               5 (('number=', 'setup=', 'repeat=', 'process', 'verbose', 'unit=', 'help'))
+                LIST_EXTEND              1
+
+ 267            CALL                     3
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   48 (opts, args)
+
+ 275    L3:     LOAD_GLOBAL             10 (default_timer)
+                STORE_FAST               5 (timer)
+
+ 276            LOAD_CONST               8 ('\n')
+                LOAD_ATTR               13 (join + NULL|self)
+                LOAD_FAST                0 (args)
+                CALL                     1
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L4)
+                POP_TOP
+                LOAD_CONST               9 ('pass')
+        L4:     STORE_FAST               6 (stmt)
+
+ 277            LOAD_CONST               3 (0)
+                STORE_FAST               7 (number)
+
+ 278            BUILD_LIST               0
+                STORE_FAST               8 (setup)
+
+ 279            LOAD_GLOBAL             14 (default_repeat)
+                STORE_FAST               9 (repeat)
+
+ 280            LOAD_CONST               3 (0)
+                STORE_FAST              10 (verbose)
+
+ 281            LOAD_CONST               1 (None)
+                STORE_DEREF             25 (time_unit)
+
+ 282            LOAD_CONST              10 (1e-09)
+                LOAD_CONST              11 (1e-06)
+                LOAD_CONST              12 (0.001)
+                LOAD_CONST              13 (1.0)
+                LOAD_CONST              14 (('nsec', 'usec', 'msec', 'sec'))
+                BUILD_CONST_KEY_MAP      4
+                STORE_DEREF             26 (units)
+
+ 283            LOAD_CONST              15 (3)
+                STORE_DEREF             24 (precision)
+
+ 284            LOAD_FAST                3 (opts)
+                GET_ITER
+        L5:     FOR_ITER               178 (to L15)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  188 (o, a)
+
+ 285            LOAD_FAST               11 (o)
+                LOAD_CONST              16 (('-n', '--number'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       11 (to L6)
+
+ 286            LOAD_GLOBAL             17 (int + NULL)
+                LOAD_FAST               12 (a)
+                CALL                     1
+                STORE_FAST               7 (number)
+
+ 287    L6:     LOAD_FAST               11 (o)
+                LOAD_CONST              17 (('-s', '--setup'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       17 (to L7)
+
+ 288            LOAD_FAST                8 (setup)
+                LOAD_ATTR               19 (append + NULL|self)
+                LOAD_FAST               12 (a)
+                CALL                     1
+                POP_TOP
+
+ 289    L7:     LOAD_FAST               11 (o)
+                LOAD_CONST              18 (('-u', '--unit'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       35 (to L9)
+
+ 290            LOAD_FAST               12 (a)
+                LOAD_DEREF              26 (units)
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE        3 (to L8)
+
+ 291            LOAD_FAST               12 (a)
+                STORE_DEREF             25 (time_unit)
+                JUMP_FORWARD            26 (to L9)
+
+ 293    L8:     LOAD_GLOBAL              9 (print + NULL)
+                LOAD_CONST              19 ('Unrecognized unit. Please select nsec, usec, msec, or sec.')
+
+ 294            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR               20 (stderr)
+
+ 293            LOAD_CONST              20 (('file',))
+                CALL_KW                  2
+                POP_TOP
+
+ 295            POP_TOP
+                RETURN_CONST             7 (2)
+
+ 296    L9:     LOAD_FAST               11 (o)
+                LOAD_CONST              21 (('-r', '--repeat'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       19 (to L10)
+
+ 297            LOAD_GLOBAL             17 (int + NULL)
+                LOAD_FAST               12 (a)
+                CALL                     1
+                STORE_FAST               9 (repeat)
+
+ 298            LOAD_FAST                9 (repeat)
+                LOAD_CONST               3 (0)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_FALSE        2 (to L10)
+
+ 299            LOAD_CONST               2 (1)
+                STORE_FAST               9 (repeat)
+
+ 300   L10:     LOAD_FAST               11 (o)
+                LOAD_CONST              22 (('-p', '--process'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       16 (to L11)
+
+ 301            LOAD_GLOBAL             22 (time)
+                LOAD_ATTR               24 (process_time)
+                STORE_FAST               5 (timer)
+
+ 302   L11:     LOAD_FAST               11 (o)
+                LOAD_CONST              23 (('-v', '--verbose'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_FALSE       17 (to L13)
+
+ 303            LOAD_FAST               10 (verbose)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        5 (to L12)
+
+ 304            LOAD_DEREF              24 (precision)
+                LOAD_CONST               2 (1)
+                BINARY_OP               13 (+=)
+                STORE_DEREF             24 (precision)
+
+ 305   L12:     LOAD_FAST               10 (verbose)
+                LOAD_CONST               2 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST              10 (verbose)
+
+ 306   L13:     LOAD_FAST               11 (o)
+                LOAD_CONST              24 (('-h', '--help'))
+                CONTAINS_OP              0
+                POP_JUMP_IF_TRUE         2 (to L14)
+                JUMP_BACKWARD          164 (to L5)
+
+ 307   L14:     LOAD_GLOBAL              9 (print + NULL)
+                LOAD_GLOBAL             26 (__doc__)
+                LOAD_CONST              25 (' ')
+                LOAD_CONST              26 (('end',))
+                CALL_KW                  2
+                POP_TOP
+
+ 308            POP_TOP
+                RETURN_CONST             3 (0)
+
+ 284   L15:     END_FOR
+                POP_TOP
+
+ 309            LOAD_CONST               8 ('\n')
+                LOAD_ATTR               13 (join + NULL|self)
+                LOAD_FAST                8 (setup)
+                CALL                     1
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L16)
+                POP_TOP
+                LOAD_CONST               9 ('pass')
+       L16:     STORE_FAST               8 (setup)
+
+ 314            LOAD_CONST               3 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             14 (os)
+                STORE_FAST              13 (os)
+
+ 315            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR               30 (path)
+                LOAD_ATTR               33 (insert + NULL|self)
+                LOAD_CONST               3 (0)
+                LOAD_FAST               13 (os)
+                LOAD_ATTR               34 (curdir)
+                CALL                     2
+                POP_TOP
+
+ 316            LOAD_FAST                1 (_wrap_timer)
+                POP_JUMP_IF_NONE         8 (to L17)
+
+ 317            LOAD_FAST                1 (_wrap_timer)
+                PUSH_NULL
+                LOAD_FAST                5 (timer)
+                CALL                     1
+                STORE_FAST               5 (timer)
+
+ 319   L17:     LOAD_GLOBAL             37 (Timer + NULL)
+                LOAD_FAST_LOAD_FAST    104 (stmt, setup)
+                LOAD_FAST                5 (timer)
+                CALL                     3
+                STORE_FAST              14 (t)
+
+ 320            LOAD_FAST                7 (number)
+                LOAD_CONST               3 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       53 (to L21)
+
+ 322            LOAD_CONST               1 (None)
+                STORE_FAST              15 (callback)
+
+ 323            LOAD_FAST               10 (verbose)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        6 (to L18)
+
+ 324            LOAD_FAST               24 (precision)
+                BUILD_TUPLE              1
+                LOAD_CONST              27 (<code object callback at 0x0000023A82465A50, file "timeit.py", line 324>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST              15 (callback)
+
+ 329   L18:     NOP
+
+ 330   L19:     LOAD_FAST               14 (t)
+                LOAD_ATTR               39 (autorange + NULL|self)
+                LOAD_FAST               15 (callback)
+                CALL                     1
+                UNPACK_SEQUENCE          2
+                STORE_FAST               7 (number)
+                STORE_FAST              16 (_)
+
+ 335   L20:     LOAD_FAST               10 (verbose)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L21)
+
+ 336            LOAD_GLOBAL              9 (print + NULL)
+                CALL                     0
+                POP_TOP
+
+ 338   L21:     NOP
+
+ 339   L22:     LOAD_FAST               14 (t)
+                LOAD_ATTR               43 (repeat + NULL|self)
+                LOAD_FAST_LOAD_FAST    151 (repeat, number)
+                CALL                     2
+                STORE_FAST              17 (raw_timings)
+
+ 344   L23:     LOAD_FAST               24 (precision)
+                LOAD_FAST               25 (time_unit)
+                LOAD_FAST               26 (units)
+                BUILD_TUPLE              3
+                LOAD_CONST              28 (<code object format_time at 0x0000023A81EC6F10, file "timeit.py", line 344>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_FAST              18 (format_time)
+
+ 358            LOAD_FAST               10 (verbose)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       49 (to L24)
+
+ 359            LOAD_GLOBAL              9 (print + NULL)
+                LOAD_CONST              29 ('raw times: %s')
+                LOAD_CONST              30 (', ')
+                LOAD_ATTR               13 (join + NULL|self)
+                LOAD_GLOBAL             45 (map + NULL)
+                LOAD_FAST               18 (format_time)
+                LOAD_FAST               17 (raw_timings)
+                CALL                     2
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 360            LOAD_GLOBAL              9 (print + NULL)
+                CALL                     0
+                POP_TOP
+
+ 361   L24:     LOAD_FAST               17 (raw_timings)
+                GET_ITER
+                LOAD_FAST_AND_CLEAR     19 (dt)
+                SWAP                     2
+       L25:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L26:     FOR_ITER                 8 (to L27)
+                STORE_FAST              19 (dt)
+                LOAD_FAST               19 (dt)
+                LOAD_FAST                7 (number)
+                BINARY_OP               11 (/)
+                LIST_APPEND              2
+                JUMP_BACKWARD           10 (to L26)
+       L27:     END_FOR
+                POP_TOP
+       L28:     STORE_FAST              20 (timings)
+                STORE_FAST              19 (dt)
+
+ 363            LOAD_GLOBAL             47 (min + NULL)
+                LOAD_FAST               20 (timings)
+                CALL                     1
+                STORE_FAST              21 (best)
+
+ 364            LOAD_GLOBAL              9 (print + NULL)
+                LOAD_CONST              31 ('%d loop%s, best of %d: %s per loop')
+
+ 365            LOAD_FAST_LOAD_FAST    119 (number, number)
+                LOAD_CONST               2 (1)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE        2 (to L29)
+                LOAD_CONST              32 ('s')
+                JUMP_FORWARD             1 (to L30)
+       L29:     LOAD_CONST              33 ('')
+
+ 366   L30:     LOAD_FAST                9 (repeat)
+                LOAD_FAST               18 (format_time)
+                PUSH_NULL
+                LOAD_FAST               21 (best)
+                CALL                     1
+
+ 365            BUILD_TUPLE              4
+
+ 364            BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 368            LOAD_GLOBAL             47 (min + NULL)
+                LOAD_FAST               20 (timings)
+                CALL                     1
+                STORE_FAST              21 (best)
+
+ 369            LOAD_GLOBAL             49 (max + NULL)
+                LOAD_FAST               20 (timings)
+                CALL                     1
+                STORE_FAST              22 (worst)
+
+ 370            LOAD_FAST               22 (worst)
+                LOAD_FAST               21 (best)
+                LOAD_CONST              34 (4)
+                BINARY_OP                5 (*)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_FALSE       49 (to L31)
+
+ 371            LOAD_CONST               3 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME             25 (warnings)
+                STORE_FAST              23 (warnings)
+
+ 372            LOAD_FAST               23 (warnings)
+                LOAD_ATTR               53 (warn_explicit + NULL|self)
+                LOAD_CONST              35 ('The test results are likely unreliable. The worst time (')
+
+ 375            LOAD_FAST               18 (format_time)
+                PUSH_NULL
+                LOAD_FAST               22 (worst)
+                CALL                     1
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              36 (') was more than four times slower than the best time (')
+                LOAD_FAST               18 (format_time)
+                PUSH_NULL
+                LOAD_FAST               21 (best)
+                CALL                     1
+                CONVERT_VALUE            1 (str)
+                FORMAT_SIMPLE
+                LOAD_CONST              37 (').')
+
+ 372            BUILD_STRING             5
+
+ 376            LOAD_GLOBAL             54 (UserWarning)
+                LOAD_CONST              33 ('')
+                LOAD_CONST               3 (0)
+
+ 372            CALL                     4
+                POP_TOP
+
+ 377   L31:     RETURN_CONST             1 (None)
+
+  --   L32:     PUSH_EXC_INFO
+
+ 270            LOAD_FAST                2 (getopt)
+                LOAD_ATTR                6 (error)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       32 (to L36)
+                STORE_FAST               4 (err)
+
+ 271   L33:     LOAD_GLOBAL              9 (print + NULL)
+                LOAD_FAST                4 (err)
+                CALL                     1
+                POP_TOP
+
+ 272            LOAD_GLOBAL              9 (print + NULL)
+                LOAD_CONST               6 ('use -h/--help for command line help')
+                CALL                     1
+                POP_TOP
+
+ 273   L34:     POP_EXCEPT
+                LOAD_CONST               1 (None)
+                STORE_FAST               4 (err)
+                DELETE_FAST              4 (err)
+                RETURN_CONST             7 (2)
+
+  --   L35:     LOAD_CONST               1 (None)
+                STORE_FAST               4 (err)
+                DELETE_FAST              4 (err)
+                RERAISE                  1
+
+ 270   L36:     RERAISE                  0
+
+  --   L37:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L38:     PUSH_EXC_INFO
+
+ 331            POP_TOP
+
+ 332            LOAD_FAST               14 (t)
+                LOAD_ATTR               41 (print_exc + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 333   L39:     POP_EXCEPT
+                RETURN_CONST             2 (1)
+
+  --   L40:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L41:     PUSH_EXC_INFO
+
+ 340            POP_TOP
+
+ 341            LOAD_FAST               14 (t)
+                LOAD_ATTR               41 (print_exc + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 342   L42:     POP_EXCEPT
+                RETURN_CONST             2 (1)
+
+  --   L43:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L44:     SWAP                     2
+                POP_TOP
+
+ 361            SWAP                     2
+                STORE_FAST              19 (dt)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L3 -> L32 [0]
+  L19 to L20 -> L38 [0]
+  L22 to L23 -> L41 [0]
+  L25 to L28 -> L44 [2]
+  L32 to L33 -> L37 [1] lasti
+  L33 to L34 -> L35 [1] lasti
+  L35 to L37 -> L37 [1] lasti
+  L38 to L39 -> L40 [1] lasti
+  L41 to L42 -> L43 [1] lasti
+
+Disassembly of <code object callback at 0x0000023A82465A50, file "timeit.py", line 324>:
+  --           COPY_FREE_VARS           1
+
+ 324           RESUME                   0
+
+ 325           LOAD_CONST               1 ('{num} loop{s} -> {secs:.{prec}g} secs')
+               STORE_FAST               2 (msg)
+
+ 326           LOAD_FAST                0 (number)
+               LOAD_CONST               2 (1)
+               COMPARE_OP             103 (!=)
+               STORE_FAST               3 (plural)
+
+ 327           LOAD_GLOBAL              1 (print + NULL)
+               LOAD_FAST                2 (msg)
+               LOAD_ATTR                3 (format + NULL|self)
+               LOAD_FAST_LOAD_FAST      3 (number, plural)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L1)
+               LOAD_CONST               3 ('s')
+               JUMP_FORWARD             1 (to L2)
+       L1:     LOAD_CONST               4 ('')
+
+ 328   L2:     LOAD_FAST                1 (time_taken)
+               LOAD_DEREF               4 (precision)
+
+ 327           LOAD_CONST               5 (('num', 's', 'secs', 'prec'))
+               CALL_KW                  4
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object format_time at 0x0000023A81EC6F10, file "timeit.py", line 344>:
+  --            COPY_FREE_VARS           3
+
+ 344            RESUME                   0
+
+ 345            LOAD_DEREF               5 (time_unit)
+                STORE_FAST               1 (unit)
+
+ 347            LOAD_FAST                1 (unit)
+                POP_JUMP_IF_NONE         6 (to L1)
+
+ 348            LOAD_DEREF               6 (units)
+                LOAD_FAST                1 (unit)
+                BINARY_SUBSCR
+                STORE_FAST               2 (scale)
+                JUMP_FORWARD            70 (to L9)
+
+ 350    L1:     LOAD_DEREF               6 (units)
+                LOAD_ATTR                1 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      1 (unit)
+                LOAD_FAST_AND_CLEAR      2 (scale)
+                SWAP                     3
+        L2:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L3:     FOR_ITER                 8 (to L4)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (unit, scale)
+                LOAD_FAST_LOAD_FAST     33 (scale, unit)
+                BUILD_TUPLE              2
+                LIST_APPEND              2
+                JUMP_BACKWARD           10 (to L3)
+        L4:     END_FOR
+                POP_TOP
+        L5:     STORE_FAST               3 (scales)
+                STORE_FAST               1 (unit)
+                STORE_FAST               2 (scale)
+
+ 351            LOAD_FAST                3 (scales)
+                LOAD_ATTR                3 (sort + NULL|self)
+                LOAD_CONST               1 (True)
+                LOAD_CONST               2 (('reverse',))
+                CALL_KW                  1
+                POP_TOP
+
+ 352            LOAD_FAST                3 (scales)
+                GET_ITER
+        L6:     FOR_ITER                12 (to L8)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   33 (scale, unit)
+
+ 353            LOAD_FAST_LOAD_FAST      2 (dt, scale)
+                COMPARE_OP             188 (bool(>=))
+                POP_JUMP_IF_TRUE         2 (to L7)
+                JUMP_BACKWARD           12 (to L6)
+
+ 354    L7:     POP_TOP
+                JUMP_FORWARD             2 (to L9)
+
+ 352    L8:     END_FOR
+                POP_TOP
+
+ 356    L9:     LOAD_CONST               3 ('%.*g %s')
+                LOAD_DEREF               4 (precision)
+                LOAD_FAST                0 (dt)
+                LOAD_FAST_CHECK          2 (scale)
+                BINARY_OP               11 (/)
+                LOAD_FAST_CHECK          1 (unit)
+                BUILD_TUPLE              3
+                BINARY_OP                6 (%)
+                RETURN_VALUE
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+ 350            SWAP                     3
+                STORE_FAST               2 (scale)
+                STORE_FAST               1 (unit)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L5 -> L10 [3]

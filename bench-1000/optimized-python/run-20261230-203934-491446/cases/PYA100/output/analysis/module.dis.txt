@@ -1,0 +1,83 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_CONST               3 (False)
+              STORE_NAME               4 (quoted)
+
+  4           LOAD_CONST               4 ('')
+              BUILD_LIST               1
+              STORE_NAME               5 (fields)
+
+  5           LOAD_CONST               5 ('red,"one,two",')
+              LOAD_NAME                6 (str)
+              PUSH_NULL
+              LOAD_NAME                3 (n)
+              CALL                     1
+              BINARY_OP                0 (+)
+              GET_ITER
+      L1:     FOR_ITER                63 (to L4)
+              STORE_NAME               7 (ch)
+
+  6           LOAD_NAME                7 (ch)
+              LOAD_CONST               6 ('"')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        9 (to L2)
+
+  7           LOAD_NAME                4 (quoted)
+              TO_BOOL
+              UNARY_NOT
+              STORE_NAME               4 (quoted)
+              JUMP_BACKWARD           18 (to L1)
+
+  8   L2:     LOAD_NAME                7 (ch)
+              LOAD_CONST               7 (',')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       26 (to L3)
+              LOAD_NAME                4 (quoted)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L3)
+
+  9           LOAD_NAME                5 (fields)
+              LOAD_ATTR               17 (append + NULL|self)
+              LOAD_CONST               4 ('')
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           50 (to L1)
+
+ 11   L3:     LOAD_NAME                5 (fields)
+              LOAD_CONST               8 (-1)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_NAME                7 (ch)
+              BINARY_OP               13 (+=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+              JUMP_BACKWARD           65 (to L1)
+
+  5   L4:     END_FOR
+              POP_TOP
+
+ 12           LOAD_NAME                5 (fields)
+              STORE_NAME               9 (result)
+
+ 13           LOAD_NAME               10 (print)
+              PUSH_NULL
+              LOAD_NAME                9 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)

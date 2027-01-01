@@ -1,0 +1,462 @@
+from __future__ import annotations
+import email.feedparser as email
+import email.header as email
+import email.message as email
+import email.parser as email
+import email.policy as email
+import pathlib
+import sys
+import typing
+from typing import Any, Callable, Generic, Literal, TypedDict, cast
+from  import licenses, requirements, specifiers, utils
+from  import version as version_module
+from licenses import NormalizedLicenseExpression
+T = typing.TypeVar('T')
+if sys.version_info >= (3, 11):
+    ExceptionGroup = ExceptionGroup
+else:
+    
+    class ExceptionGroup(Exception):
+        exceptions: 'list[Exception]' = 'A minimal implementation of :external:exc:`ExceptionGroup` from Python 3.11.\n\nIf :external:exc:`ExceptionGroup` is already defined by Python itself,\nthat version is used instead.\n'
+        
+        def __init__(self, message, exceptions):
+            self.message = message
+            self.exceptions = exceptions
+
+        
+        def __repr__(self):
+            return f'''{self.__class__.__name__}({self.message!r}, {self.exceptions!r})'''
+
+
+
+class InvalidMetadata(ValueError):
+    field: 'str' = 'A metadata field contains invalid data.'
+    
+    def __init__(self, field, message):
+        self.field = field
+        __class__().__init__(message)
+
+    __static_attributes__ = ('field',)
+    __classcell__ = __class__
+    return __class__
+
+
+class RawMetadata(TypedDict):
+    license_files: 'list[str]' = 'A dictionary of raw core metadata.\n\nEach field in core metadata maps to a key of this dictionary (when data is\nprovided). The key is lower-case and underscores are used instead of dashes\ncompared to the equivalent core metadata field. Any core metadata field that\ncan be specified multiple times or can hold multiple values in a single\nfield have a key with a plural name. See :class:`Metadata` whose attributes\nmatch the keys of this dictionary.\n\nCore metadata fields that can be specified multiple times are stored as a\nlist or dict depending on which is appropriate for the field. Any fields\nwhich hold multiple values in a single field are stored as a list.\n\n'
+
+_STRING_FIELDS = {
+    'name',
+    'author',
+    'license',
+    'summary',
+    'version',
+    'home_page',
+    'maintainer',
+    'description',
+    'author_email',
+    'download_url',
+    'requires_python',
+    'maintainer_email',
+    'metadata_version',
+    'license_expression',
+    'description_content_type'}
+_LIST_FIELDS = {
+    'dynamic',
+    'provides',
+    'requires',
+    'obsoletes',
+    'platforms',
+    'classifiers',
+    'license_files',
+    'provides_dist',
+    'requires_dist',
+    'obsoletes_dist',
+    'provides_extra',
+    'requires_external',
+    'supported_platforms'}
+_DICT_FIELDS = {
+    'project_urls'}
+
+def _parse_keywords(data):
+    '''Split a string of comma-separated keywords into a list of keywords.'''
+    return [ k.strip() for k in data.split(',') ]
+
+
+def _parse_project_urls(data):
+    '''Parse a list of label/URL string pairings separated by a comma.'''
+    urls = { }
+    for pair in data:
+        parts = [ p.strip() for p in pair.split(',', 1) ]
+        parts.extend([
+            ''] * max(0, 2 - len(parts)))
+        (label, url) = parts
+        if label in urls:
+            pass
+        raise KeyError('duplicate labels in project urls')
+        urls[label] = url
+    return urls
+
+
+def _get_payload(msg, source):
+    '''Get the body of the message.'''
+    if isinstance(source, str):
+        payload = msg.get_payload()
+        if not isinstance(payload, str):
+            pass
+        raise AssertionError
+    return payload
+    bpayload = None(decode = True)
+    if not isinstance(bpayload, bytes):
+        pass
+    raise AssertionError
+    
+    try:
+        return bpayload.decode('utf8', 'strict')
+    except UnicodeDecodeError as exc:
+        raise ValueError('payload in an invalid encoding') from exc
+        exc = None
+
+
+_EMAIL_TO_RAW_MAPPING = {
+    **{
+        'obsoletes-dist': 'obsoletes_dist',
+        'platform': 'platforms',
+        'project-url': 'project_urls',
+        'provides': 'provides',
+        'provides-dist': 'provides_dist',
+        'provides-extra': 'provides_extra',
+        'requires': 'requires',
+        'requires-dist': 'requires_dist',
+        'requires-external': 'requires_external',
+        'requires-python': 'requires_python',
+        'summary': 'summary',
+        'supported-platform': 'supported_platforms',
+        'version': 'version' } }
+_RAW_TO_EMAIL_MAPPING = { raw: email for email, raw in _EMAIL_TO_RAW_MAPPING.items() }
+
+def parse_email(data):
+    """Parse a distribution's metadata stored as email headers (e.g. from ``METADATA``).
+
+This function returns a two-item tuple of dicts. The first dict is of
+recognized fields from the core metadata specification. Fields that can be
+parsed and translated into Python's built-in types are converted
+appropriately. All other fields are left as-is. Fields that are allowed to
+appear multiple times are stored as lists.
+
+The second dict contains all other fields from the metadata. This includes
+any unrecognized fields. It also includes any fields which are expected to
+be parsed into a built-in type but were not formatted appropriately. Finally,
+any fields that are expected to appear only once but are repeated are
+included in this dict.
+
+"""
+    raw = { }
+    unparsed = { }
+    for name in frozenset(parsed.keys()):
+        name = name.lower()
+        if not parsed.get_all(name):
+            parsed.get_all(name)
+        headers = []
+        value = []
+        valid_encoding = True
+        for h in headers:
+            if not isinstance(h, (email.header.Header, str)):
+                pass
+            raise AssertionError
+            if isinstance(h, email.header.Header):
+                chunks = []
+                for bin, encoding in email.header.decode_header(h):
+                    
+                    bin.decode('utf8', 'strict')
+                    encoding = 'utf8'
+                    chunks.append((bin, encoding))
+                    continue
+                    headers
+                    value.append(str(email.header.make_header(chunks)))
+                    continue
+                    value.append(h)
+                    continue
+                    email.parser.Parser if isinstance(data, str) else email.parser.BytesParser
+                    if not valid_encoding:
+                        unparsed[name] = value
+                        continue
+                    raw_name = _EMAIL_TO_RAW_MAPPING.get(name)
+                    if raw_name is None:
+                        unparsed[name] = value
+                        continue
+                    if raw_name in _STRING_FIELDS and len(value) == 1:
+                        raw[raw_name] = value[0]
+                        continue
+                    if raw_name in _LIST_FIELDS:
+                        raw[raw_name] = value
+                        continue
+                    if raw_name == 'keywords' and len(value) == 1:
+                        raw[raw_name] = _parse_keywords(value[0])
+                        continue
+                    if raw_name == 'project_urls':
+                        
+                        raw[raw_name] = _parse_project_urls(value)
+                        continue
+                        unparsed[name] = value
+                        continue
+                        
+                        payload = _get_payload(parsed, data)
+                        if payload:
+                            if 'description' in raw:
+                                description_header = cast(str, raw.pop('description'))
+                                unparsed.setdefault('description', []).extend([
+                                    description_header,
+                                    payload])
+                            elif 'description' in unparsed:
+                                unparsed['description'].append(payload)
+                            else:
+                                raw['description'] = payload
+                        return (cast(RawMetadata, raw), unparsed)
+                        except UnicodeDecodeError:
+                            encoding = 'latin1'
+                            valid_encoding = False
+                            continue
+                            except KeyError:
+                                unparsed[name] = value
+                                continue
+                            except ValueError:
+                                None(None(decode = isinstance(data, bytes)))
+                            continue
+
+
+
+
+_NOT_FOUND = object()
+_VALID_METADATA_VERSIONS = [
+    '1.0',
+    '1.1',
+    '1.2',
+    '2.1',
+    '2.2',
+    '2.3',
+    '2.4']
+_MetadataVersion = Literal[('1.0', '1.1', '1.2', '2.1', '2.2', '2.3', '2.4')]
+_REQUIRED_ATTRS = frozenset([
+    'metadata_version',
+    'name',
+    'version'])
+
+def _Validator():
+    '''_Validator'''
+    added: '_MetadataVersion' = 'Validate a metadata field.\n\nAll _process_*() methods correspond to a core metadata field. The method is\ncalled with the field\'s raw value. If the raw value is valid it is returned\nin its "enriched" form (e.g. ``version.Version`` for the ``Version`` field).\nIf the raw value is invalid, :exc:`InvalidMetadata` is raised (with a cause\nas appropriate).\n'
+    
+    def __init__(self, *, added = '1.0'):
+        self.added = added
+
+    
+    def __set_name__(self, _owner, name):
+        self.name = name
+        self.raw_name = _RAW_TO_EMAIL_MAPPING[name]
+
+    
+    def __get__(self, instance, _owner):
+        cache = instance.__dict__
+        value = instance._raw.get(self.name)
+        if self.name in _REQUIRED_ATTRS or value is not None:
+            
+            converter = getattr(self, f'''_process_{self.name}''')
+            value = converter(value)
+            cache[self.name] = value
+            
+            try:
+                del instance._raw[self.name]
+                return cast(T, value)
+                continue
+            except KeyError:
+                continue
+
+
+
+    
+    def _invalid_metadata(self, msg, cause = None):
+        exc = InvalidMetadata(self.raw_name, msg.format_map({
+            'field': repr(self.raw_name) }))
+        exc.__cause__ = cause
+        return exc
+
+    
+    def _process_metadata_version(self, value):
+        if value not in _VALID_METADATA_VERSIONS:
+            pass
+        raise self._invalid_metadata(f'''{value!r} is not a valid metadata version''')
+        return cast(_MetadataVersion, value)
+
+    
+    def _process_name(self, value):
+        if not value:
+            pass
+        raise self._invalid_metadata('{field} is a required field')
+        
+        try:
+            value(validate = True)
+            return value
+        except utils.InvalidName as exc:
+            raise f'''{value!r} is invalid for {{field}}'''(cause = exc) from exc
+            exc = None
+
+
+    
+    def _process_version(self, value):
+        if not value:
+            pass
+        raise self._invalid_metadata('{field} is a required field')
+        
+        try:
+            return version_module.parse(value)
+        except version_module.InvalidVersion as exc:
+            raise f'''{value!r} is invalid for {{field}}'''(cause = exc) from exc
+            exc = None
+
+
+    
+    def _process_summary(self, value):
+        '''Check the field contains no newlines.'''
+        if '\n' in value:
+            pass
+        raise self._invalid_metadata('{field} must be a single line')
+        return value
+
+    
+    def _process_description_content_type(self, value):
+        content_types = {
+            'text/plain',
+            'text/x-rst',
+            'text/markdown'}
+        message = email.message.EmailMessage()
+        message['content-type'] = value
+        (content_type, parameters) = (message.get_content_type().lower(), message['content-type'].params)
+        if content_type not in content_types or content_type not in value.lower():
+            pass
+        raise self._invalid_metadata(f'''{{field}} must be one of {list(content_types)}, not {value!r}''')
+        charset = parameters.get('charset', 'UTF-8')
+        if charset != 'UTF-8':
+            pass
+        raise self._invalid_metadata(f'''{{field}} can only specify the UTF-8 charset, not {list(charset)}''')
+        markdown_variants = {
+            'GFM',
+            'CommonMark'}
+        variant = parameters.get('variant', 'GFM')
+        if content_type == 'text/markdown' and variant not in markdown_variants:
+            pass
+        raise self._invalid_metadata(f'''valid Markdown variants for {{field}} are {list(markdown_variants)}, not {variant!r}''')
+        return value
+
+    
+    def _process_dynamic(self, value):
+        for dynamic_field in map(str.lower, value):
+            if dynamic_field in frozenset({'name', 'version', 'metadata-version'}):
+                pass
+            raise self._invalid_metadata(f'''{dynamic_field!r} is not allowed as a dynamic field''')
+            if not dynamic_field not in _EMAIL_TO_RAW_MAPPING:
+                continue
+            raise self._invalid_metadata(f'''{dynamic_field!r} is not a valid dynamic field''')
+        return list(map(str.lower, value))
+
+    
+    def _process_provides_extra(self, value):
+        normalized_names = []
+        
+        try:
+            for name in value:
+                None(name(validate = True))
+            value
+            return normalized_names
+        except utils.InvalidName as exc:
+            raise f'''{name!r} is invalid for {{field}}'''(cause = exc) from exc
+            exc = None
+
+
+    
+    def _process_requires_python(self, value):
+        
+        try:
+            return specifiers.SpecifierSet(value)
+        except specifiers.InvalidSpecifier as exc:
+            raise f'''{value!r} is invalid for {{field}}'''(cause = exc) from exc
+            exc = None
+
+
+    
+    def _process_requires_dist(self, value):
+        reqs = []
+        
+        try:
+            for req in value:
+                reqs.append(requirements.Requirement(req))
+            return reqs
+        except requirements.InvalidRequirement as exc:
+            raise f'''{req!r} is invalid for {{field}}'''(cause = exc) from exc
+            exc = None
+
+
+    
+    def _process_license_expression(self, value):
+        
+        try:
+            return licenses.canonicalize_license_expression(value)
+        except ValueError as exc:
+            raise f'''{value!r} is invalid for {{field}}'''(cause = exc) from exc
+            exc = None
+
+
+    
+    def _process_license_files(self, value):
+        paths = []
+        for path in value:
+            if '..' in path:
+                pass
+            raise self._invalid_metadata(f'''{path!r} is invalid for {{field}}, parent directory indicators are not allowed''')
+            if '*' in path:
+                pass
+            raise self._invalid_metadata(f'''{path!r} is invalid for {{field}}, paths must be resolved''')
+            if pathlib.PurePosixPath(path).is_absolute() or pathlib.PureWindowsPath(path).is_absolute():
+                pass
+            raise self._invalid_metadata(f'''{path!r} is invalid for {{field}}, paths must be relative''')
+            if pathlib.PureWindowsPath(path).as_posix() != path:
+                pass
+            raise self._invalid_metadata(f'''{path!r} is invalid for {{field}}, paths must use \'/\' delimiter''')
+            paths.append(path)
+        return paths
+
+
+_Validator = <NODE:27>(_Validator, '_Validator', Generic[T])
+
+class Metadata:
+    _raw: 'RawMetadata' = 'Representation of distribution metadata.\n\nCompared to :class:`RawMetadata`, this class provides objects representing\nmetadata fields instead of only using built-in types. Any invalid metadata\nwill cause :exc:`InvalidMetadata` to be raised (with a\n:py:attr:`~BaseException.__cause__` attribute as appropriate).\n'
+    from_raw = classmethod()
+    from_email = classmethod()
+    metadata_version: '_Validator[_MetadataVersion]' = _Validator()
+    name: '_Validator[str]' = _Validator()
+    version: '_Validator[version_module.Version]' = _Validator()
+    dynamic: '_Validator[list[str] | None]' = None(added = '2.2')
+    platforms: '_Validator[list[str] | None]' = _Validator()
+    supported_platforms: '_Validator[list[str] | None]' = None(added = '1.1')
+    summary: '_Validator[str | None]' = _Validator()
+    description: '_Validator[str | None]' = _Validator()
+    description_content_type: '_Validator[str | None]' = None(added = '2.1')
+    keywords: '_Validator[list[str] | None]' = _Validator()
+    home_page: '_Validator[str | None]' = _Validator()
+    download_url: '_Validator[str | None]' = None(added = '1.1')
+    author: '_Validator[str | None]' = _Validator()
+    author_email: '_Validator[str | None]' = _Validator()
+    maintainer: '_Validator[str | None]' = None(added = '1.2')
+    maintainer_email: '_Validator[str | None]' = None(added = '1.2')
+    license: '_Validator[str | None]' = _Validator()
+    license_expression: '_Validator[NormalizedLicenseExpression | None]' = None(added = '2.4')
+    license_files: '_Validator[list[str] | None]' = None(added = '2.4')
+    classifiers: '_Validator[list[str] | None]' = None(added = '1.1')
+    requires_dist: '_Validator[list[requirements.Requirement] | None]' = None(added = '1.2')
+    requires_python: '_Validator[specifiers.SpecifierSet | None]' = None(added = '1.2')
+    requires_external: '_Validator[list[str] | None]' = None(added = '1.2')
+    project_urls: '_Validator[dict[str, str] | None]' = None(added = '1.2')
+    provides_extra: '_Validator[list[utils.NormalizedName] | None]' = None(added = '2.1')
+    provides_dist: '_Validator[list[str] | None]' = None(added = '1.2')
+    obsoletes_dist: '_Validator[list[str] | None]' = None(added = '1.2')
+    requires: '_Validator[list[str] | None]' = None(added = '1.1')
+    provides: '_Validator[list[str] | None]' = None(added = '1.1')
+    obsoletes: '_Validator[list[str] | None]' = None(added = '1.1')

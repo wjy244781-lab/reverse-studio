@@ -1,0 +1,119 @@
+"""A simple SQLite CLI for the sqlite3 module.
+
+Apart from using 'argparse' for the command-line interface,
+this module implements the REPL as a thin wrapper around
+the InteractiveConsole class from the 'code' stdlib module.
+"""
+import sqlite3
+import sys
+from argparse import ArgumentParser
+from code import InteractiveConsole
+from textwrap import dedent
+
+def execute(c, sql, suppress_errors = True):
+    """Helper that wraps execution of SQL code.
+
+This is used both by the REPL and by direct execution from the CLI.
+
+'c' may be a cursor or a connection.
+'sql' is the SQL string to execute.
+"""
+    
+    try:
+        for row in c.execute(sql):
+            print(row)
+        return None
+    except sqlite3.Error as e:
+        tp = type(e).__name__
+        
+        try:
+            f'''{tp} ({e.sqlite_errorname}): {e}'''(file = sys.stderr)
+        except AttributeError:
+            f'''{tp}: {e}'''(file = sys.stderr)
+
+        if not suppress_errors:
+            sys.exit(1)
+            e = None
+            del e
+        return None
+        e = None
+        return None
+        e = None
+
+
+
+class SqliteInteractiveConsole(InteractiveConsole):
+    '''A simple SQLite REPL.'''
+    
+    def __init__(self, connection):
+        __class__().__init__()
+        self._con = connection
+        self._cur = connection.cursor()
+
+    
+    def runsource(self, source, filename = '<input>', symbol = 'single'):
+        '''Override runsource, the core of the InteractiveConsole REPL.
+
+Return True if more input is needed; buffering is done automatically.
+Return False is input is a complete statement ready for execution.
+'''
+        if source and source.isspace():
+            pass
+        return False
+        if source[0] == '.':
+            if source[1:].strip() == 'version':
+                source[1:].strip()
+                print(f'''{sqlite3.sqlite_version}''')
+            return False
+        if None == 'help':
+            print('Enter SQL code and press enter.')
+        return False
+        if None == 'quit':
+            sys.exit(0)
+        return False
+        if None == '':
+            pass
+        return False
+        unknown = None
+        self.write(f'''Error: unknown command or invalid arguments:  "{unknown}".\n''')
+        return False
+        if not sqlite3.complete_statement(source):
+            pass
+        return True
+        execute(self._cur, source)
+        return False
+
+    __static_attributes__ = ('_con', '_cur')
+    __classcell__ = __class__
+    return __class__
+
+
+def main(*args):
+    parser = None(description = 'Python sqlite3 CLI', prog = 'python -m sqlite3')
+    'filename'(type = str, default = ':memory:', nargs = '?', help = "SQLite database to open (defaults to ':memory:'). A new database is created if the file does not previously exist.")
+    'sql'(type = str, nargs = '?', help = 'An SQL query to execute. Any returned rows are printed to stdout.')
+    '-v'('--version', action = 'version', version = f'''SQLite version {sqlite3.sqlite_version}''', help = 'Print underlying SQLite library version')
+    args = parser.parse_args(*args)
+    banner = dedent(f'''\n        sqlite3 shell, running on SQLite version {sqlite3.sqlite_version}\n        Connected to {db_name}\n\n        Each command will be run using execute() on the cursor.\n        Type ".help" for more information; type ".quit" or {eofkey} to quit.\n    ''').strip()
+    sys.ps1 = 'sqlite> '
+    sys.ps2 = '    ... '
+    con = args.filename(isolation_level = None)
+    if args.sql:
+        con(args.sql, suppress_errors = False)
+    else:
+        console = SqliteInteractiveConsole(con)
+        
+        try:
+            import readline
+            banner(exitmsg = '')
+            con.close()
+            sys.exit(0)
+            return None
+        except ImportError:
+            sqlite3.connect
+            continue
+            con.close()
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

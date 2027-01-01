@@ -1,0 +1,56 @@
+{
+  "engine": "clr",
+  "entry": "modules/001-App/src/Company/Program.cs",
+  "requires": "Python 3.10+ 和 Windows Visual Studio Build Tools（Roslyn）或 .NET SDK，另需相应的 .NET 运行时",
+  "assemblies": [
+    {
+      "name": "Terms",
+      "project": "modules/003-Terms/src/Terms.csproj",
+      "sources": [
+        "modules/003-Terms/src/Company/Terms.cs",
+        "modules/003-Terms/src/Properties/AssemblyInfo.cs"
+      ],
+      "refs": [],
+      "framework": "net40",
+      "resources": {},
+      "type": "library",
+      "desktop": false
+    },
+    {
+      "name": "Billing",
+      "project": "modules/002-Billing/src/Billing.csproj",
+      "sources": [
+        "modules/002-Billing/src/Company/Billing.cs",
+        "modules/002-Billing/src/Properties/AssemblyInfo.cs"
+      ],
+      "refs": [
+        "Terms"
+      ],
+      "framework": "net40",
+      "resources": {},
+      "type": "library",
+      "desktop": false
+    },
+    {
+      "name": "App",
+      "project": "modules/001-App/src/App.csproj",
+      "sources": [
+        "modules/001-App/src/Company/Program.cs",
+        "modules/001-App/src/Properties/AssemblyInfo.cs"
+      ],
+      "refs": [
+        "Billing"
+      ],
+      "framework": "net40",
+      "resources": {},
+      "type": "exe",
+      "desktop": false
+    }
+  ],
+  "available": true,
+  "resources": [
+    "config/app.json"
+  ],
+  "version": 2,
+  "notes": []
+}

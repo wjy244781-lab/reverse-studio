@@ -1,0 +1,478 @@
+'''A parser for HTML and XHTML.'''
+import re
+import _markupbase
+from html import unescape
+from html.entities import html5 as html5_entities
+__all__ = [
+    'HTMLParser']
+interesting_normal = re.compile('[&<]')
+incomplete = re.compile('&[a-zA-Z#]')
+entityref = re.compile('&([a-zA-Z][-.a-zA-Z0-9]*)[^a-zA-Z0-9]')
+charref = re.compile('&#(?:[0-9]+|[xX][0-9a-fA-F]+)[^0-9a-fA-F]')
+attr_charref = re.compile('&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*)[;=]?')
+starttagopen = re.compile('<[a-zA-Z]')
+endtagopen = re.compile('</[a-zA-Z]')
+piclose = re.compile('>')
+commentclose = re.compile('--!?>')
+commentabruptclose = re.compile('-?>')
+tagfind_tolerant = re.compile('([a-zA-Z][^\\t\\n\\r\\f />]*)(?:[\\t\\n\\r\\f ]|/(?!>))*')
+attrfind_tolerant = re.compile('\n  (\n    (?<=[\'"\\t\\n\\r\\f /])[^\\t\\n\\r\\f />][^\\t\\n\\r\\f /=>]*  # attribute name\n   )\n  ([\\t\\n\\r\\f ]*=[\\t\\n\\r\\f ]*        # value indicator\n    (\'[^\']*\'                        # LITA-enclosed value\n    |"[^"]*"                        # LIT-enclosed value\n    |(?![\'"])[^>\\t\\n\\r\\f ]*         # bare value\n    )\n   )?\n  (?:[\\t\\n\\r\\f ]|/(?!>))*           # possibly followed by a space\n', re.VERBOSE)
+locatetagend = re.compile('\n  [a-zA-Z][^\\t\\n\\r\\f />]*           # tag name\n  [\\t\\n\\r\\f /]*                     # optional whitespace before attribute name\n  (?:(?<=[\'"\\t\\n\\r\\f /])[^\\t\\n\\r\\f />][^\\t\\n\\r\\f /=>]*  # attribute name\n    (?:[\\t\\n\\r\\f ]*=[\\t\\n\\r\\f ]*    # value indicator\n      (?:\'[^\']*\'                    # LITA-enclosed value\n        |"[^"]*"                    # LIT-enclosed value\n        |(?![\'"])[^>\\t\\n\\r\\f ]*     # bare value\n       )\n     )?\n    [\\t\\n\\r\\f /]*                   # possibly followed by a space\n   )*\n   >?\n', re.VERBOSE)
+locatestarttagend_tolerant = re.compile('\n  <[a-zA-Z][^\\t\\n\\r\\f />\\x00]*       # tag name\n  (?:[\\s/]*                          # optional whitespace before attribute name\n    (?:(?<=[\'"\\s/])[^\\s/>][^\\s/=>]*  # attribute name\n      (?:\\s*=+\\s*                    # value indicator\n        (?:\'[^\']*\'                   # LITA-enclosed value\n          |"[^"]*"                   # LIT-enclosed value\n          |(?![\'"])[^>\\s]*           # bare value\n         )\n        \\s*                          # possibly followed by a space\n       )?(?:\\s|/(?!>))*\n     )*\n   )?\n  \\s*                                # trailing whitespace\n', re.VERBOSE)
+endendtag = re.compile('>')
+endtagfind = re.compile('</\\s*([a-zA-Z][-.a-zA-Z0-9:_]*)\\s*>')
+
+def _replace_attr_charref(match):
+    ref = match.group(0)
+    if ref.startswith('&#'):
+        pass
+    return unescape(ref)
+    if ref.endswith('=') and ref[1:] in html5_entities:
+        pass
+    return unescape(ref)
+    return ref
+
+
+def _unescape_attrvalue(s):
+    return attr_charref.sub(_replace_attr_charref, s)
+
+
+class HTMLParser(_markupbase.ParserBase):
+    '''Find tags and other markup and call handler functions.
+
+Usage:
+    p = HTMLParser()
+    p.feed(data)
+    ...
+    p.close()
+
+Start tags are handled by calling self.handle_starttag() or
+self.handle_startendtag(); end tags by self.handle_endtag().  The
+data between tags is passed from the parser to the derived class
+by calling self.handle_data() with the data as argument (the data
+may be split up in arbitrary chunks).  If convert_charrefs is
+True the character references are converted automatically to the
+corresponding Unicode character (and self.handle_data() is no
+longer split in chunks), otherwise they are passed by calling
+self.handle_entityref() or self.handle_charref() with the string
+containing respectively the named or numeric reference as the
+argument.
+'''
+    CDATA_CONTENT_ELEMENTS = ('script', 'style')
+    RCDATA_CONTENT_ELEMENTS = ('textarea', 'title')
+    
+    def __init__(self, *, convert_charrefs = True):
+        '''Initialize and reset this instance.
+
+If convert_charrefs is True (the default), all character references
+are automatically converted to the corresponding Unicode characters.
+'''
+        __class__().__init__()
+        self.convert_charrefs = convert_charrefs
+        self.reset()
+
+    
+    def reset(self):
+        '''Reset this instance.  Loses all unprocessed data.'''
+        self.rawdata = ''
+        self.lasttag = '???'
+        self.interesting = interesting_normal
+        self.cdata_elem = None
+        self._support_cdata = True
+        self._escapable = True
+        __class__().reset()
+
+    
+    def feed(self, data):
+        """Feed data to the parser.
+
+Call this as often as you want, with as little or as much text
+as you want (may include '\\n').
+"""
+        self.rawdata = self.rawdata + data
+        self.goahead(0)
+
+    
+    def close(self):
+        '''Handle any buffered data.'''
+        self.goahead(1)
+
+    __starttag_text = None
+    
+    def get_starttag_text(self):
+        """Return full source of start tag: '<...>'."""
+        return self.__starttag_text
+
+    
+    def set_cdata_mode(self, elem, *, escapable = False):
+        self.cdata_elem = elem.lower()
+        self._escapable = escapable
+        if not escapable and self.convert_charrefs:
+            self.interesting = re.compile('&|</%s(?=[\\t\\n\\r\\f />])' % self.cdata_elem, re.IGNORECASE | re.ASCII)
+        return None
+        self.interesting = re.compile('</%s(?=[\\t\\n\\r\\f />])' % self.cdata_elem, re.IGNORECASE | re.ASCII)
+
+    
+    def clear_cdata_mode(self):
+        self.interesting = interesting_normal
+        self.cdata_elem = None
+        self._escapable = True
+
+    
+    def _set_support_cdata(self, flag = True):
+        '''Enable or disable support of the CDATA sections.
+If enabled, "<[CDATA[" starts a CDATA section which ends with "]]>".
+If disabled, "<[CDATA[" starts a bogus comments which ends with ">".
+
+This method is not called by default. Its purpose is to be called
+in custom handle_starttag() and handle_endtag() methods, with
+value that depends on the adjusted current node.
+See https://html.spec.whatwg.org/multipage/parsing.html#markup-declaration-open-state
+for details.
+'''
+        self._support_cdata = flag
+
+    
+    def goahead(self, end):
+        rawdata = self.rawdata
+        i = 0
+        n = len(rawdata)
+        if i < n:
+            if not self.convert_charrefs and self.cdata_elem:
+                j = rawdata.find('<', i)
+                if j < 0:
+                    amppos = rawdata.rfind('&', max(i, n - 34))
+                    if not amppos >= 0 and re.compile('[\\t\\n\\r\\f ;]').search(rawdata, amppos):
+                        pass
+                    else:
+                        j = n
+                else:
+                    match = self.interesting.search(rawdata, i)
+                    if match:
+                        j = match.start()
+                    elif self.cdata_elem:
+                        pass
+                    else:
+                        j = n
+                        if i < j:
+                            if self.convert_charrefs and self._escapable:
+                                self.handle_data(unescape(rawdata[i:j]))
+                            else:
+                                self.handle_data(rawdata[i:j])
+                        i = self.updatepos(i, j)
+                        if i == n:
+                            pass
+                        else:
+                            startswith = rawdata.startswith
+                            if startswith('<', i):
+                                if starttagopen.match(rawdata, i):
+                                    k = self.parse_starttag(i)
+                                elif startswith('</', i):
+                                    k = self.parse_endtag(i)
+                                elif startswith('<!--', i):
+                                    k = self.parse_comment(i)
+                                elif startswith('<?', i):
+                                    k = self.parse_pi(i)
+                                elif startswith('<!', i):
+                                    k = self.parse_html_declaration(i)
+                                elif i + 1 < n or end:
+                                    self.handle_data('<')
+                                    k = i + 1
+                                
+                            elif k < 0:
+                                if not end:
+                                    pass
+                                elif starttagopen.match(rawdata, i):
+                                    pass
+                                elif startswith('</', i):
+                                    if i + 2 == n:
+                                        self.handle_data('</')
+                                    elif endtagopen.match(rawdata, i):
+                                        pass
+                                    else:
+                                        self.handle_comment(rawdata[i + 2:])
+                                elif startswith('<!--', i):
+                                    j = n
+                                    for suffix in ('--!', '--', '-'):
+                                        if not rawdata.endswith(suffix, i + 4):
+                                            continue
+                                        j -= len(suffix)
+                                        ('--!', '--', '-')
+                                    self.handle_comment(rawdata[i + 4:j])
+                                elif startswith('<![CDATA[', i) and self._support_cdata:
+                                    self.unknown_decl(rawdata[i + 3:])
+                                elif rawdata[i:i + 9].lower() == '<!doctype':
+                                    self.handle_decl(rawdata[i + 2:])
+                                elif startswith('<!', i):
+                                    self.handle_comment(rawdata[i + 2:])
+                                elif startswith('<?', i):
+                                    self.handle_pi(rawdata[i + 2:])
+                                else:
+                                    raise AssertionError('we should not get here!')
+                            k = n
+                            i = self.updatepos(i, k)
+            elif startswith('&#', i):
+                match = charref.match(rawdata, i)
+                if match:
+                    name = match.group()[2:-1]
+                    self.handle_charref(name)
+                    k = match.end()
+                    if not startswith(';', k - 1):
+                        pass
+                    k = k - 1
+                    i = self.updatepos(i, k)
+                    continue
+                if ';' in rawdata[i:]:
+                    self.handle_data(rawdata[i:i + 2])
+                i = self.updatepos(i, i + 2)
+            elif startswith('&', i):
+                match = entityref.match(rawdata, i)
+                if match:
+                    name = match.group(1)
+                    self.handle_entityref(name)
+                    k = match.end()
+                    if not startswith(';', k - 1):
+                        pass
+                    k = k - 1
+                    i = self.updatepos(i, k)
+                    continue
+                match = incomplete.match(rawdata, i)
+                if match:
+                    if end and match.group() == rawdata[i:]:
+                        k = match.end()
+                        if k <= i:
+                            pass
+                        k = n
+                    i = self.updatepos(i, i + 1)
+                elif i + 1 < n:
+                    self.handle_data('&')
+                    i = self.updatepos(i, i + 1)
+                
+            else:
+                raise AssertionError()
+            if i < n:
+                continue
+        if end and i < n:
+            if self.convert_charrefs and self._escapable:
+                self.handle_data(unescape(rawdata[i:n]))
+            else:
+                self.handle_data(rawdata[i:n])
+        i = self.updatepos(i, n)
+        self.rawdata = rawdata[i:]
+
+    
+    def parse_html_declaration(self, i):
+        rawdata = self.rawdata
+        if not rawdata[i:i + 2] == '<!':
+            pass
+        raise AssertionError()
+        if rawdata[i:i + 4] == '<!--':
+            pass
+        return self.parse_comment(i)
+        if rawdata[i:i + 9] == '<![CDATA[' and self._support_cdata:
+            j = rawdata.find(']]>', i + 9)
+            if j < 0:
+                pass
+            return -1
+        None.unknown_decl(rawdata[i + 3:j])
+        return j + 3
+        if rawdata[i:i + 9].lower() == '<!doctype':
+            gtpos = rawdata.find('>', i + 9)
+            if gtpos == -1:
+                pass
+            return -1
+        None.handle_decl(rawdata[i + 2:gtpos])
+        return gtpos + 1
+        return self.parse_bogus_comment(i)
+
+    
+    def parse_comment(self, i, report = True):
+        rawdata = self.rawdata
+        if not rawdata.startswith('<!--', i):
+            pass
+        raise AssertionError()
+        match = commentclose.search(rawdata, i + 4)
+        if not match:
+            match = commentabruptclose.match(rawdata, i + 4)
+            if not match:
+                pass
+        return -1
+        if report:
+            j = match.start()
+        self.handle_comment(rawdata[i + 4:j])
+        return match.end()
+
+    
+    def parse_bogus_comment(self, i, report = 1):
+        rawdata = self.rawdata
+        if not rawdata[i:i + 2] in ('<!', '</'):
+            pass
+        raise AssertionError()
+        pos = rawdata.find('>', i + 2)
+        if pos == -1:
+            pass
+        return -1
+        if report:
+            pass
+        self.handle_comment(rawdata[i + 2:pos])
+        return pos + 1
+
+    
+    def parse_pi(self, i):
+        rawdata = self.rawdata
+        if not rawdata[i:i + 2] == '<?':
+            pass
+        raise AssertionError()
+        match = piclose.search(rawdata, i + 2)
+        if not match:
+            pass
+        return -1
+        j = match.start()
+        self.handle_pi(rawdata[i + 2:j])
+        j = match.end()
+        return j
+
+    
+    def parse_starttag(self, i):
+        self.__starttag_text = None
+        endpos = self.check_for_whole_start_tag(i)
+        if endpos < 0:
+            pass
+        return endpos
+        rawdata = self.rawdata
+        self.__starttag_text = rawdata[i:endpos]
+        attrs = []
+        match = tagfind_tolerant.match(rawdata, i + 1)
+        if not match:
+            pass
+        raise AssertionError()
+        k = match.end()
+        self.lasttag = match.group(1).lower()
+        tag = match.group(1).lower()
+        if k < endpos:
+            m = attrfind_tolerant.match(rawdata, k)
+            if not m:
+                pass
+            else:
+                (attrname, rest, attrvalue) = m.group(1, 2, 3)
+                if not rest:
+                    attrvalue = None
+                elif not attrvalue[:1] == "'" or "'" == attrvalue[-1:]:
+                    pass
+                
+                if attrvalue[:1] == '"' and '"' == attrvalue[-1:]:
+                    pass
+                
+        else:
+            attrvalue = attrvalue[1:-1]
+        if attrvalue:
+            pass
+        attrvalue = _unescape_attrvalue(attrvalue)
+        attrs.append((attrname.lower(), attrvalue))
+        k = m.end()
+        if k < endpos:
+            continue
+        end = rawdata[k:endpos].strip()
+        if end not in ('>', '/>'):
+            self.handle_data(rawdata[i:endpos])
+        return endpos
+        if end.endswith('/>'):
+            self.handle_startendtag(tag, attrs)
+        return endpos
+        self.handle_starttag(tag, attrs)
+        if tag in self.CDATA_CONTENT_ELEMENTS:
+            self.set_cdata_mode(tag)
+        return endpos
+        if tag in self.RCDATA_CONTENT_ELEMENTS:
+            pass
+        tag(escapable = True)
+        return endpos
+
+    
+    def check_for_whole_start_tag(self, i):
+        rawdata = self.rawdata
+        match = locatetagend.match(rawdata, i + 1)
+        if not match:
+            pass
+        raise AssertionError
+        j = match.end()
+        if rawdata[j - 1] != '>':
+            pass
+        return -1
+        return j
+
+    
+    def parse_endtag(self, i):
+        rawdata = self.rawdata
+        if not rawdata[i:i + 2] == '</':
+            pass
+        raise AssertionError()
+        if rawdata.find('>', i + 2) < 0:
+            pass
+        return -1
+        if not endtagopen.match(rawdata, i):
+            if rawdata[i + 2:i + 3] == '>':
+                pass
+            return i + 3
+        return self.parse_bogus_comment(i)
+        match = locatetagend.match(rawdata, i + 2)
+        if not match:
+            pass
+        raise AssertionError
+        j = match.end()
+        if rawdata[j - 1] != '>':
+            pass
+        return -1
+        match = tagfind_tolerant.match(rawdata, i + 2)
+        if not match:
+            pass
+        raise AssertionError
+        tag = match.group(1).lower()
+        self.handle_endtag(tag)
+        self.clear_cdata_mode()
+        return j
+
+    
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    
+    def handle_starttag(self, tag, attrs):
+        pass
+
+    
+    def handle_endtag(self, tag):
+        pass
+
+    
+    def handle_charref(self, name):
+        pass
+
+    
+    def handle_entityref(self, name):
+        pass
+
+    
+    def handle_data(self, data):
+        pass
+
+    
+    def handle_comment(self, data):
+        pass
+
+    
+    def handle_decl(self, decl):
+        pass
+
+    
+    def handle_pi(self, data):
+        pass
+
+    
+    def unknown_decl(self, data):
+        pass
+
+    __static_attributes__ = ('__starttag_text', '_escapable', '_support_cdata', 'cdata_elem', 'convert_charrefs', 'interesting', 'lasttag', 'rawdata')
+    __classcell__ = __class__
+    return __class__

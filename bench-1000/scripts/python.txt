@@ -1,0 +1,510 @@
+数值 分段阶梯运费
+if n <= 0:
+    result = 0
+elif n <= 5:
+    result = n * 8
+else:
+    result = 40 + (n - 5) * 3
+%% 数值 定点折扣与舍入
+from decimal import Decimal, ROUND_HALF_EVEN
+result = (Decimal(n) * Decimal("1.235")).quantize(Decimal("0.01"), rounding=ROUND_HALF_EVEN)
+%% 数值 分数配方合并
+from fractions import Fraction
+result = Fraction(3, k) + Fraction(n, 7)
+%% 数值 非负月份增量跨年
+year, month = divmod(10 + n, 12)
+result = (2025 + year, month + 1)
+%% 数值 秒数转时分秒
+hour, rest = divmod(k * 3677, 3600)
+minute, second = divmod(rest, 60)
+result = f"{hour:02d}:{minute:02d}:{second:02d}"
+%% 数值 欧几里得距离与取整
+from math import hypot, ceil
+result = ceil(hypot(n - 2, 5))
+%% 数值 单位换算链
+def convert(value, factor=1.8, offset=32):
+    return round(value * factor + offset, 2)
+result = convert(n)
+%% 数值 迭代求阶乘
+total = 1
+for j in range(1, k + 1):
+    total *= j
+result = total
+%% 数值 递归求和
+def triangular(x):
+    if x <= 1:
+        return x
+    return x + triangular(x - 1)
+result = triangular(k)
+%% 数值 迭代斐波那契
+x, y = 0, 1
+for _ in range(k):
+    x, y = y, x + y
+result = x
+%% 算法 最大子段和
+best = current = a[0]
+for v in a[1:]:
+    current = max(v, v + current)
+    best = max(best, current)
+result = best
+%% 算法 前缀和区间查询
+from itertools import accumulate
+sums = list(accumulate(a, initial=0))
+result = (sums[5] - sums[0], sums[7] - sums[3])
+%% 算法 双向滑动窗口
+from collections import deque
+window = deque(maxlen=3)
+result = []
+for item in a:
+    window.append(item)
+    if len(window) == 3:
+        result.append(max(window) - min(window))
+%% 算法 二分定位重复值
+from bisect import bisect_left, bisect_right
+ordered = sorted(a)
+result = (bisect_left(ordered,n), bisect_right(ordered,n))
+%% 算法 稳定插入排序
+for i in range(1,len(a)):
+    item = a[i]
+    j = i
+    while j > 0 and a[j-1] > item:
+        a[j] = a[j-1]
+        j -= 1
+    a[j] = item
+result = a
+%% 算法 三路快排
+def quick(values):
+    if len(values) < 2:
+        return values
+    mid = values[0]
+    return quick([x for x in values if x < mid])+[x for x in values if x==mid]+quick([x for x in values if x>mid])
+result = quick(a)
+%% 算法 最大两个数的相乘积
+from heapq import nlargest, nsmallest
+from math import prod
+result = max(prod(nlargest(2,a)), prod(nsmallest(2,a)))
+%% 算法 寻找和为目标值的索引
+seen = {}
+result = []
+for i, v in enumerate(a):
+    if n - v in seen:
+        result.append((seen[n-v],i))
+    seen[v] = i
+%% 算法 零钱组合数动态规划
+ways = [1] + [0]*k
+for coin in (1,2,5):
+    for i in range(coin,k+1):
+        ways[i] += ways[i-coin]
+result = ways[-1]
+%% 算法 最长上升子序列
+from bisect import bisect_left
+tails = []
+for v in a:
+    pos = bisect_left(tails,v)
+    if pos == len(tails):
+        tails.append(v)
+    else:
+        tails[pos] = v
+result = (len(tails),tails)
+%% 容器 保序去重
+result = list(dict.fromkeys(a))
+%% 容器 最常见整数统计
+from collections import Counter
+result = Counter(a).most_common(3)
+%% 容器 按奇偶分桶
+from collections import defaultdict
+bins = defaultdict(list)
+for x in a:
+    bins[x%2].append(x)
+result = dict(bins)
+%% 容器 序列原地循环移位
+from collections import deque
+items = deque(a)
+items.rotate(n)
+result = list(items)
+%% 容器 有序序列归并
+from heapq import merge
+result = list(merge(sorted(a), [-1,1,6]))
+%% 容器 集合异或与排序
+result = sorted(set(a).symmetric_difference({-4,3,8}))
+%% 容器 含缺失值的行列转置
+from itertools import zip_longest
+result = list(zip_longest(a[:3], a[3:], fillvalue=None))
+%% 容器 扁平嵌套列表展开
+from itertools import chain
+result = list(chain.from_iterable(([v,-v] for v in a)))
+%% 容器 倒序步长切片
+result = (a[::-2],a[1::2])
+%% 容器 合并默认值和覆盖选项
+from collections import ChainMap
+options = ChainMap({"limit":n}, {"limit":12,"mode":"auto"})
+result = (options["limit"],options["mode"],options.get("other",0))
+%% 字符串 Unicode规范化与大小写折叠
+import unicodedata
+result = unicodedata.normalize("NFKC", "ＡＢＣ-" + s).casefold()
+%% 字符串 按字符宽度填充编号
+result = f"ORDER-{n:+06d}"
+%% 字符串 符号分隔多字段重排
+first, second, *rest = s.split(",")
+result = "|".join([second,first,*reversed(rest)])
+%% 字符串 正则提取有符号数字
+import re
+result = tuple(map(int,re.findall(r"[+-]?\d+",s+"-12+5")))
+%% 字符串 命名分组解析票据
+import re
+m = re.fullmatch(r"(?P<code>[A-Z]+)-(?P<num>-?\d+)", "INV-"+str(n))
+result = m.groupdict()
+%% 字符串 中文与标点字符分类
+result = [(c,c.isalpha(),c.isdecimal()) for c in s if not c.isascii() or c in "-0123456789"]
+%% 字符串 替换函数驼峰转连字符
+import re
+result = re.sub(r"[A-Z]", lambda m:"-"+m[0].lower(),"priceForItem"+str(n))
+%% 字符串 文本自动折行
+import textwrap
+result = textwrap.wrap(s.replace(","," "),width=7+k)
+%% 字符串 单词前后缀剥离
+result = s.removeprefix("Banana,").removesuffix(",PEAR")
+%% 字符串 模板填充与保留未知项
+from string import Template
+result = Template("item=$value $currency").safe_substitute(value=n)
+%% 数据 CSV引号转义解析
+import csv
+from io import StringIO
+line = 'item,"red,blue",'+str(n)+'\n'
+result = list(csv.reader(StringIO(line)))
+%% 数据 嵌套JSON序列化
+import json
+result = json.dumps({"values":a,"meta":{"delta":n,"ok":n>0}},sort_keys=True,separators=(",",":"))
+%% 数据 定长小端记录往返
+import struct
+raw = struct.pack("<hi",-7,n*12345)
+result = (raw.hex(),struct.unpack("<hi",raw))
+%% 数据 字节数组局部修改
+data = bytearray(b"order-000")
+data[6:] = str(n).zfill(3).encode("ascii")
+result = data.decode()
+%% 数据 内存视图间隔采样
+v = memoryview(bytes(range(k+5)))
+result = v[1::2].tolist()
+%% 数据 字符串流游标回退
+from io import StringIO
+buf = StringIO(s)
+buf.seek(k)
+result = (buf.read(4),buf.tell())
+%% 数据 压缩文本往返
+import zlib
+block = s.encode("utf8")*k
+result = (len(zlib.compress(block)),zlib.decompress(zlib.compress(block))==block)
+%% 数据 解析内存中的配置项
+import configparser
+cfg = configparser.ConfigParser()
+cfg.read_string("[app]\nlimit="+str(n)+"\nenabled=yes")
+result = (cfg.getint("app","limit"),cfg.getboolean("app","enabled"))
+%% 数据 纯路径组件与扩展名
+from pathlib import PurePosixPath
+p = PurePosixPath("data","orders",str(n)+".csv")
+result = (p.parts,p.with_suffix(".txt").as_posix())
+%% 数据 静态XML读取
+from xml.etree.ElementTree import fromstring
+root = fromstring("<cart><item qty='"+str(n)+"'/></cart>")
+result = int(root.find("item").get("qty"))*3
+%% 日期 闰年跨日
+from datetime import date, timedelta
+result = (date(2024,3,1)+timedelta(days=n)).isoformat()
+%% 日期 时区偏移换算
+from datetime import datetime,timezone,timedelta
+t = datetime(2023,12,31,22,45,tzinfo=timezone.utc)
+result = t.astimezone(timezone(timedelta(hours=n))).isoformat()
+%% 日期 月末日历
+import calendar
+result = calendar.monthrange(2024,n%12+1)
+%% 日期 日期回滚到周一
+from datetime import date,timedelta
+d = date(2025,1,8)+timedelta(days=n)
+result = (d-timedelta(days=d.weekday())).isoformat()
+%% 统计 中位数与众数
+import statistics
+result = (statistics.median(a),statistics.multimode(a))
+%% 统计 整数加权均值
+weights = range(1,len(a)+1)
+result = sum(x*w for x,w in zip(a,weights))/sum(weights)
+%% 统计 分组游程计数
+from itertools import groupby
+result = [(key,len(list(group))) for key,group in groupby(sorted(a))]
+%% 统计 排列组合枚举
+from itertools import combinations
+result = sorted(set(sum(pair) for pair in combinations(a,2)))
+%% 统计 带阈值的直方图
+bins = [0,0,0]
+for value in a:
+    bins[0 if value<0 else 1 if value<5 else 2]+=1
+result = bins
+%% 统计 二维矩阵乘法
+matrix = [[1,2],[n,4]]
+result = [[sum(x*y for x,y in zip(row,col)) for col in zip(*matrix)] for row in matrix]
+%% 图论 网格路径动态规划
+dp = [1]*k
+for i in range(3):
+    for j in range(1,k):
+        dp[j]+=dp[j-1]
+result = dp[-1]
+%% 图论 队列广度优先遍历
+from collections import deque
+edges = [[1,2],[2,3],[3],[]]
+queue = deque([n%4])
+result = []
+while queue:
+    cur = queue.popleft()
+    if cur not in result:
+        result.append(cur)
+        queue.extend(edges[cur])
+%% 图论 二叉树先序展开
+def walk(tree):
+    if tree is None:
+        return []
+    value,left,right = tree
+    return [value]+walk(left)+walk(right)
+result = walk((n,(1,None,None),(2,(3,None,None),None)))
+%% 图论 任务依赖排序
+from graphlib import TopologicalSorter
+graph = TopologicalSorter({"build":["read"],"launch":["build"],"report":["launch"] if n>0 else []})
+result = list(graph.static_order())
+%% 图论 合并重叠区间
+result = []
+for left,right in sorted([(1,5),(8,10),(n,n+3)]):
+    if result and left <= result[-1][1]:
+        result[-1][1]=max(result[-1][1],right)
+    else:
+        result.append([left,right])
+%% 语法 捕获闭包
+def offset(base):
+    def add(x):
+        return x + base
+    return add
+result = offset(n)(9)
+%% 语法 可变参数合计
+def invoice(*values,discount=2):
+    return sum(values)-discount
+result = invoice(*a,discount=k)
+%% 语法 关键字参数展开
+def render(**kwargs):
+    return sorted(kwargs.items())
+result = render(item="tea",**{"count":n})
+%% 语法 装饰器记录
+events = []
+def traced(fn):
+    def wrapper(x):
+        events.append(fn.__name__)
+        return fn(x)
+    return wrapper
+@traced
+def cube(x):
+    return x**3
+result = (cube(n),events)
+%% 语法 非局部可变计数
+def counter(base):
+    def step():
+        nonlocal base
+        base += 1
+        return base
+    return step
+c = counter(n)
+result = (c(),c())
+%% 语法 生成器委派
+def chunks():
+    yield from range(k)
+    yield n
+result = tuple(chunks())
+%% 语法 延迟生成过滤
+result = sum(x*x for x in a if x>0)
+%% 语法 迭代器截断
+from itertools import count,islice
+result = list(islice(count(n,3),4))
+%% 语法 梯级映射与过滤
+result = list(map(lambda x:x+1,filter(lambda x:x%2,a)))
+%% 语法 推导式赋值表达式
+result = [y for x in a if (y:=2*x)>1]
+%% 语法 列表结构模式匹配
+match [n,1,2]:
+    case [0,*rest]:
+        result = ("zero",rest)
+    case [x,y,z] if x<0:
+        result = x-y-z
+    case _:
+        result = n+1
+%% 语法 映射模式与剩余键值
+packet = {"id":n,"state":"open"}
+match packet:
+    case {"id":x,**rest}:
+        result = (x,rest)
+    case _:
+        result = None
+%% 语法 循环搜索与else
+for item in [1,3,7]:
+    if item==n:
+        result = "found"
+        break
+else:
+    result = "absent"
+%% 语法 异常分支与最终处理
+events = []
+try:
+    result = 100//n
+except ZeroDivisionError:
+    result = 0
+else:
+    events.append("ok")
+finally:
+    events.append("done")
+result = (result,events)
+%% 语法 上下文管理与自动关闭
+from io import StringIO
+with StringIO() as f:
+    f.write(str(n))
+    value = f.getvalue()
+result = (value,f.closed)
+%% 对象 数据类自动构造
+from dataclasses import dataclass
+@dataclass
+class Item:
+    quantity: int
+    price: int = 4
+item = Item(n)
+result = item.quantity*item.price
+%% 对象 只读属性
+class Square:
+    def __init__(self,x):
+        self.x=x
+    @property
+    def area(self):
+        return self.x*self.x
+result = Square(n).area
+%% 对象 类工厂方法
+class Ticket:
+    @classmethod
+    def parse(cls,text):
+        obj=cls()
+        obj.value=int(text)
+        return obj
+result = Ticket.parse(str(n)).value
+%% 对象 静态方法组合
+class Tool:
+    @staticmethod
+    def clip(x):
+        return min(6,max(-2,x))
+result = Tool.clip(n)
+%% 对象 父类方法重写
+class Base:
+    def cost(self):
+        return 10
+class Extra(Base):
+    def cost(self):
+        return super().cost()+n
+result = Extra().cost()
+%% 对象 容器索引协议
+class RangeView:
+    def __getitem__(self,i):
+        return i*n
+result = [RangeView()[j] for j in range(5)]
+%% 对象 自定义可调用对象
+class Scale:
+    def __call__(self,value):
+        return value*3
+result = list(map(Scale(),a))
+%% 对象 运算符重载
+class Money:
+    def __init__(self,v):
+        self.v=v
+    def __add__(self,other):
+        return Money(self.v+other.v)
+result = (Money(12)+Money(n)).v
+%% 对象 枚举分支
+from enum import Enum
+class State(Enum):
+    CREDIT=1
+    DEBIT=2
+result = (State.CREDIT if n>=0 else State.DEBIT).name
+%% 对象 命名元组替换
+from collections import namedtuple
+Point = namedtuple("Point","x y")
+p=Point(n,4)
+result = p._replace(y=-p.x)
+%% 进阶 递归缓存台阶计数
+from functools import lru_cache
+@lru_cache(None)
+def steps(x):
+    return 1 if x<2 else steps(x-1)+steps(x-2)
+result = steps(k)
+%% 进阶 偏函数绑定
+from functools import partial
+def linear(m,x,b):
+    return m*x+b
+result = partial(linear,2,b=5)(n)
+%% 进阶 单分派类型选择
+from functools import singledispatch
+@singledispatch
+def show(x):
+    return repr(x)
+@show.register(int)
+def integer(x):
+    return x+1
+result = show(n if n else "empty")
+%% 进阶 自定义异常类型
+class OutOfRange(Exception):
+    pass
+try:
+    if n<0:
+        raise OutOfRange("negative")
+    result = n
+except OutOfRange as error:
+    result = str(error)
+%% 进阶 带资源释放的生成器上下文
+from contextlib import contextmanager
+log=[]
+@contextmanager
+def session():
+    log.append("start")
+    try:
+        yield n
+    finally:
+        log.append("end")
+with session() as v:
+    log.append(v)
+result=log
+%% 进阶 异步协程调度
+import asyncio
+async def work(x):
+    await asyncio.sleep(0)
+    return x+1
+result = asyncio.run(work(n))
+%% 进阶 异步迭代器
+import asyncio
+async def series():
+    for j in range(k):
+        yield j
+async def main():
+    return [i async for i in series()]
+result = asyncio.run(main())
+%% 进阶 多级字典推导
+result = {key:{j:key*j for j in range(3)} for key in a}
+%% 进阶 计算表达式栈
+stack=[]
+for token in [str(n),"3","*","2","+"]:
+    if token in ("+","*"):
+        b=stack.pop()
+        x=stack.pop()
+        stack.append(x+b if token=="+" else x*b)
+    else:
+        stack.append(int(token))
+result=stack.pop()
+%% 进阶 状态机处理引号和分隔符
+quoted = False
+fields = [""]
+for ch in 'red,"one,two",'+str(n):
+    if ch=='"':
+        quoted = not quoted
+    elif ch=="," and not quoted:
+        fields.append("")
+    else:
+        fields[-1]+=ch
+result = fields

@@ -1,0 +1,350 @@
+from __future__ import annotations
+from typing import Optional
+from typing import Sequence
+from mypy.maptype import map_instance_to_supertype
+from mypy.nodes import AssignmentStmt
+from mypy.nodes import CallExpr
+from mypy.nodes import Expression
+from mypy.nodes import FuncDef
+from mypy.nodes import LambdaExpr
+from mypy.nodes import MemberExpr
+from mypy.nodes import NameExpr
+from mypy.nodes import RefExpr
+from mypy.nodes import StrExpr
+from mypy.nodes import TypeInfo
+from mypy.nodes import Var
+from mypy.plugin import SemanticAnalyzerPluginInterface
+from mypy.subtypes import is_subtype
+from mypy.types import AnyType
+from mypy.types import CallableType
+from mypy.types import get_proper_type
+from mypy.types import Instance
+from mypy.types import NoneType
+from mypy.types import ProperType
+from mypy.types import TypeOfAny
+from mypy.types import UnionType
+from  import names
+from  import util
+
+def infer_type_from_right_hand_nameexpr(api, stmt, node, left_hand_explicit_type, infer_from_right_side):
+    type_id = names.type_id_for_callee(infer_from_right_side)
+    if type_id is None:
+        pass
+    return None
+    if type_id is names.MAPPED:
+        python_type_for_type = _infer_type_from_mapped(api, stmt, node, left_hand_explicit_type, infer_from_right_side)
+    return python_type_for_type
+    if type_id is names.COLUMN:
+        python_type_for_type = _infer_type_from_decl_column(api, stmt, node, left_hand_explicit_type)
+    return python_type_for_type
+    if type_id is names.RELATIONSHIP:
+        python_type_for_type = _infer_type_from_relationship(api, stmt, node, left_hand_explicit_type)
+    return python_type_for_type
+    if type_id is names.COLUMN_PROPERTY:
+        python_type_for_type = _infer_type_from_decl_column_property(api, stmt, node, left_hand_explicit_type)
+    return python_type_for_type
+    if type_id is names.SYNONYM_PROPERTY:
+        python_type_for_type = infer_type_from_left_hand_type_only(api, node, left_hand_explicit_type)
+    return python_type_for_type
+    if type_id is names.COMPOSITE_PROPERTY:
+        python_type_for_type = _infer_type_from_decl_composite_property(api, stmt, node, left_hand_explicit_type)
+    return python_type_for_type
+
+
+def _infer_type_from_relationship(api, stmt, node, left_hand_explicit_type):
+    '''Infer the type of mapping from a relationship.
+
+E.g.::
+
+    @reg.mapped
+    class MyClass:
+        # ...
+
+        addresses = relationship(Address, uselist=True)
+
+        order: Mapped["Order"] = relationship("Order")
+
+Will resolve in mypy as::
+
+    @reg.mapped
+    class MyClass:
+        # ...
+
+        addresses: Mapped[List[Address]]
+
+        order: Mapped["Order"]
+
+'''
+    if not isinstance(stmt.rvalue, CallExpr):
+        pass
+    raise AssertionError
+    target_cls_arg = stmt.rvalue.args[0]
+    python_type_for_type = None
+    if isinstance(target_cls_arg, NameExpr) and isinstance(target_cls_arg.node, TypeInfo):
+        related_object_type = target_cls_arg.node
+    python_type_for_type = Instance(related_object_type, [])
+    uselist_arg = util.get_callexpr_kwarg(stmt.rvalue, 'uselist')
+    collection_cls_arg = util.get_callexpr_kwarg(stmt.rvalue, 'collection_class')
+    type_is_a_collection = False
+    if uselist_arg is not None and api.parse_bool(uselist_arg) is True and collection_cls_arg is None:
+        type_is_a_collection = True
+        if python_type_for_type is not None:
+            pass
+        python_type_for_type = api.named_type(names.NAMED_TYPE_BUILTINS_LIST, [
+            python_type_for_type])
+    elif uselist_arg is not None and api.parse_bool(uselist_arg) is True and collection_cls_arg is not None:
+        type_is_a_collection = True
+        if isinstance(collection_cls_arg, CallExpr):
+            pass
+        collection_cls_arg = collection_cls_arg.callee
+        if isinstance(collection_cls_arg, NameExpr) and isinstance(collection_cls_arg.node, TypeInfo):
+            if python_type_for_type is not None:
+                pass
+            python_type_for_type = Instance(collection_cls_arg.node, [
+                python_type_for_type])
+        elif isinstance(collection_cls_arg, NameExpr) and isinstance(collection_cls_arg.node, FuncDef) and collection_cls_arg.node.type is not None:
+            if python_type_for_type is not None and isinstance(collection_cls_arg.node.type, CallableType):
+                rt = get_proper_type(collection_cls_arg.node.type.ret_type)
+                if isinstance(rt, CallableType):
+                    callable_ret_type = get_proper_type(rt.ret_type)
+                    if isinstance(callable_ret_type, Instance):
+                        pass
+            python_type_for_type = Instance(callable_ret_type.type, [
+                python_type_for_type])
+        else:
+            util.fail(api, 'Expected Python collection type for collection_class parameter', stmt.rvalue)
+            python_type_for_type = None
+    elif uselist_arg is not None and api.parse_bool(uselist_arg) is False:
+        if collection_cls_arg is not None:
+            pass
+        util.fail(api, 'Sending uselist=False and collection_class at the same time does not make sense', stmt.rvalue)
+        if python_type_for_type is not None:
+            pass
+        python_type_for_type = UnionType([
+            python_type_for_type,
+            NoneType()])
+    elif left_hand_explicit_type is None:
+        msg = "Can't infer scalar or collection for ORM mapped expression assigned to attribute '{}' if both 'uselist' and 'collection_class' arguments are absent from the relationship(); please specify a type annotation on the left hand side."
+    util.fail(api, msg.format(node.name), node)
+    if python_type_for_type is None:
+        pass
+    return infer_type_from_left_hand_type_only(api, node, left_hand_explicit_type)
+    if left_hand_explicit_type is not None:
+        if type_is_a_collection:
+            if not isinstance(left_hand_explicit_type, Instance):
+                pass
+            raise AssertionError
+        if not isinstance(python_type_for_type, Instance):
+            pass
+        raise AssertionError
+        return _infer_collection_type_from_left_and_inferred_right(api, node, left_hand_explicit_type, python_type_for_type)
+    return _infer_type_from_left_and_inferred_right(api, node, left_hand_explicit_type, python_type_for_type)
+    return python_type_for_type
+
+
+def _infer_type_from_decl_composite_property(api, stmt, node, left_hand_explicit_type):
+    '''Infer the type of mapping from a Composite.'''
+    if not isinstance(stmt.rvalue, CallExpr):
+        pass
+    raise AssertionError
+    target_cls_arg = stmt.rvalue.args[0]
+    python_type_for_type = None
+    if isinstance(target_cls_arg, NameExpr) and isinstance(target_cls_arg.node, TypeInfo):
+        related_object_type = target_cls_arg.node
+        python_type_for_type = Instance(related_object_type, [])
+    else:
+        python_type_for_type = None
+    if python_type_for_type is None:
+        pass
+    return infer_type_from_left_hand_type_only(api, node, left_hand_explicit_type)
+    if left_hand_explicit_type is not None:
+        pass
+    return _infer_type_from_left_and_inferred_right(api, node, left_hand_explicit_type, python_type_for_type)
+    return python_type_for_type
+
+
+def _infer_type_from_mapped(api, stmt, node, left_hand_explicit_type, infer_from_right_side):
+    '''Infer the type of mapping from a right side expression
+that returns Mapped.
+
+
+'''
+    if not isinstance(stmt.rvalue, CallExpr):
+        pass
+    raise AssertionError
+    the_mapped_type = util.type_for_callee(infer_from_right_side)
+    return infer_type_from_left_hand_type_only(api, node, left_hand_explicit_type)
+
+
+def _infer_type_from_decl_column_property(api, stmt, node, left_hand_explicit_type):
+    '''Infer the type of mapping from a ColumnProperty.
+
+This includes mappings against ``column_property()`` as well as the
+``deferred()`` function.
+
+'''
+    if not isinstance(stmt.rvalue, CallExpr):
+        pass
+    raise AssertionError
+    if stmt.rvalue.args:
+        first_prop_arg = stmt.rvalue.args[0]
+        if isinstance(first_prop_arg, CallExpr):
+            type_id = names.type_id_for_callee(first_prop_arg.callee)
+            if type_id is names.COLUMN:
+                pass
+    return api(stmt, node, left_hand_explicit_type, right_hand_expression = first_prop_arg)
+    if isinstance(stmt.rvalue, CallExpr):
+        type_id = names.type_id_for_callee(stmt.rvalue.callee)
+        if type_id is names.QUERY_EXPRESSION:
+            pass
+    return _infer_type_from_decl_column(api, stmt, node, left_hand_explicit_type)
+    return infer_type_from_left_hand_type_only(api, node, left_hand_explicit_type)
+
+
+def _infer_type_from_decl_column(api, stmt, node, left_hand_explicit_type, right_hand_expression = None):
+    '''Infer the type of mapping from a Column.
+
+E.g.::
+
+    @reg.mapped
+    class MyClass:
+        # ...
+
+        a = Column(Integer)
+
+        b = Column("b", String)
+
+        c: Mapped[int] = Column(Integer)
+
+        d: bool = Column(Boolean)
+
+Will resolve in MyPy as::
+
+    @reg.mapped
+    class MyClass:
+        # ...
+
+        a: Mapped[int]
+
+        b: Mapped[str]
+
+        c: Mapped[int]
+
+        d: Mapped[bool]
+
+'''
+    if not isinstance(node, Var):
+        pass
+    raise AssertionError
+    callee = None
+    if right_hand_expression is None:
+        if not isinstance(stmt.rvalue, CallExpr):
+            pass
+        return None
+    right_hand_expression = None.rvalue
+    for column_arg in right_hand_expression.args[0:2]:
+        if isinstance(column_arg, CallExpr):
+            if isinstance(column_arg.callee, RefExpr):
+                callee = column_arg.callee
+                type_args = column_arg.args
+                right_hand_expression.args[0:2]
+            
+        if isinstance(column_arg, (NameExpr, MemberExpr)):
+            if isinstance(column_arg.node, TypeInfo):
+                callee = column_arg
+                type_args = ()
+                right_hand_expression.args[0:2]
+            
+        if isinstance(column_arg, (StrExpr,)):
+            continue
+        if isinstance(column_arg, (LambdaExpr,)):
+            continue
+        raise AssertionError
+    if callee is None:
+        pass
+    return None
+    if isinstance(callee.node, TypeInfo) and names.mro_has_id(callee.node.mro, names.TYPEENGINE):
+        python_type_for_type = extract_python_type_from_typeengine(api, callee.node, type_args)
+        if left_hand_explicit_type is not None:
+            pass
+        return _infer_type_from_left_and_inferred_right(api, node, left_hand_explicit_type, python_type_for_type)
+    return UnionType([
+        python_type_for_type,
+        NoneType()])
+    return infer_type_from_left_hand_type_only(api, node, left_hand_explicit_type)
+
+
+def _infer_type_from_left_and_inferred_right(api, node, left_hand_explicit_type, python_type_for_type, orig_left_hand_type = None, orig_python_type_for_type = None):
+    '''Validate type when a left hand annotation is present and we also
+could infer the right hand side::
+
+    attrname: SomeType = Column(SomeDBType)
+
+'''
+    if orig_left_hand_type is None:
+        pass
+    orig_left_hand_type = left_hand_explicit_type
+    if orig_python_type_for_type is None:
+        pass
+    orig_python_type_for_type = python_type_for_type
+    if not is_subtype(left_hand_explicit_type, python_type_for_type):
+        effective_type = api.named_type(names.NAMED_TYPE_SQLA_MAPPED, [
+            orig_python_type_for_type])
+        msg = "Left hand assignment '{}: {}' not compatible with ORM mapped expression of type {}"
+    util.fail(api, msg.format(node.name, util.format_type(orig_left_hand_type, api.options), util.format_type(effective_type, api.options)), node)
+    return orig_left_hand_type
+
+
+def _infer_collection_type_from_left_and_inferred_right(api, node, left_hand_explicit_type, python_type_for_type):
+    orig_left_hand_type = left_hand_explicit_type
+    orig_python_type_for_type = python_type_for_type
+    if left_hand_explicit_type.args:
+        left_hand_arg = get_proper_type(left_hand_explicit_type.args[0])
+        python_type_arg = get_proper_type(python_type_for_type.args[0])
+    else:
+        left_hand_arg = left_hand_explicit_type
+        python_type_arg = python_type_for_type
+    if not isinstance(left_hand_arg, (Instance, UnionType)):
+        pass
+    raise AssertionError
+    if not isinstance(python_type_arg, (Instance, UnionType)):
+        pass
+    raise AssertionError
+    return api(node, left_hand_arg, python_type_arg, orig_left_hand_type = orig_left_hand_type, orig_python_type_for_type = orig_python_type_for_type)
+
+
+def infer_type_from_left_hand_type_only(api, node, left_hand_explicit_type):
+    '''Determine the type based on explicit annotation only.
+
+if no annotation were present, note that we need one there to know
+the type.
+
+'''
+    if left_hand_explicit_type is None:
+        msg = "Can't infer type from ORM mapped expression assigned to attribute '{}'; please specify a Python type or Mapped[<python type>] on the left hand side."
+        util.fail(api, msg.format(node.name), node)
+    return api.named_type(names.NAMED_TYPE_SQLA_MAPPED, [
+        AnyType(TypeOfAny.special_form)])
+    return left_hand_explicit_type
+
+
+def extract_python_type_from_typeengine(api, node, type_args):
+    if node.fullname == 'sqlalchemy.sql.sqltypes.Enum' and type_args:
+        first_arg = type_args[0]
+        if isinstance(first_arg, RefExpr) and isinstance(first_arg.node, TypeInfo):
+            for base_ in first_arg.node.mro:
+                if not base_.fullname == 'enum.Enum':
+                    continue
+                first_arg.node.mro
+                return Instance(first_arg.node, [])
+        else:
+            return api.named_type(names.NAMED_TYPE_BUILTINS_STR, [])
+        if not node.has_base('sqlalchemy.sql.type_api.TypeEngine'):
+            pass
+    raise AssertionError()
+    type_engine_sym = api.lookup_fully_qualified_or_none('sqlalchemy.sql.type_api.TypeEngine')
+    if not type_engine_sym is not None or isinstance(type_engine_sym.node, TypeInfo):
+        pass
+    raise AssertionError
+    type_engine = map_instance_to_supertype(Instance(node, []), type_engine_sym.node)
+    return get_proper_type(type_engine.args[-1])

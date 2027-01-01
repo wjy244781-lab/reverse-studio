@@ -1,0 +1,402 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nRead graphs in LEDA format.\n\nLEDA is a C++ class library for efficient data types and algorithms.\n\nFormat\n------\nSee http://www.algorithmic-solutions.info/leda_guide/graphs/leda_native_graph_fileformat.html\n\n')
+              STORE_NAME               0 (__doc__)
+
+ 14           LOAD_CONST               1 ('read_leda')
+              LOAD_CONST               2 ('parse_leda')
+              BUILD_LIST               2
+              STORE_NAME               1 (__all__)
+
+ 16           LOAD_CONST               3 (0)
+              LOAD_CONST               4 (None)
+              IMPORT_NAME              2 (networkx)
+              STORE_NAME               3 (nx)
+
+ 17           LOAD_CONST               3 (0)
+              LOAD_CONST               5 (('NetworkXError',))
+              IMPORT_NAME              4 (networkx.exception)
+              IMPORT_FROM              5 (NetworkXError)
+              STORE_NAME               5 (NetworkXError)
+              POP_TOP
+
+ 18           LOAD_CONST               3 (0)
+              LOAD_CONST               6 (('open_file',))
+              IMPORT_NAME              6 (networkx.utils)
+              IMPORT_FROM              7 (open_file)
+              STORE_NAME               7 (open_file)
+              POP_TOP
+
+ 21           LOAD_NAME                7 (open_file)
+              PUSH_NULL
+              LOAD_CONST               3 (0)
+              LOAD_CONST               7 ('rb')
+              LOAD_CONST               8 (('mode',))
+              CALL_KW                  2
+
+ 22           LOAD_NAME                3 (nx)
+              LOAD_ATTR               16 (_dispatchable)
+              PUSH_NULL
+              LOAD_CONST               4 (None)
+              LOAD_CONST               9 (True)
+              LOAD_CONST              10 (('graphs', 'returns_graph'))
+              CALL_KW                  2
+
+ 23           LOAD_CONST              13 (('UTF-8',))
+              LOAD_CONST              11 (<code object read_leda at 0x000001E830D21F30, file "networkx/readwrite/leda.py", line 21>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 22           CALL                     0
+
+ 21           CALL                     0
+
+ 23           STORE_NAME               9 (read_leda)
+
+ 49           LOAD_NAME                3 (nx)
+              LOAD_ATTR               16 (_dispatchable)
+              PUSH_NULL
+              LOAD_CONST               4 (None)
+              LOAD_CONST               9 (True)
+              LOAD_CONST              10 (('graphs', 'returns_graph'))
+              CALL_KW                  2
+
+ 50           LOAD_CONST              12 (<code object parse_leda at 0x000001E8304E9E00, file "networkx/readwrite/leda.py", line 49>)
+              MAKE_FUNCTION
+
+ 49           CALL                     0
+
+ 50           STORE_NAME              10 (parse_leda)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object read_leda at 0x000001E830D21F30, file "networkx/readwrite/leda.py", line 21>:
+  --           MAKE_CELL                1 (encoding)
+
+  21           RESUME                   0
+
+  44           LOAD_FAST                1 (encoding)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object <genexpr> at 0x000001E83080BEE0, file "networkx/readwrite/leda.py", line 44>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               LOAD_FAST                0 (path)
+               GET_ITER
+               CALL                     0
+               STORE_FAST               2 (lines)
+
+  45           LOAD_GLOBAL              1 (parse_leda + NULL)
+               LOAD_FAST                2 (lines)
+               CALL                     1
+               STORE_FAST               3 (G)
+
+  46           LOAD_FAST                3 (G)
+               RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001E83080BEE0, file "networkx/readwrite/leda.py", line 44>:
+  --           COPY_FREE_VARS           1
+
+  44           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                21 (to L3)
+               STORE_FAST_LOAD_FAST    17 (line, line)
+               LOAD_ATTR                1 (decode + NULL|self)
+               LOAD_DEREF               2 (encoding)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           23 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object parse_leda at 0x000001E8304E9E00, file "networkx/readwrite/leda.py", line 49>:
+  49            RESUME                   0
+
+  70            LOAD_GLOBAL              1 (isinstance + NULL)
+                LOAD_FAST                0 (lines)
+                LOAD_GLOBAL              2 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       26 (to L1)
+
+  71            LOAD_GLOBAL              5 (iter + NULL)
+                LOAD_FAST                0 (lines)
+                LOAD_ATTR                7 (split + NULL|self)
+                LOAD_CONST               1 ('\n')
+                CALL                     1
+                CALL                     1
+                STORE_FAST               0 (lines)
+
+  72    L1:     LOAD_GLOBAL              5 (iter + NULL)
+
+  75            LOAD_FAST                0 (lines)
+                GET_ITER
+
+  73            LOAD_FAST_AND_CLEAR      1 (line)
+                SWAP                     2
+        L2:     BUILD_LIST               0
+                SWAP                     2
+
+  75            GET_ITER
+        L3:     FOR_ITER                52 (to L8)
+                STORE_FAST               1 (line)
+
+  76            LOAD_FAST                1 (line)
+                LOAD_ATTR                9 (startswith + NULL|self)
+                LOAD_CONST               2 (('#', '\n'))
+                CALL                     1
+                TO_BOOL
+
+  74    L4:     POP_JUMP_IF_FALSE        2 (to L5)
+                JUMP_BACKWARD           27 (to L3)
+
+  76    L5:     LOAD_FAST                1 (line)
+                LOAD_CONST               3 ('')
+                COMPARE_OP              88 (bool(==))
+
+  74    L6:     POP_JUMP_IF_FALSE        2 (to L7)
+                JUMP_BACKWARD           35 (to L3)
+        L7:     LOAD_FAST                1 (line)
+                LOAD_ATTR               11 (rstrip + NULL|self)
+                LOAD_CONST               1 ('\n')
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           54 (to L3)
+
+  75    L8:     END_FOR
+                POP_TOP
+
+  73    L9:     SWAP                     2
+                STORE_FAST               1 (line)
+
+  72            CALL                     1
+                STORE_FAST               0 (lines)
+
+  79            LOAD_GLOBAL             13 (range + NULL)
+                LOAD_CONST               4 (3)
+                CALL                     1
+                GET_ITER
+       L10:     FOR_ITER                14 (to L11)
+                STORE_FAST               2 (i)
+
+  80            LOAD_GLOBAL             15 (next + NULL)
+                LOAD_FAST                0 (lines)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           16 (to L10)
+
+  79   L11:     END_FOR
+                POP_TOP
+
+  82            LOAD_GLOBAL             17 (int + NULL)
+                LOAD_GLOBAL             15 (next + NULL)
+                LOAD_FAST                0 (lines)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               3 (du)
+
+  83            LOAD_FAST                3 (du)
+                LOAD_CONST               5 (-1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       22 (to L12)
+
+  84            LOAD_GLOBAL             18 (nx)
+                LOAD_ATTR               20 (DiGraph)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               4 (G)
+                JUMP_FORWARD            21 (to L13)
+
+  86   L12:     LOAD_GLOBAL             18 (nx)
+                LOAD_ATTR               22 (Graph)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               4 (G)
+
+  89   L13:     LOAD_GLOBAL             17 (int + NULL)
+                LOAD_GLOBAL             15 (next + NULL)
+                LOAD_FAST                0 (lines)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               5 (n)
+
+  90            BUILD_MAP                0
+                STORE_FAST               6 (node)
+
+  91            LOAD_GLOBAL             13 (range + NULL)
+                LOAD_CONST               6 (1)
+                LOAD_FAST                5 (n)
+                LOAD_CONST               6 (1)
+                BINARY_OP                0 (+)
+                CALL                     2
+                GET_ITER
+       L14:     FOR_ITER                64 (to L16)
+                STORE_FAST               2 (i)
+
+  92            LOAD_GLOBAL             15 (next + NULL)
+                LOAD_FAST                0 (lines)
+                CALL                     1
+                LOAD_ATTR               11 (rstrip + NULL|self)
+                CALL                     0
+                LOAD_ATTR               25 (strip + NULL|self)
+                LOAD_CONST               7 ('|{}|  ')
+                CALL                     1
+                STORE_FAST               7 (symbol)
+
+  93            LOAD_FAST                7 (symbol)
+                LOAD_CONST               3 ('')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       11 (to L15)
+
+  94            LOAD_GLOBAL              3 (str + NULL)
+                LOAD_FAST                2 (i)
+                CALL                     1
+                STORE_FAST               7 (symbol)
+
+  95   L15:     LOAD_FAST_LOAD_FAST    118 (symbol, node)
+                LOAD_FAST                2 (i)
+                STORE_SUBSCR
+                JUMP_BACKWARD           66 (to L14)
+
+  91   L16:     END_FOR
+                POP_TOP
+
+  97            LOAD_FAST                4 (G)
+                LOAD_ATTR               27 (add_nodes_from + NULL|self)
+                LOAD_FAST                6 (node)
+                LOAD_ATTR               29 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      2 (i)
+                LOAD_FAST_AND_CLEAR      8 (s)
+                SWAP                     3
+       L17:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+       L18:     FOR_ITER                 7 (to L19)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   40 (i, s)
+                LOAD_FAST                8 (s)
+                LIST_APPEND              2
+                JUMP_BACKWARD            9 (to L18)
+       L19:     END_FOR
+                POP_TOP
+       L20:     SWAP                     3
+                STORE_FAST               8 (s)
+                STORE_FAST               2 (i)
+                CALL                     1
+                POP_TOP
+
+ 100            LOAD_GLOBAL             17 (int + NULL)
+                LOAD_GLOBAL             15 (next + NULL)
+                LOAD_FAST                0 (lines)
+                CALL                     1
+                CALL                     1
+                STORE_FAST               9 (m)
+
+ 101            LOAD_GLOBAL             13 (range + NULL)
+                LOAD_FAST                9 (m)
+                CALL                     1
+                GET_ITER
+       L21:     FOR_ITER                76 (to L24)
+                STORE_FAST               2 (i)
+
+ 102            NOP
+
+ 103   L22:     LOAD_GLOBAL             15 (next + NULL)
+                LOAD_FAST                0 (lines)
+                CALL                     1
+                LOAD_ATTR                7 (split + NULL|self)
+                CALL                     0
+                UNPACK_SEQUENCE          4
+                STORE_FAST_STORE_FAST  138 (s, t)
+                STORE_FAST_STORE_FAST  188 (reversal, label)
+
+ 107   L23:     LOAD_FAST                4 (G)
+                LOAD_ATTR               35 (add_edge + NULL|self)
+                LOAD_FAST                6 (node)
+                LOAD_GLOBAL             17 (int + NULL)
+                LOAD_FAST                8 (s)
+                CALL                     1
+                BINARY_SUBSCR
+                LOAD_FAST                6 (node)
+                LOAD_GLOBAL             17 (int + NULL)
+                LOAD_FAST               10 (t)
+                CALL                     1
+                BINARY_SUBSCR
+                LOAD_FAST               12 (label)
+                LOAD_CONST              10 (2)
+                LOAD_CONST              11 (-2)
+                BINARY_SLICE
+                LOAD_CONST              12 (('label',))
+                CALL_KW                  3
+                POP_TOP
+                JUMP_BACKWARD           78 (to L21)
+
+ 101   L24:     END_FOR
+                POP_TOP
+
+ 108            LOAD_FAST                4 (G)
+                RETURN_VALUE
+
+  --   L25:     SWAP                     2
+                POP_TOP
+
+  73            SWAP                     2
+                STORE_FAST               1 (line)
+                RERAISE                  0
+
+  --   L26:     SWAP                     2
+                POP_TOP
+
+  97            SWAP                     3
+                STORE_FAST               8 (s)
+                STORE_FAST               2 (i)
+                RERAISE                  0
+
+  --   L27:     PUSH_EXC_INFO
+
+ 104            LOAD_GLOBAL             30 (BaseException)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       23 (to L30)
+                STORE_FAST              13 (err)
+
+ 105   L28:     LOAD_GLOBAL             33 (NetworkXError + NULL)
+                LOAD_CONST               8 ('Too few fields in LEDA.GRAPH edge ')
+                LOAD_FAST                2 (i)
+                LOAD_CONST               6 (1)
+                BINARY_OP                0 (+)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                CALL                     1
+                LOAD_FAST               13 (err)
+                RAISE_VARARGS            2
+
+  --   L29:     LOAD_CONST               9 (None)
+                STORE_FAST              13 (err)
+                DELETE_FAST             13 (err)
+                RERAISE                  1
+
+ 104   L30:     RERAISE                  0
+
+  --   L31:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L4 -> L25 [4]
+  L5 to L6 -> L25 [4]
+  L7 to L9 -> L25 [4]
+  L17 to L20 -> L26 [5]
+  L22 to L23 -> L27 [1]
+  L27 to L28 -> L31 [2] lasti
+  L28 to L29 -> L29 [2] lasti
+  L29 to L31 -> L31 [2] lasti

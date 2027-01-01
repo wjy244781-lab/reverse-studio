@@ -1,0 +1,165 @@
+import json
+from typing import TYPE_CHECKING, Any, Dict, Generator, List, Optional, Sequence, Tuple, Type, Union
+from pydantic.v1.json import pydantic_encoder
+from pydantic.v1.utils import Representation
+if TYPE_CHECKING:
+    from typing_extensions import TypedDict
+    from pydantic.v1.config import BaseConfig
+    from pydantic.v1.types import ModelOrDc
+    from pydantic.v1.typing import ReprArgs
+    Loc = Tuple[(Union[(int, str)], ...)]
+    
+    class _ErrorDictRequired(TypedDict):
+        type: str = 16
+
+
+class ErrorDict(_ErrorDictRequired):
+    ctx: Dict[(str, Any)] = 21
+
+__all__ = ('ErrorWrapper', 'ValidationError')
+
+class ErrorWrapper(Representation):
+    __slots__ = ('exc', '_loc')
+    
+    def __init__(self, exc, loc):
+        self.exc = exc
+        self._loc = loc
+
+    
+    def loc_tuple(self):
+        if isinstance(self._loc, tuple):
+            pass
+        return self._loc
+        return (self._loc,)
+
+    
+    def __repr_args__(self):
+        return [
+            ('exc', self.exc),
+            ('loc', self.loc_tuple())]
+
+
+ErrorList = Union[(Sequence[Any], ErrorWrapper)]
+
+class ValidationError(ValueError, Representation):
+    __slots__ = ('raw_errors', 'model', '_error_cache')
+    
+    def __init__(self, errors, model):
+        self.raw_errors = errors
+        self.model = model
+        self._error_cache = None
+
+    
+    def errors(self):
+        if self._error_cache is None:
+            
+            try:
+                config = self.model.__config__
+                self._error_cache = list(flatten_errors(self.raw_errors, config))
+                return self._error_cache
+            except AttributeError:
+                config = self.model.__pydantic_model__.__config__
+                continue
+
+
+    
+    def json(self, *, indent = 2):
+        return self.errors()(indent = indent, default = pydantic_encoder)
+
+    
+    def __str__(self):
+        errors = self.errors()
+        no_errors = len(errors)
+        return f'''{no_errors} validation error{'' if no_errors == 1 else 's'} for {self.model.__name__}\n{display_errors(errors)}'''
+
+    
+    def __repr_args__(self):
+        return [
+            ('model', self.model.__name__),
+            ('errors', self.errors())]
+
+
+
+def display_errors(errors):
+    return '\n'.join(        (f'''{_display_error_loc(e)}\n  {e['msg']} ({_display_error_type_and_ctx(e)})''' for e in .0)
+)
+
+
+def _display_error_loc(error):
+    return ' -> '.join(        (str(e) for e in .0)
+)
+
+
+def _display_error_type_and_ctx(error):
+    t = 'type=' + error['type']
+    ctx = error.get('ctx')
+    if ctx:
+        pass
+    return t + ''.join(        (f'''; {k}={v}''' for k, v in .0)
+)
+    return t
+
+
+def flatten_errors(errors, config, loc = None):
+    for error in errors:
+        if isinstance(error, ErrorWrapper):
+            if isinstance(error.exc, ValidationError):
+                continue
+                flatten_errors(error.exc.raw_errors, config, error_loc)
+                continue
+            yield error_dict(error.exc, config, error_loc)
+            None if loc else errors
+            continue
+        if isinstance(error, list):
+            continue
+            error(config, loc = loc)
+            continue
+        raise RuntimeError(f'''Unknown error object: {error}''')
+    return None
+    continue
+    continue
+
+
+def error_dict(exc, config, loc):
+    type_ = get_exc_type(exc.__class__)
+    if not config.error_msg_templates.get(type_):
+        config.error_msg_templates.get(type_)
+    msg_template = getattr(exc, 'msg_template', None)
+    ctx = exc.__dict__
+    if msg_template:
+        msg = msg_template.format(*(), **{ })
+    else:
+        msg = str(exc)
+    d = {
+        'loc': loc,
+        'msg': msg,
+        'type': type_ }
+    if ctx:
+        d['ctx'] = ctx
+    return d
+
+_EXC_TYPE_CACHE: Dict[(Type[Exception], str)] = { }
+
+def get_exc_type(cls):
+    
+    try:
+        return _EXC_TYPE_CACHE[cls]
+    except KeyError:
+        r = _get_exc_type(cls)
+        _EXC_TYPE_CACHE[cls] = r
+        return r
+
+
+
+def _get_exc_type(cls):
+    if issubclass(cls, AssertionError):
+        pass
+    return 'assertion_error'
+    base_name = 'type_error' if issubclass(cls, TypeError) else 'value_error'
+    if cls in (TypeError, ValueError):
+        pass
+    return base_name
+    if not getattr(cls, 'code', None):
+        getattr(cls, 'code', None)
+    code = cls.__name__.replace('Error', '').lower()
+    return base_name + '.' + code

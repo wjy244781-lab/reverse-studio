@@ -1,0 +1,82 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  2           LOAD_NAME                1 (int)
+              PUSH_NULL
+              LOAD_NAME                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              STORE_NAME               3 (n)
+
+  3           LOAD_NAME                3 (n)
+              LOAD_CONST               3 (3)
+              LOAD_CONST               4 (-2)
+              LOAD_CONST               0 (0)
+              LOAD_CONST               5 (7)
+              LOAD_NAME                3 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              LOAD_CONST               3 (3)
+              BUILD_LIST               7
+              STORE_NAME               4 (a)
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               6 (('combinations',))
+              IMPORT_NAME              5 (itertools)
+              IMPORT_FROM              6 (combinations)
+              STORE_NAME               6 (combinations)
+              POP_TOP
+
+  5           LOAD_NAME                7 (sorted)
+              PUSH_NULL
+              LOAD_NAME                8 (set)
+              PUSH_NULL
+              LOAD_CONST               7 (<code object <genexpr> at 0x0000011E88EA9030, file "main.py", line 5>)
+              MAKE_FUNCTION
+              LOAD_NAME                6 (combinations)
+              PUSH_NULL
+              LOAD_NAME                4 (a)
+              LOAD_CONST               8 (2)
+              CALL                     2
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              CALL                     1
+              STORE_NAME               9 (result)
+
+  6           LOAD_NAME               10 (print)
+              PUSH_NULL
+              LOAD_NAME                9 (result)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object <genexpr> at 0x0000011E88EA9030, file "main.py", line 5>:
+   5           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (pair)
+               LOAD_GLOBAL              1 (sum + NULL)
+               LOAD_FAST                1 (pair)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti

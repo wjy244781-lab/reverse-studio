@@ -1,0 +1,738 @@
+from sympy.core import Add, Expr, Mul, S, sympify
+from sympy.core.function import _mexpand, count_ops, expand_mul
+from sympy.core.sorting import default_sort_key
+from sympy.core.symbol import Dummy
+from sympy.functions import root, sign, sqrt
+from sympy.polys import Poly, PolynomialError
+
+def is_sqrt(expr):
+    '''Return True if expr is a sqrt, otherwise False.'''
+    if expr.is_Pow:
+        expr.is_Pow
+        if expr.exp.is_Rational:
+            expr.exp.is_Rational
+    return abs(expr.exp) is S.Half
+
+
+def sqrt_depth(p):
+    '''Return the maximum depth of any square root argument of p.
+
+>>> from sympy.functions.elementary.miscellaneous import sqrt
+>>> from sympy.simplify.sqrtdenest import sqrt_depth
+
+Neither of these square roots contains any other square roots
+so the depth is 1:
+
+>>> sqrt_depth(1 + sqrt(2)*(1 + sqrt(3)))
+1
+
+The sqrt(3) is contained within a square root so the depth is
+2:
+
+>>> sqrt_depth(1 + sqrt(2)*sqrt(1 + sqrt(3)))
+2
+'''
+    if p is S.ImaginaryUnit:
+        pass
+    return 1
+    if p.is_Atom:
+        pass
+    return 0
+    if p.is_Add or p.is_Mul:
+        pass
+    return max(        (sqrt_depth(x) for x in .0)
+)
+    if is_sqrt(p):
+        pass
+    return sqrt_depth(p.base) + 1
+    return 0
+
+
+def is_algebraic(p):
+    '''Return True if p is comprised of only Rationals or square roots
+of Rationals and algebraic operations.
+
+Examples
+========
+
+>>> from sympy.functions.elementary.miscellaneous import sqrt
+>>> from sympy.simplify.sqrtdenest import is_algebraic
+>>> from sympy import cos
+>>> is_algebraic(sqrt(2)*(3/(sqrt(7) + sqrt(5)*sqrt(2))))
+True
+>>> is_algebraic(sqrt(2)*(3/(sqrt(7) + sqrt(5)*cos(2))))
+False
+'''
+    if p.is_Rational:
+        pass
+    return True
+    if p.is_Atom:
+        pass
+    return False
+    if (is_sqrt(p) or p.is_Pow) and p.exp.is_Integer:
+        pass
+    return is_algebraic(p.base)
+    if p.is_Add or p.is_Mul:
+        pass
+    return all(        (is_algebraic(x) for x in .0)
+)
+    return False
+
+
+def _subsets(n):
+    '''
+Returns all possible subsets of the set (0, 1, ..., n-1) except the
+empty set, listed in reversed lexicographical order according to binary
+representation, so that the case of the fourth root is treated last.
+
+Examples
+========
+
+>>> from sympy.simplify.sqrtdenest import _subsets
+>>> _subsets(2)
+[[1, 0], [0, 1], [1, 1]]
+
+'''
+    if n == 1:
+        a = [
+            [
+                1]]
+    return a
+    if n == 2:
+        a = [
+            [
+                1,
+                0],
+            [
+                0,
+                1],
+            [
+                1,
+                1]]
+    return a
+    if n == 3:
+        a = [
+            [
+                1,
+                0,
+                0],
+            [
+                0,
+                1,
+                0],
+            [
+                1,
+                1,
+                0],
+            [
+                0,
+                0,
+                1],
+            [
+                1,
+                0,
+                1],
+            [
+                0,
+                1,
+                1],
+            [
+                1,
+                1,
+                1]]
+    return a
+    b = _subsets(n - 1)
+    a0 = [ x + [
+        0] for x in b ]
+    a1 = [ x + [
+        1] for x in b ]
+    a = a0 + [
+        [
+            0] * (n - 1) + [
+            1]] + a1
+    return a
+
+
+def sqrtdenest(expr, max_iter = 3):
+    """Denests sqrts in an expression that contain other square roots
+if possible, otherwise returns the expr unchanged. This is based on the
+algorithms of [1].
+
+Examples
+========
+
+>>> from sympy.simplify.sqrtdenest import sqrtdenest
+>>> from sympy import sqrt
+>>> sqrtdenest(sqrt(5 + 2 * sqrt(6)))
+sqrt(2) + sqrt(3)
+
+See Also
+========
+
+sympy.solvers.solvers.unrad
+
+References
+==========
+
+.. [1] https://web.archive.org/web/20210806201615/https://researcher.watson.ibm.com/researcher/files/us-fagin/symb85.pdf
+
+.. [2] D. J. Jeffrey and A. D. Rich, 'Symplifying Square Roots of Square Roots
+       by Denesting' (available at https://www.cybertester.com/data/denest.pdf)
+
+"""
+    expr = expand_mul(expr)
+    for i in range(max_iter):
+        z = _sqrtdenest0(expr)
+        if expr == z:
+            range(max_iter)
+        return expr
+        expr = z
+    return expr
+
+
+def _sqrt_match(p):
+    '''Return [a, b, r] for p.match(a + b*sqrt(r)) where, in addition to
+matching, sqrt(r) also has then maximal sqrt_depth among addends of p.
+
+Examples
+========
+
+>>> from sympy.functions.elementary.miscellaneous import sqrt
+>>> from sympy.simplify.sqrtdenest import _sqrt_match
+>>> _sqrt_match(1 + sqrt(2) + sqrt(2)*sqrt(3) +  2*sqrt(1+sqrt(5)))
+[1 + sqrt(2) + sqrt(6), 2, 1 + sqrt(5)]
+'''
+    split_surds = split_surds
+    import sympy.simplify.radsimp
+    p = _mexpand(p)
+    if p.is_Number:
+        res = (p, S.Zero, S.Zero)
+    elif p.is_Add:
+        pargs = p.args(key = default_sort_key)
+        sqargs = [ x ** 2 for x in pargs ]
+        if all(            (sq.is_positive for sq in .0 if sq.is_Rational)
+):
+            (r, b, a) = split_surds(p)
+            res = (a, b, r)
+        return list(res)
+        v = [ (sqrt_depth(x), x, i) for i, x in enumerate(pargs) ]
+        nmax = v(key = default_sort_key)
+        if nmax[0] == 0:
+            res = []
+        else:
+            (depth, _, i) = nmax
+            r = pargs.pop(i)
+            v.pop(i)
+            b = S.One
+            if r.is_Mul:
+                bv = []
+                rv = []
+                for None in r.args:
+                    if sqrt_depth(x) < depth:
+                        bv.append(x)
+                        continue
+                max
+                b = Mul._from_args(bv)
+            r = Mul._from_args(rv)
+            a1 = []
+            b1 = [
+                b]
+            for x1 in v:
+                if x[0] < depth:
+                    a1.append(x[1])
+                    continue
+                if x1 == r:
+                    b1.append(1)
+                    continue
+                if x1.is_Mul:
+                    x1args = list(x1.args)
+                    if r in x1args:
+                        x1args.remove(r)
+                        b1.append(Mul(*x1args))
+                        continue
+                    a1.append(x[1])
+                    continue
+                a1.append(x[1])
+            sorted
+            a = Add(*a1)
+            b = Add(*b1)
+            res = (a, b, r ** 2)
+    else:
+        (b, r) = p.as_coeff_Mul()
+    return list(res)
+    sorted if is_sqrt(r) else max
+
+
+class SqrtdenestStopIteration(StopIteration):
+    pass
+
+
+def _sqrtdenest0(expr):
+    '''Returns expr after denesting its arguments.'''
+    if is_sqrt(expr):
+        (n, d) = expr.as_numer_denom()
+        if d is S.One:
+            if n.base.is_Add:
+                args = n.base.args(key = default_sort_key)
+                if len(args) > 2 and all(                    ((x ** 2).is_Integer for x in .0)
+):
+                    
+                    try:
+                        return _sqrtdenest_rec(n)
+                        expr = sqrt(_mexpand(Add(*[ _sqrtdenest0(x) for None in args ])))
+                        return _sqrtdenest1(expr)
+                        (n, d) = [ _sqrtdenest0(i) for None in (n, d) ]
+                        return n / d
+                        if isinstance(expr, Add):
+                            cs = []
+                            args = []
+                            for arg in expr.args:
+                                (c, a) = arg.as_coeff_Mul()
+                                cs.append(c)
+                                args.append(a)
+                            sorted
+                            if all(                                (c.is_Rational for c in .0)
+) and all(                                (is_sqrt(arg) for arg in .0)
+):
+                                pass
+                        return _sqrt_ratcomb(cs, args)
+                        if isinstance(expr, Expr):
+                            args = expr.args
+                            if args:
+                                pass
+                        return expr.func(*[ _sqrtdenest0(a) for None in args ])
+                        return expr
+                    except SqrtdenestStopIteration:
+                        continue
+
+
+
+def _sqrtdenest_rec(expr):
+    '''Helper that denests the square root of three or more surds.
+
+Explanation
+===========
+
+It returns the denested expression; if it cannot be denested it
+throws SqrtdenestStopIteration
+
+Algorithm: expr.base is in the extension Q_m = Q(sqrt(r_1),..,sqrt(r_k));
+split expr.base = a + b*sqrt(r_k), where `a` and `b` are on
+Q_(m-1) = Q(sqrt(r_1),..,sqrt(r_(k-1))); then a**2 - b**2*r_k is
+on Q_(m-1); denest sqrt(a**2 - b**2*r_k) and so on.
+See [1], section 6.
+
+Examples
+========
+
+>>> from sympy import sqrt
+>>> from sympy.simplify.sqrtdenest import _sqrtdenest_rec
+>>> _sqrtdenest_rec(sqrt(-72*sqrt(2) + 158*sqrt(5) + 498))
+-sqrt(10) + sqrt(2) + 9 + 9*sqrt(5)
+>>> w=-6*sqrt(55)-6*sqrt(35)-2*sqrt(22)-2*sqrt(14)+2*sqrt(77)+6*sqrt(10)+65
+>>> _sqrtdenest_rec(sqrt(w))
+-sqrt(11) - sqrt(7) + sqrt(2) + 3*sqrt(5)
+'''
+    radsimp = radsimp
+    rad_rationalize = rad_rationalize
+    split_surds = split_surds
+    import sympy.simplify.radsimp
+    if not expr.is_Pow:
+        pass
+    return sqrtdenest(expr)
+    if expr.base < 0:
+        pass
+    return sqrt(-1) * _sqrtdenest_rec(sqrt(-(expr.base)))
+    (g, a, b) = split_surds(expr.base)
+    a = a * sqrt(g)
+    if a < b:
+        pass
+    (a, b) = (b, a)
+    c2 = _mexpand(a ** 2 - b ** 2)
+    if len(c2.args) > 2:
+        (g, a1, b1) = split_surds(c2)
+        a1 = a1 * sqrt(g)
+        if a1 < b1:
+            pass
+        (a1, b1) = (b1, a1)
+        c2_1 = _mexpand(a1 ** 2 - b1 ** 2)
+        c_1 = _sqrtdenest_rec(sqrt(c2_1))
+        d_1 = _sqrtdenest_rec(sqrt(a1 + c_1))
+        (num, den) = rad_rationalize(b1, d_1)
+        c = _mexpand(d_1 / sqrt(2) + num / (den * sqrt(2)))
+    else:
+        c = _sqrtdenest1(sqrt(c2))
+    if sqrt_depth(c) > 1:
+        pass
+    raise SqrtdenestStopIteration
+    ac = a + c
+    if len(ac.args) >= len(expr.args) and count_ops(ac) >= count_ops(expr.base):
+        pass
+    raise SqrtdenestStopIteration
+    d = sqrtdenest(sqrt(ac))
+    if sqrt_depth(d) > 1:
+        pass
+    raise SqrtdenestStopIteration
+    (num, den) = rad_rationalize(b, d)
+    r = d / sqrt(2) + num / (den * sqrt(2))
+    r = radsimp(r)
+    return _mexpand(r)
+
+
+def _sqrtdenest1(expr, denester = True):
+    '''Return denested expr after denesting with simpler methods or, that
+failing, using the denester.'''
+    radsimp = radsimp
+    import sympy.simplify.simplify
+    if not is_sqrt(expr):
+        pass
+    return expr
+    a = expr.base
+    if a.is_Atom:
+        pass
+    return expr
+    val = _sqrt_match(a)
+    if not val:
+        pass
+    return expr
+    (a, b, r) = val
+    d2 = _mexpand(a ** 2 - b ** 2 * r)
+    if d2.is_Rational:
+        if d2.is_positive:
+            z = _sqrt_numeric_denest(a, b, r, d2)
+            if z is not None:
+                pass
+            return z
+    else:
+        dr2 = _mexpand(-d2 * r)
+        dr = sqrt(dr2)
+        if dr.is_Rational:
+            z = _sqrt_numeric_denest(_mexpand(b * r), a, r, dr2)
+            if z is not None:
+                pass
+        return z / root(r, 4)
+    z = _sqrt_symbolic_denest(a, b, r)
+
+
+def _sqrt_symbolic_denest(a, b, r):
+    """Given an expression, sqrt(a + b*sqrt(b)), return the denested
+expression or None.
+
+Explanation
+===========
+
+If r = ra + rb*sqrt(rr), try replacing sqrt(rr) in ``a`` with
+(y**2 - ra)/rb, and if the result is a quadratic, ca*y**2 + cb*y + cc, and
+(cb + b)**2 - 4*ca*cc is 0, then sqrt(a + b*sqrt(r)) can be rewritten as
+sqrt(ca*(sqrt(r) + (cb + b)/(2*ca))**2).
+
+Examples
+========
+
+>>> from sympy.simplify.sqrtdenest import _sqrt_symbolic_denest, sqrtdenest
+>>> from sympy import sqrt, Symbol
+>>> from sympy.abc import x
+
+>>> a, b, r = 16 - 2*sqrt(29), 2, -10*sqrt(29) + 55
+>>> _sqrt_symbolic_denest(a, b, r)
+sqrt(11 - 2*sqrt(29)) + sqrt(5)
+
+If the expression is numeric, it will be simplified:
+
+>>> w = sqrt(sqrt(sqrt(3) + 1) + 1) + 1 + sqrt(2)
+>>> sqrtdenest(sqrt((w**2).expand()))
+1 + sqrt(2) + sqrt(1 + sqrt(1 + sqrt(3)))
+
+Otherwise, it will only be simplified if assumptions allow:
+
+>>> w = w.subs(sqrt(3), sqrt(x + 3))
+>>> sqrtdenest(sqrt((w**2).expand()))
+sqrt((sqrt(sqrt(sqrt(x + 3) + 1) + 1) + 1 + sqrt(2))**2)
+
+Notice that the argument of the sqrt is a square. If x is made positive
+then the sqrt of the square is resolved:
+
+>>> _.subs(x, Symbol('x', positive=True))
+sqrt(sqrt(sqrt(x + 3) + 1) + 1) + 1 + sqrt(2)
+"""
+    (a, b, r) = map(sympify, (a, b, r))
+    rval = _sqrt_match(r)
+    if not rval:
+        pass
+    return None
+    (ra, rb, rr) = rval
+    if rb:
+        y = 'y'(positive = True)
+        
+        try:
+            newa = Poly(a.subs(sqrt(rr), (y ** 2 - ra) / rb), y)
+            if newa.degree() == 2:
+                (ca, cb, cc) = newa.all_coeffs()
+                cb += b
+                if _mexpand(cb ** 2 - 4 * ca * cc).equals(0):
+                    z = sqrt(ca * (sqrt(r) + cb / (2 * ca)) ** 2)
+                    if z.is_number:
+                        pass
+                    z = _mexpand(Mul._from_args(z.as_content_primitive()))
+                return z
+            return None
+            return None
+            return None
+        except PolynomialError:
+            return None
+
+
+
+def _sqrt_numeric_denest(a, b, r, d2):
+    '''Helper that denest
+$\\sqrt{a + b \\sqrt{r}}, d^2 = a^2 - b^2 r > 0$
+
+If it cannot be denested, it returns ``None``.
+'''
+    d = sqrt(d2)
+    s = a + d
+    if sqrt_depth(s) < sqrt_depth(r) + 1 or (s ** 2).is_Rational:
+        (s1, s2) = (sign(s), sign(b))
+        if s1 == s2 and s2 == -1:
+            pass
+        
+    else:
+        (s2, s1) = (1, 1)
+    res = (s1 * sqrt(a + d) + s2 * sqrt(a - d)) * sqrt(2) / 2
+    return res.expand()
+
+
+def sqrt_biquadratic_denest(expr, a, b, r, d2):
+    '''denest expr = sqrt(a + b*sqrt(r))
+where a, b, r are linear combinations of square roots of
+positive rationals on the rationals (SQRR) and r > 0, b != 0,
+d2 = a**2 - b**2*r > 0
+
+If it cannot denest it returns None.
+
+Explanation
+===========
+
+Search for a solution A of type SQRR of the biquadratic equation
+4*A**4 - 4*a*A**2 + b**2*r = 0                               (1)
+sqd = sqrt(a**2 - b**2*r)
+Choosing the sqrt to be positive, the possible solutions are
+A = sqrt(a/2 +/- sqd/2)
+Since a, b, r are SQRR, then a**2 - b**2*r is a SQRR,
+so if sqd can be denested, it is done by
+_sqrtdenest_rec, and the result is a SQRR.
+Similarly for A.
+Examples of solutions (in both cases a and sqd are positive):
+
+  Example of expr with solution sqrt(a/2 + sqd/2) but not
+  solution sqrt(a/2 - sqd/2):
+  expr = sqrt(-sqrt(15) - sqrt(2)*sqrt(-sqrt(5) + 5) - sqrt(3) + 8)
+  a = -sqrt(15) - sqrt(3) + 8; sqd = -2*sqrt(5) - 2 + 4*sqrt(3)
+
+  Example of expr with solution sqrt(a/2 - sqd/2) but not
+  solution sqrt(a/2 + sqd/2):
+  w = 2 + r2 + r3 + (1 + r3)*sqrt(2 + r2 + 5*r3)
+  expr = sqrt((w**2).expand())
+  a = 4*sqrt(6) + 8*sqrt(2) + 47 + 28*sqrt(3)
+  sqd = 29 + 20*sqrt(3)
+
+Define B = b/2*A; eq.(1) implies a = A**2 + B**2*r; then
+expr**2 = a + b*sqrt(r) = (A + B*sqrt(r))**2
+
+Examples
+========
+
+>>> from sympy import sqrt
+>>> from sympy.simplify.sqrtdenest import _sqrt_match, sqrt_biquadratic_denest
+>>> z = sqrt((2*sqrt(2) + 4)*sqrt(2 + sqrt(2)) + 5*sqrt(2) + 8)
+>>> a, b, r = _sqrt_match(z**2)
+>>> d2 = a**2 - b**2*r
+>>> sqrt_biquadratic_denest(z, a, b, r, d2)
+sqrt(2) + sqrt(sqrt(2) + 2) + 2
+'''
+    radsimp = radsimp
+    rad_rationalize = rad_rationalize
+    import sympy.simplify.radsimp
+    if r <= 0 and d2 < 0 and b and sqrt_depth(expr.base) < 2:
+        pass
+    return None
+    for x in (a, b, r):
+        for y in x.args:
+            y2 = y ** 2
+            if y2.is_Integer and y2.is_positive:
+                continue
+            x.args
+            (a, b, r)
+            return None
+    sqd = _mexpand(sqrtdenest(sqrt(radsimp(d2))))
+    if sqrt_depth(sqd) > 1:
+        pass
+    return None
+    (x1, x2) = [
+        a / 2 + sqd / 2,
+        a / 2 - sqd / 2]
+    for x in (x1, x2):
+        A = sqrtdenest(sqrt(x))
+        if sqrt_depth(A) > 1:
+            continue
+        (Bn, Bd) = rad_rationalize(b, _mexpand(2 * A))
+        B = Bn / Bd
+        z = A + B * sqrt(r)
+        if z < 0:
+            pass
+        z = -z
+        (x1, x2)
+        return _mexpand(z)
+
+
+def _denester(nested, av0, h, max_depth_level):
+    """Denests a list of expressions that contain nested square roots.
+
+Explanation
+===========
+
+Algorithm based on <http://www.almaden.ibm.com/cs/people/fagin/symb85.pdf>.
+
+It is assumed that all of the elements of 'nested' share the same
+bottom-level radicand. (This is stated in the paper, on page 177, in
+the paragraph immediately preceding the algorithm.)
+
+When evaluating all of the arguments in parallel, the bottom-level
+radicand only needs to be denested once. This means that calling
+_denester with x arguments results in a recursive invocation with x+1
+arguments; hence _denester has polynomial complexity.
+
+However, if the arguments were evaluated separately, each call would
+result in two recursive invocations, and the algorithm would have
+exponential complexity.
+
+This is discussed in the paper in the middle paragraph of page 179.
+"""
+    radsimp = radsimp
+    import sympy.simplify.simplify
+    if h > max_depth_level:
+        pass
+    return (None, None)
+    if av0[1] is None:
+        pass
+    return (None, None)
+    if av0[0] is None and all(        (n.is_Number for n in .0)
+):
+        for p in _subsets(len(nested)):
+            f = None
+            if f.count(1) > 1 and f[-1]:
+                pass
+            p = -p
+            sqp = sqrt(p)
+            if not sqp.is_Rational:
+                continue
+            _subsets(len(nested))
+            return (sqp, f)
+    return (sqrt(nested[-1]), [
+        0] * len(nested))
+    R = None
+    if av0[0] is not None:
+        values = [
+            av0[:2]]
+        R = av0[2]
+        nested2 = [
+            av0[3],
+            R]
+        av0[0] = None
+    else:
+        values = list(filter(None, [ _sqrt_match(expr) for None in nested ]))
+        for v in values:
+            if not v[2]:
+                continue
+            if R is not None:
+                if R != v[2]:
+                    av0[1] = None
+                    values
+                return (None, None)
+            R = v[2]
+        if R is None:
+            pass
+        return (sqrt(nested[-1]), [
+            0] * len(nested))
+        nested2 = [ _mexpand(v[0] ** 2) - _mexpand(R * v[1] ** 2) for None in values ] + [
+            R]
+    (d, f) = _denester(nested2, av0, h + 1, max_depth_level)
+    if not f:
+        pass
+    return (None, None)
+    if not any(        (f[i] for i in .0)
+):
+        pass
+    return (sqrt(v[0] + _mexpand(v[1] * d)), f)
+    p = Mul(*[ nested[i] for None in range(len(nested)) if f[i] ])
+    if 1 in f and f.index(1) < len(nested) - 1 and f[len(nested) - 1]:
+        v[0] = -v[0]
+        v[1] = -v[1]
+    if not f[len(nested)]:
+        vad = _mexpand(v[0] + d)
+        if vad <= 0:
+            pass
+        return (sqrt(nested[-1]), [
+            0] * len(nested))
+    if not sqrt_depth(vad) <= sqrt_depth(R) + 1 and (vad ** 2).is_Number:
+        av0[1] = None
+    return (None, None)
+    sqvad = sqrt(vad)(denester = False)
+    if not sqrt_depth(sqvad) <= sqrt_depth(R) + 1:
+        av0[1] = None
+    return (None, None)
+    sqvad1 = radsimp(1 / sqvad)
+    res = _mexpand(sqvad / sqrt(2) + v[1] * sqrt(R) * sqvad1 / sqrt(2))
+    return (res, f)
+    s2 = _mexpand(v[1] * R) + d
+    if s2 <= 0:
+        pass
+    return (sqrt(nested[-1]), [
+        0] * len(nested))
+    s = sqrt(s2)
+    FR = root(_mexpand(R), 4)
+    return (_mexpand(s / (sqrt(2) * FR) + v[0] * FR / (sqrt(2) * s)), f)
+    _sqrtdenest1
+
+
+def _sqrt_ratcomb(cs, args):
+    '''Denest rational combinations of radicals.
+
+Based on section 5 of [1].
+
+Examples
+========
+
+>>> from sympy import sqrt
+>>> from sympy.simplify.sqrtdenest import sqrtdenest
+>>> z = sqrt(1+sqrt(3)) + sqrt(3+3*sqrt(3)) - sqrt(10+6*sqrt(3))
+>>> sqrtdenest(z)
+0
+'''
+    radsimp = radsimp
+    import sympy.simplify.radsimp
+    
+    def find(a):
+        n = len(a)
+        for i in range(n - 1):
+            for j in range(i + 1, n):
+                s1 = a[i].base
+                s2 = a[j].base
+                p = _mexpand(s1 * s2)
+                s = sqrtdenest(sqrt(p))
+                if not s != sqrt(p):
+                    continue
+                range(i + 1, n)
+                range(n - 1)
+                return (s, i, j)
+
+    indices = find(args)
+    if indices is None:
+        pass
+    return Add(*[ c * arg for c, arg in zip(cs, args) ])
+    (s, i1, i2) = indices
+    c2 = cs.pop(i2)
+    args.pop(i2)
+    a1 = args[i1]
+    cs[i1] += radsimp(c2 * s / a1.base)
+    return _sqrt_ratcomb(cs, args)

@@ -1,0 +1,793 @@
+  0           RESUME                   0
+
+  3           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (('defaultdict',))
+              IMPORT_NAME              0 (collections)
+              IMPORT_FROM              1 (defaultdict)
+              STORE_NAME               1 (defaultdict)
+              POP_TOP
+
+  4           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('chain',))
+              IMPORT_NAME              2 (itertools)
+              IMPORT_FROM              3 (chain)
+              STORE_NAME               3 (chain)
+              POP_TOP
+
+  5           LOAD_CONST               0 (0)
+              LOAD_CONST               3 (('itemgetter',))
+              IMPORT_NAME              4 (operator)
+              IMPORT_FROM              5 (itemgetter)
+              STORE_NAME               5 (itemgetter)
+              POP_TOP
+
+  7           LOAD_CONST               0 (0)
+              LOAD_CONST               4 (('Serialisable',))
+              IMPORT_NAME              6 (openpyxl.descriptors.serialisable)
+              IMPORT_FROM              7 (Serialisable)
+              STORE_NAME               7 (Serialisable)
+              POP_TOP
+
+  8           LOAD_CONST               0 (0)
+              LOAD_CONST               5 (('Bool', 'NoneSet', 'String', 'Sequence', 'Alias', 'Integer', 'Convertible'))
+              IMPORT_NAME              8 (openpyxl.descriptors)
+              IMPORT_FROM              9 (Bool)
+              STORE_NAME               9 (Bool)
+              IMPORT_FROM             10 (NoneSet)
+              STORE_NAME              10 (NoneSet)
+              IMPORT_FROM             11 (String)
+              STORE_NAME              11 (String)
+              IMPORT_FROM             12 (Sequence)
+              STORE_NAME              12 (Sequence)
+              IMPORT_FROM             13 (Alias)
+              STORE_NAME              13 (Alias)
+              IMPORT_FROM             14 (Integer)
+              STORE_NAME              14 (Integer)
+              IMPORT_FROM             15 (Convertible)
+              STORE_NAME              15 (Convertible)
+              POP_TOP
+
+ 17           LOAD_CONST               0 (0)
+              LOAD_CONST               6 (('NestedText',))
+              IMPORT_NAME             16 (openpyxl.descriptors.nested)
+              IMPORT_FROM             17 (NestedText)
+              STORE_NAME              17 (NestedText)
+              POP_TOP
+
+ 19           LOAD_CONST               0 (0)
+              LOAD_CONST               7 (('rows_from_range', 'coordinate_to_tuple', 'get_column_letter'))
+              IMPORT_NAME             18 (openpyxl.utils)
+              IMPORT_FROM             19 (rows_from_range)
+              STORE_NAME              19 (rows_from_range)
+              IMPORT_FROM             20 (coordinate_to_tuple)
+              STORE_NAME              20 (coordinate_to_tuple)
+              IMPORT_FROM             21 (get_column_letter)
+              STORE_NAME              21 (get_column_letter)
+              POP_TOP
+
+ 26           LOAD_CONST              17 (((),))
+              LOAD_CONST               8 (<code object collapse_cell_addresses at 0x00000239BBE30480, file "openpyxl/worksheet/datavalidation.py", line 26>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              22 (collapse_cell_addresses)
+
+ 59           LOAD_CONST               9 (<code object expand_cell_ranges at 0x00000239BC0CB340, file "openpyxl/worksheet/datavalidation.py", line 59>)
+              MAKE_FUNCTION
+              STORE_NAME              23 (expand_cell_ranges)
+
+ 71           LOAD_CONST              10 (1)
+              LOAD_CONST              11 (('MultiCellRange',))
+              IMPORT_NAME             24 (cell_range)
+              IMPORT_FROM             25 (MultiCellRange)
+              STORE_NAME              25 (MultiCellRange)
+              POP_TOP
+
+ 74           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              12 (<code object DataValidation at 0x00000239BBF2E5D0, file "openpyxl/worksheet/datavalidation.py", line 74>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 ('DataValidation')
+              LOAD_NAME                7 (Serialisable)
+              CALL                     3
+              STORE_NAME              26 (DataValidation)
+
+156           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              14 (<code object DataValidationList at 0x00000239BC11CB30, file "openpyxl/worksheet/datavalidation.py", line 156>)
+              MAKE_FUNCTION
+              LOAD_CONST              15 ('DataValidationList')
+              LOAD_NAME                7 (Serialisable)
+              CALL                     3
+              STORE_NAME              27 (DataValidationList)
+              RETURN_CONST            16 (None)
+
+Disassembly of <code object collapse_cell_addresses at 0x00000239BBE30480, file "openpyxl/worksheet/datavalidation.py", line 26>:
+ 26           RESUME                   0
+
+ 37           LOAD_GLOBAL              1 (list + NULL)
+              LOAD_FAST                1 (input_ranges)
+              CALL                     1
+              STORE_FAST               2 (ranges)
+
+ 40           LOAD_CONST               1 (<code object <genexpr> at 0x00000239BC12A730, file "openpyxl/worksheet/datavalidation.py", line 40>)
+              MAKE_FUNCTION
+              LOAD_FAST                0 (cells)
+              GET_ITER
+              CALL                     0
+              STORE_FAST               3 (raw_coords)
+
+ 43           LOAD_GLOBAL              3 (defaultdict + NULL)
+              LOAD_GLOBAL              0 (list)
+              CALL                     1
+              STORE_FAST               4 (grouped_coords)
+
+ 44           LOAD_GLOBAL              5 (sorted + NULL)
+              LOAD_FAST                3 (raw_coords)
+              LOAD_GLOBAL              7 (itemgetter + NULL)
+              LOAD_CONST               2 (1)
+              CALL                     1
+              LOAD_CONST               3 (('key',))
+              CALL_KW                  2
+              GET_ITER
+      L1:     FOR_ITER                24 (to L2)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (row, col)
+
+ 45           LOAD_FAST_LOAD_FAST     70 (grouped_coords, col)
+              BINARY_SUBSCR
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                5 (row)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           26 (to L1)
+
+ 44   L2:     END_FOR
+              POP_TOP
+
+ 48           LOAD_FAST                4 (grouped_coords)
+              LOAD_ATTR               11 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L3:     FOR_ITER                90 (to L5)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   96 (col, cells)
+
+ 49           LOAD_GLOBAL             13 (get_column_letter + NULL)
+              LOAD_FAST                6 (col)
+              CALL                     1
+              STORE_FAST               6 (col)
+
+ 50           LOAD_CONST               4 ('{0}{1}:{2}{3}')
+              STORE_FAST               7 (fmt)
+
+ 51           LOAD_GLOBAL             15 (len + NULL)
+              LOAD_FAST                0 (cells)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L4)
+
+ 52           LOAD_CONST               5 ('{0}{1}')
+              STORE_FAST               7 (fmt)
+
+ 53   L4:     LOAD_FAST                7 (fmt)
+              LOAD_ATTR               17 (format + NULL|self)
+              LOAD_FAST                6 (col)
+              LOAD_GLOBAL             19 (min + NULL)
+              LOAD_FAST                0 (cells)
+              CALL                     1
+              LOAD_FAST                6 (col)
+              LOAD_GLOBAL             21 (max + NULL)
+              LOAD_FAST                0 (cells)
+              CALL                     1
+              CALL                     4
+              STORE_FAST               8 (r)
+
+ 54           LOAD_FAST                2 (ranges)
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                8 (r)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           92 (to L3)
+
+ 48   L5:     END_FOR
+              POP_TOP
+
+ 56           LOAD_CONST               6 (' ')
+              LOAD_ATTR               23 (join + NULL|self)
+              LOAD_FAST                2 (ranges)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000239BC12A730, file "openpyxl/worksheet/datavalidation.py", line 40>:
+  40           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (cell)
+               LOAD_GLOBAL              1 (coordinate_to_tuple + NULL)
+               LOAD_FAST                1 (cell)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object expand_cell_ranges at 0x00000239BC0CB340, file "openpyxl/worksheet/datavalidation.py", line 59>:
+ 59           RESUME                   0
+
+ 66           LOAD_CONST               1 (<code object <genexpr> at 0x00000239BC129030, file "openpyxl/worksheet/datavalidation.py", line 66>)
+              MAKE_FUNCTION
+              LOAD_FAST                0 (range_string)
+              LOAD_ATTR                1 (split + NULL|self)
+              CALL                     0
+              GET_ITER
+              CALL                     0
+              STORE_FAST               1 (rows)
+
+ 67           LOAD_CONST               2 (<code object <genexpr> at 0x00000239BC12A830, file "openpyxl/worksheet/datavalidation.py", line 67>)
+              MAKE_FUNCTION
+              LOAD_FAST                1 (rows)
+              GET_ITER
+              CALL                     0
+              STORE_FAST               2 (cells)
+
+ 68           LOAD_GLOBAL              3 (set + NULL)
+              LOAD_GLOBAL              5 (chain + NULL)
+              LOAD_FAST                2 (cells)
+              CALL_FUNCTION_EX         0
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x00000239BC129030, file "openpyxl/worksheet/datavalidation.py", line 66>:
+  66           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (rs)
+               LOAD_GLOBAL              1 (rows_from_range + NULL)
+               LOAD_FAST                1 (rs)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x00000239BC12A830, file "openpyxl/worksheet/datavalidation.py", line 67>:
+  67           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                13 (to L3)
+               STORE_FAST               1 (row)
+               LOAD_GLOBAL              1 (chain + NULL)
+               LOAD_FAST                1 (row)
+               CALL_FUNCTION_EX         0
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           15 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti
+
+Disassembly of <code object DataValidation at 0x00000239BBF2E5D0, file "openpyxl/worksheet/datavalidation.py", line 74>:
+ 74           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('DataValidation')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (74)
+              STORE_NAME               3 (__firstlineno__)
+
+ 76           LOAD_CONST               2 ('dataValidation')
+              STORE_NAME               4 (tagname)
+
+ 78           LOAD_NAME                5 (Convertible)
+              PUSH_NULL
+              LOAD_NAME                6 (MultiCellRange)
+              LOAD_CONST               3 (('expected_type',))
+              CALL_KW                  1
+              STORE_NAME               7 (sqref)
+
+ 79           LOAD_NAME                8 (Alias)
+              PUSH_NULL
+              LOAD_CONST               4 ('sqref')
+              CALL                     1
+              STORE_NAME               9 (cells)
+
+ 80           LOAD_NAME                8 (Alias)
+              PUSH_NULL
+              LOAD_CONST               4 ('sqref')
+              CALL                     1
+              STORE_NAME              10 (ranges)
+
+ 82           LOAD_NAME               11 (Bool)
+              PUSH_NULL
+              LOAD_CONST               5 (True)
+              LOAD_CONST               6 (('allow_none',))
+              CALL_KW                  1
+              STORE_NAME              12 (showDropDown)
+
+ 83           LOAD_NAME                8 (Alias)
+              PUSH_NULL
+              LOAD_CONST               7 ('showDropDown')
+              CALL                     1
+              STORE_NAME              13 (hide_drop_down)
+
+ 84           LOAD_NAME               11 (Bool)
+              PUSH_NULL
+              LOAD_CONST               5 (True)
+              LOAD_CONST               6 (('allow_none',))
+              CALL_KW                  1
+              STORE_NAME              14 (showInputMessage)
+
+ 85           LOAD_NAME               11 (Bool)
+              PUSH_NULL
+              LOAD_CONST               5 (True)
+              LOAD_CONST               6 (('allow_none',))
+              CALL_KW                  1
+              STORE_NAME              15 (showErrorMessage)
+
+ 86           LOAD_NAME               11 (Bool)
+              PUSH_NULL
+              LOAD_CONST               5 (True)
+              LOAD_CONST               6 (('allow_none',))
+              CALL_KW                  1
+              STORE_NAME              16 (allowBlank)
+
+ 87           LOAD_NAME                8 (Alias)
+              PUSH_NULL
+              LOAD_CONST               8 ('allowBlank')
+              CALL                     1
+              STORE_NAME              17 (allow_blank)
+
+ 89           LOAD_NAME               18 (String)
+              PUSH_NULL
+              LOAD_CONST               5 (True)
+              LOAD_CONST               6 (('allow_none',))
+              CALL_KW                  1
+              STORE_NAME              19 (errorTitle)
+
+ 90           LOAD_NAME               18 (String)
+              PUSH_NULL
+              LOAD_CONST               5 (True)
+              LOAD_CONST               6 (('allow_none',))
+              CALL_KW                  1
+              STORE_NAME              20 (error)
+
+ 91           LOAD_NAME               18 (String)
+              PUSH_NULL
+              LOAD_CONST               5 (True)
+              LOAD_CONST               6 (('allow_none',))
+              CALL_KW                  1
+              STORE_NAME              21 (promptTitle)
+
+ 92           LOAD_NAME               18 (String)
+              PUSH_NULL
+              LOAD_CONST               5 (True)
+              LOAD_CONST               6 (('allow_none',))
+              CALL_KW                  1
+              STORE_NAME              22 (prompt)
+
+ 93           LOAD_NAME               23 (NestedText)
+              PUSH_NULL
+              LOAD_CONST               5 (True)
+              LOAD_NAME               24 (str)
+              LOAD_CONST               9 (('allow_none', 'expected_type'))
+              CALL_KW                  2
+              STORE_NAME              25 (formula1)
+
+ 94           LOAD_NAME               23 (NestedText)
+              PUSH_NULL
+              LOAD_CONST               5 (True)
+              LOAD_NAME               24 (str)
+              LOAD_CONST               9 (('allow_none', 'expected_type'))
+              CALL_KW                  2
+              STORE_NAME              26 (formula2)
+
+ 96           LOAD_NAME               27 (NoneSet)
+              PUSH_NULL
+              LOAD_CONST              10 (('whole', 'decimal', 'list', 'date', 'time', 'textLength', 'custom'))
+              LOAD_CONST              11 (('values',))
+              CALL_KW                  1
+              STORE_NAME              28 (type)
+
+ 98           LOAD_NAME               27 (NoneSet)
+              PUSH_NULL
+              LOAD_CONST              12 (('stop', 'warning', 'information'))
+              LOAD_CONST              11 (('values',))
+              CALL_KW                  1
+              STORE_NAME              29 (errorStyle)
+
+ 99           LOAD_NAME               27 (NoneSet)
+              PUSH_NULL
+              LOAD_CONST              13 (('noControl', 'off', 'on', 'disabled', 'hiragana', 'fullKatakana', 'halfKatakana', 'fullAlpha', 'halfAlpha', 'fullHangul', 'halfHangul'))
+              LOAD_CONST              11 (('values',))
+              CALL_KW                  1
+              STORE_NAME              30 (imeMode)
+
+102           LOAD_NAME               27 (NoneSet)
+              PUSH_NULL
+              LOAD_CONST              14 (('between', 'notBetween', 'equal', 'notEqual', 'lessThan', 'lessThanOrEqual', 'greaterThan', 'greaterThanOrEqual'))
+              LOAD_CONST              11 (('values',))
+              CALL_KW                  1
+              STORE_NAME              31 (operator)
+
+104           LOAD_NAME                8 (Alias)
+              PUSH_NULL
+              LOAD_CONST              15 ('type')
+              CALL                     1
+              STORE_NAME              32 (validation_type)
+
+107           NOP
+
+108           NOP
+
+109           NOP
+
+110           NOP
+
+111           NOP
+
+112           NOP
+
+113           NOP
+
+114           NOP
+
+115           NOP
+
+116           NOP
+
+117           NOP
+
+118           NOP
+
+119           NOP
+
+120           NOP
+
+121           NOP
+
+122           NOP
+
+106           LOAD_CONST              21 ((None, None, None, False, False, False, False, (), None, None, None, None, None, None, None, None))
+              LOAD_CONST              17 (<code object __init__ at 0x00000239BC01ED80, file "openpyxl/worksheet/datavalidation.py", line 106>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              33 (__init__)
+
+143           LOAD_CONST              18 (<code object add at 0x00000239BC0CB470, file "openpyxl/worksheet/datavalidation.py", line 143>)
+              MAKE_FUNCTION
+              STORE_NAME              34 (add)
+
+150           LOAD_CONST              19 (<code object __contains__ at 0x00000239BC186550, file "openpyxl/worksheet/datavalidation.py", line 150>)
+              MAKE_FUNCTION
+              STORE_NAME              35 (__contains__)
+              LOAD_CONST              20 (('allowBlank', 'error', 'errorStyle', 'errorTitle', 'formula1', 'formula2', 'imeMode', 'operator', 'prompt', 'promptTitle', 'showDropDown', 'showErrorMessage', 'showInputMessage', 'sqref', 'type'))
+              STORE_NAME              36 (__static_attributes__)
+              RETURN_CONST            16 (None)
+
+Disassembly of <code object __init__ at 0x00000239BC01ED80, file "openpyxl/worksheet/datavalidation.py", line 106>:
+106           RESUME                   0
+
+124           LOAD_FAST_LOAD_FAST    128 (sqref, self)
+              STORE_ATTR               0 (sqref)
+
+125           LOAD_FAST_LOAD_FAST     96 (showDropDown, self)
+              STORE_ATTR               1 (showDropDown)
+
+126           LOAD_FAST_LOAD_FAST    224 (imeMode, self)
+              STORE_ATTR               2 (imeMode)
+
+127           LOAD_FAST_LOAD_FAST    240 (operator, self)
+              STORE_ATTR               3 (operator)
+
+128           LOAD_FAST_LOAD_FAST     32 (formula1, self)
+              STORE_ATTR               4 (formula1)
+
+129           LOAD_FAST_LOAD_FAST     48 (formula2, self)
+              STORE_ATTR               5 (formula2)
+
+130           LOAD_FAST               16 (allow_blank)
+              POP_JUMP_IF_NONE         2 (to L1)
+
+131           LOAD_FAST               16 (allow_blank)
+              STORE_FAST               7 (allowBlank)
+
+132   L1:     LOAD_FAST_LOAD_FAST    112 (allowBlank, self)
+              STORE_ATTR               6 (allowBlank)
+
+133           LOAD_FAST_LOAD_FAST     64 (showErrorMessage, self)
+              STORE_ATTR               7 (showErrorMessage)
+
+134           LOAD_FAST_LOAD_FAST     80 (showInputMessage, self)
+              STORE_ATTR               8 (showInputMessage)
+
+135           LOAD_FAST_LOAD_FAST     16 (type, self)
+              STORE_ATTR               9 (type)
+
+136           LOAD_FAST_LOAD_FAST    144 (promptTitle, self)
+              STORE_ATTR              10 (promptTitle)
+
+137           LOAD_FAST_LOAD_FAST    160 (errorStyle, self)
+              STORE_ATTR              11 (errorStyle)
+
+138           LOAD_FAST_LOAD_FAST    176 (error, self)
+              STORE_ATTR              12 (error)
+
+139           LOAD_FAST_LOAD_FAST    192 (prompt, self)
+              STORE_ATTR              13 (prompt)
+
+140           LOAD_FAST_LOAD_FAST    208 (errorTitle, self)
+              STORE_ATTR              14 (errorTitle)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object add at 0x00000239BC0CB470, file "openpyxl/worksheet/datavalidation.py", line 143>:
+143           RESUME                   0
+
+145           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST                1 (cell)
+              LOAD_CONST               1 ('coordinate')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+
+146           LOAD_FAST                1 (cell)
+              LOAD_ATTR                2 (coordinate)
+              STORE_FAST               1 (cell)
+
+147   L1:     LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                4 (sqref)
+              LOAD_FAST                1 (cell)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               2 (sqref)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __contains__ at 0x00000239BC186550, file "openpyxl/worksheet/datavalidation.py", line 150>:
+150           RESUME                   0
+
+151           LOAD_GLOBAL              1 (hasattr + NULL)
+              LOAD_FAST                1 (cell)
+              LOAD_CONST               1 ('coordinate')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L1)
+
+152           LOAD_FAST                1 (cell)
+              LOAD_ATTR                2 (coordinate)
+              STORE_FAST               1 (cell)
+
+153   L1:     LOAD_FAST_LOAD_FAST     16 (cell, self)
+              LOAD_ATTR                4 (sqref)
+              CONTAINS_OP              0
+              RETURN_VALUE
+
+Disassembly of <code object DataValidationList at 0x00000239BC11CB30, file "openpyxl/worksheet/datavalidation.py", line 156>:
+  --           MAKE_CELL                0 (__class__)
+
+ 156           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('DataValidationList')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (156)
+               STORE_NAME               3 (__firstlineno__)
+
+ 158           LOAD_CONST               2 ('dataValidations')
+               STORE_NAME               4 (tagname)
+
+ 160           LOAD_NAME                5 (Bool)
+               PUSH_NULL
+               LOAD_CONST               3 (True)
+               LOAD_CONST               4 (('allow_none',))
+               CALL_KW                  1
+               STORE_NAME               6 (disablePrompts)
+
+ 161           LOAD_NAME                7 (Integer)
+               PUSH_NULL
+               LOAD_CONST               3 (True)
+               LOAD_CONST               4 (('allow_none',))
+               CALL_KW                  1
+               STORE_NAME               8 (xWindow)
+
+ 162           LOAD_NAME                7 (Integer)
+               PUSH_NULL
+               LOAD_CONST               3 (True)
+               LOAD_CONST               4 (('allow_none',))
+               CALL_KW                  1
+               STORE_NAME               9 (yWindow)
+
+ 163           LOAD_NAME               10 (Sequence)
+               PUSH_NULL
+               LOAD_NAME               11 (DataValidation)
+               LOAD_CONST               5 (('expected_type',))
+               CALL_KW                  1
+               STORE_NAME              12 (dataValidation)
+
+ 165           LOAD_CONST               6 (('dataValidation',))
+               STORE_NAME              13 (__elements__)
+
+ 166           LOAD_CONST               7 (('disablePrompts', 'xWindow', 'yWindow', 'count'))
+               STORE_NAME              14 (__attrs__)
+
+ 169           NOP
+
+ 170           NOP
+
+ 171           NOP
+
+ 172           NOP
+
+ 173           NOP
+
+ 168           LOAD_CONST              14 ((None, None, None, None, ()))
+               LOAD_CONST               8 (<code object __init__ at 0x00000239BC12A930, file "openpyxl/worksheet/datavalidation.py", line 168>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              15 (__init__)
+
+ 181           LOAD_NAME               16 (property)
+
+ 182           LOAD_CONST               9 (<code object count at 0x00000239BC12EE90, file "openpyxl/worksheet/datavalidation.py", line 181>)
+               MAKE_FUNCTION
+
+ 181           CALL                     0
+
+ 182           STORE_NAME              17 (count)
+
+ 186           LOAD_CONST              10 (<code object __len__ at 0x00000239BC12AD30, file "openpyxl/worksheet/datavalidation.py", line 186>)
+               MAKE_FUNCTION
+               STORE_NAME              18 (__len__)
+
+ 190           LOAD_CONST              11 (<code object append at 0x00000239BC0C0E00, file "openpyxl/worksheet/datavalidation.py", line 190>)
+               MAKE_FUNCTION
+               STORE_NAME              19 (append)
+
+ 194           LOAD_CONST              15 ((None,))
+               LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST              12 (<code object to_tree at 0x00000239BC033430, file "openpyxl/worksheet/datavalidation.py", line 194>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME              20 (to_tree)
+               LOAD_CONST              13 (('dataValidation', 'disablePrompts', 'xWindow', 'yWindow'))
+               STORE_NAME              21 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              22 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x00000239BC12A930, file "openpyxl/worksheet/datavalidation.py", line 168>:
+168           RESUME                   0
+
+175           LOAD_FAST_LOAD_FAST     16 (disablePrompts, self)
+              STORE_ATTR               0 (disablePrompts)
+
+176           LOAD_FAST_LOAD_FAST     32 (xWindow, self)
+              STORE_ATTR               1 (xWindow)
+
+177           LOAD_FAST_LOAD_FAST     48 (yWindow, self)
+              STORE_ATTR               2 (yWindow)
+
+178           LOAD_FAST_LOAD_FAST     80 (dataValidation, self)
+              STORE_ATTR               3 (dataValidation)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object count at 0x00000239BC12EE90, file "openpyxl/worksheet/datavalidation.py", line 181>:
+181           RESUME                   0
+
+183           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object __len__ at 0x00000239BC12AD30, file "openpyxl/worksheet/datavalidation.py", line 186>:
+186           RESUME                   0
+
+187           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (dataValidation)
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object append at 0x00000239BC0C0E00, file "openpyxl/worksheet/datavalidation.py", line 190>:
+190           RESUME                   0
+
+191           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (dataValidation)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                1 (dv)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object to_tree at 0x00000239BC033430, file "openpyxl/worksheet/datavalidation.py", line 194>:
+  --           COPY_FREE_VARS           1
+
+ 194           RESUME                   0
+
+ 198           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (dataValidation)
+               STORE_FAST               2 (ranges)
+
+ 199           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (dataValidation)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      3 (r)
+               SWAP                     2
+       L1:     BUILD_LIST               0
+               SWAP                     2
+               GET_ITER
+       L2:     FOR_ITER                33 (to L5)
+               STORE_FAST               3 (r)
+               LOAD_GLOBAL              3 (bool + NULL)
+               LOAD_FAST                3 (r)
+               LOAD_ATTR                4 (sqref)
+               CALL                     1
+               TO_BOOL
+       L3:     POP_JUMP_IF_TRUE         2 (to L4)
+               JUMP_BACKWARD           31 (to L2)
+       L4:     LOAD_FAST                3 (r)
+               LIST_APPEND              2
+               JUMP_BACKWARD           35 (to L2)
+       L5:     END_FOR
+               POP_TOP
+       L6:     SWAP                     2
+               STORE_FAST               3 (r)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (dataValidation)
+
+ 200           LOAD_GLOBAL              6 (super)
+               LOAD_DEREF               5 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR         17 (to_tree + NULL|self)
+               LOAD_FAST                1 (tagname)
+               CALL                     1
+               STORE_FAST               4 (xml)
+
+ 201           LOAD_FAST_LOAD_FAST     32 (ranges, self)
+               STORE_ATTR               0 (dataValidation)
+
+ 202           LOAD_FAST                4 (xml)
+               RETURN_VALUE
+
+  --   L7:     SWAP                     2
+               POP_TOP
+
+ 199           SWAP                     2
+               STORE_FAST               3 (r)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L7 [2]
+  L4 to L6 -> L7 [2]

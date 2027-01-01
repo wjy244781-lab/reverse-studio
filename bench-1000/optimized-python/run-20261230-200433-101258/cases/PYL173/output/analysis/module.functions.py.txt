@@ -1,0 +1,31 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 130 行
+def glob0(dirname, pattern):
+    import warnings
+    warnings._deprecated('glob.glob0', _deprecated_function_message, remove=(3, 15))
+    return _glob0(dirname, pattern, None, False)
+
+# 原文件第 135 行
+def glob1(dirname, pattern):
+    import warnings
+    warnings._deprecated('glob.glob1', _deprecated_function_message, remove=(3, 15))
+    return _glob1(dirname, pattern, None, False)
+
+# 原文件第 233 行
+def has_magic(s):
+    if isinstance(s, bytes):
+        match = magic_check_bytes.search(s)
+        return match is not None
+    match = magic_check.search(s)
+    return match is not None
+
+# 原文件第 240 行
+def _ishidden(path):
+    return path[0] in ('.', 46)
+
+# 原文件第 243 行
+def _isrecursive(pattern):
+    if isinstance(pattern, bytes):
+        return pattern == b'**'
+    return pattern == '**'

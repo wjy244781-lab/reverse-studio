@@ -1,0 +1,785 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (logging)
+              STORE_NAME               0 (logging)
+
+  3           LOAD_CONST               2 (2)
+              LOAD_CONST               3 (('charCodeAt', 'isSpace', 'normalizeReference'))
+              IMPORT_NAME              1 (common.utils)
+              IMPORT_FROM              2 (charCodeAt)
+              STORE_NAME               2 (charCodeAt)
+              IMPORT_FROM              3 (isSpace)
+              STORE_NAME               3 (isSpace)
+              IMPORT_FROM              4 (normalizeReference)
+              STORE_NAME               4 (normalizeReference)
+              POP_TOP
+
+  4           LOAD_CONST               4 (1)
+              LOAD_CONST               5 (('StateBlock',))
+              IMPORT_NAME              5 (state_block)
+              IMPORT_FROM              6 (StateBlock)
+              STORE_NAME               6 (StateBlock)
+              POP_TOP
+
+  6           LOAD_NAME                0 (logging)
+              LOAD_ATTR               14 (getLogger)
+              PUSH_NULL
+              LOAD_NAME                8 (__name__)
+              CALL                     1
+              STORE_NAME               9 (LOGGER)
+
+  9           LOAD_CONST               6 ('state')
+              LOAD_NAME                6 (StateBlock)
+              BUILD_TUPLE              2
+              LOAD_CONST               7 (<code object reference at 0x0000023FDEB85910, file "markdown_it/rules_block/reference.py", line 9>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              10 (reference)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object reference at 0x0000023FDEB85910, file "markdown_it/rules_block/reference.py", line 9>:
+  9            RESUME                   0
+
+ 10            LOAD_GLOBAL              0 (LOGGER)
+               LOAD_ATTR                3 (debug + NULL|self)
+
+ 11            LOAD_CONST               1 ('entering reference: %s, %s, %s, %s')
+               LOAD_FAST_LOAD_FAST      1 (state, startLine)
+               LOAD_FAST_LOAD_FAST     35 (_endLine, silent)
+
+ 10            CALL                     5
+               POP_TOP
+
+ 14            LOAD_CONST               2 (0)
+               STORE_FAST               4 (lines)
+
+ 15            LOAD_FAST                0 (state)
+               LOAD_ATTR                4 (bMarks)
+               LOAD_FAST                1 (startLine)
+               BINARY_SUBSCR
+               LOAD_FAST                0 (state)
+               LOAD_ATTR                6 (tShift)
+               LOAD_FAST                1 (startLine)
+               BINARY_SUBSCR
+               BINARY_OP                0 (+)
+               STORE_FAST               5 (pos)
+
+ 16            LOAD_FAST                0 (state)
+               LOAD_ATTR                8 (eMarks)
+               LOAD_FAST                1 (startLine)
+               BINARY_SUBSCR
+               STORE_FAST               6 (maximum)
+
+ 17            LOAD_FAST                1 (startLine)
+               LOAD_CONST               3 (1)
+               BINARY_OP                0 (+)
+               STORE_FAST               7 (nextLine)
+
+ 20            LOAD_FAST                0 (state)
+               LOAD_ATTR               10 (sCount)
+               LOAD_FAST                1 (startLine)
+               BINARY_SUBSCR
+               LOAD_FAST                0 (state)
+               LOAD_ATTR               12 (blkIndent)
+               BINARY_OP               10 (-)
+               LOAD_CONST               4 (4)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE        1 (to L1)
+
+ 21            RETURN_CONST             5 (False)
+
+ 23    L1:     LOAD_FAST                0 (state)
+               LOAD_ATTR               14 (srcCharCode)
+               LOAD_FAST                5 (pos)
+               BINARY_SUBSCR
+               LOAD_CONST               6 (91)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        1 (to L2)
+
+ 24            RETURN_CONST             5 (False)
+
+ 28    L2:     LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       87 (to L7)
+
+ 30    L3:     LOAD_FAST                0 (state)
+               LOAD_ATTR               14 (srcCharCode)
+               LOAD_FAST                5 (pos)
+               BINARY_SUBSCR
+               LOAD_CONST               7 (93)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       56 (to L6)
+               LOAD_FAST                0 (state)
+               LOAD_ATTR               14 (srcCharCode)
+               LOAD_FAST                5 (pos)
+               LOAD_CONST               3 (1)
+               BINARY_OP               10 (-)
+               BINARY_SUBSCR
+               LOAD_CONST               8 (92)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       34 (to L6)
+
+ 31            LOAD_FAST                5 (pos)
+               LOAD_CONST               3 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                6 (maximum)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L4)
+
+ 32            RETURN_CONST             5 (False)
+
+ 33    L4:     LOAD_FAST                0 (state)
+               LOAD_ATTR               14 (srcCharCode)
+               LOAD_FAST                5 (pos)
+               LOAD_CONST               3 (1)
+               BINARY_OP                0 (+)
+               BINARY_SUBSCR
+               LOAD_CONST               9 (58)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        1 (to L5)
+
+ 34            RETURN_CONST             5 (False)
+
+ 35    L5:     JUMP_FORWARD            12 (to L7)
+
+ 36    L6:     LOAD_FAST                5 (pos)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (pos)
+
+ 28            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L7)
+               JUMP_BACKWARD           87 (to L3)
+
+ 38    L7:     LOAD_FAST                0 (state)
+               LOAD_ATTR               16 (lineMax)
+               STORE_FAST               8 (endLine)
+
+ 41            LOAD_FAST                0 (state)
+               LOAD_ATTR               18 (md)
+               LOAD_ATTR               20 (block)
+               LOAD_ATTR               22 (ruler)
+               LOAD_ATTR               25 (getRules + NULL|self)
+               LOAD_CONST              10 ('reference')
+               CALL                     1
+               STORE_FAST               9 (terminatorRules)
+
+ 43            LOAD_FAST                0 (state)
+               LOAD_ATTR               26 (parentType)
+               STORE_FAST              10 (oldParentType)
+
+ 44            LOAD_CONST              10 ('reference')
+               LOAD_FAST                0 (state)
+               STORE_ATTR              13 (parentType)
+
+ 46    L8:     LOAD_FAST_LOAD_FAST    120 (nextLine, endLine)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE      159 (to L17)
+               LOAD_FAST                0 (state)
+               LOAD_ATTR               29 (isEmpty + NULL|self)
+               LOAD_FAST                7 (nextLine)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE       137 (to L17)
+
+ 49    L9:     LOAD_FAST                0 (state)
+               LOAD_ATTR               10 (sCount)
+               LOAD_FAST                7 (nextLine)
+               BINARY_SUBSCR
+               LOAD_FAST                0 (state)
+               LOAD_ATTR               12 (blkIndent)
+               BINARY_OP               10 (-)
+               LOAD_CONST              11 (3)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE        7 (to L10)
+
+ 50            LOAD_FAST                7 (nextLine)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               7 (nextLine)
+
+ 51            JUMP_BACKWARD           66 (to L8)
+
+ 54   L10:     LOAD_FAST                0 (state)
+               LOAD_ATTR               10 (sCount)
+               LOAD_FAST                7 (nextLine)
+               BINARY_SUBSCR
+               LOAD_CONST               2 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        7 (to L11)
+
+ 55            LOAD_FAST                7 (nextLine)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               7 (nextLine)
+
+ 56            JUMP_BACKWARD           92 (to L8)
+
+ 59   L11:     LOAD_CONST               5 (False)
+               STORE_FAST              11 (terminate)
+
+ 60            LOAD_FAST                9 (terminatorRules)
+               GET_ITER
+      L12:     FOR_ITER                22 (to L14)
+               STORE_FAST              12 (terminatorRule)
+
+ 61            LOAD_FAST               12 (terminatorRule)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      7 (state, nextLine)
+               LOAD_FAST                8 (endLine)
+               LOAD_CONST              12 (True)
+               CALL                     4
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L13)
+               JUMP_BACKWARD           20 (to L12)
+
+ 62   L13:     LOAD_CONST              12 (True)
+               STORE_FAST              11 (terminate)
+
+ 63            POP_TOP
+               JUMP_FORWARD             2 (to L15)
+
+ 60   L14:     END_FOR
+               POP_TOP
+
+ 65   L15:     LOAD_FAST               11 (terminate)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        1 (to L16)
+
+ 66            JUMP_FORWARD            34 (to L17)
+
+ 68   L16:     LOAD_FAST                7 (nextLine)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               7 (nextLine)
+
+ 46            LOAD_FAST_LOAD_FAST    120 (nextLine, endLine)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       24 (to L17)
+               LOAD_FAST                0 (state)
+               LOAD_ATTR               29 (isEmpty + NULL|self)
+               LOAD_FAST                7 (nextLine)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L17)
+               JUMP_BACKWARD          137 (to L9)
+
+ 70   L17:     LOAD_FAST                0 (state)
+               LOAD_ATTR               31 (getLines + NULL|self)
+               LOAD_FAST_LOAD_FAST     23 (startLine, nextLine)
+               LOAD_FAST                0 (state)
+               LOAD_ATTR               12 (blkIndent)
+               LOAD_CONST               5 (False)
+               CALL                     4
+               LOAD_ATTR               33 (strip + NULL|self)
+               CALL                     0
+               STORE_FAST              13 (string)
+
+ 71            LOAD_GLOBAL             35 (len + NULL)
+               LOAD_FAST               13 (string)
+               CALL                     1
+               STORE_FAST               6 (maximum)
+
+ 73            LOAD_CONST               0 (None)
+               STORE_FAST              14 (labelEnd)
+
+ 74            LOAD_CONST               3 (1)
+               STORE_FAST               5 (pos)
+
+ 75            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       87 (to L23)
+
+ 76   L18:     LOAD_GLOBAL             37 (charCodeAt + NULL)
+               LOAD_FAST_LOAD_FAST    213 (string, pos)
+               CALL                     2
+               STORE_FAST              15 (ch)
+
+ 77            LOAD_FAST               15 (ch)
+               LOAD_CONST               6 (91)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        1 (to L19)
+
+ 78            RETURN_CONST             5 (False)
+
+ 79   L19:     LOAD_FAST               15 (ch)
+               LOAD_CONST               7 (93)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        3 (to L20)
+
+ 80            LOAD_FAST                5 (pos)
+               STORE_FAST              14 (labelEnd)
+
+ 81            JUMP_FORWARD            60 (to L23)
+
+ 82   L20:     LOAD_FAST               15 (ch)
+               LOAD_CONST              13 (10)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L21)
+
+ 83            LOAD_FAST                4 (lines)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (lines)
+               JUMP_FORWARD            36 (to L22)
+
+ 84   L21:     LOAD_FAST               15 (ch)
+               LOAD_CONST               8 (92)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       30 (to L22)
+
+ 85            LOAD_FAST                5 (pos)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (pos)
+
+ 86            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       20 (to L22)
+               LOAD_GLOBAL             37 (charCodeAt + NULL)
+               LOAD_FAST_LOAD_FAST    213 (string, pos)
+               CALL                     2
+               LOAD_CONST              13 (10)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        5 (to L22)
+
+ 87            LOAD_FAST                4 (lines)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (lines)
+
+ 88   L22:     LOAD_FAST                5 (pos)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (pos)
+
+ 75            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L23)
+               JUMP_BACKWARD           87 (to L18)
+
+ 91   L23:     LOAD_FAST               14 (labelEnd)
+               POP_JUMP_IF_NONE        24 (to L24)
+               LOAD_FAST               14 (labelEnd)
+               LOAD_CONST               2 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE        18 (to L24)
+               LOAD_GLOBAL             37 (charCodeAt + NULL)
+               LOAD_FAST_LOAD_FAST    222 (string, labelEnd)
+               LOAD_CONST               3 (1)
+               BINARY_OP                0 (+)
+               CALL                     2
+               LOAD_CONST               9 (58)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        1 (to L25)
+
+ 93   L24:     RETURN_CONST             5 (False)
+
+ 97   L25:     LOAD_FAST               14 (labelEnd)
+               LOAD_CONST              14 (2)
+               BINARY_OP                0 (+)
+               STORE_FAST               5 (pos)
+
+ 98            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       53 (to L30)
+
+ 99   L26:     LOAD_GLOBAL             37 (charCodeAt + NULL)
+               LOAD_FAST_LOAD_FAST    213 (string, pos)
+               CALL                     2
+               STORE_FAST              15 (ch)
+
+100            LOAD_FAST               15 (ch)
+               LOAD_CONST              13 (10)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L27)
+
+101            LOAD_FAST                4 (lines)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (lines)
+               JUMP_FORWARD            18 (to L29)
+
+102   L27:     LOAD_GLOBAL             39 (isSpace + NULL)
+               LOAD_FAST               15 (ch)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        1 (to L28)
+
+103            JUMP_FORWARD             1 (to L29)
+
+105   L28:     JUMP_FORWARD            12 (to L30)
+
+106   L29:     LOAD_FAST                5 (pos)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (pos)
+
+ 98            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L30)
+               JUMP_BACKWARD           53 (to L26)
+
+110   L30:     LOAD_FAST                0 (state)
+               LOAD_ATTR               18 (md)
+               LOAD_ATTR               40 (helpers)
+               LOAD_ATTR               43 (parseLinkDestination + NULL|self)
+               LOAD_FAST_LOAD_FAST    213 (string, pos)
+               LOAD_FAST                6 (maximum)
+               CALL                     3
+               STORE_FAST              16 (res)
+
+111            LOAD_FAST               16 (res)
+               LOAD_ATTR               44 (ok)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L31)
+
+112            RETURN_CONST             5 (False)
+
+114   L31:     LOAD_FAST                0 (state)
+               LOAD_ATTR               18 (md)
+               LOAD_ATTR               47 (normalizeLink + NULL|self)
+               LOAD_FAST               16 (res)
+               LOAD_ATTR               48 (str)
+               CALL                     1
+               STORE_FAST              17 (href)
+
+115            LOAD_FAST                0 (state)
+               LOAD_ATTR               18 (md)
+               LOAD_ATTR               51 (validateLink + NULL|self)
+               LOAD_FAST               17 (href)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L32)
+
+116            RETURN_CONST             5 (False)
+
+118   L32:     LOAD_FAST               16 (res)
+               LOAD_ATTR               52 (pos)
+               STORE_FAST               5 (pos)
+
+119            LOAD_FAST                4 (lines)
+               LOAD_FAST               16 (res)
+               LOAD_ATTR               54 (lines)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (lines)
+
+122            LOAD_FAST                5 (pos)
+               STORE_FAST              18 (destEndPos)
+
+123            LOAD_FAST                4 (lines)
+               STORE_FAST              19 (destEndLineNo)
+
+127            LOAD_FAST                5 (pos)
+               STORE_FAST              20 (start)
+
+128            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       53 (to L37)
+
+129   L33:     LOAD_GLOBAL             37 (charCodeAt + NULL)
+               LOAD_FAST_LOAD_FAST    213 (string, pos)
+               CALL                     2
+               STORE_FAST              15 (ch)
+
+130            LOAD_FAST               15 (ch)
+               LOAD_CONST              13 (10)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE        6 (to L34)
+
+131            LOAD_FAST                4 (lines)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (lines)
+               JUMP_FORWARD            18 (to L36)
+
+132   L34:     LOAD_GLOBAL             39 (isSpace + NULL)
+               LOAD_FAST               15 (ch)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        1 (to L35)
+
+133            JUMP_FORWARD             1 (to L36)
+
+135   L35:     JUMP_FORWARD            12 (to L37)
+
+136   L36:     LOAD_FAST                5 (pos)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (pos)
+
+128            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L37)
+               JUMP_BACKWARD           53 (to L33)
+
+140   L37:     LOAD_FAST                0 (state)
+               LOAD_ATTR               18 (md)
+               LOAD_ATTR               40 (helpers)
+               LOAD_ATTR               57 (parseLinkTitle + NULL|self)
+               LOAD_FAST_LOAD_FAST    213 (string, pos)
+               LOAD_FAST                6 (maximum)
+               CALL                     3
+               STORE_FAST              16 (res)
+
+141            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       63 (to L38)
+               LOAD_FAST               20 (start)
+               LOAD_FAST                5 (pos)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       57 (to L38)
+               LOAD_FAST               16 (res)
+               LOAD_ATTR               44 (ok)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       40 (to L38)
+
+142            LOAD_FAST               16 (res)
+               LOAD_ATTR               48 (str)
+               STORE_FAST              21 (title)
+
+143            LOAD_FAST               16 (res)
+               LOAD_ATTR               52 (pos)
+               STORE_FAST               5 (pos)
+
+144            LOAD_FAST                4 (lines)
+               LOAD_FAST               16 (res)
+               LOAD_ATTR               54 (lines)
+               BINARY_OP               13 (+=)
+               STORE_FAST               4 (lines)
+               JUMP_FORWARD             6 (to L39)
+
+146   L38:     LOAD_CONST              15 ('')
+               STORE_FAST              21 (title)
+
+147            LOAD_FAST               18 (destEndPos)
+               STORE_FAST               5 (pos)
+
+148            LOAD_FAST               19 (destEndLineNo)
+               STORE_FAST               4 (lines)
+
+151   L39:     LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       40 (to L42)
+
+152   L40:     LOAD_GLOBAL             37 (charCodeAt + NULL)
+               LOAD_FAST_LOAD_FAST    213 (string, pos)
+               CALL                     2
+               STORE_FAST              15 (ch)
+
+153            LOAD_GLOBAL             39 (isSpace + NULL)
+               LOAD_FAST               15 (ch)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L41)
+
+154            JUMP_FORWARD            12 (to L42)
+
+155   L41:     LOAD_FAST                5 (pos)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (pos)
+
+151            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L42)
+               JUMP_BACKWARD           40 (to L40)
+
+157   L42:     LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       73 (to L45)
+               LOAD_GLOBAL             37 (charCodeAt + NULL)
+               LOAD_FAST_LOAD_FAST    213 (string, pos)
+               CALL                     2
+               LOAD_CONST              13 (10)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       58 (to L45)
+
+158            LOAD_FAST               21 (title)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       51 (to L45)
+
+161            LOAD_CONST              15 ('')
+               STORE_FAST              21 (title)
+
+162            LOAD_FAST               18 (destEndPos)
+               STORE_FAST               5 (pos)
+
+163            LOAD_FAST               19 (destEndLineNo)
+               STORE_FAST               4 (lines)
+
+164            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       40 (to L45)
+
+165   L43:     LOAD_GLOBAL             37 (charCodeAt + NULL)
+               LOAD_FAST_LOAD_FAST    213 (string, pos)
+               CALL                     2
+               STORE_FAST              15 (ch)
+
+166            LOAD_GLOBAL             39 (isSpace + NULL)
+               LOAD_FAST               15 (ch)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L44)
+
+167            JUMP_FORWARD            12 (to L45)
+
+168   L44:     LOAD_FAST                5 (pos)
+               LOAD_CONST               3 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               5 (pos)
+
+164            LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE        2 (to L45)
+               JUMP_BACKWARD           40 (to L43)
+
+170   L45:     LOAD_FAST_LOAD_FAST     86 (pos, maximum)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_FALSE       16 (to L46)
+               LOAD_GLOBAL             37 (charCodeAt + NULL)
+               LOAD_FAST_LOAD_FAST    213 (string, pos)
+               CALL                     2
+               LOAD_CONST              13 (10)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        1 (to L46)
+
+172            RETURN_CONST             5 (False)
+
+174   L46:     LOAD_GLOBAL             59 (normalizeReference + NULL)
+               LOAD_FAST               13 (string)
+               LOAD_CONST               3 (1)
+               LOAD_FAST               14 (labelEnd)
+               BINARY_SLICE
+               CALL                     1
+               STORE_FAST              22 (label)
+
+175            LOAD_FAST               22 (label)
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L47)
+
+177            RETURN_CONST             5 (False)
+
+180   L47:     LOAD_FAST                3 (silent)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        1 (to L48)
+
+181            RETURN_CONST            12 (True)
+
+183   L48:     LOAD_CONST              16 ('references')
+               LOAD_FAST                0 (state)
+               LOAD_ATTR               60 (env)
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       15 (to L49)
+
+184            BUILD_MAP                0
+               LOAD_FAST                0 (state)
+               LOAD_ATTR               60 (env)
+               LOAD_CONST              16 ('references')
+               STORE_SUBSCR
+
+186   L49:     LOAD_FAST_LOAD_FAST     20 (startLine, lines)
+               BINARY_OP                0 (+)
+               LOAD_CONST               3 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                0 (state)
+               STORE_ATTR              31 (line)
+
+189            LOAD_FAST                0 (state)
+               LOAD_ATTR               18 (md)
+               LOAD_ATTR               64 (options)
+               LOAD_ATTR               67 (get + NULL|self)
+               LOAD_CONST              17 ('inline_definitions')
+               LOAD_CONST               5 (False)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       52 (to L50)
+
+190            LOAD_FAST                0 (state)
+               LOAD_ATTR               69 (push + NULL|self)
+               LOAD_CONST              18 ('definition')
+               LOAD_CONST              15 ('')
+               LOAD_CONST               2 (0)
+               CALL                     3
+               STORE_FAST              23 (token)
+
+192            LOAD_FAST               22 (label)
+
+193            LOAD_FAST               21 (title)
+
+194            LOAD_FAST               17 (href)
+
+195            LOAD_FAST               13 (string)
+               LOAD_CONST               3 (1)
+               LOAD_FAST               14 (labelEnd)
+               BINARY_SLICE
+
+191            LOAD_CONST              19 (('id', 'title', 'url', 'label'))
+               BUILD_CONST_KEY_MAP      4
+               LOAD_FAST               23 (token)
+               STORE_ATTR              35 (meta)
+
+197            LOAD_FAST_LOAD_FAST     16 (startLine, state)
+               LOAD_ATTR               62 (line)
+               BUILD_LIST               2
+               LOAD_FAST               23 (token)
+               STORE_ATTR              36 (map)
+
+199   L50:     LOAD_FAST               22 (label)
+               LOAD_FAST                0 (state)
+               LOAD_ATTR               60 (env)
+               LOAD_CONST              16 ('references')
+               BINARY_SUBSCR
+               CONTAINS_OP              1
+               POP_JUMP_IF_FALSE       34 (to L51)
+
+201            LOAD_FAST               21 (title)
+
+202            LOAD_FAST               17 (href)
+
+203            LOAD_FAST_LOAD_FAST     16 (startLine, state)
+               LOAD_ATTR               62 (line)
+               BUILD_LIST               2
+
+200            LOAD_CONST              20 (('title', 'href', 'map'))
+               BUILD_CONST_KEY_MAP      3
+               LOAD_FAST                0 (state)
+               LOAD_ATTR               60 (env)
+               LOAD_CONST              16 ('references')
+               BINARY_SUBSCR
+               LOAD_FAST               22 (label)
+               STORE_SUBSCR
+               JUMP_FORWARD            59 (to L52)
+
+206   L51:     LOAD_FAST                0 (state)
+               LOAD_ATTR               60 (env)
+               LOAD_ATTR               75 (setdefault + NULL|self)
+               LOAD_CONST              21 ('duplicate_refs')
+               BUILD_LIST               0
+               CALL                     2
+               LOAD_ATTR               77 (append + NULL|self)
+
+208            LOAD_FAST               21 (title)
+
+209            LOAD_FAST               17 (href)
+
+210            LOAD_FAST               22 (label)
+
+211            LOAD_FAST_LOAD_FAST     16 (startLine, state)
+               LOAD_ATTR               62 (line)
+               BUILD_LIST               2
+
+207            LOAD_CONST              22 (('title', 'href', 'label', 'map'))
+               BUILD_CONST_KEY_MAP      4
+
+206            CALL                     1
+               POP_TOP
+
+215   L52:     LOAD_FAST_LOAD_FAST    160 (oldParentType, state)
+               STORE_ATTR              13 (parentType)
+
+217            RETURN_CONST            12 (True)

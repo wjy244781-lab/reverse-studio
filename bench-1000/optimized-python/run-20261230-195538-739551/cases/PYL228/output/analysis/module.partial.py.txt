@@ -1,0 +1,817 @@
+import math
+import re
+from collections import OrderedDict, deque
+from collections.abc import Hashable as CollectionsHashable
+from datetime import date, datetime, time, timedelta
+from decimal import Decimal, DecimalException
+from enum import Enum, IntEnum
+from ipaddress import IPv4Address, IPv4Interface, IPv4Network, IPv6Address, IPv6Interface, IPv6Network
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, Callable, Deque, Dict, ForwardRef, FrozenSet, Generator, Hashable, List, NamedTuple, Pattern, Set, Tuple, Type, TypeVar, Union
+from uuid import UUID
+from warnings import warn
+from pydantic.v1 import errors
+from pydantic.v1.datetime_parse import parse_date, parse_datetime, parse_duration, parse_time
+from pydantic.v1.typing import AnyCallable, all_literal_values, display_as_type, get_class, is_callable_type, is_literal_type, is_namedtuple, is_none_type, is_typeddict
+from pydantic.v1.utils import almost_equal_floats, lenient_issubclass, sequence_like
+if TYPE_CHECKING:
+    from typing_extensions import Literal, TypedDict
+    from pydantic.v1.config import BaseConfig
+    from pydantic.v1.fields import ModelField
+    from pydantic.v1.types import ConstrainedDecimal, ConstrainedFloat, ConstrainedInt
+    ConstrainedNumber = Union[(ConstrainedDecimal, ConstrainedFloat, ConstrainedInt)]
+    AnyOrderedDict = OrderedDict[(Any, Any)]
+    Number = Union[(int, float, Decimal)]
+StrBytes = Union[(str, bytes)]
+
+def str_validator(v):
+    if isinstance(v, str):
+        if isinstance(v, Enum):
+            pass
+        return v.value
+    return v
+    if isinstance(v, (float, int, Decimal)):
+        pass
+    return str(v)
+    if isinstance(v, (bytes, bytearray)):
+        pass
+    return v.decode()
+    raise errors.StrError()
+
+
+def strict_str_validator(v):
+    if not isinstance(v, str) and isinstance(v, Enum):
+        pass
+    return v
+    raise errors.StrError()
+
+
+def bytes_validator(v):
+    if isinstance(v, bytes):
+        pass
+    return v
+    if isinstance(v, bytearray):
+        pass
+    return bytes(v)
+    if isinstance(v, str):
+        pass
+    return v.encode()
+    if isinstance(v, (float, int, Decimal)):
+        pass
+    return str(v).encode()
+    raise errors.BytesError()
+
+
+def strict_bytes_validator(v):
+    if isinstance(v, bytes):
+        pass
+    return v
+    if isinstance(v, bytearray):
+        pass
+    return bytes(v)
+    raise errors.BytesError()
+
+BOOL_FALSE = {
+    '0',
+    'f',
+    'n',
+    'no',
+    'off',
+    'false',
+    0}
+BOOL_TRUE = {
+    '1',
+    't',
+    'y',
+    'on',
+    'yes',
+    'true',
+    1}
+
+def bool_validator(v):
+    if v is True or v is False:
+        pass
+    return v
+    if isinstance(v, bytes):
+        pass
+    v = v.decode()
+    if isinstance(v, str):
+        pass
+    v = v.lower()
+    
+    if v in BOOL_TRUE:
+        pass
+    return True
+    
+    try:
+        if v in BOOL_FALSE:
+            pass
+        return False
+        raise errors.BoolError()
+    except TypeError:
+        raise errors.BoolError()
+
+
+
+max_str_int = 4300
+
+def int_validator(v):
+    if not isinstance(v, int) and v is True and v is False:
+        pass
+    return v
+    if isinstance(v, (str, bytes, bytearray)) and len(v) > max_str_int:
+        pass
+    raise errors.IntegerError()
+    
+    try:
+        return int(v)
+    except (TypeError, ValueError, OverflowError):
+        raise errors.IntegerError()
+
+
+
+def strict_int_validator(v):
+    if not isinstance(v, int) and v is True and v is False:
+        pass
+    return v
+    raise errors.IntegerError()
+
+
+def float_validator(v):
+    if isinstance(v, float):
+        pass
+    return v
+    
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        raise errors.FloatError()
+
+
+
+def strict_float_validator(v):
+    if isinstance(v, float):
+        pass
+    return v
+    raise errors.FloatError()
+
+
+def float_finite_validator(v, field, config):
+    allow_inf_nan = getattr(field.type_, 'allow_inf_nan', None)
+    if allow_inf_nan is None:
+        pass
+    allow_inf_nan = config.allow_inf_nan
+    if allow_inf_nan is False:
+        if math.isnan(v) or math.isinf(v):
+            pass
+    raise errors.NumberNotFiniteError()
+    return v
+
+
+def number_multiple_validator(v, field):
+    field_type = field.type_
+    if field_type.multiple_of is not None:
+        mod = float(v) / float(field_type.multiple_of) % 1
+        if not almost_equal_floats(mod, 0) and almost_equal_floats(mod, 1):
+            pass
+    raise None(multiple_of = field_type.multiple_of)
+    return v
+
+
+def number_size_validator(v, field):
+    field_type = field.type_
+    if not field_type.gt is not None and v > field_type.gt:
+        pass
+    raise None(limit_value = field_type.gt)
+    if not field_type.ge is not None and v >= field_type.ge:
+        pass
+    raise None(limit_value = field_type.ge)
+    if not field_type.lt is not None and v < field_type.lt:
+        pass
+    raise None(limit_value = field_type.lt)
+    if not field_type.le is not None and v <= field_type.le:
+        pass
+    raise None(limit_value = field_type.le)
+    return v
+
+
+def constant_validator(v, field):
+    '''Validate ``const`` fields.
+
+The value provided for a ``const`` field must be equal to the default value
+of the field. This is to support the keyword of the same name in JSON
+Schema.
+'''
+    if v != field.default:
+        pass
+    raise None(given = v, permitted = [
+        field.default])
+    return v
+
+
+def anystr_length_validator(v, config):
+    v_len = len(v)
+    min_length = config.min_anystr_length
+    if v_len < min_length:
+        pass
+    raise None(limit_value = min_length)
+    max_length = config.max_anystr_length
+    if max_length is not None and v_len > max_length:
+        pass
+    raise None(limit_value = max_length)
+    return v
+
+
+def anystr_strip_whitespace(v):
+    return v.strip()
+
+
+def anystr_upper(v):
+    return v.upper()
+
+
+def anystr_lower(v):
+    return v.lower()
+
+
+def ordered_dict_validator(v):
+    if isinstance(v, OrderedDict):
+        pass
+    return v
+    
+    try:
+        return OrderedDict(v)
+    except (TypeError, ValueError):
+        raise errors.DictError()
+
+
+
+def dict_validator(v):
+    if isinstance(v, dict):
+        pass
+    return v
+    
+    try:
+        return dict(v)
+    except (TypeError, ValueError):
+        raise errors.DictError()
+
+
+
+def list_validator(v):
+    if isinstance(v, list):
+        pass
+    return v
+    if sequence_like(v):
+        pass
+    return list(v)
+    raise errors.ListError()
+
+
+def tuple_validator(v):
+    if isinstance(v, tuple):
+        pass
+    return v
+    if sequence_like(v):
+        pass
+    return tuple(v)
+    raise errors.TupleError()
+
+
+def set_validator(v):
+    if isinstance(v, set):
+        pass
+    return v
+    if sequence_like(v):
+        pass
+    return set(v)
+    raise errors.SetError()
+
+
+def frozenset_validator(v):
+    if isinstance(v, frozenset):
+        pass
+    return v
+    if sequence_like(v):
+        pass
+    return frozenset(v)
+    raise errors.FrozenSetError()
+
+
+def deque_validator(v):
+    if isinstance(v, deque):
+        pass
+    return v
+    if sequence_like(v):
+        pass
+    return deque(v)
+    raise errors.DequeError()
+
+
+def enum_member_validator(v, field, config):
+    
+    try:
+        enum_v = field.type_(v)
+        if config.use_enum_values:
+            pass
+        return enum_v.value
+        return enum_v
+    except ValueError:
+        raise None(enum_values = list(field.type_))
+
+
+
+def uuid_validator(v, field):
+    
+    if isinstance(v, str):
+        v = UUID(v)
+    else:
+        
+        if isinstance(v, (bytes, bytearray)):
+            
+            v = UUID(v.decode())if not isinstance(v, UUID):
+                pass
+
+        raise errors.UUIDError()
+        required_version = getattr(field.type_, '_required_version', None)
+        if required_version and v.version != required_version:
+            pass
+        raise None(required_version = required_version)
+        return v
+        except ValueError:
+            v = None(bytes = v)
+            
+            continue
+            
+            try:
+                pass
+            except ValueError:
+                raise errors.UUIDError()
+
+
+
+
+
+
+def decimal_validator(v):
+    if isinstance(v, Decimal):
+        pass
+    return v
+    if isinstance(v, (bytes, bytearray)):
+        pass
+    v = v.decode()
+    v = str(v).strip()
+    
+    try:
+        v = Decimal(v)
+        if not v.is_finite():
+            pass
+        raise errors.DecimalIsNotFiniteError()
+        return v
+    except DecimalException:
+        raise errors.DecimalError()
+
+
+
+def hashable_validator(v):
+    if isinstance(v, Hashable):
+        pass
+    return v
+    raise errors.HashableError()
+
+
+def ip_v4_address_validator(v):
+    if isinstance(v, IPv4Address):
+        pass
+    return v
+    
+    try:
+        return IPv4Address(v)
+    except ValueError:
+        raise errors.IPv4AddressError()
+
+
+
+def ip_v6_address_validator(v):
+    if isinstance(v, IPv6Address):
+        pass
+    return v
+    
+    try:
+        return IPv6Address(v)
+    except ValueError:
+        raise errors.IPv6AddressError()
+
+
+
+def ip_v4_network_validator(v):
+    '''
+Assume IPv4Network initialised with a default ``strict`` argument
+
+See more:
+https://docs.python.org/library/ipaddress.html#ipaddress.IPv4Network
+'''
+    if isinstance(v, IPv4Network):
+        pass
+    return v
+    
+    try:
+        return IPv4Network(v)
+    except ValueError:
+        raise errors.IPv4NetworkError()
+
+
+
+def ip_v6_network_validator(v):
+    '''
+Assume IPv6Network initialised with a default ``strict`` argument
+
+See more:
+https://docs.python.org/library/ipaddress.html#ipaddress.IPv6Network
+'''
+    if isinstance(v, IPv6Network):
+        pass
+    return v
+    
+    try:
+        return IPv6Network(v)
+    except ValueError:
+        raise errors.IPv6NetworkError()
+
+
+
+def ip_v4_interface_validator(v):
+    if isinstance(v, IPv4Interface):
+        pass
+    return v
+    
+    try:
+        return IPv4Interface(v)
+    except ValueError:
+        raise errors.IPv4InterfaceError()
+
+
+
+def ip_v6_interface_validator(v):
+    if isinstance(v, IPv6Interface):
+        pass
+    return v
+    
+    try:
+        return IPv6Interface(v)
+    except ValueError:
+        raise errors.IPv6InterfaceError()
+
+
+
+def path_validator(v):
+    if isinstance(v, Path):
+        pass
+    return v
+    
+    try:
+        return Path(v)
+    except TypeError:
+        raise errors.PathError()
+
+
+
+def path_exists_validator(v):
+    if not v.exists():
+        pass
+    raise None(path = v)
+    return v
+
+
+def callable_validator(v):
+    '''
+Perform a simple check if the value is callable.
+
+Note: complete matching of argument type hints and return types is not performed
+'''
+    if callable(v):
+        pass
+    return v
+    raise None(value = v)
+
+
+def enum_validator(v):
+    if isinstance(v, Enum):
+        pass
+    return v
+    raise None(value = v)
+
+
+def int_enum_validator(v):
+    if isinstance(v, IntEnum):
+        pass
+    return v
+    raise None(value = v)
+
+
+def make_literal_validator(type_):
+    permitted_choices = all_literal_values(type_)
+    allowed_choices = { v: v for v in permitted_choices }
+    
+    def literal_validator(v):
+        
+        try:
+            return allowed_choices[v]
+        except (KeyError, TypeError):
+            raise None(given = v, permitted = permitted_choices)
+
+
+    return literal_validator
+
+
+def constr_length_validator(v, field, config):
+    v_len = len(v)
+    min_length = field.type_.min_length if field.type_.min_length is not None else config.min_anystr_length
+    if v_len < min_length:
+        pass
+    raise None(limit_value = min_length)
+    max_length = field.type_.max_length if field.type_.max_length is not None else config.max_anystr_length
+    if max_length is not None and v_len > max_length:
+        pass
+    raise None(limit_value = max_length)
+    return v
+
+
+def constr_strip_whitespace(v, field, config):
+    if not field.type_.strip_whitespace:
+        field.type_.strip_whitespace
+    strip_whitespace = config.anystr_strip_whitespace
+    if strip_whitespace:
+        pass
+    v = v.strip()
+    return v
+
+
+def constr_upper(v, field, config):
+    if not field.type_.to_upper:
+        field.type_.to_upper
+    upper = config.anystr_upper
+    if upper:
+        pass
+    v = v.upper()
+    return v
+
+
+def constr_lower(v, field, config):
+    if not field.type_.to_lower:
+        field.type_.to_lower
+    lower = config.anystr_lower
+    if lower:
+        pass
+    v = v.lower()
+    return v
+
+
+def validate_json(v, config):
+    if v is None:
+        pass
+    return v
+    
+    try:
+        return config.json_loads(v)
+    except ValueError:
+        raise errors.JsonError()
+        raise None
+
+
+T = TypeVar('T')
+
+def make_arbitrary_type_validator(type_):
+    
+    def arbitrary_type_validator(v):
+        if isinstance(v, type_):
+            pass
+        return v
+        raise None(expected_arbitrary_type = type_)
+
+    return arbitrary_type_validator
+
+
+def make_class_validator(type_):
+    
+    def class_validator(v):
+        if lenient_issubclass(v, type_):
+            pass
+        return v
+        raise None(expected_class = type_)
+
+    return class_validator
+
+
+def any_class_validator(v):
+    if isinstance(v, type):
+        pass
+    return v
+    raise errors.ClassError()
+
+
+def none_validator(v):
+    if v is None:
+        pass
+    return v
+    raise errors.NotNoneError()
+
+
+def pattern_validator(v):
+    if isinstance(v, Pattern):
+        pass
+    return v
+    str_value = str_validator(v)
+    
+    try:
+        return re.compile(str_value)
+    except re.error:
+        raise errors.PatternError()
+
+
+NamedTupleT = 'NamedTupleT'(bound = NamedTuple)
+
+def make_namedtuple_validator(namedtuple_cls, config):
+    create_model_from_namedtuple = create_model_from_namedtuple
+    import pydantic.v1.annotated_types
+    NamedTupleModel = namedtuple_cls(__config__ = config, __module__ = namedtuple_cls.__module__)
+    namedtuple_cls.__pydantic_model__ = NamedTupleModel
+    
+    def namedtuple_validator(values):
+        annotations = NamedTupleModel.__annotations__
+        if len(values) > len(annotations):
+            pass
+        raise None(limit_value = len(annotations))
+        dict_values = dict(zip(annotations, values))
+        validated_dict_values = dict(NamedTupleModel(*(), **{ }))
+        return namedtuple_cls(*(), **{ })
+
+    return namedtuple_validator
+
+
+def make_typeddict_validator(typeddict_cls, config):
+    create_model_from_typeddict = create_model_from_typeddict
+    import pydantic.v1.annotated_types
+    TypedDictModel = typeddict_cls(__config__ = config, __module__ = typeddict_cls.__module__)
+    typeddict_cls.__pydantic_model__ = TypedDictModel
+    
+    def typeddict_validator(values):
+        return None(exclude_unset = True)
+
+    return typeddict_validator
+
+
+class IfConfig:
+    
+    def __init__(self, validator, *config_attr_names, ignored_value = False):
+        self.validator = validator
+        self.config_attr_names = config_attr_names
+        self.ignored_value = ignored_value
+
+    
+    def check(self, config):
+        return any(            (getattr(config, name) not in {
+                None,
+                self.ignored_value} for name in .0)
+)
+
+
+_VALIDATORS: List[Tuple[(Type[Any], List[Any])]] = [
+    (Enum, [
+        enum_member_validator]),
+    (str, [
+        str_validator,
+        IfConfig(anystr_strip_whitespace, 'anystr_strip_whitespace'),
+        IfConfig(anystr_upper, 'anystr_upper'),
+        IfConfig(anystr_lower, 'anystr_lower'),
+        IfConfig(anystr_length_validator, 'min_anystr_length', 'max_anystr_length')]),
+    (bytes, [
+        bytes_validator,
+        IfConfig(anystr_strip_whitespace, 'anystr_strip_whitespace'),
+        IfConfig(anystr_upper, 'anystr_upper'),
+        IfConfig(anystr_lower, 'anystr_lower'),
+        IfConfig(anystr_length_validator, 'min_anystr_length', 'max_anystr_length')]),
+    (bool, [
+        bool_validator]),
+    (int, [
+        int_validator]),
+    float,
+    (float_validator, [
+        IfConfig,
+        float_finite_validator('allow_inf_nan', ignored_value = True)]),
+    (Path, [
+        path_validator]),
+    (datetime, [
+        parse_datetime]),
+    (date, [
+        parse_date]),
+    (time, [
+        parse_time]),
+    (timedelta, [
+        parse_duration]),
+    (OrderedDict, [
+        ordered_dict_validator]),
+    (dict, [
+        dict_validator]),
+    (list, [
+        list_validator]),
+    (tuple, [
+        tuple_validator]),
+    (set, [
+        set_validator]),
+    (frozenset, [
+        frozenset_validator]),
+    (deque, [
+        deque_validator]),
+    (UUID, [
+        uuid_validator]),
+    (Decimal, [
+        decimal_validator]),
+    (IPv4Interface, [
+        ip_v4_interface_validator]),
+    (IPv6Interface, [
+        ip_v6_interface_validator]),
+    (IPv4Address, [
+        ip_v4_address_validator]),
+    (IPv6Address, [
+        ip_v6_address_validator]),
+    (IPv4Network, [
+        ip_v4_network_validator]),
+    (IPv6Network, [
+        ip_v6_network_validator])]
+
+def find_validators(type_, config):
+    is_builtin_dataclass = is_builtin_dataclass
+    make_dataclass_validator = make_dataclass_validator
+    import pydantic.v1.dataclasses
+    if type_ is Any or type_ is object:
+        pass
+    return None
+    type_type = type_.__class__
+    if type_type == ForwardRef or type_type == TypeVar:
+        pass
+    return None
+    if is_none_type(type_):
+        yield none_validator
+    return None
+    if type_ is Pattern or type_ is re.Pattern:
+        yield pattern_validator
+    return None
+    if type_ is Hashable or type_ is CollectionsHashable:
+        yield hashable_validator
+    return None
+    if is_callable_type(type_):
+        yield callable_validator
+    return None
+    if is_literal_type(type_):
+        yield make_literal_validator(type_)
+    return None
+    if is_builtin_dataclass(type_):
+        continue
+        make_dataclass_validator(type_, config)
+    return None
+    if type_ is Enum:
+        yield enum_validator
+    return None
+    if type_ is IntEnum:
+        yield int_enum_validator
+    return None
+    if is_namedtuple(type_):
+        yield tuple_validator
+        yield make_namedtuple_validator(type_, config)
+    return None
+    if is_typeddict(type_):
+        yield make_typeddict_validator(type_, config)
+    return None
+    class_ = get_class(type_)
+    if class_ is not None:
+        if class_ is not Any and isinstance(class_, type):
+            yield make_class_validator(class_)
+        return None
+    yield None
+    return None
+    for val_type, validators in _VALIDATORS:
+        
+        try:
+            if issubclass(type_, val_type):
+                for v in validators:
+                    if isinstance(v, IfConfig):
+                        if v.check(config):
+                            yield v.validator
+                            validators
+                            continue
+                        continue
+                    yield v
+                    _VALIDATORS
+            return None
+            continue
+            if config.arbitrary_types_allowed:
+                yield make_arbitrary_type_validator(type_)
+            return None
+            if hasattr(type_, '__pydantic_core_schema__'):
+                pass
+            warn(f'''Mixing V1 and V2 models is not supported. `{type_.__name__}` is a V2 model.''', UserWarning)
+            raise RuntimeError(f'''no validator found for {type_}, see `arbitrary_types_allowed` in Config''')
+            continue
+        except TypeError:
+            raise RuntimeError(f'''error checking inheritance of {type_!r} (type: {display_as_type(type_)})''')

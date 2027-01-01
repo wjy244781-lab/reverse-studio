@@ -1,0 +1,979 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nMesh refinement for triangular grids.\n')
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (numpy)
+              STORE_NAME               2 (np)
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('_api',))
+              IMPORT_NAME              3 (matplotlib)
+              IMPORT_FROM              4 (_api)
+              STORE_NAME               4 (_api)
+              POP_TOP
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('Triangulation',))
+              IMPORT_NAME              5 (matplotlib.tri._triangulation)
+              IMPORT_FROM              6 (Triangulation)
+              STORE_NAME               6 (Triangulation)
+              POP_TOP
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              7 (matplotlib.tri._triinterpolate)
+              STORE_NAME               3 (matplotlib)
+
+ 12           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               5 (<code object TriRefiner at 0x000001FE989EC120, file "matplotlib/tri/_trirefine.py", line 12>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('TriRefiner')
+              CALL                     2
+              STORE_NAME               8 (TriRefiner)
+
+ 47           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               7 (<code object UniformTriRefiner at 0x000001FE98AA61F0, file "matplotlib/tri/_trirefine.py", line 47>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 ('UniformTriRefiner')
+              LOAD_NAME                8 (TriRefiner)
+              CALL                     3
+              STORE_NAME               9 (UniformTriRefiner)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object TriRefiner at 0x000001FE989EC120, file "matplotlib/tri/_trirefine.py", line 12>:
+ 12           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('TriRefiner')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (12)
+              STORE_NAME               3 (__firstlineno__)
+
+ 13           LOAD_CONST               2 ('\nAbstract base class for classes implementing mesh refinement.\n\nA TriRefiner encapsulates a Triangulation object and provides tools for\nmesh refinement and interpolation.\n\nDerived classes must implement:\n\n- ``refine_triangulation(return_tri_index=False, **kwargs)`` , where\n  the optional keyword arguments *kwargs* are defined in each\n  TriRefiner concrete implementation, and which returns:\n\n  - a refined triangulation,\n  - optionally (depending on *return_tri_index*), for each\n    point of the refined triangulation: the index of\n    the initial triangulation triangle to which it belongs.\n\n- ``refine_field(z, triinterpolator=None, **kwargs)``, where:\n\n  - *z* array of field values (to refine) defined at the base\n    triangulation nodes,\n  - *triinterpolator* is an optional `~matplotlib.tri.TriInterpolator`,\n  - the other optional keyword arguments *kwargs* are defined in\n    each TriRefiner concrete implementation;\n\n  and which returns (as a tuple) a refined triangular mesh and the\n  interpolated values of the field at the refined triangulation nodes.\n')
+              STORE_NAME               4 (__doc__)
+
+ 42           LOAD_CONST               3 (<code object __init__ at 0x000001FE989F07A0, file "matplotlib/tri/_trirefine.py", line 42>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (__init__)
+              LOAD_CONST               4 (('_triangulation',))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000001FE989F07A0, file "matplotlib/tri/_trirefine.py", line 42>:
+ 42           RESUME                   0
+
+ 43           LOAD_GLOBAL              0 (_api)
+              LOAD_ATTR                2 (check_isinstance)
+              PUSH_NULL
+              LOAD_GLOBAL              4 (Triangulation)
+              LOAD_FAST                1 (triangulation)
+              LOAD_CONST               1 (('triangulation',))
+              CALL_KW                  2
+              POP_TOP
+
+ 44           LOAD_FAST_LOAD_FAST     16 (triangulation, self)
+              STORE_ATTR               3 (_triangulation)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object UniformTriRefiner at 0x000001FE98AA61F0, file "matplotlib/tri/_trirefine.py", line 47>:
+  --           MAKE_CELL                0 (__class__)
+
+  47           RESUME                   0
+               LOAD_NAME                0 (__name__)
+               STORE_NAME               1 (__module__)
+               LOAD_CONST               0 ('UniformTriRefiner')
+               STORE_NAME               2 (__qualname__)
+               LOAD_CONST               1 (47)
+               STORE_NAME               3 (__firstlineno__)
+
+  48           LOAD_CONST               2 ('\nUniform mesh refinement by recursive subdivisions.\n\nParameters\n----------\ntriangulation : `~matplotlib.tri.Triangulation`\n    The encapsulated triangulation (to be refined)\n')
+               STORE_NAME               4 (__doc__)
+
+  61           LOAD_FAST                0 (__class__)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object __init__ at 0x000001FE989ECE40, file "matplotlib/tri/_trirefine.py", line 61>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_NAME               5 (__init__)
+
+  64           LOAD_CONST               8 ((False, 3))
+               LOAD_CONST               4 (<code object refine_triangulation at 0x000001FE987F3620, file "matplotlib/tri/_trirefine.py", line 64>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               6 (refine_triangulation)
+
+ 133           LOAD_CONST               9 ((None, 3))
+               LOAD_CONST               5 (<code object refine_field at 0x000001FE9890FC30, file "matplotlib/tri/_trirefine.py", line 133>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+               STORE_NAME               7 (refine_field)
+
+ 171           LOAD_NAME                8 (staticmethod)
+
+ 172           LOAD_CONST              10 ((None,))
+               LOAD_CONST               6 (<code object _refine_triangulation_once at 0x000001FE98819940, file "matplotlib/tri/_trirefine.py", line 171>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   1 (defaults)
+
+ 171           CALL                     0
+
+ 172           STORE_NAME               9 (_refine_triangulation_once)
+               LOAD_CONST               7 (())
+               STORE_NAME              10 (__static_attributes__)
+               LOAD_FAST                0 (__class__)
+               COPY                     1
+               STORE_NAME              11 (__classcell__)
+               RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001FE989ECE40, file "matplotlib/tri/_trirefine.py", line 61>:
+  --           COPY_FREE_VARS           1
+
+  61           RESUME                   0
+
+  62           LOAD_GLOBAL              0 (super)
+               LOAD_DEREF               2 (__class__)
+               LOAD_FAST                0 (self)
+               LOAD_SUPER_ATTR          5 (__init__ + NULL|self)
+               LOAD_FAST                1 (triangulation)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object refine_triangulation at 0x000001FE987F3620, file "matplotlib/tri/_trirefine.py", line 64>:
+ 64           RESUME                   0
+
+ 94           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              STORE_FAST               3 (refi_triangulation)
+
+ 95           LOAD_FAST                3 (refi_triangulation)
+              LOAD_ATTR                2 (triangles)
+              LOAD_ATTR                4 (shape)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              STORE_FAST               4 (ntri)
+
+ 99           LOAD_GLOBAL              6 (np)
+              LOAD_ATTR                8 (arange)
+              PUSH_NULL
+              LOAD_FAST                4 (ntri)
+              LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               10 (int32)
+              LOAD_CONST               2 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST               5 (ancestors)
+
+100           LOAD_GLOBAL             13 (range + NULL)
+              LOAD_FAST                2 (subdiv)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                22 (to L2)
+              STORE_FAST               6 (_)
+
+101           LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (_refine_triangulation_once + NULL|self)
+
+102           LOAD_FAST_LOAD_FAST     53 (refi_triangulation, ancestors)
+
+101           CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   53 (refi_triangulation, ancestors)
+              JUMP_BACKWARD           24 (to L1)
+
+100   L2:     END_FOR
+              POP_TOP
+
+103           LOAD_FAST                3 (refi_triangulation)
+              LOAD_ATTR               16 (x)
+              LOAD_ATTR                4 (shape)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              STORE_FAST               7 (refi_npts)
+
+104           LOAD_FAST                3 (refi_triangulation)
+              LOAD_ATTR                2 (triangles)
+              STORE_FAST               8 (refi_triangles)
+
+107           LOAD_FAST                1 (return_tri_index)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      214 (to L4)
+
+111           LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               18 (full)
+              PUSH_NULL
+              LOAD_FAST                7 (refi_npts)
+              LOAD_CONST               3 (-1)
+              LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               10 (int32)
+              LOAD_CONST               2 (('dtype',))
+              CALL_KW                  3
+              STORE_FAST               9 (found_index)
+
+112           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_triangulation)
+              LOAD_ATTR               20 (mask)
+              STORE_FAST              10 (tri_mask)
+
+113           LOAD_FAST               10 (tri_mask)
+              POP_JUMP_IF_NOT_NONE    44 (to L3)
+
+114           LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               22 (repeat)
+              PUSH_NULL
+              LOAD_FAST                5 (ancestors)
+
+115           LOAD_CONST               5 (3)
+
+114           CALL                     2
+
+115           LOAD_ATTR               25 (reshape + NULL|self)
+              LOAD_CONST               3 (-1)
+              LOAD_CONST               5 (3)
+              CALL                     2
+
+114           LOAD_FAST_LOAD_FAST    152 (found_index, refi_triangles)
+              STORE_SUBSCR
+
+129           LOAD_FAST_LOAD_FAST     57 (refi_triangulation, found_index)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+122   L3:     LOAD_FAST_LOAD_FAST    165 (tri_mask, ancestors)
+              BINARY_SUBSCR
+              STORE_FAST              11 (ancestor_mask)
+
+124           LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               22 (repeat)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     91 (ancestors, ancestor_mask)
+              BINARY_SUBSCR
+
+125           LOAD_CONST               5 (3)
+
+124           CALL                     2
+
+125           LOAD_ATTR               25 (reshape + NULL|self)
+              LOAD_CONST               3 (-1)
+              LOAD_CONST               5 (3)
+              CALL                     2
+
+123           LOAD_FAST_LOAD_FAST    152 (found_index, refi_triangles)
+              LOAD_FAST               11 (ancestor_mask)
+              LOAD_CONST               4 (None)
+              LOAD_CONST               4 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              STORE_SUBSCR
+
+127           LOAD_GLOBAL              6 (np)
+              LOAD_ATTR               22 (repeat)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     91 (ancestors, ancestor_mask)
+              UNARY_INVERT
+              BINARY_SUBSCR
+
+128           LOAD_CONST               5 (3)
+
+127           CALL                     2
+
+128           LOAD_ATTR               25 (reshape + NULL|self)
+              LOAD_CONST               3 (-1)
+              LOAD_CONST               5 (3)
+              CALL                     2
+
+126           LOAD_FAST_LOAD_FAST    152 (found_index, refi_triangles)
+              LOAD_FAST               11 (ancestor_mask)
+              UNARY_INVERT
+              LOAD_CONST               4 (None)
+              LOAD_CONST               4 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              STORE_SUBSCR
+
+129           LOAD_FAST_LOAD_FAST     57 (refi_triangulation, found_index)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+131   L4:     LOAD_FAST                3 (refi_triangulation)
+              RETURN_VALUE
+
+Disassembly of <code object refine_field at 0x000001FE9890FC30, file "matplotlib/tri/_trirefine.py", line 133>:
+133           RESUME                   0
+
+157           LOAD_FAST                2 (triinterpolator)
+              POP_JUMP_IF_NOT_NONE    43 (to L1)
+
+158           LOAD_GLOBAL              0 (matplotlib)
+              LOAD_ATTR                2 (tri)
+              LOAD_ATTR                5 (CubicTriInterpolator + NULL|self)
+
+159           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (_triangulation)
+              LOAD_FAST                1 (z)
+
+158           CALL                     2
+              STORE_FAST               4 (interp)
+              JUMP_FORWARD            47 (to L2)
+
+161   L1:     LOAD_GLOBAL              8 (_api)
+              LOAD_ATTR               10 (check_isinstance)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (matplotlib)
+              LOAD_ATTR                2 (tri)
+              LOAD_ATTR               12 (TriInterpolator)
+
+162           LOAD_FAST                2 (triinterpolator)
+
+161           LOAD_CONST               1 (('triinterpolator',))
+              CALL_KW                  2
+              POP_TOP
+
+163           LOAD_FAST                2 (triinterpolator)
+              STORE_FAST               4 (interp)
+
+165   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (refine_triangulation + NULL|self)
+
+166           LOAD_FAST                3 (subdiv)
+              LOAD_CONST               2 (True)
+
+165           LOAD_CONST               3 (('subdiv', 'return_tri_index'))
+              CALL_KW                  2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (refi_tri, found_index)
+
+167           LOAD_FAST                4 (interp)
+              LOAD_ATTR               17 (_interpolate_multikeys + NULL|self)
+
+168           LOAD_FAST                5 (refi_tri)
+              LOAD_ATTR               18 (x)
+              LOAD_FAST                5 (refi_tri)
+              LOAD_ATTR               20 (y)
+              LOAD_FAST                6 (found_index)
+
+167           LOAD_CONST               4 (('tri_index',))
+              CALL_KW                  3
+
+168           LOAD_CONST               5 (0)
+
+167           BINARY_SUBSCR
+              STORE_FAST               7 (refi_z)
+
+169           LOAD_FAST_LOAD_FAST     87 (refi_tri, refi_z)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object _refine_triangulation_once at 0x000001FE98819940, file "matplotlib/tri/_trirefine.py", line 171>:
+171           RESUME                   0
+
+191           LOAD_FAST                0 (triangulation)
+              LOAD_ATTR                0 (x)
+              STORE_FAST               2 (x)
+
+192           LOAD_FAST                0 (triangulation)
+              LOAD_ATTR                2 (y)
+              STORE_FAST               3 (y)
+
+198           LOAD_FAST                0 (triangulation)
+              LOAD_ATTR                4 (neighbors)
+              STORE_FAST               4 (neighbors)
+
+199           LOAD_FAST                0 (triangulation)
+              LOAD_ATTR                6 (triangles)
+              STORE_FAST               5 (triangles)
+
+200           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (shape)
+              PUSH_NULL
+              LOAD_FAST                2 (x)
+              CALL                     1
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              STORE_FAST               6 (npts)
+
+201           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (shape)
+              PUSH_NULL
+              LOAD_FAST                5 (triangles)
+              CALL                     1
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              STORE_FAST               7 (ntri)
+
+202           LOAD_FAST                1 (ancestors)
+              POP_JUMP_IF_NONE       106 (to L1)
+
+203           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               12 (asarray)
+              PUSH_NULL
+              LOAD_FAST                1 (ancestors)
+              CALL                     1
+              STORE_FAST               1 (ancestors)
+
+204           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (shape)
+              PUSH_NULL
+              LOAD_FAST                1 (ancestors)
+              CALL                     1
+              LOAD_FAST                7 (ntri)
+              BUILD_TUPLE              1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       57 (to L1)
+
+205           LOAD_GLOBAL             15 (ValueError + NULL)
+
+206           LOAD_CONST               3 ('Incompatible shapes provide for triangulation.masked_triangles and ancestors: ')
+
+208           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (shape)
+              PUSH_NULL
+              LOAD_FAST                5 (triangles)
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (' and ')
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               10 (shape)
+              PUSH_NULL
+              LOAD_FAST                1 (ancestors)
+              CALL                     1
+              FORMAT_SIMPLE
+
+206           BUILD_STRING             4
+
+205           CALL                     1
+              RAISE_VARARGS            1
+
+213   L1:     LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               16 (sum)
+              PUSH_NULL
+              LOAD_FAST                4 (neighbors)
+              LOAD_CONST               5 (-1)
+              COMPARE_OP              72 (==)
+              CALL                     1
+              STORE_FAST               8 (borders)
+
+214           LOAD_CONST               6 (3)
+              LOAD_FAST                7 (ntri)
+              BINARY_OP                5 (*)
+              LOAD_FAST                8 (borders)
+              BINARY_OP                0 (+)
+              LOAD_CONST               7 (2)
+              BINARY_OP                2 (//)
+              STORE_FAST               9 (added_pts)
+
+215           LOAD_FAST_LOAD_FAST    105 (npts, added_pts)
+              BINARY_OP                0 (+)
+              STORE_FAST              10 (refi_npts)
+
+216           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               18 (zeros)
+              PUSH_NULL
+              LOAD_FAST               10 (refi_npts)
+              CALL                     1
+              STORE_FAST              11 (refi_x)
+
+217           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               18 (zeros)
+              PUSH_NULL
+              LOAD_FAST               10 (refi_npts)
+              CALL                     1
+              STORE_FAST              12 (refi_y)
+
+220           LOAD_FAST_LOAD_FAST     43 (x, refi_x)
+              LOAD_CONST               2 (None)
+              LOAD_FAST                6 (npts)
+              STORE_SLICE
+
+221           LOAD_FAST_LOAD_FAST     60 (y, refi_y)
+              LOAD_CONST               2 (None)
+              LOAD_FAST                6 (npts)
+              STORE_SLICE
+
+233           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               20 (tile)
+              PUSH_NULL
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               22 (arange)
+              PUSH_NULL
+              LOAD_FAST                7 (ntri)
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               24 (int32)
+              LOAD_CONST               8 (('dtype',))
+              CALL_KW                  2
+              LOAD_CONST               6 (3)
+              CALL                     2
+              STORE_FAST              13 (edge_elems)
+
+234           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               26 (repeat)
+              PUSH_NULL
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               22 (arange)
+              PUSH_NULL
+              LOAD_CONST               6 (3)
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               24 (int32)
+              LOAD_CONST               8 (('dtype',))
+              CALL_KW                  2
+              LOAD_FAST                7 (ntri)
+              CALL                     2
+              STORE_FAST              14 (edge_apexes)
+
+235           LOAD_FAST_LOAD_FAST     77 (neighbors, edge_elems)
+              LOAD_FAST               14 (edge_apexes)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              STORE_FAST              15 (edge_neighbors)
+
+236           LOAD_FAST_LOAD_FAST    223 (edge_elems, edge_neighbors)
+              COMPARE_OP             132 (>)
+              STORE_FAST              16 (mask_masters)
+
+239           LOAD_FAST               13 (edge_elems)
+              LOAD_FAST               16 (mask_masters)
+              BINARY_SUBSCR
+              STORE_FAST              17 (masters)
+
+240           LOAD_FAST               14 (edge_apexes)
+              LOAD_FAST               16 (mask_masters)
+              BINARY_SUBSCR
+              STORE_FAST              18 (apex_masters)
+
+241           LOAD_FAST_LOAD_FAST     37 (x, triangles)
+              LOAD_FAST               17 (masters)
+              LOAD_FAST               18 (apex_masters)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              BINARY_SUBSCR
+
+242           LOAD_FAST_LOAD_FAST     37 (x, triangles)
+              LOAD_FAST               17 (masters)
+              LOAD_FAST               18 (apex_masters)
+              LOAD_CONST               9 (1)
+              BINARY_OP                0 (+)
+              LOAD_CONST               6 (3)
+              BINARY_OP                6 (%)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              BINARY_SUBSCR
+
+241           BINARY_OP                0 (+)
+
+242           LOAD_CONST              10 (0.5)
+
+241           BINARY_OP                5 (*)
+              STORE_FAST              19 (x_add)
+
+243           LOAD_FAST_LOAD_FAST     53 (y, triangles)
+              LOAD_FAST               17 (masters)
+              LOAD_FAST               18 (apex_masters)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              BINARY_SUBSCR
+
+244           LOAD_FAST_LOAD_FAST     53 (y, triangles)
+              LOAD_FAST               17 (masters)
+              LOAD_FAST               18 (apex_masters)
+              LOAD_CONST               9 (1)
+              BINARY_OP                0 (+)
+              LOAD_CONST               6 (3)
+              BINARY_OP                6 (%)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              BINARY_SUBSCR
+
+243           BINARY_OP                0 (+)
+
+244           LOAD_CONST              10 (0.5)
+
+243           BINARY_OP                5 (*)
+              STORE_FAST              20 (y_add)
+
+245           LOAD_FAST               19 (x_add)
+              LOAD_FAST_LOAD_FAST    182 (refi_x, npts)
+              LOAD_CONST               2 (None)
+              STORE_SLICE
+
+246           LOAD_FAST               20 (y_add)
+              LOAD_FAST_LOAD_FAST    198 (refi_y, npts)
+              LOAD_CONST               2 (None)
+              STORE_SLICE
+
+252           LOAD_FAST                5 (triangles)
+              STORE_FAST              21 (new_pt_corner)
+
+260           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               28 (empty)
+              PUSH_NULL
+              LOAD_FAST                7 (ntri)
+              LOAD_CONST               6 (3)
+              BUILD_LIST               2
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               24 (int32)
+              LOAD_CONST               8 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST              22 (new_pt_midside)
+
+261           LOAD_FAST                6 (npts)
+              STORE_FAST              23 (cum_sum)
+
+262           LOAD_GLOBAL             31 (range + NULL)
+              LOAD_CONST               6 (3)
+              CALL                     1
+              GET_ITER
+      L2:     FOR_ITER                88 (to L3)
+              STORE_FAST              24 (imid)
+
+263           LOAD_FAST               24 (imid)
+              LOAD_FAST               18 (apex_masters)
+              COMPARE_OP              72 (==)
+              STORE_FAST              25 (mask_st_loc)
+
+264           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               16 (sum)
+              PUSH_NULL
+              LOAD_FAST               25 (mask_st_loc)
+              CALL                     1
+              STORE_FAST              26 (n_masters_loc)
+
+265           LOAD_FAST               17 (masters)
+              LOAD_FAST               25 (mask_st_loc)
+              BINARY_SUBSCR
+              STORE_FAST              27 (elem_masters_loc)
+
+266           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               22 (arange)
+              PUSH_NULL
+
+267           LOAD_FAST               26 (n_masters_loc)
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               24 (int32)
+
+266           LOAD_CONST               8 (('dtype',))
+              CALL_KW                  2
+
+267           LOAD_FAST               23 (cum_sum)
+
+266           BINARY_OP                0 (+)
+              LOAD_FAST               22 (new_pt_midside)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_FAST               24 (imid)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST               27 (elem_masters_loc)
+              STORE_SUBSCR
+
+268           LOAD_FAST               23 (cum_sum)
+              LOAD_FAST               26 (n_masters_loc)
+              BINARY_OP               13 (+=)
+              STORE_FAST              23 (cum_sum)
+              JUMP_BACKWARD           90 (to L2)
+
+262   L3:     END_FOR
+              POP_TOP
+
+274           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               32 (logical_not)
+              PUSH_NULL
+              LOAD_FAST               16 (mask_masters)
+              CALL                     1
+              STORE_FAST              28 (mask_slaves)
+
+275           LOAD_FAST               13 (edge_elems)
+              LOAD_FAST               28 (mask_slaves)
+              BINARY_SUBSCR
+              STORE_FAST              29 (slaves)
+
+276           LOAD_FAST               15 (edge_neighbors)
+              LOAD_FAST               28 (mask_slaves)
+              BINARY_SUBSCR
+              STORE_FAST              30 (slaves_masters)
+
+277           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               34 (abs)
+              PUSH_NULL
+              LOAD_FAST                4 (neighbors)
+              LOAD_FAST               30 (slaves_masters)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+278           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               36 (outer)
+              PUSH_NULL
+              LOAD_FAST               29 (slaves)
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               38 (ones)
+              PUSH_NULL
+              LOAD_CONST               6 (3)
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               24 (int32)
+              LOAD_CONST               8 (('dtype',))
+              CALL_KW                  2
+              CALL                     2
+
+277           BINARY_OP               10 (-)
+              CALL                     1
+              STORE_FAST              31 (diff_table)
+
+279           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               40 (argmin)
+              PUSH_NULL
+              LOAD_FAST               31 (diff_table)
+              LOAD_CONST               9 (1)
+              LOAD_CONST              11 (('axis',))
+              CALL_KW                  2
+              STORE_FAST              32 (slave_masters_apex)
+
+280           LOAD_FAST               14 (edge_apexes)
+              LOAD_FAST               28 (mask_slaves)
+              BINARY_SUBSCR
+              STORE_FAST              33 (slaves_apex)
+
+281           LOAD_FAST               22 (new_pt_midside)
+
+282           LOAD_FAST               30 (slaves_masters)
+              LOAD_FAST               32 (slave_masters_apex)
+              BUILD_TUPLE              2
+
+281           BINARY_SUBSCR
+              LOAD_FAST               22 (new_pt_midside)
+              LOAD_FAST               29 (slaves)
+              LOAD_FAST               33 (slaves_apex)
+              BUILD_TUPLE              2
+              STORE_SUBSCR
+
+285           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               28 (empty)
+              PUSH_NULL
+              LOAD_FAST                7 (ntri)
+              LOAD_CONST              12 (4)
+              BINARY_OP                5 (*)
+              LOAD_CONST               6 (3)
+              BUILD_LIST               2
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               24 (int32)
+              LOAD_CONST               8 (('dtype',))
+              CALL_KW                  2
+              STORE_FAST              34 (child_triangles)
+
+286           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               42 (vstack)
+              PUSH_NULL
+
+287           LOAD_FAST               21 (new_pt_corner)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               1 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST               22 (new_pt_midside)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               1 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+288           LOAD_FAST               22 (new_pt_midside)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               7 (2)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+286           BUILD_LIST               3
+              CALL                     1
+
+288           LOAD_ATTR               44 (T)
+
+286           LOAD_FAST               34 (child_triangles)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              LOAD_CONST              12 (4)
+              BUILD_SLICE              3
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              2
+              STORE_SUBSCR
+
+289           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               42 (vstack)
+              PUSH_NULL
+
+290           LOAD_FAST               21 (new_pt_corner)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               9 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST               22 (new_pt_midside)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               9 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+291           LOAD_FAST               22 (new_pt_midside)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               1 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+289           BUILD_LIST               3
+              CALL                     1
+
+291           LOAD_ATTR               44 (T)
+
+289           LOAD_FAST               34 (child_triangles)
+              LOAD_CONST               9 (1)
+              LOAD_CONST               2 (None)
+              LOAD_CONST              12 (4)
+              BUILD_SLICE              3
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              2
+              STORE_SUBSCR
+
+292           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               42 (vstack)
+              PUSH_NULL
+
+293           LOAD_FAST               21 (new_pt_corner)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               7 (2)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST               22 (new_pt_midside)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               7 (2)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+294           LOAD_FAST               22 (new_pt_midside)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               9 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+292           BUILD_LIST               3
+              CALL                     1
+
+294           LOAD_ATTR               44 (T)
+
+292           LOAD_FAST               34 (child_triangles)
+              LOAD_CONST               7 (2)
+              LOAD_CONST               2 (None)
+              LOAD_CONST              12 (4)
+              BUILD_SLICE              3
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              2
+              STORE_SUBSCR
+
+295           LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               42 (vstack)
+              PUSH_NULL
+
+296           LOAD_FAST               22 (new_pt_midside)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               1 (0)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_FAST               22 (new_pt_midside)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               9 (1)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+297           LOAD_FAST               22 (new_pt_midside)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              LOAD_CONST               7 (2)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+295           BUILD_LIST               3
+              CALL                     1
+
+297           LOAD_ATTR               44 (T)
+
+295           LOAD_FAST               34 (child_triangles)
+              LOAD_CONST               6 (3)
+              LOAD_CONST               2 (None)
+              LOAD_CONST              12 (4)
+              BUILD_SLICE              3
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              BUILD_SLICE              2
+              BUILD_TUPLE              2
+              STORE_SUBSCR
+
+298           LOAD_GLOBAL             47 (Triangulation + NULL)
+              LOAD_FAST_LOAD_FAST    188 (refi_x, refi_y)
+              LOAD_FAST               34 (child_triangles)
+              CALL                     3
+              STORE_FAST              35 (child_triangulation)
+
+301           LOAD_FAST                0 (triangulation)
+              LOAD_ATTR               48 (mask)
+              POP_JUMP_IF_NONE        48 (to L4)
+
+302           LOAD_FAST               35 (child_triangulation)
+              LOAD_ATTR               51 (set_mask + NULL|self)
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               26 (repeat)
+              PUSH_NULL
+              LOAD_FAST                0 (triangulation)
+              LOAD_ATTR               48 (mask)
+              LOAD_CONST              12 (4)
+              CALL                     2
+              CALL                     1
+              POP_TOP
+
+304   L4:     LOAD_FAST                1 (ancestors)
+              POP_JUMP_IF_NOT_NONE     2 (to L5)
+
+305           LOAD_FAST               35 (child_triangulation)
+              RETURN_VALUE
+
+307   L5:     LOAD_FAST               35 (child_triangulation)
+              LOAD_GLOBAL              8 (np)
+              LOAD_ATTR               26 (repeat)
+              PUSH_NULL
+              LOAD_FAST                1 (ancestors)
+              LOAD_CONST              12 (4)
+              CALL                     2
+              BUILD_TUPLE              2
+              RETURN_VALUE

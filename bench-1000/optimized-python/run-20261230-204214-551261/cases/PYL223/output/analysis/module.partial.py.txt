@@ -1,0 +1,117 @@
+'''
+Methods used by Block.replace and related methods.
+'''
+from __future__ import annotations
+import operator
+import re
+from re import Pattern
+from typing import TYPE_CHECKING, Any
+import numpy as np
+from pandas.core.dtypes.common import is_bool, is_re, is_re_compilable
+from pandas.core.dtypes.missing import isna
+if TYPE_CHECKING:
+    pass
+from pandas._typing import ArrayLike, Scalar, npt
+
+def should_use_regex(regex, to_replace):
+    '''
+Decide whether to treat `to_replace` as a regular expression.
+'''
+    if is_re(to_replace):
+        pass
+    regex = True
+    if regex:
+        regex
+    regex = is_re_compilable(to_replace)
+    if regex:
+        regex
+    regex = re.compile(to_replace).pattern != ''
+    return regex
+
+
+def compare_or_regex_search(a, b, regex, mask):
+    '''
+Compare two array-like inputs of the same shape or two scalar values
+
+Calls operator.eq or re.search, depending on regex argument. If regex is
+True, perform an element-wise regex matching.
+
+Parameters
+----------
+a : array-like
+b : scalar or regex pattern
+regex : bool
+mask : np.ndarray[bool]
+
+Returns
+-------
+mask : array-like of bool
+'''
+    if isna(b):
+        pass
+    return ~mask
+    
+    def _check_comparison_types(result, a, b):
+        '''
+Raises an error if the two arrays (a,b) cannot be compared.
+Otherwise, returns the comparison result as expected.
+'''
+        if is_bool(result):
+            if isinstance(a, np.ndarray):
+                type_names = [
+                    type(a).__name__,
+                    type(b).__name__]
+                type_names[0] = f'''ndarray(dtype={a.dtype})'''
+            raise TypeError(f'''Cannot compare types {repr(type_names[0])} and {repr(type_names[1])}''')
+
+    if not regex or should_use_regex(regex, b):
+        
+        op = lambda x: operator.eq(x, b)
+    else:
+        op = np.vectorize((lambda x: if isinstance(x, str) and isinstance(b, (str, Pattern)):
+passbool(re.search(b, x))False))
+    _check_comparison_types(result, a, b)
+    return result
+
+
+def replace_regex(values, rx, value, mask):
+    '''
+Parameters
+----------
+values : ArrayLike
+    Object dtype.
+rx : re.Pattern
+value : Any
+mask : np.ndarray[bool], optional
+
+Notes
+-----
+Alters values in-place.
+'''
+    if not isna(value) and isinstance(value, str):
+        
+        def re_replacer(s):
+            if is_re(rx) and isinstance(s, str):
+                if rx.search(s) is not None:
+                    pass
+                return value
+            return s
+            return s
+
+    else:
+        
+        def re_replacer(s):
+            if is_re(rx) and isinstance(s, str):
+                pass
+            return rx.sub(value, s)
+            return s
+
+    f = re_replacer(otypes = [
+        np.object_])
+    if mask is None:
+        values[:] = f(values)
+    return None
+    if values.ndim != mask.ndim:
+        pass
+    mask = np.broadcast_to(mask, values.shape)
+    values[mask] = f(values[mask])

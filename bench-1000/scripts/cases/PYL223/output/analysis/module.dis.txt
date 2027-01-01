@@ -1,0 +1,549 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nMethods used by Block.replace and related methods.\n')
+              STORE_NAME               0 (__doc__)
+
+  4           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('annotations',))
+              IMPORT_NAME              1 (__future__)
+              IMPORT_FROM              2 (annotations)
+              STORE_NAME               2 (annotations)
+              POP_TOP
+
+  6           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              3 (operator)
+              STORE_NAME               3 (operator)
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              4 (re)
+              STORE_NAME               4 (re)
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('Pattern',))
+              IMPORT_NAME              4 (re)
+              IMPORT_FROM              5 (Pattern)
+              STORE_NAME               5 (Pattern)
+              POP_TOP
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('TYPE_CHECKING', 'Any'))
+              IMPORT_NAME              6 (typing)
+              IMPORT_FROM              7 (TYPE_CHECKING)
+              STORE_NAME               7 (TYPE_CHECKING)
+              IMPORT_FROM              8 (Any)
+              STORE_NAME               8 (Any)
+              POP_TOP
+
+ 14           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (None)
+              IMPORT_NAME              9 (numpy)
+              STORE_NAME              10 (np)
+
+ 16           LOAD_CONST               1 (0)
+              LOAD_CONST               6 (('is_bool', 'is_re', 'is_re_compilable'))
+              IMPORT_NAME             11 (pandas.core.dtypes.common)
+              IMPORT_FROM             12 (is_bool)
+              STORE_NAME              12 (is_bool)
+              IMPORT_FROM             13 (is_re)
+              STORE_NAME              13 (is_re)
+              IMPORT_FROM             14 (is_re_compilable)
+              STORE_NAME              14 (is_re_compilable)
+              POP_TOP
+
+ 21           LOAD_CONST               1 (0)
+              LOAD_CONST               7 (('isna',))
+              IMPORT_NAME             15 (pandas.core.dtypes.missing)
+              IMPORT_FROM             16 (isna)
+              STORE_NAME              16 (isna)
+              POP_TOP
+
+ 23           LOAD_NAME                7 (TYPE_CHECKING)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       10 (to L1)
+
+ 24           LOAD_CONST               1 (0)
+              LOAD_CONST               8 (('ArrayLike', 'Scalar', 'npt'))
+              IMPORT_NAME             17 (pandas._typing)
+              IMPORT_FROM             18 (ArrayLike)
+              STORE_NAME              18 (ArrayLike)
+              IMPORT_FROM             19 (Scalar)
+              STORE_NAME              19 (Scalar)
+              IMPORT_FROM             20 (npt)
+              STORE_NAME              20 (npt)
+              POP_TOP
+
+ 31   L1:     LOAD_CONST              12 (('regex', 'bool', 'to_replace', 'Any', 'return', 'bool'))
+              LOAD_CONST               9 (<code object should_use_regex at 0x000001B7C433ED30, file "pandas/core/array_algos/replace.py", line 31>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              21 (should_use_regex)
+
+ 45           NOP
+
+ 46           NOP
+
+ 45           NOP
+
+ 46           NOP
+
+ 45           NOP
+
+ 46           NOP
+
+ 45           NOP
+
+ 46           NOP
+
+ 45           NOP
+
+ 47           NOP
+
+ 45           LOAD_CONST              13 (('a', 'ArrayLike', 'b', 'Scalar | Pattern', 'regex', 'bool', 'mask', 'npt.NDArray[np.bool_]', 'return', 'ArrayLike'))
+              LOAD_CONST              10 (<code object compare_or_regex_search at 0x000001B7C424EEF0, file "pandas/core/array_algos/replace.py", line 45>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              22 (compare_or_regex_search)
+
+112           NOP
+
+113           NOP
+
+112           NOP
+
+113           NOP
+
+112           NOP
+
+113           NOP
+
+112           NOP
+
+114           NOP
+
+112           LOAD_CONST              14 (('values', 'ArrayLike', 'rx', 're.Pattern', 'mask', 'npt.NDArray[np.bool_] | None', 'return', 'None'))
+              LOAD_CONST              11 (<code object replace_regex at 0x000001B7C428A920, file "pandas/core/array_algos/replace.py", line 112>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   4 (annotations)
+              STORE_NAME              23 (replace_regex)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object should_use_regex at 0x000001B7C433ED30, file "pandas/core/array_algos/replace.py", line 31>:
+ 31           RESUME                   0
+
+ 35           LOAD_GLOBAL              1 (is_re + NULL)
+              LOAD_FAST                1 (to_replace)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+ 36           LOAD_CONST               1 (True)
+              STORE_FAST               0 (regex)
+
+ 38   L1:     LOAD_FAST                0 (regex)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L2)
+              POP_TOP
+              LOAD_GLOBAL              3 (is_re_compilable + NULL)
+              LOAD_FAST                1 (to_replace)
+              CALL                     1
+      L2:     STORE_FAST               0 (regex)
+
+ 41           LOAD_FAST                0 (regex)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       35 (to L3)
+              POP_TOP
+              LOAD_GLOBAL              4 (re)
+              LOAD_ATTR                6 (compile)
+              PUSH_NULL
+              LOAD_FAST                1 (to_replace)
+              CALL                     1
+              LOAD_ATTR                8 (pattern)
+              LOAD_CONST               2 ('')
+              COMPARE_OP             103 (!=)
+      L3:     STORE_FAST               0 (regex)
+
+ 42           LOAD_FAST                0 (regex)
+              RETURN_VALUE
+
+Disassembly of <code object compare_or_regex_search at 0x000001B7C424EEF0, file "pandas/core/array_algos/replace.py", line 45>:
+  --           MAKE_CELL                1 (b)
+
+  45           RESUME                   0
+
+  65           LOAD_GLOBAL              1 (isna + NULL)
+               LOAD_DEREF               1 (b)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        3 (to L1)
+
+  66           LOAD_FAST                3 (mask)
+               UNARY_INVERT
+               RETURN_VALUE
+
+  68   L1:     NOP
+
+  69           NOP
+
+  68           NOP
+
+  69           NOP
+
+  68           NOP
+
+  69           NOP
+
+  68           LOAD_CONST               5 (('result', 'ArrayLike | bool', 'a', 'ArrayLike', 'b', 'Scalar | Pattern'))
+               LOAD_CONST               1 (<code object _check_comparison_types at 0x000001B7C436FC30, file "pandas/core/array_algos/replace.py", line 68>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   4 (annotations)
+               STORE_FAST               4 (_check_comparison_types)
+
+  84           LOAD_FAST                2 (regex)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       17 (to L2)
+               LOAD_GLOBAL              3 (should_use_regex + NULL)
+               LOAD_FAST                2 (regex)
+               LOAD_DEREF               1 (b)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         7 (to L3)
+
+  86   L2:     LOAD_FAST                1 (b)
+               BUILD_TUPLE              1
+               LOAD_CONST               2 (<code object <lambda> at 0x000001B7C4490F30, file "pandas/core/array_algos/replace.py", line 86>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               5 (op)
+               JUMP_FORWARD            26 (to L4)
+
+  88   L3:     LOAD_GLOBAL              4 (np)
+               LOAD_ATTR                6 (vectorize)
+               PUSH_NULL
+
+  89           LOAD_FAST                1 (b)
+               BUILD_TUPLE              1
+               LOAD_CONST               3 (<code object <lambda> at 0x000001B7C44DC8D0, file "pandas/core/array_algos/replace.py", line 89>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  88           CALL                     1
+               STORE_FAST               5 (op)
+
+  95   L4:     LOAD_GLOBAL              9 (isinstance + NULL)
+               LOAD_FAST                0 (a)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               10 (ndarray)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE      117 (to L6)
+               LOAD_FAST                3 (mask)
+               POP_JUMP_IF_NONE       114 (to L6)
+
+  96           LOAD_FAST_LOAD_FAST      3 (a, mask)
+               BINARY_SUBSCR
+               STORE_FAST               0 (a)
+
+  97           LOAD_FAST                5 (op)
+               PUSH_NULL
+               LOAD_FAST                0 (a)
+               CALL                     1
+               STORE_FAST               6 (result)
+
+  99           LOAD_GLOBAL              9 (isinstance + NULL)
+               LOAD_FAST                6 (result)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               10 (ndarray)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       70 (to L5)
+
+ 102           LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               12 (zeros)
+               PUSH_NULL
+               LOAD_FAST                3 (mask)
+               LOAD_ATTR               14 (shape)
+               LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               16 (bool_)
+               LOAD_CONST               4 (('dtype',))
+               CALL_KW                  2
+               STORE_FAST               7 (tmp)
+
+ 103           LOAD_GLOBAL              4 (np)
+               LOAD_ATTR               18 (place)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST    115 (tmp, mask)
+               LOAD_FAST                6 (result)
+               CALL                     3
+               POP_TOP
+
+ 104           LOAD_FAST                7 (tmp)
+               STORE_FAST               6 (result)
+
+  --   L5:     JUMP_FORWARD             8 (to L7)
+
+ 106   L6:     LOAD_FAST                5 (op)
+               PUSH_NULL
+               LOAD_FAST                0 (a)
+               CALL                     1
+               STORE_FAST               6 (result)
+
+ 108   L7:     LOAD_FAST                4 (_check_comparison_types)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     96 (result, a)
+               LOAD_DEREF               1 (b)
+               CALL                     3
+               POP_TOP
+
+ 109           LOAD_FAST                6 (result)
+               RETURN_VALUE
+
+Disassembly of <code object _check_comparison_types at 0x000001B7C436FC30, file "pandas/core/array_algos/replace.py", line 68>:
+ 68           RESUME                   0
+
+ 75           LOAD_GLOBAL              1 (is_bool + NULL)
+              LOAD_FAST                0 (result)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      134 (to L2)
+              LOAD_GLOBAL              3 (isinstance + NULL)
+              LOAD_FAST                1 (a)
+              LOAD_GLOBAL              4 (np)
+              LOAD_ATTR                6 (ndarray)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE      102 (to L1)
+
+ 76           LOAD_GLOBAL              9 (type + NULL)
+              LOAD_FAST                1 (a)
+              CALL                     1
+              LOAD_ATTR               10 (__name__)
+              LOAD_GLOBAL              9 (type + NULL)
+              LOAD_FAST                2 (b)
+              CALL                     1
+              LOAD_ATTR               10 (__name__)
+              BUILD_LIST               2
+              STORE_FAST               3 (type_names)
+
+ 78           LOAD_CONST               1 ('ndarray(dtype=')
+              LOAD_FAST                1 (a)
+              LOAD_ATTR               12 (dtype)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (')')
+              BUILD_STRING             3
+              LOAD_FAST                3 (type_names)
+              LOAD_CONST               3 (0)
+              STORE_SUBSCR
+
+ 80           LOAD_GLOBAL             15 (TypeError + NULL)
+
+ 81           LOAD_CONST               4 ('Cannot compare types ')
+              LOAD_GLOBAL             17 (repr + NULL)
+              LOAD_FAST                3 (type_names)
+              LOAD_CONST               3 (0)
+              BINARY_SUBSCR
+              CALL                     1
+              FORMAT_SIMPLE
+              LOAD_CONST               5 (' and ')
+              LOAD_GLOBAL             17 (repr + NULL)
+              LOAD_FAST                3 (type_names)
+              LOAD_CONST               6 (1)
+              BINARY_SUBSCR
+              CALL                     1
+              FORMAT_SIMPLE
+              BUILD_STRING             4
+
+ 80           CALL                     1
+              RAISE_VARARGS            1
+
+ 75   L1:     RETURN_CONST             7 (None)
+      L2:     RETURN_CONST             7 (None)
+
+Disassembly of <code object <lambda> at 0x000001B7C4490F30, file "pandas/core/array_algos/replace.py", line 86>:
+  --           COPY_FREE_VARS           1
+
+  86           RESUME                   0
+               LOAD_GLOBAL              0 (operator)
+               LOAD_ATTR                2 (eq)
+               PUSH_NULL
+               LOAD_FAST                0 (x)
+               LOAD_DEREF               1 (b)
+               CALL                     2
+               RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001B7C44DC8D0, file "pandas/core/array_algos/replace.py", line 89>:
+  --           COPY_FREE_VARS           1
+
+  89           RESUME                   0
+
+  90           LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_FAST                0 (x)
+               LOAD_GLOBAL              2 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       59 (to L1)
+               LOAD_GLOBAL              1 (isinstance + NULL)
+               LOAD_DEREF               1 (b)
+               LOAD_GLOBAL              2 (str)
+               LOAD_GLOBAL              4 (Pattern)
+               BUILD_TUPLE              2
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       32 (to L1)
+
+  89           LOAD_GLOBAL              7 (bool + NULL)
+               LOAD_GLOBAL              8 (re)
+               LOAD_ATTR               10 (search)
+               PUSH_NULL
+               LOAD_DEREF               1 (b)
+               LOAD_FAST                0 (x)
+               CALL                     2
+               CALL                     1
+               RETURN_VALUE
+
+  91   L1:     LOAD_CONST               1 (False)
+
+  89           RETURN_VALUE
+
+Disassembly of <code object replace_regex at 0x000001B7C428A920, file "pandas/core/array_algos/replace.py", line 112>:
+  --           MAKE_CELL                1 (rx)
+               MAKE_CELL                2 (value)
+
+ 112           RESUME                   0
+
+ 131           LOAD_GLOBAL              1 (isna + NULL)
+               LOAD_DEREF               2 (value)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        21 (to L1)
+               LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_DEREF               2 (value)
+               LOAD_GLOBAL              4 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_TRUE         8 (to L2)
+
+ 133   L1:     LOAD_FAST                1 (rx)
+               LOAD_FAST                2 (value)
+               BUILD_TUPLE              2
+               LOAD_CONST               1 (<code object re_replacer at 0x000001B7C44674B0, file "pandas/core/array_algos/replace.py", line 133>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               4 (re_replacer)
+               JUMP_FORWARD             7 (to L3)
+
+ 142   L2:     LOAD_FAST                1 (rx)
+               LOAD_FAST                2 (value)
+               BUILD_TUPLE              2
+               LOAD_CONST               2 (<code object re_replacer at 0x000001B7C441F370, file "pandas/core/array_algos/replace.py", line 142>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               4 (re_replacer)
+
+ 148   L3:     LOAD_GLOBAL              6 (np)
+               LOAD_ATTR                8 (vectorize)
+               PUSH_NULL
+               LOAD_FAST                4 (re_replacer)
+               LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               10 (object_)
+               BUILD_LIST               1
+               LOAD_CONST               3 (('otypes',))
+               CALL_KW                  2
+               STORE_FAST               5 (f)
+
+ 150           LOAD_FAST                3 (mask)
+               POP_JUMP_IF_NOT_NONE    12 (to L4)
+
+ 151           LOAD_FAST                5 (f)
+               PUSH_NULL
+               LOAD_FAST                0 (values)
+               CALL                     1
+               LOAD_FAST                0 (values)
+               LOAD_CONST               4 (None)
+               LOAD_CONST               4 (None)
+               STORE_SLICE
+               RETURN_CONST             4 (None)
+
+ 153   L4:     LOAD_FAST                0 (values)
+               LOAD_ATTR               12 (ndim)
+               LOAD_FAST                3 (mask)
+               LOAD_ATTR               12 (ndim)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       32 (to L5)
+
+ 154           LOAD_GLOBAL              6 (np)
+               LOAD_ATTR               14 (broadcast_to)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     48 (mask, values)
+               LOAD_ATTR               16 (shape)
+               CALL                     2
+               STORE_FAST               3 (mask)
+
+ 155   L5:     LOAD_FAST                5 (f)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      3 (values, mask)
+               BINARY_SUBSCR
+               CALL                     1
+               LOAD_FAST_LOAD_FAST      3 (values, mask)
+               STORE_SUBSCR
+               RETURN_CONST             4 (None)
+
+Disassembly of <code object re_replacer at 0x000001B7C44674B0, file "pandas/core/array_algos/replace.py", line 133>:
+  --           COPY_FREE_VARS           2
+
+ 133           RESUME                   0
+
+ 134           LOAD_GLOBAL              1 (is_re + NULL)
+               LOAD_DEREF               1 (rx)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       43 (to L2)
+               LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_FAST                0 (s)
+               LOAD_GLOBAL              4 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       22 (to L2)
+
+ 135           LOAD_DEREF               1 (rx)
+               LOAD_ATTR                7 (search + NULL|self)
+               LOAD_FAST                0 (s)
+               CALL                     1
+               POP_JUMP_IF_NONE         2 (to L1)
+               LOAD_DEREF               2 (value)
+               RETURN_VALUE
+       L1:     LOAD_FAST                0 (s)
+               RETURN_VALUE
+
+ 137   L2:     LOAD_FAST                0 (s)
+               RETURN_VALUE
+
+Disassembly of <code object re_replacer at 0x000001B7C441F370, file "pandas/core/array_algos/replace.py", line 142>:
+  --           COPY_FREE_VARS           2
+
+ 142           RESUME                   0
+
+ 143           LOAD_GLOBAL              1 (is_re + NULL)
+               LOAD_DEREF               1 (rx)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE       39 (to L1)
+               LOAD_GLOBAL              3 (isinstance + NULL)
+               LOAD_FAST                0 (s)
+               LOAD_GLOBAL              4 (str)
+               CALL                     2
+               TO_BOOL
+               POP_JUMP_IF_FALSE       18 (to L1)
+
+ 144           LOAD_DEREF               1 (rx)
+               LOAD_ATTR                7 (sub + NULL|self)
+               LOAD_DEREF               2 (value)
+               LOAD_FAST                0 (s)
+               CALL                     2
+               RETURN_VALUE
+
+ 146   L1:     LOAD_FAST                0 (s)
+               RETURN_VALUE

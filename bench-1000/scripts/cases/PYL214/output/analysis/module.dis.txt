@@ -1,0 +1,218 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\nIntrospection helper functions.\n')
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_CONST               1 ('opt_func_info')
+              BUILD_LIST               1
+              STORE_NAME               1 (__all__)
+
+  8           LOAD_CONST               4 ((None, None))
+              LOAD_CONST               3 (<code object opt_func_info at 0x000002052C9D5150, file "numpy/lib/introspect.py", line 8>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               2 (opt_func_info)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object opt_func_info at 0x000002052C9D5150, file "numpy/lib/introspect.py", line 8>:
+  --            MAKE_CELL               11 (dtype)
+                MAKE_CELL               12 (sig_pattern)
+
+   8            RESUME                   0
+
+  66            LOAD_CONST               1 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              0 (re)
+                STORE_FAST               2 (re)
+
+  68            LOAD_CONST               1 (0)
+                LOAD_CONST               3 (('__cpu_targets_info__',))
+                IMPORT_NAME              1 (numpy._core._multiarray_umath)
+                IMPORT_FROM              2 (__cpu_targets_info__)
+                STORE_FAST               3 (targets)
+                POP_TOP
+
+  69            LOAD_CONST               1 (0)
+                LOAD_CONST               4 (('dtype',))
+                IMPORT_NAME              1 (numpy._core._multiarray_umath)
+                IMPORT_FROM              3 (dtype)
+                STORE_DEREF             11 (dtype)
+                POP_TOP
+
+  71            LOAD_FAST                0 (func_name)
+                POP_JUMP_IF_NONE        78 (to L7)
+
+  72            LOAD_FAST                2 (re)
+                LOAD_ATTR                9 (compile + NULL|self)
+                LOAD_FAST                0 (func_name)
+                CALL                     1
+                STORE_FAST               4 (func_pattern)
+
+  74            LOAD_FAST                3 (targets)
+                LOAD_ATTR               11 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+
+  73            LOAD_FAST_AND_CLEAR      5 (k)
+                LOAD_FAST_AND_CLEAR      6 (v)
+                SWAP                     3
+        L1:     BUILD_MAP                0
+                SWAP                     2
+
+  74            GET_ITER
+        L2:     FOR_ITER                31 (to L5)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (k, v)
+
+  75            LOAD_FAST                4 (func_pattern)
+                LOAD_ATTR               13 (search + NULL|self)
+                LOAD_FAST                5 (k)
+                CALL                     1
+                TO_BOOL
+
+  74    L3:     POP_JUMP_IF_TRUE         2 (to L4)
+                JUMP_BACKWARD           29 (to L2)
+        L4:     LOAD_FAST_LOAD_FAST     86 (k, v)
+                MAP_ADD                  2
+                JUMP_BACKWARD           33 (to L2)
+        L5:     END_FOR
+                POP_TOP
+
+  73    L6:     STORE_FAST               7 (matching_funcs)
+                STORE_FAST               5 (k)
+                STORE_FAST               6 (v)
+                JUMP_FORWARD             2 (to L8)
+
+  78    L7:     LOAD_FAST                3 (targets)
+                STORE_FAST               7 (matching_funcs)
+
+  80    L8:     LOAD_FAST                1 (signature)
+                POP_JUMP_IF_NONE       119 (to L15)
+
+  81            LOAD_FAST                2 (re)
+                LOAD_ATTR                9 (compile + NULL|self)
+                LOAD_FAST                1 (signature)
+                CALL                     1
+                STORE_DEREF             12 (sig_pattern)
+
+  82            BUILD_MAP                0
+                STORE_FAST               8 (matching_sigs)
+
+  83            LOAD_FAST                7 (matching_funcs)
+                LOAD_ATTR               11 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+        L9:     FOR_ITER                78 (to L14)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   86 (k, v)
+
+  84            BUILD_MAP                0
+                STORE_FAST               9 (matching_chars)
+
+  85            LOAD_FAST                6 (v)
+                LOAD_ATTR               11 (items + NULL|self)
+                CALL                     0
+                GET_ITER
+       L10:     FOR_ITER                38 (to L12)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST  163 (chars, targets)
+
+  86            LOAD_GLOBAL             15 (any + NULL)
+                LOAD_FAST               11 (dtype)
+                LOAD_FAST               12 (sig_pattern)
+                BUILD_TUPLE              2
+                LOAD_CONST               5 (<code object <genexpr> at 0x000002052CBD09D0, file "numpy/lib/introspect.py", line 86>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+
+  88            LOAD_FAST               10 (chars)
+                GET_ITER
+
+  86            CALL                     0
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L11)
+                JUMP_BACKWARD           34 (to L10)
+
+  90   L11:     LOAD_FAST_LOAD_FAST     57 (targets, matching_chars)
+                LOAD_FAST               10 (chars)
+                STORE_SUBSCR
+                JUMP_BACKWARD           40 (to L10)
+
+  85   L12:     END_FOR
+                POP_TOP
+
+  91            LOAD_FAST                9 (matching_chars)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L13)
+                JUMP_BACKWARD           74 (to L9)
+
+  92   L13:     LOAD_FAST_LOAD_FAST    152 (matching_chars, matching_sigs)
+                LOAD_FAST                5 (k)
+                STORE_SUBSCR
+                JUMP_BACKWARD           80 (to L9)
+
+  83   L14:     END_FOR
+                POP_TOP
+
+  95            LOAD_FAST                8 (matching_sigs)
+                RETURN_VALUE
+
+  94   L15:     LOAD_FAST                7 (matching_funcs)
+                STORE_FAST               8 (matching_sigs)
+
+  95            LOAD_FAST                8 (matching_sigs)
+                RETURN_VALUE
+
+  --   L16:     SWAP                     2
+                POP_TOP
+
+  73            SWAP                     3
+                STORE_FAST               6 (v)
+                STORE_FAST               5 (k)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L3 -> L16 [3]
+  L4 to L6 -> L16 [3]
+
+Disassembly of <code object <genexpr> at 0x000002052CBD09D0, file "numpy/lib/introspect.py", line 86>:
+  --           COPY_FREE_VARS           2
+
+  86           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+
+  88           GET_ITER
+       L2:     FOR_ITER                62 (to L4)
+               STORE_FAST               1 (c)
+
+  87           LOAD_DEREF               3 (sig_pattern)
+               LOAD_ATTR                1 (search + NULL|self)
+               LOAD_FAST                1 (c)
+               CALL                     1
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        33 (to L3)
+               POP_TOP
+               LOAD_DEREF               3 (sig_pattern)
+               LOAD_ATTR                1 (search + NULL|self)
+               LOAD_DEREF               2 (dtype)
+               PUSH_NULL
+               LOAD_FAST                1 (c)
+               CALL                     1
+               LOAD_ATTR                2 (name)
+               CALL                     1
+       L3:     YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           64 (to L2)
+
+  88   L4:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L5:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L5 -> L5 [0] lasti

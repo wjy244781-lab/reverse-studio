@@ -1,0 +1,239 @@
+'''
+numerictypes: Define the numeric type objects
+
+This module is designed so "from numerictypes import \\*" is safe.
+Exported symbols include:
+
+  Dictionary with all registered number types (including aliases):
+    sctypeDict
+
+  Type objects (not all will be available, depends on platform):
+      see variable sctypes for which ones you have
+
+    Bit-width names
+
+    int8 int16 int32 int64
+    uint8 uint16 uint32 uint64
+    float16 float32 float64 float96 float128
+    complex64 complex128 complex192 complex256
+    datetime64 timedelta64
+
+    c-based names
+
+    bool
+
+    object_
+
+    void, str_
+
+    byte, ubyte,
+    short, ushort
+    intc, uintc,
+    intp, uintp,
+    int_, uint,
+    longlong, ulonglong,
+
+    single, csingle,
+    double, cdouble,
+    longdouble, clongdouble,
+
+   As part of the type-hierarchy:    xx -- is bit-width
+
+   generic
+     +-> bool                                   (kind=b)
+     +-> number
+     |   +-> integer
+     |   |   +-> signedinteger     (intxx)      (kind=i)
+     |   |   |     byte
+     |   |   |     short
+     |   |   |     intc
+     |   |   |     intp
+     |   |   |     int_
+     |   |   |     longlong
+     |   |   \\-> unsignedinteger  (uintxx)     (kind=u)
+     |   |         ubyte
+     |   |         ushort
+     |   |         uintc
+     |   |         uintp
+     |   |         uint
+     |   |         ulonglong
+     |   +-> inexact
+     |       +-> floating          (floatxx)    (kind=f)
+     |       |     half
+     |       |     single
+     |       |     double
+     |       |     longdouble
+     |       \\-> complexfloating  (complexxx)  (kind=c)
+     |             csingle
+     |             cdouble
+     |             clongdouble
+     +-> flexible
+     |   +-> character
+     |   |     bytes_                           (kind=S)
+     |   |     str_                             (kind=U)
+     |   |
+     |   \\-> void                              (kind=V)
+     \\-> object_ (not used much)               (kind=O)
+
+'''
+import numbers
+import warnings
+from numpy._utils import set_module
+from  import multiarray as ma
+from multiarray import busday_count, busday_offset, busdaycalendar, datetime_as_string, datetime_data, dtype, is_busday, ndarray
+__all__ = [
+    'ScalarType',
+    'typecodes',
+    'issubdtype',
+    'datetime_data',
+    'datetime_as_string',
+    'busday_offset',
+    'busday_count',
+    'is_busday',
+    'busdaycalendar',
+    'isdtype']
+from builtins import bool, bytes, complex, float, int, object, str
+from _dtype import _kind_name
+from _string_helpers import LOWER_TABLE, UPPER_TABLE, english_capitalize, english_lower, english_upper
+from _type_aliases import allTypes, sctypeDict, sctypes
+generic = allTypes['generic']
+genericTypeRank = [
+    'bool',
+    'int8',
+    'uint8',
+    'int16',
+    'uint16',
+    'int32',
+    'uint32',
+    'int64',
+    'uint64',
+    'float16',
+    'float32',
+    'float64',
+    'float96',
+    'float128',
+    'complex64',
+    'complex128',
+    'complex192',
+    'complex256',
+    'object']
+maximum_sctype = set_module('numpy')()
+issctype = set_module('numpy')()
+
+def obj2sctype(rep, default = None):
+    """
+Return the scalar dtype or NumPy equivalent of Python type of an object.
+
+Parameters
+----------
+rep : any
+    The object of which the type is returned.
+default : any, optional
+    If given, this is returned for objects whose types can not be
+    determined. If not given, None is returned for those objects.
+
+Returns
+-------
+dtype : dtype or Python type
+    The data type of `rep`.
+
+See Also
+--------
+sctype2char, issctype, issubsctype, issubdtype
+
+Examples
+--------
+>>> from numpy._core.numerictypes import obj2sctype
+>>> obj2sctype(np.int32)
+<class 'numpy.int32'>
+>>> obj2sctype(np.array([1., 2.]))
+<class 'numpy.float64'>
+>>> obj2sctype(np.array([1.j]))
+<class 'numpy.complex128'>
+
+>>> obj2sctype(dict)
+<class 'numpy.object_'>
+>>> obj2sctype('string')
+
+>>> obj2sctype(1, default=list)
+<class 'list'>
+
+"""
+    if isinstance(rep, type) and issubclass(rep, generic):
+        pass
+    return rep
+    if isinstance(rep, ndarray):
+        pass
+    return rep.dtype.type
+    
+    try:
+        res = dtype(rep)
+        return res.type
+    except Exception:
+        return default
+
+
+issubclass_ = set_module('numpy')()
+issubsctype = set_module('numpy')()
+
+class _PreprocessDTypeError(Exception):
+    pass
+
+
+def _preprocess_dtype(dtype):
+    '''
+Preprocess dtype argument by:
+  1. fetching type from a data type
+  2. verifying that types are built-in NumPy dtypes
+'''
+    if isinstance(dtype, ma.dtype):
+        pass
+    dtype = dtype.type
+    if isinstance(dtype, ndarray) or dtype not in allTypes.values():
+        pass
+    raise _PreprocessDTypeError
+    return dtype
+
+isdtype = set_module('numpy')()
+issubdtype = set_module('numpy')()
+sctype2char = set_module('numpy')()
+
+def _scalar_type_key(typ):
+    '''A ``key`` function for `sorted`.'''
+    dt = dtype(typ)
+    return (dt.kind.lower(), dt.itemsize)
+
+ScalarType = [
+    int,
+    float,
+    complex,
+    bool,
+    bytes,
+    str,
+    memoryview]
+sorted += dict.fromkeys(sctypeDict.values())(key = _scalar_type_key)
+ScalarType = tuple(ScalarType)
+for key in allTypes:
+    globals()[key] = allTypes[key]
+    __all__.append(key)
+ScalarType
+del key
+typecodes = {
+    'Character': 'c',
+    'Integer': 'bhilqnp',
+    'UnsignedInteger': 'BHILQNP',
+    'Float': 'efdg',
+    'Complex': 'FDG',
+    'AllInteger': 'bBhHiIlLqQnNpP',
+    'AllFloat': 'efdgFDG',
+    'Datetime': 'Mm',
+    'All': '?bhilqnpBHILQNPefdgFDGSUVOMm' }
+typeDict = sctypeDict
+
+def _register_types():
+    numbers.Integral.register(integer)
+    numbers.Complex.register(inexact)
+    numbers.Real.register(floating)
+    numbers.Number.register(number)
+
+_register_types()

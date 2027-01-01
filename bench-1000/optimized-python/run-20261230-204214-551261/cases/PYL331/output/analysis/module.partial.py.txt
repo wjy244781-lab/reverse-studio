@@ -1,0 +1,180 @@
+'''
+Tkinter GUI progressbar decorator for iterators.
+
+Usage:
+>>> from tqdm.tk import trange, tqdm
+>>> for i in trange(10):
+...     ...
+'''
+import re
+import sys
+import tkinter
+from tkinter.ttk import ttk
+from warnings import warn
+from std import TqdmExperimentalWarning, TqdmWarning
+from std import tqdm as std_tqdm
+__author__ = {
+    'github.com/': [
+        'richardsheridan',
+        'casperdcl'] }
+__all__ = [
+    'tqdm_tk',
+    'ttkrange',
+    'tqdm',
+    'trange']
+
+class tqdm_tk(std_tqdm):
+    '''
+Experimental Tkinter GUI version of tqdm!
+
+Note: Window interactivity suffers if `tqdm_tk` is not running within
+a Tkinter mainloop and values are generated infrequently. In this case,
+consider calling `tqdm_tk.refresh()` frequently in the Tk thread.
+'''
+    
+    def __init__(self, *args, **kwargs):
+        '''
+This class accepts the following parameters *in addition* to
+the parameters accepted by `tqdm`.
+
+Parameters
+----------
+grab  : bool, optional
+    Grab the input across all windows of the process.
+tk_parent  : `tkinter.Wm`, optional
+    Parent Tk window.
+cancel_callback  : Callable, optional
+    Create a cancel button and set `cancel_callback` to be called
+    when the cancel or window close button is clicked.
+'''
+        kwargs = kwargs.copy()
+        kwargs['gui'] = True
+        kwargs['disable'] = bool(kwargs.get('disable', False))
+        self._warn_leave = 'leave' in kwargs
+        grab = kwargs.pop('grab', False)
+        tk_parent = kwargs.pop('tk_parent', None)
+        self._cancel_callback = kwargs.pop('cancel_callback', None)
+        __class__().__init__(*args, **{ })
+        if self.disable:
+            pass
+        return None
+        if tk_parent is None:
+            
+            tk_parent = tkinter._default_root
+            if tk_parent is None:
+                self._tk_window = tkinter.Tk()
+            else:
+                self._tk_window = tkinter.Toplevel()self._tk_window = tkinter.Toplevel(tk_parent)self._tk_dispatching = self._tk_dispatching_helper()self._tk_window.protocol('WM_DELETE_WINDOW', self.cancel)self._tk_window.wm_title(self.desc)self._tk_window.wm_attributes('-topmost', 1)self._tk_window.after(0, (lambda : self._tk_window.wm_attributes('-topmost', 0)))self._tk_n_var = self._tk_window(value = 0)self._tk_text_var = tkinter.StringVar(self._tk_window)pbar_frame = self._tk_window(padding = 5)pbar_frame.pack()_tk_label = pbar_frame(textvariable = self._tk_text_var, wraplength = 600, anchor = 'center', justify = 'center')_tk_label.pack()self._tk_pbar = pbar_frame(variable = self._tk_n_var, length = 450)
+
+        self._tk_pbar.pack()
+        if self._cancel_callback is not None:
+            _tk_button = pbar_frame(text = 'Cancel', command = self.cancel)
+        _tk_button.pack()
+        if grab:
+            self._tk_window.grab_set()
+        return None
+        return None
+        except AttributeError:
+            self._tk_pbar.configure if self.total is not None else self._tk_pbar.configure
+        raise self._tk_pbar.configure if self.total is not None else self._tk_pbar.configure
+
+    
+    def close(self):
+        if self.disable:
+            pass
+        return None
+        self.disable = True
+        self.get_lock()
+        self._instances.remove(self)
+        None(None, None)
+        
+        def _close():
+            self._tk_window.after('idle', self._tk_window.destroy)
+            if not self._tk_dispatching:
+                self._tk_window.update()
+
+        self._tk_window.protocol('WM_DELETE_WINDOW', _close)
+        if not self.leave:
+            _close()
+        return None
+        if not self._tk_dispatching:
+            if self._warn_leave:
+                pass
+            'leave flag ignored if not in tkinter mainloop'(TqdmWarning, stacklevel = 2)
+            _close()
+        return None
+        return None
+        with None:
+            if not warn:
+                pass
+        continue
+
+    
+    def clear(self, *_, **__):
+        pass
+
+    
+    def display(self, *_, **__):
+        self._tk_n_var.set(self.n)
+        d = self.format_dict
+        if not d['bar_format']:
+            d['bar_format']
+        d['bar_format'] = '{l_bar}<bar/>{r_bar}'.replace('{bar}', '<bar/>')
+        msg = self.format_meter(*(), **{ })
+        if '<bar/>' in msg:
+            pass
+        msg = None('\\|?<bar/>\\|?'(msg, maxsplit = 1))
+        self._tk_text_var.set(msg)
+        if not self._tk_dispatching:
+            self._tk_window.update()
+
+    
+    def set_description(self, desc = None, refresh = True):
+        self.set_description_str(desc, refresh)
+
+    
+    def set_description_str(self, desc = None, refresh = True):
+        self.desc = desc
+        if not self.disable:
+            self._tk_window.wm_title(desc)
+            if refresh:
+                if not self._tk_dispatching:
+                    self._tk_window.update()
+                return None
+
+    
+    def cancel(self):
+        '''
+`cancel_callback()` followed by `close()`
+when close/cancel buttons clicked.
+'''
+        if self._cancel_callback is not None:
+            pass
+        self._cancel_callback()
+        self.close()
+
+    
+    def reset(self, total = None):
+        '''
+Resets to 0 iterations for repeated use.
+
+Parameters
+----------
+total  : int or float, optional. Total to use for the new bar.
+'''
+        if hasattr(self, '_tk_pbar'):
+            pass
+        None(total = total)
+
+    _tk_dispatching_helper = staticmethod()
+    __static_attributes__ = ('_cancel_callback', '_tk_dispatching', '_tk_n_var', '_tk_pbar', '_tk_text_var', '_tk_window', '_warn_leave', 'desc', 'disable')
+    __classcell__ = __class__
+    return __class__
+
+
+def ttkrange(*args, **kwargs):
+    '''Shortcut for `tqdm.tk.tqdm(range(*args), **kwargs)`.'''
+    return tqdm_tk(*(range(*args),), **{ })
+
+tqdm = tqdm_tk
+trange = ttkrange

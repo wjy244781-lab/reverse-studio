@@ -1,0 +1,469 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 ('JSON token scanner\n')
+               STORE_NAME               0 (__doc__)
+
+   3           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (None)
+               IMPORT_NAME              1 (re)
+               STORE_NAME               1 (re)
+
+   4           NOP
+
+   5   L1:     LOAD_CONST               1 (0)
+               LOAD_CONST               3 (('make_scanner',))
+               IMPORT_NAME              2 (_json)
+               IMPORT_FROM              3 (make_scanner)
+               STORE_NAME               4 (c_make_scanner)
+               POP_TOP
+
+   9   L2:     LOAD_CONST               4 ('make_scanner')
+               BUILD_LIST               1
+               STORE_NAME               6 (__all__)
+
+  11           LOAD_NAME                1 (re)
+               LOAD_ATTR               14 (compile)
+               PUSH_NULL
+
+  12           LOAD_CONST               5 ('(-?(?:0|[1-9][0-9]*))(\\.[0-9]+)?([eE][-+]?[0-9]+)?')
+
+  13           LOAD_NAME                1 (re)
+               LOAD_ATTR               16 (VERBOSE)
+               LOAD_NAME                1 (re)
+               LOAD_ATTR               18 (MULTILINE)
+               BINARY_OP                7 (|)
+               LOAD_NAME                1 (re)
+               LOAD_ATTR               20 (DOTALL)
+               BINARY_OP                7 (|)
+
+  11           CALL                     2
+               STORE_NAME              11 (NUMBER_RE)
+
+  15           LOAD_CONST               6 (<code object py_make_scanner at 0x00000268C6B61E10, file "json/scanner.py", line 15>)
+               MAKE_FUNCTION
+               STORE_NAME              12 (py_make_scanner)
+
+  73           LOAD_NAME                4 (c_make_scanner)
+               COPY                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE         2 (to L3)
+               POP_TOP
+               LOAD_NAME               12 (py_make_scanner)
+       L3:     STORE_NAME               3 (make_scanner)
+               RETURN_CONST             2 (None)
+
+  --   L4:     PUSH_EXC_INFO
+
+   6           LOAD_NAME                5 (ImportError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L6)
+               POP_TOP
+
+   7           LOAD_CONST               2 (None)
+               STORE_NAME               4 (c_make_scanner)
+       L5:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 83 (to L2)
+
+   6   L6:     RERAISE                  0
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [0]
+  L4 to L5 -> L7 [1] lasti
+  L6 to L7 -> L7 [1] lasti
+
+Disassembly of <code object py_make_scanner at 0x00000268C6B61E10, file "json/scanner.py", line 15>:
+  --           MAKE_CELL                2 (_scan_once)
+               MAKE_CELL                3 (match_number)
+               MAKE_CELL                4 (memo)
+               MAKE_CELL                5 (object_hook)
+               MAKE_CELL                6 (object_pairs_hook)
+               MAKE_CELL                7 (parse_array)
+               MAKE_CELL                8 (parse_constant)
+               MAKE_CELL                9 (parse_float)
+               MAKE_CELL               10 (parse_int)
+               MAKE_CELL               11 (parse_object)
+               MAKE_CELL               12 (parse_string)
+               MAKE_CELL               13 (strict)
+
+  15           RESUME                   0
+
+  16           LOAD_FAST                0 (context)
+               LOAD_ATTR                0 (parse_object)
+               STORE_DEREF             11 (parse_object)
+
+  17           LOAD_FAST                0 (context)
+               LOAD_ATTR                2 (parse_array)
+               STORE_DEREF              7 (parse_array)
+
+  18           LOAD_FAST                0 (context)
+               LOAD_ATTR                4 (parse_string)
+               STORE_DEREF             12 (parse_string)
+
+  19           LOAD_GLOBAL              6 (NUMBER_RE)
+               LOAD_ATTR                8 (match)
+               STORE_DEREF              3 (match_number)
+
+  20           LOAD_FAST                0 (context)
+               LOAD_ATTR               10 (strict)
+               STORE_DEREF             13 (strict)
+
+  21           LOAD_FAST                0 (context)
+               LOAD_ATTR               12 (parse_float)
+               STORE_DEREF              9 (parse_float)
+
+  22           LOAD_FAST                0 (context)
+               LOAD_ATTR               14 (parse_int)
+               STORE_DEREF             10 (parse_int)
+
+  23           LOAD_FAST                0 (context)
+               LOAD_ATTR               16 (parse_constant)
+               STORE_DEREF              8 (parse_constant)
+
+  24           LOAD_FAST                0 (context)
+               LOAD_ATTR               18 (object_hook)
+               STORE_DEREF              5 (object_hook)
+
+  25           LOAD_FAST                0 (context)
+               LOAD_ATTR               20 (object_pairs_hook)
+               STORE_DEREF              6 (object_pairs_hook)
+
+  26           LOAD_FAST                0 (context)
+               LOAD_ATTR               22 (memo)
+               STORE_DEREF              4 (memo)
+
+  28           LOAD_FAST                2 (_scan_once)
+               LOAD_FAST                3 (match_number)
+               LOAD_FAST                4 (memo)
+               LOAD_FAST                5 (object_hook)
+               LOAD_FAST                6 (object_pairs_hook)
+               LOAD_FAST                7 (parse_array)
+               LOAD_FAST                8 (parse_constant)
+               LOAD_FAST                9 (parse_float)
+               LOAD_FAST               10 (parse_int)
+               LOAD_FAST               11 (parse_object)
+               LOAD_FAST               12 (parse_string)
+               LOAD_FAST               13 (strict)
+               BUILD_TUPLE             12
+               LOAD_CONST               1 (<code object _scan_once at 0x00000268C6C91F90, file "json/scanner.py", line 28>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              2 (_scan_once)
+
+  65           LOAD_FAST                2 (_scan_once)
+               LOAD_FAST                4 (memo)
+               BUILD_TUPLE              2
+               LOAD_CONST               2 (<code object scan_once at 0x00000268C72E5920, file "json/scanner.py", line 65>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_FAST               1 (scan_once)
+
+  71           LOAD_FAST                1 (scan_once)
+               RETURN_VALUE
+
+Disassembly of <code object _scan_once at 0x00000268C6C91F90, file "json/scanner.py", line 28>:
+  --            COPY_FREE_VARS          12
+
+  28            RESUME                   0
+
+  29            NOP
+
+  30    L1:     LOAD_FAST_LOAD_FAST      1 (string, idx)
+                BINARY_SUBSCR
+                STORE_FAST               2 (nextchar)
+
+  34    L2:     LOAD_FAST                2 (nextchar)
+                LOAD_CONST               1 ('"')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       12 (to L3)
+
+  35            LOAD_DEREF              18 (parse_string)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (string, idx)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                LOAD_DEREF              19 (strict)
+                CALL                     3
+                RETURN_VALUE
+
+  36    L3:     LOAD_FAST                2 (nextchar)
+                LOAD_CONST               3 ('{')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       17 (to L4)
+
+  37            LOAD_DEREF              17 (parse_object)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (string, idx)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                BUILD_TUPLE              2
+                LOAD_DEREF              19 (strict)
+
+  38            LOAD_DEREF               8 (_scan_once)
+                LOAD_DEREF              11 (object_hook)
+                LOAD_DEREF              12 (object_pairs_hook)
+                LOAD_DEREF              10 (memo)
+
+  37            CALL                     6
+                RETURN_VALUE
+
+  39    L4:     LOAD_FAST                2 (nextchar)
+                LOAD_CONST               4 ('[')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       13 (to L5)
+
+  40            LOAD_DEREF              13 (parse_array)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (string, idx)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                BUILD_TUPLE              2
+                LOAD_DEREF               8 (_scan_once)
+                CALL                     2
+                RETURN_VALUE
+
+  41    L5:     LOAD_FAST                2 (nextchar)
+                LOAD_CONST               5 ('n')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       18 (to L6)
+                LOAD_FAST_LOAD_FAST      1 (string, idx)
+                LOAD_FAST                1 (idx)
+                LOAD_CONST               6 (4)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LOAD_CONST               7 ('null')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        7 (to L6)
+
+  42            LOAD_CONST               0 (None)
+                LOAD_FAST                1 (idx)
+                LOAD_CONST               6 (4)
+                BINARY_OP                0 (+)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  43    L6:     LOAD_FAST                2 (nextchar)
+                LOAD_CONST               8 ('t')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       18 (to L7)
+                LOAD_FAST_LOAD_FAST      1 (string, idx)
+                LOAD_FAST                1 (idx)
+                LOAD_CONST               6 (4)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LOAD_CONST               9 ('true')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        7 (to L7)
+
+  44            LOAD_CONST              10 (True)
+                LOAD_FAST                1 (idx)
+                LOAD_CONST               6 (4)
+                BINARY_OP                0 (+)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  45    L7:     LOAD_FAST                2 (nextchar)
+                LOAD_CONST              11 ('f')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       18 (to L8)
+                LOAD_FAST_LOAD_FAST      1 (string, idx)
+                LOAD_FAST                1 (idx)
+                LOAD_CONST              12 (5)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LOAD_CONST              13 ('false')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        7 (to L8)
+
+  46            LOAD_CONST              14 (False)
+                LOAD_FAST                1 (idx)
+                LOAD_CONST              12 (5)
+                BINARY_OP                0 (+)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  48    L8:     LOAD_DEREF               9 (match_number)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (string, idx)
+                CALL                     2
+                STORE_FAST               3 (m)
+
+  49            LOAD_FAST                3 (m)
+                POP_JUMP_IF_NONE        90 (to L14)
+
+  50            LOAD_FAST                3 (m)
+                LOAD_ATTR                5 (groups + NULL|self)
+                CALL                     0
+                UNPACK_SEQUENCE          3
+                STORE_FAST_STORE_FAST   69 (integer, frac)
+                STORE_FAST               6 (exp)
+
+  51            LOAD_FAST                5 (frac)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         7 (to L9)
+                LOAD_FAST                6 (exp)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       32 (to L12)
+
+  52    L9:     LOAD_DEREF              15 (parse_float)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST     69 (integer, frac)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L10)
+                POP_TOP
+                LOAD_CONST              15 ('')
+       L10:     BINARY_OP                0 (+)
+                LOAD_FAST                6 (exp)
+                COPY                     1
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L11)
+                POP_TOP
+                LOAD_CONST              15 ('')
+       L11:     BINARY_OP                0 (+)
+                CALL                     1
+                STORE_FAST               7 (res)
+                JUMP_FORWARD             8 (to L13)
+
+  54   L12:     LOAD_DEREF              16 (parse_int)
+                PUSH_NULL
+                LOAD_FAST                4 (integer)
+                CALL                     1
+                STORE_FAST               7 (res)
+
+  55   L13:     LOAD_FAST_LOAD_FAST    115 (res, m)
+                LOAD_ATTR                7 (end + NULL|self)
+                CALL                     0
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  56   L14:     LOAD_FAST                2 (nextchar)
+                LOAD_CONST              16 ('N')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       24 (to L15)
+                LOAD_FAST_LOAD_FAST      1 (string, idx)
+                LOAD_FAST                1 (idx)
+                LOAD_CONST              17 (3)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LOAD_CONST              18 ('NaN')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       13 (to L15)
+
+  57            LOAD_DEREF              14 (parse_constant)
+                PUSH_NULL
+                LOAD_CONST              18 ('NaN')
+                CALL                     1
+                LOAD_FAST                1 (idx)
+                LOAD_CONST              17 (3)
+                BINARY_OP                0 (+)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  58   L15:     LOAD_FAST                2 (nextchar)
+                LOAD_CONST              19 ('I')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       24 (to L16)
+                LOAD_FAST_LOAD_FAST      1 (string, idx)
+                LOAD_FAST                1 (idx)
+                LOAD_CONST              20 (8)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LOAD_CONST              21 ('Infinity')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       13 (to L16)
+
+  59            LOAD_DEREF              14 (parse_constant)
+                PUSH_NULL
+                LOAD_CONST              21 ('Infinity')
+                CALL                     1
+                LOAD_FAST                1 (idx)
+                LOAD_CONST              20 (8)
+                BINARY_OP                0 (+)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  60   L16:     LOAD_FAST                2 (nextchar)
+                LOAD_CONST              22 ('-')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       24 (to L17)
+                LOAD_FAST_LOAD_FAST      1 (string, idx)
+                LOAD_FAST                1 (idx)
+                LOAD_CONST              23 (9)
+                BINARY_OP                0 (+)
+                BINARY_SLICE
+                LOAD_CONST              24 ('-Infinity')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       13 (to L17)
+
+  61            LOAD_DEREF              14 (parse_constant)
+                PUSH_NULL
+                LOAD_CONST              24 ('-Infinity')
+                CALL                     1
+                LOAD_FAST                1 (idx)
+                LOAD_CONST              23 (9)
+                BINARY_OP                0 (+)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  63   L17:     LOAD_GLOBAL              3 (StopIteration + NULL)
+                LOAD_FAST                1 (idx)
+                CALL                     1
+                RAISE_VARARGS            1
+
+  --   L18:     PUSH_EXC_INFO
+
+  31            LOAD_GLOBAL              0 (IndexError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       13 (to L19)
+                POP_TOP
+
+  32            LOAD_GLOBAL              3 (StopIteration + NULL)
+                LOAD_FAST                1 (idx)
+                CALL                     1
+                LOAD_CONST               0 (None)
+                RAISE_VARARGS            2
+
+  31   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L18 [0]
+  L18 to L20 -> L20 [1] lasti
+
+Disassembly of <code object scan_once at 0x00000268C72E5920, file "json/scanner.py", line 65>:
+  --           COPY_FREE_VARS           2
+
+  65           RESUME                   0
+
+  66           NOP
+
+  67   L1:     LOAD_DEREF               2 (_scan_once)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (string, idx)
+               CALL                     2
+
+  69   L2:     LOAD_DEREF               3 (memo)
+               LOAD_ATTR                1 (clear + NULL|self)
+               CALL                     0
+               POP_TOP
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  69           LOAD_DEREF               3 (memo)
+               LOAD_ATTR                1 (clear + NULL|self)
+               CALL                     0
+               POP_TOP
+               RERAISE                  0
+
+  --   L4:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L4 [1] lasti

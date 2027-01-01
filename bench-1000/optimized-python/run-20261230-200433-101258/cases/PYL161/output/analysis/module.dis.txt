@@ -1,0 +1,3442 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Debugger basics')
+              STORE_NAME               0 (__doc__)
+
+  3           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (fnmatch)
+              STORE_NAME               1 (fnmatch)
+
+  4           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (sys)
+              STORE_NAME               2 (sys)
+
+  5           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (os)
+              STORE_NAME               3 (os)
+
+  6           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('contextmanager',))
+              IMPORT_NAME              4 (contextlib)
+              IMPORT_FROM              5 (contextmanager)
+              STORE_NAME               5 (contextmanager)
+              POP_TOP
+
+  7           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('CO_GENERATOR', 'CO_COROUTINE', 'CO_ASYNC_GENERATOR'))
+              IMPORT_NAME              6 (inspect)
+              IMPORT_FROM              7 (CO_GENERATOR)
+              STORE_NAME               7 (CO_GENERATOR)
+              IMPORT_FROM              8 (CO_COROUTINE)
+              STORE_NAME               8 (CO_COROUTINE)
+              IMPORT_FROM              9 (CO_ASYNC_GENERATOR)
+              STORE_NAME               9 (CO_ASYNC_GENERATOR)
+              POP_TOP
+
+  9           BUILD_LIST               0
+              LOAD_CONST               5 (('BdbQuit', 'Bdb', 'Breakpoint'))
+              LIST_EXTEND              1
+              STORE_NAME              10 (__all__)
+
+ 11           LOAD_NAME                7 (CO_GENERATOR)
+              LOAD_NAME                8 (CO_COROUTINE)
+              BINARY_OP                7 (|)
+              LOAD_NAME                9 (CO_ASYNC_GENERATOR)
+              BINARY_OP                7 (|)
+              STORE_NAME              11 (GENERATOR_AND_COROUTINE_FLAGS)
+
+ 14           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               6 (<code object BdbQuit at 0x00000267F22A9450, file "bdb.py", line 14>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 ('BdbQuit')
+              LOAD_NAME               12 (Exception)
+              CALL                     3
+              STORE_NAME              13 (BdbQuit)
+
+ 18           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object Bdb at 0x00000267F20A4280, file "bdb.py", line 18>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('Bdb')
+              CALL                     2
+              STORE_NAME              14 (Bdb)
+
+718           LOAD_CONST              10 (<code object set_trace at 0x00000267F2291530, file "bdb.py", line 718>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (set_trace)
+
+723           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              11 (<code object Breakpoint at 0x00000267F26ED590, file "bdb.py", line 723>)
+              MAKE_FUNCTION
+              LOAD_CONST              12 ('Breakpoint')
+              CALL                     2
+              STORE_NAME              16 (Breakpoint)
+
+845           LOAD_CONST              13 (<code object checkfuncname at 0x00000267F271C220, file "bdb.py", line 845>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (checkfuncname)
+
+877           LOAD_CONST              14 (<code object effective at 0x00000267F2044310, file "bdb.py", line 877>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (effective)
+
+930           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              15 (<code object Tdb at 0x00000267F2291730, file "bdb.py", line 930>)
+              MAKE_FUNCTION
+              LOAD_CONST              16 ('Tdb')
+              LOAD_NAME               14 (Bdb)
+              CALL                     3
+              STORE_NAME              19 (Tdb)
+
+948           LOAD_CONST              17 (<code object foo at 0x00000267F2711590, file "bdb.py", line 948>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (foo)
+
+953           LOAD_CONST              18 (<code object bar at 0x00000267F27185D0, file "bdb.py", line 953>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (bar)
+
+957           LOAD_CONST              19 (<code object test at 0x00000267F22A2EF0, file "bdb.py", line 957>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (test)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object BdbQuit at 0x00000267F22A9450, file "bdb.py", line 14>:
+ 14           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('BdbQuit')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (14)
+              STORE_NAME               3 (__firstlineno__)
+
+ 15           LOAD_CONST               2 ('Exception to give up completely.')
+              STORE_NAME               4 (__doc__)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object Bdb at 0x00000267F20A4280, file "bdb.py", line 18>:
+ 18           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Bdb')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (18)
+              STORE_NAME               3 (__firstlineno__)
+
+ 19           LOAD_CONST               2 ('Generic Python debugger base class.\n\nThis class takes care of details of the trace facility;\na derived class should implement user interaction.\nThe standard debugger class (pdb.Pdb) is an example.\n\nThe optional skip argument must be an iterable of glob-style\nmodule name patterns.  The debugger will not step into frames\nthat originate in a module that matches one of these patterns.\nWhether a frame is considered to originate in a certain module\nis determined by the __name__ in the frame globals.\n')
+              STORE_NAME               4 (__doc__)
+
+ 32           LOAD_CONST              55 ((None,))
+              LOAD_CONST               4 (<code object __init__ at 0x00000267F223C7B0, file "bdb.py", line 32>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+ 43           LOAD_CONST               5 (<code object canonic at 0x00000267F21C1420, file "bdb.py", line 43>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (canonic)
+
+ 60           LOAD_CONST               6 (<code object reset at 0x00000267F26ECE70, file "bdb.py", line 60>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (reset)
+
+ 67           LOAD_NAME                8 (contextmanager)
+
+ 68           LOAD_CONST               7 (<code object set_enterframe at 0x00000267F2291330, file "bdb.py", line 67>)
+              MAKE_FUNCTION
+
+ 67           CALL                     0
+
+ 68           STORE_NAME               9 (set_enterframe)
+
+ 73           LOAD_CONST               8 (<code object trace_dispatch at 0x00000267F1F434D0, file "bdb.py", line 73>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (trace_dispatch)
+
+120           LOAD_CONST               9 (<code object dispatch_line at 0x00000267F2136D80, file "bdb.py", line 120>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (dispatch_line)
+
+132           LOAD_CONST              10 (<code object dispatch_call at 0x00000267F20A17E0, file "bdb.py", line 132>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (dispatch_call)
+
+154           LOAD_CONST              11 (<code object dispatch_return at 0x00000267F2045730, file "bdb.py", line 154>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (dispatch_return)
+
+181           LOAD_CONST              12 (<code object dispatch_exception at 0x00000267F23B0CD0, file "bdb.py", line 181>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (dispatch_exception)
+
+208           LOAD_CONST              13 (<code object dispatch_opcode at 0x00000267F22584E0, file "bdb.py", line 208>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (dispatch_opcode)
+
+223           LOAD_CONST              14 (<code object is_skipped_module at 0x00000267F2278B70, file "bdb.py", line 223>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (is_skipped_module)
+
+232           LOAD_CONST              15 (<code object stop_here at 0x00000267F21B1D40, file "bdb.py", line 232>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (stop_here)
+
+247           LOAD_CONST              16 (<code object break_here at 0x00000267F23B0660, file "bdb.py", line 247>)
+              MAKE_FUNCTION
+              STORE_NAME              18 (break_here)
+
+274           LOAD_CONST              17 (<code object do_clear at 0x00000267F26C8AB0, file "bdb.py", line 274>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (do_clear)
+
+281           LOAD_CONST              18 (<code object break_anywhere at 0x00000267F26ECFA0, file "bdb.py", line 281>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (break_anywhere)
+
+289           LOAD_CONST              19 (<code object user_call at 0x00000267F26E7360, file "bdb.py", line 289>)
+              MAKE_FUNCTION
+              STORE_NAME              21 (user_call)
+
+293           LOAD_CONST              20 (<code object user_line at 0x00000267F26E7430, file "bdb.py", line 293>)
+              MAKE_FUNCTION
+              STORE_NAME              22 (user_line)
+
+297           LOAD_CONST              21 (<code object user_return at 0x00000267F26E7500, file "bdb.py", line 297>)
+              MAKE_FUNCTION
+              STORE_NAME              23 (user_return)
+
+301           LOAD_CONST              22 (<code object user_exception at 0x00000267F26E75D0, file "bdb.py", line 301>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (user_exception)
+
+305           LOAD_CONST              23 (<code object user_opcode at 0x00000267F26E76A0, file "bdb.py", line 305>)
+              MAKE_FUNCTION
+              STORE_NAME              25 (user_opcode)
+
+309           LOAD_CONST              24 (<code object _set_trace_opcodes at 0x00000267F2245730, file "bdb.py", line 309>)
+              MAKE_FUNCTION
+              STORE_NAME              26 (_set_trace_opcodes)
+
+319           LOAD_CONST              56 ((0, False))
+              LOAD_CONST              25 (<code object _set_stopinfo at 0x00000267F2711110, file "bdb.py", line 319>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              27 (_set_stopinfo)
+
+334           LOAD_CONST              26 (<code object _set_caller_tracefunc at 0x00000267F2217310, file "bdb.py", line 334>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (_set_caller_tracefunc)
+
+347           LOAD_CONST              55 ((None,))
+              LOAD_CONST              27 (<code object set_until at 0x00000267F2711230, file "bdb.py", line 347>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              29 (set_until)
+
+355           LOAD_CONST              28 (<code object set_step at 0x00000267F2277690, file "bdb.py", line 355>)
+              MAKE_FUNCTION
+              STORE_NAME              30 (set_step)
+
+359           LOAD_CONST              29 (<code object set_stepinstr at 0x00000267F2277E10, file "bdb.py", line 359>)
+              MAKE_FUNCTION
+              STORE_NAME              31 (set_stepinstr)
+
+363           LOAD_CONST              30 (<code object set_next at 0x00000267F2718030, file "bdb.py", line 363>)
+              MAKE_FUNCTION
+              STORE_NAME              32 (set_next)
+
+367           LOAD_CONST              31 (<code object set_return at 0x00000267F2245E60, file "bdb.py", line 367>)
+              MAKE_FUNCTION
+              STORE_NAME              33 (set_return)
+
+374           LOAD_CONST              55 ((None,))
+              LOAD_CONST              32 (<code object set_trace at 0x00000267F207BDC0, file "bdb.py", line 374>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              34 (set_trace)
+
+393           LOAD_CONST              33 (<code object set_continue at 0x00000267F2090250, file "bdb.py", line 393>)
+              MAKE_FUNCTION
+              STORE_NAME              35 (set_continue)
+
+411           LOAD_CONST              34 (<code object set_quit at 0x00000267F22791B0, file "bdb.py", line 411>)
+              MAKE_FUNCTION
+              STORE_NAME              36 (set_quit)
+
+428           LOAD_CONST              35 (<code object _add_to_breaks at 0x00000267F22796B0, file "bdb.py", line 428>)
+              MAKE_FUNCTION
+              STORE_NAME              37 (_add_to_breaks)
+
+434           NOP
+
+435           NOP
+
+434           LOAD_CONST              57 ((False, None, None))
+              LOAD_CONST              36 (<code object set_break at 0x00000267F206B280, file "bdb.py", line 434>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              38 (set_break)
+
+458           LOAD_CONST              37 (<code object _load_breaks at 0x00000267F22797F0, file "bdb.py", line 458>)
+              MAKE_FUNCTION
+              STORE_NAME              39 (_load_breaks)
+
+469           LOAD_CONST              38 (<code object _prune_breaks at 0x00000267F223D9B0, file "bdb.py", line 469>)
+              MAKE_FUNCTION
+              STORE_NAME              40 (_prune_breaks)
+
+482           LOAD_CONST              39 (<code object clear_break at 0x00000267F21C15F0, file "bdb.py", line 482>)
+              MAKE_FUNCTION
+              STORE_NAME              41 (clear_break)
+
+499           LOAD_CONST              40 (<code object clear_bpbynumber at 0x00000267F26F8370, file "bdb.py", line 499>)
+              MAKE_FUNCTION
+              STORE_NAME              42 (clear_bpbynumber)
+
+512           LOAD_CONST              41 (<code object clear_all_file_breaks at 0x00000267F21B64F0, file "bdb.py", line 512>)
+              MAKE_FUNCTION
+              STORE_NAME              43 (clear_all_file_breaks)
+
+527           LOAD_CONST              42 (<code object clear_all_breaks at 0x00000267F22179F0, file "bdb.py", line 527>)
+              MAKE_FUNCTION
+              STORE_NAME              44 (clear_all_breaks)
+
+540           LOAD_CONST              43 (<code object get_bpbynumber at 0x00000267F21C17C0, file "bdb.py", line 540>)
+              MAKE_FUNCTION
+              STORE_NAME              45 (get_bpbynumber)
+
+560           LOAD_CONST              44 (<code object get_break at 0x00000267F2279930, file "bdb.py", line 560>)
+              MAKE_FUNCTION
+              STORE_NAME              46 (get_break)
+
+566           LOAD_CONST              45 (<code object get_breaks at 0x00000267F223E2B0, file "bdb.py", line 566>)
+              MAKE_FUNCTION
+              STORE_NAME              47 (get_breaks)
+
+576           LOAD_CONST              46 (<code object get_file_breaks at 0x00000267F26ED200, file "bdb.py", line 576>)
+              MAKE_FUNCTION
+              STORE_NAME              48 (get_file_breaks)
+
+587           LOAD_CONST              47 (<code object get_all_breaks at 0x00000267F2718120, file "bdb.py", line 587>)
+              MAKE_FUNCTION
+              STORE_NAME              49 (get_all_breaks)
+
+594           LOAD_CONST              48 (<code object get_stack at 0x00000267F2342410, file "bdb.py", line 594>)
+              MAKE_FUNCTION
+              STORE_NAME              50 (get_stack)
+
+617           LOAD_CONST              58 ((': ',))
+              LOAD_CONST              49 (<code object format_stack_entry at 0x00000267F20056A0, file "bdb.py", line 617>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              51 (format_stack_entry)
+
+651           LOAD_CONST              59 ((None, None))
+              LOAD_CONST              50 (<code object run at 0x00000267F1764E30, file "bdb.py", line 651>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              52 (run)
+
+673           LOAD_CONST              59 ((None, None))
+              LOAD_CONST              51 (<code object runeval at 0x00000267F1764BD0, file "bdb.py", line 673>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              53 (runeval)
+
+693           LOAD_CONST              52 (<code object runctx at 0x00000267F2718300, file "bdb.py", line 693>)
+              MAKE_FUNCTION
+              STORE_NAME              54 (runctx)
+
+700           LOAD_CONST              53 (<code object runcall at 0x00000267F21B3C40, file "bdb.py", line 700>)
+              MAKE_FUNCTION
+              STORE_NAME              55 (runcall)
+              LOAD_CONST              54 (('botframe', 'breaks', 'currentbp', 'enterframe', 'fncache', 'frame_returning', 'frame_trace_lines_opcodes', 'quitting', 'returnframe', 'skip', 'stopframe', 'stoplineno', 'trace_opcodes'))
+              STORE_NAME              56 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x00000267F223C7B0, file "bdb.py", line 32>:
+ 32           RESUME                   0
+
+ 33           LOAD_FAST                1 (skip)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L1)
+              LOAD_GLOBAL              1 (set + NULL)
+              LOAD_FAST                1 (skip)
+              CALL                     1
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_CONST               0 (None)
+      L2:     LOAD_FAST                0 (self)
+              STORE_ATTR               1 (skip)
+
+ 34           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (breaks)
+
+ 35           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (fncache)
+
+ 36           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               4 (frame_trace_lines_opcodes)
+
+ 37           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (frame_returning)
+
+ 38           LOAD_CONST               1 (False)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (trace_opcodes)
+
+ 39           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (enterframe)
+
+ 41           LOAD_FAST                0 (self)
+              LOAD_ATTR               17 (_load_breaks + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object canonic at 0x00000267F21C1420, file "bdb.py", line 43>:
+ 43           RESUME                   0
+
+ 51           LOAD_FAST                1 (filename)
+              LOAD_CONST               1 ('<')
+              LOAD_FAST                1 (filename)
+              LOAD_CONST               2 (1)
+              LOAD_CONST               3 (-1)
+              BINARY_SLICE
+              BINARY_OP                0 (+)
+              LOAD_CONST               4 ('>')
+              BINARY_OP                0 (+)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+ 52           LOAD_FAST                1 (filename)
+              RETURN_VALUE
+
+ 53   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (fncache)
+              LOAD_ATTR                3 (get + NULL|self)
+              LOAD_FAST                1 (filename)
+              CALL                     1
+              STORE_FAST               2 (canonic)
+
+ 54           LOAD_FAST                2 (canonic)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        76 (to L2)
+
+ 55           LOAD_GLOBAL              4 (os)
+              LOAD_ATTR                6 (path)
+              LOAD_ATTR                9 (abspath + NULL|self)
+              LOAD_FAST                1 (filename)
+              CALL                     1
+              STORE_FAST               2 (canonic)
+
+ 56           LOAD_GLOBAL              4 (os)
+              LOAD_ATTR                6 (path)
+              LOAD_ATTR               11 (normcase + NULL|self)
+              LOAD_FAST                2 (canonic)
+              CALL                     1
+              STORE_FAST               2 (canonic)
+
+ 57           LOAD_FAST_LOAD_FAST     32 (canonic, self)
+              LOAD_ATTR                0 (fncache)
+              LOAD_FAST                1 (filename)
+              STORE_SUBSCR
+
+ 58   L2:     LOAD_FAST                2 (canonic)
+              RETURN_VALUE
+
+Disassembly of <code object reset at 0x00000267F26ECE70, file "bdb.py", line 60>:
+ 60           RESUME                   0
+
+ 62           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (linecache)
+              STORE_FAST               1 (linecache)
+
+ 63           LOAD_FAST                1 (linecache)
+              LOAD_ATTR                3 (checkcache + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 64           LOAD_CONST               2 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (botframe)
+
+ 65           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_set_stopinfo + NULL|self)
+              LOAD_CONST               2 (None)
+              LOAD_CONST               2 (None)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object set_enterframe at 0x00000267F2291330, file "bdb.py", line 67>:
+  67           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+  69           LOAD_FAST_LOAD_FAST     16 (frame, self)
+               STORE_ATTR               0 (enterframe)
+
+  70           LOAD_CONST               0 (None)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+  71           LOAD_CONST               0 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               0 (enterframe)
+               RETURN_CONST             0 (None)
+
+  --   L2:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L2 [0] lasti
+
+Disassembly of <code object trace_dispatch at 0x00000267F1F434D0, file "bdb.py", line 73>:
+  73            RESUME                   0
+
+  98            LOAD_FAST                0 (self)
+                LOAD_ATTR                1 (set_enterframe + NULL|self)
+                LOAD_FAST                1 (frame)
+                CALL                     1
+                BEFORE_WITH
+        L1:     POP_TOP
+
+  99            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (quitting)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       10 (to L3)
+
+ 100            NOP
+
+  98    L2:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+ 101    L3:     LOAD_FAST                2 (event)
+                LOAD_CONST               2 ('line')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L5)
+
+ 102            LOAD_FAST                0 (self)
+                LOAD_ATTR                5 (dispatch_line + NULL|self)
+                LOAD_FAST                1 (frame)
+                CALL                     1
+
+  98    L4:     SWAP                     2
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 103    L5:     LOAD_FAST                2 (event)
+                LOAD_CONST               3 ('call')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L7)
+
+ 104            LOAD_FAST                0 (self)
+                LOAD_ATTR                7 (dispatch_call + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (frame, arg)
+                CALL                     2
+
+  98    L6:     SWAP                     2
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 105    L7:     LOAD_FAST                2 (event)
+                LOAD_CONST               4 ('return')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L9)
+
+ 106            LOAD_FAST                0 (self)
+                LOAD_ATTR                9 (dispatch_return + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (frame, arg)
+                CALL                     2
+
+  98    L8:     SWAP                     2
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 107    L9:     LOAD_FAST                2 (event)
+                LOAD_CONST               5 ('exception')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L11)
+
+ 108            LOAD_FAST                0 (self)
+                LOAD_ATTR               11 (dispatch_exception + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (frame, arg)
+                CALL                     2
+
+  98   L10:     SWAP                     2
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 109   L11:     LOAD_FAST                2 (event)
+                LOAD_CONST               6 ('c_call')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       21 (to L13)
+
+ 110            LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (trace_dispatch)
+
+  98   L12:     SWAP                     2
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 111   L13:     LOAD_FAST                2 (event)
+                LOAD_CONST               7 ('c_exception')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       21 (to L15)
+
+ 112            LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (trace_dispatch)
+
+  98   L14:     SWAP                     2
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 113   L15:     LOAD_FAST                2 (event)
+                LOAD_CONST               8 ('c_return')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       21 (to L17)
+
+ 114            LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (trace_dispatch)
+
+  98   L16:     SWAP                     2
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 115   L17:     LOAD_FAST                2 (event)
+                LOAD_CONST               9 ('opcode')
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       26 (to L19)
+
+ 116            LOAD_FAST                0 (self)
+                LOAD_ATTR               15 (dispatch_opcode + NULL|self)
+                LOAD_FAST_LOAD_FAST     19 (frame, arg)
+                CALL                     2
+
+  98   L18:     SWAP                     2
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 117   L19:     LOAD_GLOBAL             17 (print + NULL)
+                LOAD_CONST              10 ('bdb.Bdb.dispatch: unknown debugging event:')
+                LOAD_GLOBAL             19 (repr + NULL)
+                LOAD_FAST                2 (event)
+                CALL                     1
+                CALL                     2
+                POP_TOP
+
+ 118            LOAD_FAST                0 (self)
+                LOAD_ATTR               12 (trace_dispatch)
+
+  98   L20:     SWAP                     2
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+       L21:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L22)
+                RERAISE                  2
+       L22:     POP_TOP
+       L23:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L21 [1] lasti
+  L3 to L4 -> L21 [1] lasti
+  L5 to L6 -> L21 [1] lasti
+  L7 to L8 -> L21 [1] lasti
+  L9 to L10 -> L21 [1] lasti
+  L11 to L12 -> L21 [1] lasti
+  L13 to L14 -> L21 [1] lasti
+  L15 to L16 -> L21 [1] lasti
+  L17 to L18 -> L21 [1] lasti
+  L19 to L20 -> L21 [1] lasti
+  L21 to L23 -> L24 [3] lasti
+
+Disassembly of <code object dispatch_line at 0x00000267F2136D80, file "bdb.py", line 120>:
+120           RESUME                   0
+
+127           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (stop_here + NULL|self)
+              LOAD_FAST                1 (frame)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        22 (to L1)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (break_here + NULL|self)
+              LOAD_FAST                1 (frame)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       40 (to L2)
+
+128   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (user_line + NULL|self)
+              LOAD_FAST                1 (frame)
+              CALL                     1
+              POP_TOP
+
+129           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (quitting)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L2)
+              LOAD_GLOBAL              8 (BdbQuit)
+              RAISE_VARARGS            1
+
+130   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (trace_dispatch)
+              RETURN_VALUE
+
+Disassembly of <code object dispatch_call at 0x00000267F20A17E0, file "bdb.py", line 132>:
+132           RESUME                   0
+
+140           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (botframe)
+              POP_JUMP_IF_NOT_NONE    29 (to L1)
+
+142           LOAD_FAST                1 (frame)
+              LOAD_ATTR                2 (f_back)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (botframe)
+
+143           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (trace_dispatch)
+              RETURN_VALUE
+
+144   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (stop_here + NULL|self)
+              LOAD_FAST                1 (frame)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        23 (to L2)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (break_anywhere + NULL|self)
+              LOAD_FAST                1 (frame)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L2)
+
+146           RETURN_CONST             1 (None)
+
+148   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (stopframe)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       46 (to L3)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR               12 (f_code)
+              LOAD_ATTR               14 (co_flags)
+              LOAD_GLOBAL             16 (GENERATOR_AND_COROUTINE_FLAGS)
+              BINARY_OP                1 (&)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       12 (to L3)
+
+149           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (trace_dispatch)
+              RETURN_VALUE
+
+150   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR               19 (user_call + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (frame, arg)
+              CALL                     2
+              POP_TOP
+
+151           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (quitting)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L4)
+              LOAD_GLOBAL             22 (BdbQuit)
+              RAISE_VARARGS            1
+
+152   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (trace_dispatch)
+              RETURN_VALUE
+
+Disassembly of <code object dispatch_return at 0x00000267F2045730, file "bdb.py", line 154>:
+ 154           RESUME                   0
+
+ 161           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (stop_here + NULL|self)
+               LOAD_FAST                1 (frame)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_TRUE        15 (to L1)
+               LOAD_FAST_LOAD_FAST     16 (frame, self)
+               LOAD_ATTR                2 (returnframe)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE      199 (to L7)
+
+ 163   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (stopframe)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       46 (to L2)
+               LOAD_FAST                1 (frame)
+               LOAD_ATTR                6 (f_code)
+               LOAD_ATTR                8 (co_flags)
+               LOAD_GLOBAL             10 (GENERATOR_AND_COROUTINE_FLAGS)
+               BINARY_OP                1 (&)
+               TO_BOOL
+               POP_JUMP_IF_FALSE       12 (to L2)
+
+ 164           LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (trace_dispatch)
+               RETURN_VALUE
+
+ 165   L2:     NOP
+
+ 166   L3:     LOAD_FAST_LOAD_FAST     16 (frame, self)
+               STORE_ATTR               7 (frame_returning)
+
+ 167           LOAD_FAST                0 (self)
+               LOAD_ATTR               17 (user_return + NULL|self)
+               LOAD_FAST_LOAD_FAST     18 (frame, arg)
+               CALL                     2
+               POP_TOP
+
+ 169   L4:     LOAD_CONST               1 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               7 (frame_returning)
+
+ 170           LOAD_FAST                0 (self)
+               LOAD_ATTR               18 (quitting)
+               TO_BOOL
+               POP_JUMP_IF_FALSE        6 (to L5)
+               LOAD_GLOBAL             20 (BdbQuit)
+               RAISE_VARARGS            1
+
+ 172   L5:     LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (stopframe)
+               LOAD_FAST                1 (frame)
+               IS_OP                    0
+               POP_JUMP_IF_FALSE       34 (to L6)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               22 (stoplineno)
+               LOAD_CONST               2 (-1)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       18 (to L6)
+
+ 173           LOAD_FAST                0 (self)
+               LOAD_ATTR               25 (_set_stopinfo + NULL|self)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     2
+               POP_TOP
+
+ 177   L6:     LOAD_FAST                0 (self)
+               LOAD_ATTR               22 (stoplineno)
+               LOAD_CONST               2 (-1)
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE       17 (to L7)
+
+ 178           LOAD_FAST                0 (self)
+               LOAD_ATTR               27 (_set_caller_tracefunc + NULL|self)
+               LOAD_FAST                1 (frame)
+               CALL                     1
+               POP_TOP
+
+ 179   L7:     LOAD_FAST                0 (self)
+               LOAD_ATTR               12 (trace_dispatch)
+               RETURN_VALUE
+
+  --   L8:     PUSH_EXC_INFO
+
+ 169           LOAD_CONST               1 (None)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               7 (frame_returning)
+               RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L8 [0]
+  L8 to L9 -> L9 [1] lasti
+
+Disassembly of <code object dispatch_exception at 0x00000267F23B0CD0, file "bdb.py", line 181>:
+181           RESUME                   0
+
+188           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (stop_here + NULL|self)
+              LOAD_FAST                1 (frame)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE      104 (to L3)
+
+192           LOAD_FAST                1 (frame)
+              LOAD_ATTR                2 (f_code)
+              LOAD_ATTR                4 (co_flags)
+              LOAD_GLOBAL              6 (GENERATOR_AND_COROUTINE_FLAGS)
+              BINARY_OP                1 (&)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+193           LOAD_FAST                2 (arg)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_GLOBAL              8 (StopIteration)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE        6 (to L1)
+              LOAD_FAST                2 (arg)
+              LOAD_CONST               2 (2)
+              BINARY_SUBSCR
+              POP_JUMP_IF_NONE        40 (to L2)
+
+194   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (user_exception + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (frame, arg)
+              CALL                     2
+              POP_TOP
+
+195           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (quitting)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L2)
+              LOAD_GLOBAL             14 (BdbQuit)
+              RAISE_VARARGS            1
+
+206   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (trace_dispatch)
+              RETURN_VALUE
+
+200   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (stopframe)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      117 (to L4)
+              LOAD_FAST_LOAD_FAST     16 (frame, self)
+              LOAD_ATTR               16 (stopframe)
+              IS_OP                    1
+              POP_JUMP_IF_FALSE      103 (to L4)
+
+201           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (stopframe)
+              LOAD_ATTR                2 (f_code)
+              LOAD_ATTR                4 (co_flags)
+              LOAD_GLOBAL              6 (GENERATOR_AND_COROUTINE_FLAGS)
+              BINARY_OP                1 (&)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       59 (to L4)
+
+202           LOAD_FAST                2 (arg)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_GLOBAL              8 (StopIteration)
+              LOAD_GLOBAL             18 (GeneratorExit)
+              BUILD_TUPLE              2
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       40 (to L4)
+
+203           LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (user_exception + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (frame, arg)
+              CALL                     2
+              POP_TOP
+
+204           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (quitting)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L4)
+              LOAD_GLOBAL             14 (BdbQuit)
+              RAISE_VARARGS            1
+
+206   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (trace_dispatch)
+              RETURN_VALUE
+
+Disassembly of <code object dispatch_opcode at 0x00000267F22584E0, file "bdb.py", line 208>:
+208           RESUME                   0
+
+214           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (stop_here + NULL|self)
+              LOAD_FAST                1 (frame)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        22 (to L1)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (break_here + NULL|self)
+              LOAD_FAST                1 (frame)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       40 (to L2)
+
+215   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (user_opcode + NULL|self)
+              LOAD_FAST                1 (frame)
+              CALL                     1
+              POP_TOP
+
+216           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (quitting)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L2)
+              LOAD_GLOBAL              8 (BdbQuit)
+              RAISE_VARARGS            1
+
+217   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (trace_dispatch)
+              RETURN_VALUE
+
+Disassembly of <code object is_skipped_module at 0x00000267F2278B70, file "bdb.py", line 223>:
+223           RESUME                   0
+
+225           LOAD_FAST                1 (module_name)
+              POP_JUMP_IF_NOT_NONE     1 (to L1)
+
+226           RETURN_CONST             1 (False)
+
+227   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (skip)
+              GET_ITER
+      L2:     FOR_ITER                32 (to L4)
+              STORE_FAST               2 (pattern)
+
+228           LOAD_GLOBAL              2 (fnmatch)
+              LOAD_ATTR                2 (fnmatch)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST     18 (module_name, pattern)
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           32 (to L2)
+
+229   L3:     POP_TOP
+              RETURN_CONST             2 (True)
+
+227   L4:     END_FOR
+              POP_TOP
+
+230           RETURN_CONST             1 (False)
+
+Disassembly of <code object stop_here at 0x00000267F21B1D40, file "bdb.py", line 232>:
+232           RESUME                   0
+
+236           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (skip)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       48 (to L1)
+
+237           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (is_skipped_module + NULL|self)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR                4 (f_globals)
+              LOAD_ATTR                7 (get + NULL|self)
+              LOAD_CONST               1 ('__name__')
+              CALL                     1
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+238           RETURN_CONST             2 (False)
+
+239   L1:     LOAD_FAST_LOAD_FAST     16 (frame, self)
+              LOAD_ATTR                8 (stopframe)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE       42 (to L3)
+
+240           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (stoplineno)
+              LOAD_CONST               3 (-1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+241           RETURN_CONST             2 (False)
+
+242   L2:     LOAD_FAST                1 (frame)
+              LOAD_ATTR               12 (f_lineno)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (stoplineno)
+              COMPARE_OP             172 (>=)
+              RETURN_VALUE
+
+243   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (stopframe)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L4)
+
+244           RETURN_CONST             4 (True)
+
+245   L4:     RETURN_CONST             2 (False)
+
+Disassembly of <code object break_here at 0x00000267F23B0660, file "bdb.py", line 247>:
+247           RESUME                   0
+
+253           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (canonic + NULL|self)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR                2 (f_code)
+              LOAD_ATTR                4 (co_filename)
+              CALL                     1
+              STORE_FAST               2 (filename)
+
+254           LOAD_FAST_LOAD_FAST     32 (filename, self)
+              LOAD_ATTR                6 (breaks)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+255           RETURN_CONST             1 (False)
+
+256   L1:     LOAD_FAST                1 (frame)
+              LOAD_ATTR                8 (f_lineno)
+              STORE_FAST               3 (lineno)
+
+257           LOAD_FAST_LOAD_FAST     48 (lineno, self)
+              LOAD_ATTR                6 (breaks)
+              LOAD_FAST                2 (filename)
+              BINARY_SUBSCR
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       41 (to L2)
+
+260           LOAD_FAST                1 (frame)
+              LOAD_ATTR                2 (f_code)
+              LOAD_ATTR               10 (co_firstlineno)
+              STORE_FAST               3 (lineno)
+
+261           LOAD_FAST_LOAD_FAST     48 (lineno, self)
+              LOAD_ATTR                6 (breaks)
+              LOAD_FAST                2 (filename)
+              BINARY_SUBSCR
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+262           RETURN_CONST             1 (False)
+
+265   L2:     LOAD_GLOBAL             13 (effective + NULL)
+              LOAD_FAST_LOAD_FAST     35 (filename, lineno)
+              LOAD_FAST                1 (frame)
+              CALL                     3
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (bp, flag)
+
+266           LOAD_FAST                4 (bp)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       78 (to L4)
+
+267           LOAD_FAST                4 (bp)
+              LOAD_ATTR               14 (number)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (currentbp)
+
+268           LOAD_FAST                5 (flag)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       53 (to L3)
+              LOAD_FAST                4 (bp)
+              LOAD_ATTR               18 (temporary)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       36 (to L3)
+
+269           LOAD_FAST                0 (self)
+              LOAD_ATTR               21 (do_clear + NULL|self)
+              LOAD_GLOBAL             23 (str + NULL)
+              LOAD_FAST                4 (bp)
+              LOAD_ATTR               14 (number)
+              CALL                     1
+              CALL                     1
+              POP_TOP
+
+270   L3:     RETURN_CONST             2 (True)
+
+272   L4:     RETURN_CONST             1 (False)
+
+Disassembly of <code object do_clear at 0x00000267F26C8AB0, file "bdb.py", line 274>:
+274           RESUME                   0
+
+279           LOAD_GLOBAL              1 (NotImplementedError + NULL)
+              LOAD_CONST               1 ('subclass of bdb must implement do_clear()')
+              CALL                     1
+              RAISE_VARARGS            1
+
+Disassembly of <code object break_anywhere at 0x00000267F26ECFA0, file "bdb.py", line 281>:
+281           RESUME                   0
+
+284           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (canonic + NULL|self)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR                2 (f_code)
+              LOAD_ATTR                4 (co_filename)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (breaks)
+              CONTAINS_OP              0
+              RETURN_VALUE
+
+Disassembly of <code object user_call at 0x00000267F26E7360, file "bdb.py", line 289>:
+289           RESUME                   0
+
+291           RETURN_CONST             1 (None)
+
+Disassembly of <code object user_line at 0x00000267F26E7430, file "bdb.py", line 293>:
+293           RESUME                   0
+
+295           RETURN_CONST             1 (None)
+
+Disassembly of <code object user_return at 0x00000267F26E7500, file "bdb.py", line 297>:
+297           RESUME                   0
+
+299           RETURN_CONST             1 (None)
+
+Disassembly of <code object user_exception at 0x00000267F26E75D0, file "bdb.py", line 301>:
+301           RESUME                   0
+
+303           RETURN_CONST             1 (None)
+
+Disassembly of <code object user_opcode at 0x00000267F26E76A0, file "bdb.py", line 305>:
+305           RESUME                   0
+
+307           RETURN_CONST             1 (None)
+
+Disassembly of <code object _set_trace_opcodes at 0x00000267F2245730, file "bdb.py", line 309>:
+309           RESUME                   0
+
+310           LOAD_FAST_LOAD_FAST     16 (trace_opcodes, self)
+              LOAD_ATTR                0 (trace_opcodes)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       61 (to L5)
+
+311           LOAD_FAST_LOAD_FAST     16 (trace_opcodes, self)
+              STORE_ATTR               0 (trace_opcodes)
+
+312           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (enterframe)
+              STORE_FAST               2 (frame)
+
+313           LOAD_FAST                2 (frame)
+              POP_JUMP_IF_NONE        39 (to L4)
+
+314   L1:     LOAD_FAST_LOAD_FAST     18 (trace_opcodes, frame)
+              STORE_ATTR               2 (f_trace_opcodes)
+
+315           LOAD_FAST_LOAD_FAST     32 (frame, self)
+              LOAD_ATTR                6 (botframe)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+316           RETURN_CONST             0 (None)
+
+317   L2:     LOAD_FAST                2 (frame)
+              LOAD_ATTR                8 (f_back)
+              STORE_FAST               2 (frame)
+
+313           LOAD_FAST                2 (frame)
+              POP_JUMP_IF_NONE         2 (to L3)
+              JUMP_BACKWARD           38 (to L1)
+      L3:     RETURN_CONST             0 (None)
+      L4:     RETURN_CONST             0 (None)
+
+310   L5:     RETURN_CONST             0 (None)
+
+Disassembly of <code object _set_stopinfo at 0x00000267F2711110, file "bdb.py", line 319>:
+319           RESUME                   0
+
+326           LOAD_FAST_LOAD_FAST     16 (stopframe, self)
+              STORE_ATTR               0 (stopframe)
+
+327           LOAD_FAST_LOAD_FAST     32 (returnframe, self)
+              STORE_ATTR               1 (returnframe)
+
+328           LOAD_CONST               1 (False)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (quitting)
+
+331           LOAD_FAST_LOAD_FAST     48 (stoplineno, self)
+              STORE_ATTR               3 (stoplineno)
+
+332           LOAD_FAST                0 (self)
+              LOAD_ATTR                9 (_set_trace_opcodes + NULL|self)
+              LOAD_FAST                4 (opcode)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object _set_caller_tracefunc at 0x00000267F2217310, file "bdb.py", line 334>:
+334           RESUME                   0
+
+340           LOAD_FAST                1 (current_frame)
+              LOAD_ATTR                0 (f_back)
+              STORE_FAST               2 (caller_frame)
+
+341           LOAD_FAST                2 (caller_frame)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       51 (to L3)
+              LOAD_FAST                2 (caller_frame)
+              LOAD_ATTR                2 (f_trace)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        33 (to L2)
+              LOAD_FAST_LOAD_FAST     32 (caller_frame, self)
+              LOAD_ATTR                4 (botframe)
+              IS_OP                    1
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+342           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (trace_dispatch)
+              LOAD_FAST                2 (caller_frame)
+              STORE_ATTR               1 (f_trace)
+              RETURN_CONST             0 (None)
+
+341   L1:     RETURN_CONST             0 (None)
+      L2:     RETURN_CONST             0 (None)
+      L3:     RETURN_CONST             0 (None)
+
+Disassembly of <code object set_until at 0x00000267F2711230, file "bdb.py", line 347>:
+347           RESUME                   0
+
+351           LOAD_FAST                2 (lineno)
+              POP_JUMP_IF_NOT_NONE    15 (to L1)
+
+352           LOAD_FAST                1 (frame)
+              LOAD_ATTR                0 (f_lineno)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               2 (lineno)
+
+353   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (_set_stopinfo + NULL|self)
+              LOAD_FAST_LOAD_FAST     17 (frame, frame)
+              LOAD_FAST                2 (lineno)
+              CALL                     3
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object set_step at 0x00000267F2277690, file "bdb.py", line 355>:
+355           RESUME                   0
+
+357           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_set_stopinfo + NULL|self)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object set_stepinstr at 0x00000267F2277E10, file "bdb.py", line 359>:
+359           RESUME                   0
+
+361           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_set_stopinfo + NULL|self)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (True)
+              LOAD_CONST               3 (('opcode',))
+              CALL_KW                  3
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object set_next at 0x00000267F2718030, file "bdb.py", line 363>:
+363           RESUME                   0
+
+365           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_set_stopinfo + NULL|self)
+              LOAD_FAST                1 (frame)
+              LOAD_CONST               1 (None)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object set_return at 0x00000267F2245E60, file "bdb.py", line 367>:
+367           RESUME                   0
+
+369           LOAD_FAST                1 (frame)
+              LOAD_ATTR                0 (f_code)
+              LOAD_ATTR                2 (co_flags)
+              LOAD_GLOBAL              4 (GENERATOR_AND_COROUTINE_FLAGS)
+              BINARY_OP                1 (&)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L1)
+
+370           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_set_stopinfo + NULL|self)
+              LOAD_FAST                1 (frame)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (-1)
+              CALL                     3
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+372   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_set_stopinfo + NULL|self)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR                8 (f_back)
+              LOAD_FAST                1 (frame)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object set_trace at 0x00000267F207BDC0, file "bdb.py", line 374>:
+ 374            RESUME                   0
+
+ 379            LOAD_FAST                1 (frame)
+                POP_JUMP_IF_NOT_NONE    31 (to L1)
+
+ 380            LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR                2 (_getframe)
+                PUSH_NULL
+                CALL                     0
+                LOAD_ATTR                4 (f_back)
+                STORE_FAST               1 (frame)
+
+ 381    L1:     LOAD_FAST                0 (self)
+                LOAD_ATTR                7 (reset + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 382            LOAD_FAST                0 (self)
+                LOAD_ATTR                9 (set_enterframe + NULL|self)
+                LOAD_FAST                1 (frame)
+                CALL                     1
+                BEFORE_WITH
+        L2:     POP_TOP
+
+ 383            LOAD_FAST                1 (frame)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       88 (to L5)
+
+ 384    L3:     LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (trace_dispatch)
+                LOAD_FAST                1 (frame)
+                STORE_ATTR               6 (f_trace)
+
+ 385            LOAD_FAST_LOAD_FAST     16 (frame, self)
+                STORE_ATTR               7 (botframe)
+
+ 386            LOAD_FAST                1 (frame)
+                LOAD_ATTR               16 (f_trace_lines)
+                LOAD_FAST                1 (frame)
+                LOAD_ATTR               18 (f_trace_opcodes)
+                BUILD_TUPLE              2
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               20 (frame_trace_lines_opcodes)
+                LOAD_FAST                1 (frame)
+                STORE_SUBSCR
+
+ 388            LOAD_CONST               2 (True)
+                LOAD_FAST                1 (frame)
+                STORE_ATTR               8 (f_trace_lines)
+
+ 389            LOAD_FAST                1 (frame)
+                LOAD_ATTR                4 (f_back)
+                STORE_FAST               1 (frame)
+
+ 383            LOAD_FAST                1 (frame)
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L5)
+        L4:     JUMP_BACKWARD           88 (to L3)
+
+ 390    L5:     LOAD_FAST                0 (self)
+                LOAD_ATTR               23 (set_stepinstr + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 382    L6:     LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                LOAD_CONST               1 (None)
+                CALL                     2
+                POP_TOP
+
+ 391    L7:     LOAD_GLOBAL              0 (sys)
+                LOAD_ATTR               24 (settrace)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (trace_dispatch)
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+ 382    L8:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L9)
+                RERAISE                  2
+        L9:     POP_TOP
+       L10:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 47 (to L7)
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L4 -> L8 [1] lasti
+  L5 to L6 -> L8 [1] lasti
+  L8 to L10 -> L11 [3] lasti
+
+Disassembly of <code object set_continue at 0x00000267F2090250, file "bdb.py", line 393>:
+393           RESUME                   0
+
+399           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (_set_stopinfo + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (botframe)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (-1)
+              CALL                     3
+              POP_TOP
+
+400           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (breaks)
+              TO_BOOL
+              POP_JUMP_IF_TRUE       171 (to L5)
+
+402           LOAD_GLOBAL              6 (sys)
+              LOAD_ATTR                8 (settrace)
+              PUSH_NULL
+              LOAD_CONST               1 (None)
+              CALL                     1
+              POP_TOP
+
+403           LOAD_GLOBAL              6 (sys)
+              LOAD_ATTR               10 (_getframe)
+              PUSH_NULL
+              CALL                     0
+              LOAD_ATTR               12 (f_back)
+              STORE_FAST               1 (frame)
+
+404           LOAD_FAST                1 (frame)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       51 (to L2)
+              LOAD_FAST_LOAD_FAST     16 (frame, self)
+              LOAD_ATTR                2 (botframe)
+              IS_OP                    1
+              POP_JUMP_IF_FALSE       37 (to L2)
+
+405   L1:     LOAD_FAST                1 (frame)
+              DELETE_ATTR              7 (f_trace)
+
+406           LOAD_FAST                1 (frame)
+              LOAD_ATTR               12 (f_back)
+              STORE_FAST               1 (frame)
+
+404           LOAD_FAST                1 (frame)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       16 (to L2)
+              LOAD_FAST_LOAD_FAST     16 (frame, self)
+              LOAD_ATTR                2 (botframe)
+              IS_OP                    1
+              POP_JUMP_IF_FALSE        2 (to L2)
+              JUMP_BACKWARD           37 (to L1)
+
+407   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (frame_trace_lines_opcodes)
+              LOAD_ATTR               19 (items + NULL|self)
+              CALL                     0
+              GET_ITER
+      L3:     FOR_ITER                22 (to L4)
+              UNPACK_SEQUENCE          2
+              STORE_FAST               1 (frame)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (trace_lines, trace_opcodes)
+
+408           LOAD_FAST_LOAD_FAST     35 (trace_lines, trace_opcodes)
+              SWAP                     2
+              LOAD_FAST                1 (frame)
+              STORE_ATTR              10 (f_trace_lines)
+              LOAD_FAST                1 (frame)
+              STORE_ATTR              11 (f_trace_opcodes)
+              JUMP_BACKWARD           24 (to L3)
+
+407   L4:     END_FOR
+              POP_TOP
+
+409           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (frame_trace_lines_opcodes)
+              RETURN_CONST             1 (None)
+
+400   L5:     RETURN_CONST             1 (None)
+
+Disassembly of <code object set_quit at 0x00000267F22791B0, file "bdb.py", line 411>:
+411           RESUME                   0
+
+416           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (botframe)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (stopframe)
+
+417           LOAD_CONST               1 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               2 (returnframe)
+
+418           LOAD_CONST               2 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (quitting)
+
+419           LOAD_GLOBAL              8 (sys)
+              LOAD_ATTR               10 (settrace)
+              PUSH_NULL
+              LOAD_CONST               1 (None)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object _add_to_breaks at 0x00000267F22796B0, file "bdb.py", line 428>:
+428           RESUME                   0
+
+430           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (breaks)
+              LOAD_ATTR                3 (setdefault + NULL|self)
+              LOAD_FAST                1 (filename)
+              BUILD_LIST               0
+              CALL                     2
+              STORE_FAST               3 (bp_linenos)
+
+431           LOAD_FAST_LOAD_FAST     35 (lineno, bp_linenos)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+432           LOAD_FAST                3 (bp_linenos)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST                2 (lineno)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+431   L1:     RETURN_CONST             1 (None)
+
+Disassembly of <code object set_break at 0x00000267F206B280, file "bdb.py", line 434>:
+434           RESUME                   0
+
+441           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (canonic + NULL|self)
+              LOAD_FAST                1 (filename)
+              CALL                     1
+              STORE_FAST               1 (filename)
+
+442           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (linecache)
+              STORE_FAST               6 (linecache)
+
+443           LOAD_FAST                6 (linecache)
+              LOAD_ATTR                5 (getline + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (filename, lineno)
+              CALL                     2
+              STORE_FAST               7 (line)
+
+444           LOAD_FAST                7 (line)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         6 (to L1)
+
+445           LOAD_CONST               3 ('Line %s:%d does not exist')
+              LOAD_FAST_LOAD_FAST     18 (filename, lineno)
+              BUILD_TUPLE              2
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+446   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_add_to_breaks + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (filename, lineno)
+              CALL                     2
+              POP_TOP
+
+447           LOAD_GLOBAL              9 (Breakpoint + NULL)
+              LOAD_FAST_LOAD_FAST     18 (filename, lineno)
+              LOAD_FAST_LOAD_FAST     52 (temporary, cond)
+              LOAD_FAST                5 (funcname)
+              CALL                     5
+              STORE_FAST               8 (bp)
+
+451           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (enterframe)
+              STORE_FAST               9 (frame)
+
+452           LOAD_FAST                9 (frame)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       60 (to L4)
+
+453   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               13 (break_anywhere + NULL|self)
+              LOAD_FAST                9 (frame)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L3)
+
+454           LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (trace_dispatch)
+              LOAD_FAST                9 (frame)
+              STORE_ATTR               8 (f_trace)
+
+455   L3:     LOAD_FAST                9 (frame)
+              LOAD_ATTR               18 (f_back)
+              STORE_FAST               9 (frame)
+
+452           LOAD_FAST                9 (frame)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L4)
+              JUMP_BACKWARD           60 (to L2)
+
+456   L4:     RETURN_CONST             2 (None)
+
+Disassembly of <code object _load_breaks at 0x00000267F22797F0, file "bdb.py", line 458>:
+458           RESUME                   0
+
+466           LOAD_GLOBAL              0 (Breakpoint)
+              LOAD_ATTR                2 (bplist)
+              LOAD_ATTR                5 (keys + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                22 (to L2)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   18 (filename, lineno)
+
+467           LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (_add_to_breaks + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (filename, lineno)
+              CALL                     2
+              POP_TOP
+              JUMP_BACKWARD           24 (to L1)
+
+466   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object _prune_breaks at 0x00000267F223D9B0, file "bdb.py", line 469>:
+469           RESUME                   0
+
+477           LOAD_FAST_LOAD_FAST     18 (filename, lineno)
+              BUILD_TUPLE              2
+              LOAD_GLOBAL              0 (Breakpoint)
+              LOAD_ATTR                2 (bplist)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       30 (to L1)
+
+478           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (breaks)
+              LOAD_FAST                1 (filename)
+              BINARY_SUBSCR
+              LOAD_ATTR                7 (remove + NULL|self)
+              LOAD_FAST                2 (lineno)
+              CALL                     1
+              POP_TOP
+
+479   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (breaks)
+              LOAD_FAST                1 (filename)
+              BINARY_SUBSCR
+              TO_BOOL
+              POP_JUMP_IF_TRUE        14 (to L2)
+
+480           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (breaks)
+              LOAD_FAST                1 (filename)
+              DELETE_SUBSCR
+              RETURN_CONST             1 (None)
+
+479   L2:     RETURN_CONST             1 (None)
+
+Disassembly of <code object clear_break at 0x00000267F21C15F0, file "bdb.py", line 482>:
+482           RESUME                   0
+
+487           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (canonic + NULL|self)
+              LOAD_FAST                1 (filename)
+              CALL                     1
+              STORE_FAST               1 (filename)
+
+488           LOAD_FAST_LOAD_FAST     16 (filename, self)
+              LOAD_ATTR                2 (breaks)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        5 (to L1)
+
+489           LOAD_CONST               1 ('There are no breakpoints in %s')
+              LOAD_FAST                1 (filename)
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+490   L1:     LOAD_FAST_LOAD_FAST     32 (lineno, self)
+              LOAD_ATTR                2 (breaks)
+              LOAD_FAST                1 (filename)
+              BINARY_SUBSCR
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        6 (to L2)
+
+491           LOAD_CONST               2 ('There is no breakpoint at %s:%d')
+              LOAD_FAST_LOAD_FAST     18 (filename, lineno)
+              BUILD_TUPLE              2
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+494   L2:     LOAD_GLOBAL              4 (Breakpoint)
+              LOAD_ATTR                6 (bplist)
+              LOAD_FAST_LOAD_FAST     18 (filename, lineno)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_CONST               3 (None)
+              LOAD_CONST               3 (None)
+              BINARY_SLICE
+              GET_ITER
+      L3:     FOR_ITER                19 (to L4)
+              STORE_FAST               3 (bp)
+
+495           LOAD_FAST                3 (bp)
+              LOAD_ATTR                9 (deleteMe + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           21 (to L3)
+
+494   L4:     END_FOR
+              POP_TOP
+
+496           LOAD_FAST                0 (self)
+              LOAD_ATTR               11 (_prune_breaks + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (filename, lineno)
+              CALL                     2
+              POP_TOP
+
+497           RETURN_CONST             3 (None)
+
+Disassembly of <code object clear_bpbynumber at 0x00000267F26F8370, file "bdb.py", line 499>:
+ 499           RESUME                   0
+
+ 504           NOP
+
+ 505   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (get_bpbynumber + NULL|self)
+               LOAD_FAST                1 (arg)
+               CALL                     1
+               STORE_FAST               2 (bp)
+
+ 508   L2:     LOAD_FAST                2 (bp)
+               LOAD_ATTR                7 (deleteMe + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 509           LOAD_FAST                0 (self)
+               LOAD_ATTR                9 (_prune_breaks + NULL|self)
+               LOAD_FAST                2 (bp)
+               LOAD_ATTR               10 (file)
+               LOAD_FAST                2 (bp)
+               LOAD_ATTR               12 (line)
+               CALL                     2
+               POP_TOP
+
+ 510           RETURN_CONST             1 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+ 506           LOAD_GLOBAL              2 (ValueError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       21 (to L8)
+               STORE_FAST               3 (err)
+
+ 507   L4:     LOAD_GLOBAL              5 (str + NULL)
+               LOAD_FAST                3 (err)
+               CALL                     1
+       L5:     SWAP                     2
+       L6:     POP_EXCEPT
+               LOAD_CONST               1 (None)
+               STORE_FAST               3 (err)
+               DELETE_FAST              3 (err)
+               RETURN_VALUE
+
+  --   L7:     LOAD_CONST               1 (None)
+               STORE_FAST               3 (err)
+               DELETE_FAST              3 (err)
+               RERAISE                  1
+
+ 506   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L9 [1] lasti
+  L4 to L5 -> L7 [1] lasti
+  L5 to L6 -> L9 [1] lasti
+  L7 to L9 -> L9 [1] lasti
+
+Disassembly of <code object clear_all_file_breaks at 0x00000267F21B64F0, file "bdb.py", line 512>:
+512           RESUME                   0
+
+517           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (canonic + NULL|self)
+              LOAD_FAST                1 (filename)
+              CALL                     1
+              STORE_FAST               1 (filename)
+
+518           LOAD_FAST_LOAD_FAST     16 (filename, self)
+              LOAD_ATTR                2 (breaks)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        5 (to L1)
+
+519           LOAD_CONST               1 ('There are no breakpoints in %s')
+              LOAD_FAST                1 (filename)
+              BINARY_OP                6 (%)
+              RETURN_VALUE
+
+520   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (breaks)
+              LOAD_FAST                1 (filename)
+              BINARY_SUBSCR
+              GET_ITER
+      L2:     FOR_ITER                48 (to L5)
+              STORE_FAST               2 (line)
+
+521           LOAD_GLOBAL              4 (Breakpoint)
+              LOAD_ATTR                6 (bplist)
+              LOAD_FAST_LOAD_FAST     18 (filename, line)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              STORE_FAST               3 (blist)
+
+522           LOAD_FAST                3 (blist)
+              GET_ITER
+      L3:     FOR_ITER                19 (to L4)
+              STORE_FAST               4 (bp)
+
+523           LOAD_FAST                4 (bp)
+              LOAD_ATTR                9 (deleteMe + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           21 (to L3)
+
+522   L4:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           50 (to L2)
+
+520   L5:     END_FOR
+              POP_TOP
+
+524           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (breaks)
+              LOAD_FAST                1 (filename)
+              DELETE_SUBSCR
+
+525           RETURN_CONST             2 (None)
+
+Disassembly of <code object clear_all_breaks at 0x00000267F22179F0, file "bdb.py", line 527>:
+527           RESUME                   0
+
+532           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (breaks)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L1)
+
+533           RETURN_CONST             1 ('There are no breakpoints')
+
+534   L1:     LOAD_GLOBAL              2 (Breakpoint)
+              LOAD_ATTR                4 (bpbynumber)
+              GET_ITER
+      L2:     FOR_ITER                28 (to L4)
+              STORE_FAST               1 (bp)
+
+535           LOAD_FAST                1 (bp)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           12 (to L2)
+
+536   L3:     LOAD_FAST                1 (bp)
+              LOAD_ATTR                7 (deleteMe + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           30 (to L2)
+
+534   L4:     END_FOR
+              POP_TOP
+
+537           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (breaks)
+
+538           RETURN_CONST             2 (None)
+
+Disassembly of <code object get_bpbynumber at 0x00000267F21C17C0, file "bdb.py", line 540>:
+ 540            RESUME                   0
+
+ 546            LOAD_FAST                1 (arg)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        11 (to L1)
+
+ 547            LOAD_GLOBAL              1 (ValueError + NULL)
+                LOAD_CONST               1 ('Breakpoint number expected')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 548    L1:     NOP
+
+ 549    L2:     LOAD_GLOBAL              3 (int + NULL)
+                LOAD_FAST                1 (arg)
+                CALL                     1
+                STORE_FAST               2 (number)
+
+ 552    L3:     NOP
+
+ 553    L4:     LOAD_GLOBAL              4 (Breakpoint)
+                LOAD_ATTR                6 (bpbynumber)
+                LOAD_FAST                2 (number)
+                BINARY_SUBSCR
+                STORE_FAST               3 (bp)
+
+ 556    L5:     LOAD_FAST                3 (bp)
+                POP_JUMP_IF_NOT_NONE    14 (to L6)
+
+ 557            LOAD_GLOBAL              1 (ValueError + NULL)
+                LOAD_CONST               5 ('Breakpoint %d already deleted')
+                LOAD_FAST                2 (number)
+                BINARY_OP                6 (%)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 558    L6:     LOAD_FAST                3 (bp)
+                RETURN_VALUE
+
+  --    L7:     PUSH_EXC_INFO
+
+ 550            LOAD_GLOBAL              0 (ValueError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       16 (to L8)
+                POP_TOP
+
+ 551            LOAD_GLOBAL              1 (ValueError + NULL)
+                LOAD_CONST               2 ('Non-numeric breakpoint number %s')
+                LOAD_FAST                1 (arg)
+                BINARY_OP                6 (%)
+                CALL                     1
+                LOAD_CONST               3 (None)
+                RAISE_VARARGS            2
+
+ 550    L8:     RERAISE                  0
+
+  --    L9:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L10:     PUSH_EXC_INFO
+
+ 554            LOAD_GLOBAL              8 (IndexError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       16 (to L11)
+                POP_TOP
+
+ 555            LOAD_GLOBAL              1 (ValueError + NULL)
+                LOAD_CONST               4 ('Breakpoint number %d out of range')
+                LOAD_FAST                2 (number)
+                BINARY_OP                6 (%)
+                CALL                     1
+                LOAD_CONST               3 (None)
+                RAISE_VARARGS            2
+
+ 554   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L7 [0]
+  L4 to L5 -> L10 [0]
+  L7 to L9 -> L9 [1] lasti
+  L10 to L12 -> L12 [1] lasti
+
+Disassembly of <code object get_break at 0x00000267F2279930, file "bdb.py", line 560>:
+560           RESUME                   0
+
+562           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (canonic + NULL|self)
+              LOAD_FAST                1 (filename)
+              CALL                     1
+              STORE_FAST               1 (filename)
+
+563           LOAD_FAST_LOAD_FAST     16 (filename, self)
+              LOAD_ATTR                2 (breaks)
+              CONTAINS_OP              0
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       17 (to L1)
+              POP_TOP
+
+564           LOAD_FAST_LOAD_FAST     32 (lineno, self)
+              LOAD_ATTR                2 (breaks)
+              LOAD_FAST                1 (filename)
+              BINARY_SUBSCR
+              CONTAINS_OP              0
+
+563   L1:     RETURN_VALUE
+
+Disassembly of <code object get_breaks at 0x00000267F223E2B0, file "bdb.py", line 566>:
+566           RESUME                   0
+
+571           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (canonic + NULL|self)
+              LOAD_FAST                1 (filename)
+              CALL                     1
+              STORE_FAST               1 (filename)
+
+572           LOAD_FAST_LOAD_FAST     16 (filename, self)
+              LOAD_ATTR                2 (breaks)
+              CONTAINS_OP              0
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       44 (to L1)
+              POP_TOP
+
+573           LOAD_FAST_LOAD_FAST     32 (lineno, self)
+              LOAD_ATTR                2 (breaks)
+              LOAD_FAST                1 (filename)
+              BINARY_SUBSCR
+              CONTAINS_OP              0
+
+572           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       20 (to L1)
+              POP_TOP
+
+574           LOAD_GLOBAL              4 (Breakpoint)
+              LOAD_ATTR                6 (bplist)
+              LOAD_FAST_LOAD_FAST     18 (filename, lineno)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+
+572   L1:     COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              POP_TOP
+
+574           BUILD_LIST               0
+
+572   L2:     RETURN_VALUE
+
+Disassembly of <code object get_file_breaks at 0x00000267F26ED200, file "bdb.py", line 576>:
+576           RESUME                   0
+
+581           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (canonic + NULL|self)
+              LOAD_FAST                1 (filename)
+              CALL                     1
+              STORE_FAST               1 (filename)
+
+582           LOAD_FAST_LOAD_FAST     16 (filename, self)
+              LOAD_ATTR                2 (breaks)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       15 (to L1)
+
+583           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (breaks)
+              LOAD_FAST                1 (filename)
+              BINARY_SUBSCR
+              RETURN_VALUE
+
+585   L1:     BUILD_LIST               0
+              RETURN_VALUE
+
+Disassembly of <code object get_all_breaks at 0x00000267F2718120, file "bdb.py", line 587>:
+587           RESUME                   0
+
+589           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (breaks)
+              RETURN_VALUE
+
+Disassembly of <code object get_stack at 0x00000267F2342410, file "bdb.py", line 594>:
+594           RESUME                   0
+
+600           BUILD_LIST               0
+              STORE_FAST               3 (stack)
+
+601           LOAD_FAST                2 (t)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       27 (to L1)
+              LOAD_FAST                2 (t)
+              LOAD_ATTR                0 (tb_frame)
+              LOAD_FAST                1 (f)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE       12 (to L1)
+
+602           LOAD_FAST                2 (t)
+              LOAD_ATTR                2 (tb_next)
+              STORE_FAST               2 (t)
+
+603   L1:     LOAD_FAST                1 (f)
+              POP_JUMP_IF_NONE        60 (to L4)
+
+604   L2:     LOAD_FAST                3 (stack)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST_LOAD_FAST     17 (f, f)
+              LOAD_ATTR                6 (f_lineno)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+605           LOAD_FAST_LOAD_FAST     16 (f, self)
+              LOAD_ATTR                8 (botframe)
+              IS_OP                    0
+              POP_JUMP_IF_FALSE        1 (to L3)
+
+606           JUMP_FORWARD            17 (to L4)
+
+607   L3:     LOAD_FAST                1 (f)
+              LOAD_ATTR               10 (f_back)
+              STORE_FAST               1 (f)
+
+603           LOAD_FAST                1 (f)
+              POP_JUMP_IF_NONE         2 (to L4)
+              JUMP_BACKWARD           60 (to L2)
+
+608   L4:     LOAD_FAST                3 (stack)
+              LOAD_ATTR               13 (reverse + NULL|self)
+              CALL                     0
+              POP_TOP
+
+609           LOAD_GLOBAL             15 (max + NULL)
+              LOAD_CONST               1 (0)
+              LOAD_GLOBAL             17 (len + NULL)
+              LOAD_FAST                3 (stack)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              CALL                     2
+              STORE_FAST               4 (i)
+
+610           LOAD_FAST                2 (t)
+              POP_JUMP_IF_NONE        56 (to L6)
+
+611   L5:     LOAD_FAST                3 (stack)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST                2 (t)
+              LOAD_ATTR                0 (tb_frame)
+              LOAD_FAST                2 (t)
+              LOAD_ATTR               18 (tb_lineno)
+              BUILD_TUPLE              2
+              CALL                     1
+              POP_TOP
+
+612           LOAD_FAST                2 (t)
+              LOAD_ATTR                2 (tb_next)
+              STORE_FAST               2 (t)
+
+610           LOAD_FAST                2 (t)
+              POP_JUMP_IF_NONE         2 (to L6)
+              JUMP_BACKWARD           56 (to L5)
+
+613   L6:     LOAD_FAST                1 (f)
+              POP_JUMP_IF_NOT_NONE    24 (to L7)
+
+614           LOAD_GLOBAL             15 (max + NULL)
+              LOAD_CONST               1 (0)
+              LOAD_GLOBAL             17 (len + NULL)
+              LOAD_FAST                3 (stack)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              CALL                     2
+              STORE_FAST               4 (i)
+
+615   L7:     LOAD_FAST_LOAD_FAST     52 (stack, i)
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object format_stack_entry at 0x00000267F20056A0, file "bdb.py", line 617>:
+617           RESUME                   0
+
+626           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              0 (linecache)
+              STORE_FAST               3 (linecache)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (reprlib)
+              STORE_FAST               4 (reprlib)
+
+627           LOAD_FAST                1 (frame_lineno)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   86 (frame, lineno)
+
+628           LOAD_FAST                0 (self)
+              LOAD_ATTR                5 (canonic + NULL|self)
+              LOAD_FAST                5 (frame)
+              LOAD_ATTR                6 (f_code)
+              LOAD_ATTR                8 (co_filename)
+              CALL                     1
+              STORE_FAST               7 (filename)
+
+629           LOAD_FAST                7 (filename)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 ('(')
+              LOAD_FAST                6 (lineno)
+              CONVERT_VALUE            2 (repr)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 (')')
+              BUILD_STRING             4
+              STORE_FAST               8 (s)
+
+630           LOAD_FAST                5 (frame)
+              LOAD_ATTR                6 (f_code)
+              LOAD_ATTR               10 (co_name)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L1)
+
+631           LOAD_FAST_LOAD_FAST    133 (s, frame)
+              LOAD_ATTR                6 (f_code)
+              LOAD_ATTR               10 (co_name)
+              BINARY_OP               13 (+=)
+              STORE_FAST               8 (s)
+              JUMP_FORWARD             5 (to L2)
+
+633   L1:     LOAD_FAST                8 (s)
+              LOAD_CONST               5 ('<lambda>')
+              BINARY_OP               13 (+=)
+              STORE_FAST               8 (s)
+
+634   L2:     LOAD_FAST                8 (s)
+              LOAD_CONST               6 ('()')
+              BINARY_OP               13 (+=)
+              STORE_FAST               8 (s)
+
+635           LOAD_CONST               7 ('__return__')
+              LOAD_FAST                5 (frame)
+              LOAD_ATTR               12 (f_locals)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       39 (to L3)
+
+636           LOAD_FAST                5 (frame)
+              LOAD_ATTR               12 (f_locals)
+              LOAD_CONST               7 ('__return__')
+              BINARY_SUBSCR
+              STORE_FAST               9 (rv)
+
+637           LOAD_FAST                8 (s)
+              LOAD_CONST               8 ('->')
+              BINARY_OP               13 (+=)
+              STORE_FAST               8 (s)
+
+638           LOAD_FAST_LOAD_FAST    132 (s, reprlib)
+              LOAD_ATTR               15 (repr + NULL|self)
+              LOAD_FAST                9 (rv)
+              CALL                     1
+              BINARY_OP               13 (+=)
+              STORE_FAST               8 (s)
+
+639   L3:     LOAD_FAST                6 (lineno)
+              POP_JUMP_IF_NONE        58 (to L5)
+
+640           LOAD_FAST                3 (linecache)
+              LOAD_ATTR               17 (getline + NULL|self)
+              LOAD_FAST_LOAD_FAST    118 (filename, lineno)
+              LOAD_FAST                5 (frame)
+              LOAD_ATTR               18 (f_globals)
+              CALL                     3
+              STORE_FAST              10 (line)
+
+641           LOAD_FAST               10 (line)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       21 (to L4)
+
+642           LOAD_FAST_LOAD_FAST    130 (s, lprefix)
+              LOAD_FAST               10 (line)
+              LOAD_ATTR               21 (strip + NULL|self)
+              CALL                     0
+              BINARY_OP                0 (+)
+              BINARY_OP               13 (+=)
+              STORE_FAST               8 (s)
+
+645   L4:     LOAD_FAST                8 (s)
+              RETURN_VALUE
+
+644   L5:     LOAD_FAST_LOAD_FAST    130 (s, lprefix)
+              FORMAT_SIMPLE
+              LOAD_CONST               9 ('Warning: lineno is None')
+              BUILD_STRING             2
+              BINARY_OP               13 (+=)
+              STORE_FAST               8 (s)
+
+645           LOAD_FAST                8 (s)
+              RETURN_VALUE
+
+Disassembly of <code object run at 0x00000267F1764E30, file "bdb.py", line 651>:
+ 651            RESUME                   0
+
+ 656            LOAD_FAST                2 (globals)
+                POP_JUMP_IF_NOT_NONE    16 (to L1)
+
+ 657            LOAD_CONST               2 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (__main__)
+                STORE_FAST               4 (__main__)
+
+ 658            LOAD_FAST                4 (__main__)
+                LOAD_ATTR                2 (__dict__)
+                STORE_FAST               2 (globals)
+
+ 659    L1:     LOAD_FAST                3 (locals)
+                POP_JUMP_IF_NOT_NONE     2 (to L2)
+
+ 660            LOAD_FAST                2 (globals)
+                STORE_FAST               3 (locals)
+
+ 661    L2:     LOAD_FAST                0 (self)
+                LOAD_ATTR                5 (reset + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 662            LOAD_GLOBAL              7 (isinstance + NULL)
+                LOAD_FAST                1 (cmd)
+                LOAD_GLOBAL              8 (str)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_FALSE       13 (to L3)
+
+ 663            LOAD_GLOBAL             11 (compile + NULL)
+                LOAD_FAST                1 (cmd)
+                LOAD_CONST               3 ('<string>')
+                LOAD_CONST               4 ('exec')
+                CALL                     3
+                STORE_FAST               1 (cmd)
+
+ 664    L3:     LOAD_GLOBAL             12 (sys)
+                LOAD_ATTR               14 (settrace)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (trace_dispatch)
+                CALL                     1
+                POP_TOP
+
+ 665            NOP
+
+ 666    L4:     LOAD_GLOBAL             19 (exec + NULL)
+                LOAD_FAST_LOAD_FAST     18 (cmd, globals)
+                LOAD_FAST                3 (locals)
+                CALL                     3
+                POP_TOP
+
+ 670    L5:     LOAD_CONST               5 (True)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              11 (quitting)
+
+ 671            LOAD_GLOBAL             12 (sys)
+                LOAD_ATTR               14 (settrace)
+                PUSH_NULL
+                LOAD_CONST               1 (None)
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+  --    L6:     PUSH_EXC_INFO
+
+ 667            LOAD_GLOBAL             20 (BdbQuit)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L8)
+                POP_TOP
+
+ 668    L7:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 42 (to L5)
+
+ 667    L8:     RERAISE                  0
+
+  --    L9:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L10:     PUSH_EXC_INFO
+
+ 670            LOAD_CONST               5 (True)
+                LOAD_FAST                0 (self)
+                STORE_ATTR              11 (quitting)
+
+ 671            LOAD_GLOBAL             12 (sys)
+                LOAD_ATTR               14 (settrace)
+                PUSH_NULL
+                LOAD_CONST               1 (None)
+                CALL                     1
+                POP_TOP
+                RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L4 to L5 -> L6 [0]
+  L6 to L7 -> L9 [1] lasti
+  L7 to L8 -> L10 [0]
+  L8 to L9 -> L9 [1] lasti
+  L9 to L10 -> L10 [0]
+  L10 to L11 -> L11 [1] lasti
+
+Disassembly of <code object runeval at 0x00000267F1764BD0, file "bdb.py", line 673>:
+ 673            RESUME                   0
+
+ 678            LOAD_FAST                2 (globals)
+                POP_JUMP_IF_NOT_NONE    16 (to L1)
+
+ 679            LOAD_CONST               2 (0)
+                LOAD_CONST               1 (None)
+                IMPORT_NAME              0 (__main__)
+                STORE_FAST               4 (__main__)
+
+ 680            LOAD_FAST                4 (__main__)
+                LOAD_ATTR                2 (__dict__)
+                STORE_FAST               2 (globals)
+
+ 681    L1:     LOAD_FAST                3 (locals)
+                POP_JUMP_IF_NOT_NONE     2 (to L2)
+
+ 682            LOAD_FAST                2 (globals)
+                STORE_FAST               3 (locals)
+
+ 683    L2:     LOAD_FAST                0 (self)
+                LOAD_ATTR                5 (reset + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 684            LOAD_GLOBAL              6 (sys)
+                LOAD_ATTR                8 (settrace)
+                PUSH_NULL
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               10 (trace_dispatch)
+                CALL                     1
+                POP_TOP
+
+ 685            NOP
+
+ 686    L3:     LOAD_GLOBAL             13 (eval + NULL)
+                LOAD_FAST_LOAD_FAST     18 (expr, globals)
+                LOAD_FAST                3 (locals)
+                CALL                     3
+
+ 690    L4:     LOAD_CONST               3 (True)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (quitting)
+
+ 691            LOAD_GLOBAL              6 (sys)
+                LOAD_ATTR                8 (settrace)
+                PUSH_NULL
+                LOAD_CONST               1 (None)
+                CALL                     1
+                POP_TOP
+                RETURN_VALUE
+
+  --    L5:     PUSH_EXC_INFO
+
+ 687            LOAD_GLOBAL             16 (BdbQuit)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L7)
+                POP_TOP
+
+ 688    L6:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L9)
+
+ 687    L7:     RERAISE                  0
+
+  --    L8:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 688    L9:     NOP
+
+ 690            LOAD_CONST               3 (True)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (quitting)
+
+ 691            LOAD_GLOBAL              6 (sys)
+                LOAD_ATTR                8 (settrace)
+                PUSH_NULL
+                LOAD_CONST               1 (None)
+                CALL                     1
+                POP_TOP
+                RETURN_CONST             1 (None)
+
+  --   L10:     PUSH_EXC_INFO
+
+ 690            LOAD_CONST               3 (True)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               7 (quitting)
+
+ 691            LOAD_GLOBAL              6 (sys)
+                LOAD_ATTR                8 (settrace)
+                PUSH_NULL
+                LOAD_CONST               1 (None)
+                CALL                     1
+                POP_TOP
+                RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L6 to L7 -> L10 [0]
+  L7 to L8 -> L8 [1] lasti
+  L8 to L9 -> L10 [0]
+  L10 to L11 -> L11 [1] lasti
+
+Disassembly of <code object runctx at 0x00000267F2718300, file "bdb.py", line 693>:
+693           RESUME                   0
+
+696           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (run + NULL|self)
+              LOAD_FAST_LOAD_FAST     18 (cmd, globals)
+              LOAD_FAST                3 (locals)
+              CALL                     3
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object runcall at 0x00000267F21B3C40, file "bdb.py", line 700>:
+ 700           RESUME                   0
+
+ 705           LOAD_FAST                0 (self)
+               LOAD_ATTR                1 (reset + NULL|self)
+               CALL                     0
+               POP_TOP
+
+ 706           LOAD_GLOBAL              2 (sys)
+               LOAD_ATTR                4 (settrace)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (trace_dispatch)
+               CALL                     1
+               POP_TOP
+
+ 707           LOAD_CONST               1 (None)
+               STORE_FAST               4 (res)
+
+ 708           NOP
+
+ 709   L1:     LOAD_FAST                1 (func)
+               PUSH_NULL
+               LOAD_FAST                2 (args)
+               BUILD_MAP                0
+               LOAD_FAST                3 (kwds)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               STORE_FAST               4 (res)
+
+ 713   L2:     LOAD_CONST               2 (True)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               5 (quitting)
+
+ 714           LOAD_GLOBAL              2 (sys)
+               LOAD_ATTR                4 (settrace)
+               PUSH_NULL
+               LOAD_CONST               1 (None)
+               CALL                     1
+               POP_TOP
+
+ 715           LOAD_FAST                4 (res)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 710           LOAD_GLOBAL              8 (BdbQuit)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+ 711   L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 43 (to L2)
+
+ 710   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+       L7:     PUSH_EXC_INFO
+
+ 713           LOAD_CONST               2 (True)
+               LOAD_FAST                0 (self)
+               STORE_ATTR               5 (quitting)
+
+ 714           LOAD_GLOBAL              2 (sys)
+               LOAD_ATTR                4 (settrace)
+               PUSH_NULL
+               LOAD_CONST               1 (None)
+               CALL                     1
+               POP_TOP
+               RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L4 to L5 -> L7 [0]
+  L5 to L6 -> L6 [1] lasti
+  L6 to L7 -> L7 [0]
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object set_trace at 0x00000267F2291530, file "bdb.py", line 718>:
+718           RESUME                   0
+
+720           LOAD_GLOBAL              1 (Bdb + NULL)
+              CALL                     0
+              LOAD_ATTR                3 (set_trace + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object Breakpoint at 0x00000267F26ED590, file "bdb.py", line 723>:
+723           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Breakpoint')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (723)
+              STORE_NAME               3 (__firstlineno__)
+
+724           LOAD_CONST               2 ('Breakpoint class.\n\nImplements temporary breakpoints, ignore counts, disabling and\n(re)-enabling, and conditionals.\n\nBreakpoints are indexed by number through bpbynumber and by\nthe (file, line) tuple using bplist.  The former points to a\nsingle instance of class Breakpoint.  The latter points to a\nlist of such instances since there may be more than one\nbreakpoint per line.\n\nWhen creating a breakpoint, its associated filename should be\nin canonical form.  If funcname is defined, a breakpoint hit will be\ncounted when the first line of that function is executed.  A\nconditional breakpoint always counts a hit.\n')
+              STORE_NAME               4 (__doc__)
+
+744           LOAD_CONST               3 (1)
+              STORE_NAME               5 (next)
+
+745           BUILD_MAP                0
+              STORE_NAME               6 (bplist)
+
+746           LOAD_CONST               4 (None)
+              BUILD_LIST               1
+              STORE_NAME               7 (bpbynumber)
+
+750           LOAD_CONST              14 ((False, None, None))
+              LOAD_CONST               5 (<code object __init__ at 0x00000267F17652F0, file "bdb.py", line 750>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (__init__)
+
+770           LOAD_NAME                9 (staticmethod)
+
+771           LOAD_CONST               6 (<code object clearBreakpoints at 0x00000267F22A0AD0, file "bdb.py", line 770>)
+              MAKE_FUNCTION
+
+770           CALL                     0
+
+771           STORE_NAME              10 (clearBreakpoints)
+
+776           LOAD_CONST               7 (<code object deleteMe at 0x00000267F21A7480, file "bdb.py", line 776>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (deleteMe)
+
+790           LOAD_CONST               8 (<code object enable at 0x00000267F26C9370, file "bdb.py", line 790>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (enable)
+
+794           LOAD_CONST               9 (<code object disable at 0x00000267F26C97D0, file "bdb.py", line 794>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (disable)
+
+798           LOAD_CONST              15 ((None,))
+              LOAD_CONST              10 (<code object bpprint at 0x00000267F26ED330, file "bdb.py", line 798>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              14 (bpprint)
+
+808           LOAD_CONST              11 (<code object bpformat at 0x00000267F208F810, file "bdb.py", line 808>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (bpformat)
+
+838           LOAD_CONST              12 (<code object __str__ at 0x00000267F26ED460, file "bdb.py", line 838>)
+              MAKE_FUNCTION
+              STORE_NAME              16 (__str__)
+              LOAD_CONST              13 (('cond', 'enabled', 'file', 'func_first_executable_line', 'funcname', 'hits', 'ignore', 'line', 'number', 'temporary'))
+              STORE_NAME              17 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x00000267F17652F0, file "bdb.py", line 750>:
+750           RESUME                   0
+
+751           LOAD_FAST_LOAD_FAST     80 (funcname, self)
+              STORE_ATTR               0 (funcname)
+
+753           LOAD_CONST               0 (None)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               1 (func_first_executable_line)
+
+754           LOAD_FAST_LOAD_FAST     16 (file, self)
+              STORE_ATTR               2 (file)
+
+755           LOAD_FAST_LOAD_FAST     32 (line, self)
+              STORE_ATTR               3 (line)
+
+756           LOAD_FAST_LOAD_FAST     48 (temporary, self)
+              STORE_ATTR               4 (temporary)
+
+757           LOAD_FAST_LOAD_FAST     64 (cond, self)
+              STORE_ATTR               5 (cond)
+
+758           LOAD_CONST               1 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (enabled)
+
+759           LOAD_CONST               2 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (ignore)
+
+760           LOAD_CONST               2 (0)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (hits)
+
+761           LOAD_GLOBAL             18 (Breakpoint)
+              LOAD_ATTR               20 (next)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              11 (number)
+
+762           LOAD_GLOBAL             18 (Breakpoint)
+              COPY                     1
+              LOAD_ATTR               20 (next)
+              LOAD_CONST               3 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR              10 (next)
+
+764           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (bpbynumber)
+              LOAD_ATTR               27 (append + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+
+765           LOAD_FAST_LOAD_FAST     18 (file, line)
+              BUILD_TUPLE              2
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (bplist)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       32 (to L1)
+
+766           LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (bplist)
+              LOAD_FAST_LOAD_FAST     18 (file, line)
+              BUILD_TUPLE              2
+              BINARY_SUBSCR
+              LOAD_ATTR               27 (append + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+768   L1:     LOAD_FAST                0 (self)
+              BUILD_LIST               1
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               28 (bplist)
+              LOAD_FAST_LOAD_FAST     18 (file, line)
+              BUILD_TUPLE              2
+              STORE_SUBSCR
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object clearBreakpoints at 0x00000267F22A0AD0, file "bdb.py", line 770>:
+770           RESUME                   0
+
+772           LOAD_CONST               1 (1)
+              LOAD_GLOBAL              0 (Breakpoint)
+              STORE_ATTR               1 (next)
+
+773           BUILD_MAP                0
+              LOAD_GLOBAL              0 (Breakpoint)
+              STORE_ATTR               2 (bplist)
+
+774           LOAD_CONST               0 (None)
+              BUILD_LIST               1
+              LOAD_GLOBAL              0 (Breakpoint)
+              STORE_ATTR               3 (bpbynumber)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object deleteMe at 0x00000267F21A7480, file "bdb.py", line 776>:
+776           RESUME                   0
+
+783           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (file)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (line)
+              BUILD_TUPLE              2
+              STORE_FAST               1 (index)
+
+784           LOAD_CONST               1 (None)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (bpbynumber)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (number)
+              STORE_SUBSCR
+
+785           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (bplist)
+              LOAD_FAST                1 (index)
+              BINARY_SUBSCR
+              LOAD_ATTR               11 (remove + NULL|self)
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+
+786           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (bplist)
+              LOAD_FAST                1 (index)
+              BINARY_SUBSCR
+              TO_BOOL
+              POP_JUMP_IF_TRUE        14 (to L1)
+
+788           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (bplist)
+              LOAD_FAST                1 (index)
+              DELETE_SUBSCR
+              RETURN_CONST             1 (None)
+
+786   L1:     RETURN_CONST             1 (None)
+
+Disassembly of <code object enable at 0x00000267F26C9370, file "bdb.py", line 790>:
+790           RESUME                   0
+
+792           LOAD_CONST               1 (True)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (enabled)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object disable at 0x00000267F26C97D0, file "bdb.py", line 794>:
+794           RESUME                   0
+
+796           LOAD_CONST               1 (False)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (enabled)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object bpprint at 0x00000267F26ED330, file "bdb.py", line 798>:
+798           RESUME                   0
+
+804           LOAD_FAST                1 (out)
+              POP_JUMP_IF_NOT_NONE    16 (to L1)
+
+805           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (stdout)
+              STORE_FAST               1 (out)
+
+806   L1:     LOAD_GLOBAL              5 (print + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (bpformat + NULL|self)
+              CALL                     0
+              LOAD_FAST                1 (out)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object bpformat at 0x00000267F208F810, file "bdb.py", line 808>:
+808           RESUME                   0
+
+816           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (temporary)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        3 (to L1)
+
+817           LOAD_CONST               1 ('del  ')
+              STORE_FAST               1 (disp)
+              JUMP_FORWARD             2 (to L2)
+
+819   L1:     LOAD_CONST               2 ('keep ')
+              STORE_FAST               1 (disp)
+
+820   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (enabled)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L3)
+
+821           LOAD_FAST                1 (disp)
+              LOAD_CONST               3 ('yes  ')
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (disp)
+              JUMP_FORWARD             5 (to L4)
+
+823   L3:     LOAD_FAST                1 (disp)
+              LOAD_CONST               4 ('no   ')
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (disp)
+
+824   L4:     LOAD_CONST               5 ('%-4dbreakpoint   %s at %s:%d')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (number)
+              LOAD_FAST                1 (disp)
+
+825           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (file)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (line)
+
+824           BUILD_TUPLE              4
+              BINARY_OP                6 (%)
+              STORE_FAST               2 (ret)
+
+826           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (cond)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L5)
+
+827           LOAD_FAST                2 (ret)
+              LOAD_CONST               6 ('\n\tstop only if ')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (cond)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (ret)
+
+828   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (ignore)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       19 (to L6)
+
+829           LOAD_FAST                2 (ret)
+              LOAD_CONST               7 ('\n\tignore next %d hits')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (ignore)
+              BUILD_TUPLE              1
+              BINARY_OP                6 (%)
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (ret)
+
+830   L6:     LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (hits)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       41 (to L9)
+
+831           LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (hits)
+              LOAD_CONST               8 (1)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        3 (to L7)
+
+832           LOAD_CONST               9 ('s')
+              STORE_FAST               3 (ss)
+              JUMP_FORWARD             2 (to L8)
+
+834   L7:     LOAD_CONST              10 ('')
+              STORE_FAST               3 (ss)
+
+835   L8:     LOAD_FAST                2 (ret)
+              LOAD_CONST              11 ('\n\tbreakpoint already hit %d time%s')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (hits)
+              LOAD_FAST                3 (ss)
+              BUILD_TUPLE              2
+              BINARY_OP                6 (%)
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (ret)
+
+836   L9:     LOAD_FAST                2 (ret)
+              RETURN_VALUE
+
+Disassembly of <code object __str__ at 0x00000267F26ED460, file "bdb.py", line 838>:
+838           RESUME                   0
+              LOAD_CONST               1 ('breakpoint ')
+
+840           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (number)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' at ')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (file)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (':')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (line)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              BUILD_STRING             6
+              RETURN_VALUE
+
+Disassembly of <code object checkfuncname at 0x00000267F271C220, file "bdb.py", line 845>:
+845           RESUME                   0
+
+853           LOAD_FAST                0 (b)
+              LOAD_ATTR                0 (funcname)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        28 (to L2)
+
+855           LOAD_FAST                0 (b)
+              LOAD_ATTR                2 (line)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR                4 (f_lineno)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+858           RETURN_CONST             1 (False)
+
+859   L1:     RETURN_CONST             2 (True)
+
+862   L2:     LOAD_FAST                1 (frame)
+              LOAD_ATTR                6 (f_code)
+              LOAD_ATTR                8 (co_name)
+              LOAD_FAST                0 (b)
+              LOAD_ATTR                0 (funcname)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        1 (to L3)
+
+864           RETURN_CONST             1 (False)
+
+867   L3:     LOAD_FAST                0 (b)
+              LOAD_ATTR               10 (func_first_executable_line)
+              TO_BOOL
+              POP_JUMP_IF_TRUE        17 (to L4)
+
+869           LOAD_FAST                1 (frame)
+              LOAD_ATTR                4 (f_lineno)
+              LOAD_FAST                0 (b)
+              STORE_ATTR               5 (func_first_executable_line)
+
+871   L4:     LOAD_FAST                0 (b)
+              LOAD_ATTR               10 (func_first_executable_line)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR                4 (f_lineno)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        1 (to L5)
+
+873           RETURN_CONST             1 (False)
+
+874   L5:     RETURN_CONST             2 (True)
+
+Disassembly of <code object effective at 0x00000267F2044310, file "bdb.py", line 877>:
+ 877            RESUME                   0
+
+ 890            LOAD_GLOBAL              0 (Breakpoint)
+                LOAD_ATTR                2 (bplist)
+                LOAD_FAST_LOAD_FAST      1 (file, line)
+                BUILD_TUPLE              2
+                BINARY_SUBSCR
+                STORE_FAST               3 (possibles)
+
+ 891            LOAD_FAST                3 (possibles)
+                GET_ITER
+        L1:     FOR_ITER               219 (to L11)
+                STORE_FAST               4 (b)
+
+ 892            LOAD_FAST                4 (b)
+                LOAD_ATTR                4 (enabled)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L2)
+
+ 893            JUMP_BACKWARD           22 (to L1)
+
+ 894    L2:     LOAD_GLOBAL              7 (checkfuncname + NULL)
+                LOAD_FAST_LOAD_FAST     66 (b, frame)
+                CALL                     2
+                TO_BOOL
+                POP_JUMP_IF_TRUE         2 (to L3)
+
+ 895            JUMP_BACKWARD           40 (to L1)
+
+ 897    L3:     LOAD_FAST                4 (b)
+                COPY                     1
+                LOAD_ATTR                8 (hits)
+                LOAD_CONST               1 (1)
+                BINARY_OP               13 (+=)
+                SWAP                     2
+                STORE_ATTR               4 (hits)
+
+ 898            LOAD_FAST                4 (b)
+                LOAD_ATTR               10 (cond)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        45 (to L5)
+
+ 900            LOAD_FAST                4 (b)
+                LOAD_ATTR               12 (ignore)
+                LOAD_CONST               2 (0)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       23 (to L4)
+
+ 901            LOAD_FAST                4 (b)
+                COPY                     1
+                LOAD_ATTR               12 (ignore)
+                LOAD_CONST               1 (1)
+                BINARY_OP               23 (-=)
+                SWAP                     2
+                STORE_ATTR               6 (ignore)
+
+ 902            JUMP_BACKWARD          117 (to L1)
+
+ 905    L4:     LOAD_FAST                4 (b)
+                LOAD_CONST               3 (True)
+                BUILD_TUPLE              2
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 910    L5:     NOP
+
+ 911    L6:     LOAD_GLOBAL             15 (eval + NULL)
+                LOAD_FAST                4 (b)
+                LOAD_ATTR               10 (cond)
+                LOAD_FAST                2 (frame)
+                LOAD_ATTR               16 (f_globals)
+                LOAD_FAST                2 (frame)
+                LOAD_ATTR               18 (f_locals)
+                CALL                     3
+                STORE_FAST               5 (val)
+
+ 912            LOAD_FAST                5 (val)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       45 (to L10)
+
+ 913            LOAD_FAST                4 (b)
+                LOAD_ATTR               12 (ignore)
+                LOAD_CONST               2 (0)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       23 (to L8)
+
+ 914            LOAD_FAST                4 (b)
+                COPY                     1
+                LOAD_ATTR               12 (ignore)
+                LOAD_CONST               1 (1)
+                BINARY_OP               23 (-=)
+                SWAP                     2
+                STORE_ATTR               6 (ignore)
+        L7:     JUMP_BACKWARD          213 (to L1)
+
+ 917    L8:     LOAD_FAST                4 (b)
+                LOAD_CONST               3 (True)
+                BUILD_TUPLE              2
+        L9:     SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+ 912   L10:     JUMP_BACKWARD          221 (to L1)
+
+ 891   L11:     END_FOR
+                POP_TOP
+
+ 925            RETURN_CONST             5 ((None, None))
+
+  --   L12:     PUSH_EXC_INFO
+
+ 920            POP_TOP
+
+ 924            LOAD_FAST                4 (b)
+                LOAD_CONST               4 (False)
+                BUILD_TUPLE              2
+                SWAP                     2
+       L13:     POP_EXCEPT
+                SWAP                     2
+                POP_TOP
+                RETURN_VALUE
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L6 to L7 -> L12 [1]
+  L8 to L9 -> L12 [1]
+  L12 to L13 -> L14 [2] lasti
+
+Disassembly of <code object Tdb at 0x00000267F2291730, file "bdb.py", line 930>:
+930           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Tdb')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (930)
+              STORE_NAME               3 (__firstlineno__)
+
+931           LOAD_CONST               2 (<code object user_call at 0x00000267F26ED6C0, file "bdb.py", line 931>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (user_call)
+
+935           LOAD_CONST               3 (<code object user_line at 0x00000267F2295230, file "bdb.py", line 935>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (user_line)
+
+942           LOAD_CONST               4 (<code object user_return at 0x00000267F27184E0, file "bdb.py", line 942>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (user_return)
+
+944           LOAD_CONST               5 (<code object user_exception at 0x00000267F22A2DE0, file "bdb.py", line 944>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (user_exception)
+              LOAD_CONST               6 (())
+              STORE_NAME               8 (__static_attributes__)
+              RETURN_CONST             7 (None)
+
+Disassembly of <code object user_call at 0x00000267F26ED6C0, file "bdb.py", line 931>:
+931           RESUME                   0
+
+932           LOAD_FAST                1 (frame)
+              LOAD_ATTR                0 (f_code)
+              LOAD_ATTR                2 (co_name)
+              STORE_FAST               3 (name)
+
+933           LOAD_FAST                3 (name)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_CONST               1 ('???')
+              STORE_FAST               3 (name)
+
+934   L1:     LOAD_GLOBAL              5 (print + NULL)
+              LOAD_CONST               2 ('+++ call')
+              LOAD_FAST_LOAD_FAST     50 (name, args)
+              CALL                     3
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object user_line at 0x00000267F2295230, file "bdb.py", line 935>:
+935           RESUME                   0
+
+936           LOAD_CONST               1 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              0 (linecache)
+              STORE_FAST               2 (linecache)
+
+937           LOAD_FAST                1 (frame)
+              LOAD_ATTR                2 (f_code)
+              LOAD_ATTR                4 (co_name)
+              STORE_FAST               3 (name)
+
+938           LOAD_FAST                3 (name)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_CONST               2 ('???')
+              STORE_FAST               3 (name)
+
+939   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                7 (canonic + NULL|self)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR                2 (f_code)
+              LOAD_ATTR                8 (co_filename)
+              CALL                     1
+              STORE_FAST               4 (fn)
+
+940           LOAD_FAST                2 (linecache)
+              LOAD_ATTR               11 (getline + NULL|self)
+              LOAD_FAST_LOAD_FAST     65 (fn, frame)
+              LOAD_ATTR               12 (f_lineno)
+              LOAD_FAST                1 (frame)
+              LOAD_ATTR               14 (f_globals)
+              CALL                     3
+              STORE_FAST               5 (line)
+
+941           LOAD_GLOBAL             17 (print + NULL)
+              LOAD_CONST               3 ('+++')
+              LOAD_FAST_LOAD_FAST     65 (fn, frame)
+              LOAD_ATTR               12 (f_lineno)
+              LOAD_FAST                3 (name)
+              LOAD_CONST               4 (':')
+              LOAD_FAST                5 (line)
+              LOAD_ATTR               19 (strip + NULL|self)
+              CALL                     0
+              CALL                     6
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object user_return at 0x00000267F27184E0, file "bdb.py", line 942>:
+942           RESUME                   0
+
+943           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               1 ('+++ return')
+              LOAD_FAST                2 (retval)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object user_exception at 0x00000267F22A2DE0, file "bdb.py", line 944>:
+944           RESUME                   0
+
+945           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               1 ('+++ exception')
+              LOAD_FAST                2 (exc_stuff)
+              CALL                     2
+              POP_TOP
+
+946           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (set_continue + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object foo at 0x00000267F2711590, file "bdb.py", line 948>:
+948           RESUME                   0
+
+949           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               1 ('foo(')
+              LOAD_FAST                0 (n)
+              LOAD_CONST               2 (')')
+              CALL                     3
+              POP_TOP
+
+950           LOAD_GLOBAL              3 (bar + NULL)
+              LOAD_FAST                0 (n)
+              LOAD_CONST               3 (10)
+              BINARY_OP                5 (*)
+              CALL                     1
+              STORE_FAST               1 (x)
+
+951           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               4 ('bar returned')
+              LOAD_FAST                1 (x)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object bar at 0x00000267F27185D0, file "bdb.py", line 953>:
+953           RESUME                   0
+
+954           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               1 ('bar(')
+              LOAD_FAST                0 (a)
+              LOAD_CONST               2 (')')
+              CALL                     3
+              POP_TOP
+
+955           LOAD_FAST                0 (a)
+              LOAD_CONST               3 (2)
+              BINARY_OP               11 (/)
+              RETURN_VALUE
+
+Disassembly of <code object test at 0x00000267F22A2EF0, file "bdb.py", line 957>:
+957           RESUME                   0
+
+958           LOAD_GLOBAL              1 (Tdb + NULL)
+              CALL                     0
+              STORE_FAST               0 (t)
+
+959           LOAD_FAST                0 (t)
+              LOAD_ATTR                3 (run + NULL|self)
+              LOAD_CONST               1 ('import bdb; bdb.foo(10)')
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)

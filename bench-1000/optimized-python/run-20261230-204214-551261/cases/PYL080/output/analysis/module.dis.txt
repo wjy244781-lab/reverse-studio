@@ -1,0 +1,618 @@
+  0           RESUME                   0
+
+ 10           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (os)
+              STORE_NAME               0 (os)
+
+ 11           LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              1 (sys)
+              STORE_NAME               1 (sys)
+
+ 12           LOAD_CONST               0 (0)
+              LOAD_CONST               2 (('exists', 'join'))
+              IMPORT_NAME              2 (os.path)
+              IMPORT_FROM              3 (exists)
+              STORE_NAME               3 (exists)
+              IMPORT_FROM              4 (join)
+              STORE_NAME               4 (join)
+              POP_TOP
+
+ 14           LOAD_NAME                1 (sys)
+              LOAD_ATTR               10 (prefix)
+              STORE_NAME               6 (ROOT_PREFIX)
+
+ 19           LOAD_NAME                1 (sys)
+              LOAD_ATTR               14 (excepthook)
+              STORE_NAME               8 (old_excepthook)
+
+ 22           LOAD_CONST               3 (<code object gui_excepthook at 0x0000017628411E90, file "_nsis.py", line 22>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (gui_excepthook)
+
+ 36           LOAD_NAME                9 (gui_excepthook)
+              LOAD_NAME                1 (sys)
+              STORE_ATTR               7 (excepthook)
+
+ 39           LOAD_NAME                1 (sys)
+              LOAD_ATTR               20 (stdout)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       72 (to L1)
+              LOAD_NAME                1 (sys)
+              LOAD_ATTR               20 (stdout)
+              LOAD_ATTR               22 (write)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       45 (to L1)
+
+ 40           LOAD_NAME                1 (sys)
+              LOAD_ATTR               20 (stdout)
+              LOAD_ATTR               22 (write)
+              STORE_NAME              12 (out)
+
+ 41           LOAD_NAME                1 (sys)
+              LOAD_ATTR               26 (stderr)
+              LOAD_ATTR               22 (write)
+              STORE_NAME              14 (err)
+              JUMP_FORWARD            60 (to L2)
+
+ 43   L1:     LOAD_CONST               0 (0)
+              LOAD_CONST               1 (None)
+              IMPORT_NAME             15 (ctypes)
+              STORE_NAME              15 (ctypes)
+
+ 44           LOAD_NAME               15 (ctypes)
+              LOAD_ATTR               32 (windll)
+              LOAD_ATTR               34 (kernel32)
+              LOAD_ATTR               36 (OutputDebugStringW)
+              STORE_NAME              19 (OutputDebugString)
+
+ 45           LOAD_NAME               15 (ctypes)
+              LOAD_ATTR               40 (c_wchar_p)
+              BUILD_LIST               1
+              LOAD_NAME               19 (OutputDebugString)
+              STORE_ATTR              21 (argtypes)
+
+ 47           LOAD_CONST               4 (<code object out at 0x0000017628444F30, file "_nsis.py", line 47>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (out)
+
+ 50           LOAD_CONST               5 (<code object err at 0x0000017628509020, file "_nsis.py", line 50>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (err)
+
+ 54   L2:     LOAD_NAME                3 (exists)
+              PUSH_NULL
+              LOAD_NAME                4 (join)
+              PUSH_NULL
+              LOAD_NAME                6 (ROOT_PREFIX)
+              LOAD_CONST               6 ('.nonadmin')
+              CALL                     2
+              CALL                     1
+              TO_BOOL
+              UNARY_NOT
+              STORE_NAME              22 (allusers)
+
+ 58           LOAD_CONST               7 ('')
+
+ 59           LOAD_NAME                0 (os)
+              LOAD_ATTR               46 (path)
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_CONST               8 ('Library')
+              LOAD_CONST               9 ('mingw-w64')
+              LOAD_CONST              10 ('bin')
+              CALL                     3
+
+ 60           LOAD_NAME                0 (os)
+              LOAD_ATTR               46 (path)
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_CONST               8 ('Library')
+              LOAD_CONST              11 ('usr')
+              LOAD_CONST              10 ('bin')
+              CALL                     3
+
+ 61           LOAD_NAME                0 (os)
+              LOAD_ATTR               46 (path)
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_CONST               8 ('Library')
+              LOAD_CONST              10 ('bin')
+              CALL                     2
+
+ 62           LOAD_CONST              12 ('Scripts')
+
+ 58           BUILD_TUPLE              5
+              STORE_NAME              24 (PATH_SUFFIXES)
+
+ 65           LOAD_CONST              18 ((None,))
+              LOAD_CONST              13 (<code object remove_from_path at 0x0000017628431420, file "_nsis.py", line 65>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              25 (remove_from_path)
+
+ 76           LOAD_CONST              14 (<code object add_to_path at 0x00000176285A6070, file "_nsis.py", line 76>)
+              MAKE_FUNCTION
+              STORE_NAME              26 (add_to_path)
+
+108           LOAD_CONST              15 (<code object add_condabin_to_path at 0x00000176284315F0, file "_nsis.py", line 108>)
+              MAKE_FUNCTION
+              STORE_NAME              27 (add_condabin_to_path)
+
+124           LOAD_CONST              16 (<code object main at 0x00000176282F90D0, file "_nsis.py", line 124>)
+              MAKE_FUNCTION
+              STORE_NAME              28 (main)
+
+148           LOAD_NAME               29 (__name__)
+              LOAD_CONST              17 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L3)
+
+149           LOAD_NAME               28 (main)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+148   L3:     RETURN_CONST             1 (None)
+
+Disassembly of <code object gui_excepthook at 0x0000017628411E90, file "_nsis.py", line 22>:
+  22           RESUME                   0
+
+  23           NOP
+
+  24   L1:     LOAD_CONST               1 (0)
+               LOAD_CONST               0 (None)
+               IMPORT_NAME              0 (ctypes)
+               STORE_FAST               3 (ctypes)
+
+  25           LOAD_CONST               1 (0)
+               LOAD_CONST               0 (None)
+               IMPORT_NAME              1 (traceback)
+               STORE_FAST               4 (traceback)
+
+  26           LOAD_CONST               2 (16)
+               STORE_FAST               5 (MB_ICONERROR)
+
+  27           LOAD_CONST               3 ('Installation Error')
+               STORE_FAST               6 (title)
+
+  28           LOAD_CONST               4 ('')
+               LOAD_ATTR                5 (join + NULL|self)
+               LOAD_FAST                4 (traceback)
+               LOAD_ATTR                7 (format_exception + NULL|self)
+               LOAD_FAST_LOAD_FAST      1 (exctype, value)
+               LOAD_FAST                2 (tb)
+               CALL                     3
+               CALL                     1
+               STORE_FAST               7 (msg)
+
+  29           LOAD_FAST                3 (ctypes)
+               LOAD_ATTR                8 (windll)
+               LOAD_ATTR               10 (user32)
+               LOAD_ATTR               13 (MessageBoxW + NULL|self)
+               LOAD_CONST               1 (0)
+               LOAD_FAST_LOAD_FAST    118 (msg, title)
+               LOAD_FAST                5 (MB_ICONERROR)
+               CALL                     4
+               POP_TOP
+
+  33   L2:     LOAD_GLOBAL             15 (old_excepthook + NULL)
+               LOAD_FAST_LOAD_FAST      1 (exctype, value)
+               LOAD_FAST                2 (tb)
+               CALL                     3
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L3:     PUSH_EXC_INFO
+
+  33           LOAD_GLOBAL             15 (old_excepthook + NULL)
+               LOAD_FAST_LOAD_FAST      1 (exctype, value)
+               LOAD_FAST                2 (tb)
+               CALL                     3
+               POP_TOP
+               RERAISE                  0
+
+  --   L4:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L4 [1] lasti
+
+Disassembly of <code object out at 0x0000017628444F30, file "_nsis.py", line 47>:
+ 47           RESUME                   0
+
+ 48           LOAD_GLOBAL              1 (OutputDebugString + NULL)
+              LOAD_CONST               1 ('_nsis.py: ')
+              LOAD_FAST                0 (x)
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object err at 0x0000017628509020, file "_nsis.py", line 50>:
+ 50           RESUME                   0
+
+ 51           LOAD_GLOBAL              1 (OutputDebugString + NULL)
+              LOAD_CONST               1 ('_nsis.py: Error: ')
+              LOAD_FAST                0 (x)
+              BINARY_OP                0 (+)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object remove_from_path at 0x0000017628431420, file "_nsis.py", line 65>:
+  65           RESUME                   0
+
+  66           LOAD_CONST               1 (0)
+               LOAD_CONST               2 (('broadcast_environment_settings_change', 'remove_from_system_path'))
+               IMPORT_NAME              0 (_system_path)
+               IMPORT_FROM              1 (broadcast_environment_settings_change)
+               STORE_FAST               1 (broadcast_environment_settings_change)
+               IMPORT_FROM              2 (remove_from_system_path)
+               STORE_FAST               2 (remove_from_system_path)
+               POP_TOP
+
+  68           LOAD_FAST                0 (root_prefix)
+               POP_JUMP_IF_NOT_NONE     6 (to L1)
+
+  69           LOAD_GLOBAL              6 (ROOT_PREFIX)
+               STORE_FAST               0 (root_prefix)
+
+  71   L1:     LOAD_GLOBAL              8 (PATH_SUFFIXES)
+               GET_ITER
+
+  70           LOAD_FAST_AND_CLEAR      3 (path_suffix)
+               SWAP                     2
+       L2:     BUILD_LIST               0
+               SWAP                     2
+
+  71           GET_ITER
+       L3:     FOR_ITER                63 (to L4)
+               STORE_FAST               3 (path_suffix)
+
+  70           LOAD_GLOBAL             10 (os)
+               LOAD_ATTR               12 (path)
+               LOAD_ATTR               15 (normpath + NULL|self)
+               LOAD_GLOBAL             10 (os)
+               LOAD_ATTR               12 (path)
+               LOAD_ATTR               17 (join + NULL|self)
+               LOAD_FAST_LOAD_FAST      3 (root_prefix, path_suffix)
+               CALL                     2
+               CALL                     1
+               LIST_APPEND              2
+               JUMP_BACKWARD           65 (to L3)
+
+  71   L4:     END_FOR
+               POP_TOP
+
+  70   L5:     SWAP                     2
+               STORE_FAST               3 (path_suffix)
+               GET_ITER
+       L6:     FOR_ITER                16 (to L7)
+               STORE_FAST               4 (path)
+
+  72           LOAD_FAST                2 (remove_from_system_path)
+               PUSH_NULL
+               LOAD_FAST                4 (path)
+               LOAD_GLOBAL             18 (allusers)
+               CALL                     2
+               POP_TOP
+               JUMP_BACKWARD           18 (to L6)
+
+  70   L7:     END_FOR
+               POP_TOP
+
+  73           LOAD_FAST                1 (broadcast_environment_settings_change)
+               PUSH_NULL
+               CALL                     0
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L8:     SWAP                     2
+               POP_TOP
+
+  70           SWAP                     2
+               STORE_FAST               3 (path_suffix)
+               RERAISE                  0
+ExceptionTable:
+  L2 to L5 -> L8 [2]
+
+Disassembly of <code object add_to_path at 0x00000176285A6070, file "_nsis.py", line 76>:
+  76            RESUME                   0
+
+  77            LOAD_GLOBAL              0 (allusers)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       25 (to L1)
+
+  80            LOAD_GLOBAL              3 (print + NULL)
+                LOAD_CONST               1 ('PATH manipulation is disabled in All Users mode.')
+                LOAD_GLOBAL              4 (sys)
+                LOAD_ATTR                6 (stderr)
+                LOAD_CONST               2 (('file',))
+                CALL_KW                  2
+                POP_TOP
+
+  81            RETURN_CONST             0 (None)
+
+  83    L1:     LOAD_CONST               3 (0)
+                LOAD_CONST               4 (('add_to_system_path', 'broadcast_environment_settings_change', 'get_previous_install_prefixes'))
+                IMPORT_NAME              4 (_system_path)
+                IMPORT_FROM              5 (add_to_system_path)
+                STORE_FAST               2 (add_to_system_path)
+                IMPORT_FROM              6 (broadcast_environment_settings_change)
+                STORE_FAST               3 (broadcast_environment_settings_change)
+                IMPORT_FROM              7 (get_previous_install_prefixes)
+                STORE_FAST               4 (get_previous_install_prefixes)
+                POP_TOP
+
+  91            LOAD_GLOBAL             17 (remove_from_path + NULL)
+                LOAD_GLOBAL             18 (ROOT_PREFIX)
+                CALL                     1
+                POP_TOP
+
+  94            NOP
+
+  95    L2:     LOAD_FAST                4 (get_previous_install_prefixes)
+                PUSH_NULL
+                LOAD_FAST_LOAD_FAST      1 (pyversion, arch)
+                LOAD_GLOBAL              0 (allusers)
+                CALL                     3
+                STORE_FAST               5 (old_prefixes)
+
+  98    L3:     LOAD_FAST                5 (old_prefixes)
+                GET_ITER
+        L4:     FOR_ITER                28 (to L5)
+                STORE_FAST               6 (prefix)
+
+  99            LOAD_GLOBAL             23 (out + NULL)
+                LOAD_CONST               5 ('Removing old installation at %s from PATH (if any entries get found)\n')
+                LOAD_FAST                6 (prefix)
+                BINARY_OP                6 (%)
+                CALL                     1
+                POP_TOP
+
+ 100            LOAD_GLOBAL             17 (remove_from_path + NULL)
+                LOAD_FAST                6 (prefix)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           30 (to L4)
+
+  98    L5:     END_FOR
+                POP_TOP
+
+ 103            LOAD_FAST                2 (add_to_system_path)
+                PUSH_NULL
+
+ 104            LOAD_GLOBAL             24 (PATH_SUFFIXES)
+                GET_ITER
+
+ 103            LOAD_FAST_AND_CLEAR      7 (path_suffix)
+                SWAP                     2
+        L6:     BUILD_LIST               0
+                SWAP                     2
+
+ 104            GET_ITER
+        L7:     FOR_ITER                68 (to L8)
+                STORE_FAST               7 (path_suffix)
+
+ 103            LOAD_GLOBAL             26 (os)
+                LOAD_ATTR               28 (path)
+                LOAD_ATTR               31 (normpath + NULL|self)
+                LOAD_GLOBAL             26 (os)
+                LOAD_ATTR               28 (path)
+                LOAD_ATTR               33 (join + NULL|self)
+                LOAD_GLOBAL             18 (ROOT_PREFIX)
+                LOAD_FAST                7 (path_suffix)
+                CALL                     2
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           70 (to L7)
+
+ 104    L8:     END_FOR
+                POP_TOP
+
+ 103    L9:     SWAP                     2
+                STORE_FAST               7 (path_suffix)
+
+ 104            LOAD_GLOBAL              0 (allusers)
+
+ 103            CALL                     2
+                POP_TOP
+
+ 105            LOAD_FAST                3 (broadcast_environment_settings_change)
+                PUSH_NULL
+                CALL                     0
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L10:     PUSH_EXC_INFO
+
+  96            LOAD_GLOBAL             20 (IOError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L12)
+                POP_TOP
+
+  97            BUILD_LIST               0
+                STORE_FAST               5 (old_prefixes)
+       L11:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 153 (to L3)
+
+  96   L12:     RERAISE                  0
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L14:     SWAP                     2
+                POP_TOP
+
+ 103            SWAP                     2
+                STORE_FAST               7 (path_suffix)
+                RERAISE                  0
+ExceptionTable:
+  L2 to L3 -> L10 [0]
+  L6 to L9 -> L14 [4]
+  L10 to L11 -> L13 [1] lasti
+  L12 to L13 -> L13 [1] lasti
+
+Disassembly of <code object add_condabin_to_path at 0x00000176284315F0, file "_nsis.py", line 108>:
+108           RESUME                   0
+
+109           LOAD_GLOBAL              0 (allusers)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       25 (to L1)
+
+112           LOAD_GLOBAL              3 (print + NULL)
+              LOAD_CONST               1 ('PATH manipulation is disabled in All Users mode.')
+              LOAD_GLOBAL              4 (sys)
+              LOAD_ATTR                6 (stderr)
+              LOAD_CONST               2 (('file',))
+              CALL_KW                  2
+              POP_TOP
+
+113           RETURN_CONST             0 (None)
+
+115   L1:     LOAD_CONST               3 (0)
+              LOAD_CONST               4 (('add_to_system_path', 'broadcast_environment_settings_change'))
+              IMPORT_NAME              4 (_system_path)
+              IMPORT_FROM              5 (add_to_system_path)
+              STORE_FAST               0 (add_to_system_path)
+              IMPORT_FROM              6 (broadcast_environment_settings_change)
+              STORE_FAST               1 (broadcast_environment_settings_change)
+              POP_TOP
+
+120           LOAD_FAST                0 (add_to_system_path)
+              PUSH_NULL
+              LOAD_GLOBAL             14 (os)
+              LOAD_ATTR               16 (path)
+              LOAD_ATTR               19 (normpath + NULL|self)
+              LOAD_GLOBAL             14 (os)
+              LOAD_ATTR               16 (path)
+              LOAD_ATTR               21 (join + NULL|self)
+              LOAD_GLOBAL             22 (ROOT_PREFIX)
+              LOAD_CONST               5 ('condabin')
+              CALL                     2
+              CALL                     1
+              LOAD_GLOBAL              0 (allusers)
+              CALL                     2
+              POP_TOP
+
+121           LOAD_FAST                1 (broadcast_environment_settings_change)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object main at 0x00000176282F90D0, file "_nsis.py", line 124>:
+124           RESUME                   0
+
+125           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (argv)
+              LOAD_CONST               1 (1)
+              BINARY_SUBSCR
+              LOAD_ATTR                5 (strip + NULL|self)
+              CALL                     0
+              STORE_FAST               0 (cmd)
+
+126           LOAD_FAST                0 (cmd)
+              LOAD_CONST               2 ('addpath')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      219 (to L7)
+
+129           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (argv)
+              CALL                     1
+              LOAD_CONST               3 (2)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       20 (to L1)
+
+130           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (argv)
+              LOAD_CONST               3 (2)
+              BINARY_SUBSCR
+              STORE_FAST               1 (pyver)
+              JUMP_FORWARD            85 (to L2)
+
+132   L1:     LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                8 (version_info)
+              LOAD_ATTR               10 (major)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('.')
+
+133           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                8 (version_info)
+              LOAD_ATTR               12 (minor)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+              LOAD_CONST               4 ('.')
+
+134           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                8 (version_info)
+              LOAD_ATTR               14 (micro)
+              CONVERT_VALUE            1 (str)
+              FORMAT_SIMPLE
+
+132           BUILD_STRING             5
+              STORE_FAST               1 (pyver)
+
+135   L2:     LOAD_GLOBAL              7 (len + NULL)
+              LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (argv)
+              CALL                     1
+              LOAD_CONST               5 (3)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       20 (to L3)
+
+136           LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR                2 (argv)
+              LOAD_CONST               3 (2)
+              BINARY_SUBSCR
+              STORE_FAST               2 (arch)
+              JUMP_FORWARD            24 (to L6)
+
+138   L3:     LOAD_GLOBAL             16 (tuple)
+              LOAD_ATTR               18 (__itemsize__)
+              LOAD_CONST               6 (4)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L4)
+              LOAD_CONST               7 ('32-bit')
+              JUMP_FORWARD             1 (to L5)
+      L4:     LOAD_CONST               8 ('64-bit')
+      L5:     STORE_FAST               2 (arch)
+
+139   L6:     LOAD_GLOBAL             21 (add_to_path + NULL)
+              LOAD_FAST_LOAD_FAST     18 (pyver, arch)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+140   L7:     LOAD_FAST                0 (cmd)
+              LOAD_CONST               9 ('addcondabinpath')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       11 (to L8)
+
+141           LOAD_GLOBAL             23 (add_condabin_to_path + NULL)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+142   L8:     LOAD_FAST                0 (cmd)
+              LOAD_CONST              10 ('rmpath')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE       11 (to L9)
+
+143           LOAD_GLOBAL             25 (remove_from_path + NULL)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+145   L9:     LOAD_GLOBAL              0 (sys)
+              LOAD_ATTR               26 (exit)
+              PUSH_NULL
+              LOAD_CONST              11 ('ERROR: did not expect %r')
+              LOAD_FAST                0 (cmd)
+              BINARY_OP                6 (%)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)

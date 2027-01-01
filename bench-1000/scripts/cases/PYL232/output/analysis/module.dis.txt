@@ -1,0 +1,700 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('\n$Id: tzfile.py,v 1.8 2004/06/03 00:15:24 zenzen Exp $\n')
+              STORE_NAME               0 (__doc__)
+
+  5           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('datetime',))
+              IMPORT_NAME              1 (datetime)
+              IMPORT_FROM              1 (datetime)
+              STORE_NAME               1 (datetime)
+              POP_TOP
+
+  6           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('unpack', 'calcsize'))
+              IMPORT_NAME              2 (struct)
+              IMPORT_FROM              3 (unpack)
+              STORE_NAME               3 (unpack)
+              IMPORT_FROM              4 (calcsize)
+              STORE_NAME               4 (calcsize)
+              POP_TOP
+
+  8           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('StaticTzInfo', 'DstTzInfo', 'memorized_ttinfo'))
+              IMPORT_NAME              5 (pytz.tzinfo)
+              IMPORT_FROM              6 (StaticTzInfo)
+              STORE_NAME               6 (StaticTzInfo)
+              IMPORT_FROM              7 (DstTzInfo)
+              STORE_NAME               7 (DstTzInfo)
+              IMPORT_FROM              8 (memorized_ttinfo)
+              STORE_NAME               8 (memorized_ttinfo)
+              POP_TOP
+
+  9           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('memorized_datetime', 'memorized_timedelta'))
+              IMPORT_NAME              5 (pytz.tzinfo)
+              IMPORT_FROM              9 (memorized_datetime)
+              STORE_NAME               9 (memorized_datetime)
+              IMPORT_FROM             10 (memorized_timedelta)
+              STORE_NAME              10 (memorized_timedelta)
+              POP_TOP
+
+ 12           LOAD_CONST               6 (<code object _byte_string at 0x00000183FD3EC120, file "pytz/tzfile.py", line 12>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (_byte_string)
+
+ 16           LOAD_NAME               11 (_byte_string)
+              PUSH_NULL
+              LOAD_CONST               7 ('\x00')
+              CALL                     1
+              STORE_NAME              12 (_NULL)
+
+ 19           LOAD_CONST               8 (<code object _std_string at 0x00000183FD430F30, file "pytz/tzfile.py", line 19>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_std_string)
+
+ 24           LOAD_CONST               9 (<code object build_tzinfo at 0x00000183FD238B40, file "pytz/tzfile.py", line 24>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (build_tzinfo)
+
+125           LOAD_NAME               15 (__name__)
+              LOAD_CONST              10 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE      168 (to L1)
+
+126           LOAD_CONST               1 (0)
+              LOAD_CONST              11 (None)
+              IMPORT_NAME             16 (os.path)
+              STORE_NAME              17 (os)
+
+127           LOAD_CONST               1 (0)
+              LOAD_CONST              12 (('pprint',))
+              IMPORT_NAME             18 (pprint)
+              IMPORT_FROM             18 (pprint)
+              STORE_NAME              18 (pprint)
+              POP_TOP
+
+128           LOAD_NAME               17 (os)
+              LOAD_ATTR               38 (path)
+              LOAD_ATTR               41 (join + NULL|self)
+              LOAD_NAME               17 (os)
+              LOAD_ATTR               38 (path)
+              LOAD_ATTR               43 (dirname + NULL|self)
+              LOAD_NAME               22 (__file__)
+              CALL                     1
+              LOAD_CONST              13 ('zoneinfo')
+              CALL                     2
+              STORE_NAME              23 (base)
+
+129           LOAD_NAME               14 (build_tzinfo)
+              PUSH_NULL
+              LOAD_CONST              14 ('Australia/Melbourne')
+
+130           LOAD_NAME               24 (open)
+              PUSH_NULL
+              LOAD_NAME               17 (os)
+              LOAD_ATTR               38 (path)
+              LOAD_ATTR               41 (join + NULL|self)
+              LOAD_NAME               23 (base)
+              LOAD_CONST              15 ('Australia')
+              LOAD_CONST              16 ('Melbourne')
+              CALL                     3
+              LOAD_CONST              17 ('rb')
+              CALL                     2
+
+129           CALL                     2
+              STORE_NAME              25 (tz)
+
+131           LOAD_NAME               14 (build_tzinfo)
+              PUSH_NULL
+              LOAD_CONST              18 ('US/Eastern')
+
+132           LOAD_NAME               24 (open)
+              PUSH_NULL
+              LOAD_NAME               17 (os)
+              LOAD_ATTR               38 (path)
+              LOAD_ATTR               41 (join + NULL|self)
+              LOAD_NAME               23 (base)
+              LOAD_CONST              19 ('US')
+              LOAD_CONST              20 ('Eastern')
+              CALL                     3
+              LOAD_CONST              17 ('rb')
+              CALL                     2
+
+131           CALL                     2
+              STORE_NAME              25 (tz)
+
+133           LOAD_NAME               18 (pprint)
+              PUSH_NULL
+              LOAD_NAME               25 (tz)
+              LOAD_ATTR               52 (_utc_transition_times)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST            11 (None)
+
+125   L1:     RETURN_CONST            11 (None)
+
+Disassembly of <code object _byte_string at 0x00000183FD3EC120, file "pytz/tzfile.py", line 12>:
+ 12           RESUME                   0
+
+ 14           LOAD_FAST                0 (s)
+              LOAD_ATTR                1 (encode + NULL|self)
+              LOAD_CONST               1 ('ASCII')
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object _std_string at 0x00000183FD430F30, file "pytz/tzfile.py", line 19>:
+ 19           RESUME                   0
+
+ 21           LOAD_GLOBAL              1 (str + NULL)
+              LOAD_FAST                0 (s)
+              LOAD_ATTR                3 (decode + NULL|self)
+              LOAD_CONST               1 ('ASCII')
+              CALL                     1
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object build_tzinfo at 0x00000183FD238B40, file "pytz/tzfile.py", line 24>:
+  24            RESUME                   0
+
+  25            LOAD_CONST               1 ('>4s c 15x 6l')
+                STORE_FAST               2 (head_fmt)
+
+  26            LOAD_GLOBAL              1 (calcsize + NULL)
+                LOAD_FAST                2 (head_fmt)
+                CALL                     1
+                STORE_FAST               3 (head_size)
+
+  28            LOAD_GLOBAL              3 (unpack + NULL)
+                LOAD_FAST_LOAD_FAST     33 (head_fmt, fp)
+                LOAD_ATTR                5 (read + NULL|self)
+                LOAD_FAST                3 (head_size)
+                CALL                     1
+                CALL                     2
+
+  27            UNPACK_SEQUENCE          8
+                STORE_FAST_STORE_FAST   69 (magic, format)
+                STORE_FAST_STORE_FAST  103 (ttisgmtcnt, ttisstdcnt)
+                STORE_FAST_STORE_FAST  137 (leapcnt, timecnt)
+
+  28            STORE_FAST_STORE_FAST  171 (typecnt, charcnt)
+
+  31            LOAD_FAST                4 (magic)
+                LOAD_GLOBAL              7 (_byte_string + NULL)
+                LOAD_CONST               2 ('TZif')
+                CALL                     1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE        19 (to L1)
+                LOAD_ASSERTION_ERROR
+                LOAD_CONST               3 ('Got magic %s')
+                LOAD_GLOBAL              9 (repr + NULL)
+                LOAD_FAST                4 (magic)
+                CALL                     1
+                BINARY_OP                6 (%)
+                CALL                     0
+                RAISE_VARARGS            1
+
+  34    L1:     LOAD_CONST               4 ('>%(timecnt)dl %(timecnt)dB %(ttinfo)s %(charcnt)ds')
+                LOAD_GLOBAL             11 (dict + NULL)
+
+  35            LOAD_FAST                9 (timecnt)
+                LOAD_CONST               5 ('lBB')
+                LOAD_FAST               10 (typecnt)
+                BINARY_OP                5 (*)
+                LOAD_FAST               11 (charcnt)
+
+  34            LOAD_CONST               6 (('timecnt', 'ttinfo', 'charcnt'))
+                CALL_KW                  3
+                BINARY_OP                6 (%)
+                STORE_FAST              12 (data_fmt)
+
+  36            LOAD_GLOBAL              1 (calcsize + NULL)
+                LOAD_FAST               12 (data_fmt)
+                CALL                     1
+                STORE_FAST              13 (data_size)
+
+  37            LOAD_GLOBAL              3 (unpack + NULL)
+                LOAD_FAST_LOAD_FAST    193 (data_fmt, fp)
+                LOAD_ATTR                5 (read + NULL|self)
+                LOAD_FAST               13 (data_size)
+                CALL                     1
+                CALL                     2
+                STORE_FAST              14 (data)
+
+  40            LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST               14 (data)
+                CALL                     1
+                LOAD_CONST               7 (2)
+                LOAD_FAST                9 (timecnt)
+                BINARY_OP                5 (*)
+                LOAD_CONST               8 (3)
+                LOAD_FAST               10 (typecnt)
+                BINARY_OP                5 (*)
+                BINARY_OP                0 (+)
+                LOAD_CONST               9 (1)
+                BINARY_OP                0 (+)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         2 (to L2)
+                LOAD_ASSERTION_ERROR
+                RAISE_VARARGS            1
+
+  42    L2:     LOAD_FAST               14 (data)
+                LOAD_CONST               0 (None)
+                LOAD_FAST                9 (timecnt)
+                BINARY_SLICE
+                GET_ITER
+
+  41            LOAD_FAST_AND_CLEAR     15 (trans)
+                SWAP                     2
+        L3:     BUILD_LIST               0
+                SWAP                     2
+
+  42            GET_ITER
+        L4:     FOR_ITER                14 (to L5)
+                STORE_FAST              15 (trans)
+
+  41            LOAD_GLOBAL             15 (memorized_datetime + NULL)
+                LOAD_FAST               15 (trans)
+                CALL                     1
+                LIST_APPEND              2
+                JUMP_BACKWARD           16 (to L4)
+
+  42    L5:     END_FOR
+                POP_TOP
+
+  41    L6:     STORE_FAST              16 (transitions)
+                STORE_FAST              15 (trans)
+
+  43            LOAD_GLOBAL             17 (list + NULL)
+                LOAD_FAST_LOAD_FAST    233 (data, timecnt)
+                LOAD_CONST               7 (2)
+                LOAD_FAST                9 (timecnt)
+                BINARY_OP                5 (*)
+                BINARY_SLICE
+                CALL                     1
+                STORE_FAST              17 (lindexes)
+
+  44            LOAD_FAST               14 (data)
+                LOAD_CONST               7 (2)
+                LOAD_FAST                9 (timecnt)
+                BINARY_OP                5 (*)
+                LOAD_CONST              10 (-1)
+                BINARY_SLICE
+                STORE_FAST              18 (ttinfo_raw)
+
+  45            LOAD_FAST               14 (data)
+                LOAD_CONST              10 (-1)
+                BINARY_SUBSCR
+                STORE_FAST              19 (tznames_raw)
+
+  46            DELETE_FAST             14 (data)
+
+  49            BUILD_LIST               0
+                STORE_FAST              20 (ttinfo)
+
+  50            BUILD_MAP                0
+                STORE_FAST              21 (tznames)
+
+  51            LOAD_CONST              11 (0)
+                STORE_FAST              22 (i)
+
+  52            LOAD_FAST               22 (i)
+                LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST               18 (ttinfo_raw)
+                CALL                     1
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE      133 (to L10)
+
+  54    L7:     LOAD_FAST               18 (ttinfo_raw)
+                LOAD_FAST               22 (i)
+                LOAD_CONST               7 (2)
+                BINARY_OP                0 (+)
+                BINARY_SUBSCR
+                STORE_FAST              23 (tzname_offset)
+
+  55            LOAD_FAST               23 (tzname_offset)
+                LOAD_FAST               21 (tznames)
+                CONTAINS_OP              1
+                POP_JUMP_IF_FALSE       56 (to L9)
+
+  56            LOAD_FAST               19 (tznames_raw)
+                LOAD_ATTR               19 (find + NULL|self)
+                LOAD_GLOBAL             20 (_NULL)
+                LOAD_FAST               23 (tzname_offset)
+                CALL                     2
+                STORE_FAST              24 (nul)
+
+  57            LOAD_FAST               24 (nul)
+                LOAD_CONST              11 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       11 (to L8)
+
+  58            LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST               19 (tznames_raw)
+                CALL                     1
+                STORE_FAST              24 (nul)
+
+  59    L8:     LOAD_GLOBAL             23 (_std_string + NULL)
+
+  60            LOAD_FAST               19 (tznames_raw)
+                LOAD_FAST               23 (tzname_offset)
+                LOAD_FAST               24 (nul)
+                BINARY_SLICE
+
+  59            CALL                     1
+                LOAD_FAST               21 (tznames)
+                LOAD_FAST               23 (tzname_offset)
+                STORE_SUBSCR
+
+  61    L9:     LOAD_FAST               20 (ttinfo)
+                LOAD_ATTR               25 (append + NULL|self)
+                LOAD_FAST               18 (ttinfo_raw)
+                LOAD_FAST               22 (i)
+                BINARY_SUBSCR
+
+  62            LOAD_GLOBAL             27 (bool + NULL)
+                LOAD_FAST               18 (ttinfo_raw)
+                LOAD_FAST               22 (i)
+                LOAD_CONST               9 (1)
+                BINARY_OP                0 (+)
+                BINARY_SUBSCR
+                CALL                     1
+
+  63            LOAD_FAST               21 (tznames)
+                LOAD_FAST               23 (tzname_offset)
+                BINARY_SUBSCR
+
+  61            BUILD_TUPLE              3
+                CALL                     1
+                POP_TOP
+
+  64            LOAD_FAST               22 (i)
+                LOAD_CONST               8 (3)
+                BINARY_OP               13 (+=)
+                STORE_FAST              22 (i)
+
+  52            LOAD_FAST               22 (i)
+                LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST               18 (ttinfo_raw)
+                CALL                     1
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        2 (to L10)
+                JUMP_BACKWARD          133 (to L7)
+
+  67   L10:     LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST               20 (ttinfo)
+                CALL                     1
+                LOAD_CONST               9 (1)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE        15 (to L11)
+                LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST               16 (transitions)
+                CALL                     1
+                LOAD_CONST              11 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       71 (to L12)
+
+  68   L11:     LOAD_FAST               20 (ttinfo)
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                LOAD_FAST               20 (ttinfo)
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               7 (2)
+                BINARY_SUBSCR
+                BUILD_TUPLE              2
+                POP_TOP
+
+  69            LOAD_GLOBAL             29 (type + NULL)
+                LOAD_FAST                0 (zone)
+                LOAD_GLOBAL             30 (StaticTzInfo)
+                BUILD_TUPLE              1
+                LOAD_GLOBAL             11 (dict + NULL)
+
+  70            LOAD_FAST                0 (zone)
+
+  71            LOAD_GLOBAL             33 (memorized_timedelta + NULL)
+                LOAD_FAST               20 (ttinfo)
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                CALL                     1
+
+  72            LOAD_FAST               20 (ttinfo)
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                LOAD_CONST               7 (2)
+                BINARY_SUBSCR
+
+  69            LOAD_CONST              12 (('zone', '_utcoffset', '_tzname'))
+                CALL_KW                  3
+                CALL                     3
+                STORE_FAST              25 (cls)
+
+ 123            LOAD_FAST               25 (cls)
+                PUSH_NULL
+                CALL                     0
+                RETURN_VALUE
+
+  75   L12:     LOAD_CONST              11 (0)
+                STORE_FAST              22 (i)
+
+  76            LOAD_FAST               20 (ttinfo)
+                LOAD_FAST               22 (i)
+                BINARY_SUBSCR
+                LOAD_CONST               9 (1)
+                BINARY_SUBSCR
+                TO_BOOL
+                POP_JUMP_IF_FALSE       20 (to L14)
+
+  77   L13:     LOAD_FAST               22 (i)
+                LOAD_CONST               9 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST              22 (i)
+
+  76            LOAD_FAST               20 (ttinfo)
+                LOAD_FAST               22 (i)
+                BINARY_SUBSCR
+                LOAD_CONST               9 (1)
+                BINARY_SUBSCR
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L14)
+                JUMP_BACKWARD           20 (to L13)
+
+  78   L14:     LOAD_FAST               20 (ttinfo)
+                LOAD_FAST               22 (i)
+                BINARY_SUBSCR
+                LOAD_FAST               20 (ttinfo)
+                LOAD_FAST               17 (lindexes)
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                BINARY_SUBSCR
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       20 (to L15)
+
+  79            LOAD_GLOBAL             34 (datetime)
+                LOAD_ATTR               36 (min)
+                LOAD_FAST               16 (transitions)
+                LOAD_CONST              11 (0)
+                STORE_SUBSCR
+                JUMP_FORWARD            50 (to L16)
+
+  81   L15:     LOAD_FAST               16 (transitions)
+                LOAD_ATTR               39 (insert + NULL|self)
+                LOAD_CONST              11 (0)
+                LOAD_GLOBAL             34 (datetime)
+                LOAD_ATTR               36 (min)
+                CALL                     2
+                POP_TOP
+
+  82            LOAD_FAST               17 (lindexes)
+                LOAD_ATTR               39 (insert + NULL|self)
+                LOAD_CONST              11 (0)
+                LOAD_FAST               22 (i)
+                CALL                     2
+                POP_TOP
+
+  85   L16:     BUILD_LIST               0
+                STORE_FAST              26 (transition_info)
+
+  86            LOAD_GLOBAL             41 (range + NULL)
+                LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST               16 (transitions)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+       L17:     FOR_ITER               238 (to L29)
+                STORE_FAST              22 (i)
+
+  87            LOAD_FAST               20 (ttinfo)
+                LOAD_FAST               17 (lindexes)
+                LOAD_FAST               22 (i)
+                BINARY_SUBSCR
+                BINARY_SUBSCR
+                STORE_FAST              27 (inf)
+
+  88            LOAD_FAST               27 (inf)
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                STORE_FAST              28 (utcoffset)
+
+  89            LOAD_FAST               27 (inf)
+                LOAD_CONST               9 (1)
+                BINARY_SUBSCR
+                TO_BOOL
+                POP_JUMP_IF_TRUE         3 (to L18)
+
+  90            LOAD_CONST              11 (0)
+                STORE_FAST              29 (dst)
+                JUMP_FORWARD           136 (to L28)
+
+  92   L18:     LOAD_GLOBAL             41 (range + NULL)
+                LOAD_FAST               22 (i)
+                LOAD_CONST               9 (1)
+                BINARY_OP               10 (-)
+                LOAD_CONST              10 (-1)
+                LOAD_CONST              10 (-1)
+                CALL                     3
+                GET_ITER
+       L19:     FOR_ITER                23 (to L21)
+                STORE_FAST              30 (j)
+
+  93            LOAD_FAST               20 (ttinfo)
+                LOAD_FAST               17 (lindexes)
+                LOAD_FAST               30 (j)
+                BINARY_SUBSCR
+                BINARY_SUBSCR
+                STORE_FAST              31 (prev_inf)
+
+  94            LOAD_FAST               31 (prev_inf)
+                LOAD_CONST               9 (1)
+                BINARY_SUBSCR
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L20)
+                JUMP_BACKWARD           23 (to L19)
+
+  95   L20:     POP_TOP
+                JUMP_FORWARD             2 (to L22)
+
+  92   L21:     END_FOR
+                POP_TOP
+
+  96   L22:     LOAD_FAST               27 (inf)
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                LOAD_FAST_CHECK         31 (prev_inf)
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                BINARY_OP               10 (-)
+                STORE_FAST              29 (dst)
+
+ 100            LOAD_FAST               29 (dst)
+                LOAD_CONST              11 (0)
+                COMPARE_OP              58 (bool(<=))
+                POP_JUMP_IF_TRUE         6 (to L23)
+                LOAD_FAST               29 (dst)
+                LOAD_CONST              13 (10800)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       70 (to L28)
+
+ 101   L23:     LOAD_GLOBAL             41 (range + NULL)
+                LOAD_FAST               22 (i)
+                LOAD_CONST               9 (1)
+                BINARY_OP                0 (+)
+                LOAD_GLOBAL             13 (len + NULL)
+                LOAD_FAST               16 (transitions)
+                CALL                     1
+                CALL                     2
+                GET_ITER
+       L24:     FOR_ITER                42 (to L27)
+                STORE_FAST              30 (j)
+
+ 102            LOAD_FAST               20 (ttinfo)
+                LOAD_FAST               17 (lindexes)
+                LOAD_FAST               30 (j)
+                BINARY_SUBSCR
+                BINARY_SUBSCR
+                STORE_FAST              32 (stdinf)
+
+ 103            LOAD_FAST               32 (stdinf)
+                LOAD_CONST               9 (1)
+                BINARY_SUBSCR
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L25)
+                JUMP_BACKWARD           23 (to L24)
+
+ 104   L25:     LOAD_FAST               27 (inf)
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                LOAD_FAST               32 (stdinf)
+                LOAD_CONST              11 (0)
+                BINARY_SUBSCR
+                BINARY_OP               10 (-)
+                STORE_FAST              29 (dst)
+
+ 105            LOAD_FAST               29 (dst)
+                LOAD_CONST              11 (0)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_TRUE         2 (to L26)
+                JUMP_BACKWARD           42 (to L24)
+
+ 106   L26:     POP_TOP
+                JUMP_FORWARD             2 (to L28)
+
+ 101   L27:     END_FOR
+                POP_TOP
+
+ 108   L28:     LOAD_FAST               27 (inf)
+                LOAD_CONST               7 (2)
+                BINARY_SUBSCR
+                STORE_FAST              33 (tzname)
+
+ 114            LOAD_GLOBAL             43 (int + NULL)
+                LOAD_FAST               28 (utcoffset)
+                LOAD_CONST              14 (30)
+                BINARY_OP                0 (+)
+                LOAD_CONST              15 (60)
+                BINARY_OP                2 (//)
+                CALL                     1
+                LOAD_CONST              15 (60)
+                BINARY_OP                5 (*)
+                STORE_FAST              28 (utcoffset)
+
+ 115            LOAD_GLOBAL             43 (int + NULL)
+                LOAD_FAST               29 (dst)
+                LOAD_CONST              14 (30)
+                BINARY_OP                0 (+)
+                LOAD_CONST              15 (60)
+                BINARY_OP                2 (//)
+                CALL                     1
+                LOAD_CONST              15 (60)
+                BINARY_OP                5 (*)
+                STORE_FAST              29 (dst)
+
+ 116            LOAD_FAST               26 (transition_info)
+                LOAD_ATTR               25 (append + NULL|self)
+                LOAD_GLOBAL             45 (memorized_ttinfo + NULL)
+                LOAD_FAST               28 (utcoffset)
+                LOAD_FAST               29 (dst)
+                LOAD_FAST               33 (tzname)
+                CALL                     3
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          240 (to L17)
+
+  86   L29:     END_FOR
+                POP_TOP
+
+ 118            LOAD_GLOBAL             29 (type + NULL)
+                LOAD_FAST                0 (zone)
+                LOAD_GLOBAL             46 (DstTzInfo)
+                BUILD_TUPLE              1
+                LOAD_GLOBAL             11 (dict + NULL)
+
+ 119            LOAD_FAST                0 (zone)
+
+ 120            LOAD_FAST               16 (transitions)
+
+ 121            LOAD_FAST               26 (transition_info)
+
+ 118            LOAD_CONST              16 (('zone', '_utc_transition_times', '_transition_info'))
+                CALL_KW                  3
+                CALL                     3
+                STORE_FAST              25 (cls)
+
+ 123            LOAD_FAST               25 (cls)
+                PUSH_NULL
+                CALL                     0
+                RETURN_VALUE
+
+  --   L30:     SWAP                     2
+                POP_TOP
+
+  41            SWAP                     2
+                STORE_FAST              15 (trans)
+                RERAISE                  0
+ExceptionTable:
+  L3 to L6 -> L30 [2]

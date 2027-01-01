@@ -1,0 +1,48 @@
+from  import curses
+from trace import trace
+from base_eventqueue import BaseEventQueue
+from termios import tcgetattr, VERASE
+import os
+TERMINAL_KEYNAMES = {
+    'delete': 'kdch1',
+    'down': 'kcud1',
+    'end': 'kend',
+    'enter': 'kent',
+    'home': 'khome',
+    'insert': 'kich1',
+    'left': 'kcub1',
+    'page down': 'knp',
+    'page up': 'kpp',
+    'right': 'kcuf1',
+    'up': 'kcuu1' }
+TERMINAL_KEYNAMES.update(    (('f%d' % i, 'kf%d' % i) for i in .0)
+)
+CTRL_ARROW_KEYCODES = {
+    b'\x1b[1;5D': 'ctrl left',
+    b'\x1b[1;5C': 'ctrl right',
+    b'\x1bOd': 'ctrl left',
+    b'\x1bOc': 'ctrl right' }
+
+def get_terminal_keycodes():
+    '''
+Generates a dictionary mapping terminal keycodes to human-readable names.
+'''
+    keycodes = { }
+    for key, terminal_code in TERMINAL_KEYNAMES.items():
+        keycode = curses.tigetstr(terminal_code)
+        trace(*('key {key} tiname {terminal_code} keycode {keycode!r}',), **{ })
+        if not keycode:
+            continue
+        keycodes[keycode] = key
+    keycodes.update(CTRL_ARROW_KEYCODES)
+    return keycodes
+
+
+class EventQueue(BaseEventQueue):
+    
+    def __init__(self, fd, encoding):
+        keycodes = get_terminal_keycodes()
+        if os.isatty(fd):
+            backspace = tcgetattr(fd)[6][VERASE]
+            keycodes[backspace] = 'backspace'
+        BaseEventQueue.__init__(self, encoding, keycodes)

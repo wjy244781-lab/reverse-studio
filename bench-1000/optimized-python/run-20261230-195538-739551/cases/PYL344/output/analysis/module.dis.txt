@@ -1,0 +1,363 @@
+   0            RESUME                   0
+
+   1            SETUP_ANNOTATIONS
+                LOAD_CONST               0 (0)
+                LOAD_CONST               1 (('annotations',))
+                IMPORT_NAME              0 (__future__)
+                IMPORT_FROM              1 (annotations)
+                STORE_NAME               1 (annotations)
+                POP_TOP
+
+   3            NOP
+
+   4    L1:     LOAD_CONST               0 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              2 (winreg)
+                STORE_NAME               2 (winreg)
+
+   8    L2:     LOAD_CONST               0 (0)
+                LOAD_CONST               2 (None)
+                IMPORT_NAME              4 (datetime)
+                STORE_NAME               4 (datetime)
+
+   9            LOAD_CONST               0 (0)
+                LOAD_CONST               3 (('Any', 'Dict', 'cast'))
+                IMPORT_NAME              5 (typing)
+                IMPORT_FROM              6 (Any)
+                STORE_NAME               6 (Any)
+                IMPORT_FROM              7 (Dict)
+                STORE_NAME               7 (Dict)
+                IMPORT_FROM              8 (cast)
+                STORE_NAME               8 (cast)
+                POP_TOP
+
+  11            LOAD_CONST               0 (0)
+                LOAD_CONST               4 (('get_global',))
+                IMPORT_NAME              9 (babel.core)
+                IMPORT_FROM             10 (get_global)
+                STORE_NAME              10 (get_global)
+                POP_TOP
+
+  12            LOAD_CONST               0 (0)
+                LOAD_CONST               5 (('_get_tzinfo_or_raise',))
+                IMPORT_NAME             11 (babel.localtime._helpers)
+                IMPORT_FROM             12 (_get_tzinfo_or_raise)
+                STORE_NAME              12 (_get_tzinfo_or_raise)
+                POP_TOP
+
+  18            NOP
+
+  19    L3:     LOAD_NAME                8 (cast)
+                PUSH_NULL
+                LOAD_NAME                7 (Dict)
+                LOAD_NAME               13 (str)
+                LOAD_NAME               13 (str)
+                BUILD_TUPLE              2
+                BINARY_SUBSCR
+                LOAD_NAME               10 (get_global)
+                PUSH_NULL
+                LOAD_CONST               6 ('windows_zone_mapping')
+                CALL                     1
+                CALL                     2
+                STORE_NAME              14 (tz_names)
+                LOAD_CONST               7 ('dict[str, str]')
+                LOAD_NAME               15 (__annotations__)
+                LOAD_CONST               8 ('tz_names')
+                STORE_SUBSCR
+
+  24    L4:     LOAD_CONST              12 (('return', 'dict[str, Any]'))
+                LOAD_CONST               9 (<code object valuestodict at 0x0000028DE3FCC8D0, file "babel/localtime/_win32.py", line 24>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   4 (annotations)
+                STORE_NAME              17 (valuestodict)
+
+  34            LOAD_CONST              13 (('return', 'str'))
+                LOAD_CONST              10 (<code object get_localzone_name at 0x0000028DE3D34D60, file "babel/localtime/_win32.py", line 34>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   4 (annotations)
+                STORE_NAME              18 (get_localzone_name)
+
+  93            LOAD_CONST              14 (('return', 'datetime.tzinfo'))
+                LOAD_CONST              11 (<code object _get_localzone at 0x0000028DE3FF6550, file "babel/localtime/_win32.py", line 93>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   4 (annotations)
+                STORE_NAME              19 (_get_localzone)
+                RETURN_CONST             2 (None)
+
+  --    L5:     PUSH_EXC_INFO
+
+   5            LOAD_NAME                3 (ImportError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L7)
+                POP_TOP
+
+   6            LOAD_CONST               2 (None)
+                STORE_NAME               2 (winreg)
+        L6:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 78 (to L2)
+
+   5    L7:     RERAISE                  0
+
+  --    L8:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+        L9:     PUSH_EXC_INFO
+
+  20            LOAD_NAME               16 (RuntimeError)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        5 (to L11)
+                POP_TOP
+
+  21            BUILD_MAP                0
+                STORE_NAME              14 (tz_names)
+       L10:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 40 (to L4)
+
+  20   L11:     RERAISE                  0
+
+  --   L12:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L3 to L4 -> L9 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+  L9 to L10 -> L12 [1] lasti
+  L11 to L12 -> L12 [1] lasti
+
+Disassembly of <code object valuestodict at 0x0000028DE3FCC8D0, file "babel/localtime/_win32.py", line 24>:
+ 24           RESUME                   0
+
+ 26           BUILD_MAP                0
+              STORE_FAST               1 (dict)
+
+ 27           LOAD_GLOBAL              0 (winreg)
+              LOAD_ATTR                2 (QueryInfoKey)
+              PUSH_NULL
+              LOAD_FAST                0 (key)
+              CALL                     1
+              LOAD_CONST               1 (1)
+              BINARY_SUBSCR
+              STORE_FAST               2 (size)
+
+ 28           LOAD_GLOBAL              5 (range + NULL)
+              LOAD_FAST                2 (size)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                35 (to L2)
+              STORE_FAST               3 (i)
+
+ 29           LOAD_GLOBAL              0 (winreg)
+              LOAD_ATTR                6 (EnumValue)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      3 (key, i)
+              CALL                     2
+              STORE_FAST               4 (data)
+
+ 30           LOAD_FAST                4 (data)
+              LOAD_CONST               1 (1)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     20 (dict, data)
+              LOAD_CONST               2 (0)
+              BINARY_SUBSCR
+              STORE_SUBSCR
+              JUMP_BACKWARD           37 (to L1)
+
+ 28   L2:     END_FOR
+              POP_TOP
+
+ 31           LOAD_FAST                1 (dict)
+              RETURN_VALUE
+
+Disassembly of <code object get_localzone_name at 0x0000028DE3D34D60, file "babel/localtime/_win32.py", line 34>:
+ 34           RESUME                   0
+
+ 40           LOAD_GLOBAL              0 (winreg)
+              LOAD_ATTR                2 (ConnectRegistry)
+              PUSH_NULL
+              LOAD_CONST               0 (None)
+              LOAD_GLOBAL              0 (winreg)
+              LOAD_ATTR                4 (HKEY_LOCAL_MACHINE)
+              CALL                     2
+              STORE_FAST               0 (handle)
+
+ 42           LOAD_CONST               1 ('SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation')
+              STORE_FAST               1 (TZLOCALKEYNAME)
+
+ 43           LOAD_GLOBAL              0 (winreg)
+              LOAD_ATTR                6 (OpenKey)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (handle, TZLOCALKEYNAME)
+              CALL                     2
+              STORE_FAST               2 (localtz)
+
+ 44           LOAD_GLOBAL              9 (valuestodict + NULL)
+              LOAD_FAST                2 (localtz)
+              CALL                     1
+              STORE_FAST               3 (keyvalues)
+
+ 45           LOAD_FAST                2 (localtz)
+              LOAD_ATTR               11 (Close + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 46           LOAD_CONST               2 ('TimeZoneKeyName')
+              LOAD_FAST                3 (keyvalues)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       25 (to L1)
+
+ 52           LOAD_FAST                3 (keyvalues)
+              LOAD_CONST               2 ('TimeZoneKeyName')
+              BINARY_SUBSCR
+              LOAD_ATTR               13 (split + NULL|self)
+              LOAD_CONST               3 ('\x00')
+              LOAD_CONST               4 (1)
+              CALL                     2
+              LOAD_CONST               5 (0)
+              BINARY_SUBSCR
+              STORE_FAST               4 (tzkeyname)
+              JUMP_FORWARD           201 (to L6)
+
+ 57   L1:     LOAD_FAST                3 (keyvalues)
+              LOAD_CONST               6 ('StandardName')
+              BINARY_SUBSCR
+              STORE_FAST               5 (tzwin)
+
+ 60           LOAD_CONST               7 ('SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones')
+              STORE_FAST               6 (TZKEYNAME)
+
+ 61           LOAD_GLOBAL              0 (winreg)
+              LOAD_ATTR                6 (OpenKey)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      6 (handle, TZKEYNAME)
+              CALL                     2
+              STORE_FAST               7 (tzkey)
+
+ 64           LOAD_CONST               0 (None)
+              STORE_FAST               4 (tzkeyname)
+
+ 65           LOAD_GLOBAL             15 (range + NULL)
+              LOAD_GLOBAL              0 (winreg)
+              LOAD_ATTR               16 (QueryInfoKey)
+              PUSH_NULL
+              LOAD_FAST                7 (tzkey)
+              CALL                     1
+              LOAD_CONST               5 (0)
+              BINARY_SUBSCR
+              CALL                     1
+              GET_ITER
+      L2:     FOR_ITER               100 (to L4)
+              STORE_FAST               8 (i)
+
+ 66           LOAD_GLOBAL              0 (winreg)
+              LOAD_ATTR               18 (EnumKey)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST    120 (tzkey, i)
+              CALL                     2
+              STORE_FAST               9 (subkey)
+
+ 67           LOAD_GLOBAL              0 (winreg)
+              LOAD_ATTR                6 (OpenKey)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST    121 (tzkey, subkey)
+              CALL                     2
+              STORE_FAST              10 (sub)
+
+ 68           LOAD_GLOBAL              9 (valuestodict + NULL)
+              LOAD_FAST               10 (sub)
+              CALL                     1
+              STORE_FAST              11 (data)
+
+ 69           LOAD_FAST               10 (sub)
+              LOAD_ATTR               11 (Close + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 70           LOAD_FAST               11 (data)
+              LOAD_ATTR               21 (get + NULL|self)
+              LOAD_CONST               8 ('Std')
+              LOAD_CONST               0 (None)
+              CALL                     2
+              LOAD_FAST                5 (tzwin)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           98 (to L2)
+
+ 71   L3:     LOAD_FAST                9 (subkey)
+              STORE_FAST               4 (tzkeyname)
+
+ 72           POP_TOP
+              JUMP_FORWARD             2 (to L5)
+
+ 65   L4:     END_FOR
+              POP_TOP
+
+ 74   L5:     LOAD_FAST                7 (tzkey)
+              LOAD_ATTR               11 (Close + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 75           LOAD_FAST                0 (handle)
+              LOAD_ATTR               11 (Close + NULL|self)
+              CALL                     0
+              POP_TOP
+
+ 77   L6:     LOAD_FAST                4 (tzkeyname)
+              POP_JUMP_IF_NOT_NONE    11 (to L7)
+
+ 78           LOAD_GLOBAL             23 (LookupError + NULL)
+              LOAD_CONST               9 ('Can not find Windows timezone configuration')
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 80   L7:     LOAD_GLOBAL             24 (tz_names)
+              LOAD_ATTR               21 (get + NULL|self)
+              LOAD_FAST                4 (tzkeyname)
+              CALL                     1
+              STORE_FAST              12 (timezone)
+
+ 81           LOAD_FAST               12 (timezone)
+              POP_JUMP_IF_NOT_NONE    24 (to L8)
+
+ 84           LOAD_GLOBAL             24 (tz_names)
+              LOAD_ATTR               21 (get + NULL|self)
+              LOAD_FAST                4 (tzkeyname)
+              FORMAT_SIMPLE
+              LOAD_CONST              10 (' Standard Time')
+              BUILD_STRING             2
+              CALL                     1
+              STORE_FAST              12 (timezone)
+
+ 87   L8:     LOAD_FAST               12 (timezone)
+              POP_JUMP_IF_NOT_NONE    14 (to L9)
+
+ 88           LOAD_GLOBAL             23 (LookupError + NULL)
+              LOAD_CONST              11 ('Can not find timezone ')
+              LOAD_FAST                4 (tzkeyname)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              CALL                     1
+              RAISE_VARARGS            1
+
+ 90   L9:     LOAD_FAST               12 (timezone)
+              RETURN_VALUE
+
+Disassembly of <code object _get_localzone at 0x0000028DE3FF6550, file "babel/localtime/_win32.py", line 93>:
+ 93           RESUME                   0
+
+ 94           LOAD_GLOBAL              0 (winreg)
+              POP_JUMP_IF_NOT_NONE    11 (to L1)
+
+ 95           LOAD_GLOBAL              3 (LookupError + NULL)
+
+ 96           LOAD_CONST               1 ('Runtime support not available')
+
+ 95           CALL                     1
+              RAISE_VARARGS            1
+
+ 98   L1:     LOAD_GLOBAL              5 (_get_tzinfo_or_raise + NULL)
+              LOAD_GLOBAL              7 (get_localzone_name + NULL)
+              CALL                     0
+              CALL                     1
+              RETURN_VALUE

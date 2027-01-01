@@ -1,0 +1,52 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 22 行
+def gui_excepthook(exctype, value, tb):
+    try:
+        import ctypes
+        import traceback
+        MB_ICONERROR = 16
+        title = 'Installation Error'
+        msg = ''.join(traceback.format_exception(exctype, value, tb))
+        ctypes.windll.user32.MessageBoxW(0, msg, title, MB_ICONERROR)
+    finally:
+        old_excepthook(exctype, value, tb)
+    return None
+
+# 原文件第 47 行
+def out(x):
+    OutputDebugString('_nsis.py: ' + x)
+    return None
+
+# 原文件第 50 行
+def err(x):
+    OutputDebugString('_nsis.py: Error: ' + x)
+    return None
+
+# 原文件第 76 行
+def add_to_path(pyversion, arch):
+    if allusers:
+        print('PATH manipulation is disabled in All Users mode.', file=sys.stderr)
+        return None
+    from _system_path import add_to_system_path, broadcast_environment_settings_change, get_previous_install_prefixes
+    remove_from_path(ROOT_PREFIX)
+    try:
+        old_prefixes = get_previous_install_prefixes(pyversion, arch, allusers)
+    except IOError:
+        old_prefixes = []
+    for prefix in old_prefixes:
+        out('Removing old installation at %s from PATH (if any entries get found)\n' % prefix)
+        remove_from_path(prefix)
+    add_to_system_path([os.path.normpath(os.path.join(ROOT_PREFIX, path_suffix)) for path_suffix in PATH_SUFFIXES], allusers)
+    broadcast_environment_settings_change()
+    return None
+
+# 原文件第 108 行
+def add_condabin_to_path():
+    if allusers:
+        print('PATH manipulation is disabled in All Users mode.', file=sys.stderr)
+        return None
+    from _system_path import add_to_system_path, broadcast_environment_settings_change
+    add_to_system_path(os.path.normpath(os.path.join(ROOT_PREFIX, 'condabin')), allusers)
+    broadcast_environment_settings_change()
+    return None

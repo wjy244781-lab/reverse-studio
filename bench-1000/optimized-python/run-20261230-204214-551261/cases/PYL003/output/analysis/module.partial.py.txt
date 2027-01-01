@@ -1,0 +1,582 @@
+from __future__ import annotations
+import io
+import os
+import sys
+import time
+import msvcrt
+from collections import deque
+import ctypes
+from ctypes.wintypes import _COORD, WORD, SMALL_RECT, BOOL, HANDLE, CHAR, DWORD, WCHAR, SHORT
+from ctypes import Structure, POINTER, Union
+from console import Event, Console
+from trace import trace
+from utils import wlen
+from windows_eventqueue import EventQueue
+
+try:
+    from ctypes import GetLastError, WinDLL, windll, WinError
+    TYPE_CHECKING = False
+    if TYPE_CHECKING:
+        pass
+    from typing import IO
+    VK_MAP: 'dict[int, str]' = {
+        **{
+            122: 'f11',
+            123: 'f12',
+            124: 'f13',
+            125: 'f14',
+            126: 'f15',
+            127: 'f16',
+            128: 'f17',
+            129: 'f18',
+            130: 'f19',
+            131: 'f20' } }
+    ERASE_IN_LINE = '\x1b[K'
+    MOVE_LEFT = '\x1b[{}D'
+    MOVE_RIGHT = '\x1b[{}C'
+    MOVE_UP = '\x1b[{}A'
+    MOVE_DOWN = '\x1b[{}B'
+    CLEAR = '\x1b[H\x1b[J'
+    ALT_ACTIVE = 3
+    CTRL_ACTIVE = 12
+    
+    class _error(Exception):
+        pass
+
+    
+    def _supports_vt():
+        
+        try:
+            import nt
+            return nt._supports_virtual_terminal()
+        except (ImportError, AttributeError):
+            return False
+
+
+    
+    class WindowsConsole(Console):
+        
+        def __init__(self, f_in = 0, f_out = 1, term = '', encoding = ''):
+            __class__().__init__(f_in, f_out, term, encoding)
+            self._WindowsConsole__vt_support = _supports_vt()
+            if self._WindowsConsole__vt_support:
+                pass
+            trace('console supports virtual terminal')
+            original_input_mode = DWORD()
+            GetConsoleMode(InHandle, original_input_mode)
+            trace(f'''saved original input mode 0x{original_input_mode.value}''')
+            self._WindowsConsole__original_input_mode = original_input_mode.value
+            SetConsoleMode(OutHandle, ENABLE_WRAP_AT_EOL_OUTPUT | ENABLE_PROCESSED_OUTPUT | ENABLE_VIRTUAL_TERMINAL_PROCESSING)
+            self.screen = []
+            self.width = 80
+            self.height = 25
+            self._WindowsConsole__offset = 0
+            self.event_queue = EventQueue(encoding)
+            
+            try:
+                self.out = io._WindowsConsoleIO(self.output_fd, 'w')
+                return None
+            except ValueError:
+                self.out = None
+                return None
+
+
+        
+        def refresh(self, screen, c_xy):
+            '''
+Refresh the console screen.
+
+Parameters:
+- screen (list): List of strings representing the screen contents.
+- c_xy (tuple): Cursor position (x, y) on the screen.
+'''
+            (cx, cy) = c_xy
+            if len(self.screen) < min(len(screen), self.height):
+                self._hide_cursor()
+                self._move_relative(0, len(self.screen) - 1)
+                self.__write('\n')
+                self.posxy = (0, len(self.screen))
+                self.screen.append('')
+                if len(self.screen) < min(len(screen), self.height):
+                    continue
+            (px, py) = self.posxy
+            (offset, old_offset) = (self._WindowsConsole__offset, self._WindowsConsole__offset)
+            height = self.height
+            if cy < offset:
+                offset = cy
+            elif cy >= offset + height:
+                offset = (cy - height) + 1
+                scroll_lines = offset - old_offset
+                self._scroll(scroll_lines, self._getscrollbacksize())
+                self.posxy = (self.posxy[0], self.posxy[1] + scroll_lines)
+                self._WindowsConsole__offset += scroll_lines
+                for i in range(scroll_lines):
+                    self.screen.append('')
+            elif offset > 0 and len(screen) < offset + height:
+                offset = max(len(screen) - height, 0)
+            screen.append('')
+            oldscr = self.screen[old_offset:old_offset + height]
+            newscr = screen[offset:offset + height]
+            self._WindowsConsole__offset = offset
+            self._hide_cursor()
+            for y, oldline, newline in zip(range(offset, offset + height), oldscr, newscr):
+                if not oldline != newline:
+                    continue
+                self.__write_changed_line(y, oldline, newline, px)
+            y = len(newscr)
+            if y < len(oldscr):
+                self._move_relative(0, y)
+                self.posxy = (0, y)
+                self._erase_to_end()
+                y += 1
+                if y < len(oldscr):
+                    continue
+            self._show_cursor()
+            self.screen = screen
+            self.move_cursor(cx, cy)
+
+        input_hook = property()
+        
+        def __write_changed_line(self, y, oldline, newline, px_coord):
+            minlen = min(wlen(oldline), wlen(newline))
+            x_pos = 0
+            x_coord = 0
+            px_pos = 0
+            j = 0
+            for c in oldline:
+                if j >= px_coord:
+                    oldline
+                else:
+                    j += wlen(c)
+                    px_pos += 1
+            if x_coord < minlen and oldline[x_pos] == newline[x_pos] and newline[x_pos] != '\x1b':
+                x_coord += wlen(newline[x_pos])
+                x_pos += 1
+                if x_coord < minlen and oldline[x_pos] == newline[x_pos] and newline[x_pos] != '\x1b':
+                    continue
+            self._hide_cursor()
+            self._move_relative(x_coord, y)
+            if wlen(oldline) > wlen(newline):
+                pass
+            self._erase_to_end()
+            self.__write(newline[x_pos:])
+            if wlen(newline) == self.width:
+                self._move_relative(0, y + 1)
+                self.posxy = (0, y + 1)
+            return None
+            self.posxy = (wlen(newline), y)
+            if '\x1b' in newline and y != self.posxy[1] or '\x1a' in newline:
+                self.move_cursor(0, y)
+
+        
+        def _scroll(self, top, bottom, left = None, right = None):
+            scroll_rect = SMALL_RECT()
+            scroll_rect.Top = SHORT(top)
+            scroll_rect.Bottom = SHORT(bottom)
+            scroll_rect.Left = SHORT(0 if left is None else left)
+            scroll_rect.Right = SHORT(self.getheightwidth()[1] - 1 if right is None else right)
+            destination_origin = _COORD()
+            fill_info = CHAR_INFO()
+            fill_info.UnicodeChar = ' '
+            if not ScrollConsoleScreenBuffer(OutHandle, scroll_rect, None, destination_origin, fill_info):
+                pass
+            raise WinError(GetLastError())
+
+        
+        def _hide_cursor(self):
+            self.__write('\x1b[?25l')
+
+        
+        def _show_cursor(self):
+            self.__write('\x1b[?25h')
+
+        
+        def _enable_blinking(self):
+            self.__write('\x1b[?12h')
+
+        
+        def _disable_blinking(self):
+            self.__write('\x1b[?12l')
+
+        
+        def _enable_bracketed_paste(self):
+            self.__write('\x1b[?2004h')
+
+        
+        def _disable_bracketed_paste(self):
+            self.__write('\x1b[?2004l')
+
+        
+        def __write(self, text):
+            if '\x1a' in text:
+                for x in text:
+                    pass
+                continue
+                '^Z'
+            text = None(text)
+            if self.out is not None:
+                self.out.write(text.encode(self.encoding, 'replace'))
+                self.out.flush()
+            return None
+            os.write(self.output_fd, text.encode(self.encoding, 'replace'))
+            return None
+            ''.join
+
+        screen_xy = property()
+        
+        def _erase_to_end(self):
+            self.__write(ERASE_IN_LINE)
+
+        
+        def prepare(self):
+            trace('prepare')
+            self.screen = []
+            (self.height, self.width) = self.getheightwidth()
+            self.posxy = (0, 0)
+            self._WindowsConsole__gone_tall = 0
+            self._WindowsConsole__offset = 0
+            if self._WindowsConsole__vt_support:
+                SetConsoleMode(InHandle, self._WindowsConsole__original_input_mode | ENABLE_VIRTUAL_TERMINAL_INPUT)
+                self._enable_bracketed_paste()
+
+        
+        def restore(self):
+            if self._WindowsConsole__vt_support:
+                self._disable_bracketed_paste()
+                SetConsoleMode(InHandle, self._WindowsConsole__original_input_mode)
+
+        
+        def _move_relative(self, x, y):
+            '''Moves relative to the current posxy'''
+            dx = x - self.posxy[0]
+            dy = y - self.posxy[1]
+            if dx < 0:
+                self.__write(MOVE_LEFT.format(-dx))
+            elif dx > 0:
+                pass
+            self.__write(MOVE_RIGHT.format(dx))
+            if dy < 0:
+                self.__write(MOVE_UP.format(-dy))
+            return None
+            if dy > 0:
+                self.__write(MOVE_DOWN.format(dy))
+
+        
+        def move_cursor(self, x, y):
+            if x < 0 or y < 0:
+                pass
+            raise ValueError(f'''Bad cursor position {x}, {y}''')
+            if y < self._WindowsConsole__offset or y >= self._WindowsConsole__offset + self.height:
+                self.event_queue.insert(Event('scroll', ''))
+            return None
+            self._move_relative(x, y)
+            self.posxy = (x, y)
+
+        
+        def set_cursor_vis(self, visible):
+            if visible:
+                self._show_cursor()
+            return None
+            self._hide_cursor()
+
+        
+        def getheightwidth(self):
+            '''Return (height, width) where height and width are the height
+and width of the terminal window in characters.'''
+            info = CONSOLE_SCREEN_BUFFER_INFO()
+            if not GetConsoleScreenBufferInfo(OutHandle, info):
+                pass
+            raise WinError(GetLastError())
+            return ((info.srWindow.Bottom - info.srWindow.Top) + 1, (info.srWindow.Right - info.srWindow.Left) + 1)
+
+        
+        def _getscrollbacksize(self):
+            info = CONSOLE_SCREEN_BUFFER_INFO()
+            if not GetConsoleScreenBufferInfo(OutHandle, info):
+                pass
+            raise WinError(GetLastError())
+            return info.srWindow.Bottom
+
+        
+        def _read_input(self, block = True):
+            if not block:
+                events = DWORD()
+                if not GetNumberOfConsoleInputEvents(InHandle, events):
+                    pass
+                raise WinError(GetLastError())
+            if not events.value:
+                pass
+            return None
+            rec = INPUT_RECORD()
+            read = DWORD()
+            if not ReadConsoleInput(InHandle, rec, 1, read):
+                pass
+            raise WinError(GetLastError())
+            return rec
+
+        
+        def get_event(self, block = True):
+            '''Return an Event instance.  Returns None if |block| is false
+and there is no event pending, otherwise waits for the
+completion of an event.'''
+            if self.event_queue.empty():
+                rec = self._read_input(block)
+                if rec is None:
+                    pass
+                return None
+            if None.EventType == WINDOW_BUFFER_SIZE_EVENT:
+                pass
+            return Event('resize', '')
+            if not rec.EventType != KEY_EVENT and rec.Event.KeyEvent.bKeyDown:
+                if block:
+                    pass
+                
+            return None
+            key_event = rec.Event.KeyEvent
+            (key, raw_key) = (key_event.uChar.UnicodeChar, key_event.uChar.UnicodeChar)
+            if key == '\r':
+                pass
+            return None(evt = 'key', data = '\n')
+            if key_event.wVirtualKeyCode == 8:
+                key = 'backspace'
+            elif key == '\x00':
+                key = VK_MAP.get(key_event.wVirtualKeyCode)
+                if key:
+                    if key_event.dwControlKeyState & CTRL_ACTIVE:
+                        key = f'''ctrl {key}'''
+                    elif key_event.dwControlKeyState & ALT_ACTIVE:
+                        None(None(evt = 'key', data = key))
+                    return None(evt = 'key', data = '\x1b')
+                return None(evt = 'key', data = key)
+            return None
+            if self._WindowsConsole__vt_support:
+                for char in raw_key.encode(self.event_queue.encoding, 'replace'):
+                    self.event_queue.push(char)
+                Event if block else Event
+            elif not key_event.dwControlKeyState & ALT_ACTIVE and key_event.dwControlKeyState & CTRL_ACTIVE:
+                None(None(evt = 'key', data = key))
+            return None(evt = 'key', data = '\x1b')
+            return None(evt = 'key', data = key)
+            return self.event_queue.get()
+
+        
+        def push_char(self, char):
+            '''
+Push a character to the console event queue.
+'''
+            raise NotImplementedError('push_char not supported on Windows')
+
+        
+        def beep(self):
+            self.__write('\x07')
+
+        
+        def clear(self):
+            '''Wipe the screen'''
+            self.__write(CLEAR)
+            self.posxy = (0, 0)
+            self.screen = [
+                '']
+
+        
+        def finish(self):
+            '''Move the cursor to the end of the display and otherwise get
+ready for end.  XXX could be merged with restore?  Hmm.'''
+            y = len(self.screen) - 1
+            if not y >= 0 and self.screen[y]:
+                y -= 1
+                if not y >= 0 and self.screen[y]:
+                    continue
+            self._move_relative(0, min(y, self.height + self._WindowsConsole__offset - 1))
+            self.__write('\r\n')
+
+        
+        def flushoutput(self):
+            """Flush all output to the screen (assuming there's some
+buffering going on somewhere).
+
+All output on Windows is unbuffered so this is a nop"""
+            pass
+
+        
+        def forgetinput(self):
+            '''Forget all pending, but not yet processed input.'''
+            if not FlushConsoleInputBuffer(InHandle):
+                pass
+            raise WinError(GetLastError())
+
+        
+        def getpending(self):
+            '''Return the characters that have been typed but not yet
+processed.'''
+            return Event('key', '', b'')
+
+        
+        def wait(self, timeout):
+            '''Wait for an event.'''
+            start_time = time.time()
+            if msvcrt.kbhit():
+                pass
+            return True
+            if timeout and time.time() - start_time > timeout / 1000:
+                pass
+            return False
+            time.sleep(0.01)
+            continue
+
+        
+        def repaint(self):
+            raise NotImplementedError('No repaint support')
+
+        __static_attributes__ = ('__gone_tall', '__offset', '__original_input_mode', '__vt_support', 'event_queue', 'height', 'out', 'posxy', 'screen', 'width')
+        __classcell__ = __class__
+        return __class__
+
+    
+    class CONSOLE_SCREEN_BUFFER_INFO(Structure):
+        _fields_ = [
+            ('dwSize', _COORD),
+            ('dwCursorPosition', _COORD),
+            ('wAttributes', WORD),
+            ('srWindow', SMALL_RECT),
+            ('dwMaximumWindowSize', _COORD)]
+
+    
+    class CONSOLE_CURSOR_INFO(Structure):
+        _fields_ = [
+            ('dwSize', DWORD),
+            ('bVisible', BOOL)]
+
+    
+    class CHAR_INFO(Structure):
+        _fields_ = [
+            ('UnicodeChar', WCHAR),
+            ('Attributes', WORD)]
+
+    
+    class Char(Union):
+        _fields_ = [
+            ('UnicodeChar', WCHAR),
+            ('Char', CHAR)]
+
+    
+    class KeyEvent(ctypes.Structure):
+        _fields_ = [
+            ('bKeyDown', BOOL),
+            ('wRepeatCount', WORD),
+            ('wVirtualKeyCode', WORD),
+            ('wVirtualScanCode', WORD),
+            ('uChar', Char),
+            ('dwControlKeyState', DWORD)]
+
+    
+    class WindowsBufferSizeEvent(ctypes.Structure):
+        _fields_ = [
+            ('dwSize', _COORD)]
+
+    
+    class ConsoleEvent(ctypes.Union):
+        _fields_ = [
+            ('KeyEvent', KeyEvent),
+            ('WindowsBufferSizeEvent', WindowsBufferSizeEvent)]
+
+    
+    class INPUT_RECORD(Structure):
+        _fields_ = [
+            ('EventType', WORD),
+            ('Event', ConsoleEvent)]
+
+    KEY_EVENT = 1
+    FOCUS_EVENT = 16
+    MENU_EVENT = 8
+    MOUSE_EVENT = 2
+    WINDOW_BUFFER_SIZE_EVENT = 4
+    ENABLE_PROCESSED_INPUT = 1
+    ENABLE_LINE_INPUT = 2
+    ENABLE_ECHO_INPUT = 4
+    ENABLE_MOUSE_INPUT = 16
+    ENABLE_INSERT_MODE = 32
+    ENABLE_VIRTUAL_TERMINAL_INPUT = 512
+    ENABLE_PROCESSED_OUTPUT = 1
+    ENABLE_WRAP_AT_EOL_OUTPUT = 2
+    ENABLE_VIRTUAL_TERMINAL_PROCESSING = 4
+    STD_INPUT_HANDLE = -10
+    STD_OUTPUT_HANDLE = -11
+    if sys.platform == 'win32':
+        _KERNEL32 = 'kernel32'(use_last_error = True)
+        GetStdHandle = windll.kernel32.GetStdHandle
+        GetStdHandle.argtypes = [
+            DWORD]
+        GetStdHandle.restype = HANDLE
+        GetConsoleScreenBufferInfo = _KERNEL32.GetConsoleScreenBufferInfo
+        GetConsoleScreenBufferInfo.argtypes = [
+            HANDLE,
+            ctypes.POINTER(CONSOLE_SCREEN_BUFFER_INFO)]
+        GetConsoleScreenBufferInfo.restype = BOOL
+        ScrollConsoleScreenBuffer = _KERNEL32.ScrollConsoleScreenBufferW
+        ScrollConsoleScreenBuffer.argtypes = [
+            HANDLE,
+            POINTER(SMALL_RECT),
+            POINTER(SMALL_RECT),
+            _COORD,
+            POINTER(CHAR_INFO)]
+        ScrollConsoleScreenBuffer.restype = BOOL
+        GetConsoleMode = _KERNEL32.GetConsoleMode
+        GetConsoleMode.argtypes = [
+            HANDLE,
+            POINTER(DWORD)]
+        GetConsoleMode.restype = BOOL
+        SetConsoleMode = _KERNEL32.SetConsoleMode
+        SetConsoleMode.argtypes = [
+            HANDLE,
+            DWORD]
+        SetConsoleMode.restype = BOOL
+        ReadConsoleInput = _KERNEL32.ReadConsoleInputW
+        ReadConsoleInput.argtypes = [
+            HANDLE,
+            POINTER(INPUT_RECORD),
+            DWORD,
+            POINTER(DWORD)]
+        ReadConsoleInput.restype = BOOL
+        GetNumberOfConsoleInputEvents = _KERNEL32.GetNumberOfConsoleInputEvents
+        GetNumberOfConsoleInputEvents.argtypes = [
+            HANDLE,
+            POINTER(DWORD)]
+        GetNumberOfConsoleInputEvents.restype = BOOL
+        FlushConsoleInputBuffer = _KERNEL32.FlushConsoleInputBuffer
+        FlushConsoleInputBuffer.argtypes = [
+            HANDLE]
+        FlushConsoleInputBuffer.restype = BOOL
+        OutHandle = GetStdHandle(STD_OUTPUT_HANDLE)
+        InHandle = GetStdHandle(STD_INPUT_HANDLE)
+    return None
+    
+    def _win_only(*args, **kwargs):
+        raise NotImplementedError('Windows only')
+
+    GetStdHandle = _win_only
+    GetConsoleScreenBufferInfo = _win_only
+    ScrollConsoleScreenBuffer = _win_only
+    GetConsoleMode = _win_only
+    SetConsoleMode = _win_only
+    ReadConsoleInput = _win_only
+    GetNumberOfConsoleInputEvents = _win_only
+    FlushConsoleInputBuffer = _win_only
+    OutHandle = 0
+    InHandle = 0
+    return None
+except:
+    from ctypes import CDLL as WinDLL, cdll as windll
+    
+    def GetLastError():
+        return 42
+
+    
+    class WinError(OSError):
+        
+        def __init__(self, err, descr = None):
+            self.err = err
+            self.descr = descr
+
+
+    continue

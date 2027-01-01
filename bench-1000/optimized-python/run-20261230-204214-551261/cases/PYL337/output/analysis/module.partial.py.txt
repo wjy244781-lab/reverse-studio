@@ -1,0 +1,1250 @@
+__all__ = [
+    'Emitter',
+    'EmitterError']
+from error import YAMLError
+from events import *
+
+class EmitterError(YAMLError):
+    pass
+
+
+class ScalarAnalysis:
+    
+    def __init__(self, scalar, empty, multiline, allow_flow_plain, allow_block_plain, allow_single_quoted, allow_double_quoted, allow_block):
+        self.scalar = scalar
+        self.empty = empty
+        self.multiline = multiline
+        self.allow_flow_plain = allow_flow_plain
+        self.allow_block_plain = allow_block_plain
+        self.allow_single_quoted = allow_single_quoted
+        self.allow_double_quoted = allow_double_quoted
+        self.allow_block = allow_block
+
+
+
+class Emitter:
+    DEFAULT_TAG_PREFIXES = {
+        '!': '!',
+        'tag:yaml.org,2002:': '!!' }
+    
+    def __init__(self, stream, canonical = None, indent = None, width = None, allow_unicode = None, line_break = None):
+        self.stream = stream
+        self.encoding = None
+        self.states = []
+        self.state = self.expect_stream_start
+        self.events = []
+        self.event = None
+        self.indents = []
+        self.indent = None
+        self.flow_level = 0
+        self.root_context = False
+        self.sequence_context = False
+        self.mapping_context = False
+        self.simple_key_context = False
+        self.line = 0
+        self.column = 0
+        self.whitespace = True
+        self.indention = True
+        self.open_ended = False
+        self.canonical = canonical
+        self.allow_unicode = allow_unicode
+        self.best_indent = 2
+        if indent:
+            if 1 < indent and indent < 10:
+                pass
+            
+        else:
+            self.best_indent = indent
+        self.best_width = 80
+        if width and width > self.best_indent * 2:
+            self.best_width = width
+        self.best_line_break = '\n'
+        if line_break in ('\r', '\n', '\r\n'):
+            self.best_line_break = line_break
+        self.tag_prefixes = None
+        self.prepared_anchor = None
+        self.prepared_tag = None
+        self.analysis = None
+        self.style = None
+
+    
+    def dispose(self):
+        self.states = []
+        self.state = None
+
+    
+    def emit(self, event):
+        self.events.append(event)
+        if not self.need_more_events():
+            self.event = self.events.pop(0)
+            self.state()
+            self.event = None
+            if not self.need_more_events():
+                continue
+
+    
+    def need_more_events(self):
+        if not self.events:
+            pass
+        return True
+        event = self.events[0]
+        if isinstance(event, DocumentStartEvent):
+            pass
+        return self.need_events(1)
+        if isinstance(event, SequenceStartEvent):
+            pass
+        return self.need_events(2)
+        if isinstance(event, MappingStartEvent):
+            pass
+        return self.need_events(3)
+        return False
+
+    
+    def need_events(self, count):
+        level = 0
+        for event in self.events[1:]:
+            if isinstance(event, (DocumentStartEvent, CollectionStartEvent)):
+                level += 1
+            elif isinstance(event, (DocumentEndEvent, CollectionEndEvent)):
+                level -= 1
+            elif isinstance(event, StreamEndEvent):
+                pass
+            level = -1
+            if not level < 0:
+                continue
+            self.events[1:]
+            return False
+        return len(self.events) < count + 1
+
+    
+    def increase_indent(self, flow = False, indentless = False):
+        self.indents.append(self.indent)
+        if self.indent is None:
+            if flow:
+                self.indent = self.best_indent
+            return None
+        self.indent = None
+        return None
+        if not indentless:
+            self.indent += self.best_indent
+
+    
+    def expect_stream_start(self):
+        if isinstance(self.event, StreamStartEvent):
+            if not self.event.encoding and hasattr(self.stream, 'encoding'):
+                self.encoding = self.event.encoding
+            self.write_stream_start()
+            self.state = self.expect_first_document_start
+        return None
+        raise EmitterError('expected StreamStartEvent, but got %s' % self.event)
+
+    
+    def expect_nothing(self):
+        raise EmitterError('expected nothing, but got %s' % self.event)
+
+    
+    def expect_first_document_start(self):
+        return None(first = True)
+
+    
+    def expect_document_start(self, first = False):
+        if isinstance(self.event, DocumentStartEvent):
+            if (self.event.version or self.event.tags) and self.open_ended:
+                self.write_indicator('...', True)
+            self.write_indent()
+            if self.event.version:
+                version_text = self.prepare_version(self.event.version)
+            self.write_version_directive(version_text)
+            self.tag_prefixes = self.DEFAULT_TAG_PREFIXES.copy()
+            if self.event.tags:
+                handles = sorted(self.event.tags.keys())
+                for handle in handles:
+                    prefix = self.event.tags[handle]
+                    self.tag_prefixes[prefix] = handle
+                    handle_text = self.prepare_tag_handle(handle)
+                    prefix_text = self.prepare_tag_prefix(prefix)
+                    self.write_tag_directive(handle_text, prefix_text)
+            if first:
+                first
+                if not (self.event.explicit):
+                    not (self.event.explicit)
+                    if not (self.canonical):
+                        not (self.canonical)
+                        if not (self.event.version):
+                            not (self.event.version)
+                            if not (self.event.tags):
+                                not (self.event.tags)
+            implicit = not self.check_empty_document()
+            if not implicit:
+                self.write_indent()
+                self.write_indicator('---', True)
+                if self.canonical:
+                    pass
+            self.write_indent()
+            self.state = self.expect_document_root
+        return None
+        if isinstance(self.event, StreamEndEvent):
+            if self.open_ended:
+                self.write_indicator('...', True)
+            self.write_indent()
+            self.write_stream_end()
+            self.state = self.expect_nothing
+        return None
+        raise EmitterError('expected DocumentStartEvent, but got %s' % self.event)
+
+    
+    def expect_document_end(self):
+        if isinstance(self.event, DocumentEndEvent):
+            self.write_indent()
+            if self.event.explicit:
+                self.write_indicator('...', True)
+            self.write_indent()
+            self.flush_stream()
+            self.state = self.expect_document_start
+        return None
+        raise EmitterError('expected DocumentEndEvent, but got %s' % self.event)
+
+    
+    def expect_document_root(self):
+        self.states.append(self.expect_document_end)
+        None(root = True)
+
+    
+    def expect_node(self, root = False, sequence = False, mapping = False, simple_key = False):
+        self.root_context = root
+        self.sequence_context = sequence
+        self.mapping_context = mapping
+        self.simple_key_context = simple_key
+        if isinstance(self.event, AliasEvent):
+            self.expect_alias()
+        return None
+        if isinstance(self.event, (ScalarEvent, CollectionStartEvent)):
+            self.process_anchor('&')
+            self.process_tag()
+            if isinstance(self.event, ScalarEvent):
+                self.expect_scalar()
+            return None
+        if None(self.event, SequenceStartEvent):
+            if self.flow_level and self.canonical and self.event.flow_style or self.check_empty_sequence():
+                self.expect_flow_sequence()
+            return None
+        None.expect_block_sequence()
+        return None
+        if isinstance(self.event, MappingStartEvent):
+            if self.flow_level and self.canonical and self.event.flow_style or self.check_empty_mapping():
+                self.expect_flow_mapping()
+            return None
+        None.expect_block_mapping()
+        return None
+        return None
+        raise EmitterError('expected NodeEvent, but got %s' % self.event)
+
+    
+    def expect_alias(self):
+        if self.event.anchor is None:
+            pass
+        raise EmitterError('anchor is not specified for alias')
+        self.process_anchor('*')
+        self.state = self.states.pop()
+
+    
+    def expect_scalar(self):
+        None(flow = True)
+        self.process_scalar()
+        self.indent = self.indents.pop()
+        self.state = self.states.pop()
+
+    
+    def expect_flow_sequence(self):
+        '['(True, whitespace = True)
+        self.flow_level += 1
+        None(flow = True)
+        self.state = self.expect_first_flow_sequence_item
+
+    
+    def expect_first_flow_sequence_item(self):
+        if isinstance(self.event, SequenceEndEvent):
+            self.indent = self.indents.pop()
+            self.flow_level -= 1
+            self.write_indicator(']', False)
+            self.state = self.states.pop()
+        return None
+        if self.canonical or self.column > self.best_width:
+            pass
+        self.write_indent()
+        self.states.append(self.expect_flow_sequence_item)
+        None(sequence = True)
+
+    
+    def expect_flow_sequence_item(self):
+        if isinstance(self.event, SequenceEndEvent):
+            self.indent = self.indents.pop()
+            self.flow_level -= 1
+            if self.canonical:
+                self.write_indicator(',', False)
+            self.write_indent()
+            self.write_indicator(']', False)
+            self.state = self.states.pop()
+        return None
+        self.write_indicator(',', False)
+        if self.canonical or self.column > self.best_width:
+            pass
+        self.write_indent()
+        self.states.append(self.expect_flow_sequence_item)
+        None(sequence = True)
+
+    
+    def expect_flow_mapping(self):
+        '{'(True, whitespace = True)
+        self.flow_level += 1
+        None(flow = True)
+        self.state = self.expect_first_flow_mapping_key
+
+    
+    def expect_first_flow_mapping_key(self):
+        if isinstance(self.event, MappingEndEvent):
+            self.indent = self.indents.pop()
+            self.flow_level -= 1
+            self.write_indicator('}', False)
+            self.state = self.states.pop()
+        return None
+        if self.canonical or self.column > self.best_width:
+            pass
+        self.write_indent()
+        if self.canonical and self.check_simple_key():
+            self.states.append(self.expect_flow_mapping_simple_value)
+            None(mapping = True, simple_key = True)
+        return None
+        self.write_indicator('?', True)
+        self.states.append(self.expect_flow_mapping_value)
+        None(mapping = True)
+
+    
+    def expect_flow_mapping_key(self):
+        if isinstance(self.event, MappingEndEvent):
+            self.indent = self.indents.pop()
+            self.flow_level -= 1
+            if self.canonical:
+                self.write_indicator(',', False)
+            self.write_indent()
+            self.write_indicator('}', False)
+            self.state = self.states.pop()
+        return None
+        self.write_indicator(',', False)
+        if self.canonical or self.column > self.best_width:
+            pass
+        self.write_indent()
+        if self.canonical and self.check_simple_key():
+            self.states.append(self.expect_flow_mapping_simple_value)
+            None(mapping = True, simple_key = True)
+        return None
+        self.write_indicator('?', True)
+        self.states.append(self.expect_flow_mapping_value)
+        None(mapping = True)
+
+    
+    def expect_flow_mapping_simple_value(self):
+        self.write_indicator(':', False)
+        self.states.append(self.expect_flow_mapping_key)
+        None(mapping = True)
+
+    
+    def expect_flow_mapping_value(self):
+        if self.canonical or self.column > self.best_width:
+            pass
+        self.write_indent()
+        self.write_indicator(':', True)
+        self.states.append(self.expect_flow_mapping_key)
+        None(mapping = True)
+
+    
+    def expect_block_sequence(self):
+        if self.mapping_context:
+            self.mapping_context
+        indentless = not (self.indention)
+        None(flow = False, indentless = indentless)
+        self.state = self.expect_first_block_sequence_item
+
+    
+    def expect_first_block_sequence_item(self):
+        return None(first = True)
+
+    
+    def expect_block_sequence_item(self, first = False):
+        if first and isinstance(self.event, SequenceEndEvent):
+            self.indent = self.indents.pop()
+            self.state = self.states.pop()
+        return None
+        self.write_indent()
+        '-'(True, indention = True)
+        self.states.append(self.expect_block_sequence_item)
+        None(sequence = True)
+
+    
+    def expect_block_mapping(self):
+        None(flow = False)
+        self.state = self.expect_first_block_mapping_key
+
+    
+    def expect_first_block_mapping_key(self):
+        return None(first = True)
+
+    
+    def expect_block_mapping_key(self, first = False):
+        if first and isinstance(self.event, MappingEndEvent):
+            self.indent = self.indents.pop()
+            self.state = self.states.pop()
+        return None
+        self.write_indent()
+        if self.check_simple_key():
+            self.states.append(self.expect_block_mapping_simple_value)
+            None(mapping = True, simple_key = True)
+        return None
+        '?'(True, indention = True)
+        self.states.append(self.expect_block_mapping_value)
+        None(mapping = True)
+
+    
+    def expect_block_mapping_simple_value(self):
+        self.write_indicator(':', False)
+        self.states.append(self.expect_block_mapping_key)
+        None(mapping = True)
+
+    
+    def expect_block_mapping_value(self):
+        self.write_indent()
+        ':'(True, indention = True)
+        self.states.append(self.expect_block_mapping_key)
+        None(mapping = True)
+
+    
+    def check_empty_sequence(self):
+        if isinstance(self.event, SequenceStartEvent):
+            isinstance(self.event, SequenceStartEvent)
+            if self.events:
+                self.events
+        return isinstance(self.events[0], SequenceEndEvent)
+
+    
+    def check_empty_mapping(self):
+        if isinstance(self.event, MappingStartEvent):
+            isinstance(self.event, MappingStartEvent)
+            if self.events:
+                self.events
+        return isinstance(self.events[0], MappingEndEvent)
+
+    
+    def check_empty_document(self):
+        if not isinstance(self.event, DocumentStartEvent) or self.events:
+            pass
+        return False
+        event = self.events[0]
+        if isinstance(event, ScalarEvent):
+            isinstance(event, ScalarEvent)
+            if event.anchor is None:
+                event.anchor is None
+                if event.tag is None:
+                    event.tag is None
+                    if event.implicit:
+                        event.implicit
+        return event.value == ''
+
+    
+    def check_simple_key(self):
+        length = 0
+        if isinstance(self.event, NodeEvent) and self.event.anchor is not None:
+            if self.prepared_anchor is None:
+                self.prepared_anchor = self.prepare_anchor(self.event.anchor)
+        length += len(self.prepared_anchor)
+        if isinstance(self.event, (ScalarEvent, CollectionStartEvent)) and self.event.tag is not None:
+            if self.prepared_tag is None:
+                self.prepared_tag = self.prepare_tag(self.event.tag)
+        length += len(self.prepared_tag)
+        if isinstance(self.event, ScalarEvent):
+            if self.analysis is None:
+                self.analysis = self.analyze_scalar(self.event.value)
+        length += len(self.analysis.scalar)
+        if length < 128:
+            length < 128
+            if not isinstance(self.event, AliasEvent):
+                isinstance(self.event, AliasEvent)
+                if isinstance(self.event, ScalarEvent):
+                    isinstance(self.event, ScalarEvent)
+                    if not (self.analysis.empty):
+                        not (self.analysis.empty)
+                if not not (self.analysis.multiline):
+                    not (self.analysis.multiline)
+                    if not self.check_empty_sequence():
+                        self.check_empty_sequence()
+        return self.check_empty_mapping()
+
+    
+    def process_anchor(self, indicator):
+        if self.event.anchor is None:
+            self.prepared_anchor = None
+        return None
+        if self.prepared_anchor is None:
+            self.prepared_anchor = self.prepare_anchor(self.event.anchor)
+        if self.prepared_anchor:
+            pass
+        self.write_indicator(indicator + self.prepared_anchor, True)
+        self.prepared_anchor = None
+
+    
+    def process_tag(self):
+        tag = self.event.tag
+        if isinstance(self.event, ScalarEvent):
+            if self.style is None:
+                self.style = self.choose_scalar_style()
+            if self.canonical and tag is None:
+                if (self.style == '' or self.event.implicit[0] or self.style != '') and self.event.implicit[1]:
+                    self.prepared_tag = None
+            return None
+        if None.event.implicit[0] and tag is None:
+            tag = '!'
+            self.prepared_tag = None
+
+    
+    def choose_scalar_style(self):
+        if self.analysis is None:
+            self.analysis = self.analyze_scalar(self.event.value)
+        if self.event.style == '"' or self.canonical:
+            pass
+        return '"'
+        if self.event.style and self.event.implicit[0]:
+            if not (self.simple_key_context or self.analysis.empty) and self.analysis.multiline:
+                if (self.flow_level or self.analysis.allow_flow_plain) and self.flow_level and self.analysis.allow_block_plain:
+                    pass
+        return ''
+        if self.event.style and self.event.style in '|>' and self.flow_level and self.simple_key_context and self.analysis.allow_block:
+            pass
+        return self.event.style
+        if self.event.style and self.event.style == "'" and self.analysis.allow_single_quoted:
+            if not self.simple_key_context or self.analysis.multiline:
+                pass
+        return "'"
+        return '"'
+
+    
+    def process_scalar(self):
+        if self.analysis is None:
+            self.analysis = self.analyze_scalar(self.event.value)
+        if self.style is None:
+            self.style = self.choose_scalar_style()
+        split = not (self.simple_key_context)
+        if self.style == '"':
+            self.write_double_quoted(self.analysis.scalar, split)
+        elif self.style == "'":
+            self.write_single_quoted(self.analysis.scalar, split)
+        elif self.style == '>':
+            self.write_folded(self.analysis.scalar)
+        elif self.style == '|':
+            self.write_literal(self.analysis.scalar)
+        else:
+            self.write_plain(self.analysis.scalar, split)
+        self.analysis = None
+        self.style = None
+
+    
+    def prepare_version(self, version):
+        (major, minor) = version
+        if major != 1:
+            pass
+        raise EmitterError('unsupported YAML version: %d.%d' % (major, minor))
+        return '%d.%d' % (major, minor)
+
+    
+    def prepare_tag_handle(self, handle):
+        if not handle:
+            pass
+        raise EmitterError('tag handle must not be empty')
+        if handle[0] != '!' or handle[-1] != '!':
+            pass
+        raise EmitterError("tag handle must start and end with '!': %r" % handle)
+        for ch in handle[1:-1]:
+            if '0' <= ch:
+                if ch <= '9':
+                    continue
+            else:
+                handle[1:-1]
+            if 'A' <= ch:
+                if ch <= 'Z':
+                    continue
+            else:
+                ch
+            if 'a' <= ch:
+                if ch <= 'z':
+                    continue
+            else:
+                ch
+            if ch in '-_':
+                continue
+            raise EmitterError(f'''invalid character {ch!r} in the tag handle: {handle!r}''')
+        return handle
+
+    
+    def prepare_tag_prefix(self, prefix):
+        if not prefix:
+            pass
+        raise EmitterError('tag prefix must not be empty')
+        chunks = []
+        (end, start) = (0, 0)
+        if prefix[0] == '!':
+            pass
+        end = 1
+        if end < len(prefix):
+            ch = prefix[end]
+            if not '0' <= ch or ch <= '9':
+                pass
+            
+            if not 'A' <= ch or ch <= 'Z':
+                pass
+            
+            if not 'a' <= ch or ch <= 'z':
+                pass
+            
+            if ch in "-;/?!:@&=+$,_.~*'()[]":
+                end += 1
+            elif start < end:
+                pass
+            chunks.append(prefix[start:end])
+            (end, start) = (end + 1, end + 1)
+            data = ch.encode('utf-8')
+            for ch in data:
+                chunks.append('%%%02X' % ord(ch))
+            if end < len(prefix):
+                continue
+        if start < end:
+            pass
+        chunks.append(prefix[start:end])
+        return ''.join(chunks)
+
+    
+    def prepare_tag(self, tag):
+        if not tag:
+            pass
+        raise EmitterError('tag must not be empty')
+        if tag == '!':
+            pass
+        return tag
+        handle = None
+        suffix = tag
+        prefixes = sorted(self.tag_prefixes.keys())
+        for prefix in prefixes:
+            if not tag.startswith(prefix):
+                continue
+            if not prefix == '!' and len(prefix) < len(tag):
+                continue
+            handle = self.tag_prefixes[prefix]
+            suffix = tag[len(prefix):]
+        chunks = []
+        (end, start) = (0, 0)
+        if end < len(suffix):
+            ch = suffix[end]
+            if not '0' <= ch or ch <= '9':
+                pass
+            
+            if not 'A' <= ch or ch <= 'Z':
+                pass
+            
+            if not 'a' <= ch or ch <= 'z':
+                pass
+            
+            if (ch in "-;/?:@&=+$,_.~*'()[]" or ch == '!') and handle != '!':
+                end += 1
+            elif start < end:
+                pass
+            chunks.append(suffix[start:end])
+            (end, start) = (end + 1, end + 1)
+            data = ch.encode('utf-8')
+            for ch in data:
+                chunks.append('%%%02X' % ch)
+            if end < len(suffix):
+                continue
+        if start < end:
+            pass
+        chunks.append(suffix[start:end])
+        suffix_text = ''.join(chunks)
+        if handle:
+            pass
+        return f'''{handle!s}{suffix_text!s}'''
+        return '!<%s>' % suffix_text
+
+    
+    def prepare_anchor(self, anchor):
+        if not anchor:
+            pass
+        raise EmitterError('anchor must not be empty')
+        for ch in anchor:
+            if '0' <= ch:
+                if ch <= '9':
+                    continue
+            else:
+                anchor
+            if 'A' <= ch:
+                if ch <= 'Z':
+                    continue
+            else:
+                ch
+            if 'a' <= ch:
+                if ch <= 'z':
+                    continue
+            else:
+                ch
+            if ch in '-_':
+                continue
+            raise EmitterError(f'''invalid character {ch!r} in the anchor: {anchor!r}''')
+        return anchor
+
+    
+    def analyze_scalar(self, scalar):
+        if not scalar:
+            pass
+        return None(scalar = scalar, empty = True, multiline = False, allow_flow_plain = False, allow_block_plain = True, allow_single_quoted = True, allow_double_quoted = True, allow_block = False)
+        block_indicators = False
+        flow_indicators = False
+        line_breaks = False
+        special_characters = False
+        leading_space = False
+        leading_break = False
+        trailing_space = False
+        trailing_break = False
+        break_space = False
+        space_break = False
+        if scalar.startswith('---') or scalar.startswith('...'):
+            block_indicators = True
+        flow_indicators = True
+        preceded_by_whitespace = True
+        if not len(scalar) == 1:
+            len(scalar) == 1
+        followed_by_whitespace = scalar[1] in '\x00 \t\r\n  '
+        previous_space = False
+        previous_break = False
+        index = 0
+        if index < len(scalar):
+            ch = scalar[index]
+            if index == 0:
+                if ch in '#,[]{}&*!|>\'"%@`':
+                    flow_indicators = True
+                block_indicators = True
+                if ch in '?:':
+                    flow_indicators = True
+                    if followed_by_whitespace:
+                        pass
+                block_indicators = True
+                if ch == '-' and followed_by_whitespace:
+                    flow_indicators = True
+                block_indicators = True
+            elif ch in ',?[]{}':
+                pass
+            flow_indicators = True
+            if ch == ':':
+                flow_indicators = True
+                if followed_by_whitespace:
+                    pass
+            block_indicators = True
+            if ch == '#' and preceded_by_whitespace:
+                flow_indicators = True
+            block_indicators = True
+            if ch in '\n  ':
+                pass
+            line_breaks = True
+            if not ch == '\n':
+                if not ' ' <= ch or ch <= '~':
+                    pass
+                else:
+                    ScalarAnalysis
+                if not ch == '\xc2\x85':
+                    if not '\xc2\xa0' <= ch or ch <= '퟿':
+                        pass
+                    
+                    if not '' <= ch or ch <= '�':
+                        pass
+                    
+                    if '𐀀' <= ch and ch < '􏿿':
+                        pass
+                    
+                elif ch != '﻿':
+                    unicode_characters = True
+                    if not self.allow_unicode:
+                        pass
+                    special_characters = True
+                else:
+                    special_characters = True
+            if ch == ' ':
+                if index == 0:
+                    pass
+                leading_space = True
+                if index == len(scalar) - 1:
+                    pass
+                trailing_space = True
+                if previous_break:
+                    pass
+                break_space = True
+                previous_space = True
+                previous_break = False
+            elif ch in '\n  ':
+                if index == 0:
+                    pass
+                leading_break = True
+                if index == len(scalar) - 1:
+                    pass
+                trailing_break = True
+                if previous_space:
+                    pass
+                space_break = True
+                previous_space = False
+                previous_break = True
+            else:
+                previous_space = False
+                previous_break = False
+            index += 1
+            preceded_by_whitespace = ch in '\x00 \t\r\n  '
+            if not index + 1 >= len(scalar):
+                index + 1 >= len(scalar)
+            followed_by_whitespace = scalar[index + 1] in '\x00 \t\r\n  '
+            if index < len(scalar):
+                continue
+        allow_flow_plain = True
+        allow_block_plain = True
+        allow_single_quoted = True
+        allow_double_quoted = True
+        allow_block = True
+        if leading_space and leading_break and trailing_space or trailing_break:
+            allow_flow_plain = False
+        allow_block_plain = False
+        if trailing_space:
+            pass
+        allow_block = False
+        if break_space:
+            allow_flow_plain = False
+            allow_block_plain = False
+        allow_single_quoted = False
+        if space_break or special_characters:
+            allow_flow_plain = False
+            allow_block_plain = False
+            allow_single_quoted = False
+        allow_block = False
+        if line_breaks:
+            allow_flow_plain = False
+        allow_block_plain = False
+        if flow_indicators:
+            pass
+        allow_flow_plain = False
+        if block_indicators:
+            pass
+        allow_block_plain = False
+        return None(scalar = scalar, empty = False, multiline = line_breaks, allow_flow_plain = allow_flow_plain, allow_block_plain = allow_block_plain, allow_single_quoted = allow_single_quoted, allow_double_quoted = allow_double_quoted, allow_block = allow_block)
+
+    
+    def flush_stream(self):
+        if hasattr(self.stream, 'flush'):
+            self.stream.flush()
+
+    
+    def write_stream_start(self):
+        if self.encoding:
+            if self.encoding.startswith('utf-16'):
+                self.stream.write('﻿'.encode(self.encoding))
+            return None
+
+    
+    def write_stream_end(self):
+        self.flush_stream()
+
+    
+    def write_indicator(self, indicator, need_whitespace, whitespace = False, indention = False):
+        if not self.whitespace and need_whitespace:
+            data = indicator
+        else:
+            data = ' ' + indicator
+        self.whitespace = whitespace
+        if self.indention:
+            self.indention
+        self.indention = indention
+        self.column += len(data)
+        self.open_ended = False
+        if self.encoding:
+            pass
+        data = data.encode(self.encoding)
+        self.stream.write(data)
+
+    
+    def write_indent(self):
+        if not self.indent:
+            self.indent
+        indent = 0
+        if not (self.indention and self.column > indent or self.column == indent) and self.whitespace:
+            pass
+        self.write_line_break()
+        if self.column < indent:
+            self.whitespace = True
+            data = ' ' * (indent - self.column)
+            self.column = indent
+            if self.encoding:
+                pass
+            data = data.encode(self.encoding)
+            self.stream.write(data)
+
+    
+    def write_line_break(self, data = None):
+        if data is None:
+            pass
+        data = self.best_line_break
+        self.whitespace = True
+        self.indention = True
+        self.line += 1
+        self.column = 0
+        if self.encoding:
+            pass
+        data = data.encode(self.encoding)
+        self.stream.write(data)
+
+    
+    def write_version_directive(self, version_text):
+        data = '%%YAML %s' % version_text
+        if self.encoding:
+            pass
+        data = data.encode(self.encoding)
+        self.stream.write(data)
+        self.write_line_break()
+
+    
+    def write_tag_directive(self, handle_text, prefix_text):
+        data = f'''%TAG {handle_text!s} {prefix_text!s}'''
+        if self.encoding:
+            pass
+        data = data.encode(self.encoding)
+        self.stream.write(data)
+        self.write_line_break()
+
+    
+    def write_single_quoted(self, text, split = True):
+        self.write_indicator("'", True)
+        spaces = False
+        breaks = False
+        (end, start) = (0, 0)
+        if end <= len(text):
+            ch = None
+            if end < len(text):
+                pass
+            ch = text[end]
+            if spaces:
+                if ch is not None and ch != ' ':
+                    if start + 1 == end and self.column > self.best_width and split and start != 0 and end != len(text):
+                        self.write_indent()
+                    else:
+                        data = text[start:end]
+                        self.column += len(data)
+                        if self.encoding:
+                            pass
+                        data = data.encode(self.encoding)
+                        self.stream.write(data)
+                start = end
+            elif breaks:
+                if ch is not None and ch not in '\n  ':
+                    if text[start] == '\n':
+                        pass
+                    self.write_line_break()
+                    for br in text[start:end]:
+                        if br == '\n':
+                            self.write_line_break()
+                            continue
+                        self.write_line_break(br)
+                    self.write_indent()
+                start = end
+            elif (ch is not None and ch in ' \n  ' or ch == "'") and start < end:
+                data = text[start:end]
+                self.column += len(data)
+                if self.encoding:
+                    pass
+                data = data.encode(self.encoding)
+                self.stream.write(data)
+            start = end
+            if ch == "'":
+                data = "''"
+                self.column += 2
+                if self.encoding:
+                    pass
+                data = data.encode(self.encoding)
+                self.stream.write(data)
+            start = end + 1
+            if ch is not None:
+                spaces = ch == ' '
+            breaks = ch in '\n  '
+            end += 1
+            if end <= len(text):
+                continue
+        self.write_indicator("'", False)
+
+    ESCAPE_REPLACEMENTS = {
+        '\x00': '0',
+        '\x07': 'a',
+        '\x08': 'b',
+        '\t': 't',
+        '\n': 'n',
+        '\x0b': 'v',
+        '\x0c': 'f',
+        '\r': 'r',
+        '\x1b': 'e',
+        '"': '"',
+        '\\': '\\',
+        '\xc2\x85': 'N',
+        '\xc2\xa0': '_',
+        ' ': 'L',
+        ' ': 'P' }
+    
+    def write_double_quoted(self, text, split = True):
+        self.write_indicator('"', True)
+        (end, start) = (0, 0)
+        if end <= len(text):
+            ch = None
+            if end < len(text):
+                pass
+            ch = text[end]
+            if not ch is not None and ch in '"\\  ﻿':
+                if not ' ' <= ch or ch <= '~':
+                    pass
+                
+                if self.allow_unicode:
+                    if not '\xc2\xa0' <= ch or ch <= '퟿':
+                        pass
+                    
+                    if not '' <= ch or ch <= '�':
+                        pass
+                    
+            if start < end:
+                data = text[start:end]
+                self.column += len(data)
+                if self.encoding:
+                    pass
+                data = data.encode(self.encoding)
+                self.stream.write(data)
+            start = end
+            if ch is not None:
+                if ch in self.ESCAPE_REPLACEMENTS:
+                    data = '\\' + self.ESCAPE_REPLACEMENTS[ch]
+                elif ch <= '\xc3\xbf':
+                    data = '\\x%02X' % ord(ch)
+                elif ch <= '￿':
+                    data = '\\u%04X' % ord(ch)
+                else:
+                    data = '\\U%08X' % ord(ch)
+                self.column += len(data)
+                if self.encoding:
+                    pass
+                data = data.encode(self.encoding)
+                self.stream.write(data)
+            start = end + 1
+            if 0 < end and end < len(text) - 1:
+                pass
+            
+        elif (ch == ' ' or start >= end) and self.column + (end - start) > self.best_width and split:
+            data = text[start:end] + '\\'
+            if start < end:
+                pass
+            start = end
+            self.column += len(data)
+            if self.encoding:
+                pass
+            data = data.encode(self.encoding)
+            self.stream.write(data)
+            self.write_indent()
+            self.whitespace = False
+            self.indention = False
+            if text[start] == ' ':
+                data = '\\'
+                self.column += len(data)
+                if self.encoding:
+                    pass
+                data = data.encode(self.encoding)
+        self.stream.write(data)
+        end += 1
+        if end <= len(text):
+            continue
+        self.write_indicator('"', False)
+
+    
+    def determine_block_hints(self, text):
+        hints = ''
+        if text:
+            if text[0] in ' \n  ':
+                pass
+            hints += str(self.best_indent)
+            if text[-1] not in '\n  ':
+                hints += '-'
+            return hints
+        if len(text) == 1 or text[-2] in '\n  ':
+            pass
+        hints += '+'
+        return hints
+
+    
+    def write_folded(self, text):
+        hints = self.determine_block_hints(text)
+        self.write_indicator('>' + hints, True)
+        if hints[-1:] == '+':
+            self.open_ended = True
+        self.write_line_break()
+        leading_space = True
+        spaces = False
+        breaks = True
+        (end, start) = (0, 0)
+        if end <= len(text):
+            ch = None
+            if end < len(text):
+                pass
+            ch = text[end]
+            if breaks:
+                if ch is not None and ch not in '\n  ':
+                    if leading_space and ch is not None and ch != ' ' and text[start] == '\n':
+                        pass
+                    self.write_line_break()
+                    leading_space = ch == ' '
+                    for br in text[start:end]:
+                        if br == '\n':
+                            self.write_line_break()
+                            continue
+                        self.write_line_break(br)
+                    if ch is not None:
+                        pass
+                    self.write_indent()
+                start = end
+            elif spaces:
+                if ch != ' ':
+                    if start + 1 == end and self.column > self.best_width:
+                        self.write_indent()
+                    else:
+                        data = text[start:end]
+                        self.column += len(data)
+                        if self.encoding:
+                            pass
+                        data = data.encode(self.encoding)
+                        self.stream.write(data)
+                start = end
+            elif ch is not None and ch in ' \n  ':
+                data = text[start:end]
+                self.column += len(data)
+                if self.encoding:
+                    pass
+                data = data.encode(self.encoding)
+                self.stream.write(data)
+                if ch is None:
+                    pass
+                self.write_line_break()
+            start = end
+            if ch is not None:
+                breaks = ch in '\n  '
+            spaces = ch == ' '
+            end += 1
+            if end <= len(text):
+                continue
+
+    
+    def write_literal(self, text):
+        hints = self.determine_block_hints(text)
+        self.write_indicator('|' + hints, True)
+        if hints[-1:] == '+':
+            self.open_ended = True
+        self.write_line_break()
+        breaks = True
+        (end, start) = (0, 0)
+        if end <= len(text):
+            ch = None
+            if end < len(text):
+                pass
+            ch = text[end]
+            if breaks:
+                if ch is not None and ch not in '\n  ':
+                    for br in text[start:end]:
+                        if br == '\n':
+                            self.write_line_break()
+                            continue
+                        self.write_line_break(br)
+                    if ch is not None:
+                        pass
+                    self.write_indent()
+                start = end
+            elif ch is not None and ch in '\n  ':
+                data = text[start:end]
+                if self.encoding:
+                    pass
+                data = data.encode(self.encoding)
+                self.stream.write(data)
+                if ch is None:
+                    pass
+                self.write_line_break()
+            start = end
+            if ch is not None:
+                pass
+            breaks = ch in '\n  '
+            end += 1
+            if end <= len(text):
+                continue
+
+    
+    def write_plain(self, text, split = True):
+        if self.root_context:
+            self.open_ended = True
+        if not text:
+            pass
+        return None
+        if not self.whitespace:
+            data = ' '
+            self.column += len(data)
+            if self.encoding:
+                pass
+            data = data.encode(self.encoding)
+        self.stream.write(data)
+        self.whitespace = False
+        self.indention = False
+        spaces = False
+        breaks = False
+        (end, start) = (0, 0)
+        if end <= len(text):
+            ch = None
+            if end < len(text):
+                pass
+            ch = text[end]
+            if spaces:
+                if ch != ' ':
+                    if start + 1 == end and self.column > self.best_width and split:
+                        self.write_indent()
+                        self.whitespace = False
+                        self.indention = False
+                    else:
+                        data = text[start:end]
+                        self.column += len(data)
+                        if self.encoding:
+                            pass
+                        data = data.encode(self.encoding)
+                        self.stream.write(data)
+                start = end
+            elif breaks:
+                if ch not in '\n  ':
+                    if text[start] == '\n':
+                        pass
+                    self.write_line_break()
+                    for br in text[start:end]:
+                        if br == '\n':
+                            self.write_line_break()
+                            continue
+                        self.write_line_break(br)
+                    self.write_indent()
+                    self.whitespace = False
+                    self.indention = False
+                start = end
+            elif ch is not None and ch in ' \n  ':
+                data = text[start:end]
+                self.column += len(data)
+                if self.encoding:
+                    pass
+                data = data.encode(self.encoding)
+                self.stream.write(data)
+            start = end
+            if ch is not None:
+                spaces = ch == ' '
+            breaks = ch in '\n  '
+            end += 1
+            if end <= len(text):
+                continue

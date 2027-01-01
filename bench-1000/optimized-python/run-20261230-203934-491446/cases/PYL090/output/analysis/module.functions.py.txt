@@ -1,0 +1,58 @@
+# 以下为单独重编译验证通过的函数。运行时仍可能需要模块的导入、全局变量和初始化。
+
+# 原文件第 153 行
+def prepare_child(next, token):
+    tag = token[1]
+    if _is_wildcard_tag(tag):
+        select_tag = _prepare_tag(tag)
+
+        def select(context, result):
+
+            def select_child(result):
+                for elem in result:
+                    yield from elem
+                return None
+            return select_tag(context, select_child(result))
+        return select
+    if tag[None:2] == '{}':
+        tag = tag[2:None]
+
+    def select(context, result):
+        for elem in result:
+            for e in elem:
+                if e.tag == tag:
+                    yield e
+        return None
+    return select
+
+# 原文件第 172 行
+def prepare_star(next, token):
+
+    def select(context, result):
+        for elem in result:
+            yield from elem
+        return None
+    return select
+
+# 原文件第 178 行
+def prepare_self(next, token):
+
+    def select(context, result):
+        yield from result
+        return None
+    return select
+
+# 原文件第 214 行
+def prepare_parent(next, token):
+
+    def select(context, result):
+        parent_map = get_parent_map(context)
+        result_map = {}
+        for elem in result:
+            if elem in parent_map:
+                parent = parent_map[elem]
+                if parent not in result_map:
+                    result_map[parent] = None
+                    yield parent
+        return None
+    return select

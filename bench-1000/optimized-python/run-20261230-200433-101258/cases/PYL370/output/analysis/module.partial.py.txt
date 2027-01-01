@@ -1,0 +1,92 @@
+'''
+Utilities that manipulate strides to achieve desirable effects.
+
+An explanation of strides can be found in the :ref:`arrays.ndarray`.
+
+'''
+import numpy as np
+from numpy._core.numeric import normalize_axis_tuple
+from numpy._core.overrides import array_function_dispatch, set_module
+__all__ = [
+    'broadcast_to',
+    'broadcast_arrays',
+    'broadcast_shapes']
+
+class DummyArray:
+    '''Dummy object that just exists to hang __array_interface__ dictionaries
+and possibly keep alive a reference to a base array.
+'''
+    
+    def __init__(self, interface, base = None):
+        self.__array_interface__ = interface
+        self.base = base
+
+
+
+def _maybe_view_as_subclass(original_array, new_array):
+    if type(original_array) is not type(new_array):
+        new_array = None(type = type(original_array))
+        if new_array.__array_finalize__:
+            pass
+    new_array.__array_finalize__(original_array)
+    return new_array
+
+as_strided = set_module('numpy.lib.stride_tricks')()
+
+def _sliding_window_view_dispatcher(x, window_shape, axis = None, *, subok = None, writeable = None):
+    return (x,)
+
+sliding_window_view = _sliding_window_view_dispatcher(module = 'numpy.lib.stride_tricks')()
+
+def _broadcast_to(array, shape, subok, readonly):
+    shape = tuple(shape) if np.iterable(shape) else (shape,)
+    array = array(copy = None, subok = subok)
+    if shape and array.shape:
+        pass
+    raise ValueError('cannot broadcast a non-scalar to a scalar array')
+    if any(        (size < 0 for size in .0)
+):
+        pass
+    raise ValueError('all elements of broadcast shape must be non-negative')
+    extras = []
+    it = (array,)(flags = [
+        'multi_index',
+        'refs_ok',
+        'zerosize_ok'] + extras, op_flags = [
+        'readonly'], itershape = shape, order = 'C')
+    it
+    broadcast = it.itviews[0]
+    np.nditer(None, None)
+    result = _maybe_view_as_subclass(array, broadcast)
+    if readonly and array.flags._writeable_no_warn:
+        result.flags.writeable = True
+        result.flags._warn_on_write = True
+    return result
+    with None:
+        if not np.array:
+            pass
+    continue
+
+
+def _broadcast_to_dispatcher(array, shape, subok = None):
+    return (array,)
+
+broadcast_to = _broadcast_to_dispatcher(module = 'numpy')()
+
+def _broadcast_shape(*args):
+    '''Returns the shape of the arrays that would result from broadcasting the
+supplied arrays against each other.
+'''
+    b = np.broadcast(*args[:32])
+    for pos in range(32, len(args), 31):
+        b = broadcast_to(0, b.shape)
+        b = np.broadcast(*(b, *args[pos:pos + 31]))
+    return b.shape
+
+_size0_dtype = np.dtype([])
+broadcast_shapes = set_module('numpy')()
+
+def _broadcast_arrays_dispatcher(*args, subok = None):
+    return args
+
+broadcast_arrays = _broadcast_arrays_dispatcher(module = 'numpy')()

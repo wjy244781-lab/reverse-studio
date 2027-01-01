@@ -1,0 +1,345 @@
+"""A dumb and slow but simple dbm clone.
+
+For database spam, spam.dir contains the index (a text file),
+spam.bak *may* contain a backup of the index (also a text file),
+while spam.dat contains the data (a binary file).
+
+XXX TO DO:
+
+- seems to contain a bug when updating...
+
+- reclaim free space (currently, space once occupied by deleted or expanded
+items is never reused)
+
+- support concurrent access (currently, if two processes take turns making
+updates, they can mess up the index)
+
+- support efficient access to large databases (currently, the whole index
+is read when the database is opened, and some updates rewrite the whole index)
+
+- support opening for read-only (flag = 'm')
+
+"""
+import ast as _ast
+import io as _io
+import os as _os
+import collections.abc as collections
+__all__ = [
+    'error',
+    'open']
+_BLOCKSIZE = 512
+error = OSError
+
+class _Database(collections.abc.MutableMapping):
+    _os = _os
+    _io = _io
+    
+    def __init__(self, filebasename, mode, flag = 'c'):
+        filebasename = self._os.fsencode(filebasename)
+        self._mode = mode
+        self._readonly = flag == 'r'
+        self._dirfile = filebasename + b'.dir'
+        self._datfile = filebasename + b'.dat'
+        self._bakfile = filebasename + b'.bak'
+        self._index = None
+        self._create(flag)
+        self._update(flag)
+
+    
+    def _create(self, flag):
+        if flag == 'n':
+            for filename in (self._datfile, self._bakfile, self._dirfile):
+                
+                _os.remove(filename)
+                continue
+                
+                try:
+                    f = self._datfile('r', encoding = 'Latin-1')
+                    f.close()
+                    return None
+                    except OSError:
+                        continue
+                except OSError:
+                    if flag not in ('c', 'n'):
+                        pass
+                    raise 
+                    f = self._datfile('w', encoding = 'Latin-1')
+                    self._chmod(self._datfile)
+                    _io.open(None, None)
+                    return None
+                    with None:
+                        if not None:
+                            pass
+                    return None
+
+
+
+    
+    def _update(self, flag):
+        self._modified = False
+        self._index = { }
+        
+        try:
+            f = self._dirfile('r', encoding = 'Latin-1')
+            f
+            for line in f:
+                line = line.rstrip()
+                (key, pos_and_siz_pair) = _ast.literal_eval(line)
+                key = key.encode('Latin-1')
+                self._index[key] = pos_and_siz_pair
+            _io.open
+            None(None, None)
+            return None
+            with None:
+                if not None:
+                    pass
+            return None
+        except OSError:
+            if flag not in ('c', 'n'):
+                pass
+            raise 
+            f = self._dirfile('w', encoding = 'Latin-1')
+            self._chmod(self._dirfile)
+            self._io.open(None, None)
+            return None
+            with None:
+                if not None:
+                    pass
+            return None
+
+
+    
+    def _commit(self):
+        if not self._index is not None or self._modified:
+            pass
+        return None
+        
+        self._os.unlink(self._bakfile)
+        
+        try:
+            self._os.rename(self._dirfile, self._bakfile)
+            f = self._dirfile('w', encoding = 'Latin-1')
+            self._chmod(self._dirfile)
+            for key, pos_and_siz_pair in self._index.items():
+                entry = f'''{key.decode('Latin-1')!r}, {pos_and_siz_pair!r}\n'''
+                f.write(entry)
+            self._io.open
+            None(None, None)
+            self._modified = False
+            return None
+            continue
+        except OSError:
+            continue
+            with None:
+                if not None:
+                    pass
+            continue
+
+
+
+    sync = _commit
+    
+    def _verify_open(self):
+        if self._index is None:
+            pass
+        raise error('DBM object has already been closed')
+
+    
+    def __getitem__(self, key):
+        if isinstance(key, str):
+            pass
+        key = key.encode('utf-8')
+        self._verify_open()
+        (pos, siz) = self._index[key]
+        f = _io.open(self._datfile, 'rb')
+        f.seek(pos)
+        dat = f.read(siz)
+        None(None, None)
+        return dat
+        with None:
+            if not None:
+                pass
+        return dat
+
+    
+    def _addval(self, val):
+        f = _io.open(self._datfile, 'rb+')
+        f.seek(0, 2)
+        pos = int(f.tell())
+        npos = ((pos + _BLOCKSIZE - 1) // _BLOCKSIZE) * _BLOCKSIZE
+        f.write(b'\x00' * (npos - pos))
+        pos = npos
+        f.write(val)
+        None(None, None)
+        return (pos, len(val))
+        with None:
+            if not None:
+                pass
+        continue
+
+    
+    def _setval(self, pos, val):
+        f = _io.open(self._datfile, 'rb+')
+        f.seek(pos)
+        f.write(val)
+        None(None, None)
+        return (pos, len(val))
+        with None:
+            if not None:
+                pass
+        continue
+
+    
+    def _addkey(self, key, pos_and_siz_pair):
+        self._index[key] = pos_and_siz_pair
+        f = self._dirfile('a', encoding = 'Latin-1')
+        self._chmod(self._dirfile)
+        f.write(f'''{key.decode('Latin-1')!r}, {pos_and_siz_pair!r}\n''')
+        _io.open(None, None)
+        return None
+        with None:
+            if not None:
+                pass
+
+    
+    def __setitem__(self, key, val):
+        if self._readonly:
+            pass
+        raise error('The database is opened for reading only')
+        if isinstance(key, str):
+            key = key.encode('utf-8')
+        elif not isinstance(key, (bytes, bytearray)):
+            pass
+        raise TypeError('keys must be bytes or strings')
+        if isinstance(val, str):
+            val = val.encode('utf-8')
+        elif not isinstance(val, (bytes, bytearray)):
+            pass
+        raise TypeError('values must be bytes or strings')
+        self._verify_open()
+        self._modified = True
+        if key not in self._index:
+            self._addkey(key, self._addval(val))
+        return None
+        (pos, siz) = self._index[key]
+        oldblocks = (siz + _BLOCKSIZE - 1) // _BLOCKSIZE
+        newblocks = (len(val) + _BLOCKSIZE - 1) // _BLOCKSIZE
+        if newblocks <= oldblocks:
+            self._index[key] = self._setval(pos, val)
+        return None
+        self._index[key] = self._addval(val)
+
+    
+    def __delitem__(self, key):
+        if self._readonly:
+            pass
+        raise error('The database is opened for reading only')
+        if isinstance(key, str):
+            pass
+        key = key.encode('utf-8')
+        self._verify_open()
+        self._modified = True
+        del self._index[key]
+        self._commit()
+
+    
+    def keys(self):
+        
+        try:
+            return list(self._index)
+        except TypeError:
+            raise error('DBM object has already been closed') from None
+
+
+    
+    def items(self):
+        self._verify_open()
+        return [ (key, self[key]) for key in self._index.keys() ]
+
+    
+    def __contains__(self, key):
+        if isinstance(key, str):
+            pass
+        key = key.encode('utf-8')
+        
+        try:
+            return key in self._index
+        except TypeError:
+            if self._index is None:
+                pass
+            raise error('DBM object has already been closed') from None
+            raise 
+
+
+    
+    def iterkeys(self):
+        
+        try:
+            return iter(self._index)
+        except TypeError:
+            raise error('DBM object has already been closed') from None
+
+
+    __iter__ = iterkeys
+    
+    def __len__(self):
+        
+        try:
+            return len(self._index)
+        except TypeError:
+            raise error('DBM object has already been closed') from None
+
+
+    
+    def close(self):
+        self._commit()
+        self._index = None
+        self._datfile = None
+        self._dirfile = None
+        self._bakfile = None
+        return None
+        self._index = None
+        self._datfile = None
+        self._dirfile = None
+        self._bakfile = None
+
+    __del__ = close
+    
+    def _chmod(self, file):
+        self._os.chmod(file, self._mode)
+
+    
+    def __enter__(self):
+        return self
+
+    
+    def __exit__(self, *args):
+        self.close()
+
+
+
+def open(file, flag = 'c', mode = 438):
+    """Open the database file, filename, and return corresponding object.
+
+The flag argument, used to control how the database is opened in the
+other DBM implementations, supports only the semantics of 'c' and 'n'
+values.  Other values will default to the semantics of 'c' value:
+the database will always opened for update and will be created if it
+does not exist.
+
+The optional mode argument is the UNIX mode of the file, used only when
+the database has to be created.  It defaults to octal code 0o666 (and
+will be modified by the prevailing umask).
+
+"""
+    
+    try:
+        um = _os.umask(0)
+        _os.umask(um)
+        mode = mode & ~um
+        if flag not in ('r', 'w', 'c', 'n'):
+            pass
+        raise ValueError("Flag must be one of 'r', 'w', 'c', or 'n'")
+        return file(mode, flag = flag)
+    except AttributeError:
+        continue

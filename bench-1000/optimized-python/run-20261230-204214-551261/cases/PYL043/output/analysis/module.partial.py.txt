@@ -1,0 +1,98 @@
+'''Command-line tool to validate and pretty-print JSON
+
+Usage::
+
+    $ echo \'{"json":"obj"}\' | python -m json.tool
+    {
+        "json": "obj"
+    }
+    $ echo \'{ 1.2:3.4}\' | python -m json.tool
+    Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+
+'''
+import argparse
+import json
+import sys
+
+def main():
+    prog = 'python -m json.tool'
+    description = 'A simple command line interface for json module to validate and pretty-print JSON objects.'
+    parser = None(prog = prog, description = description)
+    'infile'(nargs = '?', help = 'a JSON file to be validated or pretty-printed', default = '-')
+    'outfile'(nargs = '?', help = 'write the output of infile to outfile', default = None)
+    '--sort-keys'(action = 'store_true', default = False, help = 'sort the output of dictionaries alphabetically by key')
+    '--no-ensure-ascii'(dest = 'ensure_ascii', action = 'store_false', help = 'disable escaping of non-ASCII characters')
+    '--json-lines'(action = 'store_true', default = False, help = 'parse input using the JSON Lines format. Use with --no-indent or --compact to produce valid JSON Lines output.')
+    group = parser.add_mutually_exclusive_group()
+    '--indent'(default = 4, type = int, help = 'separate items with newlines and use this number of spaces for indentation')
+    '--tab'(action = 'store_const', dest = 'indent', const = '\t', help = 'separate items with newlines and use tabs for indentation')
+    '--no-indent'(action = 'store_const', dest = 'indent', const = None, help = 'separate items with spaces rather than newlines')
+    '--compact'(action = 'store_true', help = 'suppress all whitespace separation (most compact)')
+    options = parser.parse_args()
+    dump_args = {
+        'sort_keys': options.sort_keys,
+        'indent': options.indent,
+        'ensure_ascii': options.ensure_ascii }
+    if options.compact:
+        dump_args['indent'] = None
+        dump_args['separators'] = (',', ':')
+    
+    if options.json_lines:
+        
+        def objs(.0):
+            (json.loads(line) for line in .0)
+
+    else:
+        objs = (json.load(infile),)
+        
+        if infile is not sys.stdin:
+            pass
+        infile.close()
+        outfile
+        for obj in objs:
+            json.dump(*(obj, outfile), **{ })
+            outfile.write('\n')
+        group.add_argument if options.infile == '-' else open if options.outfile is None else open
+        
+        group.add_argument(None, None)
+        return None
+        if infile is not sys.stdin:
+            infile.close()
+        
+        with None:
+            if not parser.add_argument:
+                pass
+        group.add_argument
+        
+        group.add_argument
+        parser.add_argument
+        return None
+        
+        try:
+            pass
+        except ValueError:
+            e = parser.add_argument
+            raise SystemExit(e)
+            e = None
+            del e
+
+
+
+
+
+
+
+if __name__ == '__main__':
+    
+    try:
+        main()
+        return None
+        return None
+    except BrokenPipeError:
+        exc = None
+        sys.exit(exc.errno)
+        exc = None
+        del exc
+        return None
+        exc = None
+        del exc

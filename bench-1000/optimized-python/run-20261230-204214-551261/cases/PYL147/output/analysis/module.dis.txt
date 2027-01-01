@@ -1,0 +1,542 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('A generally useful event scheduler class.\n\nEach instance of this class manages its own queue.\nNo multi-threading is implied; you are supposed to hack that\nyourself, or use a single instance per application.\n\nEach instance is parametrized with two functions, one that is\nsupposed to return the current time, one that is supposed to\nimplement a delay.  You can implement real-time scheduling by\nsubstituting time and sleep from built-in module time, or you can\nimplement simulated time by writing your own functions.  This can\nalso be used to integrate scheduling with STDWIN events; the delay\nfunction is allowed to modify the queue.  Time can be expressed as\nintegers or floating-point numbers, as long as it is consistent.\n\nEvents are specified by tuples (time, priority, action, argument, kwargs).\nAs in UNIX, lower priority numbers mean higher priority; in this\nway the queue can be maintained as a priority queue.  Execution of the\nevent means calling the action function, passing it the argument\nsequence in "argument" (remember that in Python, multiple function\narguments are be packed in a sequence) and keyword parameters in "kwargs".\nThe action function may be an instance method so it\nhas another way to reference private data (besides global variables).\n')
+              STORE_NAME               0 (__doc__)
+
+ 26           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (time)
+              STORE_NAME               1 (time)
+
+ 27           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (heapq)
+              STORE_NAME               2 (heapq)
+
+ 28           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('namedtuple',))
+              IMPORT_NAME              3 (collections)
+              IMPORT_FROM              4 (namedtuple)
+              STORE_NAME               4 (namedtuple)
+              POP_TOP
+
+ 29           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('count',))
+              IMPORT_NAME              5 (itertools)
+              IMPORT_FROM              6 (count)
+              STORE_NAME               6 (count)
+              POP_TOP
+
+ 30           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              7 (threading)
+              STORE_NAME               7 (threading)
+
+ 31           LOAD_CONST               1 (0)
+              LOAD_CONST               5 (('monotonic',))
+              IMPORT_NAME              1 (time)
+              IMPORT_FROM              8 (monotonic)
+              STORE_NAME               9 (_time)
+              POP_TOP
+
+ 33           LOAD_CONST               6 ('scheduler')
+              BUILD_LIST               1
+              STORE_NAME              10 (__all__)
+
+ 35           LOAD_NAME                4 (namedtuple)
+              PUSH_NULL
+              LOAD_CONST               7 ('Event')
+              LOAD_CONST               8 ('time, priority, sequence, action, argument, kwargs')
+              CALL                     2
+              STORE_NAME              11 (Event)
+
+ 36           LOAD_CONST               9 ('Numeric type compatible with the return value of the\ntimefunc function passed to the constructor.')
+              LOAD_NAME               11 (Event)
+              LOAD_ATTR                2 (time)
+              STORE_ATTR               0 (__doc__)
+
+ 38           LOAD_CONST              10 ('Events scheduled for the same time will be executed\nin the order of their priority.')
+              LOAD_NAME               11 (Event)
+              LOAD_ATTR               24 (priority)
+              STORE_ATTR               0 (__doc__)
+
+ 40           LOAD_CONST              11 ('A continually increasing sequence number that\n    separates events if time and priority are equal.')
+              LOAD_NAME               11 (Event)
+              LOAD_ATTR               26 (sequence)
+              STORE_ATTR               0 (__doc__)
+
+ 42           LOAD_CONST              12 ('Executing the event means executing\naction(*argument, **kwargs)')
+              LOAD_NAME               11 (Event)
+              LOAD_ATTR               28 (action)
+              STORE_ATTR               0 (__doc__)
+
+ 44           LOAD_CONST              13 ('argument is a sequence holding the positional\narguments for the action.')
+              LOAD_NAME               11 (Event)
+              LOAD_ATTR               30 (argument)
+              STORE_ATTR               0 (__doc__)
+
+ 46           LOAD_CONST              14 ('kwargs is a dictionary holding the keyword\narguments for the action.')
+              LOAD_NAME               11 (Event)
+              LOAD_ATTR               32 (kwargs)
+              STORE_ATTR               0 (__doc__)
+
+ 49           LOAD_NAME               17 (object)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              18 (_sentinel)
+
+ 51           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              15 (<code object scheduler at 0x000001ED942F9A70, file "sched.py", line 51>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 ('scheduler')
+              CALL                     2
+              STORE_NAME              19 (scheduler)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object scheduler at 0x000001ED942F9A70, file "sched.py", line 51>:
+ 51           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('scheduler')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (51)
+              STORE_NAME               3 (__firstlineno__)
+
+ 53           LOAD_NAME                4 (_time)
+              LOAD_NAME                5 (time)
+              LOAD_ATTR               12 (sleep)
+              BUILD_TUPLE              2
+              LOAD_CONST               2 (<code object __init__ at 0x000001ED943317D0, file "sched.py", line 53>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (__init__)
+
+ 62           LOAD_CONST               3 (())
+              LOAD_NAME                8 (_sentinel)
+              BUILD_TUPLE              2
+              LOAD_CONST               4 (<code object enterabs at 0x000001ED93DDA330, file "sched.py", line 62>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               9 (enterabs)
+
+ 78           LOAD_CONST               3 (())
+              LOAD_NAME                8 (_sentinel)
+              BUILD_TUPLE              2
+              LOAD_CONST               5 (<code object enter at 0x000001ED94346310, file "sched.py", line 78>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (enter)
+
+ 87           LOAD_CONST               6 (<code object cancel at 0x000001ED93D56F10, file "sched.py", line 87>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (cancel)
+
+ 98           LOAD_CONST               7 (<code object empty at 0x000001ED942F96B0, file "sched.py", line 98>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (empty)
+
+103           LOAD_CONST              12 ((True,))
+              LOAD_CONST               8 (<code object run at 0x000001ED93F4F890, file "sched.py", line 103>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              13 (run)
+
+154           LOAD_NAME               14 (property)
+
+155           LOAD_CONST               9 (<code object queue at 0x000001ED94309070, file "sched.py", line 154>)
+              MAKE_FUNCTION
+
+154           CALL                     0
+
+155           STORE_NAME              15 (queue)
+              LOAD_CONST              10 (('_lock', '_queue', '_sequence_generator', 'delayfunc', 'timefunc'))
+              STORE_NAME              16 (__static_attributes__)
+              RETURN_CONST            11 (None)
+
+Disassembly of <code object __init__ at 0x000001ED943317D0, file "sched.py", line 53>:
+ 53           RESUME                   0
+
+ 56           BUILD_LIST               0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (_queue)
+
+ 57           LOAD_GLOBAL              2 (threading)
+              LOAD_ATTR                4 (RLock)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               3 (_lock)
+
+ 58           LOAD_FAST_LOAD_FAST     16 (timefunc, self)
+              STORE_ATTR               4 (timefunc)
+
+ 59           LOAD_FAST_LOAD_FAST     32 (delayfunc, self)
+              STORE_ATTR               5 (delayfunc)
+
+ 60           LOAD_GLOBAL             13 (count + NULL)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (_sequence_generator)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object enterabs at 0x000001ED93DDA330, file "sched.py", line 62>:
+  62           RESUME                   0
+
+  69           LOAD_FAST                5 (kwargs)
+               LOAD_GLOBAL              0 (_sentinel)
+               IS_OP                    0
+               POP_JUMP_IF_FALSE        2 (to L1)
+
+  70           BUILD_MAP                0
+               STORE_FAST               5 (kwargs)
+
+  72   L1:     LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_lock)
+               BEFORE_WITH
+       L2:     POP_TOP
+
+  73           LOAD_GLOBAL              5 (Event + NULL)
+               LOAD_FAST_LOAD_FAST     18 (time, priority)
+               LOAD_GLOBAL              7 (next + NULL)
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (_sequence_generator)
+               CALL                     1
+
+  74           LOAD_FAST_LOAD_FAST     52 (action, argument)
+               LOAD_FAST                5 (kwargs)
+
+  73           CALL                     6
+               STORE_FAST               6 (event)
+
+  75           LOAD_GLOBAL             10 (heapq)
+               LOAD_ATTR               12 (heappush)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR               14 (_queue)
+               LOAD_FAST                6 (event)
+               CALL                     2
+               POP_TOP
+
+  72   L3:     LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     2
+               POP_TOP
+
+  76           LOAD_FAST                6 (event)
+               RETURN_VALUE
+
+  72   L4:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L5)
+               RERAISE                  2
+       L5:     POP_TOP
+       L6:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+
+  76           LOAD_FAST_CHECK          6 (event)
+               RETURN_VALUE
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [1] lasti
+  L4 to L6 -> L7 [3] lasti
+
+Disassembly of <code object enter at 0x000001ED94346310, file "sched.py", line 78>:
+ 78           RESUME                   0
+
+ 84           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (timefunc + NULL|self)
+              CALL                     0
+              LOAD_FAST                1 (delay)
+              BINARY_OP                0 (+)
+              STORE_FAST               6 (time)
+
+ 85           LOAD_FAST                0 (self)
+              LOAD_ATTR                3 (enterabs + NULL|self)
+              LOAD_FAST_LOAD_FAST     98 (time, priority)
+              LOAD_FAST_LOAD_FAST     52 (action, argument)
+              LOAD_FAST                5 (kwargs)
+              CALL                     5
+              RETURN_VALUE
+
+Disassembly of <code object cancel at 0x000001ED93D56F10, file "sched.py", line 87>:
+  87           RESUME                   0
+
+  94           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_lock)
+               BEFORE_WITH
+       L1:     POP_TOP
+
+  95           LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_queue)
+               LOAD_ATTR                5 (remove + NULL|self)
+               LOAD_FAST                1 (event)
+               CALL                     1
+               POP_TOP
+
+  96           LOAD_GLOBAL              6 (heapq)
+               LOAD_ATTR                8 (heapify)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_queue)
+               CALL                     1
+               POP_TOP
+
+  94   L2:     LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_CONST             1 (None)
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L4)
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [1] lasti
+  L3 to L5 -> L6 [3] lasti
+
+Disassembly of <code object empty at 0x000001ED942F96B0, file "sched.py", line 98>:
+  98           RESUME                   0
+
+ 100           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_lock)
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 101           LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_queue)
+               TO_BOOL
+               UNARY_NOT
+
+ 100   L2:     SWAP                     2
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     2
+               POP_TOP
+               RETURN_VALUE
+       L3:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L4)
+               RERAISE                  2
+       L4:     POP_TOP
+       L5:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               RETURN_CONST             1 (None)
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [1] lasti
+  L3 to L5 -> L6 [3] lasti
+
+Disassembly of <code object run at 0x000001ED93F4F890, file "sched.py", line 103>:
+ 103            RESUME                   0
+
+ 129            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_lock)
+                STORE_FAST               2 (lock)
+
+ 130            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_queue)
+                STORE_FAST               3 (q)
+
+ 131            LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (delayfunc)
+                STORE_FAST               4 (delayfunc)
+
+ 132            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (timefunc)
+                STORE_FAST               5 (timefunc)
+
+ 133            LOAD_GLOBAL              8 (heapq)
+                LOAD_ATTR               10 (heappop)
+                STORE_FAST               6 (pop)
+
+ 134            NOP
+
+ 135    L1:     LOAD_FAST                2 (lock)
+                BEFORE_WITH
+        L2:     POP_TOP
+
+ 136            LOAD_FAST                3 (q)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        10 (to L4)
+
+ 137            NOP
+
+ 135    L3:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             2 (None)
+
+ 139    L4:     LOAD_FAST                3 (q)
+                LOAD_CONST               3 (0)
+                BINARY_SUBSCR
+
+ 138            UNPACK_SEQUENCE          6
+                STORE_FAST_STORE_FAST  120 (time, priority)
+                STORE_FAST_STORE_FAST  154 (sequence, action)
+
+ 139            STORE_FAST_STORE_FAST  188 (argument, kwargs)
+
+ 140            LOAD_FAST                5 (timefunc)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST              13 (now)
+
+ 141            LOAD_FAST_LOAD_FAST    125 (time, now)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE        3 (to L5)
+
+ 142            LOAD_CONST               1 (True)
+                STORE_FAST              14 (delay)
+                JUMP_FORWARD            10 (to L6)
+
+ 144    L5:     LOAD_CONST               4 (False)
+                STORE_FAST              14 (delay)
+
+ 145            LOAD_FAST                6 (pop)
+                PUSH_NULL
+                LOAD_FAST                3 (q)
+                CALL                     1
+                POP_TOP
+
+ 135    L6:     LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                LOAD_CONST               2 (None)
+                CALL                     2
+                POP_TOP
+
+ 146    L7:     LOAD_FAST_CHECK         14 (delay)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       24 (to L9)
+
+ 147            LOAD_FAST                1 (blocking)
+                TO_BOOL
+                POP_JUMP_IF_TRUE         5 (to L8)
+
+ 148            LOAD_FAST_CHECK          7 (time)
+                LOAD_FAST_CHECK         13 (now)
+                BINARY_OP               10 (-)
+                RETURN_VALUE
+
+ 149    L8:     LOAD_FAST                4 (delayfunc)
+                PUSH_NULL
+                LOAD_FAST_CHECK          7 (time)
+                LOAD_FAST_CHECK         13 (now)
+                BINARY_OP               10 (-)
+                CALL                     1
+                POP_TOP
+                JUMP_FORWARD            16 (to L10)
+
+ 151    L9:     LOAD_FAST_CHECK         10 (action)
+                PUSH_NULL
+                LOAD_FAST_CHECK         11 (argument)
+                BUILD_MAP                0
+                LOAD_FAST_CHECK         12 (kwargs)
+                DICT_MERGE               1
+                CALL_FUNCTION_EX         1
+                POP_TOP
+
+ 152            LOAD_FAST                4 (delayfunc)
+                PUSH_NULL
+                LOAD_CONST               3 (0)
+                CALL                     1
+                POP_TOP
+
+ 134   L10:     JUMP_BACKWARD          111 (to L1)
+
+ 135   L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L12)
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 63 (to L7)
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L11 [1] lasti
+  L4 to L6 -> L11 [1] lasti
+  L11 to L13 -> L14 [3] lasti
+
+Disassembly of <code object queue at 0x000001ED94309070, file "sched.py", line 154>:
+ 154           RESUME                   0
+
+ 165           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (_lock)
+               BEFORE_WITH
+       L1:     POP_TOP
+
+ 166           LOAD_FAST                0 (self)
+               LOAD_ATTR                2 (_queue)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               BINARY_SLICE
+               STORE_FAST               1 (events)
+
+ 165   L2:     LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     2
+               POP_TOP
+
+ 167   L3:     LOAD_GLOBAL              5 (list + NULL)
+               LOAD_GLOBAL              7 (map + NULL)
+               LOAD_GLOBAL              8 (heapq)
+               LOAD_ATTR               10 (heappop)
+               LOAD_FAST_CHECK          1 (events)
+               BUILD_LIST               1
+               LOAD_GLOBAL             13 (len + NULL)
+               LOAD_FAST                1 (events)
+               CALL                     1
+               BINARY_OP                5 (*)
+               CALL                     2
+               CALL                     1
+               RETURN_VALUE
+
+ 165   L4:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L5)
+               RERAISE                  2
+       L5:     POP_TOP
+       L6:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               JUMP_BACKWARD_NO_INTERRUPT 62 (to L3)
+
+  --   L7:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L4 [1] lasti
+  L4 to L6 -> L7 [3] lasti

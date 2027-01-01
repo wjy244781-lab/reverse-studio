@@ -1,0 +1,1305 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('Utilities for comparing files and directories.\n\nClasses:\n    dircmp\n\nFunctions:\n    cmp(f1, f2, shallow=True) -> int\n    cmpfiles(a, b, common) -> ([], [], [])\n    clear_cache()\n\n')
+              STORE_NAME               0 (__doc__)
+
+ 13           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              1 (os)
+              STORE_NAME               1 (os)
+
+ 14           LOAD_CONST               1 (0)
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (stat)
+              STORE_NAME               2 (stat)
+
+ 15           LOAD_CONST               1 (0)
+              LOAD_CONST               3 (('filterfalse',))
+              IMPORT_NAME              3 (itertools)
+              IMPORT_FROM              4 (filterfalse)
+              STORE_NAME               4 (filterfalse)
+              POP_TOP
+
+ 16           LOAD_CONST               1 (0)
+              LOAD_CONST               4 (('GenericAlias',))
+              IMPORT_NAME              5 (types)
+              IMPORT_FROM              6 (GenericAlias)
+              STORE_NAME               6 (GenericAlias)
+              POP_TOP
+
+ 18           BUILD_LIST               0
+              LOAD_CONST               5 (('clear_cache', 'cmp', 'dircmp', 'cmpfiles', 'DEFAULT_IGNORES'))
+              LIST_EXTEND              1
+              STORE_NAME               7 (__all__)
+
+ 20           BUILD_MAP                0
+              STORE_NAME               8 (_cache)
+
+ 21           LOAD_CONST               6 (8192)
+              STORE_NAME               9 (BUFSIZE)
+
+ 23           BUILD_LIST               0
+              LOAD_CONST               7 (('RCS', 'CVS', 'tags', '.git', '.hg', '.bzr', '_darcs', '__pycache__'))
+              LIST_EXTEND              1
+              STORE_NAME              10 (DEFAULT_IGNORES)
+
+ 26           LOAD_CONST               8 (<code object clear_cache at 0x0000023EF1FC9030, file "filecmp.py", line 26>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (clear_cache)
+
+ 30           LOAD_CONST              19 ((True,))
+              LOAD_CONST               9 (<code object cmp at 0x0000023EF1E36D10, file "filecmp.py", line 30>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              12 (cmp)
+
+ 70           LOAD_CONST              10 (<code object _sig at 0x0000023EF1F335F0, file "filecmp.py", line 70>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_sig)
+
+ 75           LOAD_CONST              11 (<code object _do_cmp at 0x0000023EF1DD4620, file "filecmp.py", line 75>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_do_cmp)
+
+ 88           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              12 (<code object dircmp at 0x0000023EF1FBCB30, file "filecmp.py", line 88>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 ('dircmp')
+              CALL                     2
+              STORE_NAME              15 (dircmp)
+
+265           LOAD_CONST              19 ((True,))
+              LOAD_CONST              14 (<code object cmpfiles at 0x0000023EF1F2E1F0, file "filecmp.py", line 265>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              16 (cmpfiles)
+
+292           LOAD_NAME               17 (abs)
+              LOAD_NAME               12 (cmp)
+              BUILD_TUPLE              2
+              LOAD_CONST              15 (<code object _cmp at 0x0000023EF2026550, file "filecmp.py", line 292>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              18 (_cmp)
+
+301           LOAD_CONST              16 (<code object _filter at 0x0000023EF1F60E00, file "filecmp.py", line 301>)
+              MAKE_FUNCTION
+              STORE_NAME              19 (_filter)
+
+307           LOAD_CONST              17 (<code object demo at 0x0000023EF1F19E30, file "filecmp.py", line 307>)
+              MAKE_FUNCTION
+              STORE_NAME              20 (demo)
+
+319           LOAD_NAME               21 (__name__)
+              LOAD_CONST              18 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        8 (to L1)
+
+320           LOAD_NAME               20 (demo)
+              PUSH_NULL
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             2 (None)
+
+319   L1:     RETURN_CONST             2 (None)
+
+Disassembly of <code object clear_cache at 0x0000023EF1FC9030, file "filecmp.py", line 26>:
+ 26           RESUME                   0
+
+ 28           LOAD_GLOBAL              0 (_cache)
+              LOAD_ATTR                3 (clear + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object cmp at 0x0000023EF1E36D10, file "filecmp.py", line 30>:
+ 30           RESUME                   0
+
+ 53           LOAD_GLOBAL              1 (_sig + NULL)
+              LOAD_GLOBAL              2 (os)
+              LOAD_ATTR                4 (stat)
+              PUSH_NULL
+              LOAD_FAST                0 (f1)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               3 (s1)
+
+ 54           LOAD_GLOBAL              1 (_sig + NULL)
+              LOAD_GLOBAL              2 (os)
+              LOAD_ATTR                4 (stat)
+              PUSH_NULL
+              LOAD_FAST                1 (f2)
+              CALL                     1
+              CALL                     1
+              STORE_FAST               4 (s2)
+
+ 55           LOAD_FAST                3 (s1)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_GLOBAL              4 (stat)
+              LOAD_ATTR                6 (S_IFREG)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_TRUE        23 (to L1)
+              LOAD_FAST                4 (s2)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_GLOBAL              4 (stat)
+              LOAD_ATTR                6 (S_IFREG)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+ 56   L1:     RETURN_CONST             2 (False)
+
+ 57   L2:     LOAD_FAST                2 (shallow)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        6 (to L3)
+              LOAD_FAST_LOAD_FAST     52 (s1, s2)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L3)
+
+ 58           RETURN_CONST             3 (True)
+
+ 59   L3:     LOAD_FAST                3 (s1)
+              LOAD_CONST               4 (1)
+              BINARY_SUBSCR
+              LOAD_FAST                4 (s2)
+              LOAD_CONST               4 (1)
+              BINARY_SUBSCR
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        1 (to L4)
+
+ 60           RETURN_CONST             2 (False)
+
+ 62   L4:     LOAD_GLOBAL              8 (_cache)
+              LOAD_ATTR               11 (get + NULL|self)
+              LOAD_FAST_LOAD_FAST      1 (f1, f2)
+              LOAD_FAST_LOAD_FAST     52 (s1, s2)
+              BUILD_TUPLE              4
+              CALL                     1
+              STORE_FAST               5 (outcome)
+
+ 63           LOAD_FAST                5 (outcome)
+              POP_JUMP_IF_NOT_NONE    51 (to L6)
+
+ 64           LOAD_GLOBAL             13 (_do_cmp + NULL)
+              LOAD_FAST_LOAD_FAST      1 (f1, f2)
+              CALL                     2
+              STORE_FAST               5 (outcome)
+
+ 65           LOAD_GLOBAL             15 (len + NULL)
+              LOAD_GLOBAL              8 (_cache)
+              CALL                     1
+              LOAD_CONST               5 (100)
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE       10 (to L5)
+
+ 66           LOAD_GLOBAL             17 (clear_cache + NULL)
+              CALL                     0
+              POP_TOP
+
+ 67   L5:     LOAD_FAST                5 (outcome)
+              LOAD_GLOBAL              8 (_cache)
+              LOAD_FAST_LOAD_FAST      1 (f1, f2)
+              LOAD_FAST_LOAD_FAST     52 (s1, s2)
+              BUILD_TUPLE              4
+              STORE_SUBSCR
+
+ 68   L6:     LOAD_FAST                5 (outcome)
+              RETURN_VALUE
+
+Disassembly of <code object _sig at 0x0000023EF1F335F0, file "filecmp.py", line 70>:
+ 70           RESUME                   0
+
+ 71           LOAD_GLOBAL              0 (stat)
+              LOAD_ATTR                2 (S_IFMT)
+              PUSH_NULL
+              LOAD_FAST                0 (st)
+              LOAD_ATTR                4 (st_mode)
+              CALL                     1
+
+ 72           LOAD_FAST                0 (st)
+              LOAD_ATTR                6 (st_size)
+
+ 73           LOAD_FAST                0 (st)
+              LOAD_ATTR                8 (st_mtime)
+
+ 71           BUILD_TUPLE              3
+              RETURN_VALUE
+
+Disassembly of <code object _do_cmp at 0x0000023EF1DD4620, file "filecmp.py", line 75>:
+  75            RESUME                   0
+
+  76            LOAD_GLOBAL              0 (BUFSIZE)
+                STORE_FAST               2 (bufsize)
+
+  77            LOAD_GLOBAL              3 (open + NULL)
+                LOAD_FAST                0 (f1)
+                LOAD_CONST               1 ('rb')
+                CALL                     2
+                BEFORE_WITH
+        L1:     STORE_FAST               3 (fp1)
+                LOAD_GLOBAL              3 (open + NULL)
+                LOAD_FAST                1 (f2)
+                LOAD_CONST               1 ('rb')
+                CALL                     2
+                BEFORE_WITH
+        L2:     STORE_FAST               4 (fp2)
+
+  78            NOP
+
+  79    L3:     LOAD_FAST                3 (fp1)
+                LOAD_ATTR                5 (read + NULL|self)
+                LOAD_FAST                2 (bufsize)
+                CALL                     1
+                STORE_FAST               5 (b1)
+
+  80            LOAD_FAST                4 (fp2)
+                LOAD_ATTR                5 (read + NULL|self)
+                LOAD_FAST                2 (bufsize)
+                CALL                     1
+                STORE_FAST               6 (b2)
+
+  81            LOAD_FAST_LOAD_FAST     86 (b1, b2)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       18 (to L6)
+
+  82            NOP
+
+  77    L4:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+        L5:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             3 (False)
+
+  83    L6:     LOAD_FAST                5 (b1)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        18 (to L9)
+
+  84            NOP
+
+  77    L7:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+        L8:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             2 (True)
+
+  78    L9:     JUMP_BACKWARD           84 (to L3)
+
+  77   L10:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L11)
+                RERAISE                  2
+       L11:     POP_TOP
+       L12:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_FORWARD             3 (to L14)
+
+  --   L13:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+  77   L14:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             0 (None)
+       L15:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L16)
+                RERAISE                  2
+       L16:     POP_TOP
+       L17:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L15 [1] lasti
+  L2 to L4 -> L10 [2] lasti
+  L4 to L5 -> L15 [1] lasti
+  L6 to L7 -> L10 [2] lasti
+  L7 to L8 -> L15 [1] lasti
+  L9 to L10 -> L10 [2] lasti
+  L10 to L12 -> L13 [4] lasti
+  L12 to L14 -> L15 [1] lasti
+  L15 to L17 -> L18 [3] lasti
+
+Disassembly of <code object dircmp at 0x0000023EF1FBCB30, file "filecmp.py", line 88>:
+ 88           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('dircmp')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (88)
+              STORE_NAME               3 (__firstlineno__)
+
+ 89           LOAD_CONST               2 ('A class that manages the comparison of 2 directories.\n\ndircmp(a, b, ignore=None, hide=None, *, shallow=True)\n  A and B are directories.\n  IGNORE is a list of names to ignore,\n    defaults to DEFAULT_IGNORES.\n  HIDE is a list of names to hide,\n    defaults to [os.curdir, os.pardir].\n  SHALLOW specifies whether to just check the stat signature (do not read\n    the files).\n    defaults to True.\n\nHigh level usage:\n  x = dircmp(dir1, dir2)\n  x.report() -> prints a report on the differences between dir1 and dir2\n   or\n  x.report_partial_closure() -> prints report on differences between dir1\n        and dir2, and reports on common immediate subdirectories.\n  x.report_full_closure() -> like report_partial_closure,\n        but fully recursive.\n\nAttributes:\n left_list, right_list: The files in dir1 and dir2,\n    filtered by hide and ignore.\n common: a list of names in both dir1 and dir2.\n left_only, right_only: names only in dir1, dir2.\n common_dirs: subdirectories in both dir1 and dir2.\n common_files: files in both dir1 and dir2.\n common_funny: names in both dir1 and dir2 where the type differs between\n    dir1 and dir2, or the name is not stat-able.\n same_files: list of identical files.\n diff_files: list of filenames which differ.\n funny_files: list of files which could not be compared.\n subdirs: a dictionary of dircmp instances (or MyDirCmp instances if this\n   object is of type MyDirCmp, a subclass of dircmp), keyed by names\n   in common_dirs.\n ')
+              STORE_NAME               4 (__doc__)
+
+127           LOAD_CONST              19 ((None, None))
+              LOAD_CONST               4 (True)
+              LOAD_CONST               5 (('shallow',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST               6 (<code object __init__ at 0x0000023EF1E56D30, file "filecmp.py", line 127>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (__init__)
+
+140           LOAD_CONST               7 (<code object phase0 at 0x0000023EF1DF9670, file "filecmp.py", line 140>)
+              MAKE_FUNCTION
+              STORE_NAME               6 (phase0)
+
+148           LOAD_CONST               8 (<code object phase1 at 0x0000023EF1D3F060, file "filecmp.py", line 148>)
+              MAKE_FUNCTION
+              STORE_NAME               7 (phase1)
+
+155           LOAD_CONST               9 (<code object phase2 at 0x0000023EF1DFA4F0, file "filecmp.py", line 155>)
+              MAKE_FUNCTION
+              STORE_NAME               8 (phase2)
+
+192           LOAD_CONST              10 (<code object phase3 at 0x0000023EF1FFCA40, file "filecmp.py", line 192>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (phase3)
+
+196           LOAD_CONST              11 (<code object phase4 at 0x0000023EF207C270, file "filecmp.py", line 196>)
+              MAKE_FUNCTION
+              STORE_NAME              10 (phase4)
+
+208           LOAD_CONST              12 (<code object phase4_closure at 0x0000023EF1F7B8A0, file "filecmp.py", line 208>)
+              MAKE_FUNCTION
+              STORE_NAME              11 (phase4_closure)
+
+213           LOAD_CONST              13 (<code object report at 0x0000023EF1DFADE0, file "filecmp.py", line 213>)
+              MAKE_FUNCTION
+              STORE_NAME              12 (report)
+
+238           LOAD_CONST              14 (<code object report_partial_closure at 0x0000023EF1FFCD20, file "filecmp.py", line 238>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (report_partial_closure)
+
+244           LOAD_CONST              15 (<code object report_full_closure at 0x0000023EF1FFCE90, file "filecmp.py", line 244>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (report_full_closure)
+
+250           LOAD_NAME               15 (dict)
+              PUSH_NULL
+              LOAD_NAME               10 (phase4)
+
+251           LOAD_NAME                9 (phase3)
+              LOAD_NAME                9 (phase3)
+              LOAD_NAME                9 (phase3)
+
+252           LOAD_NAME                8 (phase2)
+              LOAD_NAME                8 (phase2)
+              LOAD_NAME                8 (phase2)
+
+253           LOAD_NAME                7 (phase1)
+              LOAD_NAME                7 (phase1)
+              LOAD_NAME                7 (phase1)
+
+254           LOAD_NAME                6 (phase0)
+              LOAD_NAME                6 (phase0)
+
+250           LOAD_CONST              16 (('subdirs', 'same_files', 'diff_files', 'funny_files', 'common_dirs', 'common_files', 'common_funny', 'common', 'left_only', 'right_only', 'left_list', 'right_list'))
+              CALL_KW                 12
+              STORE_NAME              16 (methodmap)
+
+256           LOAD_CONST              17 (<code object __getattr__ at 0x0000023EF1F339B0, file "filecmp.py", line 256>)
+              MAKE_FUNCTION
+              STORE_NAME              17 (__getattr__)
+
+262           LOAD_NAME               18 (classmethod)
+              PUSH_NULL
+              LOAD_NAME               19 (GenericAlias)
+              CALL                     1
+              STORE_NAME              20 (__class_getitem__)
+              LOAD_CONST              18 (('common', 'common_dirs', 'common_files', 'common_funny', 'diff_files', 'funny_files', 'hide', 'ignore', 'left', 'left_list', 'left_only', 'right', 'right_list', 'right_only', 'same_files', 'shallow', 'subdirs'))
+              STORE_NAME              21 (__static_attributes__)
+              RETURN_CONST             3 (None)
+
+Disassembly of <code object __init__ at 0x0000023EF1E56D30, file "filecmp.py", line 127>:
+127           RESUME                   0
+
+128           LOAD_FAST_LOAD_FAST     16 (a, self)
+              STORE_ATTR               0 (left)
+
+129           LOAD_FAST_LOAD_FAST     32 (b, self)
+              STORE_ATTR               1 (right)
+
+130           LOAD_FAST                4 (hide)
+              POP_JUMP_IF_NOT_NONE    38 (to L1)
+
+131           LOAD_GLOBAL              4 (os)
+              LOAD_ATTR                6 (curdir)
+              LOAD_GLOBAL              4 (os)
+              LOAD_ATTR                8 (pardir)
+              BUILD_LIST               2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (hide)
+              JUMP_FORWARD             6 (to L2)
+
+133   L1:     LOAD_FAST_LOAD_FAST     64 (hide, self)
+              STORE_ATTR               5 (hide)
+
+134   L2:     LOAD_FAST                3 (ignore)
+              POP_JUMP_IF_NOT_NONE    12 (to L3)
+
+135           LOAD_GLOBAL             12 (DEFAULT_IGNORES)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (ignore)
+              JUMP_FORWARD             6 (to L4)
+
+137   L3:     LOAD_FAST_LOAD_FAST     48 (ignore, self)
+              STORE_ATTR               7 (ignore)
+
+138   L4:     LOAD_FAST_LOAD_FAST     80 (shallow, self)
+              STORE_ATTR               8 (shallow)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object phase0 at 0x0000023EF1DF9670, file "filecmp.py", line 140>:
+140           RESUME                   0
+
+141           LOAD_GLOBAL              1 (_filter + NULL)
+              LOAD_GLOBAL              2 (os)
+              LOAD_ATTR                4 (listdir)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (left)
+              CALL                     1
+
+142           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (hide)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (ignore)
+              BINARY_OP                0 (+)
+
+141           CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (left_list)
+
+143           LOAD_GLOBAL              1 (_filter + NULL)
+              LOAD_GLOBAL              2 (os)
+              LOAD_ATTR                4 (listdir)
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (right)
+              CALL                     1
+
+144           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (hide)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (ignore)
+              BINARY_OP                0 (+)
+
+143           CALL                     2
+              LOAD_FAST                0 (self)
+              STORE_ATTR               8 (right_list)
+
+145           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (left_list)
+              LOAD_ATTR               19 (sort + NULL|self)
+              CALL                     0
+              POP_TOP
+
+146           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (right_list)
+              LOAD_ATTR               19 (sort + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object phase1 at 0x0000023EF1D3F060, file "filecmp.py", line 148>:
+148           RESUME                   0
+
+149           LOAD_GLOBAL              1 (dict + NULL)
+              LOAD_GLOBAL              3 (zip + NULL)
+              LOAD_GLOBAL              5 (map + NULL)
+              LOAD_GLOBAL              6 (os)
+              LOAD_ATTR                8 (path)
+              LOAD_ATTR               10 (normcase)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (left_list)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (left_list)
+              CALL                     2
+              CALL                     1
+              STORE_FAST               1 (a)
+
+150           LOAD_GLOBAL              1 (dict + NULL)
+              LOAD_GLOBAL              3 (zip + NULL)
+              LOAD_GLOBAL              5 (map + NULL)
+              LOAD_GLOBAL              6 (os)
+              LOAD_ATTR                8 (path)
+              LOAD_ATTR               10 (normcase)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (right_list)
+              CALL                     2
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (right_list)
+              CALL                     2
+              CALL                     1
+              STORE_FAST               2 (b)
+
+151           LOAD_GLOBAL             17 (list + NULL)
+              LOAD_GLOBAL              5 (map + NULL)
+              LOAD_FAST                1 (a)
+              LOAD_ATTR               18 (__getitem__)
+              LOAD_GLOBAL             21 (filter + NULL)
+              LOAD_FAST                2 (b)
+              LOAD_ATTR               22 (__contains__)
+              LOAD_FAST                1 (a)
+              CALL                     2
+              CALL                     2
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR              12 (common)
+
+152           LOAD_GLOBAL             17 (list + NULL)
+              LOAD_GLOBAL              5 (map + NULL)
+              LOAD_FAST                1 (a)
+              LOAD_ATTR               18 (__getitem__)
+              LOAD_GLOBAL             27 (filterfalse + NULL)
+              LOAD_FAST                2 (b)
+              LOAD_ATTR               22 (__contains__)
+              LOAD_FAST                1 (a)
+              CALL                     2
+              CALL                     2
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR              14 (left_only)
+
+153           LOAD_GLOBAL             17 (list + NULL)
+              LOAD_GLOBAL              5 (map + NULL)
+              LOAD_FAST                2 (b)
+              LOAD_ATTR               18 (__getitem__)
+              LOAD_GLOBAL             27 (filterfalse + NULL)
+              LOAD_FAST                1 (a)
+              LOAD_ATTR               22 (__contains__)
+              LOAD_FAST                2 (b)
+              CALL                     2
+              CALL                     2
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR              15 (right_only)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object phase2 at 0x0000023EF1DFA4F0, file "filecmp.py", line 155>:
+ 155            RESUME                   0
+
+ 156            BUILD_LIST               0
+                LOAD_FAST                0 (self)
+                STORE_ATTR               0 (common_dirs)
+
+ 157            BUILD_LIST               0
+                LOAD_FAST                0 (self)
+                STORE_ATTR               1 (common_files)
+
+ 158            BUILD_LIST               0
+                LOAD_FAST                0 (self)
+                STORE_ATTR               2 (common_funny)
+
+ 160            LOAD_FAST                0 (self)
+                LOAD_ATTR                6 (common)
+                GET_ITER
+        L1:     EXTENDED_ARG             1
+                FOR_ITER               412 (to L10)
+                STORE_FAST               1 (x)
+
+ 161            LOAD_GLOBAL              8 (os)
+                LOAD_ATTR               10 (path)
+                LOAD_ATTR               13 (join + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               14 (left)
+                LOAD_FAST                1 (x)
+                CALL                     2
+                STORE_FAST               2 (a_path)
+
+ 162            LOAD_GLOBAL              8 (os)
+                LOAD_ATTR               10 (path)
+                LOAD_ATTR               13 (join + NULL|self)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR               16 (right)
+                LOAD_FAST                1 (x)
+                CALL                     2
+                STORE_FAST               3 (b_path)
+
+ 164            LOAD_CONST               1 (True)
+                STORE_FAST               4 (ok)
+
+ 165            NOP
+
+ 166    L2:     LOAD_GLOBAL              8 (os)
+                LOAD_ATTR               18 (stat)
+                PUSH_NULL
+                LOAD_FAST                2 (a_path)
+                CALL                     1
+                STORE_FAST               5 (a_stat)
+
+ 172    L3:     NOP
+
+ 173    L4:     LOAD_GLOBAL              8 (os)
+                LOAD_ATTR               18 (stat)
+                PUSH_NULL
+                LOAD_FAST                3 (b_path)
+                CALL                     1
+                STORE_FAST               6 (b_stat)
+
+ 178    L5:     LOAD_FAST                4 (ok)
+                TO_BOOL
+                POP_JUMP_IF_FALSE      242 (to L9)
+
+ 179            LOAD_GLOBAL             18 (stat)
+                LOAD_ATTR               24 (S_IFMT)
+                PUSH_NULL
+                LOAD_FAST_CHECK          5 (a_stat)
+                LOAD_ATTR               26 (st_mode)
+                CALL                     1
+                STORE_FAST               7 (a_type)
+
+ 180            LOAD_GLOBAL             18 (stat)
+                LOAD_ATTR               24 (S_IFMT)
+                PUSH_NULL
+                LOAD_FAST_CHECK          6 (b_stat)
+                LOAD_ATTR               26 (st_mode)
+                CALL                     1
+                STORE_FAST               8 (b_type)
+
+ 181            LOAD_FAST_LOAD_FAST    120 (a_type, b_type)
+                COMPARE_OP             119 (bool(!=))
+                POP_JUMP_IF_FALSE       29 (to L6)
+
+ 182            LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (common_funny)
+                LOAD_ATTR               29 (append + NULL|self)
+                LOAD_FAST                1 (x)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD          241 (to L1)
+
+ 183    L6:     LOAD_GLOBAL             18 (stat)
+                LOAD_ATTR               30 (S_ISDIR)
+                PUSH_NULL
+                LOAD_FAST                7 (a_type)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L7)
+
+ 184            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (common_dirs)
+                LOAD_ATTR               29 (append + NULL|self)
+                LOAD_FAST                1 (x)
+                CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          298 (to L1)
+
+ 185    L7:     LOAD_GLOBAL             18 (stat)
+                LOAD_ATTR               32 (S_ISREG)
+                PUSH_NULL
+                LOAD_FAST                7 (a_type)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE       30 (to L8)
+
+ 186            LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (common_files)
+                LOAD_ATTR               29 (append + NULL|self)
+                LOAD_FAST                1 (x)
+                CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          355 (to L1)
+
+ 188    L8:     LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (common_funny)
+                LOAD_ATTR               29 (append + NULL|self)
+                LOAD_FAST                1 (x)
+                CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          385 (to L1)
+
+ 190    L9:     LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (common_funny)
+                LOAD_ATTR               29 (append + NULL|self)
+                LOAD_FAST                1 (x)
+                CALL                     1
+                POP_TOP
+                EXTENDED_ARG             1
+                JUMP_BACKWARD          415 (to L1)
+
+ 160   L10:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L11:     PUSH_EXC_INFO
+
+ 167            LOAD_GLOBAL             20 (OSError)
+                LOAD_GLOBAL             22 (ValueError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L13)
+                POP_TOP
+
+ 171            LOAD_CONST               2 (False)
+                STORE_FAST               4 (ok)
+       L12:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 326 (to L3)
+
+ 167   L13:     RERAISE                  0
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L15:     PUSH_EXC_INFO
+
+ 174            LOAD_GLOBAL             20 (OSError)
+                LOAD_GLOBAL             22 (ValueError)
+                BUILD_TUPLE              2
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        6 (to L17)
+                POP_TOP
+
+ 176            LOAD_CONST               2 (False)
+                STORE_FAST               4 (ok)
+       L16:     POP_EXCEPT
+                EXTENDED_ARG             1
+                JUMP_BACKWARD_NO_INTERRUPT 328 (to L5)
+
+ 174   L17:     RERAISE                  0
+
+  --   L18:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L11 [1]
+  L4 to L5 -> L15 [1]
+  L11 to L12 -> L14 [2] lasti
+  L13 to L14 -> L14 [2] lasti
+  L15 to L16 -> L18 [2] lasti
+  L17 to L18 -> L18 [2] lasti
+
+Disassembly of <code object phase3 at 0x0000023EF1FFCA40, file "filecmp.py", line 192>:
+192           RESUME                   0
+
+193           LOAD_GLOBAL              1 (cmpfiles + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (left)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (right)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (common_files)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (shallow)
+              CALL                     4
+              STORE_FAST               1 (xx)
+
+194           LOAD_FAST                1 (xx)
+              UNPACK_SEQUENCE          3
+              LOAD_FAST                0 (self)
+              STORE_ATTR               5 (same_files)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               6 (diff_files)
+              LOAD_FAST                0 (self)
+              STORE_ATTR               7 (funny_files)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object phase4 at 0x0000023EF207C270, file "filecmp.py", line 196>:
+196           RESUME                   0
+
+201           BUILD_MAP                0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               0 (subdirs)
+
+202           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (common_dirs)
+              GET_ITER
+      L1:     FOR_ITER               148 (to L2)
+              STORE_FAST               1 (x)
+
+203           LOAD_GLOBAL              4 (os)
+              LOAD_ATTR                6 (path)
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (left)
+              LOAD_FAST                1 (x)
+              CALL                     2
+              STORE_FAST               2 (a_x)
+
+204           LOAD_GLOBAL              4 (os)
+              LOAD_ATTR                6 (path)
+              LOAD_ATTR                9 (join + NULL|self)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (right)
+              LOAD_FAST                1 (x)
+              CALL                     2
+              STORE_FAST               3 (b_x)
+
+205           LOAD_FAST                0 (self)
+              LOAD_ATTR               15 (__class__ + NULL|self)
+              LOAD_FAST_LOAD_FAST     35 (a_x, b_x)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (ignore)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (hide)
+
+206           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (shallow)
+
+205           LOAD_CONST               1 (('shallow',))
+              CALL_KW                  5
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (subdirs)
+              LOAD_FAST                1 (x)
+              STORE_SUBSCR
+              JUMP_BACKWARD          150 (to L1)
+
+202   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object phase4_closure at 0x0000023EF1F7B8A0, file "filecmp.py", line 208>:
+208           RESUME                   0
+
+209           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (phase4 + NULL|self)
+              CALL                     0
+              POP_TOP
+
+210           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (subdirs)
+              LOAD_ATTR                5 (values + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                19 (to L2)
+              STORE_FAST               1 (sd)
+
+211           LOAD_FAST                1 (sd)
+              LOAD_ATTR                7 (phase4_closure + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           21 (to L1)
+
+210   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object report at 0x0000023EF1DFADE0, file "filecmp.py", line 213>:
+213           RESUME                   0
+
+215           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               1 ('diff')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (left)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (right)
+              CALL                     3
+              POP_TOP
+
+216           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (left_only)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       60 (to L1)
+
+217           LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (left_only)
+              LOAD_ATTR                9 (sort + NULL|self)
+              CALL                     0
+              POP_TOP
+
+218           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               2 ('Only in')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (left)
+              LOAD_CONST               3 (':')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                6 (left_only)
+              CALL                     4
+              POP_TOP
+
+219   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (right_only)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       60 (to L2)
+
+220           LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (right_only)
+              LOAD_ATTR                9 (sort + NULL|self)
+              CALL                     0
+              POP_TOP
+
+221           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               2 ('Only in')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (right)
+              LOAD_CONST               3 (':')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               10 (right_only)
+              CALL                     4
+              POP_TOP
+
+222   L2:     LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (same_files)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       48 (to L3)
+
+223           LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (same_files)
+              LOAD_ATTR                9 (sort + NULL|self)
+              CALL                     0
+              POP_TOP
+
+224           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               4 ('Identical files :')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (same_files)
+              CALL                     2
+              POP_TOP
+
+225   L3:     LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (diff_files)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       48 (to L4)
+
+226           LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (diff_files)
+              LOAD_ATTR                9 (sort + NULL|self)
+              CALL                     0
+              POP_TOP
+
+227           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               5 ('Differing files :')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               14 (diff_files)
+              CALL                     2
+              POP_TOP
+
+228   L4:     LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (funny_files)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       48 (to L5)
+
+229           LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (funny_files)
+              LOAD_ATTR                9 (sort + NULL|self)
+              CALL                     0
+              POP_TOP
+
+230           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               6 ('Trouble with common files :')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               16 (funny_files)
+              CALL                     2
+              POP_TOP
+
+231   L5:     LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (common_dirs)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       48 (to L6)
+
+232           LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (common_dirs)
+              LOAD_ATTR                9 (sort + NULL|self)
+              CALL                     0
+              POP_TOP
+
+233           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               7 ('Common subdirectories :')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               18 (common_dirs)
+              CALL                     2
+              POP_TOP
+
+234   L6:     LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (common_funny)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       49 (to L7)
+
+235           LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (common_funny)
+              LOAD_ATTR                9 (sort + NULL|self)
+              CALL                     0
+              POP_TOP
+
+236           LOAD_GLOBAL              1 (print + NULL)
+              LOAD_CONST               8 ('Common funny cases :')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               20 (common_funny)
+              CALL                     2
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+234   L7:     RETURN_CONST             0 (None)
+
+Disassembly of <code object report_partial_closure at 0x0000023EF1FFCD20, file "filecmp.py", line 238>:
+238           RESUME                   0
+
+239           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (report + NULL|self)
+              CALL                     0
+              POP_TOP
+
+240           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (subdirs)
+              LOAD_ATTR                5 (values + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                29 (to L2)
+              STORE_FAST               1 (sd)
+
+241           LOAD_GLOBAL              7 (print + NULL)
+              CALL                     0
+              POP_TOP
+
+242           LOAD_FAST                1 (sd)
+              LOAD_ATTR                1 (report + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           31 (to L1)
+
+240   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object report_full_closure at 0x0000023EF1FFCE90, file "filecmp.py", line 244>:
+244           RESUME                   0
+
+245           LOAD_FAST                0 (self)
+              LOAD_ATTR                1 (report + NULL|self)
+              CALL                     0
+              POP_TOP
+
+246           LOAD_FAST                0 (self)
+              LOAD_ATTR                2 (subdirs)
+              LOAD_ATTR                5 (values + NULL|self)
+              CALL                     0
+              GET_ITER
+      L1:     FOR_ITER                29 (to L2)
+              STORE_FAST               1 (sd)
+
+247           LOAD_GLOBAL              7 (print + NULL)
+              CALL                     0
+              POP_TOP
+
+248           LOAD_FAST                1 (sd)
+              LOAD_ATTR                9 (report_full_closure + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           31 (to L1)
+
+246   L2:     END_FOR
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object __getattr__ at 0x0000023EF1F339B0, file "filecmp.py", line 256>:
+256           RESUME                   0
+
+257           LOAD_FAST_LOAD_FAST     16 (attr, self)
+              LOAD_ATTR                0 (methodmap)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+258           LOAD_GLOBAL              3 (AttributeError + NULL)
+              LOAD_FAST                1 (attr)
+              CALL                     1
+              RAISE_VARARGS            1
+
+259   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (methodmap)
+              LOAD_FAST                1 (attr)
+              BINARY_SUBSCR
+              PUSH_NULL
+              LOAD_FAST                0 (self)
+              CALL                     1
+              POP_TOP
+
+260           LOAD_GLOBAL              5 (getattr + NULL)
+              LOAD_FAST_LOAD_FAST      1 (self, attr)
+              CALL                     2
+              RETURN_VALUE
+
+Disassembly of <code object cmpfiles at 0x0000023EF1F2E1F0, file "filecmp.py", line 265>:
+265           RESUME                   0
+
+278           BUILD_LIST               0
+              BUILD_LIST               0
+              BUILD_LIST               0
+              BUILD_TUPLE              3
+              STORE_FAST               4 (res)
+
+279           LOAD_FAST                2 (common)
+              GET_ITER
+      L1:     FOR_ITER                95 (to L2)
+              STORE_FAST               5 (x)
+
+280           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (path)
+              LOAD_ATTR                5 (join + NULL|self)
+              LOAD_FAST_LOAD_FAST      5 (a, x)
+              CALL                     2
+              STORE_FAST               6 (ax)
+
+281           LOAD_GLOBAL              0 (os)
+              LOAD_ATTR                2 (path)
+              LOAD_ATTR                5 (join + NULL|self)
+              LOAD_FAST_LOAD_FAST     21 (b, x)
+              CALL                     2
+              STORE_FAST               7 (bx)
+
+282           LOAD_FAST                4 (res)
+              LOAD_GLOBAL              7 (_cmp + NULL)
+              LOAD_FAST_LOAD_FAST    103 (ax, bx)
+              LOAD_FAST                3 (shallow)
+              CALL                     3
+              BINARY_SUBSCR
+              LOAD_ATTR                9 (append + NULL|self)
+              LOAD_FAST                5 (x)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           97 (to L1)
+
+279   L2:     END_FOR
+              POP_TOP
+
+283           LOAD_FAST                4 (res)
+              RETURN_VALUE
+
+Disassembly of <code object _cmp at 0x0000023EF2026550, file "filecmp.py", line 292>:
+ 292           RESUME                   0
+
+ 293           NOP
+
+ 294   L1:     LOAD_FAST                3 (abs)
+               PUSH_NULL
+               LOAD_FAST                4 (cmp)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (a, b)
+               LOAD_FAST                2 (sh)
+               CALL                     3
+               CALL                     1
+               TO_BOOL
+               UNARY_NOT
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+ 295           LOAD_GLOBAL              0 (OSError)
+               LOAD_GLOBAL              2 (ValueError)
+               BUILD_TUPLE              2
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+ 296   L4:     POP_EXCEPT
+               RETURN_CONST             1 (2)
+
+ 295   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object _filter at 0x0000023EF1F60E00, file "filecmp.py", line 301>:
+301           RESUME                   0
+
+302           LOAD_GLOBAL              1 (list + NULL)
+              LOAD_GLOBAL              3 (filterfalse + NULL)
+              LOAD_FAST                1 (skip)
+              LOAD_ATTR                4 (__contains__)
+              LOAD_FAST                0 (flist)
+              CALL                     2
+              CALL                     1
+              RETURN_VALUE
+
+Disassembly of <code object demo at 0x0000023EF1F19E30, file "filecmp.py", line 307>:
+307           RESUME                   0
+
+308           LOAD_CONST               1 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_FAST               0 (sys)
+
+309           LOAD_CONST               1 (0)
+              LOAD_CONST               0 (None)
+              IMPORT_NAME              1 (getopt)
+              STORE_FAST               1 (getopt)
+
+310           LOAD_FAST                1 (getopt)
+              LOAD_ATTR                3 (getopt + NULL|self)
+              LOAD_FAST                0 (sys)
+              LOAD_ATTR                4 (argv)
+              LOAD_CONST               2 (1)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              LOAD_CONST               3 ('r')
+              CALL                     2
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   35 (options, args)
+
+311           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                3 (args)
+              CALL                     1
+              LOAD_CONST               4 (2)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       18 (to L1)
+
+312           LOAD_FAST                1 (getopt)
+              LOAD_ATTR                9 (GetoptError + NULL|self)
+              LOAD_CONST               5 ('need exactly two args')
+              LOAD_CONST               0 (None)
+              CALL                     2
+              RAISE_VARARGS            1
+
+313   L1:     LOAD_GLOBAL             11 (dircmp + NULL)
+              LOAD_FAST                3 (args)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_FAST                3 (args)
+              LOAD_CONST               2 (1)
+              BINARY_SUBSCR
+              CALL                     2
+              STORE_FAST               4 (dd)
+
+314           LOAD_CONST               6 (('-r', ''))
+              LOAD_FAST                2 (options)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       17 (to L2)
+
+315           LOAD_FAST                4 (dd)
+              LOAD_ATTR               13 (report_full_closure + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+317   L2:     LOAD_FAST                4 (dd)
+              LOAD_ATTR               15 (report + NULL|self)
+              CALL                     0
+              POP_TOP
+              RETURN_CONST             0 (None)

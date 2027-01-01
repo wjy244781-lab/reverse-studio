@@ -1,0 +1,1119 @@
+  0           RESUME                   0
+
+  4           LOAD_CONST               0 ('Implements ThreadPoolExecutor.')
+              STORE_NAME               0 (__doc__)
+
+  6           LOAD_CONST               1 ('Brian Quinlan (brian@sweetapp.com)')
+              STORE_NAME               1 (__author__)
+
+  8           LOAD_CONST               2 (0)
+              LOAD_CONST               3 (('_base',))
+              IMPORT_NAME              2 (concurrent.futures)
+              IMPORT_FROM              3 (_base)
+              STORE_NAME               3 (_base)
+              POP_TOP
+
+  9           LOAD_CONST               2 (0)
+              LOAD_CONST               4 (None)
+              IMPORT_NAME              4 (itertools)
+              STORE_NAME               4 (itertools)
+
+ 10           LOAD_CONST               2 (0)
+              LOAD_CONST               4 (None)
+              IMPORT_NAME              5 (queue)
+              STORE_NAME               5 (queue)
+
+ 11           LOAD_CONST               2 (0)
+              LOAD_CONST               4 (None)
+              IMPORT_NAME              6 (threading)
+              STORE_NAME               6 (threading)
+
+ 12           LOAD_CONST               2 (0)
+              LOAD_CONST               4 (None)
+              IMPORT_NAME              7 (types)
+              STORE_NAME               7 (types)
+
+ 13           LOAD_CONST               2 (0)
+              LOAD_CONST               4 (None)
+              IMPORT_NAME              8 (weakref)
+              STORE_NAME               8 (weakref)
+
+ 14           LOAD_CONST               2 (0)
+              LOAD_CONST               4 (None)
+              IMPORT_NAME              9 (os)
+              STORE_NAME               9 (os)
+
+ 17           LOAD_NAME                8 (weakref)
+              LOAD_ATTR               20 (WeakKeyDictionary)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              11 (_threads_queues)
+
+ 18           LOAD_CONST               5 (False)
+              STORE_GLOBAL            12 (_shutdown)
+
+ 21           LOAD_NAME                6 (threading)
+              LOAD_ATTR               26 (Lock)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME              14 (_global_shutdown_lock)
+
+ 23           LOAD_CONST               6 (<code object _python_exit at 0x0000025F37E96330, file "concurrent/futures/thread.py", line 23>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (_python_exit)
+
+ 37           LOAD_NAME                6 (threading)
+              LOAD_ATTR               32 (_register_atexit)
+              PUSH_NULL
+              LOAD_NAME               15 (_python_exit)
+              CALL                     1
+              POP_TOP
+
+ 40           LOAD_NAME               17 (hasattr)
+              PUSH_NULL
+              LOAD_NAME                9 (os)
+              LOAD_CONST               7 ('register_at_fork')
+              CALL                     2
+              TO_BOOL
+              POP_JUMP_IF_FALSE       74 (to L1)
+
+ 41           LOAD_NAME                9 (os)
+              LOAD_ATTR               36 (register_at_fork)
+              PUSH_NULL
+              LOAD_NAME               14 (_global_shutdown_lock)
+              LOAD_ATTR               38 (acquire)
+
+ 42           LOAD_NAME               14 (_global_shutdown_lock)
+              LOAD_ATTR               40 (_at_fork_reinit)
+
+ 43           LOAD_NAME               14 (_global_shutdown_lock)
+              LOAD_ATTR               42 (release)
+
+ 41           LOAD_CONST               8 (('before', 'after_in_child', 'after_in_parent'))
+              CALL_KW                  3
+              POP_TOP
+
+ 44           LOAD_NAME                9 (os)
+              LOAD_ATTR               36 (register_at_fork)
+              PUSH_NULL
+              LOAD_NAME               11 (_threads_queues)
+              LOAD_ATTR               44 (clear)
+              LOAD_CONST               9 (('after_in_child',))
+              CALL_KW                  1
+              POP_TOP
+
+ 47   L1:     LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              10 (<code object _WorkItem at 0x0000025F37EAB440, file "concurrent/futures/thread.py", line 47>)
+              MAKE_FUNCTION
+              LOAD_CONST              11 ('_WorkItem')
+              CALL                     2
+              STORE_NAME              23 (_WorkItem)
+
+ 70           LOAD_CONST              12 (<code object _worker at 0x0000025F37D7CF70, file "concurrent/futures/thread.py", line 70>)
+              MAKE_FUNCTION
+              STORE_NAME              24 (_worker)
+
+116           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              13 (<code object BrokenThreadPool at 0x0000025F37F89450, file "concurrent/futures/thread.py", line 116>)
+              MAKE_FUNCTION
+              LOAD_CONST              14 ('BrokenThreadPool')
+              LOAD_NAME                3 (_base)
+              LOAD_ATTR               50 (BrokenExecutor)
+              CALL                     3
+              STORE_NAME              26 (BrokenThreadPool)
+
+122           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST              15 (<code object ThreadPoolExecutor at 0x0000025F37E6ED30, file "concurrent/futures/thread.py", line 122>)
+              MAKE_FUNCTION
+              LOAD_CONST              16 ('ThreadPoolExecutor')
+              LOAD_NAME                3 (_base)
+              LOAD_ATTR               54 (Executor)
+              CALL                     3
+              STORE_NAME              28 (ThreadPoolExecutor)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object _python_exit at 0x0000025F37E96330, file "concurrent/futures/thread.py", line 23>:
+  23            RESUME                   0
+
+  25            LOAD_GLOBAL              0 (_global_shutdown_lock)
+                BEFORE_WITH
+        L1:     POP_TOP
+
+  26            LOAD_CONST               1 (True)
+                STORE_GLOBAL             1 (_shutdown)
+
+  25    L2:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+  27    L3:     LOAD_GLOBAL              5 (list + NULL)
+                LOAD_GLOBAL              6 (_threads_queues)
+                LOAD_ATTR                9 (items + NULL|self)
+                CALL                     0
+                CALL                     1
+                STORE_FAST               0 (items)
+
+  28            LOAD_FAST                0 (items)
+                GET_ITER
+        L4:     FOR_ITER                22 (to L5)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (t, q)
+
+  29            LOAD_FAST                2 (q)
+                LOAD_ATTR               11 (put + NULL|self)
+                LOAD_CONST               0 (None)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           24 (to L4)
+
+  28    L5:     END_FOR
+                POP_TOP
+
+  30            LOAD_FAST                0 (items)
+                GET_ITER
+        L6:     FOR_ITER                21 (to L7)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   18 (t, q)
+
+  31            LOAD_FAST                1 (t)
+                LOAD_ATTR               13 (join + NULL|self)
+                CALL                     0
+                POP_TOP
+                JUMP_BACKWARD           23 (to L6)
+
+  30    L7:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  25    L8:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L9)
+                RERAISE                  2
+        L9:     POP_TOP
+       L10:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 99 (to L3)
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L8 [1] lasti
+  L8 to L10 -> L11 [3] lasti
+
+Disassembly of <code object _WorkItem at 0x0000025F37EAB440, file "concurrent/futures/thread.py", line 47>:
+ 47           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('_WorkItem')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (47)
+              STORE_NAME               3 (__firstlineno__)
+
+ 48           LOAD_CONST               2 (<code object __init__ at 0x0000025F37EFBB30, file "concurrent/futures/thread.py", line 48>)
+              MAKE_FUNCTION
+              STORE_NAME               4 (__init__)
+
+ 54           LOAD_CONST               3 (<code object run at 0x0000025F37F75230, file "concurrent/futures/thread.py", line 54>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (run)
+
+ 67           LOAD_NAME                6 (classmethod)
+              PUSH_NULL
+              LOAD_NAME                7 (types)
+              LOAD_ATTR               16 (GenericAlias)
+              CALL                     1
+              STORE_NAME               9 (__class_getitem__)
+              LOAD_CONST               4 (('args', 'fn', 'future', 'kwargs'))
+              STORE_NAME              10 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x0000025F37EFBB30, file "concurrent/futures/thread.py", line 48>:
+ 48           RESUME                   0
+
+ 49           LOAD_FAST_LOAD_FAST     16 (future, self)
+              STORE_ATTR               0 (future)
+
+ 50           LOAD_FAST_LOAD_FAST     32 (fn, self)
+              STORE_ATTR               1 (fn)
+
+ 51           LOAD_FAST_LOAD_FAST     48 (args, self)
+              STORE_ATTR               2 (args)
+
+ 52           LOAD_FAST_LOAD_FAST     64 (kwargs, self)
+              STORE_ATTR               3 (kwargs)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object run at 0x0000025F37F75230, file "concurrent/futures/thread.py", line 54>:
+  54           RESUME                   0
+
+  55           LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (future)
+               LOAD_ATTR                3 (set_running_or_notify_cancel + NULL|self)
+               CALL                     0
+               TO_BOOL
+               POP_JUMP_IF_TRUE         1 (to L1)
+
+  56           RETURN_CONST             0 (None)
+
+  58   L1:     NOP
+
+  59   L2:     LOAD_FAST                0 (self)
+               LOAD_ATTR                4 (fn)
+               PUSH_NULL
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                6 (args)
+               BUILD_MAP                0
+               LOAD_FAST                0 (self)
+               LOAD_ATTR                8 (kwargs)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX         1
+               STORE_FAST               1 (result)
+
+  65   L3:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (future)
+               LOAD_ATTR               11 (set_result + NULL|self)
+               LOAD_FAST                1 (result)
+               CALL                     1
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     PUSH_EXC_INFO
+
+  60           LOAD_GLOBAL             12 (BaseException)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE       39 (to L8)
+               STORE_FAST               2 (exc)
+
+  61   L5:     LOAD_FAST                0 (self)
+               LOAD_ATTR                0 (future)
+               LOAD_ATTR               15 (set_exception + NULL|self)
+               LOAD_FAST                2 (exc)
+               CALL                     1
+               POP_TOP
+
+  63           LOAD_CONST               0 (None)
+               STORE_FAST               0 (self)
+       L6:     POP_EXCEPT
+               LOAD_CONST               0 (None)
+               STORE_FAST               2 (exc)
+               DELETE_FAST              2 (exc)
+               RETURN_CONST             0 (None)
+
+  --   L7:     LOAD_CONST               0 (None)
+               STORE_FAST               2 (exc)
+               DELETE_FAST              2 (exc)
+               RERAISE                  1
+
+  60   L8:     RERAISE                  0
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L4 [0]
+  L4 to L5 -> L9 [1] lasti
+  L5 to L6 -> L7 [1] lasti
+  L7 to L9 -> L9 [1] lasti
+
+Disassembly of <code object _worker at 0x0000025F37D7CF70, file "concurrent/futures/thread.py", line 70>:
+  70            RESUME                   0
+
+  71            LOAD_FAST                2 (initializer)
+                POP_JUMP_IF_NONE         6 (to L2)
+
+  72            NOP
+
+  73    L1:     LOAD_FAST                2 (initializer)
+                PUSH_NULL
+                LOAD_FAST                3 (initargs)
+                CALL_FUNCTION_EX         0
+                POP_TOP
+
+  80    L2:     NOP
+
+  81    L3:     NOP
+
+  82    L4:     NOP
+
+  83    L5:     LOAD_FAST                1 (work_queue)
+                LOAD_ATTR               11 (get_nowait + NULL|self)
+                CALL                     0
+                STORE_FAST               5 (work_item)
+
+  92    L6:     LOAD_FAST                5 (work_item)
+                POP_JUMP_IF_NONE        19 (to L7)
+
+  93            LOAD_FAST                5 (work_item)
+                LOAD_ATTR               23 (run + NULL|self)
+                CALL                     0
+                POP_TOP
+
+  95            DELETE_FAST              5 (work_item)
+
+  96            JUMP_BACKWARD           40 (to L3)
+
+  98    L7:     LOAD_FAST                0 (executor_reference)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               4 (executor)
+
+ 103            LOAD_GLOBAL             24 (_shutdown)
+                TO_BOOL
+                POP_JUMP_IF_TRUE        20 (to L8)
+                LOAD_FAST                4 (executor)
+                POP_JUMP_IF_NONE        17 (to L8)
+                LOAD_FAST                4 (executor)
+                LOAD_ATTR               24 (_shutdown)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       28 (to L11)
+
+ 106    L8:     LOAD_FAST                4 (executor)
+                POP_JUMP_IF_NONE         7 (to L9)
+
+ 107            LOAD_CONST               2 (True)
+                LOAD_FAST                4 (executor)
+                STORE_ATTR              12 (_shutdown)
+
+ 109    L9:     LOAD_FAST                1 (work_queue)
+                LOAD_ATTR               27 (put + NULL|self)
+                LOAD_CONST               0 (None)
+                CALL                     1
+                POP_TOP
+
+ 110   L10:     RETURN_CONST             0 (None)
+
+ 111   L11:     DELETE_FAST              4 (executor)
+
+  81            JUMP_BACKWARD          108 (to L4)
+
+  --   L12:     PUSH_EXC_INFO
+
+  74            LOAD_GLOBAL              0 (BaseException)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       59 (to L14)
+                POP_TOP
+
+  75            LOAD_GLOBAL              2 (_base)
+                LOAD_ATTR                4 (LOGGER)
+                LOAD_ATTR                7 (critical + NULL|self)
+                LOAD_CONST               1 ('Exception in initializer:')
+                LOAD_CONST               2 (True)
+                LOAD_CONST               3 (('exc_info',))
+                CALL_KW                  2
+                POP_TOP
+
+  76            LOAD_FAST                0 (executor_reference)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               4 (executor)
+
+  77            LOAD_FAST                4 (executor)
+                POP_JUMP_IF_NONE        16 (to L13)
+
+  78            LOAD_FAST                4 (executor)
+                LOAD_ATTR                9 (_initializer_failed + NULL|self)
+                CALL                     0
+                POP_TOP
+
+  79   L13:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+
+  74   L14:     RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L16:     PUSH_EXC_INFO
+
+  84            LOAD_GLOBAL             12 (queue)
+                LOAD_ATTR               14 (Empty)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       55 (to L19)
+                POP_TOP
+
+  86            LOAD_FAST                0 (executor_reference)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               4 (executor)
+
+  87            LOAD_FAST                4 (executor)
+                POP_JUMP_IF_NONE        26 (to L17)
+
+  88            LOAD_FAST                4 (executor)
+                LOAD_ATTR               16 (_idle_semaphore)
+                LOAD_ATTR               19 (release + NULL|self)
+                CALL                     0
+                POP_TOP
+
+  89   L17:     DELETE_FAST              4 (executor)
+
+  90            LOAD_FAST                1 (work_queue)
+                LOAD_ATTR               21 (get + NULL|self)
+                LOAD_CONST               2 (True)
+                LOAD_CONST               4 (('block',))
+                CALL_KW                  1
+                STORE_FAST               5 (work_item)
+       L18:     POP_EXCEPT
+                JUMP_BACKWARD_NO_INTERRUPT 237 (to L6)
+
+  84   L19:     RERAISE                  0
+
+  --   L20:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+       L21:     PUSH_EXC_INFO
+
+ 112            LOAD_GLOBAL              0 (BaseException)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       33 (to L23)
+                POP_TOP
+
+ 113            LOAD_GLOBAL              2 (_base)
+                LOAD_ATTR                4 (LOGGER)
+                LOAD_ATTR                7 (critical + NULL|self)
+                LOAD_CONST               5 ('Exception in worker')
+                LOAD_CONST               2 (True)
+                LOAD_CONST               3 (('exc_info',))
+                CALL_KW                  2
+                POP_TOP
+       L22:     POP_EXCEPT
+                RETURN_CONST             0 (None)
+
+ 112   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L12 [0]
+  L3 to L4 -> L21 [0]
+  L5 to L6 -> L16 [0]
+  L6 to L10 -> L21 [0]
+  L11 to L12 -> L21 [0]
+  L12 to L13 -> L15 [1] lasti
+  L14 to L15 -> L15 [1] lasti
+  L16 to L18 -> L20 [1] lasti
+  L18 to L19 -> L21 [0]
+  L19 to L20 -> L20 [1] lasti
+  L20 to L21 -> L21 [0]
+  L21 to L22 -> L24 [1] lasti
+  L23 to L24 -> L24 [1] lasti
+
+Disassembly of <code object BrokenThreadPool at 0x0000025F37F89450, file "concurrent/futures/thread.py", line 116>:
+116           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('BrokenThreadPool')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (116)
+              STORE_NAME               3 (__firstlineno__)
+
+117           LOAD_CONST               2 ('\nRaised when a worker thread in a ThreadPoolExecutor failed initializing.\n')
+              STORE_NAME               4 (__doc__)
+              LOAD_CONST               3 (())
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             4 (None)
+
+Disassembly of <code object ThreadPoolExecutor at 0x0000025F37E6ED30, file "concurrent/futures/thread.py", line 122>:
+122           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ThreadPoolExecutor')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (122)
+              STORE_NAME               3 (__firstlineno__)
+
+125           LOAD_NAME                4 (itertools)
+              LOAD_ATTR               10 (count)
+              PUSH_NULL
+              CALL                     0
+              LOAD_ATTR               12 (__next__)
+              STORE_NAME               7 (_counter)
+
+127           NOP
+
+128           NOP
+
+127           LOAD_CONST              11 ((None, '', None, ()))
+              LOAD_CONST               3 (<code object __init__ at 0x0000025F37D7D2C0, file "concurrent/futures/thread.py", line 127>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               8 (__init__)
+
+165           LOAD_CONST               4 (<code object submit at 0x0000025F37D8AA30, file "concurrent/futures/thread.py", line 165>)
+              MAKE_FUNCTION
+              STORE_NAME               9 (submit)
+
+182           LOAD_NAME               10 (_base)
+              LOAD_ATTR               22 (Executor)
+              LOAD_ATTR               18 (submit)
+              LOAD_ATTR               24 (__doc__)
+              LOAD_NAME                9 (submit)
+              STORE_ATTR              12 (__doc__)
+
+184           LOAD_CONST               5 (<code object _adjust_thread_count at 0x0000025F37D7DFA0, file "concurrent/futures/thread.py", line 184>)
+              MAKE_FUNCTION
+              STORE_NAME              13 (_adjust_thread_count)
+
+207           LOAD_CONST               6 (<code object _initializer_failed at 0x0000025F37F75430, file "concurrent/futures/thread.py", line 207>)
+              MAKE_FUNCTION
+              STORE_NAME              14 (_initializer_failed)
+
+220           LOAD_CONST              12 ((True,))
+              LOAD_CONST               7 (False)
+              LOAD_CONST               8 (('cancel_futures',))
+              BUILD_CONST_KEY_MAP      1
+              LOAD_CONST               9 (<code object shutdown at 0x0000025F37C5D7B0, file "concurrent/futures/thread.py", line 220>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   2 (kwdefaults)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              15 (shutdown)
+
+240           LOAD_NAME               10 (_base)
+              LOAD_ATTR               22 (Executor)
+              LOAD_ATTR               30 (shutdown)
+              LOAD_ATTR               24 (__doc__)
+              LOAD_NAME               15 (shutdown)
+              STORE_ATTR              12 (__doc__)
+              LOAD_CONST              10 (('_broken', '_idle_semaphore', '_initargs', '_initializer', '_max_workers', '_shutdown', '_shutdown_lock', '_thread_name_prefix', '_threads', '_work_queue'))
+              STORE_NAME              16 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x0000025F37D7D2C0, file "concurrent/futures/thread.py", line 127>:
+127           RESUME                   0
+
+138           LOAD_FAST                1 (max_workers)
+              POP_JUMP_IF_NOT_NONE    43 (to L2)
+
+146           LOAD_GLOBAL              1 (min + NULL)
+              LOAD_CONST               2 (32)
+              LOAD_GLOBAL              2 (os)
+              LOAD_ATTR                4 (process_cpu_count)
+              PUSH_NULL
+              CALL                     0
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L1)
+              POP_TOP
+              LOAD_CONST               3 (1)
+      L1:     LOAD_CONST               4 (4)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               1 (max_workers)
+
+147   L2:     LOAD_FAST                1 (max_workers)
+              LOAD_CONST               5 (0)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       11 (to L3)
+
+148           LOAD_GLOBAL              7 (ValueError + NULL)
+              LOAD_CONST               6 ('max_workers must be greater than 0')
+              CALL                     1
+              RAISE_VARARGS            1
+
+150   L3:     LOAD_FAST                3 (initializer)
+              POP_JUMP_IF_NONE        27 (to L4)
+              LOAD_GLOBAL              9 (callable + NULL)
+              LOAD_FAST                3 (initializer)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        11 (to L4)
+
+151           LOAD_GLOBAL             11 (TypeError + NULL)
+              LOAD_CONST               7 ('initializer must be a callable')
+              CALL                     1
+              RAISE_VARARGS            1
+
+153   L4:     LOAD_FAST_LOAD_FAST     16 (max_workers, self)
+              STORE_ATTR               6 (_max_workers)
+
+154           LOAD_GLOBAL             14 (queue)
+              LOAD_ATTR               16 (SimpleQueue)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR               9 (_work_queue)
+
+155           LOAD_GLOBAL             20 (threading)
+              LOAD_ATTR               22 (Semaphore)
+              PUSH_NULL
+              LOAD_CONST               5 (0)
+              CALL                     1
+              LOAD_FAST                0 (self)
+              STORE_ATTR              12 (_idle_semaphore)
+
+156           LOAD_GLOBAL             27 (set + NULL)
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR              14 (_threads)
+
+157           LOAD_CONST               8 (False)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              15 (_broken)
+
+158           LOAD_CONST               8 (False)
+              LOAD_FAST                0 (self)
+              STORE_ATTR              16 (_shutdown)
+
+159           LOAD_GLOBAL             20 (threading)
+              LOAD_ATTR               34 (Lock)
+              PUSH_NULL
+              CALL                     0
+              LOAD_FAST                0 (self)
+              STORE_ATTR              18 (_shutdown_lock)
+
+160           LOAD_FAST                2 (thread_name_prefix)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE        19 (to L5)
+              POP_TOP
+
+161           LOAD_CONST               9 ('ThreadPoolExecutor-%d')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               39 (_counter + NULL|self)
+              CALL                     0
+              BINARY_OP                6 (%)
+
+160   L5:     LOAD_FAST                0 (self)
+              STORE_ATTR              20 (_thread_name_prefix)
+
+162           LOAD_FAST_LOAD_FAST     48 (initializer, self)
+              STORE_ATTR              21 (_initializer)
+
+163           LOAD_FAST_LOAD_FAST     64 (initargs, self)
+              STORE_ATTR              22 (_initargs)
+              RETURN_CONST             1 (None)
+
+Disassembly of <code object submit at 0x0000025F37D8AA30, file "concurrent/futures/thread.py", line 165>:
+ 165            RESUME                   0
+
+ 166            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_shutdown_lock)
+                BEFORE_WITH
+        L1:     POP_TOP
+                LOAD_GLOBAL              2 (_global_shutdown_lock)
+                BEFORE_WITH
+        L2:     POP_TOP
+
+ 167            LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_broken)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       21 (to L3)
+
+ 168            LOAD_GLOBAL              7 (BrokenThreadPool + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_broken)
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 170    L3:     LOAD_FAST                0 (self)
+                LOAD_ATTR                8 (_shutdown)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L4)
+
+ 171            LOAD_GLOBAL             11 (RuntimeError + NULL)
+                LOAD_CONST               1 ('cannot schedule new futures after shutdown')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 172    L4:     LOAD_GLOBAL              8 (_shutdown)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       11 (to L5)
+
+ 173            LOAD_GLOBAL             11 (RuntimeError + NULL)
+                LOAD_CONST               2 ('cannot schedule new futures after interpreter shutdown')
+                CALL                     1
+                RAISE_VARARGS            1
+
+ 176    L5:     LOAD_GLOBAL             12 (_base)
+                LOAD_ATTR               14 (Future)
+                PUSH_NULL
+                CALL                     0
+                STORE_FAST               4 (f)
+
+ 177            LOAD_GLOBAL             17 (_WorkItem + NULL)
+                LOAD_FAST_LOAD_FAST     65 (f, fn)
+                LOAD_FAST_LOAD_FAST     35 (args, kwargs)
+                CALL                     4
+                STORE_FAST               5 (w)
+
+ 179            LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (_work_queue)
+                LOAD_ATTR               21 (put + NULL|self)
+                LOAD_FAST                5 (w)
+                CALL                     1
+                POP_TOP
+
+ 180            LOAD_FAST                0 (self)
+                LOAD_ATTR               23 (_adjust_thread_count + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 181            LOAD_FAST                4 (f)
+
+ 166    L6:     SWAP                     2
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+        L7:     SWAP                     2
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_VALUE
+        L8:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L9)
+                RERAISE                  2
+        L9:     POP_TOP
+       L10:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_FORWARD             3 (to L12)
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 166   L12:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             0 (None)
+       L13:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L14)
+                RERAISE                  2
+       L14:     POP_TOP
+       L15:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L13 [1] lasti
+  L2 to L6 -> L8 [2] lasti
+  L6 to L7 -> L13 [1] lasti
+  L8 to L10 -> L11 [4] lasti
+  L10 to L12 -> L13 [1] lasti
+  L13 to L15 -> L16 [3] lasti
+
+Disassembly of <code object _adjust_thread_count at 0x0000025F37D7DFA0, file "concurrent/futures/thread.py", line 184>:
+184           RESUME                   0
+
+186           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (_idle_semaphore)
+              LOAD_ATTR                3 (acquire + NULL|self)
+              LOAD_CONST               1 (0)
+              LOAD_CONST               2 (('timeout',))
+              CALL_KW                  1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+187           RETURN_CONST             0 (None)
+
+191   L1:     LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_work_queue)
+              BUILD_TUPLE              1
+              LOAD_CONST               3 (<code object weakref_cb at 0x0000025F37EB6100, file "concurrent/futures/thread.py", line 191>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_FAST               1 (weakref_cb)
+
+194           LOAD_GLOBAL              7 (len + NULL)
+              LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_threads)
+              CALL                     1
+              STORE_FAST               2 (num_threads)
+
+195           LOAD_FAST_LOAD_FAST     32 (num_threads, self)
+              LOAD_ATTR               10 (_max_workers)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE      169 (to L3)
+
+196           LOAD_CONST               4 ('%s_%d')
+              LOAD_FAST                0 (self)
+              LOAD_ATTR               12 (_thread_name_prefix)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L2)
+              POP_TOP
+              LOAD_FAST                0 (self)
+
+197   L2:     LOAD_FAST                2 (num_threads)
+
+196           BUILD_TUPLE              2
+              BINARY_OP                6 (%)
+              STORE_FAST               3 (thread_name)
+
+198           LOAD_GLOBAL             14 (threading)
+              LOAD_ATTR               16 (Thread)
+              PUSH_NULL
+              LOAD_FAST                3 (thread_name)
+              LOAD_GLOBAL             18 (_worker)
+
+199           LOAD_GLOBAL             20 (weakref)
+              LOAD_ATTR               22 (ref)
+              PUSH_NULL
+              LOAD_FAST_LOAD_FAST      1 (self, weakref_cb)
+              CALL                     2
+
+200           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_work_queue)
+
+201           LOAD_FAST                0 (self)
+              LOAD_ATTR               24 (_initializer)
+
+202           LOAD_FAST                0 (self)
+              LOAD_ATTR               26 (_initargs)
+
+199           BUILD_TUPLE              4
+
+198           LOAD_CONST               5 (('name', 'target', 'args'))
+              CALL_KW                  3
+              STORE_FAST               4 (t)
+
+203           LOAD_FAST                4 (t)
+              LOAD_ATTR               29 (start + NULL|self)
+              CALL                     0
+              POP_TOP
+
+204           LOAD_FAST                0 (self)
+              LOAD_ATTR                8 (_threads)
+              LOAD_ATTR               31 (add + NULL|self)
+              LOAD_FAST                4 (t)
+              CALL                     1
+              POP_TOP
+
+205           LOAD_FAST                0 (self)
+              LOAD_ATTR                4 (_work_queue)
+              LOAD_GLOBAL             32 (_threads_queues)
+              LOAD_FAST                4 (t)
+              STORE_SUBSCR
+              RETURN_CONST             0 (None)
+
+195   L3:     RETURN_CONST             0 (None)
+
+Disassembly of <code object weakref_cb at 0x0000025F37EB6100, file "concurrent/futures/thread.py", line 191>:
+191           RESUME                   0
+
+192           LOAD_FAST                1 (q)
+              LOAD_ATTR                1 (put + NULL|self)
+              LOAD_CONST               0 (None)
+              CALL                     1
+              POP_TOP
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object _initializer_failed at 0x0000025F37F75430, file "concurrent/futures/thread.py", line 207>:
+ 207            RESUME                   0
+
+ 208            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_shutdown_lock)
+                BEFORE_WITH
+        L1:     POP_TOP
+
+ 209            LOAD_CONST               1 ('A thread initializer failed, the thread pool is not usable anymore')
+                LOAD_FAST                0 (self)
+                STORE_ATTR               1 (_broken)
+
+ 212            NOP
+
+ 213    L2:     NOP
+
+ 214    L3:     LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_work_queue)
+                LOAD_ATTR                7 (get_nowait + NULL|self)
+                CALL                     0
+                STORE_FAST               1 (work_item)
+
+ 217    L4:     LOAD_FAST                1 (work_item)
+                POP_JUMP_IF_NONE        46 (to L5)
+
+ 218            LOAD_FAST                1 (work_item)
+                LOAD_ATTR               12 (future)
+                LOAD_ATTR               15 (set_exception + NULL|self)
+                LOAD_GLOBAL             17 (BrokenThreadPool + NULL)
+                LOAD_FAST                0 (self)
+                LOAD_ATTR                2 (_broken)
+                CALL                     1
+                CALL                     1
+                POP_TOP
+
+ 212    L5:     JUMP_BACKWARD           78 (to L2)
+
+  --    L6:     PUSH_EXC_INFO
+
+ 215            LOAD_GLOBAL              8 (queue)
+                LOAD_ATTR               10 (Empty)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        3 (to L8)
+                POP_TOP
+
+ 216    L7:     POP_EXCEPT
+                JUMP_FORWARD             4 (to L10)
+
+ 215    L8:     RERAISE                  0
+
+  --    L9:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 208   L10:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+                RETURN_CONST             0 (None)
+       L11:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L12)
+                RERAISE                  2
+       L12:     POP_TOP
+       L13:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L11 [1] lasti
+  L3 to L4 -> L6 [1]
+  L4 to L6 -> L11 [1] lasti
+  L6 to L7 -> L9 [2] lasti
+  L7 to L8 -> L11 [1] lasti
+  L8 to L9 -> L9 [2] lasti
+  L9 to L10 -> L11 [1] lasti
+  L11 to L13 -> L14 [3] lasti
+
+Disassembly of <code object shutdown at 0x0000025F37C5D7B0, file "concurrent/futures/thread.py", line 220>:
+ 220            RESUME                   0
+
+ 221            LOAD_FAST                0 (self)
+                LOAD_ATTR                0 (_shutdown_lock)
+                BEFORE_WITH
+        L1:     POP_TOP
+
+ 222            LOAD_CONST               1 (True)
+                LOAD_FAST                0 (self)
+                STORE_ATTR               1 (_shutdown)
+
+ 223            LOAD_FAST                2 (cancel_futures)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       59 (to L6)
+
+ 226            NOP
+
+ 227    L2:     NOP
+
+ 228    L3:     LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_work_queue)
+                LOAD_ATTR                7 (get_nowait + NULL|self)
+                CALL                     0
+                STORE_FAST               3 (work_item)
+
+ 231    L4:     LOAD_FAST                3 (work_item)
+                POP_JUMP_IF_NONE        26 (to L5)
+
+ 232            LOAD_FAST                3 (work_item)
+                LOAD_ATTR               12 (future)
+                LOAD_ATTR               15 (cancel + NULL|self)
+                CALL                     0
+                POP_TOP
+
+ 226    L5:     JUMP_BACKWARD           58 (to L2)
+
+ 236    L6:     LOAD_FAST                0 (self)
+                LOAD_ATTR                4 (_work_queue)
+                LOAD_ATTR               17 (put + NULL|self)
+                LOAD_CONST               0 (None)
+                CALL                     1
+                POP_TOP
+
+ 221    L7:     LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                LOAD_CONST               0 (None)
+                CALL                     2
+                POP_TOP
+
+ 237    L8:     LOAD_FAST                1 (wait)
+                TO_BOOL
+                POP_JUMP_IF_FALSE       36 (to L11)
+
+ 238            LOAD_FAST                0 (self)
+                LOAD_ATTR               18 (_threads)
+                GET_ITER
+        L9:     FOR_ITER                19 (to L10)
+                STORE_FAST               4 (t)
+
+ 239            LOAD_FAST                4 (t)
+                LOAD_ATTR               21 (join + NULL|self)
+                CALL                     0
+                POP_TOP
+                JUMP_BACKWARD           21 (to L9)
+
+ 238   L10:     END_FOR
+                POP_TOP
+                RETURN_CONST             0 (None)
+
+ 237   L11:     RETURN_CONST             0 (None)
+
+  --   L12:     PUSH_EXC_INFO
+
+ 229            LOAD_GLOBAL              8 (queue)
+                LOAD_ATTR               10 (Empty)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE        4 (to L14)
+                POP_TOP
+
+ 230   L13:     POP_EXCEPT
+                JUMP_BACKWARD          102 (to L6)
+
+ 229   L14:     RERAISE                  0
+
+  --   L15:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+
+ 221   L16:     PUSH_EXC_INFO
+                WITH_EXCEPT_START
+                TO_BOOL
+                POP_JUMP_IF_TRUE         1 (to L17)
+                RERAISE                  2
+       L17:     POP_TOP
+       L18:     POP_EXCEPT
+                POP_TOP
+                POP_TOP
+                JUMP_BACKWARD_NO_INTERRUPT 85 (to L8)
+
+  --   L19:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L16 [1] lasti
+  L3 to L4 -> L12 [1]
+  L4 to L7 -> L16 [1] lasti
+  L12 to L13 -> L15 [2] lasti
+  L13 to L14 -> L16 [1] lasti
+  L14 to L15 -> L15 [2] lasti
+  L15 to L16 -> L16 [1] lasti
+  L16 to L18 -> L19 [3] lasti
